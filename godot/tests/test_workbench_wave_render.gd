@@ -90,8 +90,37 @@ func pick(picker: OptionButton, index: int) -> bool:
 func lab() -> Window:
 	return bench.water_lab.window
 
+func open_tools() -> bool:
+	var workspace: Node = bench.workspace_layout
+	if workspace.collapsed:
+		if not await click(workspace.collapse_button): return false
+	var tabs: TabContainer = workspace.tabs
+	var index := -1
+	for candidate: int in tabs.get_tab_count():
+		if tabs.get_tab_title(candidate) == "Tools & settings": index = candidate
+	if not expect(index >= 0,"ordinary Tools & settings group exists"): return false
+	if tabs.current_tab != index:
+		var bar: TabBar = tabs.get_tab_bar()
+		var point := bar.get_global_position()+bar.get_tab_rect(index).get_center()
+		var motion := InputEventMouseMotion.new()
+		motion.position = point
+		motion.global_position = point
+		root.push_input(motion,true)
+		await process_frame
+		for down: bool in [true,false]:
+			var event := InputEventMouseButton.new()
+			event.position = point
+			event.global_position = point
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.pressed = down
+			root.push_input(event,true)
+		for frame: int in 3: await process_frame
+	return expect(tabs.current_tab == index and tabs.get_current_tab_control().is_visible_in_tree(),
+		"real pointer opens ordinary Tools & settings controls")
+
 func open_lab(tab: int) -> bool:
 	if not lab().visible:
+		if not await open_tools(): return false
 		if not await click(button("Water Lab…")): return false
 		for frame: int in 3: await process_frame
 	bench.water_lab.select_tab(tab)
@@ -104,6 +133,9 @@ func close_lab() -> bool:
 	return expect(not lab().visible,"Water Lab closes")
 
 func layout(label: String) -> void:
+	# Production groups labs under Tools & settings. Exercise that actual tab
+	# before demanding visible fitted controls; hidden-button emission is not UI.
+	if not await open_tools(): return
 	var bounds := Rect2(Vector2.ZERO,Vector2(root.size))
 	for caption: String in ["Play / Pause [P]","Water Lab…"]:
 		var control := button(caption)
@@ -138,6 +170,10 @@ func load_scene(index: int, wave: bool) -> bool:
 	if not await pick(bench.water_spray._scene_picker,index): return false
 	var before := int(native().get("session_generation",-1))
 	if not await click(button("Load / reset scene",lab())): return false
+	var confirmation: ConfirmationDialog = bench.water_spray._comparison_confirmation
+	if not expect(confirmation.visible and int(native().get("session_generation",-1)) == before,
+		"scene replacement waits for explicit confirmation"): return false
+	if not await click(confirmation.get_ok_button()): return false
 	if not await until(func() -> bool: return installed() and int(native().get("session_generation",-1)) > before,
 		"new native comparison World "+str(Scenes.SCENES[index].id)): return false
 	if not await close_lab(): return false
@@ -170,7 +206,7 @@ func run() -> void:
 	host = current_scene
 	bench = host.shared_workbench
 	if not await until(installed,"ordinary Workbench starts"): await finish(); return
-	layout("1280×800 first open")
+	await layout("1280×800 first open")
 	if not await open_lab(0): await finish(); return
 	if not await pick(bench.water_spray._studio_solver,1): await finish(); return
 	var tuning: Window = lab()
@@ -196,7 +232,7 @@ func run() -> void:
 	for index: int in Scenes.SCENES.size():
 		if not await load_scene(index,true): break
 		if not await run_ticks(180 if index == 1 else 30): break
-		layout(str(Scenes.SCENES[index].id))
+		await layout(str(Scenes.SCENES[index].id))
 		expect(int(native().get("ticks",0)) > 0 and int(native().get("rounds",0)) > 0,
 			"rendered scene has actual Wave work")
 		if index == 1:
@@ -223,7 +259,7 @@ func run() -> void:
 			for size: Vector2i in [Vector2i(1024,768),Vector2i(1280,720)]:
 				root.size = size
 				for frame: int in 4: await process_frame
-				layout(str(size))
+				await layout(str(size))
 			await save_capture("pressure-1280x720")
 	await finish()
 
@@ -243,4 +279,4 @@ func finish() -> void:
 	await process_frame
 	await process_frame
 	print("WORKBENCH_WAVE_RENDER ",JSON.stringify({"assertions":assertions,"failures":failures,"captures":captures.size()}))
-	quit(int(failures > 0 or captures.size() != 6))
+	quit(int(failures > 0 or captures.size() != Scenes.SCENES.size()+2))

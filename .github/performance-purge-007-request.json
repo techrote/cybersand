@@ -1,0 +1,163 @@
+{
+  "schema": "cybersand.performance-purge007.request.v1",
+  "request_id": "combined-main-B-selected-005-native-powershell-launch",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "seconds": 10,
+  "fixtures": [
+    "empty",
+    "water",
+    "catalogue",
+    "editing"
+  ],
+  "arms": [
+    {
+      "name": "accepted-main",
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+    },
+    {
+      "name": "published-B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
+    },
+    {
+      "name": "selected-007",
+      "source": "workflow_head",
+      "default_profile": "candidate",
+      "literal_environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "literal",
+        "CYBERSAND_RENDER_PADDED_COPY": "literal",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      },
+      "profiles": [
+        {
+          "name": "candidate",
+          "description": "Reviewed CPU seed classification and padded-row copy; original graphical features retained",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+            "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+          }
+        },
+        {
+          "name": "seed-only",
+          "description": "Equivalent native material bitmap scan with literal padded-row copy",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+            "CYBERSAND_RENDER_PADDED_COPY": "literal",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+          }
+        },
+        {
+          "name": "padded-only",
+          "description": "Bounded padded-row bulk copy with literal vapour seed scan",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "literal",
+            "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+          }
+        },
+        {
+          "name": "rgba-only",
+          "description": "Optional single RGBA palette cache over the CPU candidate",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+            "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+          }
+        },
+        {
+          "name": "water-only",
+          "description": "Optional 006A Water neighbour reuse over the CPU candidate",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+            "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+          }
+        },
+        {
+          "name": "upload-only",
+          "description": "Optional 006C exact material upload reuse over the CPU candidate",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+            "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+          }
+        },
+        {
+          "name": "emission-only",
+          "description": "Optional 006C emission reuse over the CPU candidate",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+            "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+          }
+        },
+        {
+          "name": "render-union",
+          "description": "Optional RGBA and 006A/006C union; physical comparison required",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+            "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+          }
+        },
+        {
+          "name": "publication-profile",
+          "description": "CPU candidate with explicit publication subcall observer; observer adds overhead",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+            "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+            "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+            "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "1"
+          }
+        }
+      ],
+      "benchmark_profiles": [
+        "candidate"
+      ]
+    }
+  ],
+  "views": [
+    "source-default",
+    "overview"
+  ]
+}

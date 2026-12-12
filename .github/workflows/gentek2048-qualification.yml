@@ -88,6 +88,10 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 150
     steps:
+      - name: Allow the original retained evidence paths before checkout
+        timeout-minutes: 2
+        shell: pwsh
+        run: git config --global core.longpaths true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/runner/work/_temp/godot47/Godot_v4.7-stable_linux.x86_64",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/home/runner/work/cybersand/cybersand/godot",
+    "--rendering-method",
+    "gl_compatibility",
+    "--max-fps",
+    "30",
+    "--script",
+    "res://tests/test_material_presentation_render.gd"
+  ],
+  "elapsed_seconds": 60.193642872000055,
+  "exit_code": 0,
+  "log_sha256": "f3828856a6da2e6d8181883e0561dadcd2a53887bb639bbb94be04433bde1555",
+  "process_id": 34658,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

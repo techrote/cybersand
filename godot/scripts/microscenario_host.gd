@@ -27,6 +27,9 @@ var last_error: String = ""
 # Typed LCB-001 refusal {code, material, detail} of the last rejected liquid
 # solver policy request; empty after any other outcome.
 var last_liquid_policy_refusal: Dictionary = {}
+# Diagnostic-only observations of the latest install (*_at_usec absolute,
+# native_*_duration_usec elapsed, native_*_count/_flag). Never receipt input.
+var admission_marks: Dictionary = {}
 var _world: Variant
 var _definition: Dictionary = {}
 var _definition_hash: String = ""
@@ -60,10 +63,12 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 	# liquid_policy: null keeps every liquid on its default; otherwise the LCB-001
 	# PackedInt32Array request is validated natively before any replacement.
 	last_liquid_policy_refusal = {}
+	admission_marks = {"host_install_started_at_usec":Time.get_ticks_usec()}
 	if liquid_policy != null and typeof(liquid_policy) != TYPE_PACKED_INT32_ARRAY:
 		last_error = "Liquid solver policy must be a PackedInt32Array envelope"
 		return false
 	var checked: Dictionary = Contract.validate(value)
+	admission_marks["host_validated_at_usec"] = Time.get_ticks_usec()
 	if not checked.get("ok", false):
 		last_error = str(checked.get("error", "Invalid definition"))
 		return false
@@ -135,6 +140,11 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 					return false
 				options.workbench_continuation = controlled_setup.workbench_continuation
 				options.workbench_continuation_identity = controlled_setup.get("workbench_continuation_identity",{})
+			if controlled_setup.has("workbench_checkpoint"):
+				if not candidate.events.is_empty() or not candidate.observations.is_empty() or not candidate.conditions.is_empty():
+					last_error = "Pixelboats checkpoint cannot reconstruct unrelated scenario event cursors."
+					return false
+				options.workbench_checkpoint = controlled_setup.workbench_checkpoint
 			if controlled_setup.has("workbench_authoring_patch"):
 				options.workbench_authoring_patch = controlled_setup.workbench_authoring_patch
 			if controlled_setup.has("workbench_generated"):
@@ -149,7 +159,7 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 				options.workbench_worker_threads = controlled_setup.workbench_worker_threads
 			if controlled_setup.get("workbench_convert_liquid_inventory",false):
 				options.workbench_convert_liquid_inventory = true
-			for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow"]:
+			for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]:
 				if controlled_setup.has(key): options[key] = controlled_setup[key]
 			for key: String in ["workbench_face_budget","workbench_face_speed","workbench_face_period","workbench_face_min_height",
 					"workbench_wave_substeps","workbench_wave_active_rows","workbench_wave_gain","workbench_wave_gain_confined",
@@ -165,14 +175,26 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 		# preparation turns. Revalidation above still precedes final commit.
 		var token: int = prepared_token
 		if token == 0:
+			admission_marks["host_native_prepare_started_at_usec"] = Time.get_ticks_usec()
 			token = bridge.prepare_liquid_world(world, PackedInt32Array(candidate.rectangles),
 				checked.transport.packed, PackedInt32Array(candidate.water_semantics),
 				PackedInt32Array(candidate.partial_water_fills), request, options)
+			admission_marks["host_native_prepared_at_usec"] = Time.get_ticks_usec()
+			if token != 0 and bridge.has_method(&"get_last_liquid_preparation_timing"):
+				# Native names already carry their kind; only known suffixes pass.
+				var native_timing: Dictionary = bridge.get_last_liquid_preparation_timing()
+				for key: Variant in native_timing:
+					var name := str(key)
+					if key is String and native_timing[key] is int and admission_marks.size() < 40 and \
+							(name.ends_with("_duration_usec") or name.ends_with("_duration_nsec") or name.ends_with("_count") or name.ends_with("_flag")):
+						admission_marks["native_" + name] = native_timing[key]
 		if token == 0:
 			last_liquid_policy_refusal = bridge.get_last_liquid_policy_refusal()
 			last_error = str(bridge.get_last_error())
 			return false
+		admission_marks["host_observation_started_at_usec"] = Time.get_ticks_usec()
 		var observed: Dictionary = _prepare_liquid_host_observation(bridge,world,token,checked,mode,instrumentation,options)
+		admission_marks["host_observed_at_usec"] = Time.get_ticks_usec()
 		if not observed.get("ok",false):
 			bridge.discard_liquid_world(world,token)
 			last_error = str(observed.get("error","Prepared host observation refused; prior session retained"))
@@ -269,7 +291,11 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 	_timings.clear()
 	_timing_total_ms = 0.0
 	_timing_count = 0
-	_last_completed_tick = int(_world.get_tick_index()) if controlled_setup.has("workbench_continuation") else 0
+	# Both owner-preserving arrivals continue an existing native clock. Starting
+	# a checkpoint host at zero would trip the strict skipped-boundary guard on
+	# its first resumed tick, even though the World advanced exactly once.
+	_last_completed_tick = int(_world.get_tick_index()) if (controlled_setup.has("workbench_continuation") \
+		or controlled_setup.has("workbench_checkpoint")) else 0
 	# Controlled preparation already installed these exact final selections
 	# before native receipt capture. Ordinary constructors retain their old tail.
 	if controlled_setup.is_empty(): apply_interest()
@@ -347,6 +373,11 @@ func _prepare_liquid_host_observation(bridge: Variant, world: Variant, token: in
 	if captured.get("lifecycle","") != "prepared" or captured.get("token",0) != token:
 		return {"ok":false,"error":"Prepared host observation token was retired"}
 	var receipt: Dictionary = captured.native_run_encoding
+	var checkpoint := options.has("workbench_checkpoint")
+	if checkpoint and (not bool(receipt.get("checkpoint_restored",false)) \
+			or receipt.get("checkpoint_sha256","") != options.workbench_checkpoint.get("sha256","") \
+			or receipt.get("source_completed_tick",-1) != options.workbench_checkpoint.get("completed_tick",-2)):
+		return {"ok":false,"error":"Prepared Pixelboats checkpoint source or completed tick binding disagrees"}
 	var continuing := options.has("workbench_continuation")
 	if continuing and (str(receipt.get("authored_source_sha256","")) != str(checked.hash) \
 			or receipt.get("continuation_identity",{}) != options.get("workbench_continuation_identity",{}) \
@@ -366,6 +397,10 @@ func _prepare_liquid_host_observation(bridge: Variant, world: Variant, token: in
 			"sha256":receipt.initial_body_state_sha256,"body_count":receipt.initial_body_count}}
 	if claim.has("projection"):
 		owner_inputs["definition_projection"] = claim.projection
+	if checkpoint:
+		owner_inputs["pixelboats_checkpoint"] = {"sha256":receipt.checkpoint_sha256,
+			"completed_tick":receipt.source_completed_tick,"scope":receipt.checkpoint_scope,
+			"source_setup":"authored settings are separate from the restored native state"}
 	if continuing:
 		owner_inputs["continuation_projection"] = {"schema_version":1,
 			"status":"unverified_host_claim_projection","omitted_field":"checkpoint_bytes",

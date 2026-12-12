@@ -1,0 +1,899 @@
+{
+  "acceptance_scope": {
+    "four_requested_authoring_processes_completed": false,
+    "full_ten_process_population_executed": false,
+    "not_run": [
+      "native-single graphical arm",
+      "native-burst reopen after incomplete author",
+      "complete 17-environment install/reopen campaign"
+    ],
+    "original_fixture_and_single_case_reducers_unchanged": true,
+    "requested_arms": [
+      "scalar",
+      "native-burst"
+    ],
+    "timing_scope": "Instrumented functionality, not throughput benchmark or owner physical acceptance"
+  },
+  "cases": [
+    {
+      "attempt": "initial-b3ab",
+      "captures": [
+        {
+          "path": "authoring-scalar-author/authoring-scalar-author-artifacts/legacy-eraser-after.png",
+          "sha256": "04849a8b227a38be7e970175155a3c4cceed70974f9b043f81f685dfafb0e497"
+        },
+        {
+          "path": "authoring-scalar-author/authoring-scalar-author-artifacts/legacy-eraser-before.png",
+          "sha256": "ad979a9e124b9bdf001fc33949d960807725059ddaa7ce3e71f37c162616953b"
+        },
+        {
+          "path": "authoring-scalar-author/authoring-scalar-author-artifacts/legacy-workbench-after.png",
+          "sha256": "a619d1a58201eed5189bfb060f2397acb0dbc9970ecd1a370fe623ec042750d3"
+        },
+        {
+          "path": "authoring-scalar-author/authoring-scalar-author-artifacts/legacy-workbench-before.png",
+          "sha256": "2ad2f0e5d970d9b89a5c73dc6ec5ee315da3266721cdff39c6481c8ef1db395e"
+        }
+      ],
+      "case": "authoring-scalar-author",
+      "checks": 104,
+      "driver_receipt": "authoring-subset-receipt.json",
+      "driver_receipt_sha256": "d0398f443a2ad4c66318a2f916545037655ddd448e62d5e54f8ad10971c1abd1",
+      "edits": [
+        {
+          "after_sha256": "d09f171e5fa482b6d204822d1653ccaa5fa83c10702928de4e3fb11c81a882c9",
+          "applied": 1024,
+          "before_sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "changed_cells": 1024,
+          "label": "legacy-workbench",
+          "native_slice_calls": 0,
+          "tool": "Rectangle",
+          "visible_samples": 2025
+        },
+        {
+          "after_sha256": "f9bf7da00fbe0e239f0edd2f33c76dbc9ec6b8ab44746e0e4d183a50d52d0499",
+          "applied": 29,
+          "before_sha256": "d09f171e5fa482b6d204822d1653ccaa5fa83c10702928de4e3fb11c81a882c9",
+          "changed_cells": 29,
+          "label": "legacy-eraser",
+          "native_slice_calls": 0,
+          "tool": "Eraser",
+          "visible_samples": 61
+        }
+      ],
+      "independent_original_reducer": "not reached: original process monitor rejected process",
+      "process": {
+        "capture_error": null,
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/library-files/cybersand009-engineering-tmp/c-application/godot",
+          "--script",
+          "res://tests/test_mainline_feature_authoring.gd",
+          "--",
+          "--workbench"
+        ],
+        "diagnostic_error": true,
+        "launch_error": null,
+        "log": "authoring-scalar-author.log",
+        "log_sha256": "ed60799616288f0e2fc82e46f9d3af3ec83ca916e5b51cda3ad9c3820d8f1822",
+        "natural_completion": true,
+        "observation_errors": [],
+        "peak_observed_tree_rss_bytes": 1208143872,
+        "resource_semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement.",
+        "returncode": 1,
+        "sample_count": 21,
+        "sample_interval_seconds": 1.0,
+        "seconds": 21.053,
+        "status": "failed",
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "qualification": "FAIL: original assertion",
+      "runner_status": "FAIL",
+      "script_completed": false,
+      "script_failures": [
+        "selected seeded Strata environment submitted"
+      ],
+      "script_receipt": "authoring-scalar-author/authoring-scalar-author-artifacts/authoring-author.json",
+      "script_receipt_sha256": "9c6260293736980d20c018824b9855ba769d4595e7e7849ed2a9263644b9948c",
+      "source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+      "source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956"
+    },
+    {
+      "attempt": "initial-b3ab",
+      "captures": [
+        {
+          "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-after.png",
+          "sha256": "b5c104682a816e93235aa53019326b56a6cfbac4634edc02bfca7273c9efad03"
+        },
+        {
+          "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-before.png",
+          "sha256": "4e9b9a31a14d6213146fa5e49910244799ae6e80c9d29098dc3639d13966fde9"
+        },
+        {
+          "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-after.png",
+          "sha256": "3bca77736f07113a24cef278e3a11920c5d603aa151d1ef5a19174df2260917e"
+        },
+        {
+          "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-before.png",
+          "sha256": "2c71ba142b4d668708d06eeba01b1f1d36704263c14baa698dea0496c3989d68"
+        }
+      ],
+      "case": "authoring-native-burst-author",
+      "checks": 104,
+      "driver_receipt": "authoring-subset-receipt.json",
+      "driver_receipt_sha256": "d0398f443a2ad4c66318a2f916545037655ddd448e62d5e54f8ad10971c1abd1",
+      "edits": [
+        {
+          "after_sha256": "d09f171e5fa482b6d204822d1653ccaa5fa83c10702928de4e3fb11c81a882c9",
+          "applied": 1024,
+          "before_sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "changed_cells": 1024,
+          "label": "legacy-workbench",
+          "native_slice_calls": 2,
+          "tool": "Rectangle",
+          "visible_samples": 2025
+        },
+        {
+          "after_sha256": "f9bf7da00fbe0e239f0edd2f33c76dbc9ec6b8ab44746e0e4d183a50d52d0499",
+          "applied": 29,
+          "before_sha256": "d09f171e5fa482b6d204822d1653ccaa5fa83c10702928de4e3fb11c81a882c9",
+          "changed_cells": 29,
+          "label": "legacy-eraser",
+          "native_slice_calls": 2,
+          "tool": "Eraser",
+          "visible_samples": 61
+        }
+      ],
+      "independent_original_reducer": "not reached: original process monitor rejected process",
+      "process": {
+        "capture_error": null,
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/library-files/cybersand009-engineering-tmp/c-application/godot",
+          "--script",
+          "res://tests/test_mainline_feature_authoring.gd",
+          "--",
+          "--workbench"
+        ],
+        "diagnostic_error": true,
+        "launch_error": null,
+        "log": "authoring-native-burst-author.log",
+        "log_sha256": "c2f866961cd3518da4f6595fa17e0d85e2f416723a1c4e008c7ba68c48e9b474",
+        "natural_completion": true,
+        "observation_errors": [],
+        "peak_observed_tree_rss_bytes": 1159630848,
+        "resource_semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement.",
+        "returncode": 1,
+        "sample_count": 20,
+        "sample_interval_seconds": 1.0,
+        "seconds": 19.237,
+        "status": "failed",
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "qualification": "FAIL: original assertion",
+      "runner_status": "FAIL",
+      "script_completed": false,
+      "script_failures": [
+        "selected seeded Strata environment submitted"
+      ],
+      "script_receipt": "authoring-native-burst-author/authoring-native-burst-author-artifacts/authoring-author.json",
+      "script_receipt_sha256": "cc697756aed1c5c4598253dc3344dc8e7c07fdb4a7c39422ca7edd8534984915",
+      "source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+      "source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956"
+    },
+    {
+      "attempt": "retry-d973a95",
+      "captures": [
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/legacy-eraser-after.png",
+          "sha256": "b42d70964300b01f47dc13b3d36d1345fd6f72a2312cfd7d79839da23550cc24"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/legacy-eraser-before.png",
+          "sha256": "509161a26256cfab1af38e159e6eccf60025d12a46ee918a012d0e80df2fc8db"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/legacy-workbench-after.png",
+          "sha256": "53b51debe87e3fe024a23b2a2bef6a914f23b218e08e8b0ac6a00cec9a17bff4"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/legacy-workbench-before.png",
+          "sha256": "52e713c6f049b280c201ecb93b154a3e144a153618ba68096852c2fe46b0394a"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/post-water-lab-taper-after.png",
+          "sha256": "301baf8a02a663be56a203a294ab055c984c48a365b3cd7f3768ca104c744fec"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/post-water-lab-taper-before.png",
+          "sha256": "6f44b777261c93a8549a0b6c552a2b4f5f7025172330a81f3553245d3a452d9d"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/strata-16384-after.png",
+          "sha256": "306aa8ff91f7af632b0303588d3861425dd77a8a1c87d20be2aba48a763f1c11"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/strata-16384-before.png",
+          "sha256": "35c3ecedf163228f51a995345dc1553b40d2bd3823ddaa9d885d70956b8e7247"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/strata-taper-after.png",
+          "sha256": "f04f0a843b67d6ff4782dcda52e956e8d2137423192e2c7ce73c9b6ddde80a8c"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/strata-taper-before.png",
+          "sha256": "51bfd60790c1938958f325dda281f208155e87e1430024b0454a3798f896c334"
+        }
+      ],
+      "case": "authoring-scalar-author",
+      "checks": 1440,
+      "driver_receipt": "retry-d973a95/authoring-subset-receipt.json",
+      "driver_receipt_sha256": "90eb272d3c0e3e3db3cdd4d317ab1d1ef5e1fd3ff4a2d72f67325f2382959cde",
+      "edits": [
+        {
+          "after_sha256": "d09f171e5fa482b6d204822d1653ccaa5fa83c10702928de4e3fb11c81a882c9",
+          "applied": 1024,
+          "before_sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "changed_cells": 1024,
+          "label": "legacy-workbench",
+          "native_slice_calls": 0,
+          "tool": "Rectangle",
+          "visible_samples": 2025
+        },
+        {
+          "after_sha256": "f9bf7da00fbe0e239f0edd2f33c76dbc9ec6b8ab44746e0e4d183a50d52d0499",
+          "applied": 29,
+          "before_sha256": "d09f171e5fa482b6d204822d1653ccaa5fa83c10702928de4e3fb11c81a882c9",
+          "changed_cells": 29,
+          "label": "legacy-eraser",
+          "native_slice_calls": 0,
+          "tool": "Eraser",
+          "visible_samples": 61
+        },
+        {
+          "after_sha256": "ebb7797160fc651c3c37040f22341c938572cd47327b2e1fc6fb0c99bcb815dc",
+          "applied": 16384,
+          "before_sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "changed_cells": 16384,
+          "label": "strata-16384",
+          "native_slice_calls": 0,
+          "tool": "Rectangle",
+          "visible_samples": 32400
+        },
+        {
+          "after_sha256": "abe4f2e1c64f63533d44efc8edfb28a33358cc6dd460179fa29f2cc71f43163f",
+          "applied": 595,
+          "before_sha256": "ebb7797160fc651c3c37040f22341c938572cd47327b2e1fc6fb0c99bcb815dc",
+          "changed_cells": 595,
+          "label": "strata-taper",
+          "native_slice_calls": 0,
+          "tool": "Taper Line",
+          "visible_samples": 976
+        },
+        {
+          "after_sha256": "8dfad56af460a07e5fd92adc2606fe8155e782c66f882184fcc9c933e1a15200",
+          "applied": 382,
+          "before_sha256": "abe4f2e1c64f63533d44efc8edfb28a33358cc6dd460179fa29f2cc71f43163f",
+          "changed_cells": 382,
+          "label": "post-water-lab-taper",
+          "native_slice_calls": 0,
+          "tool": "Taper Line",
+          "visible_samples": 660
+        }
+      ],
+      "independent_original_reducer": "PASS",
+      "process": {
+        "capture_error": null,
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/library-files/cybersand009-engineering-tmp/c-application/godot",
+          "--script",
+          "res://tests/test_mainline_feature_authoring.gd",
+          "--",
+          "--workbench"
+        ],
+        "diagnostic_error": false,
+        "launch_error": null,
+        "log": "authoring-scalar-author.log",
+        "log_sha256": "3b21d8854b67161acb20dac63921f1ba57d36ff706c5ae074b0755b27cacef4e",
+        "natural_completion": true,
+        "observation_errors": [],
+        "peak_observed_tree_rss_bytes": 1677680640,
+        "resource_semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement.",
+        "returncode": 0,
+        "sample_count": 44,
+        "sample_interval_seconds": 1.0,
+        "seconds": 44.222,
+        "status": "passed",
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "qualification": "PASS",
+      "runner_status": "PASS",
+      "script_completed": true,
+      "script_failures": [],
+      "script_receipt": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/authoring-author.json",
+      "script_receipt_sha256": "29e9a40595524b878de53f45bd3c69e647968dd9dfb64de7c09e8f6137f94b39",
+      "source_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+      "source_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc"
+    },
+    {
+      "attempt": "retry-d973a95",
+      "captures": [
+        {
+          "path": "retry-d973a95/authoring-scalar-reopen/authoring-scalar-reopen-artifacts/reopened-taper-after.png",
+          "sha256": "24cddbc43965afc36fa0d249c584f995d6350a58154379f0c76846a19164bc4f"
+        },
+        {
+          "path": "retry-d973a95/authoring-scalar-reopen/authoring-scalar-reopen-artifacts/reopened-taper-before.png",
+          "sha256": "55b07df123cd5e792ea46353a4b6dcf26e59c7a66154c4d4570337dda073ad2d"
+        }
+      ],
+      "case": "authoring-scalar-reopen",
+      "checks": 469,
+      "driver_receipt": "retry-d973a95/authoring-subset-receipt.json",
+      "driver_receipt_sha256": "90eb272d3c0e3e3db3cdd4d317ab1d1ef5e1fd3ff4a2d72f67325f2382959cde",
+      "edits": [
+        {
+          "after_sha256": "f490807a5ea4b51bb859fd6086eee775fc2685aacea0b5fe585018227b033988",
+          "applied": 382,
+          "before_sha256": "8dfad56af460a07e5fd92adc2606fe8155e782c66f882184fcc9c933e1a15200",
+          "changed_cells": 382,
+          "label": "reopened-taper",
+          "native_slice_calls": 0,
+          "tool": "Taper Line",
+          "visible_samples": 646
+        }
+      ],
+      "independent_original_reducer": "PASS",
+      "process": {
+        "capture_error": null,
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/library-files/cybersand009-engineering-tmp/c-application/godot",
+          "--script",
+          "res://tests/test_mainline_feature_authoring.gd",
+          "--",
+          "--workbench"
+        ],
+        "diagnostic_error": false,
+        "launch_error": null,
+        "log": "authoring-scalar-reopen.log",
+        "log_sha256": "e4b21d0aa100792ef5c24ca89581a33c9ef74e61743d8cec67ee06b0a54aaee6",
+        "natural_completion": true,
+        "observation_errors": [],
+        "peak_observed_tree_rss_bytes": 1453027328,
+        "resource_semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement.",
+        "returncode": 0,
+        "sample_count": 19,
+        "sample_interval_seconds": 1.0,
+        "seconds": 18.781,
+        "status": "passed",
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "qualification": "PASS",
+      "runner_status": "PASS",
+      "script_completed": true,
+      "script_failures": [],
+      "script_receipt": "retry-d973a95/authoring-scalar-reopen/authoring-scalar-reopen-artifacts/authoring-reopen.json",
+      "script_receipt_sha256": "9024064f5738959d55f540f788adba979f0e8734fc378858e14590e91291da57",
+      "source_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+      "source_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc"
+    },
+    {
+      "attempt": "retry-d973a95",
+      "captures": [
+        {
+          "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-after.png",
+          "sha256": "5f795489be9cdef5157ae9375a21e11723330c9a30cf0e3caa41af1244a60696"
+        },
+        {
+          "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-before.png",
+          "sha256": "28e863548c712d3be0940ab48f4e4ddcebd6fc4f0ad07b353daeae44147d96a7"
+        },
+        {
+          "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-after.png",
+          "sha256": "d1cf011f31a1178898801d88c129ec02c6bbb15546cef1fe18f3981fd68b3038"
+        },
+        {
+          "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-before.png",
+          "sha256": "d7e7301f35e570aa54e9b90525b30e0a833a39bfa48d1e5b039b2661a4a9803e"
+        },
+        {
+          "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/strata-16384-after.png",
+          "sha256": "ab13f39529f79e5259b50ab164b803b09547ee796debf9e0c4e3f89b78b01a53"
+        },
+        {
+          "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/strata-16384-before.png",
+          "sha256": "06fa49b949077747a2bf48d2ef12c41967c54c7220220302c6284cbaa00eb9d6"
+        }
+      ],
+      "case": "authoring-native-burst-author",
+      "checks": null,
+      "driver_receipt": "retry-d973a95/authoring-subset-receipt.json",
+      "driver_receipt_sha256": "90eb272d3c0e3e3db3cdd4d317ab1d1ef5e1fd3ff4a2d72f67325f2382959cde",
+      "independent_original_reducer": "not reached: original process monitor rejected process",
+      "process": {
+        "capture_error": null,
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/library-files/cybersand009-engineering-tmp/c-application/godot",
+          "--script",
+          "res://tests/test_mainline_feature_authoring.gd",
+          "--",
+          "--workbench"
+        ],
+        "diagnostic_error": false,
+        "launch_error": null,
+        "log": "authoring-native-burst-author.log",
+        "log_sha256": "59261ed7cc50b64aa224ff842dc2efb27e2d7c6a6a1e87c75e5e96858e34702a",
+        "natural_completion": false,
+        "observation_errors": [],
+        "peak_observed_tree_rss_bytes": 1680629760,
+        "resource_semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement.",
+        "returncode": -9,
+        "sample_count": 34,
+        "sample_interval_seconds": 1.0,
+        "seconds": 33.719,
+        "status": "failed",
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "qualification": "INCOMPLETE: SIGKILL, no terminal result",
+      "runner_status": "FAIL",
+      "script_completed": false,
+      "script_failures": null,
+      "script_receipt": null,
+      "source_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+      "source_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc"
+    },
+    {
+      "attempt": "native-retry-d973a95",
+      "captures": [
+        {
+          "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-after.png",
+          "sha256": "91751d5be8f08dc1f65774e81bf45993937c9eb192a52da82ecf43a4e085b961"
+        },
+        {
+          "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-before.png",
+          "sha256": "6115bcd27b4144d762c36d8b85fdd197c0009616bc549aa9815e01992240cf0d"
+        },
+        {
+          "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-after.png",
+          "sha256": "0353d96e948b0d66dd1a9b6368aa4de8470670a6941e80d831f917d2646c4d6a"
+        },
+        {
+          "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-before.png",
+          "sha256": "2b1d505d571a8d7515cf7dbc6eb91de2d45e0dcc8e71baecca8a1f9f70441ff6"
+        }
+      ],
+      "case": "authoring-native-burst-author",
+      "checks": null,
+      "driver_receipt": "native-retry-d973a95/authoring-subset-receipt.json",
+      "driver_receipt_sha256": "1c545276827bcdce8cb1952ce8b4f06ac215a645ae1135aaede9bd58b740b9bb",
+      "independent_original_reducer": "not reached: original process monitor rejected process",
+      "process": {
+        "capture_error": null,
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/library-files/cybersand009-engineering-tmp/c-application/godot",
+          "--script",
+          "res://tests/test_mainline_feature_authoring.gd",
+          "--",
+          "--workbench"
+        ],
+        "diagnostic_error": false,
+        "launch_error": null,
+        "log": "authoring-native-burst-author.log",
+        "log_sha256": "59261ed7cc50b64aa224ff842dc2efb27e2d7c6a6a1e87c75e5e96858e34702a",
+        "natural_completion": false,
+        "observation_errors": [],
+        "peak_observed_tree_rss_bytes": 1677234176,
+        "resource_semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement.",
+        "returncode": -9,
+        "sample_count": 35,
+        "sample_interval_seconds": 1.0,
+        "seconds": 35.019,
+        "status": "failed",
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "qualification": "INCOMPLETE: SIGKILL, no terminal result",
+      "runner_status": "FAIL",
+      "script_completed": false,
+      "script_failures": null,
+      "script_receipt": null,
+      "source_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+      "source_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc"
+    },
+    {
+      "attempt": "strata-controls-d973a95",
+      "captures": [
+        {
+          "path": "strata-controls-d973a95/strata-scalar-interaction/strata-scalar-interaction-artifacts/scenes-controls.png",
+          "sha256": "4fb7edc3617c57b000f3041044949477053b59459134d98c7bc4132b01e78ada"
+        }
+      ],
+      "case": "strata-scalar-interaction",
+      "checks": null,
+      "driver_receipt": "strata-controls-d973a95/strata-subset-receipt.json",
+      "driver_receipt_sha256": "333722a310fd99a67b79607d386395b51bbec02d10461a823b2942de6bd98e5f",
+      "independent_original_reducer": "not reached: original process monitor rejected process",
+      "observed_scope": "Ordinary Strata controls opened marker and scenes-controls capture; final gallery/native-district confirmation and full reducer unqualified",
+      "process": {
+        "capture_error": null,
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--rendering-method",
+          "gl_compatibility",
+          "--audio-driver",
+          "Dummy",
+          "--display-driver",
+          "x11",
+          "--path",
+          "/workspace/library-files/cybersand009-engineering-tmp/c-application/godot",
+          "--script",
+          "res://tests/test_mainline_feature_strata_controls.gd"
+        ],
+        "diagnostic_error": false,
+        "launch_error": null,
+        "log": "strata-scalar-interaction.log",
+        "log_sha256": "1e87083aab030dfbb77c2515ae6e9857db5db371399a183d47900829c0186131",
+        "natural_completion": false,
+        "observation_errors": [],
+        "peak_observed_tree_rss_bytes": 1391403008,
+        "resource_semantics": "Last observed per-process user+kernel CPU counters; sampled simultaneous RSS/working-set sum. Short-lived descendants and exit tails may be missed; shared pages may be counted more than once. OS per-process peak counters are separate. No GPU-memory or presented-FPS measurement.",
+        "returncode": -9,
+        "sample_count": 30,
+        "sample_interval_seconds": 1.0,
+        "seconds": 29.975,
+        "status": "failed",
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "qualification": "INCOMPLETE: SIGKILL, no terminal result",
+      "runner_status": "FAIL",
+      "script_completed": false,
+      "script_failures": null,
+      "script_receipt": null,
+      "source_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+      "source_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc"
+    }
+  ],
+  "disposition": "Draft/HOLD; bounded scalar authoring and save/reopen functionally verified; native-burst and full ordinary STRATA controls incomplete",
+  "donors": [
+    {
+      "commit": "7fe1c1c20c7dab08f81397cd5e6d6b8ba43091f9",
+      "programme": "Native creative authoring #949",
+      "tree": "6512d96a1c4a3531d3970180354e9a2814b3b0f7"
+    },
+    {
+      "commit": "3af38ea9635445c4e415fef8acd688859fd26649",
+      "programme": "STRATA #946",
+      "tree": "99d78829d6c91adba35be065eab51c9be93482dc"
+    },
+    {
+      "commit": "ce884a652ffb65012570c510a08baf21f68228d0",
+      "programme": "Existing five-feature consolidation #970",
+      "tree": "3d502e6496ee9dc1f5806f811e389f716e080c02"
+    }
+  ],
+  "evidence_base": "/dev/shm/cybersand009/evidence/creative-strata",
+  "integration_defect": {
+    "cause": "008 added a protected CYBER_RGBA_CACHE_WRITE raw transport output. The older STRATA private opacity adapter required exactly one COLOR = colour; output, so it rejected the two-output shader.",
+    "fix_scope": "Private presentation adapter recognizes exact old and cache-writer layouts and changes only the terminal display output. Global palette writer retained unchanged; unknown layouts refuse.",
+    "fixed_by": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+    "focused_checks": 15,
+    "focused_failures": [],
+    "focused_log": "../strata-seam/source-controls.log",
+    "focused_log_sha256": "6ab323a21fc4a724c5d71619975246a101f886e540d64186a860c5bcd3040d3a",
+    "focused_scope": "Exact old/new adapter and negative structural controls; separate ordinary graphical proof remains required.",
+    "focused_test": "godot/tests/test_strata_play_opacity_seam.gd",
+    "message": "Strata refused \u00b7 The borrowed play drawable could not be prepared; the active scene is unchanged.",
+    "original_result": "Both original author cases failed at the seeded STRATA install predicate after 104 checks, before any STRATA authoring."
+  },
+  "manifest": "creative-strata-evidence-manifest.json",
+  "resource_observation": {
+    "before_after_memory_events": null,
+    "cause": "Unproven; no OOM attribution",
+    "observations": {
+      "/proc/self/cgroup": "0::/\n",
+      "/proc/self/limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             39792                39792                processes \nMax open files            16384                16384                files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         unlimited            unlimited            bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       39792                39792                signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+      "/sys/fs/cgroup/memory.events": null,
+      "/sys/fs/cgroup/memory.max": null
+    },
+    "scope": "Post-run supervisor observations only; no before/after cgroup event sample was available for the killed children"
+  },
+  "retained_limitations": [
+    "Two externally killed native-burst author attempts remain incomplete; no third identical retry was performed.",
+    "Native-burst reopen was not run because its required writer did not complete.",
+    "Ordinary STRATA full controls case was killed before its footer and independent reducer; the controls-opened marker is not full acceptance.",
+    "No before/after cgroup memory.events evidence was available; SIGKILL cause is unproven.",
+    "Scalar persistence proves supported authored start, four plane hashes and native liquid policy/radius; physical continuation, session construction tuning and Undo history are not serialized.",
+    "The 17-environment catalogue and native recipe generation are covered by separate Specialist A evidence, not inferred from these partial graphical runs.",
+    "No scientific tolerance, original predicate, solver behavior or default authoring arm was weakened or promoted."
+  ],
+  "review": {
+    "capture_merge": "008 bounded read-only capture remains after the explicit native-slice branch; it does not shadow or promote native editing. All identity/cancellation and policy checks precede both paths.",
+    "complete_native_burst_graphical_admission": false,
+    "default_dispatch": "Scalar editing remains default. Explicit CYBERSAND_PAINT_NATIVE_SLICES=1 selects the #949 native ABI; native burst additionally requires CYBERSAND_PAINT_NATIVE_BURST=1.",
+    "native_burst_bounds": {
+      "fences_rechecked_between_steps": true,
+      "maximum_steps": 4,
+      "soft_budget_usec": 6000
+    },
+    "ordinary_entry_points": [
+      "Paint & save -> tool picker -> Taper Line",
+      "Tools & settings -> Strata Theatre -> Scenes / Native districts"
+    ],
+    "ownership_fences": [
+      "epoch",
+      "native generation",
+      "authoring generation",
+      "tick",
+      "revision",
+      "settings revision",
+      "paused state",
+      "source/material/rectangle/body protection"
+    ],
+    "shape_limits": {
+      "command_cells": 262144,
+      "exact_preview_cells": 16384,
+      "slice_cells": 4096
+    },
+    "taper": "Controller and exact preview call the same Shapes.line function; original drag direction selects full-radius start and one-cell tip. Bounded oversized previews are identified as bounds. Controller, shape generator and overlay are byte-identical to #970."
+  },
+  "runtime": {
+    "build_equivalence_receipt": "docs/operations/cumulative-feature-reconciliation-009/m5-eof-normalization.json",
+    "build_runtime_receipt": "docs/operations/cumulative-feature-reconciliation-009/m5-build-runtime-receipt.json",
+    "equivalence_scope": "Nine EOF-only blank-line removals between original M5 runtime inputs and published M5; all 36 preprocessed compilation units identical. The STRATA repair changes GDScript only. Trees are not represented as identical.",
+    "godot_version": "4.7.2.stable.official.ed1daf0bf",
+    "native_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+    "production_or_pinned_toolchain_qualification": false,
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+  },
+  "scalar_primary_launch": {
+    "arguments": [
+      "--workbench"
+    ],
+    "construction_options": {
+      "pressure_bulk_ballistic_pour": 8,
+      "pressure_bulk_inertia": true,
+      "pressure_bulk_transport": true,
+      "pressure_gas_atmosphere_cells": 16384,
+      "pressure_gas_atmosphere_recheck": 0,
+      "pressure_gas_cadence": 1,
+      "pressure_gas_compartment_capacity": 1024,
+      "workbench_ballistic": true,
+      "workbench_face_budget": 48,
+      "workbench_face_min_height": 6,
+      "workbench_face_period": 3,
+      "workbench_face_release": false,
+      "workbench_face_speed": 192,
+      "workbench_fine_cores": false,
+      "workbench_inertial_signed": false
+    },
+    "water_assignment": {
+      "applied_family": "pressure_flow_v1",
+      "applied_variant": "cached_dormant",
+      "material": 3,
+      "name": "water",
+      "requested_family": "pressure_flow_v1"
+    }
+  },
+  "scalar_reopen": {
+    "before_continuation_tick": 0,
+    "continued_edit": true,
+    "continued_native_tick": 3,
+    "exact_four_plane_hashes": {
+      "background": "d2b270d1855402eafe52638a45573b12ecd2f2cf3067396f4c5ced9b666ecdde",
+      "effects": "849294fd08dfd8a4300aa29d9d7251476f418b0afacbedcc6382e143c2dfa133",
+      "play": "c45ab5966efb55ef1a09824027ad6cade0cad1e3153d40a09ec32509d87176c6",
+      "scripted": "13e6214d2025365173aa1f4f92ee352fe0da9bdd9761faa471e5ad4389acf39c"
+    },
+    "fresh_process": true,
+    "persistence_scope": "supported authored start and native liquid policy/radius; session construction tuning, physical continuation and Undo stack are not serialized",
+    "session_construction_settings_persisted": false,
+    "water_policy_hash": "d3ccb7293f58faf09778297c4bae7d2f2203bb802c1ac633b687c011e7445b89"
+  },
+  "scalar_save": {
+    "arm": "scalar",
+    "hashes": {
+      "background": "d2b270d1855402eafe52638a45573b12ecd2f2cf3067396f4c5ced9b666ecdde",
+      "effects": "849294fd08dfd8a4300aa29d9d7251476f418b0afacbedcc6382e143c2dfa133",
+      "play": "c45ab5966efb55ef1a09824027ad6cade0cad1e3153d40a09ec32509d87176c6",
+      "scripted": "13e6214d2025365173aa1f4f92ee352fe0da9bdd9761faa471e5ad4389acf39c"
+    },
+    "process_id": 31,
+    "save_sha256": "0f436fba38b7c587391cf24b47e451575371a8bae9025f147481ffd7ebf584fb",
+    "schema": "mainline-feature-authoring-save-v1",
+    "source_revision": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+    "water_policy": {
+      "envelope": [
+        1279479895,
+        1,
+        1,
+        -1385079340,
+        1547554935,
+        611172007,
+        603684110,
+        1702614382,
+        -971379773,
+        164497153,
+        393880957,
+        -916984583,
+        236535308,
+        -1469995742,
+        -1872556933,
+        -874594444,
+        -256120878,
+        1089473224,
+        -744476782,
+        16,
+        3,
+        3,
+        1,
+        8,
+        2,
+        0,
+        12,
+        2,
+        0,
+        16,
+        2,
+        0,
+        20,
+        2,
+        0,
+        21,
+        2,
+        0,
+        24,
+        2,
+        0,
+        30,
+        2,
+        0,
+        32,
+        2,
+        0,
+        33,
+        2,
+        0,
+        36,
+        2,
+        0,
+        135,
+        2,
+        0,
+        142,
+        2,
+        0,
+        144,
+        2,
+        0,
+        149,
+        2,
+        0,
+        161,
+        2,
+        0,
+        0,
+        0
+      ],
+      "normalize": false,
+      "policy_hash": "d3ccb7293f58faf09778297c4bae7d2f2203bb802c1ac633b687c011e7445b89",
+      "rule_radius": 2
+    }
+  },
+  "schema": "cybersand.cumulative-feature-reconciliation-009.creative-strata-preservation.v1",
+  "source": {
+    "different": [],
+    "fixed_application_files_checked": 1927,
+    "initial_failed_source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+    "initial_failed_source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+    "ledger": "retry-d973a95/source-custody.json",
+    "ledger_sha256": "6d019d7b52ee71bd4964c77804a3242d4b25a9668551050776c0f6cd54e926a6",
+    "missing": [],
+    "published_m5_base_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+    "published_m5_base_tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9",
+    "tested_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+    "tested_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc",
+    "untracked_executable_inputs": []
+  },
+  "source_comparisons": [
+    {
+      "donor_sha256": "96e7446d50dc40353ec6d028a5f29f9bfa7e7fc95f64ce9331de642e8323469d",
+      "equal_to_970": false,
+      "path": "godot/scripts/workbench_paint_editor_executor.gd",
+      "tested_sha256": "f300d111b4862005b042b7c8ab41f348fdc34ab3975b39986c89a438feed36dd"
+    },
+    {
+      "donor_sha256": "54a20c8cf82ac38e3afcf794162d6a8651d8fc7d136a0ce9d726145df44b7702",
+      "equal_to_970": true,
+      "path": "godot/scripts/workbench_paint_editor_shapes.gd",
+      "tested_sha256": "54a20c8cf82ac38e3afcf794162d6a8651d8fc7d136a0ce9d726145df44b7702"
+    },
+    {
+      "donor_sha256": "a4aa1dd3d0f355ec5b4a42f255133b8e12019081ffe050e9773e5ee5188bedd0",
+      "equal_to_970": true,
+      "path": "godot/scripts/workbench_paint_editor_controller.gd",
+      "tested_sha256": "a4aa1dd3d0f355ec5b4a42f255133b8e12019081ffe050e9773e5ee5188bedd0"
+    },
+    {
+      "donor_sha256": "615a9178fec8db9029fb0a780a61e7e21d9469ba1d3a44ac75b55893d41e63ac",
+      "equal_to_970": true,
+      "path": "godot/scripts/workbench_paint_editor_overlay.gd",
+      "tested_sha256": "615a9178fec8db9029fb0a780a61e7e21d9469ba1d3a44ac75b55893d41e63ac"
+    },
+    {
+      "donor_sha256": "0ea4fda6907b02f8ace104dd207f27279da8597dd279a9247df26d0127537cbf",
+      "equal_to_970": false,
+      "path": "godot/scripts/depth/workbench_strata_presentation.gd",
+      "tested_sha256": "3f5db05e69c30aff86a48c6801fec36ec53fec61d8c5795a3565e8677c7ddf7b"
+    },
+    {
+      "donor_sha256": "d942835f15bccfb1c118ae603019e25188935e2bb8574123fdd3c6be063ba7c1",
+      "equal_to_970": true,
+      "path": "godot/tests/test_mainline_feature_authoring.gd",
+      "tested_sha256": "d942835f15bccfb1c118ae603019e25188935e2bb8574123fdd3c6be063ba7c1"
+    },
+    {
+      "donor_sha256": "af0911232e786f239ef8d86def78afc1505f96faf838b286207695e25de0fef7",
+      "equal_to_970": true,
+      "path": "godot/tests/test_mainline_feature_strata_controls.gd",
+      "tested_sha256": "af0911232e786f239ef8d86def78afc1505f96faf838b286207695e25de0fef7"
+    },
+    {
+      "donor_sha256": "1fe4bb241286042f8fadf28466c83e0ad3ec4aaeb5f1b4df1fba494fbf2d4a64",
+      "equal_to_970": true,
+      "path": "tools/mainline_feature/run_interactions.py",
+      "tested_sha256": "1fe4bb241286042f8fadf28466c83e0ad3ec4aaeb5f1b4df1fba494fbf2d4a64"
+    }
+  ]
+}

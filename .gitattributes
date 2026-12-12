@@ -26,9 +26,15 @@
 *.import text eol=lf
 *.cfg text eol=lf
 *.json text eol=lf
+# Native candidate manifests hash these extensionless/text build inputs exactly.
+tools/requirements-build.txt text eol=lf
+tools/toolchains/g++ text eol=lf
+# The recovered original owner canvas is byte-authenticated on every host.
+godot/fixtures/water_fidelity/*.txt text eol=lf
 # Retained raw campaign reports preserve their original target-host bytes.
 docs/audits/play-auto002-2026-10-28/windows-campaign.json -text whitespace=cr-at-eol
 docs/audits/play-auto002-2026-10-28/linux-campaign.json -text
+docs/audits/mainline-feature-mergedown-001/hosted-cf85-failure/* -text whitespace=cr-at-eol
 docs/audits/2026-11-24-pubpres-playability-final/final03-evaluator-manifest.json -text whitespace=cr-at-eol
 tools/swarm45/fixtures/ui_process_q5/* -text whitespace=cr-at-eol
 *.md text eol=lf
@@ -48,5 +54,7 @@ godot/addons/godot-rapier2d/bin/*.framework/libgodot_rapier.* filter=lfs diff=lf
 tools/pubpres_final/*.ps1 text eol=lf
 # The recovery driver includes its shipped PowerShell bytes in source custody.
 tools/pubpres_recovery_windows/*.ps1 text eol=lf
+# Immutable original licence captures are hashed before base64 decoding.
+tools/admission_003/performance_purge_007/dependency-capture/*.base64 -text
 godot/tools/gentek_reciprocal filter=lfs diff=lfs merge=lfs -text
 godot/tools/gentek_reciprocal.exe filter=lfs diff=lfs merge=lfs -text

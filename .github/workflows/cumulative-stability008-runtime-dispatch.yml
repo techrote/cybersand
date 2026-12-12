@@ -1,0 +1,111 @@
+name: Mission 008 original runtime qualification request
+on:
+  push:
+    branches: [integration/cumulative-stability-and-merge-closure-008]
+    paths:
+      - 'tools/admission_003/stability008/runtime-request.json'
+      - 'godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'
+      - 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+      - 'godot/addons/cybersand_native/runtime-provenance.linux.json'
+      - 'godot/addons/cybersand_native/runtime-provenance.json'
+      - 'godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+      - 'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll'
+      - 'godot/addons/godot-rapier2d/runtime-provenance.linux.json'
+      - 'godot/addons/godot-rapier2d/runtime-provenance.windows.json'
+permissions:
+  contents: read
+concurrency:
+  group: stability008-original-runtime-request-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  request-original-qualification:
+    outputs:
+      mode: ${{ steps.dispatch.outputs.mode }}
+      source: ${{ steps.dispatch.outputs.source }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Preserve exact source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 3
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - name: Exercise source leases, original modes and uncertain-write refusal
+        timeout-minutes: 2
+        run: python -B -m unittest discover -s tools/admission_003/stability008 -p test_dispatch_runtime.py
+      - name: Request the unchanged original workflow once
+        id: dispatch
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -B tools/admission_003/stability008/dispatch_runtime.py
+          --expected-source "${{ github.sha }}"
+          --output build/stability008-original-runtime-request
+      - name: Retain source lease, request and exact run readback
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stability008-original-runtime-request-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/stability008-original-runtime-request/
+          if-no-files-found: error
+          retention-days: 90
+
+  publish-qualified-runtimes:
+    needs: request-original-qualification
+    if: ${{ needs.request-original-qualification.outputs.mode == 'selected' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Preserve exact source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - name: Exercise source and original qualification refusals
+        timeout-minutes: 2
+        run: python -B -m unittest discover -s tools/admission_003/stability008 -p test_publish_runtime.py
+      - name: Publish only after unchanged original selected qualification succeeds
+        timeout-minutes: 70
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python -B tools/admission_003/stability008/publish_runtime.py
+          --expected-source "${{ github.sha }}"
+          --output build/stability008-runtime-publication
+      - name: Retain original archives, prepared manifests and every publication outcome
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stability008-runtime-publication-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/stability008-runtime-publication/
+          if-no-files-found: error
+          retention-days: 90

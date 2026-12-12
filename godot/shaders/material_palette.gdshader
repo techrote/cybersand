@@ -1,5 +1,36 @@
 shader_type canvas_item;
+#ifdef CYBER_RGBA_CACHE_WRITE
+render_mode unshaded, blend_disabled;
+#else
 render_mode unshaded;
+#endif
+
+
+// Reuse distinct world samples, preserving final screen mapping and effects.
+uniform sampler2D palette_cache_texture : filter_nearest, repeat_disable;
+uniform bool palette_cache_enabled = false;
+// Two opaque HDR texels retain raw RGB and alpha with the shared program.
+uniform bool palette_cache_write_enabled = false;
+// Explicit 007 alternative: an owned blend-disabled writer stores straight RGBA.
+uniform bool palette_cache_rgba_payload = false;
+uniform vec2 palette_cache_origin_px = vec2(0.0);
+uniform vec2 palette_cache_size_px = vec2(1.0);
+uniform float palette_cache_samples_per_cell = 2.0;
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+// Side materials bind their own publication to TEXTURE/current/previous and
+// retain the original current publication in palette_cache_texture.
+uniform bool palette_side_write_enabled = false;
+uniform bool palette_side_read_enabled = false;
+uniform bool palette_side_previous_pass = false;
+uniform bool palette_side_prune_enabled = false;
+uniform sampler2D palette_side_current_texture : filter_nearest, repeat_disable;
+uniform sampler2D palette_side_previous_texture : filter_nearest, repeat_disable;
+uniform bool palette_side_raster = false;
+uniform vec2 palette_side_raster_size_px = vec2(1.0);
+uniform vec2 palette_side_logical_size_px = vec2(1.0);
+uniform vec2 palette_side_storage_size_px = vec2(2.0, 1.0);
+
+#endif
 
 // Rendering has its own view of the world. Panning changes only these uniforms;
 // it does not move or copy the cellular backing store.
@@ -36,6 +67,11 @@ uniform vec4 rigid_body_colour : source_color = vec4(0.95, 0.12, 0.16, 1.0);
 uniform bool ambient_sources_absent = false;
 uniform bool ambient_bounds_valid = false;
 uniform vec4 ambient_source_bounds = vec4(0.0);
+// A separate certificate over immutable current R8/RG8 bytes. It certifies
+// only growth, sparks, embers, leaks and fumes, never live emission or vapour.
+uniform bool particle_sources_absent = false;
+uniform bool particle_bounds_valid = false;
+uniform vec4 particle_source_bounds = vec4(0.0);
 uniform sampler2D current_world_texture : filter_nearest, repeat_disable;
 uniform sampler2D previous_world_texture : filter_nearest, repeat_disable;
 uniform sampler2D material_lut : source_color, filter_nearest, repeat_disable;
@@ -62,7 +98,8 @@ uniform vec2 vapour_trail_origin_px = vec2(0.0);
 // cells. Zero retains the original view-sized convention for isolated users.
 uniform vec2 vapour_trail_size_px = vec2(0.0);
 uniform float vapour_trail_strength = 0.0;
-// Last valid material ID; mirrors CyberMaterialAppearanceLut.MATERIAL_COUNT - 1.
+// Upper bound of the original building catalogue. Renaissance materials use
+// their own bounded finishes and must not enter building extent/relief probes.
 const int LAST_MATERIAL_ID = 131;
 
 float presentation_time() {
@@ -115,6 +152,7 @@ float fbm3(vec2 p) {
 	return value_noise(p) * 0.55
 		+ value_noise(p * 2.03 + vec2(17.1, 3.7)) * 0.30
 		+ value_noise(p * 4.11 + vec2(5.3, 29.9)) * 0.15;
+
 }
 
 // Black-body style ramp for presentation heat 0..1 (ember red to white).
@@ -170,14 +208,26 @@ vec2 corrosion_field(vec2 pixel, float up_bias) {
 	return vec2(coverage, deep);
 }
 
+vec2 reference_current_cell(vec2 world_uv) {
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+	if (palette_side_write_enabled) return textureLod(palette_cache_texture, world_uv, 0.0).rg;
+#endif
+	return textureLod(current_world_texture, world_uv, 0.0).rg;
+}
+
+int reference_current_material_id(vec2 pixel) {
+	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
+	return int(floor(reference_current_cell((clamped_pixel + vec2(0.5)) / world_size_px).r * 255.0 + 0.5));
+}
+
 int sampled_material_id(vec2 pixel, bool previous_snapshot) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
 	vec2 world_uv = (clamped_pixel + vec2(0.5)) / world_size_px;
 	// Relief reads the same snapshot as the material being shaded, so the old
 	// side of a crossfade keeps its own neighbourhood. Same four reads.
 	float stored = previous_snapshot
-		? texture(previous_world_texture, world_uv).r
-		: texture(current_world_texture, world_uv).r;
+		? textureLod(previous_world_texture, world_uv, 0.0).r
+		: textureLod(current_world_texture, world_uv, 0.0).r;
 	return int(floor(stored * 255.0 + 0.5));
 }
 
@@ -306,7 +356,11 @@ vec4 apply_volume_and_contact(
 ) {
 	float t = presentation_time();
 	int above_id = neighbours.x;
-	float flick = step(0.55, value_noise(pixel * 0.8 + vec2(t * 7.0, -t * 5.0)));
+	// Only molten material and Fire consume this noise.
+	float flick = 0.0;
+	if (material_id == 6 || material_id == 8 || material_id == 36) {
+		flick = step(0.55, value_noise(pixel * 0.8 + vec2(t * 7.0, -t * 5.0)));
+	}
 
 	if (is_liquid_surface(material_id)) {
 		float depth = float(above_id == material_id)
@@ -354,17 +408,19 @@ vec4 apply_volume_and_contact(
 	}
 
 	// Contact reactions between neighbouring materials.
-	bool touches_water = is_water_like(neighbours.x) || is_water_like(neighbours.y)
-		|| is_water_like(neighbours.z) || is_water_like(neighbours.w);
-	bool touches_hot = neighbours.x == 8 || neighbours.y == 8 || neighbours.z == 8
-		|| neighbours.w == 8 || neighbours.x == 36 || neighbours.y == 36
-		|| neighbours.z == 36 || neighbours.w == 36 || neighbours.y == 6;
-	if ((material_id == 8 || material_id == 36) && touches_water) {
-		colour.rgb = mix(colour.rgb, vec3(1.0, 0.97, 0.88), flick * 0.75);
+	if (material_id == 8 || material_id == 36) {
+		bool touches_water = is_water_like(neighbours.x) || is_water_like(neighbours.y)
+			|| is_water_like(neighbours.z) || is_water_like(neighbours.w);
+		if (touches_water) colour.rgb = mix(colour.rgb, vec3(1.0, 0.97, 0.88), flick * 0.75);
 	}
-	if (is_water_like(material_id) && touches_hot) {
-		float boil = step(0.5, value_noise(pixel * 1.3 + vec2(0.0, t * 9.0)));
-		colour.rgb = mix(colour.rgb, vec3(0.92, 0.97, 1.0), boil * 0.7);
+	if (is_water_like(material_id)) {
+		bool touches_hot = neighbours.x == 8 || neighbours.y == 8 || neighbours.z == 8
+			|| neighbours.w == 8 || neighbours.x == 36 || neighbours.y == 36
+			|| neighbours.z == 36 || neighbours.w == 36 || neighbours.y == 6;
+		if (touches_hot) {
+			float boil = step(0.5, value_noise(pixel * 1.3 + vec2(0.0, t * 9.0)));
+			colour.rgb = mix(colour.rgb, vec3(0.92, 0.97, 1.0), boil * 0.7);
+		}
 	}
 	if (material_id == 12 || material_id == 32) {
 		bool etching = is_relief_solid(neighbours.x) || is_relief_solid(neighbours.y)
@@ -512,8 +568,75 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	float cylinder = 1.0 - pow(abs(g.across_u * 2.0 - 1.0), 2.0);
 	bool exposed = g.edge < 0.5;
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+	// One search expansion with the exact selected branch's arguments.
+	bool needs_building_cell = true;
+	vec2 building_cell_pixel = pixel;
+	float building_cell_size = 1.0;
+	float building_cell_seed = 0.0;
+	switch (id) {
+		case 90:
+			building_cell_pixel = pixel * vec2(1.0, 1.6);
+			building_cell_size = 3.4;
+			building_cell_seed = 17.0;
+			break;
+		case 101:
+			building_cell_pixel = pixel;
+			building_cell_size = 6.0;
+			building_cell_seed = 29.0;
+			break;
+		case 106:
+			building_cell_pixel = pixel;
+			building_cell_size = 4.0;
+			building_cell_seed = 37.0;
+			break;
+		case 108:
+			building_cell_pixel = pixel;
+			building_cell_size = 5.0;
+			building_cell_seed = 43.0;
+			break;
+		case 111:
+			building_cell_pixel = pixel;
+			building_cell_size = 2.6;
+			building_cell_seed = 61.0;
+			break;
+		case 112:
+			building_cell_pixel = pixel;
+			building_cell_size = 3.2;
+			building_cell_seed = 71.0;
+			break;
+		case 113:
+			building_cell_pixel = pixel;
+			building_cell_size = 5.5;
+			building_cell_seed = 83.0;
+			break;
+		case 122:
+			building_cell_pixel = pixel * vec2(0.6, 1.2);
+			building_cell_size = 3.5;
+			building_cell_seed = 97.0;
+			break;
+		case 126:
+			building_cell_pixel = pixel;
+			building_cell_size = 4.0;
+			building_cell_seed = 113.0;
+			break;
+		default: needs_building_cell = false; break;
+	}
+	vec3 shared_building_cell = vec3(0.0);
+	if (needs_building_cell) {
+		shared_building_cell = cell_field(building_cell_pixel, building_cell_size, building_cell_seed);
+	}
+
+#endif
 	// ---- woods, fibres and combustible polymers (81-97) ----
-	if (id == 81) { // pine planks: pale boards, tight flowing grain, resin knots
+	#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact integer buckets bound this existing id switch only.
+	switch (id / 8) {
+		case 10: {
+#endif
+	switch (id) {
+		case 81:
+		{ // pine planks: pale boards, tight flowing grain, resin knots
 		vec3 b = board_layout(g, 4.0, 15.0, 3.0);
 		vec2 knot = wood_knot(along, across, 13.0, 0.35, 5.0);
 		float grain = wood_grain(along, across + knot.y, cheap_hash(vec2(b.x, 2.0)), 1.6, 1.4);
@@ -521,9 +644,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb = mix(colour.rgb, vec3(0.42, 0.24, 0.10), knot.x * 0.85);
 		colour.rgb *= 1.0 - b.y * 0.40 - b.z * 0.32;
 		burn_finish = true;
-	} else
-
-	if (id == 82) { // birch: papery white bark, black lenticel dashes, peeling curls
+	
+			break;
+		}
+		case 82:
+		{ // birch: papery white bark, black lenticel dashes, peeling curls
 		float lenticel = step(0.78, value_noise(vec2(along * 0.9, across / 3.5)))
 			* step(0.45, value_noise(vec2(along / 5.0, across / 6.0)));
 		float scar = 1.0 - smoothstep(0.0, 0.09, abs(value_noise(vec2(along / 9.0, across / 2.0)) - 0.5));
@@ -532,9 +657,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb = mix(colour.rgb, vec3(0.08, 0.07, 0.07), max(lenticel * 0.85, scar * step(0.62, value_noise(pixel / 7.0)) * 0.8));
 		colour.rgb = mix(colour.rgb, vec3(0.84, 0.66, 0.50), curl * 0.45);
 		burn_finish = true;
-	} else
-
-	if (id == 83) { // rough oak bark: deep furrows along the trunk, broken plates, lichen
+	
+			break;
+		}
+		case 83:
+		{ // rough oak bark: deep furrows along the trunk, broken plates, lichen
 		float furrow_coord = across / 2.2 + (value_noise(vec2(along / 10.0, across / 3.0)) - 0.5) * 1.8;
 		float furrow = 1.0 - smoothstep(0.0, 0.22, abs(fract(furrow_coord) - 0.5) - 0.25);
 		float plate_break = step(0.80, value_noise(vec2(along / 2.0, floor(furrow_coord) * 3.1)));
@@ -544,9 +671,12 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float lichen = step(0.84, value_noise(pixel / 3.0 + vec2(41.0))) * (1.0 - furrow);
 		colour.rgb = mix(colour.rgb, vec3(0.50, 0.58, 0.40), lichen * 0.55);
 		burn_finish = true;
-	} else
-
-	if (id == 84 || id == 85) { // walnut / mahogany panels: figured grain, satin lustre
+	
+			break;
+		}
+		case 84:
+		case 85:
+		{ // walnut / mahogany panels: figured grain, satin lustre
 		vec3 b = board_layout(g, id == 84 ? 6.0 : 5.0, 23.0, float(id));
 		float seed = cheap_hash(vec2(b.x, float(id)));
 		float grain = wood_grain(along, across, seed, id == 84 ? 2.6 : 1.9, id == 84 ? 2.6 : 1.0);
@@ -558,9 +688,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb += vec3(0.10, 0.07, 0.05) * lustre;
 		colour.rgb *= 1.0 - b.y * 0.42 - b.z * 0.40;
 		burn_finish = true;
-	} else
-
-	if (id == 86) { // bamboo: rounded culms with nodes, fibres and tint per culm
+	
+			break;
+		}
+		case 86:
+		{ // bamboo: rounded culms with nodes, fibres and tint per culm
 		float culm = floor(across / 3.0);
 		float u = mod(across, 3.0) / 3.0;
 		float round_shade = 0.60 + (1.0 - pow(abs(u * 2.0 - 1.0), 2.0)) * 0.48;
@@ -573,9 +705,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb *= 1.0 - node * 0.45 + bulge * 0.06;
 		colour.rgb *= 1.0 - (1.0 - step(0.5, mod(across, 3.0))) * 0.35;
 		burn_finish = true;
-	} else
-
-	if (id == 87) { // plywood: cathedral face veneer, ply laminations on exposed edges
+	
+			break;
+		}
+		case 87:
+		{ // plywood: cathedral face veneer, ply laminations on exposed edges
 		float centre = (floor(along / 17.0) + 0.5) * 17.0;
 		float arch = length(vec2((along - centre) * 0.35, across - floor(across / 13.0) * 13.0 + 3.0));
 		float cathedral = smoothstep(0.65, 0.95, fract(arch / 2.1 + value_noise(pixel / 7.0) * 0.6));
@@ -587,9 +721,23 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			colour.rgb = mix(colour.rgb, colour.rgb * (0.70 + ply * 0.35), 0.8);
 		}
 		burn_finish = true;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
 
-	if (id == 88) { // driftwood: silvered, deeply weathered grain, worm holes
+			break;
+		}
+	}
+		break;
+		}
+		case 11: {
+		switch (id) {
+#endif
+		case 88:
+		{ // driftwood: silvered, deeply weathered grain, worm holes
 		float grain = wood_grain(along, across, 0.3, 2.2, 3.2);
 		float streak = smoothstep(0.55, 0.85, value_noise(vec2(along / 9.0, across * 0.9)));
 		colour.rgb *= 0.84 + streak * 0.22 - grain * 0.30;
@@ -597,9 +745,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float hole = step(0.975, cheap_hash(floor(pixel / 2.0) + vec2(31.0)));
 		colour.rgb *= 1.0 - hole * 0.6;
 		burn_finish = true;
-	} else
-
-	if (id == 89) { // cedar shingles: staggered courses, weathered silver to red
+	
+			break;
+		}
+		case 89:
+		{ // cedar shingles: staggered courses, weathered silver to red
 		float course = floor(pixel.y / 4.0);
 		float width = 3.0 + floor(cheap_hash(vec2(floor(pixel.x / 5.0), course)) * 3.0);
 		float shifted = pixel.x + course * 2.3;
@@ -613,28 +763,38 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb *= 1.0 - (1.0 - step(0.9, local_y)) * 0.45;
 		colour.rgb *= 0.92 + triangle_wave(pixel.x * 0.9 + h * 4.0) * 0.10;
 		burn_finish = true;
-	} else
-
-	if (id == 90) { // charred timber (shou sugi ban): alligator crackle with silver sheen
+	
+			break;
+		}
+		case 90:
+		{ // charred timber (shou sugi ban): alligator crackle with silver sheen
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 crack = shared_building_cell;
+#else
 		vec3 crack = cell_field(pixel * vec2(1.0, 1.6), 3.4, 17.0);
+#endif
 		float fissure = 1.0 - smoothstep(0.15, 0.55, crack.y);
 		float sheen = smoothstep(0.55, 0.95, 1.0 - crack.x / 2.4) * (0.5 + crack.z * 0.5);
 		colour.rgb *= 0.80 + sheen * 0.55;
 		colour.rgb += vec3(0.14, 0.14, 0.16) * sheen * step(0.55, crack.z);
 		colour.rgb *= 1.0 - fissure * 0.75;
 		burn_finish = true;
-	} else
-
-	if (id == 91) { // cork: compressed granules and dark pores
+	
+			break;
+		}
+		case 91:
+		{ // cork: compressed granules and dark pores
 		float granule = value_noise(pixel / 1.6);
 		float pore = step(0.86, value_noise(pixel / 1.1 + vec2(23.0)));
 		colour.rgb *= 0.78 + granule * 0.34;
 		colour.rgb = mix(colour.rgb, vec3(0.86, 0.66, 0.44), step(0.80, granule) * 0.35);
 		colour.rgb *= 1.0 - pore * 0.55;
 		burn_finish = true;
-	} else
-
-	if (id == 92) { // wicker: over/under basket weave of rounded strands
+	
+			break;
+		}
+		case 92:
+		{ // wicker: over/under basket weave of rounded strands
 		vec2 tile = floor(pixel / 4.0);
 		vec2 local = mod(pixel, 4.0);
 		bool runs_x = mod(tile.x + tile.y, 2.0) < 0.5;
@@ -644,9 +804,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb *= 0.50 + strand * 0.52 + (1.0 - abs(under * 2.0 - 1.0)) * 0.10;
 		colour.rgb *= 1.0 - (1.0 - step(0.6, runs_x ? local.x : local.y)) * 0.25;
 		burn_finish = true;
-	} else
-
-	if (id == 93) { // cardboard: fibre mottle, fold creases, fluting on exposed edges
+	
+			break;
+		}
+		case 93:
+		{ // cardboard: fibre mottle, fold creases, fluting on exposed edges
 		colour.rgb *= 0.92 + value_noise(pixel / 3.0) * 0.10 + (cheap_hash(pixel) - 0.5) * 0.06;
 		float crease = 1.0 - step(0.6, mod(along, 19.0));
 		colour.rgb *= 1.0 - crease * 0.20;
@@ -654,34 +816,54 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb = mix(colour.rgb, vec3(0.80, 0.68, 0.46), tape * 0.45);
 		if (g.edge < 1.5) colour.rgb *= 0.70 + (1.0 - triangle_wave(along / 2.0)) * 0.45;
 		burn_finish = true;
-	} else
-
-	if (id == 94) { // shoji paper screen: backlit paper in a kumiko lattice
+	
+			break;
+		}
+		case 94:
+		{ // shoji paper screen: backlit paper in a kumiko lattice
 		float bar = max(1.0 - step(0.8, mod(pixel.x, 6.0)), 1.0 - step(0.8, mod(pixel.y, 8.0)));
 		float glow = 0.94 + value_noise(pixel / 5.0) * 0.10 + fbm3(pixel / 2.0) * 0.04;
 		colour.rgb *= glow;
 		colour.rgb = mix(colour.rgb, vec3(0.30, 0.20, 0.12), max(bar, step(g.edge, 0.5)));
 		colour.a = mix(colour.a, 1.0, max(bar, step(g.edge, 0.5)));
 		burn_finish = true;
-	} else
-
-	if (id == 95) { // tar block: wrinkled glossy pitch with a fixed specular band
+	
+			break;
+		}
+		case 95:
+		{ // tar block: wrinkled glossy pitch with a fixed specular band
 		float wrinkle = value_noise(pixel / 2.6) * 0.6 + value_noise(pixel / 1.2) * 0.4;
 		float spec = smoothstep(0.82, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y * 0.4 + wrinkle * 4.0) / 21.0));
 		colour.rgb *= 0.85 + wrinkle * 0.25;
 		colour.rgb += vec3(0.20, 0.21, 0.24) * spec * smoothstep(0.4, 0.7, wrinkle);
 		if (g.top_open) colour.rgb += vec3(0.06);
 		burn_finish = true;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
 
-	if (id == 96) { // acrylic sheet: clear with polished bright edges and inner reflection
+			break;
+		}
+	}
+		break;
+		}
+		case 12: {
+		switch (id) {
+#endif
+		case 96:
+		{ // acrylic sheet: clear with polished bright edges and inner reflection
 		float inner = smoothstep(0.85, 1.0, 1.0 - triangle_wave((pixel.x - pixel.y * 0.8) / 23.0));
 		colour.rgb += vec3(0.22, 0.26, 0.28) * inner;
 		if (g.edge < 0.5) { colour.rgb = colour.rgb * 1.20 + vec3(0.10); colour.a = 0.90; }
 		burn_finish = true;
-	} else
-
-	if (id == 97) { // moss wall: stone courses smothered in fuzzy moss, bright fruiting tips
+	
+			break;
+		}
+		case 97:
+		{ // moss wall: stone courses smothered in fuzzy moss, bright fruiting tips
 		vec2 block = block_courses(pixel, vec2(7.0, 5.0), 9.0);
 		float moss = smoothstep(0.38, 0.62, fbm3(pixel / 3.5) + (g.top_open ? 0.25 : 0.0));
 		vec3 stone = vec3(0.40, 0.40, 0.37) * (0.85 + block.y * 0.25) * (1.0 - block.x * 0.45);
@@ -689,11 +871,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb = mix(stone, moss_colour, moss);
 		colour.rgb = mix(colour.rgb, vec3(0.78, 0.70, 0.30), step(0.97, cheap_hash(pixel)) * moss);
 		burn_finish = true;
-	} else
-
-
-	// ---- stone, earth and masonry (98-112) ----
-	if (id == 98) { // marble: warped grey veins, faint gold veins, polished slabs
+	
+			break;
+		}
+		case 98:
+		{ // marble: warped grey veins, faint gold veins, polished slabs
 		float field = fbm3(pixel / 9.0 + vec2(value_noise(pixel / 17.0) * 3.0, 0.0));
 		float vein = field_contours(field, 2.0, 0.06);
 		float gold = field_contours(fbm3(pixel / 13.0 + vec2(5.0)), 1.5, 0.02);
@@ -704,18 +886,22 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb *= 1.0 - slab * 0.18;
 		colour.rgb += vec3(0.07) * smoothstep(0.9, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y) / 29.0));
 		colour = colour;
-	} else
-
-	if (id == 99) { // chalk: soft powdery blocks, smudges and loose dust on top
+	
+			break;
+		}
+		case 99:
+		{ // chalk: soft powdery blocks, smudges and loose dust on top
 		vec2 block = block_courses(pixel, vec2(9.0, 6.0), 4.0);
 		colour.rgb *= 0.95 + block.y * 0.05 + (value_noise(pixel / 4.0) - 0.5) * 0.08;
 		colour.rgb *= 1.0 - block.x * 0.12;
 		colour.rgb *= 1.0 - step(0.86, value_noise(pixel / 3.0 + vec2(11.0))) * 0.10;
 		if (g.top_open) colour.rgb = colour.rgb * 1.04 + vec3(0.03);
 		colour = colour;
-	} else
-
-	if (id == 100) { // basalt columns: vertical prisms, faceted shading, cross-fractures
+	
+			break;
+		}
+		case 100:
+		{ // basalt columns: vertical prisms, faceted shading, cross-fractures
 		float column = floor(pixel.x / 4.0);
 		float facet = mod(pixel.x, 4.0);
 		float shade = facet < 1.0 ? 1.18 : facet < 2.0 ? 1.0 : facet < 3.0 ? 0.86 : 0.72;
@@ -726,10 +912,16 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb *= 1.0 - max(joint * 0.6, fracture * 0.45);
 		colour.rgb += vec3(0.03) * step(0.9, cheap_hash(pixel));
 		colour = colour;
-	} else
-
-	if (id == 101) { // obsidian: glassy black with conchoidal ripples and sharp glints
+	
+			break;
+		}
+		case 101:
+		{ // obsidian: glassy black with conchoidal ripples and sharp glints
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 shell = shared_building_cell;
+#else
 		vec3 shell = cell_field(pixel, 6.0, 29.0);
+#endif
 		float ripple = field_contours(shell.x / 2.0, 1.0, 0.18);
 		vec3 rainbow = 0.5 + 0.5 * cos(6.2832 * (shell.z + vec3(0.0, 0.33, 0.67)));
 		colour.rgb *= 0.80 + (1.0 - shell.x / 5.0) * 0.40;
@@ -737,9 +929,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb += rainbow * 0.05 * ripple;
 		colour.rgb += vec3(0.85, 0.85, 1.0) * static_glint(pixel, 0.988) * (1.0 - shell.x / 5.0);
 		colour = colour;
-	} else
-
-	if (id == 102) { // adobe: large mud bricks with straw flecks and eroded corners
+	
+			break;
+		}
+		case 102:
+		{ // adobe: large mud bricks with straw flecks and eroded corners
 		vec2 block = block_courses(pixel, vec2(9.0, 5.0), 21.0);
 		float erosion = step(0.65, value_noise(pixel / 2.0)) * block.x;
 		colour.rgb *= 0.88 + block.y * 0.16 + (value_noise(pixel / 3.0) - 0.5) * 0.10;
@@ -748,25 +942,43 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			* step(0.6, cheap_hash(pixel + vec2(9.0)));
 		colour.rgb = mix(colour.rgb, vec3(0.84, 0.70, 0.36), straw * 0.6);
 		colour = colour;
-	} else
-
-	if (id == 103) { // raw clay: smooth damp body with finger-smoothed swirls
+	
+			break;
+		}
+		case 103:
+		{ // raw clay: smooth damp body with finger-smoothed swirls
 		float smear = field_contours(fbm3(pixel / 6.0), 2.5, 0.08);
 		colour.rgb *= 0.90 + value_noise(pixel / 5.0) * 0.12;
 		colour.rgb *= 1.0 - smear * 0.14;
 		colour.rgb += vec3(0.08, 0.06, 0.05) * smoothstep(0.88, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y * 0.5) / 17.0));
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
 
-	if (id == 104) { // firebrick: pale buff refractory bricks, iron spots, glazed face
+			break;
+		}
+	}
+		break;
+		}
+		case 13: {
+		switch (id) {
+#endif
+		case 104:
+		{ // firebrick: pale buff refractory bricks, iron spots, glazed face
 		vec2 block = block_courses(pixel, vec2(8.0, 4.0), 13.0);
 		colour.rgb *= 0.92 + block.y * 0.14;
 		colour.rgb = mix(colour.rgb, vec3(0.88, 0.84, 0.76), block.x * 0.75);
 		colour.rgb = mix(colour.rgb, vec3(0.30, 0.18, 0.10), step(0.94, cheap_hash(pixel + vec2(7.0))) * (1.0 - block.x));
 		colour = colour;
-	} else
-
-	if (id == 105) { // packed snow: compression layers, blue shadow, glitter
+	
+			break;
+		}
+		case 105:
+		{ // packed snow: compression layers, blue shadow, glitter
 		float layer = triangle_wave(pixel.y / 3.0 + value_noise(vec2(pixel.x / 9.0, 0.0)) * 1.5);
 		colour.rgb *= 0.92 + layer * 0.08;
 		colour.rgb = mix(colour.rgb, vec3(0.70, 0.80, 0.95), smoothstep(0.5, 1.0, 1.0 - min(g.down, 3.0) / 3.0) * 0.18);
@@ -774,19 +986,27 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float glitter = static_glint(pixel, 0.965) * step(0.75, cheap_hash(pixel + vec2(floor(t * 1.5))));
 		colour.rgb += vec3(0.45, 0.55, 0.65) * glitter;
 		colour = colour;
-	} else
-
-	if (id == 106) { // rock salt: translucent pink/white halite crystals with inclusions
+	
+			break;
+		}
+		case 106:
+		{ // rock salt: translucent pink/white halite crystals with inclusions
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 crystal = shared_building_cell;
+#else
 		vec3 crystal = cell_field(pixel, 4.0, 37.0);
+#endif
 		float face = 0.82 + crystal.z * 0.26;
 		colour.rgb *= face;
 		colour.rgb = mix(colour.rgb, vec3(0.97, 0.94, 0.92), step(0.7, crystal.z) * 0.35);
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.2, 0.7, crystal.y)) * 0.25;
 		colour.rgb = mix(colour.rgb, vec3(0.38, 0.34, 0.36), step(0.97, cheap_hash(pixel)) * 0.8);
 		colour = colour;
-	} else
-
-	if (id == 107) { // gypsum board: taped joints, screw rows, light paper texture
+	
+			break;
+		}
+		case 107:
+		{ // gypsum board: taped joints, screw rows, light paper texture
 		float joint = 1.0 - step(1.6, mod(pixel.x, 24.0));
 		float screw = step(mod(pixel.x, 24.0), 4.5) * (1.0 - step(0.6, abs(mod(pixel.x, 24.0) - 3.5)))
 			* (1.0 - step(0.6, mod(pixel.y, 8.0)));
@@ -795,17 +1015,25 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb *= 1.0 - screw * 0.30;
 		if (g.edge < 0.5) colour.rgb *= 0.88;
 		colour = colour;
-	} else
-
-	if (id == 108) { // quicklime: chalky grain with crazed surface cracks
+	
+			break;
+		}
+		case 108:
+		{ // quicklime: chalky grain with crazed surface cracks
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 craze = shared_building_cell;
+#else
 		vec3 craze = cell_field(pixel, 5.0, 43.0);
+#endif
 		colour.rgb *= 0.94 + cheap_hash(floor(pixel / 1.0)) * 0.06;
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.0, 0.35, craze.y)) * 0.22;
 		colour.rgb = mix(colour.rgb, vec3(0.94, 0.92, 0.80), smoothstep(0.6, 0.9, value_noise(pixel / 6.0)) * 0.2);
 		colour = colour;
-	} else
-
-	if (id == 109) { // rammed earth: wavering strata of ochre, red and umber with pebbles
+	
+			break;
+		}
+		case 109:
+		{ // rammed earth: wavering strata of ochre, red and umber with pebbles
 		float wave = value_noise(vec2(pixel.x / 13.0, floor(pixel.y / 3.0))) * 1.6;
 		float stratum = floor(pixel.y / 3.0 + wave);
 		float pick = cheap_hash(vec2(stratum, 9.0));
@@ -816,9 +1044,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float lift = 1.0 - step(0.7, mod(pixel.y, 12.0));
 		colour.rgb *= 1.0 - lift * 0.18;
 		colour = colour;
-	} else
-
-	if (id == 110) { // sandbags: stacked burlap pillows with seams and weave
+	
+			break;
+		}
+		case 110:
+		{ // sandbags: stacked burlap pillows with seams and weave
 		float row = floor(pixel.y / 4.0);
 		float shifted = pixel.x + mod(row, 2.0) * 4.0;
 		vec2 local = vec2(mod(shifted, 8.0) - 3.5, mod(pixel.y, 4.0) - 1.5) / vec2(4.0, 2.0);
@@ -826,20 +1056,44 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float weave = step(0.5, mod(pixel.x + pixel.y, 2.0)) * 0.06;
 		colour.rgb *= 0.55 + pillow * 0.55 + weave + (cheap_hash(vec2(floor(shifted / 8.0), row)) - 0.5) * 0.12;
 		colour = colour;
-	} else
-
-	if (id == 111) { // terrazzo: polished matrix with multicoloured chips
+	
+			break;
+		}
+		case 111:
+		{ // terrazzo: polished matrix with multicoloured chips
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 chip = shared_building_cell;
+#else
 		vec3 chip = cell_field(pixel, 2.6, 61.0);
+#endif
 		float is_chip = 1.0 - smoothstep(0.55, 0.95, chip.x);
 		vec3 chip_colour = chip.z < 0.2 ? vec3(0.62, 0.20, 0.16) : chip.z < 0.4 ? vec3(0.20, 0.42, 0.30)
 			: chip.z < 0.6 ? vec3(0.12, 0.12, 0.13) : chip.z < 0.8 ? vec3(0.95, 0.94, 0.92) : vec3(0.80, 0.66, 0.42);
 		colour.rgb = mix(colour.rgb * (0.96 + value_noise(pixel / 7.0) * 0.06), chip_colour, is_chip * step(0.35, chip.z + 0.2));
 		colour.rgb += vec3(0.05) * smoothstep(0.9, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y) / 31.0));
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
 
-	if (id == 112) { // gabion: packed fieldstones behind a bright wire grid
+			break;
+		}
+	}
+		break;
+		}
+		case 14: {
+		switch (id) {
+#endif
+		case 112:
+		{ // gabion: packed fieldstones behind a bright wire grid
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 stone = shared_building_cell;
+#else
 		vec3 stone = cell_field(pixel, 3.2, 71.0);
+#endif
 		float body = 0.70 + stone.z * 0.45;
 		colour.rgb *= body * (1.0 - (1.0 - smoothstep(0.1, 0.6, stone.y)) * 0.55);
 		colour.rgb = mix(colour.rgb, colour.rgb * vec3(1.05, 0.95, 0.85), step(0.7, stone.z) * 0.4);
@@ -847,21 +1101,28 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb = mix(colour.rgb, vec3(0.70, 0.74, 0.76), wire * 0.85);
 		if (g.edge < 0.5) colour.rgb = vec3(0.62, 0.66, 0.68);
 		colour = colour;
-	} else
-
-
-	// ---- metals (113-119) ----
-	if (id == 113) { // galvanised zinc: crystalline spangle flowers
+	
+			break;
+		}
+		case 113:
+		{ // galvanised zinc: crystalline spangle flowers
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 spangle = shared_building_cell;
+#else
 		vec3 spangle = cell_field(pixel, 5.5, 83.0);
+#endif
 		float feather = triangle_wave(atan(pixel.y - floor(pixel.y / 5.5) * 5.5 - 2.75, pixel.x - floor(pixel.x / 5.5) * 5.5 - 2.75) * 1.6);
 		colour.rgb *= 0.82 + spangle.z * 0.30 + feather * 0.04;
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.0, 0.45, spangle.y)) * 0.12;
 		float seam = 1.0 - step(0.7, mod(along, 20.0));
 		colour.rgb *= 1.0 - seam * 0.35;
 		colour = colour;
-	} else
-
-	if (id == 114 || id == 119) { // aluminium / brass: brushed panels, rivets, glints
+	
+			break;
+		}
+		case 114:
+		case 119:
+		{ // aluminium / brass: brushed panels, rivets, glints
 		float brushed = value_noise(vec2(along / 9.0, across * 2.3)) * 0.6 + cheap_hash(vec2(floor(along / 3.0), across)) * 0.4;
 		vec2 panel = mod(pixel, vec2(14.0, 10.0));
 		float seam = max(1.0 - step(0.6, panel.x), 1.0 - step(0.6, panel.y));
@@ -871,34 +1132,42 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		if (id == 119) colour.rgb = mix(colour.rgb, vec3(0.36, 0.40, 0.24), smoothstep(0.65, 0.9, fbm3(pixel / 6.0)) * 0.35);
 		colour.rgb += vec3(manufactured_glint(pixel, 0.26) * (1.0 - seam) * 0.50);
 		colour = colour;
-	} else
-
-	if (id == 115) { // magnesium: bright silver sheet with white oxide bloom
+	
+			break;
+		}
+		case 115:
+		{ // magnesium: bright silver sheet with white oxide bloom
 		colour.rgb *= 0.92 + value_noise(vec2(along / 7.0, across * 1.5)) * 0.12;
 		colour.rgb = mix(colour.rgb, vec3(0.90, 0.90, 0.88), smoothstep(0.55, 0.85, fbm3(pixel / 5.0)) * 0.30);
 		float seam = max(1.0 - step(0.6, mod(pixel.x, 18.0)), 1.0 - step(0.6, mod(pixel.y, 12.0)));
 		colour.rgb *= 1.0 - seam * 0.30;
 		colour = colour;
-	} else
-
-	if (id == 116) { // thermite brick: red oxide grain with silver aluminium flecks
+	
+			break;
+		}
+		case 116:
+		{ // thermite brick: red oxide grain with silver aluminium flecks
 		vec2 block = block_courses(pixel, vec2(8.0, 4.0), 31.0);
 		colour.rgb *= 0.84 + value_noise(pixel / 1.5) * 0.24;
 		colour.rgb = mix(colour.rgb, vec3(0.80, 0.82, 0.86), step(0.93, cheap_hash(pixel + vec2(17.0))) * 0.8);
 		colour.rgb *= 1.0 - block.x * 0.45;
 		colour = colour;
-	} else
-
-	if (id == 117) { // bare iron: mill-scale mottle, heat tint and early flash rust
+	
+			break;
+		}
+		case 117:
+		{ // bare iron: mill-scale mottle, heat tint and early flash rust
 		float mottle = fbm3(pixel / 6.0);
 		colour.rgb *= 0.84 + mottle * 0.26;
 		colour.rgb = mix(colour.rgb, vec3(0.30, 0.30, 0.42), smoothstep(0.65, 0.85, value_noise(pixel / 9.0 + vec2(4.0))) * 0.25);
 		vec2 rust = corrosion_field(pixel, g.top_open ? 0.2 : -0.1);
 		colour.rgb = mix(colour.rgb, vec3(0.55, 0.26, 0.10), rust.x * 0.28 * step(0.55, mottle));
 		colour = colour;
-	} else
-
-	if (id == 118) { // gold leaf: overlapping gilded squares, crinkles and bright sparkle
+	
+			break;
+		}
+		case 118:
+		{ // gold leaf: overlapping gilded squares, crinkles and bright sparkle
 		vec2 leaf = mod(pixel + vec2(floor(pixel.y / 5.0) * 1.3, 0.0), 5.0);
 		float overlap = max(1.0 - step(0.6, leaf.x), 1.0 - step(0.6, leaf.y));
 		float crinkle = field_contours(value_noise(pixel / 2.0), 2.0, 0.12);
@@ -906,11 +1175,23 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb += vec3(1.0, 0.86, 0.46) * manufactured_glint(pixel, 0.30) * 0.85;
 		colour.rgb += vec3(0.40, 0.34, 0.16) * static_glint(pixel, 0.985);
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
 
-
-	// ---- glass and crystal (120-124) ----
-	if (id == 120) { // glass blocks: rippled lenses in light mortar joints
+			break;
+		}
+	}
+		break;
+		}
+		case 15: {
+		switch (id) {
+#endif
+		case 120:
+		{ // glass blocks: rippled lenses in light mortar joints
 		vec2 local = mod(pixel, 6.0) - vec2(2.5);
 		float mortar = max(1.0 - step(0.8, mod(pixel.x, 6.0)), 1.0 - step(0.8, mod(pixel.y, 6.0)));
 		float ripple = field_contours(length(local) / 2.2, 1.0, 0.25);
@@ -918,44 +1199,56 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb = mix(colour.rgb, vec3(0.78, 0.78, 0.74), mortar);
 		colour.a = mix(colour.a, 1.0, mortar);
 		colour = colour;
-	} else
-
-	if (id == 121) { // frosted glass: diffuse sparkle with clear polished borders
+	
+			break;
+		}
+		case 121:
+		{ // frosted glass: diffuse sparkle with clear polished borders
 		colour.rgb *= 0.96 + fbm3(pixel / 1.5) * 0.08;
 		colour.rgb += vec3(0.05) * static_glint(pixel, 0.94);
 		if (g.edge < 1.5) { colour.rgb = colour.rgb * 0.8 + vec3(0.06, 0.10, 0.12); colour.a *= 0.75; }
 		colour = colour;
-	} else
-
-	if (id == 122) { // quartz: prismatic facets with rainbow dispersion edges
+	
+			break;
+		}
+		case 122:
+		{ // quartz: prismatic facets with rainbow dispersion edges
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 facet = shared_building_cell;
+#else
 		vec3 facet = cell_field(pixel * vec2(0.6, 1.2), 3.5, 97.0);
+#endif
 		vec3 rainbow = 0.5 + 0.5 * cos(6.2832 * (facet.z * 2.0 + pixel.y * 0.04 + vec3(0.0, 0.33, 0.67)));
 		float ridge = 1.0 - smoothstep(0.0, 0.45, facet.y);
 		colour.rgb *= 0.88 + facet.z * 0.20;
 		colour.rgb += rainbow * ridge * 0.22 + vec3(0.25) * ridge * step(0.6, facet.z);
 		colour = colour;
-	} else
-
-	if (id == 123) { // uranium glass: fluorescent green body with bright edges and seed bubbles
+	
+			break;
+		}
+		case 123:
+		{ // uranium glass: fluorescent green body with bright edges and seed bubbles
 		colour.rgb *= 0.92 + value_noise(pixel / 4.0) * 0.12;
 		if (g.edge < 0.5) colour.rgb = colour.rgb * 1.25 + vec3(0.10, 0.25, 0.05);
 		vec2 bubble = lattice_particle(pixel, 5.0, 0.25, 101.0);
 		colour.rgb = mix(colour.rgb, vec3(0.80, 1.0, 0.70), bubble.x * 0.5);
 		colour = colour;
-	} else
-
-	if (id == 124) { // sugar glass: amber with bubbles and fine stress cracks
+	
+			break;
+		}
+		case 124:
+		{ // sugar glass: amber with bubbles and fine stress cracks
 		float crack = 1.0 - smoothstep(0.0, 0.04, abs(value_noise(pixel / 5.0) - 0.5));
 		vec2 bubble = lattice_particle(pixel, 4.0, 0.30, 103.0);
 		colour.rgb *= 0.92 + value_noise(pixel / 3.0) * 0.12;
 		colour.rgb += vec3(0.30, 0.24, 0.12) * crack;
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.92, 0.70), bubble.x * 0.45);
 		colour = colour;
-	} else
-
-
-	// ---- chemical and industrial (125-131) ----
-	if (id == 125) { // wax: soft translucent body, drip runs under open edges
+	
+			break;
+		}
+		case 125:
+		{ // wax: soft translucent body, drip runs under open edges
 		colour.rgb *= 0.94 + value_noise(pixel / 6.0) * 0.08;
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.96, 0.84), smoothstep(0.6, 1.0, cylinder) * 0.12);
 		if (g.bottom_open || g.down < 1.5) {
@@ -963,35 +1256,59 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			colour.rgb = mix(colour.rgb, colour.rgb * 1.08 + vec3(0.03), drip * 0.6);
 		}
 		colour = colour;
-	} else
-
-	if (id == 126) { // sulfur: clustered needle crystals with orange-ochre tint
+	
+			break;
+		}
+		case 126:
+		{ // sulfur: clustered needle crystals with orange-ochre tint
 		float needle = triangle_wave((pixel.x * 0.8 + pixel.y * 1.7 + value_noise(pixel / 4.0) * 6.0) / 2.5);
+#ifdef CYBER_BOUNDED_CROSSFADE
+		vec3 cluster = shared_building_cell;
+#else
 		vec3 cluster = cell_field(pixel, 4.0, 113.0);
+#endif
 		colour.rgb *= 0.80 + needle * 0.22 + cluster.z * 0.10;
 		colour.rgb = mix(colour.rgb, vec3(0.86, 0.56, 0.12), step(0.78, cluster.z) * 0.35);
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.0, 0.4, cluster.y)) * 0.25;
 		colour = colour;
-	} else
-
-	if (id == 127) { // phosphor: hex-dot luminous tile with a slow breathing afterglow
+	
+			break;
+		}
+		case 127:
+		{ // phosphor: hex-dot luminous tile with a slow breathing afterglow
 		vec2 local = mod(pixel + vec2(mod(floor(pixel.y / 3.0), 2.0) * 1.5, 0.0), vec2(3.0, 3.0)) - vec2(1.0);
 		float lit_dot = 1.0 - step(0.9, length(local));
 		float breathe = 0.80 + 0.20 * sin(t * 0.8 + value_noise(pixel / 13.0) * 6.0);
 		colour.rgb *= mix(0.70, 1.15 * breathe, lit_dot);
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
 
-	if (id == 128) { // polymer panel: moulded ribs, sprue marks and a glossy band
+			break;
+		}
+	}
+		break;
+		}
+		case 16: {
+		switch (id) {
+#endif
+		case 128:
+		{ // polymer panel: moulded ribs, sprue marks and a glossy band
 		float rib = 1.0 - step(1.0, mod(along, 7.0));
 		float gloss = smoothstep(0.88, 1.0, 1.0 - triangle_wave((pixel.x - pixel.y * 0.5) / 27.0));
 		colour.rgb *= 0.92 + value_noise(pixel / 8.0) * 0.08 + rib * 0.12;
 		colour.rgb += vec3(0.26, 0.30, 0.34) * gloss;
 		colour.rgb *= 1.0 - (1.0 - step(0.9, length(mod(pixel, 16.0) - vec2(8.0)))) * 0.25;
 		colour = colour;
-	} else
-
-	if (id == 129) { // solar panel: blue cells, silver busbars, sky reflection, frame
+	
+			break;
+		}
+		case 129:
+		{ // solar panel: blue cells, silver busbars, sky reflection, frame
 		vec2 cell = mod(pixel, 6.0);
 		float gap = max(1.0 - step(0.6, cell.x), 1.0 - step(0.6, cell.y));
 		float busbar = 1.0 - step(0.5, abs(cell.x - 3.0));
@@ -1000,28 +1317,252 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		colour.rgb += vec3(0.25, 0.32, 0.45) * reflection;
 		if (g.edge < 0.5) colour.rgb = vec3(0.62, 0.65, 0.68);
 		colour = colour;
-	} else
-
-	if (id == 130) { // carbon fibre: 2x2 twill weave with alternating sheen
+	
+			break;
+		}
+		case 130:
+		{ // carbon fibre: 2x2 twill weave with alternating sheen
 		vec2 tow = floor(pixel / 2.0);
 		bool warp = mod(tow.x + tow.y, 4.0) < 2.0;
 		float sheen = warp ? 1.10 + 0.35 * (1.0 - triangle_wave(pixel.x / 7.0)) : 0.55 + 0.20 * (1.0 - triangle_wave(pixel.y / 7.0));
 		colour.rgb *= sheen;
 		colour.rgb += vec3(0.05, 0.05, 0.06) * smoothstep(0.85, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y) / 19.0));
 		colour = colour;
-	} else
-
-	if (id == 131) { // heat-shield tiles: black squares, pale gap filler, scorched edges
+	
+			break;
+		}
+		case 131:
+		{ // heat-shield tiles: black squares, pale gap filler, scorched edges
 		vec2 tile = mod(pixel, 6.0);
 		float gap = max(1.0 - step(0.6, tile.x), 1.0 - step(0.6, tile.y));
 		colour.rgb *= 0.88 + cheap_hash(floor(pixel / 6.0)) * 0.22;
 		colour.rgb = mix(colour.rgb, vec3(0.78, 0.76, 0.70), gap * 0.75);
 		colour.rgb = mix(colour.rgb, vec3(0.42, 0.38, 0.34), smoothstep(0.6, 0.9, value_noise(pixel / 3.0)) * 0.15 * (1.0 - gap));
 		colour = colour;
-	} else {
+	
+			break;
+		}
+		default: {
 	colour = colour;
+	
+			break;
+		}
 	}
+#ifdef CYBER_BOUNDED_CROSSFADE
+		break;
+		}
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+	// End exact id bucket dispatch.
+#endif
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+	return colour;
+}
+
+// New industrial/nanomatter IDs retain distinct hues and obey the exact native
+// projection semantics. Zero is a valid persistent state for FuelGas, Aerogel,
+// NanoSeed, RepairGel, ScarTissue and InhibitorCell, never an expired lifetime.
+// Fixed arithmetic only; no extra texture sample or per-material neighbour scan.
+vec4 apply_exotic_material_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	float grain = cheap_hash(pixel + vec2(float(id) * 2.3, 17.0));
+	float t = presentation_time();
+	if (id == 132 || id == 133) {
+		float drift = id == 132 ? t * 0.22 : -t * 0.10;
+		float billow = value_noise(pixel / 6.0 + vec2(t * 0.06, drift));
+		float rim = 1.0 - triangle_wave(billow * 2.4);
+		colour.rgb *= 0.79 + billow * 0.24;
+		colour.rgb += (id == 132 ? vec3(0.14, 0.09, 0.025) : vec3(0.10, 0.035, 0.12)) * rim;
+		colour.a *= 0.46 + billow * 0.42;
+	} else if (id == 134 || id == 139 || id == 140) {
+		float clump = cheap_hash(floor(pixel / 2.0) + vec2(float(id)));
+		colour.rgb *= 0.80 + grain * 0.15 + clump * 0.12;
+		if (id == 139) colour.rgb += vec3(0.10, 0.08, 0.025) * step(0.88, grain);
+	} else if (id == 135 || id == 136) {
+		float wet = id == 135 ? clamp(condition * 255.0 / 64.0, 0.0, 1.0) : 0.0;
+		float ribbon = value_noise(pixel / vec2(5.0, 9.0) + vec2(t * wet * 0.04, 0.0));
+		colour.rgb *= 0.86 + ribbon * 0.20;
+		colour.rgb += vec3(0.16, 0.10, 0.025) * smoothstep(0.62, 0.82, ribbon) * (0.35 + wet * 0.65);
+		if (id == 136) colour = apply_burn(colour, pixel, condition);
+	} else if (id == 137) {
+		float pore = cheap_hash(floor(pixel / 2.0) + vec2(37.0, 8.0));
+		colour.rgb *= 0.82 + pore * 0.16;
+		colour.rgb += vec3(0.10, 0.16, 0.18) * step(0.76, grain);
+		colour.a *= 0.74 + pore * 0.20;
+	} else if (id == 138) {
+		float charge = clamp(condition * 255.0 / 24.0, 0.0, 1.0);
+		float facet = triangle_wave((pixel.x + pixel.y * 1.3) / 3.0);
+		colour.rgb *= 0.84 + grain * 0.13 + facet * 0.12;
+		colour.rgb += vec3(0.05, 0.22, 0.32) * charge;
+	} else if (id == 141 || id == 143) {
+		float energy = id == 141 ? 0.0 : clamp(condition * 255.0 / 24.0, 0.0, 1.0);
+		colour.rgb *= 0.86 + grain * 0.12;
+		colour.rgb = mix(colour.rgb, vec3(0.70, 0.97, 0.66), energy * 0.34);
+		if (id == 141) colour.rgb += vec3(0.10, 0.12, 0.06);
+	} else if (id == 142 || id == 144 || id == 149) {
+		float fold = value_noise(pixel / 6.0 + vec2(t * 0.06, -t * 0.035));
+		float skin = smoothstep(0.62, 0.82, fold);
+		colour.rgb *= 0.80 + fold * 0.22;
+		colour.rgb += (id == 149 ? vec3(0.15, 0.10, 0.20) : vec3(0.10, 0.22, 0.20)) * skin;
+	} else if (id == 145) {
+		float weave = triangle_wave((pixel.x + pixel.y) / 3.0)
+			* triangle_wave((pixel.x - pixel.y) / 4.0);
+		colour.rgb *= 0.82 + weave * 0.25;
+	} else if (id == 146 || id == 147) {
+		int phase = int(floor(condition * 255.0 + 0.5));
+		bool firing = id == 146 ? phase > 0 : phase >= 23;
+		colour.rgb *= 0.88 + grain * 0.08;
+		if (firing) colour.rgb += id == 146 ? vec3(0.08, 0.30, 0.34) : vec3(0.24, 0.14, 0.04);
+	} else if (id == 148) {
+		float band = triangle_wave((pixel.x - pixel.y) / 4.0);
+		colour.rgb *= 0.76 + band * 0.22;
+	}
+	return colour;
+}
+
+// Renaissance flora project morphology, not burn/charge. Only bit 6 marks an
+// accent; bit 7 is horizontal orientation and must never brighten or scorch a
+// left-facing specimen. This finish shades real occupied cells only: fruiting
+// bodies and pollen remain native material, not decorative Empty-cell sprites.
+vec4 apply_living_material_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	float grain = cheap_hash(pixel + vec2(float(id) * 3.7, 41.0));
+	if (id >= 150 && id <= 155) {
+		int morphology = int(floor(condition * 255.0 + 0.5));
+		int phase = morphology & 31;
+		bool accent = (morphology & 64) != 0;
+		float vein = 0.88 + float(phase % 3) * 0.045 + grain * 0.055;
+		if (id == 150) { // lime tips against a deeper branching stem
+			colour.rgb *= vein;
+			if (accent) colour.rgb = mix(colour.rgb, vec3(0.72, 0.88, 0.32), 0.56);
+		} else if (id == 151) { // blue-green ribbon and pale leaf edges
+			colour.rgb *= 0.92 + grain * 0.10;
+			if (accent) colour.rgb = mix(colour.rgb, vec3(0.52, 0.90, 0.66), 0.58);
+		} else if (id == 152) { // ochre-green runner, small fresh upright leaves
+			colour.rgb *= vein;
+			if (accent) colour.rgb = mix(colour.rgb, vec3(0.83, 0.91, 0.40), 0.55);
+		} else if (id == 153) { // green attachment stem; native accent cells bloom
+			colour.rgb = accent
+				? mix(colour.rgb, vec3(1.0, 0.63, 0.83), 0.52)
+				: vec3(0.20, 0.48, 0.29) * vein;
+			if (accent && phase % 2 == 0) colour.rgb += vec3(0.12, 0.08, 0.025);
+		} else if (id == 154) { // preserve the coral's cyan identity and open tips
+			float breath = 0.97 + 0.03 * sin(presentation_time() * 0.8 + float(phase) * 0.45);
+			colour.rgb *= breath;
+			if (accent) colour.rgb = mix(colour.rgb, vec3(0.80, 1.0, 0.91), 0.52);
+		} else { // pale stalks and lilac caps use the actual fruiting phase
+			colour.rgb *= 0.78 + grain * 0.16;
+			if (accent) {
+				colour.rgb = phase >= 3
+					? mix(vec3(0.68, 0.35, 0.78), vec3(0.93, 0.64, 0.90), grain)
+					: vec3(0.85, 0.80, 0.72) * (0.92 + grain * 0.08);
+			}
+		}
+	} else if (id == 156) { // the real airborne spore remains a readable pale mote
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.88, 0.95), 0.24);
+	} else {
+	// One-cell species keep their catalogue hues instead of sharing Mite's
+	// full rainbow cycle. Quiet highlights distinguish a grazer, pollinator,
+	// lantern shell and predator without drawing extra occupied pixels.
+	float t = presentation_time();
+	if (id == 157) {
+		colour.rgb *= 0.90 + grain * 0.10;
+		colour.rgb += vec3(0.11, 0.07, 0.015) * (0.5 + 0.5 * sin(t * 1.8 + grain));
+	} else if (id == 158) {
+		float flutter = 0.5 + 0.5 * sin(t * 4.0 + grain * 2.0);
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.84, 0.95), 0.12 + flutter * 0.16);
+	} else if (id == 159) {
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.86, 0.57), 0.18 + grain * 0.12);
+	} else if (id == 160) {
+		colour.rgb *= 0.90 + grain * 0.08;
+		colour.rgb += vec3(0.06, 0.09, 0.18) * (0.5 + 0.5 * sin(t * 1.2 + grain * 2.0));
+	}
+	}
+	return colour;
+}
+
+// Laboratory-only finish, using the existing native RG8 state projection.
+vec4 apply_laboratory_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	float grain = cheap_hash(pixel + vec2(37.0, 91.0));
+	if (id == 161) {
+		float facet = 0.5 + 0.5 * sin((pixel.x + pixel.y) * 0.31 + presentation_time() * 0.6);
+		colour.rgb = mix(colour.rgb, vec3(0.65, 0.92, 1.0), facet * 0.10);
+	} else if (id == 162) {
+		float fibre = mod(pixel.x + floor(pixel.y / 7.0), 3.0);
+		colour.rgb *= mix(0.84, 1.08, step(1.0, fibre));
+	} else if (id == 163) {
+		float bubbles = cheap_hash(floor(pixel / 2.0));
+		colour.rgb *= 0.85 + 0.23 * bubbles;
+	} else if (id == 164) {
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.86, 0.48), 0.22 + grain * 0.12);
+	} else if (id == 165) {
+		// 0 = clear, 128 = remembered, 255 = a real native excitation.
+		float remembered = step(0.25, condition) * (1.0 - step(0.8, condition));
+		float firing = step(0.8, condition);
+		colour.rgb = mix(colour.rgb, vec3(0.95, 0.55, 0.19), remembered * 0.82);
+		colour.rgb = mix(colour.rgb, vec3(0.65, 1.0, 0.98), firing * 0.85);
+	} else if (id == 166) {
+		float packet = clamp(condition * 255.0 / 96.0, 0.0, 1.0);
+		colour.rgb = mix(colour.rgb, vec3(0.85, 0.91, 0.32), packet * 0.65);
+	}
+	return colour;
+}
+
+// MEGAFLORA state_b is morphology, never an age or heat ramp. Only the
+// appended IDs use this projection; earlier material rows retain their finish.
+vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	int bits = int(round(condition * 255.0));
+	int role = bits & 7;
+	int phase = bits >> 6;
+	vec3 rgb = vec3(100.0, 160.0, 50.0);
+	if (id <= 172 || (id >= 186 && id <= 189)) {
+		vec3 wood = vec3(105.0,69.0,44.0);
+		vec3 leaf = vec3(78.0,158.0,62.0);
+		if (id == 168) { wood=vec3(97.0,74.0,58.0); leaf=vec3(145.0,180.0,82.0); }
+		if (id == 169) { wood=vec3(88.0,79.0,65.0); leaf=vec3(48.0,125.0,113.0); }
+		if (id == 170) { wood=vec3(139.0,111.0,73.0); leaf=vec3(184.0,156.0,62.0); }
+		if (id == 171) { wood=vec3(110.0,77.0,44.0); leaf=vec3(50.0,161.0,96.0); }
+		if (id == 172) { wood=vec3(70.0,100.0,145.0); leaf=vec3(119.0,217.0,193.0); }
+		if (id == 186) { wood=vec3(137.0,78.0,55.0); leaf=vec3(58.0,134.0,91.0); }
+		if (id == 187) { wood=vec3(113.0,91.0,64.0); leaf=vec3(86.0,153.0,64.0); }
+		if (id == 188) { wood=vec3(110.0,89.0,61.0); leaf=vec3(130.0,180.0,92.0); }
+		if (id == 189) { wood=vec3(129.0,94.0,54.0); leaf=vec3(145.0,166.0,69.0); }
+		rgb = role == 5 ? leaf : wood;
+		if (role == 1) rgb *= 0.75;
+		if (role == 4) rgb += vec3(8.0);
+	} else if (id <= 179 || (id >= 190 && id <= 193)) {
+		if (id == 173) rgb=vec3(108.0,170.0,42.0);
+		if (id == 174) rgb=(role == 4 || (role == 5 && phase == 3)) ? vec3(172.0,116.0,49.0) : vec3(122.0,158.0,62.0);
+		if (id == 175) {
+			rgb=role == 5 ? vec3(69.0,137.0,58.0) : vec3(116.0,80.0,47.0);
+			if (role == 5 && cheap_hash(pixel + vec2(970.0)) > 0.96875) rgb=vec3(176.0,69.0,115.0);
+		}
+		if (id == 176) rgb=vec3(71.0,143.0,75.0);
+		if (id == 177) rgb=vec3(118.0,157.0,65.0);
+		if (id == 178) rgb=vec3(47.0,132.0,101.0);
+		if (id == 179) rgb=vec3(108.0,177.0,101.0);
+		if (id == 190) rgb=role == 5 ? vec3(78.0,164.0,107.0) : vec3(95.0,124.0,58.0);
+		if (id == 191) rgb=role == 5 ? vec3(116.0,180.0,71.0) : vec3(166.0,180.0,91.0);
+		if (id == 192) rgb=role == 4 ? vec3(233.0,160.0,197.0) : vec3(86.0,173.0,123.0);
+		if (id == 193) rgb=role == 5 ? vec3(76.0,184.0,133.0) : vec3(91.0,132.0,87.0);
+		if (role == 5) rgb.g += 12.0;
+		if (role == 1) rgb=id == 177 ? vec3(75.0,102.0,42.0) : vec3(91.0,66.0,36.0);
+	} else {
+		if (id == 180) rgb=role == 1 ? vec3(129.0,104.0,160.0) : vec3(172.0,140.0,194.0);
+		if (id == 181) rgb=(role == 2 || ((role == 4 || role == 5) && phase == 1)) ? vec3(215.0,198.0,157.0) : role == 4 ? vec3(157.0,84.0,130.0) : vec3(213.0,106.0,169.0);
+		if (id == 182) rgb=role == 1 ? vec3(126.0,81.0,94.0) : (role == 4 || role == 5) ? vec3(255.0,176.0,138.0) : vec3(225.0,106.0,109.0);
+		if (id == 183) rgb=role == 5 ? vec3(210.0,250.0,255.0) : role == 4 ? vec3(61.0,139.0,182.0) : vec3(93.0,196.0,220.0);
+		if (id == 184) rgb=role == 5 ? vec3(197.0,244.0,147.0) : ((int(pixel.x) ^ int(pixel.y)) & 4) != 0 ? vec3(82.0,187.0,158.0) : vec3(107.0,153.0,219.0);
+		if (id == 185) rgb=(role == 4 && phase == 3) ? vec3(173.0,121.0,67.0) : ((role == 4 || role == 5) && phase != 0) ? vec3(247.0,205.0,114.0) : vec3(88.0,133.0,127.0);
+		if (id == 194) rgb=role == 1 ? vec3(121.0,96.0,87.0) : role == 4 ? vec3(184.0,124.0,72.0) : vec3(239.0,174.0,99.0);
+		if (id == 195) rgb=role == 1 ? vec3(118.0,111.0,132.0) : role == 4 ? vec3(178.0,170.0,191.0) : vec3(226.0,220.0,235.0);
+		if (id == 196) rgb=role == 5 ? vec3(189.0,239.0,231.0) : role == 1 ? vec3(77.0,131.0,138.0) : vec3(92.0,202.0,198.0);
+		if (id == 197) rgb=(role == 4 || role == 5) ? vec3(204.0,244.0,130.0) : vec3(98.0,166.0,204.0);
+	}
+	if (role >= 6) rgb *= 0.66;
+	colour.rgb = clamp((rgb + vec3(cheap_hash(pixel + vec2(924.0)) * 12.0 - 6.0))/255.0, vec3(0.0), vec3(1.0));
 	return colour;
 }
 
@@ -1032,10 +1573,32 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
-	if (flair == 0) {colour = colour;} else
+	if (material_id >= 167 && material_id <= 197) {
+		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
+	} else
+	if (material_id >= 161 && material_id <= 166) {
+		colour = apply_laboratory_finish(colour, material_id, pixel, condition);
+	} else
+	if (material_id >= 132 && material_id <= 149) {
+		colour = apply_exotic_material_finish(colour, material_id, pixel, condition);
+	} else
+	if (material_id >= 150 && material_id <= 160) {
+		colour = apply_living_material_finish(colour, material_id, pixel, condition);
+	} else
+	{
 
-
-	if (flair == 1) { // dressed masonry and brick
+	#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact integer buckets bound this existing flair switch only.
+	switch (flair / 8) {
+		case 0: {
+#endif
+	switch (flair) {
+		case 0:
+		{colour = colour;
+			break;
+		}
+		case 1:
+		{ // dressed masonry and brick
 		float row = floor(pixel.y / 4.0);
 		float local_x = mod(pixel.x + mod(row, 2.0) * 4.0, 8.0);
 		float local_y = mod(pixel.y, 4.0);
@@ -1046,10 +1609,11 @@ vec4 apply_material_flair(
 		float grime = value_noise(pixel / 11.0);
 		colour.rgb *= mix(1.0, 0.62, chip) * (0.92 + grime * 0.12);
 		colour = colour;
-	} else
-
-
-	if (flair == 2) { // cobble/fieldstone
+	
+			break;
+		}
+		case 2:
+		{ // cobble/fieldstone
 		float row = floor(pixel.y / 4.0);
 		vec2 local = vec2(
 			mod(pixel.x + mod(row, 2.0) * 2.5, 5.0) / 5.0,
@@ -1059,20 +1623,22 @@ vec4 apply_material_flair(
 		float stone = 0.91 + cheap_hash(floor(vec2(pixel.x / 5.0, row))) * 0.20;
 		colour.rgb *= mix(stone, 0.45, edge);
 		colour = colour;
-	} else
-
-
-	if (flair == 3) { // plaster/daub
+	
+			break;
+		}
+		case 3:
+		{ // plaster/daub
 		float broad = cheap_hash(floor(pixel / 7.0));
 		float fine = cheap_hash(pixel);
 		float chip = step(0.965, fine);
 		colour.rgb *= 0.88 + broad * 0.20;
 		colour.rgb = mix(colour.rgb, colour.rgb * 0.48, chip);
 		colour = colour;
-	} else
-
-
-	if (flair == 4) { // timber grain and rare knots
+	
+			break;
+		}
+		case 4:
+		{ // timber grain and rare knots
 		float lane = floor(pixel.y / 3.0);
 		float grain = triangle_wave((pixel.x + cheap_hash(vec2(lane, 9.0)) * 9.0) / 11.0);
 		float knot = step(0.978, cheap_hash(floor(pixel / vec2(9.0, 4.0))));
@@ -1089,10 +1655,11 @@ vec4 apply_material_flair(
 			colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
 		}
 		colour = colour;
-	} else
-
-
-	if (flair == 5) { // thatch fibres
+	
+			break;
+		}
+		case 5:
+		{ // thatch fibres
 		float fibre = triangle_wave((pixel.x + pixel.y * 1.65) / 3.0);
 		float course = cheap_hash(floor(pixel / vec2(5.0, 3.0)));
 		colour.rgb *= 0.72 + fibre * 0.28 + course * 0.15;
@@ -1107,10 +1674,11 @@ vec4 apply_material_flair(
 			colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
 		}
 		colour = colour;
-	} else
-
-
-	if (flair == 6) { // overlapping terracotta roof tiles
+	
+			break;
+		}
+		case 6:
+		{ // overlapping terracotta roof tiles
 		float row = floor(pixel.y / 4.0);
 		float local_x = mod(pixel.x + mod(row, 2.0) * 3.0, 6.0);
 		float local_y = mod(pixel.y, 4.0);
@@ -1118,26 +1686,42 @@ vec4 apply_material_flair(
 		float lip = smoothstep(2.4, 3.8, local_y);
 		colour.rgb *= mix(1.04 - lip * 0.18, 0.46, seam);
 		colour = colour;
-	} else
-
-
-	if (flair == 7) { // slate courses
+	
+			break;
+		}
+		case 7:
+		{ // slate courses
 		float row = floor(pixel.y / 3.0);
 		float local_x = mod(pixel.x + mod(row, 2.0) * 3.5, 7.0);
 		float seam = max(1.0 - step(0.55, local_x), 1.0 - step(0.55, mod(pixel.y, 3.0)));
 		colour.rgb *= mix(0.88 + cheap_hash(vec2(floor(pixel.x / 7.0), row)) * 0.24, 0.48, seam);
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
 
+	colour = colour;
 
-	if (flair == 8) { // hammered/aged non-ferrous metal
+			break;
+		}
+	}
+		break;
+		}
+		case 1: {
+		switch (flair) {
+#endif
+		case 8:
+		{ // hammered/aged non-ferrous metal
 		float hammer = cheap_hash(floor(pixel / 2.0));
 		colour.rgb *= 0.84 + hammer * 0.28;
 		colour = colour;
-	} else
-
-
-	if (flair == 9) { // stained-glass mosaic with dark leading
+	
+			break;
+		}
+		case 9:
+		{ // stained-glass mosaic with dark leading
 		vec2 tile = floor(pixel / 5.0);
 		vec2 local = mod(pixel, 5.0);
 		float leading = max(1.0 - step(0.72, local.x), 1.0 - step(0.72, local.y));
@@ -1149,19 +1733,21 @@ vec4 apply_material_flair(
 		pane = mix(pane, amber, step(0.70, choice));
 		colour.rgb = mix(pane * (0.82 + cheap_hash(tile + vec2(7.0)) * 0.25), vec3(0.035), leading);
 		colour = colour;
-	} else
-
-
-	if (flair == 10) { // packed earth
+	
+			break;
+		}
+		case 10:
+		{ // packed earth
 		float clod = cheap_hash(floor(pixel / 3.0));
 		float grit = step(0.93, cheap_hash(pixel));
 		colour.rgb *= 0.78 + clod * 0.38;
 		colour.rgb = mix(colour.rgb, colour.rgb * 0.55, grit);
 		colour = colour;
-	} else
-
-
-	if (flair == 11) { // concrete aggregate
+	
+			break;
+		}
+		case 11:
+		{ // concrete aggregate
 		float cloud = cheap_hash(floor(pixel / 6.0));
 		float aggregate = cheap_hash(pixel);
 		colour.rgb *= 0.86 + cloud * 0.22;
@@ -1169,19 +1755,21 @@ vec4 apply_material_flair(
 		float crack = 1.0 - smoothstep(0.0, 0.035, abs(value_noise(pixel / 9.0) - 0.5));
 		colour.rgb *= 1.0 - crack * 0.30;
 		colour = colour;
-	} else
-
-
-	if (flair == 12) { // dry asphalt
+	
+			break;
+		}
+		case 12:
+		{ // dry asphalt
 		float grain = cheap_hash(pixel);
 		float pebble = step(0.94, grain);
 		colour.rgb *= 0.78 + grain * 0.30;
 		colour.rgb += vec3(pebble * 0.10);
 		colour = colour;
-	} else
-
-
-	if (flair == 13) { // Oil: swirling marbled slick (owner direction 2026-10-18 pass 2)
+	
+			break;
+		}
+		case 13:
+		{ // Oil: swirling marbled slick (owner direction 2026-10-18 pass 2)
 		float t = presentation_time();
 		float swirl = swirl_field(pixel / 9.0, t, OIL_WAVE_RATE * 2.2);
 		float eddy = swirl_field(pixel / 4.0 + vec2(7.7, 2.9), t, OIL_WAVE_RATE * 3.6);
@@ -1203,10 +1791,12 @@ vec4 apply_material_flair(
 			colour.rgb = mix(colour.rgb, heat_ramp(0.45 + lick * 0.5), burn);
 		}
 		colour = colour;
-	} else
-
-
-	if (flair == 14 || flair == 15) { // plate seams, rivets, scratches, optional paint chips
+	
+			break;
+		}
+		case 14:
+		case 15:
+		{ // plate seams, rivets, scratches, optional paint chips
 		vec2 local = mod(pixel, 12.0);
 		float seam = max(1.0 - step(0.55, local.x), 1.0 - step(0.55, local.y));
 		float rivet = 1.0 - step(0.92, length(local - vec2(1.15)));
@@ -1223,10 +1813,24 @@ vec4 apply_material_flair(
 			colour.rgb = mix(colour.rgb, vec3(0.31, 0.34, 0.35), chip);
 		}
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
 
+	colour = colour;
 
-	if (flair == 16) { // corrugated steel
+			break;
+		}
+	}
+		break;
+		}
+		case 2: {
+		switch (flair) {
+#endif
+		case 16:
+		{ // corrugated steel
 		float ridge = triangle_wave(pixel.x / 4.0);
 		float joint = 1.0 - step(0.55, mod(pixel.y, 16.0));
 		float glint = manufactured_glint(pixel, 0.24) * smoothstep(0.62, 1.0, ridge);
@@ -1234,10 +1838,11 @@ vec4 apply_material_flair(
 		colour.rgb *= mix(1.0, 0.58, joint);
 		colour.rgb += vec3(glint * (1.0 - joint) * 0.38);
 		colour = colour;
-	} else
-
-
-	if (flair == 17) { // organic rust: blotches, flaking scale, spill runs, clustered pits
+	
+			break;
+		}
+		case 17:
+		{ // organic rust: blotches, flaking scale, spill runs, clustered pits
 		vec2 rust = corrosion_field(pixel, 0.0);
 		float flake = fbm3(pixel / 2.3 + vec2(11.0, 4.0));
 		vec3 orange = vec3(0.74, 0.33, 0.11);
@@ -1251,27 +1856,30 @@ vec4 apply_material_flair(
 		colour.rgb *= mix(1.0, 0.45, pit);
 		colour.rgb += vec3(0.08, 0.05, 0.02) * step(0.985, cheap_hash(pixel + vec2(31.0, 11.0))) * tone;
 		colour = colour;
-	} else
-
-
-	if (flair == 18) { // industrial grating
+	
+			break;
+		}
+		case 18:
+		{ // industrial grating
 		vec2 local = mod(pixel, 4.0);
 		float rail = max(1.0 - step(0.82, local.x), 1.0 - step(0.82, local.y));
 		colour.rgb *= mix(0.20, 1.18, rail);
 		colour = colour;
-	} else
-
-
-	if (flair == 19) { // chainlink diamonds
+	
+			break;
+		}
+		case 19:
+		{ // chainlink diamonds
 		float first = abs(mod(pixel.x + pixel.y, 6.0) - 3.0);
 		float second = abs(mod(pixel.x - pixel.y, 6.0) - 3.0);
 		float wire = 1.0 - step(0.82, min(first, second));
 		colour.rgb *= mix(0.18, 1.22, wire);
 		colour = colour;
-	} else
-
-
-	if (flair == 20) { // horizontal pipe highlight and coupling bands
+	
+			break;
+		}
+		case 20:
+		{ // horizontal pipe highlight and coupling bands
 		float curve = 1.0 - triangle_wave(pixel.y / 8.0);
 		float coupling = 1.0 - step(0.85, mod(pixel.x, 16.0));
 		float glint = manufactured_glint(pixel, 0.32) * smoothstep(0.72, 1.0, curve);
@@ -1279,63 +1887,83 @@ vec4 apply_material_flair(
 		colour.rgb = mix(colour.rgb, colour.rgb * 0.58, coupling);
 		colour.rgb += vec3(glint * (1.0 - coupling) * 0.48);
 		colour = colour;
-	} else
-
-
-	if (flair == 21) { // glazed ceramic tiles
+	
+			break;
+		}
+		case 21:
+		{ // glazed ceramic tiles
 		vec2 local = mod(pixel, 6.0);
 		float grout = max(1.0 - step(0.72, local.x), 1.0 - step(0.72, local.y));
 		float shine = (1.0 - step(1.5, local.x)) * (1.0 - step(1.5, local.y));
 		colour.rgb *= mix(1.02, 0.55, grout);
 		colour.rgb += vec3(shine * (1.0 - grout) * 0.18);
 		colour = colour;
-	} else
-
-
-	if (flair == 22) { // glass sheen without scene-dependent refraction
+	
+			break;
+		}
+		case 22:
+		{ // glass sheen without scene-dependent refraction
 		// World-anchored and time-independent: installed glazing is still
 		// scenery, and a sub-pixel travelling line steps visibly.
 		float band = 1.0 - triangle_wave((pixel.x + pixel.y * 0.72) / 13.0);
 		float edge = smoothstep(0.90, 1.0, band);
 		colour.rgb += vec3(0.30, 0.48, 0.55) * edge;
 		colour = colour;
-	} else
-
-
-	if (flair == 23) { // stippled rubber
+	
+			break;
+		}
+		case 23:
+		{ // stippled rubber
 		float stipple = cheap_hash(pixel);
 		colour.rgb *= 0.76 + stipple * 0.25;
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
 
+	colour = colour;
 
-	if (flair == 24) { // colour-coded cable bundle
+			break;
+		}
+	}
+		break;
+		}
+		case 3: {
+		switch (flair) {
+#endif
+		case 24:
+		{ // colour-coded cable bundle
 		float lane = mod(pixel.y, 5.0);
 		vec3 stripe = mix(vec3(0.08, 0.72, 0.88), vec3(0.92, 0.18, 0.50), step(1.7, lane));
 		stripe = mix(stripe, vec3(0.95, 0.64, 0.09), step(3.4, lane));
 		float jacket = 0.72 + (1.0 - triangle_wave(pixel.x / 9.0)) * 0.28;
 		colour.rgb = mix(colour.rgb, stripe * jacket, 0.68);
 		colour = colour;
-	} else
-
-
-	if (flair == 25) { // fibrous insulation
+	
+			break;
+		}
+		case 25:
+		{ // fibrous insulation
 		float fibre = triangle_wave((pixel.x * 1.7 - pixel.y) / 4.0);
 		float voids = step(0.95, cheap_hash(pixel));
 		colour.rgb *= 0.72 + fibre * 0.32;
 		colour.rgb *= mix(1.0, 0.44, voids);
 		colour = colour;
-	} else
-
-
-	if (flair == 26) { // diagonal safety stripes
+	
+			break;
+		}
+		case 26:
+		{ // diagonal safety stripes
 		float stripe = step(0.5, fract((pixel.x + pixel.y) / 8.0));
 		colour.rgb = mix(vec3(0.045, 0.05, 0.055), colour.rgb * 1.08, stripe);
 		colour = colour;
-	} else
-
-
-	if (flair == 27) { // neon tube pulse with rare deterministic ballast fault
+	
+			break;
+		}
+		case 27:
+		{ // neon tube pulse with rare deterministic ballast fault
 		float seed = cheap_hash(floor(pixel / 8.0));
 		float pulse = 0.94 + (1.0 - triangle_wave(presentation_time() * 0.55 + seed)) * 0.08;
 		float fault = step(0.988, cheap_hash(vec2(seed * 91.0, floor(presentation_time() * 2.0))));
@@ -1351,10 +1979,11 @@ vec4 apply_material_flair(
 		colour.rgb = hue * (0.55 + tube * 0.33 + plasma * 0.14);
 		colour.rgb = mix(colour.rgb, vec3(1.0), smoothstep(0.80, 1.0, tube) * 0.50);
 		colour = colour;
-	} else
-
-
-	if (flair == 28) { // LED panel separators and quiet scan
+	
+			break;
+		}
+		case 28:
+		{ // LED panel separators and quiet scan
 		vec2 local = mod(pixel, 3.0);
 		float diode = step(0.62, local.x) * step(0.62, local.y);
 		float scan = 0.90 + 0.10 * (1.0 - triangle_wave(presentation_time() * 0.30 + pixel.y / 18.0));
@@ -1365,10 +1994,11 @@ vec4 apply_material_flair(
 		colour.rgb = min(colour.rgb, vec3(1.0)) * mix(0.82, 1.0, diode);
 		colour.rgb += vec3(0.10) * diode * value_noise(pixel / 2.0 + vec2(presentation_time() * 0.8));
 		colour = colour;
-	} else
-
-
-	if (flair == 29) { // water micro-highlights
+	
+			break;
+		}
+		case 29:
+		{ // water micro-highlights
 		float seed = cheap_hash(pixel);
 		float sweep = 1.0 - triangle_wave(presentation_time() * 0.18 + seed + pixel.x / 29.0);
 		float glint = step(0.982, seed) * smoothstep(0.86, 1.0, sweep);
@@ -1387,10 +2017,11 @@ vec4 apply_material_flair(
 			presentation_time() * 7.0), 8.0, 0.32, 41.0);
 		colour.rgb = mix(colour.rgb, vec3(0.70, 0.88, 1.0), bubble.x * 0.55);
 		colour = colour;
-	} else
-
-
-	if (flair == 30) { // Fire: rising flame tongues, structured hot core, flicking sparks
+	
+			break;
+		}
+		case 30:
+		{ // Fire: rising flame tongues, structured hot core, flicking sparks
 		float t = presentation_time();
 		float tongue = fbm3(vec2(pixel.x / 4.0, pixel.y / 2.6 + t * 3.4));
 		float shear = value_noise(vec2(pixel.x / 2.0 + t * 0.7, pixel.y / 5.0 + t * 2.1));
@@ -1402,10 +2033,11 @@ vec4 apply_material_flair(
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.95, 0.70), spark.x * flick);
 		colour.a = max(colour.a, spark.x * flick);
 		colour = colour;
-	} else
-
-
-	if (flair == 31) { // Lava/molten glass: drifting crust plates, glowing seams, bubbling pops
+	
+			break;
+		}
+		case 31:
+		{ // Lava/molten glass: drifting crust plates, glowing seams, bubbling pops
 		float t = presentation_time();
 		bool glass = material_id == 36;
 		vec2 drift = vec2(t * 0.35, t * 0.12);
@@ -1424,10 +2056,24 @@ vec4 apply_material_flair(
 		float pop_phase = fract(t * 0.6 + pop.y * 7.0);
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.92, 0.60), pop.x * smoothstep(0.85, 1.0, pop_phase));
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
 
+	colour = colour;
 
-	if (flair == 32) { // spark twinkle
+			break;
+		}
+	}
+		break;
+		}
+		case 4: {
+		switch (flair) {
+#endif
+		case 32:
+		{ // spark twinkle
 		float seed = cheap_hash(pixel);
 		float twinkle = 0.66 + (1.0 - triangle_wave(presentation_time() * 2.4 + seed)) * 0.68;
 		float streak = smoothstep(0.90, 1.0, 1.0 - triangle_wave(
@@ -1441,10 +2087,11 @@ vec4 apply_material_flair(
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.98, 0.85), smoothstep(0.55, 0.9, crackle) * 0.8);
 		colour.rgb *= 0.75 + crackle * 0.35;
 		colour = colour;
-	} else
-
-
-	if (flair == 33) { // powders: clustered grains and occasional facets
+	
+			break;
+		}
+		case 33:
+		{ // powders: clustered grains and occasional facets
 		float coarse = cheap_hash(floor(pixel / 2.0));
 		float facet = triangle_wave((pixel.x * 1.37 + pixel.y * 0.73) / 3.0);
 		float speck = step(0.955, cheap_hash(pixel + vec2(5.0, 23.0)));
@@ -1463,10 +2110,11 @@ vec4 apply_material_flair(
 		float glint_grain = step(0.994, cheap_hash(pixel + vec2(floor(presentation_time() * 0.7) * 3.0, 9.0)));
 		colour.rgb += vec3(0.30, 0.28, 0.22) * glint_grain * (material_id == 26 || material_id == 27 ? 0.0 : 1.0);
 		colour = colour;
-	} else
-
-
-	if (flair == 34) { // Smoke: advected billows, dark cores, lit rims, drifting soot
+	
+			break;
+		}
+		case 34:
+		{ // Smoke: advected billows, dark cores, lit rims, drifting soot
 		float t = presentation_time();
 		float billow = fbm3(pixel / 9.0 + vec2(t * 0.05, t * 0.17));
 		float curl = fbm3(pixel / 4.0 + vec2(sin(t * 0.3 + pixel.y * 0.05) * 0.8, t * 0.32));
@@ -1483,10 +2131,11 @@ vec4 apply_material_flair(
 		colour.rgb = mix(colour.rgb, vec3(0.06, 0.06, 0.07), soot.x * 0.7);
 		colour.a = max(colour.a, soot.x * 0.8 * condition);
 		colour = colour;
-	} else
-
-
-	if (flair == 35) { // Steam: rising curls, bright plumes, condensation glints
+	
+			break;
+		}
+		case 35:
+		{ // Steam: rising curls, bright plumes, condensation glints
 		float t = presentation_time();
 		float plume = fbm3(vec2(pixel.x / 6.0 + sin(t * 0.4 + pixel.y * 0.08), pixel.y / 5.0 + t * 0.9));
 		float curl = value_noise(pixel / 2.5 + vec2(t * 0.6, t * 1.4));
@@ -1500,10 +2149,11 @@ vec4 apply_material_flair(
 		colour.rgb = mix(colour.rgb, vec3(0.95, 1.0, 1.0), drop.x * shine * 0.8);
 		colour.a = max(colour.a, drop.x * shine * 0.7);
 		colour = colour;
-	} else
-
-
-	if (flair == 36) { // Foam: nested bubble rims driven by remaining lifetime
+	
+			break;
+		}
+		case 36:
+		{ // Foam: nested bubble rims driven by remaining lifetime
 		vec2 bubble_cell = floor(pixel / 5.0);
 		float seed = cheap_hash(bubble_cell);
 		vec2 local = mod(pixel + vec2(seed * 3.7, seed * 1.9), 5.0) - vec2(2.5);
@@ -1525,10 +2175,11 @@ vec4 apply_material_flair(
 			* (1.0 - collapse);
 		colour.rgb += vec3(0.45, 0.50, 0.48) * pop * rim;
 		colour = colour;
-	} else
-
-
-	if (flair == 37) { // plant/fungus/seed organic fibres and nodes
+	
+			break;
+		}
+		case 37:
+		{ // plant/fungus/seed organic fibres and nodes
 		float vein_a = triangle_wave((pixel.x * 0.58 + pixel.y) / 5.0);
 		float vein_b = triangle_wave((pixel.x - pixel.y * 0.31) / 9.0);
 		float node = step(0.965, cheap_hash(pixel + vec2(13.0, 41.0)));
@@ -1543,10 +2194,11 @@ vec4 apply_material_flair(
 			colour.rgb = mix(colour.rgb, vec3(0.95, 0.55, 1.0), spot.x * (0.35 + glow * 0.5));
 		}
 		colour = colour;
-	} else
-
-
-	if (flair == 38) { // Ice: faceted crystal planes and a fixed cold sheen
+	
+			break;
+		}
+		case 38:
+		{ // Ice: faceted crystal planes and a fixed cold sheen
 		float facet_a = triangle_wave((pixel.x + pixel.y) / 7.0);
 		float facet_b = triangle_wave((pixel.x - pixel.y * 1.4) / 11.0);
 		float plane = 0.70 + facet_a * 0.18 + facet_b * 0.16;
@@ -1560,10 +2212,11 @@ vec4 apply_material_flair(
 		vec2 frozen = lattice_particle(pixel, 6.0, 0.25, 67.0);
 		colour.rgb = mix(colour.rgb, vec3(0.88, 0.96, 1.0), frozen.x * 0.5);
 		colour = colour;
-	} else
-
-
-	if (flair == 39) { // Acid/sludge: rolling chemical bands and rising bubbles
+	
+			break;
+		}
+		case 39:
+		{ // Acid/sludge: rolling chemical bands and rising bubbles
 		float speed = material_id == 12 ? 0.18 : 0.095;
 		vec2 bubble_tile = floor(pixel / 6.0);
 		float seed = cheap_hash(bubble_tile);
@@ -1590,10 +2243,24 @@ vec4 apply_material_flair(
 		float froth = smoothstep(0.62, 0.80, fbm3(pixel / 3.0 + vec2(presentation_time() * speed * 2.0, 0.0)));
 		colour.rgb += reactive_tint * froth * 0.35;
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
 
+	colour = colour;
 
-	if (flair == 40) { // Mercury: swirling liquid-metal reflections and pin highlights
+			break;
+		}
+	}
+		break;
+		}
+		case 5: {
+		switch (flair) {
+#endif
+		case 40:
+		{ // Mercury: swirling liquid-metal reflections and pin highlights
 		float t = presentation_time();
 		float swirl = swirl_field(pixel / 8.0, t, 0.16);
 		float detail = swirl_field(pixel / 3.5 + vec2(3.3, 8.1), t, 0.27);
@@ -1605,10 +2272,11 @@ vec4 apply_material_flair(
 			* (0.5 + 0.5 * sin(t * 5.0 + cheap_hash(pixel + vec2(2.0)) * 30.0));
 		colour.rgb += vec3(0.55, 0.62, 0.70) * pin;
 		colour = colour;
-	} else
-
-
-	if (flair == 41) { // Charged manufactured metal with crawling surface arcs
+	
+			break;
+		}
+		case 41:
+		{ // Charged manufactured metal with crawling surface arcs
 		vec2 local = mod(pixel, 12.0);
 		float seam = max(1.0 - step(0.55, local.x), 1.0 - step(0.55, local.y));
 		float brushed = triangle_wave((pixel.x + pixel.y * 0.15) / 8.0);
@@ -1626,10 +2294,11 @@ vec4 apply_material_flair(
 		colour.rgb += vec3(0.55, 0.85, 1.25) * arc_spark.x * condition
 			* step(0.5, sin(presentation_time() * 23.0 + arc_spark.y * 40.0));
 		colour = colour;
-	} else
-
-
-	if (flair == 42) { // Cloner: animated circuitry lattice and scan pulse
+	
+			break;
+		}
+		case 42:
+		{ // Cloner: animated circuitry lattice and scan pulse
 		vec2 local = mod(pixel, 6.0);
 		float trace = max(1.0 - step(0.62, local.x), 1.0 - step(0.62, local.y));
 		float node = 1.0 - step(1.05, length(local - vec2(1.0)));
@@ -1639,10 +2308,11 @@ vec4 apply_material_flair(
 		colour.rgb *= mix(0.62, 1.08 + scan * 0.25, max(trace, node));
 		colour.rgb += vec3(0.20, 0.05, 0.34) * node * scan;
 		colour = colour;
-	} else
-
-
-	if (flair == 43) { // Paste / wet Cement: heavy matte clumps, gentle decorative swell
+	
+			break;
+		}
+		case 43:
+		{ // Paste / wet Cement: heavy matte clumps, gentle decorative swell
 		float lump = cheap_hash(floor(pixel / vec2(3.0, 2.0)));
 		float fine = cheap_hash(pixel + vec2(7.0, 29.0));
 		// Decorative phase, not flow. Cement scales it by cure remaining;
@@ -1657,10 +2327,11 @@ vec4 apply_material_flair(
 			colour.rgb *= mix(1.0, 0.78, step(0.96, fine));
 		}
 		colour = colour;
-	} else
-
-
-	if (flair == 44) { // Slush: icy granules over a gentle decorative meltwater shimmer
+	
+			break;
+		}
+		case 44:
+		{ // Slush: icy granules over a gentle decorative meltwater shimmer
 		float grain = cheap_hash(floor(pixel / 2.0));
 		float facet = triangle_wave((pixel.x * 1.3 + pixel.y * 0.7) / 3.0);
 		float crystal = step(0.78, cheap_hash(pixel + vec2(3.0, 17.0)));
@@ -1671,10 +2342,11 @@ vec4 apply_material_flair(
 		float twinkle = crystal * step(0.92, cheap_hash(pixel + vec2(floor(presentation_time() * 1.5))));
 		colour.rgb += vec3(0.30, 0.38, 0.42) * twinkle;
 		colour = colour;
-	} else
-
-
-	if (flair == 45) { // Wet Asphalt/Cobblestone: solid substrate under a still film
+	
+			break;
+		}
+		case 45:
+		{ // Wet Asphalt/Cobblestone: solid substrate under a still film
 		if (material_id == 61) {
 			float row = floor(pixel.y / 4.0);
 			vec2 local = vec2(mod(pixel.x + mod(row, 2.0) * 2.5, 5.0) / 5.0,
@@ -1691,10 +2363,11 @@ vec4 apply_material_flair(
 		float sheen = smoothstep(0.62, 1.0, triangle_wave((pixel.x + pixel.y * 0.24) / 19.0));
 		colour.rgb += vec3(0.060, 0.080, 0.100) * sheen * (0.35 + pool * 0.65);
 		colour = colour;
-	} else
-
-
-	if (flair == 47) { // Plant: jittered leaf clusters, midribs, stems and a gentle sway
+	
+			break;
+		}
+		case 47:
+		{ // Plant: jittered leaf clusters, midribs, stems and a gentle sway
 		float t = presentation_time();
 		vec2 sway = vec2(sin(t * 0.9 + pixel.y * 0.35) * 0.35, 0.0);
 		vec3 leaf_cell = cell_field(pixel + sway, 2.7, 5.0);
@@ -1711,10 +2384,24 @@ vec4 apply_material_flair(
 		colour.rgb += vec3(0.06, 0.08, 0.02) * midrib * leaf;
 		colour.rgb = mix(colour.rgb, vec3(0.20, 0.34, 0.13), stem * 0.45);
 		colour = colour;
-	} else
+	
+			break;
+		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
 
+	colour = colour;
 
-	if (flair == 48) { // Fungus: mycelium web, fruiting knots and bioluminescent pulses
+			break;
+		}
+	}
+		break;
+		}
+		case 6: {
+		switch (flair) {
+#endif
+		case 48:
+		{ // Fungus: mycelium web, fruiting knots and bioluminescent pulses
 		float t = presentation_time();
 		float hypha_a = 1.0 - smoothstep(0.0, 0.07, abs(value_noise(pixel / 3.1) - 0.5));
 		float hypha_b = 1.0 - smoothstep(0.0, 0.05, abs(value_noise(pixel / 1.7 + vec2(19.0, 3.0)) - 0.5));
@@ -1728,10 +2415,11 @@ vec4 apply_material_flair(
 		colour.rgb = mix(colour.rgb, vec3(0.95, 0.55, 1.0), knot.x * (0.35 + 0.5 * (0.5 + 0.5 * sin(t * 1.4 + knot.y * 20.0))));
 		colour.rgb += vec3(0.45, 0.20, 0.60) * web * pulse;
 		colour = colour;
-	} else
-
-
-	if (flair == 49) { // Mite: iridescent chitin with glistening highlights
+	
+			break;
+		}
+		case 49:
+		{ // Mite: iridescent chitin with glistening highlights
 		float t = presentation_time();
 		float seed = cheap_hash(pixel + vec2(91.0));
 		float film = fract(seed * 0.35 + t * 0.22 + (pixel.x - pixel.y) * 0.045);
@@ -1740,10 +2428,11 @@ vec4 apply_material_flair(
 		float glisten = smoothstep(0.92, 1.0, sin(t * 6.0 + seed * 50.0) * 0.5 + 0.5);
 		colour.rgb += vec3(0.85, 0.90, 1.0) * glisten * 0.85;
 		colour = colour;
-	} else
-
-
-	if (flair == 50) { // Rocket: striped casing; an activated firework burns white-gold
+	
+			break;
+		}
+		case 50:
+		{ // Rocket: striped casing; an activated firework burns white-gold
 		float t = presentation_time();
 		if (condition > 0.0005) {
 			float flicker = 0.75 + 0.25 * sin(t * 37.0 + cheap_hash(pixel) * 60.0);
@@ -1755,16 +2444,35 @@ vec4 apply_material_flair(
 		colour.rgb += vec3(0.10) * step(0.6, sin(t * 2.0 + pixel.x) * 0.5 + 0.5) * 0.3;
 		colour = colour;
 	}
-	} else {
+	
+			break;
+		}
+		default: {
 
 	colour = colour;
+	
+			break;
+		}
+	}
+#ifdef CYBER_BOUNDED_CROSSFADE
+		break;
+		}
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+	// End exact flair bucket dispatch.
+#endif
 	}
 	return colour;
 }
 
 vec2 sampled_cell(vec2 pixel) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
-	return texture(current_world_texture, (clamped_pixel + vec2(0.5)) / world_size_px).rg;
+	return reference_current_cell((clamped_pixel + vec2(0.5)) / world_size_px);
 }
 
 int cell_material(vec2 cell) {
@@ -1809,7 +2517,7 @@ vec4 apply_growth_decor(vec4 colour, vec2 pixel) {
 		float level = 0.0;
 		for (int k = 0; k <= 5; k++) {
 			if (k == 0 && dx == 0.0) continue;
-			int id = sampled_material_id(vec2(centre, pixel.y + float(k)), false);
+			int id = reference_current_material_id(vec2(centre, pixel.y + float(k)));
 			if (id != 0) {
 				host = k == 0 ? -1 : id;
 				level = float(k);
@@ -1862,7 +2570,7 @@ vec4 apply_growth_decor(vec4 colour, vec2 pixel) {
 		float reach = 2.0 + floor(cheap_hash(vec2(pixel.x, 311.0)) * 4.0);
 		for (int k = 1; k <= 5; k++) {
 			if (float(k) > reach) break;
-			int id = sampled_material_id(pixel - vec2(0.0, float(k)), false);
+			int id = reference_current_material_id(pixel - vec2(0.0, float(k)));
 			if (id == 0) continue;
 			if (is_plant_host(id)) {
 				float leaf = step(0.5, mod(pixel.y + pixel.x, 3.0));
@@ -1885,7 +2593,7 @@ vec4 apply_vapour_trail(vec4 colour, vec2 pixel) {
 	vec2 trail_size = vapour_trail_size_px.x > 0.0 ? vapour_trail_size_px : view_size_px;
 	vec2 uv = (pixel - vapour_trail_origin_px + vec2(0.5)) / trail_size;
 	if (any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) return colour;
-	vec2 ghost = texture(vapour_trail_texture, uv).rg * vapour_trail_strength;
+	vec2 ghost = textureLod(vapour_trail_texture, uv, 0.0).rg * vapour_trail_strength;
 	if (ghost.x + ghost.y < 0.01) return colour;
 	float t = presentation_time();
 	float wisp = 0.55 + 0.45 * fbm3(pixel / 4.0 + vec2(t * 0.25, t * 0.8));
@@ -1967,6 +2675,27 @@ bool inside_rigid_body(vec2 world_pixel, vec4 body_data, float body_rotation) {
 	return abs(local_position.x) <= half_size.x && abs(local_position.y) <= half_size.y;
 }
 
+// Darkening tint per absorbing powder and liquid slot (absorption.hpp rows).
+vec3 absorption_tint(int material_id, int slot) {
+	if (material_id == 2 && slot == 1) return vec3(0.60, 0.57, 0.53); // Sand + Brine: greyer, salt-crusted
+	if (material_id == 14) return vec3(0.55, 0.42, 0.34); // Dust + Water: brown mud
+	if (material_id == 26) return vec3(0.62, 0.66, 0.78); // Gunpowder + Water: dull, cool
+	return vec3(0.46, 0.47, 0.54); // Sand + Water
+}
+
+bool absorbs_liquid(int material_id) {
+	return material_id == 2 || material_id == 14 || material_id == 26;
+}
+
+vec4 apply_absorption_tint(vec4 colour, int material_id, float condition) {
+	if (absorbs_liquid(material_id) && condition > 0.002) {
+		int packed = int(round(condition * 255.0));
+		float wet = float(packed & 63) / 63.0;
+		colour.rgb *= mix(vec3(1.0), absorption_tint(material_id, packed >> 6), clamp(wet * 2.0, 0.0, 1.0));
+	}
+	return colour;
+}
+
 bool is_temporally_smoothed_material(int material_id) {
 	return material_id == 2
 		|| material_id == 3
@@ -2019,16 +2748,23 @@ int water_add_ordered_sample(int mask, int sample_count, int rank, int subcell) 
 	return mask + 8;
 }
 
-int sampled_water_condition_byte(vec2 pixel, bool previous_snapshot) {
+int sampled_water_condition_byte(vec2 pixel, bool previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	, out int c006a_neighbour_id
+#endif
+) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
 	vec2 world_uv = (clamped_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample;
 	if (previous_snapshot) {
-		cell_sample = texture(previous_world_texture, world_uv).rg;
+		cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
 	} else {
-		cell_sample = texture(current_world_texture, world_uv).rg;
+		cell_sample = textureLod(current_world_texture, world_uv, 0.0).rg;
 	}
 	int material_id = int(floor(cell_sample.r * 255.0 + 0.5));
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	c006a_neighbour_id = material_id;
+#endif
 	if (material_id != 3) return 0;
 	return int(floor(cell_sample.g * 255.0 + 0.5));
 }
@@ -2037,20 +2773,47 @@ int water_oriented_mask(
 	int condition_byte,
 	vec2 world_pixel,
 	bool previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	, out bool c006a_neighbours_ready, out ivec4 c006a_neighbours
+#endif
 ) {
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	c006a_neighbours_ready = false;
+	c006a_neighbours = ivec4(0);
+#endif
+
 	int samples = water_coverage_samples(condition_byte);
 	if (samples == 0) return 0;
+	// A full cell contains all four subcells for every gradient/orientation.
+	// Do not fetch four neighbours merely to permute an already-full mask.
+	if (samples == 4) return 15;
 
 	int gradient_x = sampled_water_condition_byte(
 		world_pixel + vec2(1.0, 0.0), previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_neighbours.w
+#endif
 	) - sampled_water_condition_byte(
 		world_pixel + vec2(-1.0, 0.0), previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_neighbours.z
+#endif
 	);
 	int gradient_y = sampled_water_condition_byte(
 		world_pixel + vec2(0.0, 1.0), previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_neighbours.y
+#endif
 	) - sampled_water_condition_byte(
 		world_pixel + vec2(0.0, -1.0), previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_neighbours.x
+#endif
 	);
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	// All four original explicit-LOD samples and ID decodes completed.
+	c006a_neighbours_ready = true;
+#endif
 	int magnitude_x = abs(gradient_x);
 	int magnitude_y = abs(gradient_y);
 	int magnitude = max(magnitude_x, magnitude_y);
@@ -2123,7 +2886,15 @@ int displayed_material_id(
 	vec2 world_pixel,
 	vec2 cell_fraction,
 	bool previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	, out bool c006a_neighbours_ready, out ivec4 c006a_neighbours
+#endif
 ) {
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	c006a_neighbours_ready = false;
+	c006a_neighbours = ivec4(0);
+#endif
+
 	if (material_id != 3 || condition_projection_enabled <= 0.5) {
 		return material_id;
 	}
@@ -2135,7 +2906,11 @@ int displayed_material_id(
 	int samples = water_coverage_samples(condition_byte);
 	int mask = water_coverage_mask(samples);
 	if (water_presentation_mode >= 1.5) {
-		mask = water_oriented_mask(condition_byte, world_pixel, previous_snapshot);
+		mask = water_oriented_mask(condition_byte, world_pixel, previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+			, c006a_neighbours_ready, c006a_neighbours
+#endif
+		);
 	}
 	int subcell_x = cell_fraction.x >= 0.5 ? 1 : 0;
 	int subcell_y = cell_fraction.y >= 0.5 ? 1 : 0;
@@ -2511,7 +3286,7 @@ vec4 apply_structured_fill(
 
 	if (material_id == 9) { // Ice: frosted top, icicles hanging from open undersides
 		if (top_open) colour.rgb = mix(colour.rgb, vec3(0.92, 0.97, 1.0), 0.55);
-		if (extent.y < 2.5 && bottom_open || extent.y < 2.5 && is_open_cell(sampled_material_id(pixel + vec2(0.0, extent.y + 1.0), false))) {
+		if (extent.y < 2.5 && bottom_open || extent.y < 2.5 && is_open_cell(reference_current_material_id(pixel + vec2(0.0, extent.y + 1.0)))) {
 			float icicle = cheap_hash(vec2(pixel.x, 71.0));
 			float reach = 1.0 + icicle * 2.5;
 			if (extent.y + 0.5 < 3.0 - reach) colour.a = 0.0;
@@ -2680,12 +3455,12 @@ vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, ou
 		(variation_index + 0.5) / material_lut_size.x,
 		(float(material_id) + 0.5) / material_lut_size.y
 	);
-	vec4 colour = texture(material_lut, lut_uv);
+	vec4 colour = textureLod(material_lut, lut_uv, 0.0);
 	float program_v = (float(material_id) + 0.5) / 256.0;
-	vec4 tint = texture(material_program_lut, vec2(0.125, program_v));
-	vec4 curve_value = texture(material_program_lut, vec2(0.375, program_v));
-	vec4 alpha_emission = texture(material_program_lut, vec2(0.625, program_v));
-	vec4 emission_colour = texture(material_program_lut, vec2(0.875, program_v));
+	vec4 tint = textureLod(material_program_lut, vec2(0.125, program_v), 0.0);
+	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
+	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
+	vec4 emission_colour = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
 	float response = smoothstep(curve_value.x, curve_value.y, condition);
 	colour.rgb *= mix(curve_value.z, curve_value.w, response);
 	colour.rgb = mix(colour.rgb, tint.rgb, tint.a * response);
@@ -2704,46 +3479,169 @@ vec4 material_colour(
 	float condition,
 	vec2 world_pixel,
 	bool previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	, bool c006a_neighbours_ready, ivec4 c006a_neighbours
+#endif
 ) {
 	int flair;
 	vec4 colour = material_base_colour(material_id, condition, world_pixel, flair);
-	// One gather of the four neighbours (from the snapshot being shaded)
-	// feeds the structured fills, the volume/contact stage and the relief.
-	ivec4 neighbours = ivec4(
-		sampled_material_id(world_pixel + vec2(0.0, -1.0), previous_snapshot),
-		sampled_material_id(world_pixel + vec2(0.0, 1.0), previous_snapshot),
-		sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
-		sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot)
-	);
-	// Gather extent once and keep the ordinary finish at one dispatch site.
-	bool structured = uses_structured_fill(material_id);
-	bool building = material_id >= 81 && material_id <= LAST_MATERIAL_ID;
-	vec4 extent = vec4(0.0);
-	if (structured) {
-		extent = region_extent(world_pixel, material_id, neighbours, previous_snapshot);
-	}
-	if (!building && (!structured || structured_ordinary_flair(material_id, extent))) {
-		colour = apply_material_flair(colour, material_id, flair, world_pixel, condition);
-	}
-	if (building) {
-		BuildGeometry geometry = default_build_geometry(world_pixel);
-		if (structured) {
-			geometry = probed_build_geometry(world_pixel, neighbours, extent);
+	// Renaissance finishes (including Megaflora) use only their own cell,
+	// world coordinate and live appearance program. None enters structured
+	// fills, neighbour relief or volume/contact. Keep their one ordinary-flair
+	// dispatch, without paying four unused neighbourhood fetches per fragment.
+	// Unknown/future IDs conservatively retain the original full path.
+	bool local_finish_only = material_id >= 132 && material_id <= 197;
+	ivec4 neighbours = ivec4(0);
+	if (!local_finish_only) {
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		if (c006a_neighbours_ready) {
+			neighbours = c006a_neighbours;
+		} else {
+#endif
+		// One gather from the snapshot being shaded feeds all neighbour users.
+		neighbours = ivec4(
+			sampled_material_id(world_pixel + vec2(0.0, -1.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(0.0, 1.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot)
+		);
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
 		}
-		colour = apply_building_finish(colour, material_id, world_pixel, geometry, condition);
-	} else if (structured) {
-		colour = apply_structured_fill(
-			colour, material_id, flair, world_pixel, neighbours, extent, condition);
+#endif
 	}
-	colour = apply_volume_and_contact(
-		colour, material_id, world_pixel, neighbours, previous_snapshot, condition);
-	return apply_neighbour_relief(colour, material_id, neighbours);
+	// A sampled Empty row with zero flair cannot use general finish work.
+	// Keep the live LUT, custom flair, and neighbour relief.
+	if (material_id != 0 || flair != 0) {
+		// Gather extent once and keep the ordinary finish at one dispatch site.
+		bool structured = uses_structured_fill(material_id);
+		bool building = material_id >= 81 && material_id <= LAST_MATERIAL_ID;
+		vec4 extent = vec4(0.0);
+		if (structured) {
+			extent = region_extent(world_pixel, material_id, neighbours, previous_snapshot);
+		}
+		// These material families dispatch by ID before the legacy flair switch.
+		// Their zero flair is still a real finish (including mature Megaflora).
+		if (!building && (flair != 0 || local_finish_only)
+				&& (!structured || structured_ordinary_flair(material_id, extent))) {
+			colour = apply_material_flair(colour, material_id, flair, world_pixel, condition);
+		}
+		if (building) {
+			BuildGeometry geometry = default_build_geometry(world_pixel);
+			if (structured) {
+				geometry = probed_build_geometry(world_pixel, neighbours, extent);
+			}
+			colour = apply_building_finish(colour, material_id, world_pixel, geometry, condition);
+		} else if (structured) {
+			colour = apply_structured_fill(
+				colour, material_id, flair, world_pixel, neighbours, extent, condition);
+		}
+		if (material_id != 0 && !local_finish_only) {
+			colour = apply_volume_and_contact(
+				colour, material_id, world_pixel, neighbours, previous_snapshot, condition);
+		}
+	}
+	if (!local_finish_only) {
+		colour = apply_neighbour_relief(colour, material_id, neighbours);
+	}
+	// The same snapshot-local tint serves direct, cached and previous finishes.
+	return apply_absorption_tint(colour, material_id, condition);
 }
 
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+// Make side RGB conversion deterministic before the canvas output/target path.
+// A half-representable result cannot acquire another downward conversion there.
+float material_side_rgb_component(float scalar) {
+	uint bits = floatBitsToUint(scalar);
+	uint magnitude = bits & uint(0x7fffffff);
+	if (magnitude < uint(0x38800000)) {
+		// Binary16 subnormals have uniform spacing 2^-24. Keep ties even and
+		// preserve signed zero without depending on a driver's half conversion.
+		uint integer = uint(0);
+		if (magnitude >= uint(0x33000000)) {
+			uint shift = uint(126) - (magnitude >> uint(23));
+			uint significand = (magnitude & uint(0x7fffff)) | uint(0x800000);
+			integer = significand >> shift;
+			uint remainder = significand & ((uint(1) << shift) - uint(1));
+			uint halfway = uint(1) << (shift - uint(1));
+			if (remainder > halfway || (remainder == halfway && (integer & uint(1)) != uint(0))) {
+				integer += uint(1);
+			}
+		}
+		// Moving the float32 exponent is exact; a decimal scale literal could
+		// itself round below 2^-24 before a truncating target conversion.
+		uint rounded = integer == uint(0) ? uint(0)
+			: floatBitsToUint(float(integer)) - (uint(24) << uint(23));
+		bits = rounded | (bits & uint(0x80000000));
+	} else if (magnitude < uint(0x7f800000)) {
+		// A normal half keeps ten mantissa bits. Retain exact ties-even while
+		// carrying into the exponent at a binade boundary.
+		bits = (bits + uint(4095) + ((bits >> uint(13)) & uint(1))) & ~uint(8191);
+	}
+	return uintBitsToFloat(bits);
+}
+
+vec3 material_side_rgb_payload(vec3 colour) {
+	return vec3(material_side_rgb_component(colour.r),
+		material_side_rgb_component(colour.g), material_side_rgb_component(colour.b));
+}
+
+// Preserve alpha exactly across the side target. Independent half rounding of
+// straight RGB and alpha compounds when the final canvas premultiplies them.
+// Integer limbs up to 2047 are exact in RGBA16F; the second texel already has
+// three payload channels, so this requires no extra texels or render targets.
+vec3 material_side_alpha_payload(float alpha) {
+	uint bits = floatBitsToUint(alpha);
+	return vec3(float(bits & uint(2047)), float((bits >> uint(11)) & uint(2047)),
+		float(bits >> uint(22)));
+}
+
+float material_side_alpha(vec3 payload) {
+	uvec3 limbs = uvec3(round(payload));
+	return uintBitsToFloat(limbs.r | (limbs.g << uint(11)) | (limbs.b << uint(22)));
+}
+
+vec4 material_side_colour(sampler2D side_texture, vec2 logical_pixel) {
+	int first = (int(logical_pixel.y) * int(palette_side_logical_size_px.x) + int(logical_pixel.x)) * 2;
+	int width = int(palette_side_storage_size_px.x);
+	ivec2 storage = ivec2(first % width, first / width);
+	return vec4(texelFetch(side_texture, storage, 0).rgb,
+		material_side_alpha(texelFetch(side_texture, storage + ivec2(1, 0), 0).rgb));
+}
+
+#endif
+
 void fragment() {
+	bool inside_view;
+	vec2 continuous_world_pixel;
+	vec2 cache_storage_pixel = vec2(0.0);
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+	vec2 side_storage_pixel = vec2(0.0);
+	vec2 side_raster_sample = vec2(0.0);
+	if (palette_side_write_enabled) {
+		side_storage_pixel = floor(UV * palette_side_storage_size_px);
+		int linear_sample = (int(side_storage_pixel.y) * int(palette_side_storage_size_px.x) + int(side_storage_pixel.x)) / 2;
+		vec2 logical_sample = vec2(float(linear_sample % int(palette_side_logical_size_px.x)),
+			float(linear_sample / int(palette_side_logical_size_px.x)));
+		inside_view = linear_sample < int(palette_side_logical_size_px.x * palette_side_logical_size_px.y);
+		if (palette_side_raster) {
+			side_raster_sample = floor(content_screen_origin) + logical_sample + vec2(0.5);
+			inside_view = inside_view && all(greaterThanEqual(side_raster_sample, content_screen_origin))
+				&& all(lessThan(side_raster_sample, content_screen_origin + content_screen_size));
+			continuous_world_pixel = (side_raster_sample - world_zero_screen) * world_units_per_screen_pixel;
+		} else {
+			continuous_world_pixel = palette_cache_origin_px + (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
+		}
+	} else if (palette_cache_write_enabled) {
+		inside_view = true;
+		float cache_stride = palette_cache_rgba_payload ? 1.0 : 2.0;
+		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(cache_stride, 1.0));
+		vec2 logical_sample = vec2(floor(cache_storage_pixel.x / cache_stride), cache_storage_pixel.y);
+		continuous_world_pixel = palette_cache_origin_px
+			+ (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
+	} else {
 	vec2 view_min = view_rect_uv.xy;
 	vec2 view_max = view_rect_uv.xy + view_rect_uv.zw;
-	bool inside_view = UV.x >= view_min.x && UV.y >= view_min.y
+	inside_view = UV.x >= view_min.x && UV.y >= view_min.y
 		&& UV.x < view_max.x && UV.y < view_max.y;
 	vec2 raw_fitted_uv = (UV - view_min) / max(view_rect_uv.zw, vec2(0.000001));
 	vec2 fitted_uv = clamp(
@@ -2754,7 +3652,42 @@ void fragment() {
 	// Select cells at the final raster. Retaining the exact snapped screen phase
 	// makes a one-pixel pan use identical arithmetic at the translated sample,
 	// even where fractional zoom places that sample on a world-cell boundary.
-	vec2 continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;
+	continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;
+	if (native_pixel_mapping_enabled) {
+		vec2 sample_position = floor(content_screen_origin + raw_fitted_uv * content_screen_size) + vec2(0.5);
+		side_raster_sample = sample_position;
+		// Clip in the same physical space as picking. UV roundoff at a fitted
+		// half-pixel edge must not drop the first column or leak the last row.
+		inside_view = all(greaterThanEqual(sample_position, content_screen_origin))
+			&& all(lessThan(sample_position, content_screen_origin + content_screen_size));
+		continuous_world_pixel = (sample_position - world_zero_screen) * world_units_per_screen_pixel;
+	}
+	}
+	vec2 world_pixel = floor(continuous_world_pixel);
+	vec2 cell_fraction = fract(continuous_world_pixel);
+#else
+	if (palette_cache_write_enabled) {
+		inside_view = true;
+		float cache_stride = palette_cache_rgba_payload ? 1.0 : 2.0;
+		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(cache_stride, 1.0));
+		vec2 logical_sample = vec2(floor(cache_storage_pixel.x / cache_stride), cache_storage_pixel.y);
+		continuous_world_pixel = palette_cache_origin_px
+			+ (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
+	} else {
+	vec2 view_min = view_rect_uv.xy;
+	vec2 view_max = view_rect_uv.xy + view_rect_uv.zw;
+	inside_view = UV.x >= view_min.x && UV.y >= view_min.y
+		&& UV.x < view_max.x && UV.y < view_max.y;
+	vec2 raw_fitted_uv = (UV - view_min) / max(view_rect_uv.zw, vec2(0.000001));
+	vec2 fitted_uv = clamp(
+		raw_fitted_uv,
+		vec2(0.0),
+		vec2(0.999999)
+	);
+	// Select cells at the final raster. Retaining the exact snapped screen phase
+	// makes a one-pixel pan use identical arithmetic at the translated sample,
+	// even where fractional zoom places that sample on a world-cell boundary.
+	continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;
 	if (native_pixel_mapping_enabled) {
 		vec2 sample_position = floor(content_screen_origin + raw_fitted_uv * content_screen_size) + vec2(0.5);
 		// Clip in the same physical space as picking. UV roundoff at a fitted
@@ -2763,48 +3696,153 @@ void fragment() {
 			&& all(lessThan(sample_position, content_screen_origin + content_screen_size));
 		continuous_world_pixel = (sample_position - world_zero_screen) * world_units_per_screen_pixel;
 	}
+	}
 	vec2 world_pixel = floor(continuous_world_pixel);
 	vec2 cell_fraction = fract(continuous_world_pixel);
+#endif
+	// Reuse the direct path's exact cell/subcell classification. Subtracting
+	// the cache origin before floor can round a value just below an integer
+	// onto the next cell, producing a raster seam on ANGLE.
+	vec2 cache_pixel = (world_pixel - palette_cache_origin_px) * palette_cache_samples_per_cell
+		+ floor(cell_fraction * palette_cache_samples_per_cell);
+	// Keep the built-in CanvasItem sample outside varying cache control flow.
+	// Its caller-selected filtering remains unchanged; named presentation
+	// samplers below use explicit level zero because none enable mip filtering.
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
-	vec2 previous_cell_sample = texture(previous_world_texture, world_uv).rg;
+	bool cached = palette_cache_enabled && !palette_cache_write_enabled
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+		&& !palette_side_write_enabled
+#endif
+		&& inside_view
+		&& all(greaterThanEqual(cache_pixel, vec2(0.0)))
+		&& all(lessThan(cache_pixel, palette_cache_size_px));
+	if (cached) {
+		if (palette_cache_rgba_payload) {
+			COLOR = texelFetch(palette_cache_texture, ivec2(cache_pixel), 0);
+		} else {
+			ivec2 storage_pixel = ivec2(cache_pixel) * ivec2(2, 1);
+			vec3 cached_rgb = texelFetch(palette_cache_texture, storage_pixel, 0).rgb;
+			float cached_alpha = texelFetch(palette_cache_texture, storage_pixel + ivec2(1, 0), 0).r;
+			COLOR = vec4(cached_rgb, cached_alpha);
+		}
+	} else {
 	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
-	int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 	float condition = cell_sample.g;
-	float previous_condition = previous_cell_sample.g;
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	bool c006a_current_neighbours_ready;
+	ivec4 c006a_current_neighbours;
+#endif
 	int material_id = displayed_material_id(
 		stored_material_id,
 		condition,
 		world_pixel,
 		cell_fraction,
 		false
-	);
-	int previous_material_id = displayed_material_id(
-		previous_stored_material_id,
-		previous_condition,
-		world_pixel,
-		cell_fraction,
-		true
-	);
-	vec4 colour = material_colour(inside_view ? material_id : 0,
-		inside_view ? condition : 0.0, world_pixel, false);
-	if (
-		inside_view && previous_material_id != material_id
-		&& (
-			is_temporally_smoothed_material(material_id)
-			|| is_temporally_smoothed_material(previous_material_id)
-		)
-	) {
-#ifdef CYBER_BOUNDED_CROSSFADE
-		// ANGLE only: fade from the base colour, so the full finish inlines once.
-		int previous_flair;
-		vec4 previous_colour = material_base_colour(
-			previous_material_id, previous_condition, world_pixel, previous_flair);
-#else
-		vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_current_neighbours_ready, c006a_current_neighbours
 #endif
-		colour = mix(previous_colour, colour, snapshot_blend);
+	);
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+	vec2 side_pixel = palette_side_raster
+		? floor(side_raster_sample) - floor(content_screen_origin) : cache_pixel;
+	bool side_available = palette_side_read_enabled && !palette_side_write_enabled && inside_view
+		&& all(greaterThanEqual(side_pixel, vec2(0.0)))
+		&& all(lessThan(side_pixel, palette_side_logical_size_px));
+	bool finish_needed = true;
+	if (palette_side_write_enabled && palette_side_previous_pass && palette_side_prune_enabled) {
+		int current_stored_id = int(floor(textureLod(palette_cache_texture, world_uv, 0.0).r * 255.0 + 0.5));
+		// Only Water can project a stored identity into Empty. Keep its full
+		// previous finish; all other IDs retain the exact original predicate.
+		if (stored_material_id != 3 && current_stored_id != 3) {
+			finish_needed = current_stored_id != stored_material_id
+				&& (is_temporally_smoothed_material(current_stored_id)
+					|| is_temporally_smoothed_material(stored_material_id));
+		}
 	}
+	vec4 colour;
+	if (!finish_needed) {
+		// This value cannot be consumed by the unchanged final mix predicate.
+		colour = vec4(0.0);
+	} else if (side_available && !palette_side_raster) {
+		colour = material_side_colour(palette_side_current_texture, side_pixel);
+	} else {
+		colour =
+#else
+	vec4 colour =
+#endif
+	material_colour(inside_view ? material_id : 0,
+		inside_view ? condition : 0.0, world_pixel, false
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_current_neighbours_ready, c006a_current_neighbours
+#endif
+	);
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+	}
+#endif
+	// Once interpolation has reached its endpoint the previous publication
+	// cannot affect the result. Keep the transition path unchanged below it,
+	// including live condition/LUT edits and previous-side neighbourhood reads.
+	if (
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+		!palette_side_write_enabled &&
+#endif
+		inside_view
+#ifdef CYBER_BOUNDED_CROSSFADE
+		&& snapshot_blend != 1.0
+#endif
+	) {
+		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
+		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
+		float previous_condition = previous_cell_sample.g;
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		// The previous bounded finish does not consume neighbour IDs.
+		bool c006a_previous_neighbours_ready;
+		ivec4 c006a_previous_neighbours;
+#endif
+		int previous_material_id = displayed_material_id(
+			previous_stored_material_id,
+			previous_condition,
+			world_pixel,
+			cell_fraction,
+			true
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+			, c006a_previous_neighbours_ready, c006a_previous_neighbours
+#endif
+		);
+		if (previous_material_id != material_id && (
+				is_temporally_smoothed_material(material_id)
+				|| is_temporally_smoothed_material(previous_material_id))) {
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+			vec4 previous_colour;
+			if (side_available) {
+				previous_colour = material_side_colour(palette_side_previous_texture, side_pixel);
+			} else {
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+			// ANGLE only: fade from the base colour, so the full finish inlines once.
+			int previous_flair;
+#endif
+#ifndef CYBER_FULL_HISTORY_TRANSPORT
+			vec4
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+			previous_colour = material_base_colour(
+				previous_material_id, previous_condition, world_pixel, previous_flair);
+			previous_colour = apply_absorption_tint(previous_colour, previous_material_id, previous_condition);
+#else
+			previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
+#endif
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+			}
+#endif
+
+			colour = mix(previous_colour, colour, snapshot_blend);
+		}
+	}
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+	if (!palette_side_write_enabled) {
+#endif
 	if (material_id == 0 && inside_view) {
 		// Growth, sparks, embers and fumes sample the current publication at
 		// most nine cells away. Vapour can outlive the originating material.
@@ -2812,7 +3850,10 @@ void fragment() {
 		bool outside_sources = ambient_bounds_valid && (
 			any(lessThan(sample_origin, ambient_source_bounds.xy - vec2(9.0))) ||
 			any(greaterThanEqual(sample_origin, ambient_source_bounds.zw + vec2(9.0))));
-		if (ambient_sources_absent || outside_sources) {
+		bool outside_particles = particle_bounds_valid && (
+			any(lessThan(sample_origin, particle_source_bounds.xy - vec2(9.0))) ||
+			any(greaterThanEqual(sample_origin, particle_source_bounds.zw + vec2(9.0))));
+		if (ambient_sources_absent || outside_sources || particle_sources_absent || outside_particles) {
 			colour = apply_vapour_trail(colour, world_pixel);
 		} else {
 			colour = apply_ambient_particles(colour, world_pixel);
@@ -2845,5 +3886,26 @@ void fragment() {
 		colour = rigid_body_colour;
 	}
 
-	COLOR = colour;
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+	}
+	if (palette_side_write_enabled) {
+		COLOR = int(side_storage_pixel.x) % 2 == 0
+			? vec4(material_side_rgb_payload(colour.rgb), 1.0) : vec4(material_side_alpha_payload(colour.a), 1.0);
+	} else
+#endif
+	if (palette_cache_write_enabled) {
+		// Alpha=1 stores the raw payload through the unchanged canvas blend.
+		// Separate alpha storage preserves transparent and HDR values.
+#ifdef CYBER_RGBA_CACHE_WRITE
+		// No framebuffer blend premultiplies RGB: one RGBA16F texel carries
+		// the same four half-float components as the literal opaque pair.
+		COLOR = colour;
+#else
+		COLOR = int(cache_storage_pixel.x) % 2 == 0
+			? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);
+#endif
+	} else {
+		COLOR = colour;
+	}
+	}
 }

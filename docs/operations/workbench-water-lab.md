@@ -4,11 +4,59 @@ status: Current
 document-kind: guide
 canonical-for: [workbench-water-lab-controls]
 scope: Water Lab controls, existing Wave behavior and candidate PF renaissance construction overrides
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-11
 related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md, ../architecture/pressure-optimization.md, ../reference/configuration-reference.md]
 ---
 
 # Workbench Water Lab
+
+
+## Cumulative 009 Water recovery
+
+The ordinary Workbench's **Water Lab…** action stays in the visible quick-action
+row when the control shelf is collapsed, including vehicle and ocean starts.
+The separate live performance strip shows FPS, frame milliseconds, completed
+ticks per wall second from the named backend, tick/worker-step duration, render exchange,
+snapshot copy, texture upload, worker request/capacity and active Water law.
+It reads existing copied instrumentation. Pausing or replacing a World restarts
+the rate sample; scalar fallback is labelled explicitly. Worker participation retains its native sample tick and
+requires the existing Details sampling path.
+
+**Solvers & scenes → Stage Water profile** retains all eleven Water Dynamics
+donor profiles. An appended **Raw Wave · reference (spill off)** stages the
+historical v2 Wave parameter point with spill, ballistic Water and face release
+disabled. **Gameplay Wave** restores the accepted gameplay bundle. **Wave Fast
+Lip · reference** and **Wave tuning → Fast lip drain** stage the same exact
+Claude #922 bundle: coast 256, three rounds, throw speed 512 and 1024 releases.
+Apply installs the existing high-rate prepared-world rule with 32768 ballistic
+slots. These are explicit selections; ordinary launch defaults have not been promoted.
+The explicit `--workbench --claude-fast-lip` comparison entry restores Claude
+#922's initial gameplay Wave/Fast Lip bundle and FreeMass carrier. Plain
+`--workbench` retains PF bulk, pour 8 and inertia, including the cumulative
+compartment-capacity parser. Both the direct Fast lip drain button and gallery
+profile 6 stage gameplay and overrides before enabling Wave, matching #922's
+original order. Recovery envelopes and explicit caller selections retain
+priority. Actual original-source comparison and renewed physical acceptance
+remain separate from configuration recovery.
+
+**Transport & spray → Pour rate** remains numeric from 0 through 32; the accepted
+PF bulk-inertia reference uses 8. The adjacent **Applied PF transport** line
+shows copied native bulk, pour, inertia and ballistic capacity. Requested bulk,
+pour and inertia differences now participate in STAGED/APPLIED readback.
+Controls never establish activation without the native receipt. Apply retains
+authored materials while replacing law state; Wave momentum is reset.
+
+The recovered #929 tests cover real prepared capacity, cancellation, threshold
+256, disabled spill/release, quantity conservation and bidirectional PF/Wave
+replacement. The existing twelve Water Dynamics profile/Load transitions remain
+unchanged. Resulting-source execution is reported by mission 009 separately;
+source recovery alone is not functional or physical qualification.
+
+PressureFlow spiking, persistent oscillation, connected-column and fast-gas
+instability, sealed/evacuated-atmosphere sensitivity, and C2048 Sand/Water
+compartment exhaustion remain owner-deferred defects. Angled and shallow-angle
+Waterwall observations also remain adverse evidence. No numerical law, gas
+allocator, capacity escalation or solver default is changed by this recovery.
 
 The owner's evaluation found the top Workbench toolbar had become a stack of
 Water solver, comparison, live status, equipment and apparatus rows. Wave Flow was
@@ -18,12 +66,14 @@ it deliberately does **not** add another Water solver or native authority.
 
 ## Entry and navigation
 
+In the cumulative candidate, the retained foundation shelf exposes **Tools & settings → Water Lab…**. If the shelf is hidden, use **Controls** or **Ctrl+F1**; **Commands / Ctrl+K** also finds the action. This relocation preserves the existing Lab and its callbacks.
+
 The Workbench has **one** permanent **Water Lab…** entry in the top toolbar.
 Open it to access a resizable, scrollable, non-modal five-tab Water Lab:
 
 | Tab | Controls |
 |---|---|
-| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; four authored comparison scenes and pool workers |
+| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; sixteen authored comparison scenes, twelve staged profiles and pool workers |
 | Wave tuning | Bounded Wave controls, Body push (Water force on Rapier actors), presets, Reset, Revert and native values |
 | Transport & spray | Ballistic, IN signed, face release and tuning, PF gas/capacity, Fast PF gas, PF bulk/pour/inertia, fine cores, impact spray, jet tuning |
 | Equipment | Valves, drains, nozzles, aiming, pumps, supply, placement and built-in equipment starts |
@@ -52,6 +102,23 @@ currently dormant family; an already active shared family keeps its current
 parameters, including its defaults. Native validation still decides admission.
 The [water ramp evaluation](../audits/2026-11-19-wave-water-ramp-003.md) compares the fresh settings against Sloshy + Max over-ledge on the same authored canvas.
 
+## Ordinary Water Feel transition candidate — 007
+
+The separate [007 Water successor](performance-purge-007.md#workbench-to-water-feel-successor)
+repairs the existing ordinary Water Feel Apply/Reset path after an explicit PF
+Workbench session. It preserves the PF launch settings and native validation;
+destination-incompatible PF construction options are cleared only in a private
+candidate. Refused preparation retains the old World and main-thread actor
+owner. Accepted installation requires the actual request serial and new
+generation before Main retires that owner and restores the Water presentation
+extent. A second pending Apply is refused.
+
+This is a source-specific experimental correction, not a new solver, alternate
+Water Lab menu or accepted default. Original public-controller and native
+controls retain their original scope. The `311da0ce` owner/pause/four-cell
+follow-up passed on hosted Windows; physical Windows/NVIDIA evaluation,
+broader platform qualification and accepted-main admission remain separate.
+
 ## PressureFlow renaissance controls
 
 **Owner-authorized #920 admission candidate, 2026-12-04.** The selected Water
@@ -77,6 +144,30 @@ PressureFlow speedup: turn it off to compare the ordinary PressureFlow kernel.
 The exact head-repair, lookup and fixed-point-gas optimizations operate
 separately. Check the native Applied/Requested readback after applying settings.
 
+### Explicit gas capacity
+
+In **Transport & spray**, **PF gas capacity 2048** selects the existing C2048
+construction profile. Off selects ordinary C1024. The adjacent **native 1024**
+or **native 2048** label comes from the accepted native World; a staged checkbox
+does not change that label. The fixed status also reports requested and native
+capacity and retains any refusal.
+
+Changing capacity requires a **fresh World**. Choose the capacity, then use
+**Solvers & scenes → Load / reset scene** to rebuild the authored comparison
+canvas. Save an authored canvas first if it is needed. **Apply solver / tuning**
+preserves live physical state and refuses a same-law capacity mismatch; it does
+not silently resize or discard gas compartments. A restored physical state must
+use its original capacity contract.
+
+The 008 portable configuration can select C2048 before a fresh launch. The
+equivalent explicit source launch is `--workbench
+--workbench-pressure-gas-capacity=2048`; `1024` selects the historical comparison.
+Only those two values are accepted. Absence retains the existing ordinary
+default. Accepted recovery settings and caller-supplied construction settings
+take precedence over a launch profile. Capacity is independent of solver,
+gas cadence, native optimizations and graphical options. Wave Flow and other
+non-PressureFlow laws retain their ordinary construction capacity.
+
 A saved starting canvas remains an authored starting recipe. Native exact
 B2 continuation requires the same construction options when restoring; its
 fall-speed and inertia parcel state have separate native save/hash coverage.
@@ -85,6 +176,39 @@ and the [source-backed solver contract](../architecture/pressure-optimization.md
 for the supported domain and preserved limitations. The
 [original investigation](../audits/2026-12-03-pf-renaissance-001.md) retains the
 selected spike correction, measurements and accepted performance trade-offs.
+
+## Water Dynamics 006 (experimental)
+
+The Solvers & scenes tab adds a **Stage Water profile** action and eleven matched
+Water experiments. Select a profile, Stage, then Apply or Load / reset. Scene
+load is destructive to the current authored canvas; save first. In the cumulative candidate, Load / reset requires explicit confirmation naming the selected scene and replacement of canvas, history and Strata layers. Cancel preserves the current World; a changed native generation refuses stale confirmation. Staging and refusal feedback stays visible below all five tabs. Profile choices
+are requests, not active-native acknowledgements. PF profiles retain the existing
+shared gas policy; compare like gas settings. Standard PF uses cached/dormant
+PressureFlow with bulk disabled; the owner reference uses bulk, pour 8 and inertia.
+The pour rate now exposes the admitted 0–32 range. Wave Fast Lip reproduces the
+#922 parameter point (3 rounds, coast 256, throw 512, 1024 releases); balanced
+lip (2 rounds, coast 128, throw 384, 512 releases) is included in the selected qualified donor product `54f5c626`. Donor qualification does not qualify the cumulative Draft/HOLD implementation.
+High-rate Wave spill uses a bounded 32768-slot pool; ordinary gameplay Wave and
+ordinary launch defaults are unchanged; `--claude-fast-lip` is an explicit
+comparison entry. A profile does not modify worker count,
+other material assignments, or introduce a new simulation owner.
+
+An additional **Claude #922 owner canvas · 1280×1024** scene exposes the exact
+original 1,530-stamp owner input. It is appended after all fifteen existing
+scenes. Stage the desired complete profile, use **Load / reset scene**, confirm
+replacement, then inspect native readback before running. The resulting named
+canvas is `water-claude-922-original`, initially paused with 29,325,255 Water
+units. Its bundled recipe is authenticated against original source
+`27d41d8b8512bab6220be3e6ae707499a44ba84c` before use. The historical profile
+runs on the cumulative native implementation; the
+[independent original-source witness](water-dynamics-evaluation.md#independent-original-source-witness)
+uses the untouched original project and its separately identified runtime.
+The same guide gives reset/stage/Apply order for the tank and boat environments.
+
+Measured short-run comparison: [native campaign reduction](../audits/water-dynamics-006/campaign-47511385100.md). Balanced Lip increases drainage over Gameplay Wave with modest median cost in these fixtures; high-inertia PF has the fastest drawdown but is costly in dense canals. Neither is a new default.
+
+See [the experimental campaign](../audits/water-dynamics-006/README.md) for
+reproduction commands and outstanding admission evidence.
 
 ## Body push (Water force on actors)
 
@@ -199,7 +323,13 @@ Open Shared Workbench, enter **water-ramp** in the setup name field, press **Loa
 
 The gameplay profile runs **two rounds per tick**, with Gain 32, Deep gain 32, Floor gain 1024, flux smoothing 16, Coast 32, Empty pour shift 2 and Feed head limit 255. **Floor gain** adds horizontal momentum to the first few rows of a shallow front over continuous, level solid ground. **Gain** drives the general Water response and **Deep gain** controls the restoring force in a pool. **Feed head limit** bounds how strongly pool feed can persist against a rising Water level. Water can still run up a slope on impact. See the [measured ramp and flat-floor comparisons](../audits/2026-11-19-wave-water-ramp-003.md). To reduce frame cost, stage **Rounds** at 1 and Apply.
 
-The ordinary v2 setup records the material policy. It has no field for the Wave selection. A baseline-carrier file such as the ramp uses the session's current selection. A saved alternate Water law takes effect on load. The Water Lab shows the accepted solver after the replacement completes.
+The ordinary v2 authored setup records the **applied per-material solver policy**, rule radius and starting normalization. This includes the admitted Water family and its policy parameters, including **PF gas on/off** and inertial damping; for example, a saved PressureFlow assignment takes effect on load. Strata saves embed the same authored Play setup alongside the three decorative planes. Staged choices that have not been applied are not saved.
+
+The setup has no fields for **Wave selection or tuning, spill settings, native worker requests, PF 2048/Fast PF gas/bulk/pour/inertia, Ballistic Water/Face release/IN signed/Fine cores or live spray**. These are session settings. PF 2048 and Fast PF gas control construction capacity and cadence/recheck; they are distinct from the saved policy's PF gas on/off switch. A FreeMass-carrier file such as the ramp uses the current session's Wave selection; a fresh process starts with the launch entry point's existing defaults. Reopening a canvas therefore does not restore a Fast Lip, Balanced Lip or custom construction configuration. Record those settings and explicitly stage/apply them again after reopening. Inspect the actual native values before resuming a comparison. Save and Load report this scope in the ordinary Workbench, and Water Lab keeps it visible below every tab. The inherited **Wave Flow · default** selector label does not override the explicit `--workbench` PressureFlow launch described above.
+
+The older experiment tower's **Save Water policy** is a separate Water Feel profile: precision, coherence, rest policy, rendering/interface, scenario and seed. It does not save the Workbench's per-material assignment editor or any of the session settings listed above. The Workbench's applied per-material assignment is saved by **Save start** itself.
+
+Save start remains available for these supported authored recipes. It does not capture a physical Wave continuation; the native physical-state export retains its explicit refusal of unsupported retained Wave state.
 
 ## Try the Waterwall 002 candidate
 

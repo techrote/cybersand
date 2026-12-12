@@ -1,0 +1,2584 @@
+{
+  "schema": "cybersand.010b.shared-mechanical-native-coupling.v1",
+  "date": "2026-12-12",
+  "tested_source": "746a292198f2f26705117759094dc07f84d90a95",
+  "tested_tree": "e053635487ef9b34b4020b05dee201cf846dfbf9",
+  "exact_predecessor": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+  "implementation_order": [
+    "882ec14187aec23c9fd5821a87ed8fffa2fcb996",
+    "746a292198f2f26705117759094dc07f84d90a95"
+  ],
+  "implementation_scope": "shared contact frontier guard plus authentic support-wake source; evidence-only follow-up",
+  "engine": {
+    "version": "4.7.stable.official",
+    "build_hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "size": 144186224
+  },
+  "native_verification": {
+    "manifest": {
+      "accepted_runtime_publication": false,
+      "artifact": "libcybersand_native.linux.x86_64.so",
+      "build_inputs": {
+        "third_party/native-toolchain.lock.json": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
+        "tools/build_native_extension.sh": "ca2547c8777f1bf8824079b338a03bc13d7b4d8dd67b4560970cb5a9f7f5185e",
+        "tools/build_native_extension_windows.sh": "7659e436547e8767332b29ba58d5653462a8b4ce8e4ffebef13f0597465651d5",
+        "tools/build_pinned_godot_cpp.sh": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+        "tools/requirements-build.txt": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+        "tools/toolchains/g++": "6f0fe037fbff10470be5f6861f5a1e06b9e37ea4638839ed9bc326c440ef4bd2"
+      },
+      "platform": "linux",
+      "schema": "cybersand.rapier-production.native-candidate.v1",
+      "sha256": "eddbcdaf7d3ab323aa4eddbeab08ed8a1cfc078245e4404efc5996f5674b505f",
+      "size": 8844616,
+      "source_commit": "ab15e91bd65842052a395344793d02b358a8b433",
+      "source_inputs": {
+        "godot/native_extension/cyber_demo_bridge.hpp": "b1467354d2e19a0956e7612b4106343ab15a5d5cc59e2d9f0b4e3114f7f63e7d",
+        "godot/native_extension/cyber_native_cell_world.cpp": "6ad41ac7da4c81a695843018089a2d3171a9cfcfc9090ba26149e6aee053188d",
+        "godot/native_extension/cyber_native_cell_world.hpp": "6ebe33964647837b7227eecff72a43a3b95cdb7ef24501499797c29468b243a3",
+        "godot/native_extension/cyber_native_paint_planner.hpp": "ebd43289791d4638619600b5c5256f86c7625a950f4fda8dc39ca7ce4c364ccd",
+        "godot/native_extension/cyber_object_shard_lab.cpp": "2e2d1296bc324b0c42addb94e18edc2b1400435775220523086f529989035729",
+        "godot/native_extension/cyber_object_shard_lab.hpp": "e5b986f15d290f07228900879cdb86a50a15bdf4a7c55e04e0d1e15776495ee5",
+        "godot/native_extension/cyber_object_shard_m5_state.hpp": "38fa02b548868c58c938e3be5c34dadbcb6776d14b9f35279ab4719b5f5d47d2",
+        "godot/native_extension/cyber_observation_values.hpp": "47af553dafed4129aa689fef0e33214d3612148bbcb6b2c10dd6164dbcc3768f",
+        "godot/native_extension/cyber_persistent_area_continuation.hpp": "b9af6264cfe3dc7f96e777fa9fa6b58c615da2827ba371286414cc18399d55fa",
+        "godot/native_extension/cyber_persistent_area_residency.hpp": "41e36c139571bb4252f08f95152bbebc3c9a2aa5ccba229d0980055970aa6ae3",
+        "godot/native_extension/cyber_prepared_level_payload.hpp": "bb414a0f5d2b6272dec3c9f386cee99eb70e1c2f1b5ce74b23fd5953f06c1b5a",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp": "2a6f51f83d6fce91174cb4c2560de1e679aa7c22477880a0683f6aa10a81f6bf",
+        "godot/native_extension/cyber_world_generator.cpp": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+        "godot/native_extension/cyber_world_generator.hpp": "8be2561cb5e81dee79b55fbe6431f3f50fca1ba89e4ec693fe12f4bed71e0822",
+        "godot/native_extension/generation_grammar_adapter.inc": "363255bf521f90435b620052ee8be288da5cefc4e7afe18f6871512949716b53",
+        "godot/native_extension/generation_grammar_inspection.inc": "5557ce1ef75f72862315ea69a196fd8c8449b7a6c9748e9bf57ee42dbfd3664c",
+        "godot/native_extension/generation_planes_adapter.inc": "f4b2eeba64b57140fb8e9f4f1ca5830cb12fc19b27c2b60367d65d51ff0e4d6b",
+        "godot/native_extension/generation_planes_inspection.inc": "299e87cf74bac6a4ace81e78e8ee052d4be8487f34be2e4c419680a07f9b0f72",
+        "godot/native_extension/generation_planes_methods.inc": "fcbffa284c0d2955bfcbf4ec40961f4ac4432400803470fa6f5f2984df6bf051",
+        "godot/native_extension/generation_workbench_inspection.inc": "13efa68f55fe2273ecf07a041ffcd5b4a274f808c9cb8f18fd260c4302c4e3cf",
+        "godot/native_extension/generation_workbench_methods.inc": "a7b74a41d6282777bd77220e6480258720dfde698938d3bef75d68a2841ae0d8",
+        "godot/native_extension/material_audition_adapter.inc": "fdc62b64654a32cbaf1770e1d4c24107d60fd7c6011ad7cabcc63c1bd2f00076",
+        "godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+        "godot/native_extension/material_baseline_file.hpp": "414558d0ebbdc73fcc43e216dd497a91d47ba142ef008cf7bbdd3352825a829f",
+        "godot/native_extension/material_lab_inspection.inc": "4cbab3fc8ddd9d7b513eac5c5524272148d15360d80f34d8c308f179ac210d74",
+        "godot/native_extension/mechanical_native_interval.inc": "b95c55acf3a3202eeb881faaf30dcb527f8f0b708cbfd2d66b8647b3aa5c13a4",
+        "godot/native_extension/object_shard_m5_adapter.inc": "e692a186bd04290d52559d746f384bf6015ad3b77d3b3e6836b42f4d1703e74a",
+        "godot/native_extension/object_shard_m5_compact_frontier.inc": "7ac25ca93ffd377f2ed0a35bfdae5e771f94b6fd80b163b2c577558eb77a941d",
+        "godot/native_extension/object_shard_m5_continuing_edit.inc": "a46d33c49e2bcf98e6ef4fc01741e30ecf21a57269169bfd68acf692ef4d294c",
+        "godot/native_extension/object_shard_m5_full_payload_readback.inc": "608475d2fc719c16965967d6e784156c7ccf67bb30c75731e60a518afe820444",
+        "godot/native_extension/object_shard_m5_micro_readback.inc": "9818e2aa01c717adfe40911662cb9f88b520bdaf73fc414743463e512cd74858",
+        "godot/native_extension/object_shard_m5_micro_retirement.inc": "65a9b381f9faed94234814d6885eb0942e45e43bf936676921afa866b52283bf",
+        "godot/native_extension/object_shard_m5_micro_split.inc": "662d8724768e77c18ba2a9dae65cec62055f7fba07495f7740a614342a6e2cc8",
+        "godot/native_extension/object_shard_m5_micro_split_commit.inc": "6ec7f204fbabdc7dfd943e93ca356b5107c35834611892af0f8f64ce1e15b1fa",
+        "godot/native_extension/object_shard_m5_micro_split_readback.inc": "bcbd8b1db76fd564fc4e1cee47b2c06f76d719562733e5a36fa384614d3cf4ee",
+        "godot/native_extension/object_shard_m5_native_boundary.inc": "a85d3d420c90b025f2bda1d538dddbca59ded8e9911bf86cec29382327fcddd1",
+        "godot/native_extension/object_shard_m5_native_edit.inc": "f120ff6b1168a8e2f45725a82c4605b9c8a9e40328963a9234fbcfe7925cdb9b",
+        "godot/native_extension/object_shard_m5_native_edit_readback.inc": "e1a56e268b5099691480a31bf8e8869d255dfe7c256761af86b772af4141b339",
+        "godot/native_extension/object_shard_m5_native_wake.inc": "2dc8be5bdf9fe5e1f82ef3e82332c2ed1dda8004d8c133739f9e8bf916f4cf1f",
+        "godot/native_extension/object_shard_m5_obstruction_probe.inc": "fa460e1fc3ed5f7416324f0b4503dffebfe11d326d1acd26676f05df221e5fb5",
+        "godot/native_extension/object_shard_m5_support_wake.inc": "2ecae51a0a3799172e3fbd6d089732e9bf2985a0ed4528110c05a54f618a13f9",
+        "godot/native_extension/object_shard_support_wake_graph.hpp": "5540ac4e5da02dcf01ae75b56a1a9ef6f5c1d1b9cc2b381e1b7f0d8dca46de4e",
+        "godot/native_extension/persistent_area_storage.cpp": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3",
+        "godot/native_extension/persistent_area_storage.hpp": "004bbd028c7a9f298f0f322111830977fbd5f3875e5011bffc1d74d178a9e0a8",
+        "godot/native_extension/presentation_material_domain.hpp": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+        "godot/native_extension/presentation_particle_bounds.hpp": "662e11fcd932df057d8a81819f41ae5a67c33c35acb3c43a64da653842526743",
+        "godot/native_extension/pressure_optimization_inspection.inc": "d1d3044c05a50cddcae90fc96f46a3e04656e0ce034f650de50ecd431dc66b67",
+        "godot/native_extension/register_types.cpp": "da84bb0defb433a358e3a9d5c2fbb5ca5975b9451a95da77250e3980584fd40d",
+        "godot/native_extension/water_spray_coupling.inc": "90cd999cf1b0e4de911b369e7b7d6866e7b9129e1c51d4258311921e7f0a2362",
+        "godot/native_extension/workbench_extent.hpp": "06ca918ee048c17850d72aaac59970c6c1fabded3688bc817db872847b7d1e56",
+        "godot/native_extension/workbench_granular_coupling.inc": "8aa4b4b70cac834e8fb8bae248a75216722114b9bde9fec791bed62b3ec585ea",
+        "godot/native_extension/workbench_retained_setup.hpp": "a73e5e4fd51def3268cd1d02c413a2631a779d111e8ee5f9cfba42e9ff05aff3",
+        "godot/native_extension/worker_poll_wait.hpp": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b",
+        "native/include/cybersand/absorption.hpp": "f7bb61783eb890e982da620ab50b11230e4b810024004cd5a46f18de391e6409",
+        "native/include/cybersand/ballistic_water.hpp": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534",
+        "native/include/cybersand/behaviour_evaluation_profiles.hpp": "14639a7b5ab236a9489a9cdf2f8005148aba31d60fc2c5cce7738fe5e21d8f78",
+        "native/include/cybersand/behaviours.hpp": "96d26e100034795871892eb2091ee649e46bfa0a7bf6048922a15990c1fc941f",
+        "native/include/cybersand/bit_rows.hpp": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08",
+        "native/include/cybersand/botanical_noop_cache.hpp": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939",
+        "native/include/cybersand/bounded_ordered_index.hpp": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+        "native/include/cybersand/c_api.h": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45",
+        "native/include/cybersand/default_demo_recipe.hpp": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4",
+        "native/include/cybersand/demo_snapshot.hpp": "357a4bfa5f7a738192d70897c67d949e7763cdc87af59c654b316049eb276fc8",
+        "native/include/cybersand/fnv_zero_run.hpp": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d",
+        "native/include/cybersand/generation_fields.hpp": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79",
+        "native/include/cybersand/generation_grammar.hpp": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0",
+        "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
+        "native/include/cybersand/generation_planes.hpp": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947",
+        "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
+        "native/include/cybersand/generation_typed_fields.hpp": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151",
+        "native/include/cybersand/granular_contact_response.hpp": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb",
+        "native/include/cybersand/hard_surface_rectangles.hpp": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123",
+        "native/include/cybersand/inertial_cellular.hpp": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8",
+        "native/include/cybersand/interaction_policy.hpp": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff",
+        "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+        "native/include/cybersand/liquid_comparison.hpp": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105",
+        "native/include/cybersand/liquid_construction_refusal.hpp": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61",
+        "native/include/cybersand/liquid_policy_catalogue.hpp": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+        "native/include/cybersand/liquid_run_receipt.hpp": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c",
+        "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde",
+        "native/include/cybersand/liquid_solver_policy.hpp": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+        "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+        "native/include/cybersand/material_appearance.hpp": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e",
+        "native/include/cybersand/material_audition.hpp": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3",
+        "native/include/cybersand/material_baseline.hpp": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345",
+        "native/include/cybersand/material_capabilities.hpp": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+        "native/include/cybersand/material_lifecycle.hpp": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75",
+        "native/include/cybersand/material_mechanical_compat.hpp": "e5a7bb9a1ca273e44c5b0afa5f2584438f0c3245131f36c9bd9e0e8e3296f0ff",
+        "native/include/cybersand/material_rules.hpp": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+        "native/include/cybersand/megaflora.hpp": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4",
+        "native/include/cybersand/megaflora_colonies.hpp": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+        "native/include/cybersand/megaflora_fungal.hpp": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604",
+        "native/include/cybersand/megaflora_woody.hpp": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469",
+        "native/include/cybersand/megaflora_work_census.hpp": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558",
+        "native/include/cybersand/native_work_profile.hpp": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441",
+        "native/include/cybersand/object_shard.hpp": "e9214d1450bb46302e5d4ea6d915204240057d8bf10c5c63045ab5051bceeff1",
+        "native/include/cybersand/object_shard_contact.hpp": "846961031e51dfc70a3cdde9f5bd229312b8caf76c143fedc3153993eb904e15",
+        "native/include/cybersand/object_shard_coordinator.hpp": "07bd476e2debe6a21588dd0040ebd7c5ab09c7df3c2db27aac2e19da18edc469",
+        "native/include/cybersand/object_shard_discovery.hpp": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd",
+        "native/include/cybersand/object_shard_m4_mutable_adapter.hpp": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3",
+        "native/include/cybersand/object_shard_microfragment.hpp": "e2e340b92307d05200995eabf5aa68a158460f2629724ecfe2db7d32f9b863b9",
+        "native/include/cybersand/object_shard_mutation.hpp": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266",
+        "native/include/cybersand/object_shard_native_contact.hpp": "4ff85e0f06e9ebc82e7b17f1e118925760d1d3ae7f477aa73eaa33ecc62e569f",
+        "native/include/cybersand/paint_fill_planner.hpp": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e",
+        "native/include/cybersand/persistent_area_continuation.hpp": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
+        "native/include/cybersand/physics_diagnostics.hpp": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
+        "native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+        "native/include/cybersand/prepared_setup_identity.hpp": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e",
+        "native/include/cybersand/prepared_world.hpp": "6a1cfbcb113f693baccdd4032b73ecc758c13042f62210d7591dcf2d3ae3f5dd",
+        "native/include/cybersand/pressure_flow.hpp": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d",
+        "native/include/cybersand/pressure_optimization.hpp": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd",
+        "native/include/cybersand/pressure_setup_capacity.hpp": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461",
+        "native/include/cybersand/quantity_ledger.hpp": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+        "native/include/cybersand/render_snapshot.hpp": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb",
+        "native/include/cybersand/scheduler_geometry.hpp": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460",
+        "native/include/cybersand/settled_discovery.hpp": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+        "native/include/cybersand/settled_regions.hpp": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+        "native/include/cybersand/settled_world_discovery.hpp": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+        "native/include/cybersand/sha256.hpp": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1",
+        "native/include/cybersand/soliding_lifecycle.hpp": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd",
+        "native/include/cybersand/transport_policy.hpp": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+        "native/include/cybersand/water_cellular_yield.hpp": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85",
+        "native/include/cybersand/water_experiment_policy.hpp": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+        "native/include/cybersand/water_normalization.hpp": "cf223bef38071f86c73b6fd787b95c00572f8c110db10a5445b351b78123c68e",
+        "native/include/cybersand/wave_flow.hpp": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b",
+        "native/include/cybersand/workbench_authoring_patch.hpp": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314",
+        "native/include/cybersand/world.hpp": "37e30b77c709e9e8cb6115a6857e997d5d314b3e24101b5b7a166e2169623546",
+        "native/include/cybersand/world_generation.hpp": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d",
+        "native/src/c_api.cpp": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344",
+        "native/src/generation_architecture_classic.inc": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a",
+        "native/src/generation_architecture_megablock.inc": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8",
+        "native/src/generation_architecture_metabolist.inc": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101",
+        "native/src/generation_architecture_modules.inc": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732",
+        "native/src/generation_architecture_rosework.inc": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823",
+        "native/src/generation_fields.cpp": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+        "native/src/generation_grammar.cpp": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+        "native/src/generation_interlaced_viaduct.inc": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986",
+        "native/src/generation_interlock_brutalism.inc": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03",
+        "native/src/generation_megablock_programme.hpp": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369",
+        "native/src/generation_planes.cpp": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+        "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+        "native/src/generation_suspended_arcology.inc": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258",
+        "native/src/generation_typed_fields.cpp": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+        "native/src/material_renaissance002_artistic.inc": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a",
+        "native/src/material_renaissance002_living.inc": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+        "native/src/material_renaissance_exotic.inc": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8",
+        "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+        "native/src/object_shard.cpp": "c76c07d85fd05298d954e0fb0bbb4e0899f29bd2497a4964c88aa8e5490656d5",
+        "native/src/object_shard_coordinator.cpp": "ac02c3a382effaed0f34cc263aa5c20f089adf8a04d31ced576e7711146bb44e",
+        "native/src/object_shard_fire.inc": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20",
+        "native/src/object_shard_lava.inc": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa",
+        "native/src/object_shard_microfragment.inc": "e8ff3ff2f5e52b6b050ae2c4eb2c856678e02e392718d795dbba6f71fd675e81",
+        "native/src/object_shard_microfragment_retirement.inc": "a34297974044806f11f2e86e21a53841ca192c7443152a7fa44d705c6e8d5df1",
+        "native/src/object_shard_microfragment_split.inc": "0df9e88af29224412b110fe24004c63431a5f43bd161ed9df09fb09f9a583030",
+        "native/src/object_shard_native_edit_with_micro.inc": "1a64cd67180035c2fd40fb8ce841ac9a94f74659f0fedd97859ff7d000067739",
+        "native/src/persistent_worker_pool.hpp": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+        "native/src/render_snapshot.cpp": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+        "native/src/render_snapshot_internal.hpp": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998",
+        "native/src/scheduler_geometry.cpp": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+        "native/src/settled_world_discovery.cpp": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+        "native/src/world.cpp": "3eec4000882a1a069b9452327e76d08ca64d3eda6b4490ed3a93ea299dd3ce74",
+        "native/src/world_ballistic.inc": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11",
+        "native/src/world_base_kernels.inc": "3fe49a01d592148eccebb45f7bd3d67195c19e4484f258ee09387804631c9cbe",
+        "native/src/world_behaviours.inc": "05923597a65ab15f9a82937a15df5f3ae1d48a8f521497889ee6ac4cca02032a",
+        "native/src/world_generation.cpp": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52",
+        "native/src/world_inertial.inc": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
+        "native/src/world_living_kernels.inc": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a",
+        "native/src/world_material_audition.inc": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd",
+        "native/src/world_megaflora.inc": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12",
+        "native/src/world_pair_reaction.inc": "ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce",
+        "native/src/world_pressure.inc": "e2570fdb4e48b12e8c30bac625072b20dc13e042f72fde0271468ce0727e3379",
+        "native/src/world_pressure_bulk.inc": "fcd57f4bbf8843b99346a6da2518de03729c148a35d863bacf0104742f10e126",
+        "native/src/world_pressure_cache.inc": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5",
+        "native/src/world_pressure_cache_state.inc": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230",
+        "native/src/world_pressure_column_failure.inc": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268",
+        "native/src/world_pressure_gas_cache.inc": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7",
+        "native/src/world_pressure_state.inc": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324",
+        "native/src/world_quantity.inc": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1",
+        "native/src/world_rule_prelude.inc": "efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5",
+        "native/src/world_water_rule.inc": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70",
+        "native/src/world_wave.inc": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+      },
+      "source_tree": "dde5af9fbe94c2c1fca8c07e83da92a822ce7740",
+      "toolchain": {
+        "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+        "platform": "linux",
+        "scons": "4.10.1",
+        "toolchain_drift": false,
+        "windows_toolchain_archive_sha256": null
+      }
+    },
+    "manifest_sha256": "c24ebb72c67460dde3d1b66c10db6d61b6554953e2f5f5907cfd6fa41026daa6",
+    "library": "/workspace/scratch/081358d8b52c/evidence-b/support-wake-candidate/linux-native/libcybersand_native.linux.x86_64.so",
+    "candidate_source": "746a292198f2f26705117759094dc07f84d90a95",
+    "candidate_tree": "e053635487ef9b34b4020b05dee201cf846dfbf9",
+    "source_inputs_match": true,
+    "runtime_path": "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "runtime_sha256": "eddbcdaf7d3ab323aa4eddbeab08ed8a1cfc078245e4404efc5996f5674b505f",
+    "runtime_size": 8844616,
+    "accepted_runtime_publication": false
+  },
+  "supplemental_cpp_input_equivalence": [
+    {
+      "path": "tools/objectshard_m5/microfragment_convergence/destination_test.cpp",
+      "sha256": "53917c51f8ec198b9a0337c287e1d081b2347f600859689528698361c6e25a4a",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/microfragment_convergence/micro_destination.hpp",
+      "sha256": "07c501beb76aa1e090d55e3844ec4afaaf52b012d03c16b2e240172a4c58450e",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/frontier005_science.inc",
+      "sha256": "610ef001fe9a9ef8d7a2410f9dce5d473414b15710872e7363dc11359af173ac",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/lab.hpp",
+      "sha256": "5de626ecca14ca578b63142a442ec1fe648012060aa1ab6e146de3f2beaef874",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/native_chain_axes_science.cpp",
+      "sha256": "02ae1ed0ded63d5886ddb11fe89ecd2c2d028f6112e57adbe26f5c17ab9c0258",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/native_contact_science.cpp",
+      "sha256": "bf1a12150f5ed82e2404db447956d6ae022916ade167049bd9d304aa7de8e690",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/owner_contact.hpp",
+      "sha256": "242c3cc3cbf4040d839b2cff56a9367adc47fcd4079365e872904e6ae9ede1de",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/owner_contact_qualification.inc",
+      "sha256": "bdd93a8467072bc914fed95466ce152a612368b51727dcaa0e0db057c5bb3d95",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/peer_contact.hpp",
+      "sha256": "3f04eaf25acdce461e3ae0256e1ac9a1ed27ea9df83903de78af833f3d8e99d8",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/peer_integer_science.cpp",
+      "sha256": "c6b9f876cc42af0e1d4a232b81d27b024fe5df08a21f4654891c87b3d6b4e8b9",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/peer_sweep_chain.inc",
+      "sha256": "e2a175806f7bf83b491d86e73c5683f3880dfa6a0528972a14f2ac16da6a09e9",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/rational_motion.hpp",
+      "sha256": "f50cf4c1932226c2f1feb3ac357cb3aab7ea8a4a2533a278872313f72fae49b1",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/sweep_prefix_science.inc",
+      "sha256": "50f1f444f8c4d4e5b20d4853cd5eea35f2e04513d03a902745389263683a0c24",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_ballistic_performance.cpp",
+      "sha256": "f02a2f9db238ab58e42bbe68930f44ec553ed30a8a45ae1888a1a6272c19e83e",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_ballistic_qualification.inc",
+      "sha256": "ede88b33bbe33d837c3cc40de9ac37d741b21aa99814a808531bc5d0f043355d",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "sha256": "65033231a3d2a3ee1a985dff13d9451959b544db7d225fe203a64521be0c3491",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_owner_probe.cpp",
+      "sha256": "131040875249ded9bf00e566fe6cc94decdb07161677e2d1d042838c463c3e54",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_peer_qualification.cpp",
+      "sha256": "1e2fd0f546b22a1eebcc5430f1b9a3356dfb1fc390eb6e44ec65f450f5ae01fd",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_renaissance_probe.cpp",
+      "sha256": "2b16c043e837d22effea613b269c833913cf84453d2d59b372df1f376193200d",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/native_debris/world_v2_probe.cpp",
+      "sha256": "9002e20e1b18e9e487560fa7e3e2b4950235e739893d2aeb5d367e5664b0cefd",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/representation_transitions/native_capture_witness.cpp",
+      "sha256": "a3262b7b294d9e6592310c2bc3dc84657409de751d09830ce78635287a179f52",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/representation_transitions/reference.cpp",
+      "sha256": "32be5a460977265fb9930841478608fb391d2324d03114d5d014b9b8ba911b7a",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/representation_transitions/transfer_contract.hpp",
+      "sha256": "7ecb7f14d02f0841e87ee9d69697696698ac2b332c957c695ee216666675024e",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/capture_witness.cpp",
+      "sha256": "55d867195228d51b617a4d49002ec9f89b62ad452fdb40a974d9e4ca92f22ec6",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/synthesis_qualification/material_boundary_probe.cpp",
+      "sha256": "666a3393bda3d11cb1842d6289dd7c2c4802789b6c6116ec129a1a0979f84af1",
+      "producer_and_candidate_and_checkout_equal": true
+    },
+    {
+      "path": "tools/objectshard_m5/test_support_wake_graph.cpp",
+      "sha256": "a4c4eac5a54819b4b438e0d4d9677af78f6f376e2cda5b59c2f7add38eae1568",
+      "producer_and_candidate_and_checkout_equal": true
+    }
+  ],
+  "staging": {
+    "source": "746a292198f2f26705117759094dc07f84d90a95",
+    "tree": "e053635487ef9b34b4020b05dee201cf846dfbf9",
+    "tracked_files_verified": 1926,
+    "fetched": [],
+    "runtime_overrides": [
+      {
+        "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "source": "/workspace/scratch/081358d8b52c/evidence-b/support-wake-candidate/linux-native/libcybersand_native.linux.x86_64.so",
+        "sha256": "eddbcdaf7d3ab323aa4eddbeab08ed8a1cfc078245e4404efc5996f5674b505f",
+        "size": 8844616
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "source": "/workspace/scratch/081358d8b52c/evidence-b/toolchain/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+        "size": 117219088
+      }
+    ],
+    "ignored_generated_cache": "godot/.godot/",
+    "project": "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/godot",
+    "inventory_sha256": "481565683edef3c6d8af2c2c263724134d5c46ee760c5953ee7c2081e64e697e"
+  },
+  "editor_import": {
+    "command": [
+      "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/godot",
+      "--editor",
+      "--quit"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 16.03924061500004,
+    "log": "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/import.log",
+    "log_sha256": "1111b3a9b3d5d53366326fdfb2f74811a9e3d25f47c4619cba28959cb0cfb577"
+  },
+  "executions": [
+    {
+      "fixture": "test_environmental_vehicle_mixed_segmented.gd",
+      "fixture_sha256": "0f3878c1670d5e6d2d274ff14fb42f39b5f9608d9bd99223d1ef37cedf4faa52",
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/godot",
+        "--log-file",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/test_environmental_vehicle_mixed_segmented.gd.engine.log",
+        "--script",
+        "res://tests/test_environmental_vehicle_mixed_segmented.gd"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.9251789919999283,
+      "deadline_seconds": 180,
+      "marker": "ENVIRONMENTAL_VEHICLE_PREFLIGHT",
+      "marker_count": 1,
+      "result": {
+        "checks": 1487,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "measurements": [
+          {
+            "angular_error_max": 3.15904617187446e-08,
+            "elapsed_wall_usec": 47544,
+            "flight_turns": 6,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 6,
+            "native_ticks": 6,
+            "ray_hits": 36,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 1,
+            "thrust_turns": 6,
+            "wet": true,
+            "wet_turns": 6
+          },
+          {
+            "angular_error_max": 2.05636024319666e-08,
+            "elapsed_wall_usec": 76158,
+            "flight_turns": 12,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 12,
+            "native_ticks": 6,
+            "ray_hits": 72,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 2,
+            "thrust_turns": 12,
+            "wet": true,
+            "wet_turns": 12
+          },
+          {
+            "angular_error_max": 2.64495611246307e-08,
+            "elapsed_wall_usec": 127577,
+            "flight_turns": 24,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 24,
+            "native_ticks": 6,
+            "ray_hits": 144,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 4,
+            "thrust_turns": 24,
+            "wet": true,
+            "wet_turns": 24
+          },
+          {
+            "angular_error_max": 1.63912773354369e-08,
+            "elapsed_wall_usec": 254384,
+            "flight_turns": 48,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 48,
+            "native_ticks": 6,
+            "ray_hits": 288,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 8,
+            "thrust_turns": 48,
+            "wet": true,
+            "wet_turns": 48
+          },
+          {
+            "angular_error_max": 2.64495611246307e-08,
+            "elapsed_wall_usec": 98094,
+            "flight_turns": 24,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 24,
+            "native_ticks": 6,
+            "ray_hits": 144,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 4,
+            "thrust_turns": 0,
+            "wet": false,
+            "wet_turns": 0
+          }
+        ],
+        "ok": true,
+        "physics_server": "RapierPhysicsServer2D",
+        "scope": "mixed representative consumer force/clock proof only",
+        "unsupported": [
+          {
+            "mechanical_steps_consumed": 0,
+            "native_ticks_consumed": 0,
+            "original_flight_minimum_delta": 0.00166666666666667,
+            "reason": "mixed_segment_delta",
+            "segments": 16
+          }
+        ]
+      },
+      "log_sha256": "6e4f408cd8b1ecea1ced5611b9304cfb2f54b6c0742bdd515b477cbad98e0005",
+      "log_size": 2418,
+      "log": "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/test_environmental_vehicle_mixed_segmented.gd.log",
+      "engine_errors": [],
+      "original_fixture_sha256": "df94e63d6de61e20f0062f55e948fb000835b8e40c8d0728e3049d4182e29950",
+      "source_delta": "one dynamic contact roster_revision field; physical predicates unchanged"
+    },
+    {
+      "fixture": "test_cumulative_mechanical_worker_lease.gd",
+      "fixture_sha256": "3c5c8ea489bcad14c617d5f7a813a8d91bbcdf50165d7f2990fa8b04f11f4753",
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/godot",
+        "--log-file",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/test_cumulative_mechanical_worker_lease.gd.engine.log",
+        "--script",
+        "res://tests/test_cumulative_mechanical_worker_lease.gd",
+        "--",
+        "--all-segments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.283227560999876,
+      "deadline_seconds": 240,
+      "marker": "CUMULATIVE_MECHANICAL_WORKER_LEASE",
+      "marker_count": 1,
+      "result": {
+        "checks": 2330,
+        "failures": [],
+        "ok": true,
+        "records": [
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments1",
+            "lease_id": 1,
+            "mechanical_segments": 5,
+            "native_instance_id": -9223371962229717390,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments2",
+            "lease_id": 1,
+            "mechanical_segments": 10,
+            "native_instance_id": -9223371960988203329,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments3",
+            "lease_id": 1,
+            "mechanical_segments": 15,
+            "native_instance_id": -9223371959713134954,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments4",
+            "lease_id": 1,
+            "mechanical_segments": 20,
+            "native_instance_id": -9223371958471620930,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments5",
+            "lease_id": 1,
+            "mechanical_segments": 25,
+            "native_instance_id": -9223371957230107020,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments6",
+            "lease_id": 1,
+            "mechanical_segments": 30,
+            "native_instance_id": -9223371955988593003,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments7",
+            "lease_id": 1,
+            "mechanical_segments": 35,
+            "native_instance_id": -9223371954747078976,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments8",
+            "lease_id": 1,
+            "mechanical_segments": 40,
+            "native_instance_id": -9223371953505565074,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments9",
+            "lease_id": 1,
+            "mechanical_segments": 45,
+            "native_instance_id": -9223371952264051036,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments10",
+            "lease_id": 1,
+            "mechanical_segments": 50,
+            "native_instance_id": -9223371951022537022,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments11",
+            "lease_id": 1,
+            "mechanical_segments": 55,
+            "native_instance_id": -9223371949781023081,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments12",
+            "lease_id": 1,
+            "mechanical_segments": 60,
+            "native_instance_id": -9223371948539509113,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments13",
+            "lease_id": 1,
+            "mechanical_segments": 65,
+            "native_instance_id": -9223371947297995109,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments14",
+            "lease_id": 1,
+            "mechanical_segments": 70,
+            "native_instance_id": -9223371946056481122,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments15",
+            "lease_id": 1,
+            "mechanical_segments": 75,
+            "native_instance_id": -9223371944814967116,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers1/segments16",
+            "lease_id": 1,
+            "mechanical_segments": 80,
+            "native_instance_id": -9223371943573453180,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 1
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments1",
+            "lease_id": 1,
+            "mechanical_segments": 5,
+            "native_instance_id": -9223371942331939165,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments2",
+            "lease_id": 1,
+            "mechanical_segments": 10,
+            "native_instance_id": -9223371941090425220,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments3",
+            "lease_id": 1,
+            "mechanical_segments": 15,
+            "native_instance_id": -9223371939848911242,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments4",
+            "lease_id": 1,
+            "mechanical_segments": 20,
+            "native_instance_id": -9223371938607397236,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments5",
+            "lease_id": 1,
+            "mechanical_segments": 25,
+            "native_instance_id": -9223371937365883211,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments6",
+            "lease_id": 1,
+            "mechanical_segments": 30,
+            "native_instance_id": -9223371936124369254,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments7",
+            "lease_id": 1,
+            "mechanical_segments": 35,
+            "native_instance_id": -9223371934882855262,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments8",
+            "lease_id": 1,
+            "mechanical_segments": 40,
+            "native_instance_id": -9223371933641341326,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments9",
+            "lease_id": 1,
+            "mechanical_segments": 45,
+            "native_instance_id": -9223371932399827272,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments10",
+            "lease_id": 1,
+            "mechanical_segments": 50,
+            "native_instance_id": -9223371931158313328,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments11",
+            "lease_id": 1,
+            "mechanical_segments": 55,
+            "native_instance_id": -9223371929916799309,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments12",
+            "lease_id": 1,
+            "mechanical_segments": 60,
+            "native_instance_id": -9223371928675285387,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments13",
+            "lease_id": 1,
+            "mechanical_segments": 65,
+            "native_instance_id": -9223371927433771329,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments14",
+            "lease_id": 1,
+            "mechanical_segments": 70,
+            "native_instance_id": -9223371926192257380,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments15",
+            "lease_id": 1,
+            "mechanical_segments": 75,
+            "native_instance_id": -9223371924950743403,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          },
+          {
+            "actual_thread_join": true,
+            "case": "workers4/segments16",
+            "lease_id": 1,
+            "mechanical_segments": 80,
+            "native_instance_id": -9223371923692452236,
+            "native_tick_before": 1,
+            "native_ticks": 5,
+            "native_worker_count": 4
+          }
+        ],
+        "scope": "actual worker Thread, cumulative native World and selected Rapier owner; ordinary UI qualification is separate"
+      },
+      "log_sha256": "5734374a364f415f59d91fddd95a13ce505a2cb060640dcb30222ecbd9756605",
+      "log_size": 6841,
+      "log": "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/test_cumulative_mechanical_worker_lease.gd.log",
+      "engine_errors": [],
+      "original_fixture_sha256": "3c5c8ea489bcad14c617d5f7a813a8d91bbcdf50165d7f2990fa8b04f11f4753",
+      "source_delta": "byte-identical to cumulative product predecessor"
+    },
+    {
+      "fixture": "test_object_shard_owned_session.gd",
+      "fixture_sha256": "cfd897d663c076322b44141bd4ccd3aa1040c106bfc4a1aa505f3c91c349fdd9",
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/godot",
+        "--log-file",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/test_object_shard_owned_session.gd.engine.log",
+        "--script",
+        "res://tests/test_object_shard_owned_session.gd"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.6099030800000946,
+      "deadline_seconds": 240,
+      "marker": "OBJECT_SHARD_OWNED_SESSION",
+      "marker_count": 1,
+      "result": {
+        "checks": 1099,
+        "failures": [],
+        "ok": true,
+        "records": [
+          {
+            "case": "population0/workers1",
+            "completed_intervals": 20,
+            "diagnostics": {
+              "body_count": 0,
+              "events": [],
+              "fault": "",
+              "generation": 1,
+              "geometry_usec": 0,
+              "native_session": 1,
+              "pose_serial": 80,
+              "roster_revision": 1,
+              "terrain_chunks": 16,
+              "terrain_usec": 140,
+              "world_incarnation": 1
+            },
+            "elapsed_usec": 90383,
+            "native_ticks": 20,
+            "roster": {
+              "body_ids": [],
+              "dynamic": true,
+              "fault": "",
+              "generation": 1,
+              "geometry_revisions": {},
+              "roster_revision": 1
+            },
+            "semantic_ticks_per_second": 221.28055054601,
+            "solver_segments": 80,
+            "wood_cells": 0
+          },
+          {
+            "case": "population1/workers1",
+            "completed_intervals": 20,
+            "diagnostics": {
+              "body_count": 1,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                }
+              ],
+              "fault": "",
+              "generation": 2,
+              "geometry_usec": 0,
+              "native_session": 2,
+              "pose_serial": 80,
+              "roster_revision": 2,
+              "terrain_chunks": 16,
+              "terrain_usec": 108,
+              "world_incarnation": 2
+            },
+            "elapsed_usec": 69911,
+            "native_ticks": 20,
+            "roster": {
+              "body_ids": [
+                1
+              ],
+              "dynamic": true,
+              "fault": "",
+              "generation": 2,
+              "geometry_revisions": {
+                "1": 1
+              },
+              "roster_revision": 2
+            },
+            "semantic_ticks_per_second": 286.078013474274,
+            "solver_segments": 80,
+            "wood_cells": 9
+          },
+          {
+            "case": "population2/workers1",
+            "completed_intervals": 20,
+            "diagnostics": {
+              "body_count": 2,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                }
+              ],
+              "fault": "",
+              "generation": 3,
+              "geometry_usec": 0,
+              "native_session": 3,
+              "pose_serial": 80,
+              "roster_revision": 3,
+              "terrain_chunks": 16,
+              "terrain_usec": 87,
+              "world_incarnation": 3
+            },
+            "elapsed_usec": 68304,
+            "native_ticks": 20,
+            "roster": {
+              "body_ids": [
+                1,
+                2
+              ],
+              "dynamic": true,
+              "fault": "",
+              "generation": 3,
+              "geometry_revisions": {
+                "1": 1,
+                "2": 1
+              },
+              "roster_revision": 3
+            },
+            "semantic_ticks_per_second": 292.808620285781,
+            "solver_segments": 80,
+            "wood_cells": 18
+          },
+          {
+            "case": "population4/workers1",
+            "completed_intervals": 20,
+            "diagnostics": {
+              "body_count": 4,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                }
+              ],
+              "fault": "",
+              "generation": 4,
+              "geometry_usec": 0,
+              "native_session": 4,
+              "pose_serial": 80,
+              "roster_revision": 5,
+              "terrain_chunks": 16,
+              "terrain_usec": 90,
+              "world_incarnation": 4
+            },
+            "elapsed_usec": 78843,
+            "native_ticks": 20,
+            "roster": {
+              "body_ids": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "dynamic": true,
+              "fault": "",
+              "generation": 4,
+              "geometry_revisions": {
+                "1": 1,
+                "2": 1,
+                "3": 1,
+                "4": 1
+              },
+              "roster_revision": 5
+            },
+            "semantic_ticks_per_second": 253.668683332699,
+            "solver_segments": 80,
+            "wood_cells": 36
+          },
+          {
+            "case": "population6/workers1",
+            "completed_intervals": 20,
+            "diagnostics": {
+              "body_count": 6,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                }
+              ],
+              "fault": "",
+              "generation": 5,
+              "geometry_usec": 0,
+              "native_session": 5,
+              "pose_serial": 80,
+              "roster_revision": 7,
+              "terrain_chunks": 16,
+              "terrain_usec": 98,
+              "world_incarnation": 5
+            },
+            "elapsed_usec": 120185,
+            "native_ticks": 20,
+            "roster": {
+              "body_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "dynamic": true,
+              "fault": "",
+              "generation": 5,
+              "geometry_revisions": {
+                "1": 1,
+                "2": 1,
+                "3": 1,
+                "4": 1,
+                "5": 1,
+                "6": 1
+              },
+              "roster_revision": 7
+            },
+            "semantic_ticks_per_second": 166.410117735158,
+            "solver_segments": 80,
+            "wood_cells": 54
+          },
+          {
+            "case": "population8/workers1",
+            "completed_intervals": 20,
+            "diagnostics": {
+              "body_count": 8,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 7,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 7,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 7,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 8,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 8,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 8,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                }
+              ],
+              "fault": "",
+              "generation": 6,
+              "geometry_usec": 0,
+              "native_session": 6,
+              "pose_serial": 80,
+              "roster_revision": 9,
+              "terrain_chunks": 16,
+              "terrain_usec": 88,
+              "world_incarnation": 6
+            },
+            "elapsed_usec": 175740,
+            "native_ticks": 20,
+            "roster": {
+              "body_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "dynamic": true,
+              "fault": "",
+              "generation": 6,
+              "geometry_revisions": {
+                "1": 1,
+                "2": 1,
+                "3": 1,
+                "4": 1,
+                "5": 1,
+                "6": 1,
+                "7": 1,
+                "8": 1
+              },
+              "roster_revision": 9
+            },
+            "semantic_ticks_per_second": 113.804483896666,
+            "solver_segments": 80,
+            "wood_cells": 72
+          },
+          {
+            "case": "population12/workers1",
+            "completed_intervals": 20,
+            "diagnostics": {
+              "body_count": 12,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 5,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 6,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 7,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 7,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 7,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 8,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 8,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 8,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 9,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 9,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 9,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 10,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 10,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 10,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 11,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 11,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 11,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 12,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 12,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 12,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                }
+              ],
+              "fault": "",
+              "generation": 7,
+              "geometry_usec": 0,
+              "native_session": 7,
+              "pose_serial": 80,
+              "roster_revision": 13,
+              "terrain_chunks": 16,
+              "terrain_usec": 250,
+              "world_incarnation": 7
+            },
+            "elapsed_usec": 196928,
+            "native_ticks": 20,
+            "roster": {
+              "body_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "dynamic": true,
+              "fault": "",
+              "generation": 7,
+              "geometry_revisions": {
+                "1": 1,
+                "2": 1,
+                "3": 1,
+                "4": 1,
+                "5": 1,
+                "6": 1,
+                "7": 1,
+                "8": 1,
+                "9": 1,
+                "10": 1,
+                "11": 1,
+                "12": 1
+              },
+              "roster_revision": 13
+            },
+            "semantic_ticks_per_second": 101.559961000975,
+            "solver_segments": 80,
+            "wood_cells": 108
+          },
+          {
+            "case": "population4/workers4",
+            "completed_intervals": 20,
+            "diagnostics": {
+              "body_count": 4,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 3,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 4,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                }
+              ],
+              "fault": "",
+              "generation": 8,
+              "geometry_usec": 0,
+              "native_session": 8,
+              "pose_serial": 80,
+              "roster_revision": 5,
+              "terrain_chunks": 16,
+              "terrain_usec": 95,
+              "world_incarnation": 8
+            },
+            "elapsed_usec": 85989,
+            "native_ticks": 20,
+            "roster": {
+              "body_ids": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "dynamic": true,
+              "fault": "",
+              "generation": 8,
+              "geometry_revisions": {
+                "1": 1,
+                "2": 1,
+                "3": 1,
+                "4": 1
+              },
+              "roster_revision": 5
+            },
+            "semantic_ticks_per_second": 232.587889148612,
+            "solver_segments": 80,
+            "wood_cells": 36
+          },
+          {
+            "case": "geometry_after_contact",
+            "diagnostics": {
+              "body_count": 2,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 2,
+                  "id": 1,
+                  "native_tick": 181,
+                  "operation": "GeometryInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 3,
+                  "id": 1,
+                  "native_tick": 181,
+                  "operation": "GeometryInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 4,
+                  "id": 1,
+                  "native_tick": 181,
+                  "operation": "GeometryInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 181,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 5,
+                  "id": 1,
+                  "native_tick": 181,
+                  "operation": "GeometryInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 181,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 181,
+                  "operation": "BodyActivated",
+                  "physics_step": 720
+                }
+              ],
+              "fault": "",
+              "generation": 9,
+              "geometry_usec": 306,
+              "native_session": 9,
+              "pose_serial": 768,
+              "roster_revision": 7,
+              "terrain_chunks": 16,
+              "terrain_usec": 176,
+              "world_incarnation": 9
+            },
+            "erased_cells": 3,
+            "roster": {
+              "body_ids": [
+                1,
+                2
+              ],
+              "dynamic": true,
+              "fault": "",
+              "generation": 9,
+              "geometry_revisions": {
+                "1": 5,
+                "2": 1
+              },
+              "roster_revision": 7
+            },
+            "wood_cells": 24
+          },
+          {
+            "case": "contact_sequence",
+            "completed_intervals": 180,
+            "diagnostics": {
+              "body_count": 2,
+              "events": [
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "native_tick": 1,
+                  "operation": "BodyActivated",
+                  "physics_step": 0
+                },
+                {
+                  "geometry_revision": 2,
+                  "id": 1,
+                  "native_tick": 181,
+                  "operation": "GeometryInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 3,
+                  "id": 1,
+                  "native_tick": 181,
+                  "operation": "GeometryInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 4,
+                  "id": 1,
+                  "native_tick": 181,
+                  "operation": "GeometryInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 181,
+                  "operation": "PhysicsReserved",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 5,
+                  "id": 1,
+                  "native_tick": 181,
+                  "operation": "GeometryInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 181,
+                  "operation": "TerrainInstalled",
+                  "physics_step": 720
+                },
+                {
+                  "geometry_revision": 1,
+                  "id": 2,
+                  "native_tick": 181,
+                  "operation": "BodyActivated",
+                  "physics_step": 720
+                }
+              ],
+              "fault": "",
+              "generation": 9,
+              "geometry_usec": 306,
+              "native_session": 9,
+              "pose_serial": 768,
+              "roster_revision": 7,
+              "terrain_chunks": 16,
+              "terrain_usec": 176,
+              "world_incarnation": 9
+            },
+            "wood_cells": 27
+          }
+        ],
+        "scope": "actual selected solver and same native World"
+      },
+      "log_sha256": "77f0225c2e09007cfbb38f5f934f5d4fa6403be001cfbc8f3f98be9f9ff45714",
+      "log_size": 17599,
+      "log": "/workspace/scratch/081358d8b52c/specialist-a-evidence/native-coupled-staged/test_object_shard_owned_session.gd.log",
+      "engine_errors": [],
+      "original_fixture_sha256": "cfd897d663c076322b44141bd4ccd3aa1040c106bfc4a1aa505f3c91c349fdd9",
+      "source_delta": "byte-identical to cumulative product predecessor"
+    }
+  ],
+  "independent_record_reduction": {
+    "passed": true,
+    "check_count": 82,
+    "checks": [
+      {
+        "predicate": "test_environmental_vehicle_mixed_segmented.gd: natural successful engine exit",
+        "pass": true
+      },
+      {
+        "predicate": "test_environmental_vehicle_mixed_segmented.gd: exactly one expected result marker",
+        "pass": true
+      },
+      {
+        "predicate": "test_environmental_vehicle_mixed_segmented.gd: result success with no fixture failures or engine errors",
+        "pass": true
+      },
+      {
+        "predicate": "test_environmental_vehicle_mixed_segmented.gd: exact complete check count",
+        "pass": true
+      },
+      {
+        "predicate": "test_environmental_vehicle_mixed_segmented.gd: only captured roster_revision field added",
+        "pass": true
+      },
+      {
+        "predicate": "test_cumulative_mechanical_worker_lease.gd: natural successful engine exit",
+        "pass": true
+      },
+      {
+        "predicate": "test_cumulative_mechanical_worker_lease.gd: exactly one expected result marker",
+        "pass": true
+      },
+      {
+        "predicate": "test_cumulative_mechanical_worker_lease.gd: result success with no fixture failures or engine errors",
+        "pass": true
+      },
+      {
+        "predicate": "test_cumulative_mechanical_worker_lease.gd: exact complete check count",
+        "pass": true
+      },
+      {
+        "predicate": "test_cumulative_mechanical_worker_lease.gd: byte-identical original fixture",
+        "pass": true
+      },
+      {
+        "predicate": "test_object_shard_owned_session.gd: natural successful engine exit",
+        "pass": true
+      },
+      {
+        "predicate": "test_object_shard_owned_session.gd: exactly one expected result marker",
+        "pass": true
+      },
+      {
+        "predicate": "test_object_shard_owned_session.gd: result success with no fixture failures or engine errors",
+        "pass": true
+      },
+      {
+        "predicate": "test_object_shard_owned_session.gd: exact complete check count",
+        "pass": true
+      },
+      {
+        "predicate": "test_object_shard_owned_session.gd: byte-identical original fixture",
+        "pass": true
+      },
+      {
+        "predicate": "mixed: exact supported case population",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments1/wetTrue: exactly six native ticks and six times segments mechanical steps",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments1/wetTrue: emitted actual wrench errors meet original independent ledger tolerances",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments1/wetTrue: physical ray and flight responses exist",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments1/wetTrue: actual wet/dry control matches",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments2/wetTrue: exactly six native ticks and six times segments mechanical steps",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments2/wetTrue: emitted actual wrench errors meet original independent ledger tolerances",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments2/wetTrue: physical ray and flight responses exist",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments2/wetTrue: actual wet/dry control matches",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments4/wetTrue: exactly six native ticks and six times segments mechanical steps",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments4/wetTrue: emitted actual wrench errors meet original independent ledger tolerances",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments4/wetTrue: physical ray and flight responses exist",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments4/wetTrue: actual wet/dry control matches",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments8/wetTrue: exactly six native ticks and six times segments mechanical steps",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments8/wetTrue: emitted actual wrench errors meet original independent ledger tolerances",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments8/wetTrue: physical ray and flight responses exist",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments8/wetTrue: actual wet/dry control matches",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments4/wetFalse: exactly six native ticks and six times segments mechanical steps",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments4/wetFalse: emitted actual wrench errors meet original independent ledger tolerances",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments4/wetFalse: physical ray and flight responses exist",
+        "pass": true
+      },
+      {
+        "predicate": "mixed segments4/wetFalse: actual wet/dry control matches",
+        "pass": true
+      },
+      {
+        "predicate": "mixed: truthful 16-segment refusal leaves both clocks unchanged",
+        "pass": true
+      },
+      {
+        "predicate": "worker lease: exact 32 worker/segment cases",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments1: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments2: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments3: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments4: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments5: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments6: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments7: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments8: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments9: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments10: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments11: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments12: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments13: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments14: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments15: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers1/segments16: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments1: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments2: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments3: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments4: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments5: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments6: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments7: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments8: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments9: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments10: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments11: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments12: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments13: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments14: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments15: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "workers4/segments16: actual thread join, requested native workers, five native ticks, independent segment count",
+        "pass": true
+      },
+      {
+        "predicate": "coherent: exact original population and worker cases",
+        "pass": true
+      },
+      {
+        "predicate": "population0/workers1: 20 native intervals, 80 solver segments, exact Wood census and active physical roster",
+        "pass": true
+      },
+      {
+        "predicate": "population1/workers1: 20 native intervals, 80 solver segments, exact Wood census and active physical roster",
+        "pass": true
+      },
+      {
+        "predicate": "population2/workers1: 20 native intervals, 80 solver segments, exact Wood census and active physical roster",
+        "pass": true
+      },
+      {
+        "predicate": "population4/workers1: 20 native intervals, 80 solver segments, exact Wood census and active physical roster",
+        "pass": true
+      },
+      {
+        "predicate": "population6/workers1: 20 native intervals, 80 solver segments, exact Wood census and active physical roster",
+        "pass": true
+      },
+      {
+        "predicate": "population8/workers1: 20 native intervals, 80 solver segments, exact Wood census and active physical roster",
+        "pass": true
+      },
+      {
+        "predicate": "population12/workers1: 20 native intervals, 80 solver segments, exact Wood census and active physical roster",
+        "pass": true
+      },
+      {
+        "predicate": "population4/workers4: 20 native intervals, 80 solver segments, exact Wood census and active physical roster",
+        "pass": true
+      },
+      {
+        "predicate": "coherent: 180 completed terrain contact intervals preserve 27 Wood cells",
+        "pass": true
+      },
+      {
+        "predicate": "coherent: exact three-cell cut leaves 24 cells across two admitted bodies",
+        "pass": true
+      },
+      {
+        "predicate": "coherent: twelve post-cut intervals produced 48 further completed poses",
+        "pass": true
+      }
+    ]
+  },
+  "successful_fixture_check_total": 4916,
+  "publication": {
+    "runtime_promoted": false,
+    "backend_changed": false,
+    "full_M5_qualified": false,
+    "full_vehicle_application_qualified": false,
+    "Windows_executed": false
+  },
+  "limits": [
+    "Linux headless focused execution only.",
+    "Mixed fixture supplies actual native wetness and interval timing but intentionally has empty native occupancy and fixed authored Rapier track support.",
+    "Mixed original aircraft force law refuses 16 segments; generic native/owner lease supports all 1 through 16 segments.",
+    "Retirement here is the stable coherent owned-session path; this does not qualify remaining M5 final-body or paused-frontier defects.",
+    "No timing or performance acceptance follows from these shared-host durations.",
+    "Native producer identity ab15 is preserved; a byte-equivalent source reuse claim does not publish or relabel the selected binary."
+  ]
+}

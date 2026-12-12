@@ -1,0 +1,210 @@
+{
+  "backend_boundary_replay": {
+    "all_cases_correct": true,
+    "apparatus_ok": true,
+    "rows": 54
+  },
+  "backend_properties": {
+    "adverse_rows": [
+      {
+        "id": "ccd-dynamic-crossing-t1-r0",
+        "oracle": {
+          "ok": false,
+          "projectile_final_x": 1.52587890625e-05,
+          "scope": "Exploratory one-step trajectory; stopping does not prove correct relative impact time or contacts",
+          "target_final_x": -250.0
+        }
+      },
+      {
+        "id": "ccd-dynamic-crossing-t1-r1",
+        "oracle": {
+          "ok": false,
+          "projectile_final_x": 1.52587890625e-05,
+          "scope": "Exploratory one-step trajectory; stopping does not prove correct relative impact time or contacts",
+          "target_final_x": -250.0
+        }
+      }
+    ],
+    "apparatus_ok": true,
+    "required_boundaries_ok": true,
+    "required_rows": 54,
+    "rows": 64
+  },
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "capsule": {
+    "bytes": 1361867,
+    "inventory_members": 553,
+    "path": "tools/rapier_mechanical_consumers/evidence/selected-baseline-linux-20261203.zip",
+    "sha256": "9ce01f63a33f7316759b87c1bbbc288d5c4e3566e7d395d4c6d11d62177402c1"
+  },
+  "command_cost": {
+    "aggregate_throughput_improvement_qualified": false,
+    "host_contention_controlled": false,
+    "negative_controls": 10,
+    "ok": true,
+    "paired_results": {
+      "w1-commands_128_observe_every_step": {
+        "admission_cost_ratio": 1.4810234541577825,
+        "inclusive_paired_ratios": [
+          0.9953742369194155,
+          1.225484671233812,
+          0.7343822566577181,
+          0.6056257081820896
+        ],
+        "inclusive_throughput_ratio": 0.7528665400660812,
+        "observation_trace_exact": true,
+        "physical_trace_exact": true
+      },
+      "w1-commands_256_observe_every_step": {
+        "admission_cost_ratio": 0.9062898427539311,
+        "inclusive_paired_ratios": [
+          1.0728745169114693,
+          0.9618962214593095,
+          0.8191316146540026,
+          1.046685755090439
+        ],
+        "inclusive_throughput_ratio": 0.9631079598815327,
+        "observation_trace_exact": true,
+        "physical_trace_exact": true
+      },
+      "w1-commands_32_observe_every_step": {
+        "admission_cost_ratio": 1.1333333333333333,
+        "inclusive_paired_ratios": [
+          0.9302875225592722,
+          1.005425980128365,
+          1.1007425939300117,
+          1.0614402943991015
+        ],
+        "inclusive_throughput_ratio": 1.0489579690233466,
+        "observation_trace_exact": true,
+        "physical_trace_exact": true
+      }
+    },
+    "physical_checks": 5673968,
+    "processes": 24,
+    "schema_parity": {
+      "checks": 158,
+      "failures": [],
+      "ok": true
+    },
+    "source": "c4a91bf5e9d474e7e12bb67d3de4965a31292ea0"
+  },
+  "core_regression": {
+    "all_natural": true,
+    "candidate_patch": {
+      "new": "func _exact_keys(value: Dictionary, keys: Array) -> bool:\n\treturn value.size() == keys.size() and value.has_all(keys)",
+      "old": "func _exact_keys(value: Dictionary, keys: Array) -> bool:\n\tif value.size() != keys.size():\n\t\treturn false\n\tfor key: String in keys:\n\t\tif not value.has(key):\n\t\t\treturn false\n\treturn true"
+    },
+    "case_labels": [
+      "owned-contract",
+      "leases",
+      "compatibility-retirement",
+      "shared-space-retirement",
+      "continuity-controls",
+      "reconstruction-frontiers",
+      "structural-transactions",
+      "structural-native-continuation",
+      "semantic-cleanup",
+      "configuration-capture",
+      "publication-frontier",
+      "observation-demand",
+      "membership",
+      "native-property-frontier",
+      "prepared-roster-frontier",
+      "native-roster-admission",
+      "native-roster-lifetime",
+      "native-space-authority",
+      "mass-publication",
+      "native-application-points",
+      "native-geometry-admission",
+      "native-com-response",
+      "native-replacement-owned",
+      "native-origin-precision",
+      "consumed-origin-identity",
+      "application-retirement-owned",
+      "preparation-retirement-owned",
+      "ownership",
+      "actual-wrench",
+      "semantic",
+      "workbench-owned",
+      "response-retirement-owned",
+      "material-delivery-owned",
+      "publication-owned"
+    ],
+    "ok": true,
+    "retained_assertions": 18416,
+    "rows": 68,
+    "source": "b2076563461d3e27acbb7eeb23ddf2330a675381"
+  },
+  "disposition": "Draft/HOLD",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "native_sha256": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+  "physical_owner_acceptance": false,
+  "platform": "Linux",
+  "predicate_microbenchmark": {
+    "calls": 3840000,
+    "production_adoption": false,
+    "ratios": {
+      "envelope": {
+        "calls_per_block": 20000,
+        "maximum_cost_ratio": 0.6339372765680859,
+        "median_cost_ratio": 0.4979727191466086,
+        "minimum_cost_ratio": 0.3270577057705771,
+        "paired_blocks": 12
+      },
+      "force": {
+        "calls_per_block": 20000,
+        "maximum_cost_ratio": 0.5914764895083474,
+        "median_cost_ratio": 0.5049716361570857,
+        "minimum_cost_ratio": 0.4203047072487532,
+        "paired_blocks": 12
+      },
+      "force_at": {
+        "calls_per_block": 20000,
+        "maximum_cost_ratio": 0.5771155510403733,
+        "median_cost_ratio": 0.49460456349308435,
+        "minimum_cost_ratio": 0.3624845767251497,
+        "paired_blocks": 12
+      },
+      "impulse": {
+        "calls_per_block": 20000,
+        "maximum_cost_ratio": 0.6244095748939237,
+        "median_cost_ratio": 0.4991132267000983,
+        "minimum_cost_ratio": 0.4345064031461127,
+        "paired_blocks": 12
+      },
+      "impulse_at": {
+        "calls_per_block": 20000,
+        "maximum_cost_ratio": 0.581772731124481,
+        "median_cost_ratio": 0.5151773709499476,
+        "minimum_cost_ratio": 0.43198996494162295,
+        "paired_blocks": 12
+      },
+      "sleep": {
+        "calls_per_block": 20000,
+        "maximum_cost_ratio": 0.7228230184581976,
+        "median_cost_ratio": 0.5604029202605538,
+        "minimum_cost_ratio": 0.4878276773013615,
+        "paired_blocks": 12
+      },
+      "torque": {
+        "calls_per_block": 20000,
+        "maximum_cost_ratio": 0.6207600575379333,
+        "median_cost_ratio": 0.5427457939625868,
+        "minimum_cost_ratio": 0.3623084099693456,
+        "paired_blocks": 12
+      },
+      "velocity": {
+        "calls_per_block": 20000,
+        "maximum_cost_ratio": 0.5893554490921534,
+        "median_cost_ratio": 0.5432042361258653,
+        "minimum_cost_ratio": 0.4663701453677587,
+        "paired_blocks": 12
+      }
+    },
+    "rows": 192,
+    "scope": "Alternating predicate-only CPU timing; no World, solver or rendering throughput claim"
+  },
+  "schema": "cybersand.mechanical-005.selected-baseline-summary.v1",
+  "source_scope": "Retained production foundation before native mechanical/ObjectShard integration; command candidate only in isolated staged/subclass comparison."
+}

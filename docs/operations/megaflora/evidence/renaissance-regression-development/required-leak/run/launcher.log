@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/tools/material_renaissance_002/qualification.py", line 500, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/tools/material_renaissance_002/qualification.py", line 494, in main
+    result = native_run(args.root, args.suite, args.evidence)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/tools/material_renaissance/qualification.py", line 334, in native_run
+    process = custody.run_process([str(binary)], evidence / (name + ".log"), environment, 1200)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/tools/ci/run_material_audition_qualification.py", line 286, in run_process
+    require(receipt["exit_code"] == 0 and not ERRORS.search(original), "Process failed: " + str(log))
+  File "/workspace/scratch/ee877c5686f4/megaflora002-xeno-qualification-source/tools/ci/run_material_audition_qualification.py", line 74, in require
+    raise ValueError(message)
+ValueError: Process failed: /workspace/scratch/ee877c5686f4/megaflora002-xeno-renaissance-required-sanitizer-run/test_material_renaissance_quality.log

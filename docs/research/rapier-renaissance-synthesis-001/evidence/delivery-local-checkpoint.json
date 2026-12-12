@@ -1,0 +1,80 @@
+{
+  "architecture_reopened": false,
+  "base_head": "58424f003a6dafe03332914237cdbe8320539eee",
+  "checks": {
+    "docs": {
+      "errors": [],
+      "receipt_sha256": "91b04ca1d66529b7594ae56536023bf55bbee9eef41bf684e40fbff1a7eae59c",
+      "status": "passed"
+    },
+    "evaluator": {
+      "assertions": 4571,
+      "ok": true,
+      "receipt": "research/rapier-synthesis-001/results/evaluator-linux.json",
+      "receipt_sha256": "5a97e22ec668ca040cbbd7cd4cac4c9174b4faef6e4b5536955f5bc553bc7c39",
+      "source_sha256": "f0d319b55fd7b1bce9a139ee969b911519f90ec6b4054f223ede2ef12c28144e"
+    },
+    "m11": {
+      "errors": [],
+      "receipt_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "status": "passed"
+    },
+    "parse": {
+      "capture_absolute_script": {
+        "exit_code": 0,
+        "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+      },
+      "scope": "parse checks supplement runtime fixtures; not replacement for hosted qualification",
+      "workshop": {
+        "exit_code": 0,
+        "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+      }
+    },
+    "repository": {
+      "errors": [],
+      "receipt_sha256": "4a6f8215629b32598b087d4a21ce92216d075cb41b7e1a84284b3b873dfec7fd",
+      "status": "passed"
+    },
+    "retrieval_challenges": {
+      "exit_code": 0,
+      "receipt_sha256": "3834473bb2a00d03c409d7c2358c6af30bc46e926b215d78eef77efc7944c713",
+      "summary": {
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+        "canonical_hit_at_1": 127,
+        "canonical_hit_at_k": 163,
+        "mrr_at_k": 0.8642,
+        "questions": 165
+      }
+    },
+    "retrieval_frozen": {
+      "exit_code": 0,
+      "receipt_sha256": "44b86d8e997b134678a4aec4ed562d88309c2765fd0428a7317a5398366157db",
+      "summary": {
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+        "canonical_hit_at_1": 21,
+        "canonical_hit_at_k": 34,
+        "mrr_at_k": 0.7315,
+        "questions": 36
+      }
+    }
+  },
+  "negative_control": {
+    "generated_windows_launcher": "docs/research/rapier-renaissance-synthesis-001/evidence/delivery-negative-58424.json",
+    "local_full_editor_import": {
+      "diagnostic": "Process killed before the editor scan; no script error was emitted. Cause unestablished; this import is incomplete, not a pass.",
+      "exit_code": 137,
+      "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    }
+  },
+  "owner_physical_acceptance": false,
+  "required_next": "Exact published-source Windows/Linux qualification; actual freshly extracted generated Windows artifact; six-view graphical inspection; owner physical evaluation remains HOLD.",
+  "schema": "cybersand-rapier-synthesis-delivery-checkpoint/v1",
+  "source_blobs": {
+    "docs/architecture/rapier-owned-physics-sessions.md": "a370ee3474ffad448153ae464deed32cbbb7c56e",
+    "godot/scripts/rapier_synthesis_workshop.gd": "ba43ce497c8096ba5e3c31842d22b281f21ff4bc",
+    "godot/tests/test_rapier_synthesis_evaluator.gd": "a0ea5d8227dab981a19bebdd8e15bb90446ae721",
+    "tools/rapier_synthesis/capture_workshop.gd": "9b4e1c7b07a04440306e333f6ed617c6063517ef",
+    "tools/rapier_synthesis/capture_workshop.py": "93011f771cecc4c6ff73173b632f98b86e92e2b1"
+  },
+  "source_scope": "explicit local source blobs pending one coherent publication"
+}

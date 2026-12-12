@@ -1,0 +1,75 @@
+name: Water Dynamics 006 native source comparison (Draft HOLD)
+on:
+  push:
+    branches: [renaissance/water-dynamics-006, integration/mainline-feature-mergedown-001]
+permissions:
+  contents: read
+concurrency:
+  group: water-dynamics-006-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  native-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        include:
+          - scene: lip-006-canvas
+            workers: 1
+            fine: 0
+          - scene: lip-006-canvas
+            workers: 4
+            fine: 0
+          - scene: gorge-006-canvas
+            workers: 4
+            fine: 0
+          - scene: canal-006-canvas
+            workers: 4
+            fine: 0
+          - scene: gorge-006-canvas
+            workers: 4
+            fine: 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          lfs: false
+      - name: Freeze source and check exact authored planes
+        run: |
+          set -euo pipefail
+          mkdir -p build/water-dynamics-006
+          git rev-parse HEAD HEAD^{tree} | tee build/water-dynamics-006/source.txt
+          g++-13 --version | head -1 | tee build/water-dynamics-006/compiler.txt
+          python3 tools/ci/check_ci_provider_policy.py | tee build/water-dynamics-006/provider.json
+          python3 tools/water_dynamics/validate_gallery.py | tee build/water-dynamics-006/gallery.txt
+          python3 -m py_compile tools/water_dynamics/run_comparison.py
+      - name: Compile native World benchmark
+        run: |
+          set -euo pipefail
+          g++-13 -std=c++20 -O2 -DNDEBUG -Wall -Wextra -pthread -I native/include \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp \
+            native/src/settled_world_discovery.cpp native/bench/pf_renaissance_bench.cpp \
+            -o build/water-dynamics-006/bench 2>&1 | tee build/water-dynamics-006/compile.log
+      - name: Run eleven profiles on one matched authored start
+        env:
+          SCENE: ${{ matrix.scene }}
+          WORKERS: ${{ matrix.workers }}
+          FINE: ${{ matrix.fine }}
+        run: |
+          set -euo pipefail
+          python3 tools/water_dynamics/run_comparison.py build/water-dynamics-006/bench build/water-dynamics-006/comparison \
+            --scene "$SCENE" --workers "$WORKERS" --fine "$FINE" --ticks 120 --warmup 0 --hydro 30 --repeat 1 --timeout 180
+      - name: Retain source and raw evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: water-dynamics-006-${{ matrix.scene }}-w${{ matrix.workers }}-f${{ matrix.fine }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/water-dynamics-006/*.txt
+            build/water-dynamics-006/*.json
+            build/water-dynamics-006/*.log
+            build/water-dynamics-006/comparison/
+          if-no-files-found: warn

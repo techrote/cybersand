@@ -1,0 +1,16 @@
+{
+  "schema": "cumulative-010a-original-water-reference-v1",
+  "pass": false,
+  "original_run": 48919013368,
+  "original_artifact": 16592424712,
+  "original_carrier": "03353915dd090f1ed720586bcb1bd26595495ef1",
+  "candidate": {
+    "source_commit": "f41e27a0725d1a10a8c6f4ef4c9cdcb4a67904a5",
+    "source_tree": "c6540d78df4cbad0c57182f2e0be4a6da5f5283f",
+    "native_sha256": "3af1b22f178d551f0528184fc184b8536cd0f0eeb55fa2358888ee6bdbdd3f7d",
+    "cli_sha256": "e67aed9b92ee3e41e19fdc06f2b2f595aab9b86cfd799e1761f2f55dcad743d3",
+    "runtime_manifest_sha256": "cdfd2af4e5467cfde752bdad87be7e8580dded0849ffc19c6b1c8ba913993c42",
+    "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+  },
+  "error": "HTTP Error 415: Unsupported Media Type"
+}

@@ -1,0 +1,8 @@
+{
+  "source_commit": "5fcbba6540ac01191068d55cdbc5a010afaf975e",
+  "git_blob_files_checked": 62,
+  "git_blob_bytes_checked": 82394979,
+  "fresh_git_archive_verifier_stdout": "PASS: 9 original artifacts; 2653 decoded original members; no native execution claim\n",
+  "working_tree_used_for_payload": false,
+  "status": "passed"
+}

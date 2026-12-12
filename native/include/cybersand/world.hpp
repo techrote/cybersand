@@ -1,6 +1,22 @@
 #pragma once
 
+// Selected exact botanical certificate. Keep this definition in the public
+// World header so the library and every caller use the same private layout.
+// The explicit opt-out is a matched-control build, not a different cell format.
+#if defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#error Conflicting botanical cache enable and disable definitions.
+#endif
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && !defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#define CYBERSAND_BOTANICAL_NOOP_CACHE 1
+#endif
+#if !defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && \
+    (defined(CYBERSAND_BOTANICAL_NOOP_CENSUS) || defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE))
+#error Botanical cache diagnostics require the botanical cache to be enabled.
+#endif
+
+#include "cybersand/behaviours.hpp"
 #include "cybersand/material.hpp"
+#include "cybersand/native_work_profile.hpp"
 #include "cybersand/physics_diagnostics.hpp"
 #include "cybersand/interaction_policy.hpp"
 #include "cybersand/liquid_solver_policy.hpp"
@@ -31,6 +47,7 @@ namespace cybersand {
 
 class RenderSnapshotExchange;
 class PreparedWorldBuilder;
+namespace object_shard { class Coordinator; class MutationJournal; }
 
 enum class SimulationBackend : std::uint8_t {
     SerialInPlace = 0,
@@ -52,6 +69,13 @@ struct WorldConfig {
     // PUBPRES recovery: execution-only, default-off actual-task completion.
     // Does not alter physical laws, task geometry, saves or physical hashes.
     bool pubpres_task_completion_barrier = false;
+    // Experimental configuration has one immutable shared owner. Construction,
+    // prepared replacement and clear retain it; CYPS explicitly refuses it.
+    bool sand_wetting_enabled = false;
+    // Wet state survives disabling; its owner cannot silently become ordinary CYPS.
+    bool absorption_state_owned = false;
+    std::uint8_t absorption_mechanisms = 0U;
+    std::shared_ptr<const std::vector<BehaviourProfile>> behaviour_profiles;
     std::size_t active_core_capacity = 4'096;
     std::size_t active_chunk_capacity = 4'096;
     std::size_t maximum_chunk_count = 4'096;
@@ -201,6 +225,13 @@ struct TickStats {
     // Maximum distinct pool workers that executed tasks in one tick dispatch;
     // configured workers and actual participation are separate observations.
     std::uint32_t worker_threads_observed = 0;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativeWorkProfile native_work{};
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    std::uint64_t botanical_cache_hits = 0, botanical_cache_certifications = 0;
+    std::uint64_t botanical_cache_invalidated_slots = 0;
+#endif
 };
 
 struct DirtyChunk {
@@ -257,7 +288,22 @@ struct PlayerMaterialFieldResult {
     bool truncated = false;
 };
 
+struct StoredMaterialCensus {
+    bool complete = false;
+    std::uint64_t resident_chunks = 0;
+    std::uint64_t scanned_cells = 0;
+    std::array<std::uint64_t, kQuantityMaterialSlots> material_cells{};
+    std::array<std::uint64_t, kQuantityMaterialSlots> outside_region_cells{};
+};
+
 class PrecisionProbe;
+class PhysicalStateHashOracle;
+
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+// Test builds only: count of production physical/liquid comparison hashes that
+// were compared with the per-byte oracle (any difference aborts).
+[[nodiscard]] std::uint64_t physical_state_hash_oracle_checks() noexcept;
+#endif
 
 class World {
     friend class PrecisionProbe;
@@ -315,6 +361,23 @@ public:
     [[nodiscard]] SimulationBackend backend() const noexcept;
     [[nodiscard]] Material get(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Material stored_material(std::int64_t x, std::int64_t y) const noexcept;
+    struct StoredPayload {
+        Material material{};
+        std::uint16_t state_a{};
+        std::uint8_t state_b{};
+        std::int16_t temperature{};
+        bool operator==(const StoredPayload&) const = default;
+    };
+    // Exclusive external-owner copied observation. Exactly the four stored_*
+    // queries, including masked cells and ambient fallback, with one lookup.
+    // Does not expose mutable Cell/thermal storage or transfer authority.
+    [[nodiscard]] StoredPayload stored_payload(std::int64_t x, std::int64_t y) const noexcept;
+    // Exclusive owner, between ticks. Read one bounded contiguous row of the
+    // actual stored IDs and separate transient occupancy. No visual projection,
+    // lazy allocation, mutation, or pointer into World storage escapes.
+    // Invalid spans/faulted Worlds return false without touching output.
+    [[nodiscard]] bool copy_stored_authoring_row(std::int64_t x, std::int64_t y,
+        std::span<Material> materials, std::span<std::uint16_t> bodies) const noexcept;
     // Serialized external-owner query. Never called from a rule kernel: its
     // bounded read neighbourhood extends beyond the kernel write domain.
     [[nodiscard]] bool granular_support_at(std::int64_t x, std::int64_t y,
@@ -346,10 +409,36 @@ public:
     // cells hidden by a transient body mask. Does not expose mutable storage.
     [[nodiscard]] std::int16_t stored_temperature(std::int64_t x, std::int64_t y) const noexcept;
 
+    // Read-only identities from the existing opt-in ObjectShard journal. These
+    // witness actual writes (including equal-payload ABA), not material custody
+    // or permission to mutate. Ordinary Worlds return an unavailable witness.
+    // watch_generation also fences disposal/re-attachment of a Coordinator in
+    // the same World; the journal's internal incarnation alone cannot do so.
+    struct StoredMutationWitness {
+        std::uint64_t watch_generation{}, incarnation{}, revision{};
+        [[nodiscard]] bool available() const noexcept {
+            return watch_generation != 0 && incarnation != 0 && revision != 0;
+        }
+        bool operator==(const StoredMutationWitness&) const = default;
+    };
+    [[nodiscard]] StoredMutationWitness stored_mutation_frontier() const noexcept;
+    [[nodiscard]] StoredMutationWitness stored_mutation_witness(
+        std::int64_t x, std::int64_t y) const noexcept;
+
     void set(std::int64_t x, std::int64_t y, Material material);
     [[nodiscard]] bool set_cell_state(std::int64_t x, std::int64_t y, Material material,
                                       std::uint16_t state_a_value,
                                       std::uint8_t state_b_value);
+    // Exclusive serialized owner, between ticks: finite World/reservoir Water
+    // exchange. Only the returned quantity changes custody. Refuses foreign,
+    // masked, nonresident and out-of-region cells. PF overfill is included in
+    // withdrawal; discharge fills visible capacity without creating overfill.
+    // pressure_flow is incoming horizontal velocity in PF's 1/1024 cell/tick
+    // units. Other solvers retain their existing external-write momentum law.
+    [[nodiscard]] std::uint32_t withdraw_water_quantity(std::int64_t x, std::int64_t y,
+                                                        std::uint32_t budget);
+    [[nodiscard]] std::uint32_t deposit_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, std::int16_t pressure_flow = 0);
     void set_temperature(std::int64_t x, std::int64_t y, std::int16_t temperature);
     void paint_disc(std::int64_t centre_x, std::int64_t centre_y, std::int32_t radius, Material material);
     void reserve_region(RectI64 region);
@@ -371,6 +460,58 @@ public:
     }
     void set_liquid_surface_adhesion_enabled(bool enabled) noexcept;
     [[nodiscard]] bool liquid_surface_adhesion_enabled() const noexcept;
+    // Wet Sand (opt-in, default off; 2026-12-05). Sand touching Water becomes
+    // soaked (state_a 255): it falls on alternate ticks (sinks slowly through
+    // liquid) and, while wet, slides sideways only 1 time in 16 (holds steep
+    // banks). Away from Water it dries in steps while its chunk is awake.
+    // Solver-agnostic: it reads neighbouring cells, whichever law moves Water.
+    bool set_sand_wetting_enabled(bool enabled) noexcept;
+    [[nodiscard]] bool sand_wetting_enabled() const noexcept;
+    // Optional absorption mechanisms (AbsorptionMechanism bits in
+    // cybersand/absorption.hpp); default none. They act only while
+    // absorption itself (set_sand_wetting_enabled) is on.
+    bool set_absorption_mechanisms(std::uint8_t mechanisms) noexcept;
+    [[nodiscard]] std::uint8_t absorption_mechanisms() const noexcept;
+
+    // M4 opt-in value-only composition. Both sources supply a complete, strictly
+    // increasing row-major list; the two body-ID namespaces must not overlap.
+    // Validation finishes before the existing mask is modified. A failed
+    // installation quarantines this World rather than publishing partial contact.
+    // Legacy GCR calls remain unchanged until their owner wires this transaction.
+    struct TransientCompositionCell {
+        std::int64_t x{}, y{};
+        std::uint16_t body_id{};
+    };
+    enum class TransientCompositionOutcome : std::uint8_t {
+        Applied, Invalid, Overlap, Capacity, Held, Quarantined
+    };
+    struct TransientCompositionReceipt {
+        TransientCompositionOutcome outcome{TransientCompositionOutcome::Invalid};
+        // A native World token prevents same-revision ABA after replacement.
+        std::uint64_t world_token{}, revision{}, completed_tick{};
+        std::size_t gcr_cells{}, shard_cells{};
+    };
+    [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
+        std::span<const TransientCompositionCell> immutable_gcr,
+        std::span<const TransientCompositionCell> mutable_shards,
+        std::uint16_t first_shard_body_id);
+    // A legacy GCR or Lab clear/set invalidates even an earlier successful
+    // composition receipt. Does not borrow the mask or its scratch storage.
+    [[nodiscard]] bool transient_composition_current(
+        const TransientCompositionReceipt& receipt) const noexcept;
+
+    // Composable behaviour primitives (cybersand/behaviours.hpp). Replaces the
+    // whole profile set; none by default. A profiled material runs its
+    // primitives instead of its rule kernel. Every ownership, bounds, Water,
+    // threading and occupied-state refusal is atomic; see the canonical
+    // material-behaviour-primitives contract for supported combinations.
+    bool set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t count) noexcept;
+    [[nodiscard]] std::size_t behaviour_profile_count() const noexcept;
+    [[nodiscard]] bool has_material_primitives() const noexcept {
+        return config_.absorption_state_owned || sand_wetting_enabled_ ||
+            absorption_mechanisms_ != 0U || behaviour_profile_count_ != 0U;
+    }
+    [[nodiscard]] std::uint8_t render_visual_state(Material material, std::uint16_t a, std::uint8_t b) const noexcept;
 
     // Dynamic rigid bodies are represented by a transient collision field,
     // separate from authoritative material storage. The field is immutable
@@ -378,6 +519,18 @@ public:
     // Full reservation is a construction-time option for a bounded authored
     // workspace. A sweeping mask can touch each cell of its domain at most once.
     void configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy = false);
+    // Value-only adjunct for versioned host-owned PF voyages. Cumulative CYPS4
+    // deliberately do not encode host masks. Capture is between completed
+    // ticks; restore is restricted to an unexposed PF World with no mask domain.
+    // Restoration installs exact custody without waking cells or invalidating
+    // the restored pressure/gas state. Ordinary moving masks use set/clear.
+    struct TransientObstacleCheckpoint {
+        RectI64 region{};
+        bool granular_wrenches = false;
+        std::vector<std::pair<std::uint64_t,std::uint16_t>> occupied;
+    };
+    [[nodiscard]] TransientObstacleCheckpoint capture_transient_obstacles_checkpoint() const;
+    void restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint& saved);
     [[nodiscard]] std::size_t transient_occupancy_capacity() const noexcept;
     void clear_transient_obstacles();
     [[nodiscard]] bool set_transient_obstacle(std::int64_t x, std::int64_t y,
@@ -394,6 +547,11 @@ public:
     [[nodiscard]] std::uint64_t transient_contact_count(std::uint16_t body_id) const noexcept;
     [[nodiscard]] std::int64_t transient_contact_impulse_x(std::uint16_t body_id) const noexcept;
     [[nodiscard]] std::int64_t transient_contact_impulse_y(std::uint16_t body_id) const noexcept;
+    // Water's partition of the legacy direction/density contact heuristic.
+    // This is not measured fluid momentum. Consumers may replace this force
+    // without changing material motion, counts, or other material responses.
+    [[nodiscard]] std::int64_t transient_water_contact_impulse_x(std::uint16_t body_id) const noexcept;
+    [[nodiscard]] std::int64_t transient_water_contact_impulse_y(std::uint16_t body_id) const noexcept;
     // BW-001: momentum (quantity * q256 velocity) parcels delivered to a body
     // since the last contact-observation reset. Serialized owner reads only.
     [[nodiscard]] std::int64_t transient_ballistic_impulse_x(std::uint16_t body_id) const noexcept;
@@ -494,6 +652,8 @@ public:
     WorkbenchLiquidTransfer inherit_workbench_liquid_state(const World& source, RectI64 canvas,
         bool allow_conversion, bool normalize_water);
     [[nodiscard]] PressureCellState pressure_cell(std::int64_t x, std::int64_t y) const noexcept;
+    // Copied existing downward carrier speed, in sixteenths of a cell per tick.
+    [[nodiscard]] std::uint8_t pressure_bulk_fall_speed(std::int64_t x, std::int64_t y) const noexcept;
     // Copies the last pre-kernel derived head slot without preparing/allocating.
     // May be stale after transport/writes or unprepared after restore; no
     // freshness, authority or optimization-skip permission is implied.
@@ -510,6 +670,10 @@ public:
     [[nodiscard]] std::uint32_t gas_next_id() const noexcept;
     [[nodiscard]] PressureFlowLedger pressure_flow_ledger() const noexcept;
     [[nodiscard]] QuantityLedgerSnapshot quantity_ledger() const;
+    // Explicit serialized-owner diagnostic, independent of the quantity
+    // ledger and viewport projection. Refuses before scanning if the complete
+    // resident authority exceeds maximum_cells. No state mutation/allocation.
+    [[nodiscard]] StoredMaterialCensus material_census(RectI64 region, std::size_t maximum_cells) const;
     [[nodiscard]] PressureFlowDiagnostics pressure_flow_diagnostics() const noexcept;
     // WAVE-MT-001 wave_flow_v1: whether this World runs it, and cumulative
     // diagnostic work/timing counters (all zero when disabled).
@@ -518,6 +682,10 @@ public:
     // Copied retained right-face flux, in 1/4096 mass units per substep.
     // Includes frozen/excluded faces; zero when the solver/chunk is absent.
     [[nodiscard]] std::int32_t wave_flow_flux(std::int64_t x, std::int64_t y) const noexcept;
+    // Exclusive owner, between ticks. Rect cells name their right-hand faces.
+    // Only resident, selected, unmasked Water-to-Water faces accept an impulse;
+    // skipped faces remain unchanged and are counted. No allocation or mass edit.
+    [[nodiscard]] WaveFlowImpulseResult impart_wave_flow(RectI64 faces, std::int32_t delta_flux);
     // Opt-in W-CY owns only Water motion/quantity; material identity and hooks
     // remain Water. No sidecar is needed for its indivisible full-cell state.
     [[nodiscard]] bool water_cellular_yield_enabled() const noexcept { return water_cellular_yield_; }
@@ -569,12 +737,15 @@ public:
     static constexpr std::uint32_t kPhysicalStateHashVersion = 2;
     // BW-001 ballistic Worlds report and emit version4 (IN or not).
     [[nodiscard]] std::uint32_t physical_state_hash_version() const noexcept {
-        return material_audition_changes_behavior() ? 7U
+        return has_material_primitives() ? 8U
+             : material_audition_changes_behavior() ? 7U
              : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
              : inertial_enabled_ ? 3U : 2U;
     }
+    // Exact FNV-1a with zero bytes batched (WB800-06A): the digest equals the
+    // original serial per-byte evaluation of the same stream.
     [[nodiscard]] std::uint64_t physical_state_hash() const;
 
     // Explicit diagnostic domains. Same-tick equivalence normalizes only the
@@ -595,14 +766,18 @@ public:
     static constexpr std::uint32_t kPhysicalStateFormatVersion = 2;
     [[nodiscard]] std::uint32_t physical_state_format_version() const noexcept {
         // Zero explicitly means that exact physical continuation is unsupported.
-        return material_audition_changes_behavior() || config_.wave_flow.enabled ? 0U
+        return has_material_primitives() || material_audition_changes_behavior() ? 0U
+             : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
              : inertial_enabled_ ? 3U : 2U;
     }
     [[nodiscard]] std::vector<std::uint8_t> save_physical_state() const;
+    // Legacy non-Wave streams may reconstruct cold external-body observers
+    // before adopting the saved clock. Wave6 retains its serialized witnesses.
     [[nodiscard]] static std::unique_ptr<World> restore_physical_state(
-        const WorldConfig& execution, std::span<const std::uint8_t> bytes);
+        const WorldConfig& execution, std::span<const std::uint8_t> bytes,
+        bool transient_granular_arrivals = false);
 
     [[nodiscard]] std::size_t dirty_chunk_count() const noexcept;
     [[nodiscard]] std::vector<DirtyChunk> take_dirty_chunks();
@@ -622,14 +797,46 @@ public:
     // region.width must be a positive multiple of 64; non-resident cells are
     // Empty. The display dithering and parcel overlay of copy_material_cells
     // only exchange Water and Empty, neither of which is a hard surface, so
-    // this mask equals is_hard_surface of that projection cell by cell.
+    // this mask equals is_hard_surface of that projection cell by cell. The
+    // last included coordinate must be representable (the exclusive end need
+    // not be); host-unrepresentable or undersized requests throw before any
+    // destination word is written.
     void copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const;
+    // Exact stored lanes, row-major, as stored_material/stored_state_a/
+    // stored_state_b/stored_temperature return them cell by cell (non-resident
+    // cells read Empty with zero state at ambient temperature), but with one
+    // chunk lookup per row run. Construction-time capture only. Negative,
+    // coordinate-overflowing, host-unrepresentable or undersized requests
+    // throw before any destination cell is written.
+    struct StoredCellValue {
+        Material material = Material::Empty;
+        std::uint16_t state_a = 0;
+        std::uint8_t state_b = 0;
+        std::int16_t temperature = 0;
+    };
+    void copy_stored_cells(RectI64 region, std::span<StoredCellValue> destination) const;
 
 private:
+    // Writes the canonical physical-state byte stream into Sink (see
+    // world_pressure.inc). Production uses the exact zero-run accumulator.
+    template <class Sink>
     [[nodiscard]] std::uint64_t physical_state_hash_impl(
+        Sink hash, std::optional<LiquidStateProjection> projection) const;
+    // Regression oracle only: the same stream evaluated by the original serial
+    // per-byte FNV-1a. Never a production decision input.
+    [[nodiscard]] std::uint64_t physical_state_hash_oracle(
         std::optional<LiquidStateProjection> projection) const;
+    friend class PhysicalStateHashOracle;
     friend class PreparedWorldBuilder;
     friend class RenderSnapshotExchange;
+    friend class object_shard::Coordinator;
+
+    // Optional standalone ObjectShard Lab witness. Disabled in ordinary Worlds.
+    // It observes committed serial writes and owner-merged worker effects only;
+    // it never grants a worker transfer or Godot authority.
+    std::unique_ptr<object_shard::MutationJournal> object_shard_mutations_;
+    std::uint64_t object_shard_mutation_watch_generation_{};
+    void enable_object_shard_mutation_watch(RectI64 bounds);
 
     struct Chunk;
     struct PressureChunk;
@@ -640,6 +847,7 @@ private:
     struct PressureCache;
     struct Address;
     struct KernelReadCursor;
+    struct BotanicalEvaluation;
     struct JobEffects;
     struct ParallelState;
     struct TransientObstacleState;
@@ -665,6 +873,13 @@ private:
     bool flow_mixing_enabled_ = false;
     bool flow_carrying_enabled_ = false;
     std::unordered_map<ChunkCoord, std::unique_ptr<Chunk>, ChunkCoordHash> chunks_;
+    // Owner-only traversal cache in exactly chunks_' iteration order. Membership
+    // and rehash changes invalidate it; capacity is admitted with chunk storage,
+    // so rebuilding the view at a tick boundary does not allocate.
+    std::vector<std::pair<ChunkCoord, Chunk*>> resident_order_;
+    bool resident_order_stale_ = true;
+    void reserve_resident_order(std::size_t required);
+    void refresh_resident_order();
     // Dense, authoritative mirror of chunks_ inside one reserved coordinate
     // window (owner-maintained; read-only during jobs). Coordinates outside it
     // use the hash map. Pointers are stable: chunks are only inserted or
@@ -762,7 +977,18 @@ private:
     std::optional<CoreRange> selected_core_region_;
     std::optional<CoreRange> applied_core_region_;
     bool liquid_surface_adhesion_enabled_ = true;
+    bool sand_wetting_enabled_ = false;
+    std::uint8_t absorption_mechanisms_ = 0U;
     std::uint64_t tick_index_ = 0;
+    // Heap-owned (allocated by set_behaviour_profiles, never during a tick):
+    // inline storage pushed World past its 64 KiB stack-footprint budget.
+    std::shared_ptr<const std::vector<BehaviourProfile>> behaviour_profiles_;
+    std::size_t behaviour_profile_count_ = 0;
+    std::array<std::uint8_t, 256> behaviour_slots_ = [] {
+        std::array<std::uint8_t, 256> slots{};
+        slots.fill(kNoBehaviour);
+        return slots;
+    }();
     std::uint64_t completed_tick_index_ = 0;
     std::uint8_t update_epoch_ = 0;
     bool tick_in_progress_ = false;
@@ -776,6 +1002,19 @@ private:
     // True for construction/destructive reset and as a conservative recovery
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
     bool hard_surface_full_refresh_required_ = true;
+
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    bool botanical_cache_ever_populated_ = false;
+    bool botanical_serial_cache_requested_ = false;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    std::uint64_t botanical_serial_cache_hits_ = 0, botanical_serial_cache_certifications_ = 0;
+    std::uint64_t botanical_cache_invalidated_slots_ = 0;
+#endif
+    void invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
+                                    std::int64_t max_x, std::int64_t max_y) noexcept;
+    [[nodiscard]] bool botanical_cache_clean(const Address& source, const JobEffects* effects) const noexcept;
+    [[nodiscard]] bool botanical_cacheable(const KernelReadCursor& cursor, Material material) const noexcept;
+#endif
 
     // Hot cell-lookup path (PF renaissance O2): defined inline in world.cpp,
     // the only translation unit that uses them. The directory miss path and
@@ -870,13 +1109,28 @@ private:
     void merge_pressure_effects(const JobEffects& effects) noexcept;
     [[nodiscard]] bool rule_is_active(Material material, std::uint16_t state_a_value,
                                       std::uint8_t state_b_value) const noexcept;
+    [[nodiscard]] bool update_base_rule_kernel(RuleKernel kernel, Material source_material,
+                                               std::int64_t x, std::int64_t y,
+                                               JobEffects* effects, const KernelReadCursor& cursor);
+    void invalidate_material_configuration() noexcept;
+    [[nodiscard]] std::uint16_t behaviour_initial_a(Material material) const noexcept;
+    [[nodiscard]] std::uint8_t behaviour_initial_b(Material material) const noexcept;
+    [[nodiscard]] bool update_behaviours(const BehaviourProfile& profile, Material material,
+                                         std::int64_t x, std::int64_t y, JobEffects* effects,
+                                         const KernelReadCursor& cursor);
     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
                                           std::int64_t x, std::int64_t y,
-                                          JobEffects* effects, const KernelReadCursor& cursor);
+                                          JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                                           , BotanicalEvaluation* botanical_evaluation = nullptr
+#endif
+                                           );
     [[nodiscard]] std::uint8_t deterministic_random(std::int64_t x, std::int64_t y,
                                                     std::uint32_t stream) const noexcept;
     [[nodiscard]] bool granular_sample_stable(std::int64_t x, std::int64_t y,
                                                bool include_transient_obstacles) const noexcept;
+    [[nodiscard]] std::uint32_t exchange_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, bool deposit, std::int16_t incoming_flow);
     void record_transient_contact(std::uint16_t body_id, Material material,
                                   std::int64_t delta_x, std::int64_t delta_y,
                                   std::int64_t source_x, std::int64_t source_y) noexcept;

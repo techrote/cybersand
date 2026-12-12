@@ -1,0 +1,84 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "driver_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "runs": [
+    {
+      "sequence": 1,
+      "label": "eager",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/tmp/cybersand-mrc002/process-residency/eager",
+        "16",
+        "512",
+        "4"
+      ],
+      "returncode": 0,
+      "wall_seconds_observer_not_benchmark": 9.898934602737427,
+      "raw_sha256": "ea9b95fb7e290c80dcd44f9509115ed238dc583434024a0f843a82bb8c81d682",
+      "raw_file": "full-01-eager.jsonl"
+    },
+    {
+      "sequence": 2,
+      "label": "selected",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/tmp/cybersand-mrc002/process-residency/selected",
+        "16",
+        "512",
+        "4"
+      ],
+      "returncode": 0,
+      "wall_seconds_observer_not_benchmark": 8.403801679611206,
+      "raw_sha256": "44492b0fbca346abc95431a79c35a8a907dcaf183fb22ac254da9379d1fbc074",
+      "raw_file": "full-02-selected.jsonl"
+    },
+    {
+      "sequence": 3,
+      "label": "selected",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/tmp/cybersand-mrc002/process-residency/selected",
+        "16",
+        "512",
+        "4"
+      ],
+      "returncode": 0,
+      "wall_seconds_observer_not_benchmark": 8.830028295516968,
+      "raw_sha256": "1ca480814a2e1389e0f2d74b13c5bafbd3e8adf8fcc0cb0f5f82c9f518a863d2",
+      "raw_file": "full-03-selected.jsonl"
+    },
+    {
+      "sequence": 4,
+      "label": "eager",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/tmp/cybersand-mrc002/process-residency/eager",
+        "16",
+        "512",
+        "4"
+      ],
+      "returncode": 0,
+      "wall_seconds_observer_not_benchmark": 8.150777101516724,
+      "raw_sha256": "c7841c9b9ff257e24d6ff6496518370bc2fb3d3673b7a63bb49557ea8190a0fe",
+      "raw_file": "full-04-eager.jsonl"
+    }
+  ]
+}

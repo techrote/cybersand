@@ -124,6 +124,10 @@ jobs:
         # Other ordinary changes run the native suite once, without a campaign.
         scene: ${{ fromJSON((github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) && github.event.pull_request.draft == false)) && '["dam","wave","sparse","idle"]' || '["correctness"]') }}
     steps:
+      - name: Allow the original retained evidence paths before checkout
+        timeout-minutes: 2
+        shell: pwsh
+        run: git config --global core.longpaths true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}

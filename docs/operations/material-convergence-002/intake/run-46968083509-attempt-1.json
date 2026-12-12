@@ -1,0 +1,940 @@
+{
+  "observed_at": "2026-12-02T22:35:35Z",
+  "run": {
+    "id": 46968083509,
+    "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+    "head_branch": "scouting/material-megaflora-convergence-002",
+    "run_attempt": 1,
+    "status": "in_progress",
+    "conclusion": null,
+    "path": ".github/workflows/megaflora-performance-001.yml",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509",
+    "head_commit": {
+      "id": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+      "tree_id": "bb20068e4223d71cf5e1364d051abb98e757e5a5",
+      "message": "ci(materials): retain Windows long-path evidence and repair scoped qualification\n\nDo not rerun or transfer the original timing campaign. Preserve retained source history and run fresh functional qualification at the corrected delivery source.",
+      "timestamp": "2026-12-02T20:52:02Z",
+      "author": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      }
+    }
+  },
+  "jobs_endpoint": "/repos/techrote/cybersand/actions/runs/46968083509/attempts/1/jobs",
+  "jobs": {
+    "total_count": 10,
+    "jobs": [
+      {
+        "id": 143774630812,
+        "name": "Authenticate campaign scope and unchanged native timing inputs",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143774630812",
+        "runner_name": "GitHub Actions 1000181568",
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-02T20:52:12Z",
+            "completed_at": "2026-12-02T20:52:14Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-02T20:52:14Z",
+            "completed_at": "2026-12-02T20:53:22Z"
+          },
+          {
+            "name": "Bind execution source separately from delivery source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-02T20:53:22Z",
+            "completed_at": "2026-12-02T20:53:23Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-02T20:53:23Z",
+            "completed_at": "2026-12-02T20:53:24Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-02T20:53:24Z",
+            "completed_at": "2026-12-02T20:53:24Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-02T20:53:24Z",
+            "completed_at": "2026-12-02T20:53:24Z"
+          }
+        ]
+      },
+      {
+        "id": 143775514718,
+        "name": "Integrated botanical and retained material invariants",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143775514718",
+        "runner_name": "GitHub Actions 1000181573",
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-02T20:53:30Z",
+            "completed_at": "2026-12-02T20:53:31Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-02T20:53:31Z",
+            "completed_at": "2026-12-02T20:54:35Z"
+          },
+          {
+            "name": "Record source artifact attempt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-02T20:54:35Z",
+            "completed_at": "2026-12-02T20:54:36Z"
+          },
+          {
+            "name": "Validate source and delivery contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-02T20:54:36Z",
+            "completed_at": "2026-12-02T21:54:59Z"
+          },
+          {
+            "name": "Retain all native build and execution evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-02T21:54:59Z",
+            "completed_at": "2026-12-02T21:55:02Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-02T21:55:02Z",
+            "completed_at": "2026-12-02T21:55:02Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-02T21:55:02Z",
+            "completed_at": "2026-12-02T21:55:02Z"
+          }
+        ]
+      },
+      {
+        "id": 143775514729,
+        "name": "Pinned Windows native cross-build",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143775514729",
+        "runner_name": "GitHub Actions 1000181572",
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-02T20:53:30Z",
+            "completed_at": "2026-12-02T20:53:32Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-02T20:53:32Z",
+            "completed_at": "2026-12-02T20:54:41Z"
+          },
+          {
+            "name": "Prepare pinned Windows build inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-02T20:54:41Z",
+            "completed_at": "2026-12-02T20:54:52Z"
+          },
+          {
+            "name": "Build and attest the Windows candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-02T20:54:52Z",
+            "completed_at": "2026-12-02T21:00:02Z"
+          },
+          {
+            "name": "Retain candidate for actual target-OS execution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-02T21:00:02Z",
+            "completed_at": "2026-12-02T21:00:06Z"
+          },
+          {
+            "name": "Retain original Windows build logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-02T21:00:06Z",
+            "completed_at": "2026-12-02T21:00:07Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-02T21:00:07Z",
+            "completed_at": "2026-12-02T21:00:07Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-02T21:00:07Z",
+            "completed_at": "2026-12-02T21:00:07Z"
+          }
+        ]
+      },
+      {
+        "id": 143775514759,
+        "name": "Registered baseline and candidate material performance",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143775514759",
+        "runner_name": "GitHub Actions 1000181574",
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-02T20:53:29Z",
+            "completed_at": "2026-12-02T20:53:30Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-02T20:53:30Z",
+            "completed_at": "2026-12-02T20:54:29Z"
+          },
+          {
+            "name": "Record performance artifact attempt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-02T20:54:29Z",
+            "completed_at": "2026-12-02T20:54:29Z"
+          },
+          {
+            "name": "Build identical apparatus against accepted and candidate sources",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-02T20:54:29Z",
+            "completed_at": "2026-12-02T20:55:06Z"
+          },
+          {
+            "name": "Enforce registered unchanged-workload throughput gate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-02T20:55:06Z",
+            "completed_at": "2026-12-02T21:11:19Z"
+          },
+          {
+            "name": "Retain original comparisons including failures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-02T21:11:19Z",
+            "completed_at": "2026-12-02T21:11:21Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-02T21:11:21Z",
+            "completed_at": "2026-12-02T21:11:21Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-02T21:11:21Z",
+            "completed_at": "2026-12-02T21:11:21Z"
+          }
+        ]
+      },
+      {
+        "id": 143775514781,
+        "name": "Exact botanical trajectories, worker parity and sanitizers",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143775514781",
+        "runner_name": "GitHub Actions 1000181571",
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-02T20:53:30Z",
+            "completed_at": "2026-12-02T20:53:32Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-02T20:53:32Z",
+            "completed_at": "2026-12-02T20:54:41Z"
+          },
+          {
+            "name": "Compare frozen control and complete candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-02T20:54:41Z",
+            "completed_at": "2026-12-02T20:58:55Z"
+          },
+          {
+            "name": "Run independent ASan and UBSan trajectory campaign",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-02T20:58:55Z",
+            "completed_at": "2026-12-02T21:10:15Z"
+          },
+          {
+            "name": "Retain complete exact and rejected observations",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-02T21:10:15Z",
+            "completed_at": "2026-12-02T21:10:23Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-02T21:10:23Z",
+            "completed_at": "2026-12-02T21:10:23Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-02T21:10:23Z",
+            "completed_at": "2026-12-02T21:10:23Z"
+          }
+        ]
+      },
+      {
+        "id": 143775514785,
+        "name": "MSVC native botanical and material regressions",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143775514785",
+        "runner_name": "GitHub Actions 1000181575",
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "windows-2022"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-02T20:53:29Z",
+            "completed_at": "2026-12-02T20:53:30Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-02T20:53:30Z",
+            "completed_at": "2026-12-02T20:54:43Z"
+          },
+          {
+            "name": "Retain scoped long-path checkout support",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-02T20:54:43Z",
+            "completed_at": "2026-12-02T20:54:43Z"
+          },
+          {
+            "name": "Record native comparison artifact attempt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-02T20:54:43Z",
+            "completed_at": "2026-12-02T20:54:44Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-02T20:54:44Z",
+            "completed_at": "2026-12-02T20:54:44Z"
+          },
+          {
+            "name": "Compile and execute with the actual Windows compiler",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-02T20:54:44Z",
+            "completed_at": "2026-12-02T20:59:12Z"
+          },
+          {
+            "name": "Compare exact Windows trajectories and build ready native controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-02T20:59:12Z",
+            "completed_at": "2026-12-02T21:02:17Z"
+          },
+          {
+            "name": "Export source-bound comparison executables and exact report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-02T21:02:17Z",
+            "completed_at": "2026-12-02T21:02:18Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-02T21:02:18Z",
+            "completed_at": "2026-12-02T21:02:18Z"
+          },
+          {
+            "name": "Retain original native results and captures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-02T21:02:18Z",
+            "completed_at": "2026-12-02T21:02:22Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-02T21:02:22Z",
+            "completed_at": "2026-12-02T21:02:22Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20,
+            "started_at": "2026-12-02T21:02:22Z",
+            "completed_at": "2026-12-02T21:02:23Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-12-02T21:02:23Z",
+            "completed_at": "2026-12-02T21:02:23Z"
+          }
+        ]
+      },
+      {
+        "id": 143775515087,
+        "name": "Native parity, sanitizers and Linux current-scene audition",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143775515087",
+        "runner_name": "GitHub Actions 1000181576",
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-02T20:53:30Z",
+            "completed_at": "2026-12-02T20:53:31Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-02T20:53:31Z",
+            "completed_at": "2026-12-02T20:54:32Z"
+          },
+          {
+            "name": "Record source artifact attempt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-02T20:54:32Z",
+            "completed_at": "2026-12-02T20:54:32Z"
+          },
+          {
+            "name": "Validate evidence guards and native profiles",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-02T20:54:32Z",
+            "completed_at": "2026-12-02T20:57:16Z"
+          },
+          {
+            "name": "Prepare pinned Linux inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-02T20:57:16Z",
+            "completed_at": "2026-12-02T20:57:40Z"
+          },
+          {
+            "name": "Build the source-matched Linux runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-02T20:57:40Z",
+            "completed_at": "2026-12-02T21:04:06Z"
+          },
+          {
+            "name": "Execute Linux native and graphical current-scene evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-02T21:04:06Z",
+            "completed_at": "2026-12-02T21:16:04Z"
+          },
+          {
+            "name": "Exercise all thirteen native botanical landscapes on Linux",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-02T21:16:04Z",
+            "completed_at": "2026-12-02T22:00:19Z"
+          },
+          {
+            "name": "Exercise ordinary mature rest and local damage on Linux",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-02T22:00:19Z",
+            "completed_at": "2026-12-02T22:25:07Z"
+          },
+          {
+            "name": "Exercise all 198 material slots on a real Linux display",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-02T22:25:07Z",
+            "completed_at": "2026-12-02T22:25:59Z"
+          },
+          {
+            "name": "Retain original Linux evidence and candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-02T22:25:59Z",
+            "completed_at": "2026-12-02T22:26:02Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-12-02T22:26:02Z",
+            "completed_at": "2026-12-02T22:26:03Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-02T22:26:03Z",
+            "completed_at": "2026-12-02T22:26:03Z"
+          }
+        ]
+      },
+      {
+        "id": 143775518186,
+        "name": "Matched ABBA ${{ matrix.case }}",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143775518186",
+        "runner_name": null,
+        "runner_group_name": null,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "steps": []
+      },
+      {
+        "id": 143775518324,
+        "name": "Botanical active growth, maturity and predecessor comparison",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "completed",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143775518324",
+        "runner_name": null,
+        "runner_group_name": null,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "steps": []
+      },
+      {
+        "id": 143779991084,
+        "name": "Windows source-bound botanical application qualification",
+        "run_id": 46968083509,
+        "run_attempt": 1,
+        "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46968083509/job/143779991084",
+        "runner_name": "GitHub Actions 1000181591",
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "windows-2022"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-02T21:00:15Z",
+            "completed_at": "2026-12-02T21:00:16Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-02T21:00:16Z",
+            "completed_at": "2026-12-02T21:01:22Z"
+          },
+          {
+            "name": "Retain scoped long-path checkout support",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-02T21:01:22Z",
+            "completed_at": "2026-12-02T21:01:22Z"
+          },
+          {
+            "name": "Record target-OS artifact attempt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-02T21:01:22Z",
+            "completed_at": "2026-12-02T21:01:22Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-02T21:01:22Z",
+            "completed_at": "2026-12-02T21:01:23Z"
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-02T21:01:23Z",
+            "completed_at": "2026-12-02T21:01:24Z"
+          },
+          {
+            "name": "Authenticate Windows engine and install the source candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-02T21:01:24Z",
+            "completed_at": "2026-12-02T21:01:30Z"
+          },
+          {
+            "name": "Execute target-OS native and graphical current-scene tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-02T21:01:30Z",
+            "completed_at": "2026-12-02T21:14:43Z"
+          },
+          {
+            "name": "Exercise all thirteen native botanical landscapes on Windows",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-02T21:14:43Z",
+            "completed_at": "2026-12-02T22:03:05Z"
+          },
+          {
+            "name": "Exercise ordinary mature rest, cutting, live paint and authored reopening",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 10,
+            "started_at": "2026-12-02T22:03:05Z",
+            "completed_at": null
+          },
+          {
+            "name": "Exercise all 198 material slots on the Windows renderer",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Retain original Windows application evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "pending",
+            "conclusion": null,
+            "number": 23,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null,
+            "number": 24,
+            "started_at": null,
+            "completed_at": null
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "total_count": 9,
+    "artifacts": [
+      {
+        "id": 15659309522,
+        "name": "megaflora-performance-001-linux-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 51009449,
+        "digest": "sha256:b25458c65bb15cb5154a32832750341b6b9f329f51a7aa31c37f923fc25d79f4",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      },
+      {
+        "id": 15658817243,
+        "name": "megaflora-performance-001-source-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 4260893,
+        "digest": "sha256:ba969248d53d5d9ae3b24119b032030e5f3dda44cb792163c890e77f19bb646f",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      },
+      {
+        "id": 15655955205,
+        "name": "megaflora-performance-001-performance-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 183198,
+        "digest": "sha256:dd9c9b12f586966d3df894b90d27272f2c274323928a1e48ac578f1e7a033163",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      },
+      {
+        "id": 15654719358,
+        "name": "megaflora-performance-001-windows-build-logs-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 11942,
+        "digest": "sha256:40800af471d4113c59f24680be37e864bbffeeb9f156f0196fd1e8ffa2a7d6e1",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      },
+      {
+        "id": 15654341826,
+        "name": "megaflora-performance-001-registration-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 1015,
+        "digest": "sha256:5d807f797ed2d1c45a4e5d04760515d7d2c64ff9f3a7d671e2d36902e72baaf9",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      },
+      {
+        "id": 15654054293,
+        "name": "megaflora-performance-001-exact-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 102744273,
+        "digest": "sha256:e1d12b4cee58a8c03b905b0f539e301c113ae7fa3acad5cb9193ff3721ea0e3b",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      },
+      {
+        "id": 15653627788,
+        "name": "megaflora-performance-001-windows-build-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 11417055,
+        "digest": "sha256:384ac2eac688599638707e6024130d9c6e00a767274cf15bc30a18ed1af33f6c",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      },
+      {
+        "id": 15651964504,
+        "name": "megaflora-performance-001-msvc-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 27310261,
+        "digest": "sha256:6edea6e601514396c3c0294c5a2921b8b3bb2e146c5cc05bc2561cd286431fe7",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      },
+      {
+        "id": 15651959649,
+        "name": "megaflora-performance-001-native-comparison-ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c-46968083509-1",
+        "size_in_bytes": 1069903,
+        "digest": "sha256:0064c4d3c25368627b65c40f29e10211b1eca477697180923eae2949848923d2",
+        "expired": false,
+        "workflow_run": {
+          "id": 46968083509,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "scouting/material-megaflora-convergence-002",
+          "head_sha": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
+        }
+      }
+    ]
+  }
+}

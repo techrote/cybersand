@@ -1,0 +1,48 @@
+name: CyberSand 008 frozen evaluator camera and erase
+on:
+  push:
+    branches: [integration/cumulative-stability-and-merge-closure-008]
+    paths:
+      - .github/workflows/stability008-frozen-camera.yml
+      - tools/admission_003/stability008/qualify_frozen_camera.py
+permissions:
+  contents: read
+  actions: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  frozen-camera:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/cumulative-stability-and-merge-closure-008'
+    runs-on: windows-2022
+    timeout-minutes: 50
+    steps:
+      - name: Check out only the artifact consumer
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          lfs: false
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/admission_003/stability008
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Execute original camera and erase control from authenticated qualified bytes
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/admission_003/stability008/qualify_frozen_camera.py --output build/stability008-frozen-camera
+          if ($LASTEXITCODE -ne 0) { throw 'Original frozen-package camera/erase qualification failed; preserve evidence' }
+      - name: Retain original terminal observations and immutable integrity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand008-frozen-camera-evidence-${{ github.run_id }}
+          path: build/stability008-frozen-camera/evidence/
+          if-no-files-found: error
+          compression-level: 3
+          retention-days: 90

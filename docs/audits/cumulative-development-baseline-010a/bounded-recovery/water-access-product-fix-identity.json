@@ -1,0 +1,8 @@
+{
+  "base_source": "59c2dc75c9e12a9dfe58cbf0d873c87083adf668",
+  "only_production_overlay": "godot/scripts/main.gd",
+  "before_sha256": "387fc13e4e77b45c623a9795612cc5c39b4324071de649b635ceabed3f6129b8",
+  "after_sha256": "3a59a1f1b6d83582d034fdc4c762966a49b0451ea77517903d36e224cc0c7b6d",
+  "test_unchanged_sha256": "c10205a2b219b4ae4043a5e8d5e2f24f9609c6e0277383101bfc91965b02e267",
+  "scope": "Pre-delete cleanup prototype; original witness and c97 runtime unchanged; not final admission"
+}

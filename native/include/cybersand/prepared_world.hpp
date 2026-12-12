@@ -2,9 +2,11 @@
 
 #include "cybersand/liquid_run_receipt_native_capture.hpp"
 #include "cybersand/quantity_ledger.hpp"
+#include "cybersand/absorption.hpp"
 #include "cybersand/liquid_construction_refusal.hpp"
 #include "cybersand/pressure_setup_capacity.hpp"
 
+#include <chrono>
 #include <limits>
 #include <new>
 #include <variant>
@@ -25,6 +27,12 @@ private:
         : world_(std::move(world)), setup_(std::move(setup)) {}
     std::unique_ptr<World> world_;
     normalization::PreparedSetup setup_;
+};
+
+// Diagnostic-only builder phase durations (steady clock, microseconds). They
+// are never a receipt, hash, refusal or admission input.
+struct PreparationTiming {
+    std::int64_t setup_us = 0, install_us = 0, capture_us = 0, ledger_us = 0;
 };
 
 class PreparedWorldBuilder final {
@@ -60,10 +68,17 @@ public:
     }
     static Result prepare(const WorldConfig& requested_config, const normalization::FinalSetupInput& input,
                           normalization::NormalizationOptIn opt_in,
-                          normalization::PreparationLimits limits = {}) {
+                          normalization::PreparationLimits limits = {},
+                          PreparationTiming* timing = nullptr) {
         const auto refused = [&](LiquidPolicyRefusalCode code, std::string detail) {
             return ConstructionRefusal::for_setup(requested_config.liquid_solver_policy,
                 {code, std::uint16_t{3}, std::move(detail)});
+        };
+        auto last = std::chrono::steady_clock::now();
+        const auto lap = [&](std::int64_t PreparationTiming::*field) {
+            const auto now = std::chrono::steady_clock::now();
+            if (timing) timing->*field = std::chrono::duration_cast<std::chrono::microseconds>(now - last).count();
+            last = now;
         };
         // Apply policy admission before allocation or setup-dependent refusals.
         if (auto refusal = requested_config.liquid_solver_policy.admission_refusal())
@@ -93,8 +108,27 @@ public:
             const auto quantity_regime = config.wave_flow.enabled
                 ? normalization::WaterQuantityRegime::WaveStored16
                 : whole ? normalization::WaterQuantityRegime::WholeCell : normalization::WaterQuantityRegime::Fractional;
+            // Only native-owned experimental layouts admit the existing 16-bit
+            // lane; ordinary normalization and every Water rule stay unchanged.
+            std::array<bool, 256> wide_state_materials{};
+            if (config.sand_wetting_enabled || config.absorption_state_owned) for (const auto& row : kAbsorptionProfiles)
+                wide_state_materials[static_cast<std::uint8_t>(row.powder)] = true;
+            if (config.behaviour_profiles) {
+                if (config.behaviour_profiles->size() > kMaxBehaviourProfiles)
+                    return refused(LiquidPolicyRefusalCode::CapacityRefused, "material profile capacity exceeded");
+                for (const auto& p : *config.behaviour_profiles)
+                    wide_state_materials[static_cast<std::uint8_t>(p.material)] = true;
+            }
+            if (config.sand_wetting_enabled || config.absorption_state_owned)
+                for (const auto& cell : input.cells)
+                    if (absorbs_anything(cell.material) &&
+                        (!config.behaviour_profiles || std::none_of(config.behaviour_profiles->begin(), config.behaviour_profiles->end(),
+                            [&](const auto& row) { return row.material == cell.material; })) &&
+                        absorption_wetness(cell.state_a) != 0U &&
+                        absorption_profile_for_slot(cell.material, absorption_slot(cell.state_a)) == nullptr)
+                        return refused(LiquidPolicyRefusalCode::MalformedPolicy, "unsupported absorption slot in prepared tuple");
             auto value = normalization::PreparedSetup::prepare(input,
-                quantity_regime, opt_in, limits);
+                quantity_regime, opt_in, limits, &wide_state_materials);
             if (const auto* rejected = std::get_if<normalization::Refusal>(&value)) {
                 auto code = LiquidPolicyRefusalCode::MalformedPolicy;
                 switch (rejected->code) {
@@ -107,6 +141,7 @@ public:
                     {code, rejected->material, rejected->detail});
             }
             auto prepared = std::get<normalization::PreparedSetup>(std::move(value));
+            lap(&PreparationTiming::setup_us);
             for (const auto& cell : prepared.final_cells())
                 if (cell.material == Material::Water && cell.state_b > config.water_experiment_policy.coherence_ticks())
                     return refused(LiquidPolicyRefusalCode::MalformedPolicy,
@@ -140,8 +175,10 @@ public:
                     throw std::logic_error("validated prepared tuple was not installed");
                 candidate->set_temperature(cell.x, cell.y, cell.temperature);
             }
-            const auto actual = receipt::capture_native_facts(*candidate, prepared.setup_descriptor());
-            if (actual.values().prepared_native_payload != prepared.native_payload_hash())
+            lap(&PreparationTiming::install_us);
+            const auto actual_payload = receipt::capture_prepared_native_payload(*candidate, prepared);
+            lap(&PreparationTiming::capture_us);
+            if (actual_payload != prepared.native_payload_hash())
                 throw std::logic_error("prepared World does not match the immutable final setup payload");
             const auto quantity = candidate->water_quantity({domain.x, domain.y, domain.width, domain.height});
             QuantityConstructionSeed seed;
@@ -160,6 +197,7 @@ public:
                 seed.normalization_receipt_digest = receipt->receipt_hash();
             }
             candidate->initialize_quantity_ledger(seed);
+            lap(&PreparationTiming::ledger_us);
             return PreparedWorld(std::move(candidate), std::move(prepared));
         } catch (const LiquidPolicyRefused& rejected) {
             return ConstructionRefusal::for_setup(requested_config.liquid_solver_policy, rejected.refusal());

@@ -1,0 +1,56 @@
+{
+  "source_revision": "bb70d678c13be526f98d23034b71d22d7342bdeb",
+  "source_tree": "666db57b14cb7e34c4eb8116830cb2538251557e",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "exact_change": "Two by-value const structured bindings to const reference; no assignments, validation, ordering or fixture assertions changed",
+  "scope": "Actual strict syntax compilation of the complete native World translation unit. This does not replace a full extension build or the five native material-candidate executions.",
+  "controls": [
+    {
+      "label": "before",
+      "source_sha256": "0fc7f7d50468eb50f4c9142118897eea3ee6b9a5cf5f1c764304445f04d70572",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I",
+        "native/include",
+        "-I",
+        "native/src",
+        "-fsyntax-only",
+        "/workspace/scratch/fff78be83af3/a-evidence/checkpoint-loop-strict-gcc/world-before.cpp"
+      ],
+      "returncode": 1,
+      "timed_out": false,
+      "elapsed_seconds": 7.523907733999295,
+      "log_sha256": "4698aeb68ccff080d5a746e15acd0a921f01f95ff319ba49278a55feece15c66"
+    },
+    {
+      "label": "after",
+      "source_sha256": "b8ae8a8c963af75e27fddf23953ac464b5ff45fc49623fdb1ea242940e5c1889",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I",
+        "native/include",
+        "-I",
+        "native/src",
+        "-fsyntax-only",
+        "/workspace/scratch/fff78be83af3/a-evidence/checkpoint-loop-strict-gcc/world-after.cpp"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 6.506300719000137,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "result": "PASS"
+}

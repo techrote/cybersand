@@ -1,0 +1,109 @@
+{
+  "world_compile": [
+    "g++",
+    "-std=c++20",
+    "-pthread",
+    "-O1",
+    "-g0",
+    "-I",
+    "native/include",
+    "-c",
+    "native/src/world.cpp",
+    "-o",
+    "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-native/world.o"
+  ],
+  "world_compile_seconds": 31.60961900800021,
+  "tests": [
+    {
+      "fixture": "native/tests/test_mechanical_terrain.cpp",
+      "source_sha256": "3d649e9b1dac7138253cf27400c4d4d774cc22575684b24af9252ac98d795f79",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat-union/native/tests/test_mechanical_terrain.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-native/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-native/test_mechanical_terrain"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 2.617285739000181,
+      "stdout": "MECHANICAL_TERRAIN_OBSERVER saved_tick=30 paired_continuation_ticks=24 physical_hash_equal=1 cyps_bytes_equal=1 observation_storage=262144\nMECHANICAL_TERRAIN_CATALOG powder_species=14 tuple_transfers=42 descriptor_density_sum=25310\nMECHANICAL_TERRAIN_DRAINAGE paired_ticks=240 total_water=1070490 closed_downstream_water=0 excavated_downstream_water=3472 sediment_collected=10 sediment_released=10\nMECHANICAL_TERRAIN_STRESS ticks=3600 seconds=1.29419 semantic_steps_per_second=2781.67 transferred=1477 grains=3000 chunks=2\nMECHANICAL_TERRAIN_PASS checks=4373\n",
+      "stderr": "",
+      "log_sha256": "bd20947d71cd7a66f6102e1e4e4027b5b91db45b87aed5060f039b53187edfc8",
+      "binary_sha256": "b5479818b89ab8c6852da8288314251775ca257c4cfe46c87d1419769dd4602e"
+    },
+    {
+      "fixture": "native/tests/test_wave_checkpoint.cpp",
+      "source_sha256": "f22c977fe00e3f9c5cd24200c7a8a5b11fb5626dd16264a47317da461160efc7",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat-union/native/tests/test_wave_checkpoint.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-native/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-native/test_wave_checkpoint"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 9.806104876000063,
+      "stdout": "WAVE_CHECKPOINT dense_arrival_codec cells=16384 exact_encoding=true\nWAVE_CHECKPOINT arrival first_resumed_contact=1 exact_force=true exact_moment=true\nWAVE_CHECKPOINT continuation spill=0 masked=0 captured_tick=180 resumed_ticks=128 bytes=1122108 exact_hash=true exact_water=true worker_transition=4_to_1\nWAVE_CHECKPOINT continuation spill=1 masked=0 captured_tick=180 resumed_ticks=128 bytes=1122558 exact_hash=true exact_water=true worker_transition=4_to_1\nWAVE_CHECKPOINT continuation spill=0 masked=1 captured_tick=180 resumed_ticks=128 bytes=1123388 exact_hash=true exact_water=true worker_transition=4_to_1\nWAVE_CHECKPOINT continuation spill=1 masked=1 captured_tick=180 resumed_ticks=128 bytes=1124171 exact_hash=true exact_water=true worker_transition=4_to_1\nWAVE_CHECKPOINT PASS\n",
+      "stderr": "",
+      "log_sha256": "19e8723268a9641bfe612d1deaf3274bab06b80d3c0988f286df1ee84e437a43",
+      "binary_sha256": "959edd9319258df36633894c59d6fb1f205470be87f535f60b4ef3af075ec825"
+    },
+    {
+      "fixture": "native/tests/test_wave_cumulative_material_checkpoint.cpp",
+      "source_sha256": "734ca3627814a34815c2e25156bcfe2e6fdee735c6619b95f2afd5ffc83e0588",
+      "compile_command": [
+        "g++",
+        "-std=c++20",
+        "-pthread",
+        "-O1",
+        "-g0",
+        "-I",
+        "native/include",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat-union/native/tests/test_wave_cumulative_material_checkpoint.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-native/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-native/test_wave_cumulative_material_checkpoint"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 0.1323442090001663,
+      "stdout": "CUMULATIVE_CHECKPOINT wave=0 species=31 resumed_ticks=8 exact_payload=true exact_hash=true bytes=137637\nCUMULATIVE_CHECKPOINT wave=1 species=31 resumed_ticks=8 exact_payload=true exact_hash=true bytes=285472\n{\"test\":\"wave_cumulative_material_checkpoint\",\"checks\":234,\"failures\":0}\n",
+      "stderr": "",
+      "log_sha256": "34c305a77f713bde3331abe0f7227ec8e0cc86445dda1f63be9023a2269d2909",
+      "binary_sha256": "b2df2a4070f6bacce459693d8107dd22aada864f79e49aa3891eab50ccb85a41"
+    }
+  ],
+  "scope": "Cold legacy arrival observer restore; Wave6 saved witness state remains authoritative",
+  "authenticated_donor": "8928d12b9f106515f797bdd6bb443a140a67756b",
+  "exact_predecessor": "c943abbce278b64948f3ce3812e1599f1408974c",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "diagnostic_only": true,
+  "unchanged_fixture_source": "456640482352aa3ea91c30535c5262aa0a8d95d6",
+  "native_source_sha256": {
+    "native/include/cybersand/world.hpp": "0601dd4969181e73124f68f08631fc44aab54b57c3a665d574d668d30e694703",
+    "native/src/world_pressure.inc": "3d39f927e183c73cde70e1f379cf99615015573c901ecc74c03cd55f3e1b87f5"
+  }
+}

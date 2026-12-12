@@ -1,0 +1,326 @@
+{
+  "source_commit": "23b5fdf38b3b536604e9f8bb6f1a8d18a849c5a6",
+  "command": [
+    "/usr/bin/stdbuf",
+    "-oL",
+    "-eL",
+    "/home/agent/mainline-build-a/full-bounded-tests"
+  ],
+  "configuration": "local bounded-memory full Makefile native tests; fixture TUs O0/g0, identical normal core O2/g1, per-byte physical hash oracle throughout; no NDEBUG",
+  "build_manifest_sha256": "2f83eb44e2bf2a2441eb8fd358d76aa4e0b11b9378686c592e8eafef31d1bed9",
+  "binary_sha256": "e42dcda8d0daa0cd63c93b5baaa16b7c4c8dc79d2de77d9e1fa9494358f208ac",
+  "complete": true,
+  "passed": true,
+  "returncode": 0,
+  "elapsed_seconds": 115.72048520500175,
+  "process_peak_rss_kib": 1260332,
+  "log_sha256": "eaf508a517f616788b62c48c864857a37f1fa31407fe30bd5db64b47fb26adf1",
+  "pass_lines": 197,
+  "fail_lines": 0,
+  "production_hashes_compared": 43592,
+  "programme": "MAINLINE-CONVERGENCE-002",
+  "scope": "Local Linux donor union correctness; no Windows, sanitizer, graphical or performance admission",
+  "local_union": "4a2a0c978469ac1dff45cf0b848047ed44cd963f",
+  "published_equal_tree_union": "40df42bf1159aad9da480195b61028597c60f153",
+  "union_tree": "fc9d3043c7424f7cdd9ed8dc4f0f0440152a7fc1",
+  "native_input_count": 89,
+  "native_inputs_sha256": "7dc2aae820ff17d750fd1bf81f40c55985a47440638ca76dcf55b91f66390481",
+  "native_input_fingerprint_method": "SHA256 of compact sorted JSON of source/header paths and LF-normalized SHA256",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "core_flags": [
+    "-std=c++20",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-I/workspace/scratch/b4e3d771eaa6/mainline-native/native/include",
+    "-O2",
+    "-g1",
+    "-DCYBERSAND_PHYSICAL_HASH_ORACLE"
+  ],
+  "core_objects": {
+    "world.o": "f7efbdb18aab7a744035718a602fc5c3394e03651edf2d7c7a8a31e147e4f542",
+    "material_rules.o": "c94e77c730214ae409eb0230ee7220493060a88388c17456ea4c923776126c54",
+    "scheduler_geometry.o": "b188b166f3e61ab57655f4ec9d98cf7928a371068348efbc8ca6a57c64adeca2",
+    "settled_world_discovery.o": "6b17c37bdcab1969f59750e397aff6d1a381e0d31a87408355c17d06ab0b6a83",
+    "render_snapshot.o": "69ec061d47e75f780255caf8004e95228042e343fa0ecd5177f754c00cf5ccf9",
+    "c_api.o": "c5ce605678fd716515c8ebc64d1ac605daf739eef126464e22625020bc5c2088"
+  },
+  "fixture_flags": [
+    "-std=c++20",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-I/workspace/scratch/b4e3d771eaa6/mainline-native/native/include",
+    "-O0",
+    "-g0",
+    "-DCYBERSAND_PHYSICAL_HASH_ORACLE"
+  ],
+  "compiler_gc_options": [
+    "--param",
+    "ggc-min-expand=1",
+    "--param",
+    "ggc-min-heapsize=4096"
+  ],
+  "test_translation_units": 15,
+  "build_seconds": 248.73225066400119,
+  "compiler_peak_rss_kib": 334196,
+  "native_inputs_verified_before_and_after_reuse": true,
+  "standalone_oracle": {
+    "complete": true,
+    "passed": true,
+    "direct_world_comparisons": 426,
+    "production_hashes_compared": 3702,
+    "differences": 0,
+    "executable_sha256": "ff600bd3819d6c34876eb7b6d220e50085853e05df4d9c65e04836605c2fe7ce",
+    "note": "Separate overlapping corpus; counts not pooled"
+  },
+  "derived_fixtures": {
+    "complete": true,
+    "passed": true,
+    "executions": 21,
+    "mode": "normal",
+    "physical_hash_oracle": true,
+    "additional_invariant_macros": false,
+    "executables": {
+      "test_epoch_wrap": "bea2b3decb1cbaefb4b52a6fb22cd1f78b6e2636835ac14807c2e81905e55d92",
+      "test_wave_mask_extremes": "4baa805a4e1930e6c269daec60ce67a49f844286fc91c1b901cd31f9e87e2467",
+      "test_wave_empty_derived": "58fc08dbd025186cb158ff1d1033bbfde75b9b4f37873ca5c3642e9f911f0c39",
+      "test_persistent_area_continuation": "5019563a3c331a7d4e051d7a6f45035b6447f1f29609d71c12551b8f33256bd7",
+      "test_persistent_area_residency_lifetime": "922cbb9147dab9aa8b9b25abe060dc0a106cf358f58ffa9e0d41a3a309ddda60",
+      "test_stage3b_sparse_activity_deadline": "1dc1ceeddd15efdb0b8b5678910dec47c68c1059e047c3c88ba9feca5d204f20",
+      "test_physical_hash_oracle": "ff600bd3819d6c34876eb7b6d220e50085853e05df4d9c65e04836605c2fe7ce"
+    },
+    "epoch_traces": {
+      "cases": 12,
+      "ticks_each": 800,
+      "identical_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+    },
+    "results": [
+      {
+        "label": "test_persistent_area_continuation",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "8150a65a6442acec74ebc3f0b621c393cd6fcb795bf555507d144e12f494dbd7"
+      },
+      {
+        "label": "test_persistent_area_residency_lifetime",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "af45bd975bb1a12596744e1c04b6a664d9c46c144f725b28c6656c949d4c2234"
+      },
+      {
+        "label": "test_stage3b_sparse_activity_deadline",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb"
+      },
+      {
+        "label": "empty-1",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd"
+      },
+      {
+        "label": "limits-1",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798"
+      },
+      {
+        "label": "epoch-dense-1",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-sparse-1",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-small-1",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-none-1",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "empty-4",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3"
+      },
+      {
+        "label": "limits-4",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798"
+      },
+      {
+        "label": "epoch-dense-4",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-sparse-4",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-small-4",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-none-4",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "empty-12",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50"
+      },
+      {
+        "label": "limits-12",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798"
+      },
+      {
+        "label": "epoch-dense-12",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-sparse-12",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-small-12",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-none-12",
+        "passed": true,
+        "returncode": 0,
+        "log_sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      }
+    ]
+  },
+  "worker_poll": {
+    "scope": "Linux portable and injected Win32 API; no actual Windows execution",
+    "platform": {
+      "checks": 3,
+      "failures": 0,
+      "joined_lifetimes": 2000,
+      "binary_sha256": "1ba08cbb4e4b47b7384b7997151261be78455bf41def7d64b96b01b87142e298"
+    },
+    "injected_win32": {
+      "checks": 23,
+      "failures": 0,
+      "binary_sha256": "c3fef7b385abfcd8e6e73190f81814236feb15cd9a986ff927c259ef928c9f8f"
+    }
+  },
+  "python_apparatus_tests": {
+    "tests": 7,
+    "passed": true,
+    "command": "python3 -m unittest discover -s tools/simulation_qualification -p 'test_*.py'"
+  },
+  "raw_evidence_outside_git": {
+    "normal/build.json": {
+      "path": "/home/agent/mainline-build-a/normal/build.json",
+      "sha256": "9b032c75fe03deb8deb1e64eb7d835796e3a1b3ab7681432c967415c232d3cb3"
+    },
+    "normal-oracle.log": {
+      "path": "/home/agent/mainline-build-a/normal-oracle.log",
+      "sha256": "dc0ddf6b6b8505c4f3103fa0e31ce16bbe2a18e20f0a12aa2294cf24809e9a11"
+    },
+    "normal-results/summary.json": {
+      "path": "/home/agent/mainline-build-a/normal-results/summary.json",
+      "sha256": "0c15d4ff948045f3e4970b6f0acbc52b727ac42cb80595b07d62d48b5533d000"
+    },
+    "full-bounded-build.json": {
+      "path": "/home/agent/mainline-build-a/full-bounded-build.json",
+      "sha256": "2f83eb44e2bf2a2441eb8fd358d76aa4e0b11b9378686c592e8eafef31d1bed9"
+    },
+    "full-bounded-run.json": {
+      "path": "/home/agent/mainline-build-a/full-bounded-run.json",
+      "sha256": "766519f091e48d0f035474c211cf2728db45e31791ffb145c1dc2474cb881c85"
+    },
+    "full-bounded-run.log": {
+      "path": "/home/agent/mainline-build-a/full-bounded-run.log",
+      "sha256": "eaf508a517f616788b62c48c864857a37f1fa31407fe30bd5db64b47fb26adf1"
+    },
+    "helpers-build.log": {
+      "path": "/home/agent/mainline-build-a/helpers-build.log",
+      "sha256": "945b8c3336c5c375175e08b8140c000ca6d5734258caa7dfe1561b3ee73663b3"
+    },
+    "helpers-platform.log": {
+      "path": "/home/agent/mainline-build-a/helpers-platform.log",
+      "sha256": "698bfaf6fae2ac114dae2449945feee22dcc0374e364ee6ddc686f0472538f8b"
+    },
+    "helpers-win32.log": {
+      "path": "/home/agent/mainline-build-a/helpers-win32.log",
+      "sha256": "c26047981de047581db56de8717020915b6576f8b8055d646c7f38f11ec2f199"
+    },
+    "full-normal-build.json": {
+      "path": "/home/agent/mainline-build-a/full-normal-build.json",
+      "sha256": "dc54aa1813c1fe05451586b4471aadda8236b78ac3632d88a0a910edeed092d1"
+    },
+    "full-normal-build.log": {
+      "path": "/home/agent/mainline-build-a/full-normal-build.log",
+      "sha256": "6e939784e9bee15c42b364e2d6fca25575cd9c395b83a0825462daaac63f4a43"
+    },
+    "full-normal-retry-build.json": {
+      "path": "/home/agent/mainline-build-a/full-normal-retry-build.json",
+      "sha256": "ffe8efce4a4bb6a5f10ebe7b16ba760ee99f33cad0cacec3bbeeceda27afb6dd"
+    },
+    "full-normal-retry-test_lcb_inertial.log": {
+      "path": "/home/agent/mainline-build-a/full-normal-retry-test_lcb_inertial.log",
+      "sha256": "10576a18593883db50b1b71b0421b49fc98df0ce3a860a8d16d2bcf101b53eb8"
+    },
+    "full-normal-o0-probe.log": {
+      "path": "/home/agent/mainline-build-a/full-normal-o0-probe.log",
+      "sha256": "6e911eaf62c9e303991186a38693f2481f7c557a4b2562a14e514172955a74b2"
+    },
+    "build-full-bounded.py": {
+      "path": "/home/agent/mainline-build-a/build-full-bounded.py",
+      "sha256": "dc2297acf369c2fa8396aea8c6364d86641216b247cecd659112121d2d58a3b0"
+    },
+    "run-full-bounded.py": {
+      "path": "/home/agent/mainline-build-a/run-full-bounded.py",
+      "sha256": "c42a7ac03121027b63e5edeca01904e01c8c9a849d1f8691455554e95843e4e8"
+    }
+  },
+  "preserved_failures": [
+    "Full O2 fixture compilation: cc1plus killed; no tests executed",
+    "Serialized O2/g1 GC10/16384 retry: first TU killed; no tests executed",
+    "Optional O0 probe: /usr/bin/time absent; compiler not executed",
+    "Make helper absolute BUILD_DIR invocation failed after compilation; direct helper executions passed"
+  ],
+  "remaining_obligations": [
+    "Exact eight-channel baseline differential corpus",
+    "Verification-macro and sanitizer configurations",
+    "Actual Windows MSVC/timer execution",
+    "Source-matched native extension/application runtimes",
+    "Matched performance and graphical memory evaluation",
+    "Exact qualification for selected bulk-installer successors"
+  ]
+}

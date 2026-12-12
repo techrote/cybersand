@@ -1,0 +1,13 @@
+{
+  "mission": "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008",
+  "request": "valid-ordinary-world-extent-and-retained-source-admission",
+  "requested_utc": "2026-12-11T17:20:34.011354+00:00",
+  "retained_original_runs": [
+    48830019327,
+    48830530193,
+    48832095493,
+    48833141651
+  ],
+  "disposition": "Draft / HOLD",
+  "merge_authorized": false
+}

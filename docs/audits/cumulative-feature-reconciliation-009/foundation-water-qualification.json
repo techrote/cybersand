@@ -1,0 +1,265 @@
+{
+  "schema": "cybersand.cumulative009.foundation-water-qualification.v1",
+  "disposition": "Draft/HOLD",
+  "recorded_utc": "2026-12-11T22:19:45.389249+00:00",
+  "published_checkpoints": [
+    {
+      "commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+      "tree": "cdee98ee0e5c7fe7a0270cc988cdb5aa37f9d00e",
+      "scope": "source-integrated three-parent foundation"
+    },
+    {
+      "commit": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+      "tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
+      "scope": "Water recovery source; same native inputs"
+    }
+  ],
+  "local_execution_source": {
+    "commit": "30e754e4ab0defed58010890a4bb89188b3ff4ac",
+    "tree": "44a6e52aa01eb55930c344c5715040451c89121a"
+  },
+  "native_runtime": {
+    "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+    "local_equivalent": "a56a38638771ef5389eaaeb18f6543afd25d86a7",
+    "sha256": "608d4215a6e583b634845e7d4a9a8f817e03bf9a36381a5dd9c898e16c6d733a",
+    "toolchain": "GCC14.2.0/ld2.44 with explicit drift; exact godot-cpp101ae38034304346a46ea9ea84ae156d3e860496",
+    "compile_result": "PASS",
+    "godot_engine": "4.7.2.stable.official.ed1daf0bf; explicit drift from pinned4.7",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "committed_runtime_promoted": false,
+    "editor_import_result": "PASS",
+    "application_byte_comparison": "All tracked application files match local execution source except two intentionally materialized native/Rapier LFS paths."
+  },
+  "checks": [
+    {
+      "case": "test_waterlab_owner_transition_007",
+      "status": "PASS",
+      "source": {
+        "commit": "30e754e4ab0defed58010890a4bb89188b3ff4ac",
+        "tree": "44a6e52aa01eb55930c344c5715040451c89121a"
+      },
+      "assertions": 46,
+      "elapsed_seconds": 5.23,
+      "exit_code": 0,
+      "log_sha256": "e258514e0eeb7f23164d6625f6793d9200d2f761afc2a1c7ccad146b8a82c1bc",
+      "command": "godot --headless --path <source-matched-godot-project> --script res://tests/test_waterlab_owner_transition_007.gd",
+      "scope": "actual resulting-source Main/native ownership, with real Rapier owner in original007 fixture"
+    },
+    {
+      "case": "test_live_scenario_receipts",
+      "status": "PASS",
+      "source": {
+        "commit": "30e754e4ab0defed58010890a4bb89188b3ff4ac",
+        "tree": "44a6e52aa01eb55930c344c5715040451c89121a"
+      },
+      "assertions": 148,
+      "elapsed_seconds": 1.317,
+      "exit_code": 0,
+      "log_sha256": "346cd813972248fa5a894a73b1cc554e5600e32484bdab2c4d64d75c00327812",
+      "command": "godot --headless --path <source-matched-godot-project> --script res://tests/test_live_scenario_receipts.gd",
+      "scope": "actual resulting-source Main/native ownership, with real Rapier owner in original007 fixture"
+    },
+    {
+      "case": "test_live_scenario_adoption",
+      "status": "PASS",
+      "source": {
+        "commit": "30e754e4ab0defed58010890a4bb89188b3ff4ac",
+        "tree": "44a6e52aa01eb55930c344c5715040451c89121a"
+      },
+      "assertions": 13,
+      "elapsed_seconds": 2.124,
+      "exit_code": 0,
+      "log_sha256": "9b7d9c097adb45dfa4c8c2ad8c9d7ca2544198325e8ed67ae26c7e7bd8886015",
+      "command": "godot --headless --path <source-matched-godot-project> --script res://tests/test_live_scenario_adoption.gd",
+      "scope": "actual resulting-source Main/native ownership, with real Rapier owner in original007 fixture"
+    },
+    {
+      "case": "test_workbench_paused_step_intent",
+      "status": "PASS",
+      "source": {
+        "commit": "30e754e4ab0defed58010890a4bb89188b3ff4ac",
+        "tree": "44a6e52aa01eb55930c344c5715040451c89121a"
+      },
+      "assertions": 302,
+      "elapsed_seconds": 4.279,
+      "exit_code": 0,
+      "log_sha256": "046b4a083f4be2d2d123feef43f27ff0b170e6ef14434358cc250bdabf68baba",
+      "command": "godot --headless --path <source-matched-godot-project> --script res://tests/test_workbench_paused_step_intent.gd",
+      "scope": "controlled copied values and real protocol; no native/Rapier execution or timing acceptance"
+    },
+    {
+      "case": "prepared_native_fast_lip",
+      "command": "timeout 180s godot --headless --path /dev/shm/cybersand009/water-native-project --script res://native_capacity_009.gd",
+      "status": "PASS",
+      "scope": "133 native assertions; exact recovered #929 capacity function; 120 native ticks, capacity32768, quantity1836000, launched4843, peak2238; cancellation and threshold/release controls",
+      "log_sha256": "20e459d7d2561f349ca9b83bb7f10251ad81b2b45a680bfc30aa2a2733b6036c"
+    },
+    {
+      "case": "ordinary_workbench_fast_lip_attempt1",
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_wave_fast_lip_workbench_apply.gd",
+      "status": "INCOMPLETE_EXIT137",
+      "scope": "Actual new-generation FastLip Apply32768/coast256/3rounds/throw512/budget1024; retainednonemptyWater and120ticks; visiblemetrics; killed duringPFreplacement, no final pass",
+      "log_sha256": "e97814975820cbc4cf8f9287f2c57fae3ed07734e619ab2b1393aade6686a786"
+    },
+    {
+      "case": "ordinary_workbench_fast_lip_attempt2_exclusive",
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_wave_fast_lip_workbench_apply.gd",
+      "exit_code": 124,
+      "status": "FAIL_TEST_PRECONDITIONS",
+      "scope": "Native correctly refused retained evolved Wave overfill into PF; test wrongly expected successful conversion after nonempty120tickevolution. Follow-on RawWave assertion wronglyexpected4096 allocatedslots withballisticsdisabled. Both original log and refusalretained; corrected positive conversionordering plus explicitnegativeownershipcase in2afc750a7a4be6cddf4356785c26a5b8a7af9cf7, subsequently passed on7ea5978; this failure evidence remains unchanged.",
+      "log_sha256": "2563af89d4622f3b594ccafc804b3789a7aa95c1431ddda3564f94358f4af127"
+    },
+    {
+      "case": "test_wave_fast_lip_workbench_apply",
+      "source": {
+        "source_commit": "7ea5978353b33215273341e0afaedde7a5215bad",
+        "source_tree": "fc0f5874de709bc9057d542178fd55d620adb2d1",
+        "base_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "source_delta_commits": [
+          "8d214a8350508474afcae00ac0276298a7a17827",
+          "7ea5978353b33215273341e0afaedde7a5215bad"
+        ],
+        "native_inputs_changed": false
+      },
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_wave_fast_lip_workbench_apply.gd",
+      "exit_code": 0,
+      "status": "PASS",
+      "elapsed_seconds": 8.504,
+      "scope": "Six paused nonempty solver/profile conversions retain14231040units and zero clipped cells; FastLip actual3/256/512/1024/32768; PF bulk inertia pour8 actual32768; Raw disabled pool0;120native ticks; explicit evolved-Wave-to-PF refusal retains generation/revision/tick/config/inventory; performance backend/lifecycle and stale-readback controls",
+      "log_sha256": "ac08c7685d98d09e016c1fca22e234443816e0b3990f6fed562d05cfe9f30e53"
+    },
+    {
+      "case": "test_water_dynamics_profiles",
+      "source": {
+        "source_commit": "7ea5978353b33215273341e0afaedde7a5215bad",
+        "source_tree": "fc0f5874de709bc9057d542178fd55d620adb2d1",
+        "base_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "source_delta_commits": [
+          "8d214a8350508474afcae00ac0276298a7a17827",
+          "7ea5978353b33215273341e0afaedde7a5215bad"
+        ],
+        "native_inputs_changed": false
+      },
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_water_dynamics_profiles.gd",
+      "exit_code": 0,
+      "status": "PASS",
+      "elapsed_seconds": 11.096,
+      "scope": "Original twelve authored profile transitions pass without population changes; 24 native ticks each; actual native readback",
+      "log_sha256": "638b2b77a782c0a6d304ff7603b915d16bb8ba23692e8ed9b2ce0146f4a123d6"
+    },
+    {
+      "case": "test_workbench_wave_spill",
+      "source": {
+        "source_commit": "7ea5978353b33215273341e0afaedde7a5215bad",
+        "source_tree": "fc0f5874de709bc9057d542178fd55d620adb2d1",
+        "base_published_source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "source_delta_commits": [
+          "8d214a8350508474afcae00ac0276298a7a17827",
+          "7ea5978353b33215273341e0afaedde7a5215bad"
+        ],
+        "native_inputs_changed": false
+      },
+      "command": "timeout 240s godot --headless --path /dev/shm/cybersand009/application/godot --script res://tests/test_workbench_wave_spill.gd",
+      "exit_code": 0,
+      "status": "PASS",
+      "elapsed_seconds": 6.42,
+      "scope": "Original complete942checks pass, including exact native133capacity/cancel/threshold controls,120FastLip native ticks and real application Apply, ballistic, conservation/body-reaction coverage",
+      "log_sha256": "2173a2a04417da3cf34b66c9fd8104832bfb6016b1604048d059dc59c91fa0ee"
+    },
+    {
+      "case": "test_water_workbench_accessibility",
+      "status": "PASS",
+      "source": {
+        "commit": "cb9868d4a2aae0afab69cccec943f1fdc881b31f",
+        "tree": "0ac3da19bf1d9584b725dc51a5f2f4c4f1f349d3"
+      },
+      "assertions": 33,
+      "scope": "actual pointer, rendered framebuffers and UI bounds at1280x720/960x640; ordinary coastal scene plus existing fleet actor; no vehicle programme acceptance",
+      "elapsed_seconds": 23.5
+    },
+    {
+      "case": "campaign_context_inventory",
+      "status": "PASS",
+      "tests": 68,
+      "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+      "scope": "four existing campaign/context unit suites; original cases preserved; eight retained008palette aliases included"
+    },
+    {
+      "case": "material_source_custody",
+      "status": "PASS",
+      "tests": 61,
+      "source": {
+        "commit": "30e754e4ab0defed58010890a4bb89188b3ff4ac",
+        "tree": "44a6e52aa01eb55930c344c5715040451c89121a"
+      },
+      "scope": "original58custody cases plus3new009closed-scope/adversarial controls; source-only, no runtime claim"
+    },
+    {
+      "case": "material_compatibility_original_gate",
+      "status": "PASS",
+      "source_commit": "30e754e4ab0defed58010890a4bb89188b3ff4ac",
+      "protected_sources": 37,
+      "baseline": "0fd4af5987e77db4da3e37c757cf2c0917ae9e15",
+      "runtime_execution": false,
+      "command": "python3 tools/material_catalogue/compatibility.py --check",
+      "receipt_sha256": "3a816c3ca34d502c81ed1fa904d7a716e3119671c574e60da0595ec7733bea91"
+    },
+    {
+      "case": "material_catalogue_shadow_compiler",
+      "status": "PASS",
+      "command": "python3 tools/material_catalogue/compiler.py --check",
+      "scope": "authored/generated shadow match; production authority unchanged"
+    }
+  ],
+  "windows_native": {
+    "run_id": 48885091085,
+    "job_id": 150336678910,
+    "url": "https://github.com/techrote/cybersand/actions/runs/48885091085",
+    "source_commit": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+    "compiler": "MSVC14.52.37025",
+    "tests_passed": 215,
+    "strict_current_deadline_repeats_passed": 12,
+    "native_executable_sha256": "5bd3ce18c3aa5278d27129af7edfbc09bedae8d9b237b648d8cd7a1f98036110",
+    "artifact_id": 16574598322,
+    "artifact_name": "pf-gas-windows-native-48885091085-1",
+    "artifact_zip_sha256": "c8281971319aab0f487a1392d60641dc4187d21529f5df94fba96d7b809e4aff",
+    "scope": "Source-built native executable only; no Windows application or evaluator qualification"
+  },
+  "retained_ci_failures": [
+    {
+      "run_id": 48885091077,
+      "job_id": 150336623591,
+      "scope": "Material shadow source guard originally rejected seven unregistered donor-composed inputs; bounded009registration and unchanged full local gate now PASS. Hosted exact-head rerun remains separate.",
+      "original_error": "botanical optimisation: unreviewed source-byte drift: godot/shaders/material_palette.gdshader"
+    },
+    {
+      "run_id": 48885091103,
+      "job_id": 150336624696,
+      "scope": "Paired physical hash comparison against frozen#405baseline81bbd5ff5cf366159e2b8a630609359c13560080; unchanged predicate, no numerical investigation",
+      "original_error": "PHYSICAL HASH MISMATCH gas=0 variant=0 workers=1 mask=0 repetition=0 tick=0"
+    },
+    {
+      "run_id": 48885091081,
+      "scope": "Art both platforms refuse stale committed native runtime against joined native inputs; no provenance relabel or promotion"
+    }
+  ],
+  "owner_deferred_failures": [
+    "PressureFlow spiking and persistent oscillation",
+    "weak repetitive surface motion and connected-column instability",
+    "Fast PF gas instability",
+    "sealed/evacuated atmosphere sensitivity",
+    "Sand/Water compartment exhaustion underC2048",
+    "historical angled and shallow-angle Waterwall observations"
+  ],
+  "limits": [
+    "No mainline merge, Ready promotion or runtime promotion",
+    "No cumulative-completeness or final product qualification claim",
+    "No009Windows application evaluator produced",
+    "ObjectShard M5 qualification/admission separately recorded",
+    "Raw test logs remain external; compact exact-source receipts and original CI URLs are retained here"
+  ],
+  "pending_at_this_foundation_checkpoint": [
+    "Original native Wave flow34 and Wave spill47 populations; separate M5-resulting-source oracle build in progress",
+    "Full physical-owner Waterwall populations and final Windows application/evaluator acceptance"
+  ]
+}

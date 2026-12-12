@@ -1,0 +1,35 @@
+{
+  "archive": "cybersand-010a-q3-generated-control-logs.zip",
+  "archive_bytes": 31536,
+  "archive_sha256": "22b378dd278837d30ca03d5ff5b648c920a08e6e748b724ca582dc5221e14d91",
+  "backing_file_id": "file_00000000be9081f4a3cb463644230cd9",
+  "library_file_id": "libfile_77fadf4b97508191abb3f0b5b3b0208a",
+  "library_version": 0,
+  "members": [
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/audits/cumulative-development-baseline-010a/checkpoint-strict-compile/after.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1514,
+      "git_blob": "006627954a32e3db56ec73f2b486d2f961e24704",
+      "path": "docs/audits/cumulative-development-baseline-010a/checkpoint-strict-compile/before.log",
+      "sha256": "4698aeb68ccff080d5a746e15acd0a921f01f95ff319ba49278a55feece15c66"
+    },
+    {
+      "bytes": 960,
+      "git_blob": "50d461a723d2dd8eeabe15d646c1b745cafa97a0",
+      "path": "docs/audits/cumulative-development-baseline-010a/checkpoint-strict-compile/native-world-controls.log",
+      "sha256": "3e27074cc76b57cf0f6d002e2ebfb201168d449807c5949e8339c49ab0ccec64"
+    }
+  ],
+  "original_base": "0622eada8ac16ab5d67857ccc27a6a5e482a74b0",
+  "raw_log_archive_population": 25,
+  "readback_verified": true,
+  "schema": "cybersand.archived-generated-logs.v1",
+  "scope": "Exact generated raw log bytes moved out of the source checkout after durable archive and independent complete member-hash verification. Original result JSON and test predicates are unchanged. The files remain available at their original immutable Git source commit as well.",
+  "source_commit": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+  "source_tree": "8968d9dc027db2986dc9f19c0989bffea101bfb8"
+}

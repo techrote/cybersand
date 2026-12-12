@@ -1,0 +1,245 @@
+{
+  "disposition": "Draft/HOLD",
+  "execution": {
+    "command": [
+      "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/tmp/cmr001-specialist-a/godot",
+      "--script",
+      "res://tests/test_environmental_vehicle_mixed_segmented.gd"
+    ],
+    "dependencies_match_root": true,
+    "diagnostics": [],
+    "elapsed_seconds": 3.1054895609995583,
+    "inputs": {
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "godot/scripts/environmental_vehicle_batch.gd": "2f2bff202ba11c05afdd380f9764b06bc774f7789b547b6eba0a9031ce4f35ef",
+      "godot/scripts/mechanical_consumer_adapter.gd": "9e58d3f5a01a1942f878c9a4523b9a80ef192b04a7473eddcf114a0dc5505305",
+      "godot/scripts/mechanical_consumer_commands.gd": "cc514d81db37b0006f2cb5d888832d75d53b7e08fbd068198df176556034c43e",
+      "godot/scripts/mechanical_environmental_forces.gd": "b465e8c71a7e9dc8ea3cf4e66085f03594f0f0d400b309f2e8761b8f273d6cfa",
+      "godot/scripts/mechanical_interval_session.gd": "36cdd8fe23ac45b59718d1a0c3ae07aa314ac5c377c63d7d44fa7afd4fba98a0",
+      "godot/scripts/pixelboat_controller.gd": "58acc29cb9226eec6ff9d18a8eccbdbf5ff316867beeb628047a4dc98737a814",
+      "godot/scripts/pixelboat_profile.gd": "e773349b26baa248a58a3459158979e00e35bde4680103574a27f37f0cbe86c7",
+      "godot/scripts/pixelflyers/flight_model.gd": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+      "godot/scripts/rapier_semantic_reconstruction.gd": "02f1b81ee65a8402db160a0793cd7833237593ae0584a153fbf37bfc0aaf8403",
+      "godot/tests/support/mechanical_consumer_fixture.gd": "f6d4f3069a4610a8c1653c635cf7d56c12b3632e4eaa5d6e8183534f16ed35d8",
+      "godot/tests/test_environmental_vehicle_mixed_segmented.gd": "df94e63d6de61e20f0062f55e948fb000835b8e40c8d0728e3049d4182e29950"
+    },
+    "inputs_unchanged": true,
+    "log_sha256": "597ad4e989cc3129edc9b11e925150e9bcd6f7c2945ea2f96502fc7f6acaf7a8",
+    "natural_completion": true,
+    "returncode": 0,
+    "scope": "independent exact component-set execution using fresh development native; not final hosted runtime qualification",
+    "source_compiled": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+    "source_fixture": "3893d33346e367c6c9861f478b1ce77a9fcb371c",
+    "terminal": [
+      {
+        "checks": 1487,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "measurements": [
+          {
+            "angular_error_max": 3.15904617187446e-08,
+            "elapsed_wall_usec": 67121,
+            "flight_turns": 6,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 6,
+            "native_ticks": 6,
+            "ray_hits": 36,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 1,
+            "thrust_turns": 6,
+            "wet": true,
+            "wet_turns": 6
+          },
+          {
+            "angular_error_max": 2.05636024319666e-08,
+            "elapsed_wall_usec": 120243,
+            "flight_turns": 12,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 12,
+            "native_ticks": 6,
+            "ray_hits": 72,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 2,
+            "thrust_turns": 12,
+            "wet": true,
+            "wet_turns": 12
+          },
+          {
+            "angular_error_max": 2.64495611246307e-08,
+            "elapsed_wall_usec": 175300,
+            "flight_turns": 24,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 24,
+            "native_ticks": 6,
+            "ray_hits": 144,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 4,
+            "thrust_turns": 24,
+            "wet": true,
+            "wet_turns": 24
+          },
+          {
+            "angular_error_max": 1.63912773354369e-08,
+            "elapsed_wall_usec": 396601,
+            "flight_turns": 48,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 48,
+            "native_ticks": 6,
+            "ray_hits": 288,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 8,
+            "thrust_turns": 48,
+            "wet": true,
+            "wet_turns": 48
+          },
+          {
+            "angular_error_max": 2.64495611246307e-08,
+            "elapsed_wall_usec": 194778,
+            "flight_turns": 24,
+            "linear_error_max": 0.0,
+            "mechanical_steps": 24,
+            "native_ticks": 6,
+            "ray_hits": 144,
+            "scope": "actual native wetness, authored fixed ray support, analytic wind; no native occupancy coupling",
+            "segments": 4,
+            "thrust_turns": 0,
+            "wet": false,
+            "wet_turns": 0
+          }
+        ],
+        "ok": true,
+        "physics_server": "RapierPhysicsServer2D",
+        "scope": "mixed representative consumer force/clock proof only",
+        "unsupported": [
+          {
+            "mechanical_steps_consumed": 0,
+            "native_ticks_consumed": 0,
+            "original_flight_minimum_delta": 0.00166666666666667,
+            "reason": "mixed_segment_delta",
+            "segments": 16
+          }
+        ]
+      }
+    ],
+    "test_host_source": "56406eb84920528ac5dabe674485064e46e2a82c"
+  },
+  "findings": [
+    "Mixed whole-batch duration refusal precedes any force translation or queuing.",
+    "Selected flight law retains original 1/600..1/20 second domain; native owner 1..16 segment capacity is independent.",
+    "All accepted intents revalidate through existing command builder and live adapter frontier fences.",
+    "Actual 1/2/4/8 wet cases and 4 dry case retain point-force/COM angular ledgers, single impulse, native-once clocks and stale-ticket refusal.",
+    "Prepared sixteen-segment mixed request refuses before either clock advances; cancellation retires custody.",
+    "No full vehicle, reciprocal native momentum, occupancy coupling, native support or native reconstruction claim."
+  ],
+  "initial_failed_invocation": {
+    "cause": "Root checkout deliberately contained LFS pointers rather than installed runtime libraries. Engine refused both extensions; the run remained failed.",
+    "execution": {
+      "command": [
+        "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/tmp/cybersand-cmr001/godot",
+        "--script",
+        "res://tests/test_environmental_vehicle_mixed_segmented.gd"
+      ],
+      "diagnostics": [
+        "ERROR: Can't open dynamic library: /tmp/cybersand-cmr001/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so. Error: /tmp/cybersand-cmr001/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so: invalid ELF header.",
+        "ERROR: Can't open GDExtension dynamic library: 'res://addons/cybersand_native/cybersand_native.gdextension'.",
+        "ERROR: Error loading extension: 'res://addons/cybersand_native/cybersand_native.gdextension'.",
+        "ERROR: Can't open dynamic library: /tmp/cybersand-cmr001/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so. Error: /tmp/cybersand-cmr001/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so: invalid ELF header.",
+        "ERROR: Can't open GDExtension dynamic library: 'res://addons/godot-rapier2d/godot-rapier2d.gdextension'.",
+        "ERROR: Error loading extension: 'res://addons/godot-rapier2d/godot-rapier2d.gdextension'.",
+        "ERROR: Cannot get class 'CyberNativeCellWorld'.",
+        "ERROR: Cannot get class 'CyberDemoBridge'.",
+        "ERROR: ENVIRONMENTAL_VEHICLE_PREFLIGHT: 1 segments/wet=true native types",
+        "ERROR: Cannot get class 'CyberNativeCellWorld'.",
+        "ERROR: Cannot get class 'CyberDemoBridge'.",
+        "ERROR: ENVIRONMENTAL_VEHICLE_PREFLIGHT: 2 segments/wet=true native types",
+        "ERROR: Cannot get class 'CyberNativeCellWorld'.",
+        "ERROR: Cannot get class 'CyberDemoBridge'.",
+        "ERROR: ENVIRONMENTAL_VEHICLE_PREFLIGHT: 4 segments/wet=true native types",
+        "ERROR: Cannot get class 'CyberNativeCellWorld'.",
+        "ERROR: Cannot get class 'CyberDemoBridge'.",
+        "ERROR: ENVIRONMENTAL_VEHICLE_PREFLIGHT: 8 segments/wet=true native types",
+        "ERROR: Cannot get class 'CyberNativeCellWorld'.",
+        "ERROR: Cannot get class 'CyberDemoBridge'.",
+        "ERROR: ENVIRONMENTAL_VEHICLE_PREFLIGHT: 4 segments/wet=false native types",
+        "ERROR: Cannot get class 'CyberNativeCellWorld'.",
+        "SCRIPT ERROR: Invalid call. Nonexistent function 'diagnostic_reset' in base 'Nil'."
+      ],
+      "elapsed_seconds": 1.7579182159970514,
+      "inputs": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "28bf0db68a0bbb89d394525604dff05abfdaa5dec2cc328d25afabad12084fdd",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f",
+        "godot/scripts/environmental_vehicle_batch.gd": "2f2bff202ba11c05afdd380f9764b06bc774f7789b547b6eba0a9031ce4f35ef",
+        "godot/tests/test_environmental_vehicle_mixed_segmented.gd": "df94e63d6de61e20f0062f55e948fb000835b8e40c8d0728e3049d4182e29950"
+      },
+      "inputs_unchanged": true,
+      "log_sha256": "a969cc21bc4b5831c74509619b462a61e0c8eb63135ab54d090f8bc8a0da4a01",
+      "natural_completion": true,
+      "returncode": 1,
+      "source": "768b2f205bb87466bac997ee2f72ff6edddf42a4",
+      "terminal": [
+        {
+          "checks": 6,
+          "engine": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          },
+          "failures": [
+            "1 segments/wet=true native types",
+            "2 segments/wet=true native types",
+            "4 segments/wet=true native types",
+            "8 segments/wet=true native types",
+            "4 segments/wet=false native types"
+          ],
+          "measurements": [],
+          "ok": false,
+          "physics_server": "PhysicsServer2D",
+          "scope": "mixed representative consumer force/clock proof only",
+          "unsupported": []
+        }
+      ]
+    },
+    "raw": {
+      "gzip_sha256": "ec9c3efd5e5c52c48f8f78bcc21fd4d741f19ead601e0ecf10f6606afca321a6",
+      "original_bytes": 7930,
+      "original_sha256": "a969cc21bc4b5831c74509619b462a61e0c8eb63135ab54d090f8bc8a0da4a01",
+      "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/mixed-consumer-lfs-pointer-failure.log.gz"
+    },
+    "status": "FAIL_APPARATUS"
+  },
+  "raw": {
+    "gzip_sha256": "05bee534fdf344369212edd6d9a6c691fc5a97a59dbec1a7289b7caea1f07a57",
+    "original_bytes": 2420,
+    "original_sha256": "597ad4e989cc3129edc9b11e925150e9bcd6f7c2945ea2f96502fc7f6acaf7a8",
+    "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/mixed-consumer-independent.log.gz"
+  },
+  "schema": "cybersand.cmr001.mixed-consumer-independent-review.v1",
+  "status": "PASS_SCOPED_SOURCE_AND_EXECUTION"
+}

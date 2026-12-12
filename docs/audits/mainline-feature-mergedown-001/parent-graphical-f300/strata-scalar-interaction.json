@@ -1,0 +1,615 @@
+{
+	"checks": 482,
+	"completed": true,
+	"display_server": "X11",
+	"failures": [],
+	"final_diagnostics": {
+		"active_layer": "play",
+		"actor_ids": [
+			1
+		],
+		"enabled": true,
+		"layers": {
+			"cache_hits": 0,
+			"construction_usec": 74338,
+			"generation": 2,
+			"last_edit_usec": 6588,
+			"layers": {
+				"background": {
+					"cached_bytes": 3145728,
+					"clock_mode": "static",
+					"dirty": false,
+					"error": "",
+					"failed": false,
+					"native_instance_id": -9223371103638898367,
+					"native_revision": 266,
+					"native_tick": 0,
+					"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:background",
+					"paused": true,
+					"publication_serial": 1,
+					"rate_hz": 0,
+					"ready": true,
+					"redo": 0,
+					"revision": 1,
+					"undo": 0
+				},
+				"effects": {
+					"cached_bytes": 3145728,
+					"clock_mode": "static",
+					"dirty": false,
+					"error": "",
+					"failed": false,
+					"native_instance_id": -9223371103672460300,
+					"native_revision": 14,
+					"native_tick": 0,
+					"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:effects",
+					"paused": true,
+					"publication_serial": 1,
+					"rate_hz": 0,
+					"ready": true,
+					"redo": 0,
+					"revision": 1,
+					"undo": 0
+				},
+				"scripted": {
+					"cached_bytes": 3145728,
+					"clock_mode": "static",
+					"dirty": false,
+					"error": "",
+					"failed": false,
+					"native_instance_id": -9223371103706007249,
+					"native_revision": 129,
+					"native_tick": 0,
+					"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:scripted",
+					"paused": true,
+					"publication_serial": 1,
+					"rate_hz": 0,
+					"ready": true,
+					"redo": 0,
+					"revision": 1,
+					"undo": 0
+				}
+			},
+			"native_snapshot_calls": 6,
+			"native_world_count": 3,
+			"owns_play_world": false,
+			"pending_native_world_count": 0,
+			"pending_token": -1,
+			"retired_worlds": 3,
+			"session_id": "c2cceb730e086a27014ca502b5fc08f0"
+		},
+		"pending": false,
+		"physical_session_id": 935128480118,
+		"play_apply_serial": 0,
+		"play_generation": 6,
+		"play_revision": 6,
+		"play_tick": 0,
+		"presentation": {
+			"active_shader_instance_id": -9223371102028285617,
+			"additional_native_play_worlds": 0,
+			"additional_play_texture_uploads": 0,
+			"camera_origin": "(0.0, 0.0)",
+			"content_rect": "[P: (298.75, 0.0), S: (1282.5, 855.0)]",
+			"decorative_rg8_capacity_bytes": 9437184,
+			"decorative_rgba_capacity_bytes": 18874368,
+			"decorative_surface_count": 3,
+			"enabled": true,
+			"extent": "(1536, 1024)",
+			"full_rg8_uploaded_bytes": 9437184,
+			"full_rg8_uploads": 3,
+			"last_error": "",
+			"layers": {
+				"background": {
+					"accepted_packets": 1,
+					"atmosphere": {
+						"active": true,
+						"additional_native_worlds": 0,
+						"advance_calls": 1,
+						"category": "presentation-only",
+						"clamped_seconds": 0.0475182222222173,
+						"clock_semantics": "Visible unpaused presentation time; each callback contributes at most 0.1 seconds; no catch-up; phase not persisted.",
+						"configuration_sha256": "cc8ef874e55996742f038d65cbf5bc6d06abd55f5c9889353924998f910f991d",
+						"draw_calls": 2,
+						"effect_count": 1,
+						"enabled": true,
+						"last_draw_primitives": 36,
+						"motif_count": 18,
+						"native_captures": 0,
+						"native_material_writes": 0,
+						"paused": false,
+						"phase_seconds": 0.1,
+						"plane": "background",
+						"processing": true,
+						"texture_uploads": 0
+					},
+					"bake_requests": 1,
+					"copied_patch_bytes": 3145728,
+					"effective_visible": true,
+					"expected": {
+						"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:background",
+						"reset_generation": 2,
+						"revision": 1
+					},
+					"identity": {
+						"extent": [
+							1536,
+							1024
+						],
+						"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:background",
+						"reset_generation": 2,
+						"revision": 1,
+						"serial": 1
+					},
+					"last_rejection": "",
+					"layer_id": "background",
+					"layer_tick": 0,
+					"material_surface_size": "(1536, 1024)",
+					"native_texture_size": "(1536, 1024)",
+					"rejected_packets": 0,
+					"render_enabled": false,
+					"reset_generation": 2,
+					"static_bake": true,
+					"upload_count": 1,
+					"uploaded_bytes": 3145728,
+					"viewport_update_mode": 1
+				},
+				"effects": {
+					"accepted_packets": 1,
+					"atmosphere": {
+						"active": true,
+						"additional_native_worlds": 0,
+						"advance_calls": 0,
+						"category": "presentation-only",
+						"clamped_seconds": 0.0,
+						"clock_semantics": "Visible unpaused presentation time; each callback contributes at most 0.1 seconds; no catch-up; phase not persisted.",
+						"configuration_sha256": "cc8ef874e55996742f038d65cbf5bc6d06abd55f5c9889353924998f910f991d",
+						"draw_calls": 1,
+						"effect_count": 0,
+						"enabled": true,
+						"last_draw_primitives": 0,
+						"motif_count": 0,
+						"native_captures": 0,
+						"native_material_writes": 0,
+						"paused": false,
+						"phase_seconds": 0.0,
+						"plane": "effects",
+						"processing": false,
+						"texture_uploads": 0
+					},
+					"bake_requests": 1,
+					"copied_patch_bytes": 3145728,
+					"effective_visible": true,
+					"expected": {
+						"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:effects",
+						"reset_generation": 2,
+						"revision": 1
+					},
+					"identity": {
+						"extent": [
+							1536,
+							1024
+						],
+						"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:effects",
+						"reset_generation": 2,
+						"revision": 1,
+						"serial": 1
+					},
+					"last_rejection": "",
+					"layer_id": "effects",
+					"layer_tick": 0,
+					"material_surface_size": "(1536, 1024)",
+					"native_texture_size": "(1536, 1024)",
+					"rejected_packets": 0,
+					"render_enabled": false,
+					"reset_generation": 2,
+					"static_bake": true,
+					"upload_count": 1,
+					"uploaded_bytes": 3145728,
+					"viewport_update_mode": 1
+				},
+				"scripted": {
+					"accepted_packets": 1,
+					"atmosphere": {
+						"active": true,
+						"additional_native_worlds": 0,
+						"advance_calls": 0,
+						"category": "presentation-only",
+						"clamped_seconds": 0.0,
+						"clock_semantics": "Visible unpaused presentation time; each callback contributes at most 0.1 seconds; no catch-up; phase not persisted.",
+						"configuration_sha256": "cc8ef874e55996742f038d65cbf5bc6d06abd55f5c9889353924998f910f991d",
+						"draw_calls": 1,
+						"effect_count": 1,
+						"enabled": true,
+						"last_draw_primitives": 12,
+						"motif_count": 3,
+						"native_captures": 0,
+						"native_material_writes": 0,
+						"paused": false,
+						"phase_seconds": 0.0,
+						"plane": "scripted",
+						"processing": false,
+						"texture_uploads": 0
+					},
+					"bake_requests": 1,
+					"copied_patch_bytes": 3145728,
+					"effective_visible": true,
+					"expected": {
+						"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:scripted",
+						"reset_generation": 2,
+						"revision": 1
+					},
+					"identity": {
+						"extent": [
+							1536,
+							1024
+						],
+						"owner_id": "c2cceb730e086a27014ca502b5fc08f0:2:scripted",
+						"reset_generation": 2,
+						"revision": 1,
+						"serial": 1
+					},
+					"last_rejection": "",
+					"layer_id": "scripted",
+					"layer_tick": 0,
+					"material_surface_size": "(1536, 1024)",
+					"native_texture_size": "(1536, 1024)",
+					"rejected_packets": 0,
+					"render_enabled": false,
+					"reset_generation": 2,
+					"static_bake": true,
+					"upload_count": 1,
+					"uploaded_bytes": 3145728,
+					"viewport_update_mode": 1
+				}
+			},
+			"optics": {
+				"active": false,
+				"active_planes": [],
+				"actor_reveal_rectangles": 0,
+				"actor_reveal_source": "Published visual bounds only; up to eight actors plus the sampled player.",
+				"additional_textures": 0,
+				"additional_viewports": 0,
+				"additional_worlds": 0,
+				"alpha_contract": "Frozen SubViewport premultiplied RGBA; bounded premultiplied filtering/interpolation; one final straight-alpha conversion and blend. Classic wipe uses the literal legacy straight-alpha expression; full Classic retains its original material.",
+				"aperture_kernel": "Dense positive binomial cross; continuous weights; Low <=5, Balanced <=13, High <=25 surface reads.",
+				"aperture_max_radius_cells": 3.0,
+				"configuration_updates": 2,
+				"defocus_cells": {
+					"background": 0.0,
+					"effects": 0.0,
+					"scripted": 0.0
+				},
+				"focus_distance": 0.0,
+				"focus_updates": 0,
+				"inspection": {
+					"bypass": false,
+					"clarity": false,
+					"focus_override": "",
+					"wipe": 1.0
+				},
+				"material_count": 0,
+				"native_captures": 0,
+				"native_writes": 0,
+				"play_processed": false,
+				"profile": "classic",
+				"quality": "balanced",
+				"shader_sha256": "b64c8fe105fb981b56aab38f44cfca2f875ea975792593c11dd9692892a0e8eb",
+				"target_focus": 0.0,
+				"texture_uploads": 0,
+				"transitioning": false,
+				"uniform_writes": 0,
+				"wipe_uses_classic_parallax": false
+			},
+			"original_shader_instance_id": -9223371937030338853,
+			"play_effective_visible": true,
+			"play_glow_source_sha256": "3bf74ea8efbfa90469da2885f8953f3c33d4293e33ad1b8a1ac41b844821a208",
+			"play_glow_variant_bound": true,
+			"play_glow_variant_sha256": "119921b0070c82911c0fb7de57a14c2da246fcedb932f9975c402b4dd24f3843",
+			"play_overlay_instance_ids": [
+				149904428697,
+				148696469078,
+				141331270852,
+				150055423645,
+				154769821548,
+				163879850282,
+				163913404716,
+				163946959150,
+				163980513584,
+				174432719697,
+				342993414300,
+				345308669973
+			],
+			"play_shader_source_sha256": "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f",
+			"play_shader_variant_bound": true,
+			"play_shader_variant_sha256": "00659bdb3f2716891c077b5c7eeefb19677532e314744353b315a36b18fdb377",
+			"play_texture_instance_id": -9223370995425855318,
+			"prepared": true,
+			"rejected_packets": 0,
+			"view_size": "(1536.0, 1024.0)"
+		},
+		"simulation_worker_id": -9223371938238298584
+	},
+	"final_plane_hashes": {
+		"background": "3e5db709169ac4ef7177bf4d27cd1fa7a303076b786640234e2903aa847a209f",
+		"effects": "e67d68b1b6cdae7012eb8d3db40088ccb810bd714feaceac023dab474a271d9f",
+		"play": "df77d8b55570799b580a69d1ce5125ce8cb7cde8624477fd44ba53be6a494d24",
+		"scripted": "c4970a0d6aceac4b529f485a10193e96408cf809a301a189a76ca9626a4235a4"
+	},
+	"framebuffers": {
+		"confirmed-gallery": {
+			"content_scale_factor": 1.0,
+			"pixels": [
+				1920,
+				1080
+			],
+			"window_size": [
+				1920,
+				1080
+			]
+		},
+		"confirmed-native-district": {
+			"content_scale_factor": 1.0,
+			"pixels": [
+				1920,
+				1080
+			],
+			"window_size": [
+				1920,
+				1080
+			]
+		}
+	},
+	"gallery_ids": [
+		"optics-readability-challenge",
+		"sunward-freight-megastructure",
+		"xeno-resonance-grotto",
+		"lunar-terminator-observatory",
+		"orbital-terminal",
+		"neon-rain-arcology",
+		"industrial-underworks",
+		"abyss-foundry",
+		"vertical-transfer-spine",
+		"industrial-valley",
+		"ancient-mountain-citadel",
+		"flooded-underground-metropolis",
+		"coastal-megastructure",
+		"volcanic-foundry",
+		"alpine-viaduct",
+		"overgrown-botanical-temple",
+		"deep-geological-cavern",
+		"abandoned-research-city",
+		"grand-reservoir-aqueduct",
+		"native-architecture-quarter",
+		"industrial-canyon-metropolis",
+		"subterranean-megastructure",
+		"mountainside-transit-arcology",
+		"flooded-industrial-underworks",
+		"terraced-coastal-settlement",
+		"suspension-bridge-complex",
+		"industrial-assembly",
+		"arcology",
+		"cavern"
+	],
+	"gui_clicks": [
+		{
+			"control": "@Button@1244",
+			"embedded": false,
+			"point": [
+				439.5,
+				85.0
+			],
+			"text": "Strata Theatre…",
+			"viewport": "/root",
+			"viewport_size": "(1920.0, 1080.0)"
+		},
+		{
+			"control": "@OptionButton@2827",
+			"embedded": true,
+			"point": [
+				490.0,
+				124.5
+			],
+			"text": "Optics readability challenge · adversarial native scene",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@2832",
+			"embedded": true,
+			"point": [
+				490.0,
+				259.5
+			],
+			"text": "Load selected example…",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@2353",
+			"embedded": true,
+			"point": [
+				160.0,
+				316.5
+			],
+			"text": "Cancel",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308/@ScrollContainer@2311/StrataTheatrePanel/StrataSceneReplacementConfirmation",
+			"viewport_size": "(640.0, 340.0)"
+		},
+		{
+			"control": "@Button@2832",
+			"embedded": true,
+			"point": [
+				490.0,
+				259.5
+			],
+			"text": "Load selected example…",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@2351",
+			"embedded": true,
+			"point": [
+				412.5,
+				196.5
+			],
+			"text": "Replace authored scene",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308/@ScrollContainer@2311/StrataTheatrePanel/StrataSceneReplacementConfirmation",
+			"viewport_size": "(640.0, 220.0)"
+		},
+		{
+			"control": "@OptionButton@3192",
+			"embedded": true,
+			"point": [
+				486.0,
+				244.5
+			],
+			"text": "2048 × 1536 · standard",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@OptionButton@3194",
+			"embedded": true,
+			"point": [
+				486.0,
+				306.5
+			],
+			"text": "Three macro districts",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@3201",
+			"embedded": true,
+			"point": [
+				486.0,
+				535.5
+			],
+			"text": "Generate read-only material schematic",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@OptionButton@3198",
+			"embedded": true,
+			"point": [
+				486.0,
+				430.5
+			],
+			"text": "Family materials",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@3201",
+			"embedded": true,
+			"point": [
+				486.0,
+				535.5
+			],
+			"text": "Generate read-only material schematic",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@3204",
+			"embedded": true,
+			"point": [
+				486.0,
+				701.5
+			],
+			"text": "Install reviewed replacement…",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@3181",
+			"embedded": true,
+			"point": [
+				147.0,
+				316.5
+			],
+			"text": "Cancel",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308/@ScrollContainer@2311/StrataTheatrePanel/@Node@3183/StrataDistrictReplacementConfirmation",
+			"viewport_size": "(600.0, 340.0)"
+		},
+		{
+			"control": "@Button@2832",
+			"embedded": true,
+			"point": [
+				490.0,
+				259.5
+			],
+			"text": "Load selected example…",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@2351",
+			"embedded": true,
+			"point": [
+				412.5,
+				196.5
+			],
+			"text": "Replace authored scene",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308/@ScrollContainer@2311/StrataTheatrePanel/StrataSceneReplacementConfirmation",
+			"viewport_size": "(640.0, 220.0)"
+		},
+		{
+			"control": "@Button@3201",
+			"embedded": true,
+			"point": [
+				486.0,
+				449.5
+			],
+			"text": "Generate read-only material schematic",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@3204",
+			"embedded": true,
+			"point": [
+				486.0,
+				675.5
+			],
+			"text": "Install reviewed replacement…",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308",
+			"viewport_size": "(980.0, 760.0)"
+		},
+		{
+			"control": "@Button@3179",
+			"embedded": true,
+			"point": [
+				386.5,
+				206.5
+			],
+			"text": "Replace authored scene",
+			"viewport": "/root/Main/Layout/@VBoxContainer@1229/@Node@2307/@Window@2308/@ScrollContainer@2311/StrataTheatrePanel/@Node@3183/StrataDistrictReplacementConfirmation",
+			"viewport_size": "(600.0, 230.0)"
+		}
+	],
+	"input_scope": "Actual Godot viewport mouse/keyboard dispatch; no physical owner input claim.",
+	"phase": "interaction",
+	"process_id": 3038,
+	"rendering_adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"rendering_method": "gl_compatibility",
+	"scene": "mainline-feature-strata-controls",
+	"schema": "mainline-feature-strata-controls-v1",
+	"source_revision": "f300866c83f5cb6dbc3ab7fd9c8d8be0aae83967",
+	"teardown": {
+		"cache_hits": 0,
+		"construction_usec": 74338,
+		"generation": 3,
+		"last_edit_usec": 6588,
+		"layers": {},
+		"native_snapshot_calls": 6,
+		"native_world_count": 0,
+		"owns_play_world": false,
+		"pending_native_world_count": 0,
+		"pending_token": -1,
+		"retired_worlds": 6,
+		"session_id": "c2cceb730e086a27014ca502b5fc08f0"
+	}
+}

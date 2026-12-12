@@ -2,10 +2,12 @@
 """Adversarial checks: artifacts must match a separately derived source contract."""
 import copy
 import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import execution_policy
 import verify_windows_godot_shards as subject
@@ -95,6 +97,170 @@ class WindowsCoverageTests(unittest.TestCase):
 
     def verify(self):
         return subject.verify(self.root, SOURCE, "123", "1", 2, expected=self.expected)
+
+    def test_contradictory_duplicate_exit_and_nonfinite_receipt_are_rejected(self):
+        path = self.root / "shard-0/windows-execution.json"
+        raw = path.read_text()
+        mutations = (raw.replace('"returncode": 0', '"returncode": 19, "returncode": 0', 1),
+                     raw[:-1] + ', "untrusted_metric": NaN}',
+                     raw[:-1] + ', "untrusted_metric": 1e999}')
+        for changed in mutations:
+            with self.subTest(receipt=changed[-80:]):
+                path.write_text(changed)
+                with self.assertRaises(ValueError):
+                    self.verify()
+        path.write_text(raw)
+        self.assertEqual(self.verify()["status"], "passed")
+
+    def run_cli(self):
+        output = self.root / "coverage.json"
+        with mock.patch.object(subject, "source_contract", return_value=self.expected), \
+                mock.patch("sys.stdout", new=io.StringIO()), mock.patch("sys.stderr", new=io.StringIO()):
+            result = subject.main(["--root", str(self.root), "--source-sha", SOURCE, "--run-id", "123",
+                                   "--attempt", "1", "--shard-count", "2", "--output", str(output)])
+        return result, json.loads(output.read_text())
+
+    def test_cli_success_retains_independent_original_coverage(self):
+        originals = {str(path): path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
+        code, report = self.run_cli()
+        self.assertEqual(code, 0)
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["unique_case_count"], 3)
+        self.assertTrue(all(Path(path).read_bytes() == data for path, data in originals.items()))
+
+    def test_cli_false_pass_footer_with_nonzero_exit_keeps_failed_receipt(self):
+        self.mutate(0, lambda r: r["results"][1].update(returncode=19))
+        code, report = self.run_cli()
+        self.assertEqual(code, 1)
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["stage"], "coverage_verification")
+        self.assertEqual(report["failure_class"], "coverage_verification_failure")
+        self.assertEqual(report["source_sha"], SOURCE)
+        self.assertEqual(report["run_id"], "123")
+        self.assertEqual(report["attempt"], "1")
+        self.assertNotIn("unique_case_count", report)
+
+    def test_cli_missing_candidate_writes_failure_and_interruption_remains_incomplete(self):
+        output = self.root / "coverage.json"
+        argv = ["--root", str(self.root), "--source-sha", SOURCE, "--run-id", "123", "--attempt", "1",
+                "--shard-count", "2", "--output", str(output), "--native-candidate", str(self.root / "absent")]
+        with mock.patch.object(subject, "source_contract", side_effect=FileNotFoundError("candidate-provenance.json")), \
+                mock.patch("sys.stdout", new=io.StringIO()), mock.patch("sys.stderr", new=io.StringIO()):
+            self.assertEqual(subject.main(argv), 1)
+        report = json.loads(output.read_text())
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["stage"], "source_admission")
+        self.assertEqual(report["failure_class"], "missing_evidence")
+        self.assertIn("candidate-provenance.json", report["error"])
+        with mock.patch.object(subject, "source_contract", return_value=self.expected), \
+                mock.patch.object(subject, "verify", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                subject.main(argv)
+        interrupted = json.loads(output.read_text())
+        self.assertEqual(interrupted["status"], "incomplete")
+        self.assertEqual(interrupted["stage"], "coverage_verification")
+        self.assertNotIn("failure_class", interrupted)
+
+    def failed_custody_cli(self, raw):
+        custody = self.root / "custody.json"
+        custody.write_bytes(raw)
+        output = self.root / "coverage.json"
+        with mock.patch.object(subject, "source_contract") as source, \
+                mock.patch.object(subject, "verify") as coverage, \
+                mock.patch("sys.stdout", new=io.StringIO()), mock.patch("sys.stderr", new=io.StringIO()):
+            code = subject.main(["--root", str(self.root), "--source-sha", SOURCE, "--run-id", "123",
+                "--attempt", "1", "--shard-count", "2", "--output", str(output),
+                "--custody", str(custody), "--execution-plan", str(self.root / "absent-plan.json"),
+                "--native-candidate", str(self.root / "absent-native")])
+        source.assert_not_called()
+        coverage.assert_not_called()
+        self.assertEqual(custody.read_bytes(), raw)
+        self.assertEqual(code, 1)
+        return json.loads(output.read_text())
+
+    @staticmethod
+    def failed_custody():
+        return {"schema": "godot-artifact-custody-v1", "status": "failed", "source_sha": SOURCE,
+                "run_id": "123", "consumer_attempt": "1", "platform": "windows", "shard_count": 2,
+                "stage": "artifact_selection", "failure_class": "producer_execution_not_successful",
+                "error": "CustodyError: Latest execution not successful: windows regression shard 0"}
+
+    def test_cli_primary_custody_failure_precedes_missing_runtime_and_preserves_original_hash(self):
+        failure = self.failed_custody()
+        raw = (json.dumps(failure, indent=4) + "\n").encode()
+        report = self.failed_custody_cli(raw)
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["stage"], "artifact_selection")
+        self.assertEqual(report["failure_class"], "upstream_custody_failure")
+        self.assertEqual(report["custody_failure"], {**failure, "receipt_sha256": digest(raw)})
+        self.assertNotIn("unique_case_count", report)
+
+    def test_cli_foreign_or_malformed_failure_receipt_is_never_admitted_as_primary_evidence(self):
+        mutations = [("source_sha", "b" * 40), ("run_id", "456"), ("consumer_attempt", "2"),
+                     ("platform", "linux"), ("shard_count", 3), ("shard_count", 2.0),
+                     ("schema", "other"), ("stage", "application_failure"),
+                     ("failure_class", 19), ("failure_class", ""), ("error", None), ("error", ""), ("error", "  "),
+                     ("status", "incomplete")]
+        for field, value in mutations:
+            with self.subTest(field=field, value=value):
+                failure = self.failed_custody()
+                failure[field] = value
+                report = self.failed_custody_cli(json.dumps(failure).encode())
+                self.assertEqual(report["status"], "failed")
+                self.assertEqual(report["stage"], "artifact_selection")
+                self.assertEqual(report["failure_class"], "invalid_evidence")
+                self.assertNotIn("custody_failure", report)
+        raw = json.dumps(self.failed_custody()).encode()
+        for broken in (b"{", raw.replace(b'"status": "failed"', b'"status": "resolved", "status": "failed"'),
+                       raw[:-1] + b', "metric": NaN}'):
+            with self.subTest(raw=broken[-80:]):
+                report = self.failed_custody_cli(broken)
+                self.assertEqual(report["status"], "failed")
+                self.assertNotIn("custody_failure", report)
+
+    def test_failed_custody_requires_valid_request_identity_as_well_as_matching_fields(self):
+        path = self.root / "custody.json"
+        options = {"platform": "windows", "source": SOURCE, "run_id": "123", "attempt": "1", "shard_count": 2}
+        for key, value in (("source", "bad"), ("run_id", "0"), ("attempt", "0"), ("shard_count", 0),
+                           ("shard_count", 257), ("shard_count", True), ("platform", "other")):
+            with self.subTest(key=key, value=value):
+                request = {**options, key: value}
+                failure = self.failed_custody()
+                failure[{"source": "source_sha", "attempt": "consumer_attempt"}.get(key, key)] = value
+                path.write_text(json.dumps(failure))
+                with self.assertRaisesRegex(subject.godot_attempt_custody.CustodyError,
+                                            "Invalid coverage custody request identity") as raised:
+                    subject.godot_attempt_custody.verify_plan(path, self.root / "absent-plan.json", **request)
+                self.assertIsNone(raised.exception.custody_failure)
+
+    def test_cli_success_still_requires_plan_source_and_full_coverage_in_order(self):
+        calls = []
+        original_verify = subject.verify
+        def plan(*args, **kwargs):
+            calls.append("plan")
+            return None
+        def source(*args, **kwargs):
+            calls.append("source")
+            return self.expected
+        def coverage(*args, **kwargs):
+            calls.append("coverage")
+            return original_verify(*args, **kwargs)
+        output = self.root / "coverage.json"
+        # The plan/source adapters are isolated here; actual coverage still
+        # independently checks every fixture command, return code and log hash.
+        with mock.patch.object(subject.godot_attempt_custody, "verify_plan", side_effect=plan), \
+                mock.patch.object(subject, "source_contract", side_effect=source), \
+                mock.patch.object(subject, "verify", side_effect=coverage), \
+                mock.patch("sys.stdout", new=io.StringIO()):
+            code = subject.main(["--root", str(self.root), "--source-sha", SOURCE, "--run-id", "123",
+                "--attempt", "1", "--shard-count", "2", "--output", str(output),
+                "--custody", str(self.root / "resolved.json"), "--execution-plan", str(self.root / "plan.json")])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, ["plan", "source", "coverage"])
+        report = json.loads(output.read_text())
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["unique_case_count"], 3)
+        self.assertEqual(report["raw_logs_verified"], 5)
 
     def test_selected_mixed_attempt_reports_reject_wrong_attempt_and_source(self):
         receipt = {"shards": {}}
@@ -500,7 +666,7 @@ class SourceContractTests(unittest.TestCase):
         self.assertIn("native/src/world.cpp", expected["tested_input_paths"])
         self.assertEqual(expected["tested_input_sha256"][self.native], ["d" * 64])
         self.assertEqual(expected["execution_policy"], execution_policy.identity())
-        self.runner.discover_cases.assert_called_once_with(self.root)
+        self.runner.discover_cases.assert_called_once_with(self.root, platform="windows")
 
     def test_authoring_inputs_derive_from_exact_source_and_dirty_edits_fail(self):
         import subprocess

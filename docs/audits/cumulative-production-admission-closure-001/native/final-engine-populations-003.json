@@ -1,0 +1,5283 @@
+{
+  "all_integer_segment_counts": {
+    "original_independent_readback": "T2-all-segment-worker-lease-independent-readback.json",
+    "original_independent_readback_sha256": "abd03fbdd8817dd04a0e17019a59b360423e36871d349742e113575865ea15be",
+    "readback": {
+      "attempt": 1,
+      "classification": "PASS on both actual selected-engine platforms for all admitted integer segment counts 1 through 16.",
+      "platforms": [
+        {
+          "actual_worker_threads_joined": 32,
+          "artifact_id": 15838577033,
+          "artifact_sha256": "41bcb55e40ba5ea5fe837d6699a8b1ac409acec1043363f07b59388c7d492969",
+          "cases": [
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments1",
+              "lease_id": 1,
+              "mechanical_segments": 5,
+              "native_instance_id": -9223371962967914900,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments2",
+              "lease_id": 1,
+              "mechanical_segments": 10,
+              "native_instance_id": -9223371961676069189,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments3",
+              "lease_id": 1,
+              "mechanical_segments": 15,
+              "native_instance_id": -9223371960451332460,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments4",
+              "lease_id": 1,
+              "mechanical_segments": 20,
+              "native_instance_id": -9223371959226595658,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments5",
+              "lease_id": 1,
+              "mechanical_segments": 25,
+              "native_instance_id": -9223371958001858922,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments6",
+              "lease_id": 1,
+              "mechanical_segments": 30,
+              "native_instance_id": -9223371956777122120,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments7",
+              "lease_id": 1,
+              "mechanical_segments": 35,
+              "native_instance_id": -9223371955552385434,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments8",
+              "lease_id": 1,
+              "mechanical_segments": 40,
+              "native_instance_id": -9223371954327648580,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments9",
+              "lease_id": 1,
+              "mechanical_segments": 45,
+              "native_instance_id": -9223371953102911855,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments10",
+              "lease_id": 1,
+              "mechanical_segments": 50,
+              "native_instance_id": -9223371951878175042,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments11",
+              "lease_id": 1,
+              "mechanical_segments": 55,
+              "native_instance_id": -9223371950653438292,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments12",
+              "lease_id": 1,
+              "mechanical_segments": 60,
+              "native_instance_id": -9223371949428701553,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments13",
+              "lease_id": 1,
+              "mechanical_segments": 65,
+              "native_instance_id": -9223371948203964742,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments14",
+              "lease_id": 1,
+              "mechanical_segments": 70,
+              "native_instance_id": -9223371946979228066,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments15",
+              "lease_id": 1,
+              "mechanical_segments": 75,
+              "native_instance_id": -9223371945754491207,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments16",
+              "lease_id": 1,
+              "mechanical_segments": 80,
+              "native_instance_id": -9223371944529754503,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments1",
+              "lease_id": 1,
+              "mechanical_segments": 5,
+              "native_instance_id": -9223371943305017699,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments2",
+              "lease_id": 1,
+              "mechanical_segments": 10,
+              "native_instance_id": -9223371942080280942,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments3",
+              "lease_id": 1,
+              "mechanical_segments": 15,
+              "native_instance_id": -9223371940855544198,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments4",
+              "lease_id": 1,
+              "mechanical_segments": 20,
+              "native_instance_id": -9223371939630807385,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments5",
+              "lease_id": 1,
+              "mechanical_segments": 25,
+              "native_instance_id": -9223371938406070665,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments6",
+              "lease_id": 1,
+              "mechanical_segments": 30,
+              "native_instance_id": -9223371937181333904,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments7",
+              "lease_id": 1,
+              "mechanical_segments": 35,
+              "native_instance_id": -9223371935956597071,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments8",
+              "lease_id": 1,
+              "mechanical_segments": 40,
+              "native_instance_id": -9223371934731860338,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments9",
+              "lease_id": 1,
+              "mechanical_segments": 45,
+              "native_instance_id": -9223371933507123556,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments10",
+              "lease_id": 1,
+              "mechanical_segments": 50,
+              "native_instance_id": -9223371932282386803,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments11",
+              "lease_id": 1,
+              "mechanical_segments": 55,
+              "native_instance_id": -9223371931057650051,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments12",
+              "lease_id": 1,
+              "mechanical_segments": 60,
+              "native_instance_id": -9223371929832913243,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments13",
+              "lease_id": 1,
+              "mechanical_segments": 65,
+              "native_instance_id": -9223371928608176509,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments14",
+              "lease_id": 1,
+              "mechanical_segments": 70,
+              "native_instance_id": -9223371927383439708,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments15",
+              "lease_id": 1,
+              "mechanical_segments": 75,
+              "native_instance_id": -9223371926158702965,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments16",
+              "lease_id": 1,
+              "mechanical_segments": 80,
+              "native_instance_id": -9223371924933966168,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            }
+          ],
+          "checks": 2330,
+          "completed_native_intervals": 160,
+          "completed_physical_segments": 1360,
+          "distinct_native_world_instances": 32,
+          "failures": [],
+          "joined": true,
+          "log_sha256": "3d052eb8209e4694e51e2ddb99d6cc4e2ba967378cd31640f5d09039fddc65c0",
+          "platform": "linux",
+          "process_receipt_sha256": "c40b20fc846fed6a040b73f9ff48ec89e42319ba46934ede8f910bc5875e4ccf",
+          "returncode": 0,
+          "seconds": 2.9713372840000147,
+          "timeout_seconds": 600
+        },
+        {
+          "actual_worker_threads_joined": 32,
+          "artifact_id": 15838373438,
+          "artifact_sha256": "b6851bef4973cabebc2df3254885a3bce2b8088f55a512b7b0ec6d5f3b024737",
+          "cases": [
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments1",
+              "lease_id": 1,
+              "mechanical_segments": 5,
+              "native_instance_id": -9223371963102132628,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments2",
+              "lease_id": 1,
+              "mechanical_segments": 10,
+              "native_instance_id": -9223371961877395782,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments3",
+              "lease_id": 1,
+              "mechanical_segments": 15,
+              "native_instance_id": -9223371960652659052,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments4",
+              "lease_id": 1,
+              "mechanical_segments": 20,
+              "native_instance_id": -9223371959427922283,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments5",
+              "lease_id": 1,
+              "mechanical_segments": 25,
+              "native_instance_id": -9223371958203185514,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments6",
+              "lease_id": 1,
+              "mechanical_segments": 30,
+              "native_instance_id": -9223371956978448712,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments7",
+              "lease_id": 1,
+              "mechanical_segments": 35,
+              "native_instance_id": -9223371955753712026,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments8",
+              "lease_id": 1,
+              "mechanical_segments": 40,
+              "native_instance_id": -9223371954528975173,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments9",
+              "lease_id": 1,
+              "mechanical_segments": 45,
+              "native_instance_id": -9223371953304238446,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments10",
+              "lease_id": 1,
+              "mechanical_segments": 50,
+              "native_instance_id": -9223371952079501635,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments11",
+              "lease_id": 1,
+              "mechanical_segments": 55,
+              "native_instance_id": -9223371950854764874,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments12",
+              "lease_id": 1,
+              "mechanical_segments": 60,
+              "native_instance_id": -9223371949630028145,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments13",
+              "lease_id": 1,
+              "mechanical_segments": 65,
+              "native_instance_id": -9223371948405291369,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments14",
+              "lease_id": 1,
+              "mechanical_segments": 70,
+              "native_instance_id": -9223371947180554658,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments15",
+              "lease_id": 1,
+              "mechanical_segments": 75,
+              "native_instance_id": -9223371945955817799,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers1/segments16",
+              "lease_id": 1,
+              "mechanical_segments": 80,
+              "native_instance_id": -9223371944731081071,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 1
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments1",
+              "lease_id": 1,
+              "mechanical_segments": 5,
+              "native_instance_id": -9223371943506344260,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments2",
+              "lease_id": 1,
+              "mechanical_segments": 10,
+              "native_instance_id": -9223371942281607506,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments3",
+              "lease_id": 1,
+              "mechanical_segments": 15,
+              "native_instance_id": -9223371941056870790,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments4",
+              "lease_id": 1,
+              "mechanical_segments": 20,
+              "native_instance_id": -9223371939832133984,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments5",
+              "lease_id": 1,
+              "mechanical_segments": 25,
+              "native_instance_id": -9223371938607397251,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments6",
+              "lease_id": 1,
+              "mechanical_segments": 30,
+              "native_instance_id": -9223371937382660431,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments7",
+              "lease_id": 1,
+              "mechanical_segments": 35,
+              "native_instance_id": -9223371936157923721,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments8",
+              "lease_id": 1,
+              "mechanical_segments": 40,
+              "native_instance_id": -9223371934933186915,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments9",
+              "lease_id": 1,
+              "mechanical_segments": 45,
+              "native_instance_id": -9223371933708450165,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments10",
+              "lease_id": 1,
+              "mechanical_segments": 50,
+              "native_instance_id": -9223371932483713361,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments11",
+              "lease_id": 1,
+              "mechanical_segments": 55,
+              "native_instance_id": -9223371931258976647,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments12",
+              "lease_id": 1,
+              "mechanical_segments": 60,
+              "native_instance_id": -9223371930034239841,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments13",
+              "lease_id": 1,
+              "mechanical_segments": 65,
+              "native_instance_id": -9223371928809503095,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments14",
+              "lease_id": 1,
+              "mechanical_segments": 70,
+              "native_instance_id": -9223371927584766288,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments15",
+              "lease_id": 1,
+              "mechanical_segments": 75,
+              "native_instance_id": -9223371926360029576,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            },
+            {
+              "actual_thread_join": true,
+              "case": "workers4/segments16",
+              "lease_id": 1,
+              "mechanical_segments": 80,
+              "native_instance_id": -9223371925135292770,
+              "native_tick_before": 1,
+              "native_ticks": 5,
+              "native_worker_count": 4
+            }
+          ],
+          "checks": 2330,
+          "completed_native_intervals": 160,
+          "completed_physical_segments": 1360,
+          "distinct_native_world_instances": 32,
+          "failures": [],
+          "joined": true,
+          "log_sha256": "620267857caf5db7c460b7e048bb79cc4d8b1c937cca333114a0fb72e0dd8d48",
+          "platform": "windows",
+          "process_receipt_sha256": "a7fb1b0d5c3d621056e0b91323d846f7c731a4d6e449c91267df182c7cb60a03",
+          "returncode": 0,
+          "seconds": 4.8279999999999745,
+          "timeout_seconds": 600
+        }
+      ],
+      "run_id": 47327522673,
+      "schema": "cybersand.cumulative-admission.all-segment-worker-lease-final-readback.v1",
+      "scope": "Unchanged worker-lease assertions use actual native worker Threads and selected Rapier ownership. Five completed native intervals per case advance native semantic time five times regardless of segment count; all native threads join. This does not claim rendered FPS or owner acceptance.",
+      "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+    }
+  },
+  "coherent_populations": {
+    "original_independent_readback": "T2-coherent-population-independent-readback.json",
+    "original_independent_readback_sha256": "9f346d9f0417958298d2ab6a749eef1ba7a21ae5c460a59e448f4ab9df731d2d",
+    "readback": {
+      "additional_at_capacity_control": {
+        "body_count": 16,
+        "both_platform_checks": 24389,
+        "deferred_fragmentation_preserved": true,
+        "original_scientific_observations": 43,
+        "strict_biology_readback_sha256": "8d0a0764bdc8496e90256d6dca8a979c56876346818258ef1324a49e4c03d2c5"
+      },
+      "classification": "PASS for the original actual selected-engine coherent population and exact quantity predicates.",
+      "initial_coherent_body_populations": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        12
+      ],
+      "limits": [
+        "These are coherent native material bodies and exact Wood accounting. The separate 0..256 free-rigid-body interval population does not expand the coherent cap of 16.",
+        "Each profile includes an initial native-only completed boundary; mechanical native intervals equal actual native tick count minus one.",
+        "Timing samples are hosted instrumented headless observations, not graphical FPS or physical-owner performance. Native workers remain separate from selected backend worker ownership.",
+        "Narrow one-cell pocket degradation, original scientific obligations, and explicit living/capture refusals remain unchanged."
+      ],
+      "platforms": [
+        {
+          "artifact_id": 15838577033,
+          "artifact_sha256": "41bcb55e40ba5ea5fe837d6699a8b1ac409acec1043363f07b59388c7d492969",
+          "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+          "benchmark_sha256": "e3c6c6cdc21572b157fc7fdd2a26255b63df4e121e564f9cb91bcc40662c4493",
+          "checks": 76771,
+          "failures": [],
+          "joined": true,
+          "log_sha256": "19823f3641c385b28ab837293a24d55a1b4a357b406d313b50faaeb45b49cec1",
+          "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+          "platform": "linux",
+          "profile_count": 32,
+          "raw_population_observations_independently_recomputed": 3968,
+          "returncode": 0,
+          "rows": [
+            {
+              "cold_median_semantic_ticks_per_second": 791.139240506329,
+              "completed_mechanical_native_intervals": 228,
+              "final_population": {
+                "active": 0,
+                "sleeping": 0,
+                "total": 0,
+                "wood_cells": 0
+              },
+              "initial_bodies": 0,
+              "native_ticks_including_initial_native_only_boundary": 229,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 753.579502637528,
+              "settling_completed": true,
+              "solver_segments": 912
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 485.908649173955,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 0,
+                "total": 2,
+                "wood_cells": 84
+              },
+              "initial_bodies": 1,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 485.436893203883,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 398.247710075667,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 1,
+                "total": 3,
+                "wood_cells": 174
+              },
+              "initial_bodies": 2,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 411.861614497529,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 312.793243665937,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 326.690623979092,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 263.365815117198,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 4,
+                "total": 7,
+                "wood_cells": 534
+              },
+              "initial_bodies": 6,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 271.076172404446,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 223.015165031222,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 6,
+                "total": 9,
+                "wood_cells": 714
+              },
+              "initial_bodies": 8,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 233.481204763017,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 171.732783788425,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 4,
+                "sleeping": 9,
+                "total": 13,
+                "wood_cells": 1074
+              },
+              "initial_bodies": 12,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 181.686046511628,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 727.802037845706,
+              "completed_mechanical_native_intervals": 228,
+              "final_population": {
+                "active": 0,
+                "sleeping": 0,
+                "total": 0,
+                "wood_cells": 0
+              },
+              "initial_bodies": 0,
+              "native_ticks_including_initial_native_only_boundary": 229,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 736.919675755343,
+              "settling_completed": true,
+              "solver_segments": 912
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 461.89376443418,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 0,
+                "total": 2,
+                "wood_cells": 84
+              },
+              "initial_bodies": 1,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 472.589792060492,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 386.996904024768,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 1,
+                "total": 3,
+                "wood_cells": 174
+              },
+              "initial_bodies": 2,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 423.728813559322,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 312.989045383412,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 321.33676092545,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 255.102040816327,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 4,
+                "total": 7,
+                "wood_cells": 534
+              },
+              "initial_bodies": 6,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 270.197243988111,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 210.92596498629,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 6,
+                "total": 9,
+                "wood_cells": 714
+              },
+              "initial_bodies": 8,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 234.962406015038,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 170.444861087438,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 4,
+                "sleeping": 9,
+                "total": 13,
+                "wood_cells": 1074
+              },
+              "initial_bodies": 12,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 179.791441927364,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 758.150113722517,
+              "completed_mechanical_native_intervals": 228,
+              "final_population": {
+                "active": 0,
+                "sleeping": 0,
+                "total": 0,
+                "wood_cells": 0
+              },
+              "initial_bodies": 0,
+              "native_ticks_including_initial_native_only_boundary": 229,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 728.862973760933,
+              "settling_completed": true,
+              "solver_segments": 912
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 464.684014869888,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 0,
+                "total": 2,
+                "wood_cells": 84
+              },
+              "initial_bodies": 1,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 476.190476190476,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 398.883127243718,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 1,
+                "total": 3,
+                "wood_cells": 174
+              },
+              "initial_bodies": 2,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 426.075841499787,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 311.915159076731,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 324.464633354964,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 260.078023407022,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 4,
+                "total": 7,
+                "wood_cells": 534
+              },
+              "initial_bodies": 6,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 267.022696929239,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 217.344055640078,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 6,
+                "total": 9,
+                "wood_cells": 714
+              },
+              "initial_bodies": 8,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 224.36616558223,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 160.565189466924,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 4,
+                "sleeping": 9,
+                "total": 13,
+                "wood_cells": 1074
+              },
+              "initial_bodies": 12,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 180.277627546421,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 738.552437223043,
+              "completed_mechanical_native_intervals": 228,
+              "final_population": {
+                "active": 0,
+                "sleeping": 0,
+                "total": 0,
+                "wood_cells": 0
+              },
+              "initial_bodies": 0,
+              "native_ticks_including_initial_native_only_boundary": 229,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 705.218617771509,
+              "settling_completed": true,
+              "solver_segments": 912
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 461.254612546125,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 0,
+                "total": 2,
+                "wood_cells": 84
+              },
+              "initial_bodies": 1,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 474.833808167142,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 386.548125241593,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 1,
+                "total": 3,
+                "wood_cells": 174
+              },
+              "initial_bodies": 2,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 406.50406504065,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 290.697674418605,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 308.737264587836,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 257.931390250193,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 4,
+                "total": 7,
+                "wood_cells": 534
+              },
+              "initial_bodies": 6,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 260.824204486176,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 216.450216450216,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 6,
+                "total": 9,
+                "wood_cells": 714
+              },
+              "initial_bodies": 8,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 228.414801279123,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 172.503018802829,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 4,
+                "sleeping": 9,
+                "total": 13,
+                "wood_cells": 1074
+              },
+              "initial_bodies": 12,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 180.050414115952,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 594.530321046373,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 1,
+              "settled_median_semantic_ticks_per_second": 606.060606060606,
+              "settling_completed": true,
+              "solver_segments": 261
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 455.996352029184,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 2,
+              "settled_median_semantic_ticks_per_second": 462.107208872458,
+              "settling_completed": true,
+              "solver_segments": 522
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 198.176773682124,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 8,
+              "settled_median_semantic_ticks_per_second": 196.656833824975,
+              "settling_completed": true,
+              "solver_segments": 2088
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 110.901630253965,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 16,
+              "settled_median_semantic_ticks_per_second": 112.435349673937,
+              "settling_completed": true,
+              "solver_segments": 4176
+            }
+          ],
+          "seconds": 34.49113426400001,
+          "timeout_seconds": 600
+        },
+        {
+          "artifact_id": 15838373438,
+          "artifact_sha256": "b6851bef4973cabebc2df3254885a3bce2b8088f55a512b7b0ec6d5f3b024737",
+          "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+          "benchmark_sha256": "e3c6c6cdc21572b157fc7fdd2a26255b63df4e121e564f9cb91bcc40662c4493",
+          "checks": 76771,
+          "failures": [],
+          "joined": true,
+          "log_sha256": "65cb4ed3a86a982e7b96b3db24810af8b3add1b1308203366cae6a6476edd821",
+          "native_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+          "platform": "windows",
+          "profile_count": 32,
+          "raw_population_observations_independently_recomputed": 3968,
+          "returncode": 0,
+          "rows": [
+            {
+              "cold_median_semantic_ticks_per_second": 457.038391224863,
+              "completed_mechanical_native_intervals": 228,
+              "final_population": {
+                "active": 0,
+                "sleeping": 0,
+                "total": 0,
+                "wood_cells": 0
+              },
+              "initial_bodies": 0,
+              "native_ticks_including_initial_native_only_boundary": 229,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 452.284034373587,
+              "settling_completed": true,
+              "solver_segments": 912
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 319.693094629156,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 0,
+                "total": 2,
+                "wood_cells": 84
+              },
+              "initial_bodies": 1,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 325.097529258778,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 278.164116828929,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 1,
+                "total": 3,
+                "wood_cells": 174
+              },
+              "initial_bodies": 2,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 272.034820457019,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 221.092195445501,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 219.876868953386,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 183.418928833456,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 4,
+                "total": 7,
+                "wood_cells": 534
+              },
+              "initial_bodies": 6,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 186.462800671266,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 158.679784195493,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 6,
+                "total": 9,
+                "wood_cells": 714
+              },
+              "initial_bodies": 8,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 157.3564122738,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 117.966261649168,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 4,
+                "sleeping": 9,
+                "total": 13,
+                "wood_cells": 1074
+              },
+              "initial_bodies": 12,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 127.21027859051,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 455.788514129444,
+              "completed_mechanical_native_intervals": 228,
+              "final_population": {
+                "active": 0,
+                "sleeping": 0,
+                "total": 0,
+                "wood_cells": 0
+              },
+              "initial_bodies": 0,
+              "native_ticks_including_initial_native_only_boundary": 229,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 454.338936846888,
+              "settling_completed": true,
+              "solver_segments": 912
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 312.793243665937,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 0,
+                "total": 2,
+                "wood_cells": 84
+              },
+              "initial_bodies": 1,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 316.455696202532,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 272.628135223555,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 1,
+                "total": 3,
+                "wood_cells": 174
+              },
+              "initial_bodies": 2,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 277.469478357381,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 203.915171288744,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 206.910821435961,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 173.43045438779,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 4,
+                "total": 7,
+                "wood_cells": 534
+              },
+              "initial_bodies": 6,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 174.15534656914,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 151.080223598731,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 6,
+                "total": 9,
+                "wood_cells": 714
+              },
+              "initial_bodies": 8,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 157.952930026852,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 114.038088721633,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 4,
+                "sleeping": 9,
+                "total": 13,
+                "wood_cells": 1074
+              },
+              "initial_bodies": 12,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 2,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 118.133490844654,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 453.103760761214,
+              "completed_mechanical_native_intervals": 228,
+              "final_population": {
+                "active": 0,
+                "sleeping": 0,
+                "total": 0,
+                "wood_cells": 0
+              },
+              "initial_bodies": 0,
+              "native_ticks_including_initial_native_only_boundary": 229,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 447.828034034931,
+              "settling_completed": true,
+              "solver_segments": 912
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 308.166409861325,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 0,
+                "total": 2,
+                "wood_cells": 84
+              },
+              "initial_bodies": 1,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 318.268618714195,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 267.308206361935,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 1,
+                "total": 3,
+                "wood_cells": 174
+              },
+              "initial_bodies": 2,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 275.254610514726,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 205.549845837616,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 213.995292103574,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 180.766449746927,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 4,
+                "total": 7,
+                "wood_cells": 534
+              },
+              "initial_bodies": 6,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 170.096955264501,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 154.918667699458,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 6,
+                "total": 9,
+                "wood_cells": 714
+              },
+              "initial_bodies": 8,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 149.142431021626,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 110.01100110011,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 4,
+                "sleeping": 9,
+                "total": 13,
+                "wood_cells": 1074
+              },
+              "initial_bodies": 12,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 4,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 119.904076738609,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 444.444444444444,
+              "completed_mechanical_native_intervals": 228,
+              "final_population": {
+                "active": 0,
+                "sleeping": 0,
+                "total": 0,
+                "wood_cells": 0
+              },
+              "initial_bodies": 0,
+              "native_ticks_including_initial_native_only_boundary": 229,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 449.236298292902,
+              "settling_completed": true,
+              "solver_segments": 912
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 303.859009419629,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 0,
+                "total": 2,
+                "wood_cells": 84
+              },
+              "initial_bodies": 1,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 315.556958030925,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 272.92576419214,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 1,
+                "total": 3,
+                "wood_cells": 174
+              },
+              "initial_bodies": 2,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 274.725274725275,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 208.073241781107,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 206.355757325629,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 174.398325776073,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 4,
+                "total": 7,
+                "wood_cells": 534
+              },
+              "initial_bodies": 6,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 162.946064852534,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 146.563095412575,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 3,
+                "sleeping": 6,
+                "total": 9,
+                "wood_cells": 714
+              },
+              "initial_bodies": 8,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 158.856235107228,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 110.132158590308,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 4,
+                "sleeping": 9,
+                "total": 13,
+                "wood_cells": 1074
+              },
+              "initial_bodies": 12,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 6,
+              "segments": 4,
+              "settled_median_semantic_ticks_per_second": 122.115032360484,
+              "settling_completed": true,
+              "solver_segments": 1044
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 438.788942518649,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 1,
+              "settled_median_semantic_ticks_per_second": 451.0599909788,
+              "settling_completed": true,
+              "solver_segments": 261
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 329.27230819888,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 2,
+              "settled_median_semantic_ticks_per_second": 326.583932070542,
+              "settling_completed": true,
+              "solver_segments": 522
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 128.617363344051,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 8,
+              "settled_median_semantic_ticks_per_second": 128.799587841319,
+              "settling_completed": true,
+              "solver_segments": 2088
+            },
+            {
+              "cold_median_semantic_ticks_per_second": 69.5216907675195,
+              "completed_mechanical_native_intervals": 261,
+              "final_population": {
+                "active": 2,
+                "sleeping": 3,
+                "total": 5,
+                "wood_cells": 354
+              },
+              "initial_bodies": 4,
+              "native_ticks_including_initial_native_only_boundary": 262,
+              "native_workers": 1,
+              "segments": 16,
+              "settled_median_semantic_ticks_per_second": 72.463768115942,
+              "settling_completed": true,
+              "solver_segments": 4176
+            }
+          ],
+          "seconds": 48.687999999999874,
+          "timeout_seconds": 600
+        }
+      ],
+      "post_fragmentation_population_maximum_in_this_fixture": 13,
+      "schema": "cybersand.cumulative-admission.coherent-population-independent-readback.v1",
+      "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+    }
+  },
+  "cross_platform_physical_differences": {
+    "original_independent_readback": "T2-interval-cross-platform-differences.json",
+    "original_independent_readback_sha256": "3454bbe9c39f7f28a9cec6ed9db90881376b3bf9bc799cb0c39a81c2ce9cd088",
+    "readback": {
+      "differing_serialized_observation_traces": 103,
+      "examples": [
+        {
+          "abs_difference": 9.947598300641403e-14,
+          "body": 1,
+          "channel": 0,
+          "id": "active_4_segments_4_workers_1",
+          "interval": 1,
+          "linux": 16.2000122070312,
+          "windows": 16.2000122070313
+        },
+        {
+          "abs_difference": 9.947598300641403e-14,
+          "body": 2,
+          "channel": 0,
+          "id": "active_4_segments_4_workers_1",
+          "interval": 1,
+          "linux": 24.2000122070312,
+          "windows": 24.2000122070313
+        },
+        {
+          "abs_difference": 9.947598300641403e-14,
+          "body": 3,
+          "channel": 0,
+          "id": "active_4_segments_4_workers_1",
+          "interval": 1,
+          "linux": 32.2000122070312,
+          "windows": 32.2000122070313
+        },
+        {
+          "abs_difference": 9.947598300641403e-14,
+          "body": 1,
+          "channel": 0,
+          "id": "active_4_segments_4_workers_1",
+          "interval": 61,
+          "linux": 28.2007446289062,
+          "windows": 28.2007446289063
+        },
+        {
+          "abs_difference": 9.947598300641403e-14,
+          "body": 3,
+          "channel": 0,
+          "id": "active_4_segments_4_workers_1",
+          "interval": 61,
+          "linux": 44.2007446289062,
+          "windows": 44.2007446289063
+        }
+      ],
+      "maximum_absolute_numeric_difference_by_channel": [
+        1.0231815394945443e-12,
+        1.0658141036401503e-14,
+        5.960464499743523e-08,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_hash_differences": 0,
+      "numeric_channel_order": [
+        "x",
+        "y",
+        "rotation",
+        "vx",
+        "vy",
+        "angular_velocity",
+        "sleeping"
+      ],
+      "numeric_difference_counts": {
+        "0": 5498,
+        "1": 2,
+        "2": 35
+      },
+      "readback_sha256": "bd687e2155027b2a09e35c6440a0c9af54c5eaa6d3a0a5fb6b44e106b4ebefa5",
+      "scope": "Additional cross-platform comparison; original registry requires exact repetitions on each platform plus unchanged motion/wrench oracles. These differences are preserved, not relabelled exact or used to relax any predicate.",
+      "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+    }
+  },
+  "disposition": "Draft/HOLD",
+  "evidence_policy": "Original archive IDs/digests, source identities and failed classifications are retained. Compact summaries reference complete independent readback digests; no raw log or runtime is committed here.",
+  "interval_population": {
+    "original_independent_readback": "T2-interval-population-independent-readback.json",
+    "original_independent_readback_sha256": "bd687e2155027b2a09e35c6440a0c9af54c5eaa6d3a0a5fb6b44e106b4ebefa5",
+    "readback": {
+      "attempt": 1,
+      "classification": "PASS for the unchanged actual-engine interval population and numerical specimens, with four independently detected controls per platform.",
+      "limits": [
+        "Eight free rigid-body populations0/1/4/16/32/64/128/256 use empty native occupancy; these are not coherent matter and do not raise the16-body coherent cap.",
+        "Population rows measure active/sleeping stages at segments1/4 and workers1/2/4/6; numerical force,force_at,torque specimens separately cover1/2/4/8/16 segments.",
+        "The separate U all-segment fixture covers every integer1\u201316.",
+        "All timestamps/rates are headless selected-engine measurements on hosted uncontrolled machines, not graphicalFPS or ownerGPU performance.",
+        "Native operations count occupancy preparation plus semantic commit; they must not be described as repeated native semantic ticks.",
+        "These specimens do not close fluid/fragment contact admission, CCD failures or owned/legacy performance gates."
+      ],
+      "platforms": [
+        {
+          "all_inclusive_phase_sums_recomputed_exact": true,
+          "all_latency_distributions_and_rates_independently_recomputed": true,
+          "artifact_id": 15838577033,
+          "artifact_sha256": "41bcb55e40ba5ea5fe837d6699a8b1ac409acec1043363f07b59388c7d492969",
+          "artifact_size": 154571125,
+          "checks": 577810,
+          "empty_native_body_occupancy": true,
+          "force_at_torque_readback_limit": "The original fixture integrates every actual pre-segment orientation and authored COM; its raw maximum error remains below0.00002. Retained traces contain per-interval observations, so this independent reader rechecks linear force response but does not invent missing pre-segment orientations to recompute torque.",
+          "host_contention_controlled": false,
+          "independent_water_activity": true,
+          "mechanical_segments": 58716,
+          "native_intervals": 23220,
+          "native_operations": 81936,
+          "native_tick_equals_completed_interval_not_operation_count": true,
+          "negative_controls": [
+            {
+              "audit_refusal": "Registered consumer commands not delivered exactly",
+              "completed_segments": 48,
+              "control": "drop_velocity",
+              "fixture_failures": [
+                "independent free or sleeping motion keeps original 0.02 pixel tolerance"
+              ],
+              "native_ticks": 12,
+              "natural_completion": true,
+              "original_attempt_sha256": "7a224f35fe4a14b36e522abf4843fe67949c28db7bf332bf701cc46789896c17",
+              "result_sha256": "a47cff75f13cd076faf27b6e267f57b96c9c49a253d4221d76c6d165fa06bd34",
+              "returncode": 1,
+              "status": "fail"
+            },
+            {
+              "audit_refusal": "Native or mechanical elapsed work incomplete",
+              "completed_segments": 3,
+              "control": "skip_final_segment",
+              "fixture_failures": [
+                "actual native semantic tick completes once",
+                "requested complete native interval census is present",
+                "requested complete mechanical segment census is present"
+              ],
+              "native_ticks": 0,
+              "natural_completion": true,
+              "original_attempt_sha256": "21336c86744a2bbdc6334938fef91b7c73a456df7f7c4f15a7ab7da5e8ce3504",
+              "result_sha256": "36f353bd08bbe426bec4ee4e7ffcb279c75e827ab9a34c9a72544eb36d953101",
+              "returncode": 1,
+              "status": "fail"
+            },
+            {
+              "audit_refusal": "Inclusive timing excludes a registered interval phase",
+              "completed_segments": 48,
+              "control": "exclude_complete_cost",
+              "fixture_failures": [],
+              "native_ticks": 12,
+              "natural_completion": true,
+              "original_attempt_sha256": "401a020b793e2941bc74c0ab917d990968e7631e9f27f254cc54d2aeeb2f0b50",
+              "result_sha256": "66424790cf7a80b1233e5c2201826249ef38798f8de28d2ebb700aa100b9da8a",
+              "returncode": 0,
+              "status": "pass"
+            },
+            {
+              "audit_refusal": "",
+              "completed_segments": 48,
+              "control": "timed_native_delay",
+              "fixture_failures": [],
+              "native_ticks": 12,
+              "natural_completion": true,
+              "original_attempt_sha256": "c6985f67a656cddffbf085b9fb4f821a45466d076ca6f65de62392186b237e4f",
+              "result_sha256": "c2f608f43326e739199878b8426aee68aff6ff14a832190d82ec144b5fa14d1e",
+              "returncode": 0,
+              "status": "pass"
+            }
+          ],
+          "numerical_attempts_count": 15,
+          "numerical_attempts_original_summaries_sha256": "cf7b1633d4c17ba4726ad5c4ae45f74418aaba0c750728db2de8eda2b970ee81",
+          "numerical_attempts_terminal_totals": {
+            "all_natural_exit_zero": true,
+            "checks": 5538,
+            "maximum_original_motion_error_pixels": 0.0,
+            "maximum_original_wrench_error": 1.09672546333428e-06,
+            "mechanical_segments": 1116,
+            "native_operations": 1296,
+            "native_ticks": 180
+          },
+          "numerical_processes": 15,
+          "physical_owner_acceptance": false,
+          "platform": "linux",
+          "population_attempts_count": 256,
+          "population_attempts_original_summaries_sha256": "c89be9905e35ab94b37f782e5d4ebdd56b889a81967cc9e2bfd207b7b0e84cdf",
+          "population_attempts_terminal_totals": {
+            "all_natural_exit_zero": true,
+            "checks": 572272,
+            "maximum_original_motion_error_pixels": 0.00439453125,
+            "maximum_original_wrench_error": 0.0,
+            "mechanical_segments": 57600,
+            "native_operations": 80640,
+            "native_ticks": 23040
+          },
+          "population_processes": 256,
+          "positive_processes_natural_zero": 271,
+          "profiles": [
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            }
+          ],
+          "repetitions": 2,
+          "runtime": {
+            "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+            "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+          },
+          "scope": "Sole-owner actual-native intervals with native empty occupancy and independent Water activity; not fragment/fluid-contact admission, not graphical FPS, not a legacy-equivalence comparison",
+          "summary_sha256": "969f87a5e2a1b8c7da08552c6be40a2e3471690d930d68cb8045d02ff5333721"
+        },
+        {
+          "all_inclusive_phase_sums_recomputed_exact": true,
+          "all_latency_distributions_and_rates_independently_recomputed": true,
+          "artifact_id": 15838373438,
+          "artifact_sha256": "b6851bef4973cabebc2df3254885a3bce2b8088f55a512b7b0ec6d5f3b024737",
+          "artifact_size": 83441843,
+          "checks": 577810,
+          "empty_native_body_occupancy": true,
+          "force_at_torque_readback_limit": "The original fixture integrates every actual pre-segment orientation and authored COM; its raw maximum error remains below0.00002. Retained traces contain per-interval observations, so this independent reader rechecks linear force response but does not invent missing pre-segment orientations to recompute torque.",
+          "host_contention_controlled": false,
+          "independent_water_activity": true,
+          "mechanical_segments": 58716,
+          "native_intervals": 23220,
+          "native_operations": 81936,
+          "native_tick_equals_completed_interval_not_operation_count": true,
+          "negative_controls": [
+            {
+              "audit_refusal": "Registered consumer commands not delivered exactly",
+              "completed_segments": 48,
+              "control": "drop_velocity",
+              "fixture_failures": [
+                "independent free or sleeping motion keeps original 0.02 pixel tolerance"
+              ],
+              "native_ticks": 12,
+              "natural_completion": true,
+              "original_attempt_sha256": "3e29c227366689f7b5539f4565555ccc91187b205dc450fadebd84dc068be769",
+              "result_sha256": "19d545388cbedac7e63a579cb77c1420ac8b08d96f9158aadd06b7353d0e61fc",
+              "returncode": 1,
+              "status": "fail"
+            },
+            {
+              "audit_refusal": "Native or mechanical elapsed work incomplete",
+              "completed_segments": 3,
+              "control": "skip_final_segment",
+              "fixture_failures": [
+                "actual native semantic tick completes once",
+                "requested complete native interval census is present",
+                "requested complete mechanical segment census is present"
+              ],
+              "native_ticks": 0,
+              "natural_completion": true,
+              "original_attempt_sha256": "8e819448e5c023e3033dcb7b1c57f9ec05a66e67eda8735bc1f727d4d1286066",
+              "result_sha256": "f853710a32f598eb22157d23619f872b5ffef2c3cd082c748368fbd4bb5bfcc5",
+              "returncode": 1,
+              "status": "fail"
+            },
+            {
+              "audit_refusal": "Inclusive timing excludes a registered interval phase",
+              "completed_segments": 48,
+              "control": "exclude_complete_cost",
+              "fixture_failures": [],
+              "native_ticks": 12,
+              "natural_completion": true,
+              "original_attempt_sha256": "f19579e38f3ca280230ba27ac2e9b60bca13a9eb6c8c974bd53087cd646193c1",
+              "result_sha256": "89818691972ec8a672a481543882302c8c14a9247b2b113003cd3d2e85702217",
+              "returncode": 0,
+              "status": "pass"
+            },
+            {
+              "audit_refusal": "",
+              "completed_segments": 48,
+              "control": "timed_native_delay",
+              "fixture_failures": [],
+              "native_ticks": 12,
+              "natural_completion": true,
+              "original_attempt_sha256": "e62ffeab0a4f11dfdacc3d5cbed06c1ab6b8fe53b3ec0f24bf3b740746503482",
+              "result_sha256": "ab2644628b2c24bfbdac678f49c8f8d2bcb91436bcccd3c51f10ed048ca86792",
+              "returncode": 0,
+              "status": "pass"
+            }
+          ],
+          "numerical_attempts_count": 15,
+          "numerical_attempts_original_summaries_sha256": "be83a32fb07e772ebc95293d809e012ba2f411e212f5ef1aae6750a0a7448af8",
+          "numerical_attempts_terminal_totals": {
+            "all_natural_exit_zero": true,
+            "checks": 5538,
+            "maximum_original_motion_error_pixels": 0.0,
+            "maximum_original_wrench_error": 1.09672546333428e-06,
+            "mechanical_segments": 1116,
+            "native_operations": 1296,
+            "native_ticks": 180
+          },
+          "numerical_processes": 15,
+          "physical_owner_acceptance": false,
+          "platform": "windows",
+          "population_attempts_count": 256,
+          "population_attempts_original_summaries_sha256": "dfd5594357db3f55f16cf3862184c8a2a6e37e2fdacf83d19b1d420f9dfc4278",
+          "population_attempts_terminal_totals": {
+            "all_natural_exit_zero": true,
+            "checks": 572272,
+            "maximum_original_motion_error_pixels": 0.00439453125,
+            "maximum_original_wrench_error": 0.0,
+            "mechanical_segments": 57600,
+            "native_operations": 80640,
+            "native_ticks": 23040
+          },
+          "population_processes": 256,
+          "positive_processes_natural_zero": 271,
+          "profiles": [
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_1_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_4_workers_1",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 1
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_1_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_4_workers_2",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 2
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_1_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_4_workers_4",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 4
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "active_0_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 0,
+              "drive": "velocity",
+              "id": "sleeping_0_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "active_1_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 1,
+              "drive": "velocity",
+              "id": "sleeping_1_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "active_4_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 4,
+              "drive": "velocity",
+              "id": "sleeping_4_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "active_16_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 16,
+              "drive": "velocity",
+              "id": "sleeping_16_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "active_32_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 32,
+              "drive": "velocity",
+              "id": "sleeping_32_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "active_64_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 64,
+              "drive": "velocity",
+              "id": "sleeping_64_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "active_128_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 128,
+              "drive": "velocity",
+              "id": "sleeping_128_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_1_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 1,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "active_256_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "active",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            },
+            {
+              "bodies": 256,
+              "drive": "velocity",
+              "id": "sleeping_256_segments_4_workers_6",
+              "native_load": "water",
+              "phase": "sleeping",
+              "segments": 4,
+              "steps": 60,
+              "warmup": 30,
+              "workers": 6
+            }
+          ],
+          "repetitions": 2,
+          "runtime": {
+            "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+            "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+            "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+            "native_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4"
+          },
+          "scope": "Sole-owner actual-native intervals with native empty occupancy and independent Water activity; not fragment/fluid-contact admission, not graphical FPS, not a legacy-equivalence comparison",
+          "summary_sha256": "959f92c1260be1ade0e05f9900fa5c9ee285f4ee160080dd0be91d4cd9113a12"
+        }
+      ],
+      "run_id": 47327522673,
+      "schema": "cybersand.cumulative-admission.interval-population-independent-readback.v1",
+      "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "source_checkout_line_endings_verified": [
+        {
+          "checkout_sha256": "2d4635a09c306cc165f02449d7b8db18cc0d4d81b179d613161f8209710beae1",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "8eca83bb71d069bc9bc077b5acb683af0afba0bcbe8f86ca0d6b436456c36640",
+          "path": "godot/scripts/cell_world.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "0bd882092c8496572ba7028eaffe1f0736a396036eb4ec6ba2f7441d12003b11",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "841e88186bf6f5c5c1dce31c31a1150f0f5366dcaafa59af6511728067a527ba",
+          "path": "godot/scripts/demo_save_codec.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "79d7e4e9955681d8ff6e243f1df7598a7e1bfe782eddf33dff86f7bde41a9d84",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "4ab2cf716f9774af430fdab71d60fd68f79c6c2fb492a7cd816fa2ee1fceb5b0",
+          "path": "godot/scripts/demo_worlds.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "65a667a2d3d862f4381c9b26c017a921aca6a3ecf04711234461aba4bb7cb54b",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "50540e63a60255f27c48180a16e033df83868d4a013429bcb2a2a9699459f1e2",
+          "path": "godot/scripts/experiment_tower.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "88457c4cc5a04be523d9290cb76aa3c75be07323ac2901a38063c1f998838243",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "7cb975dbcf1976cb3219b89f461960ea48e9bdb336d04378de8bdecfcd144d79",
+          "path": "godot/scripts/industrial_underswamp.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "e0e3834831f823d140b360270b6f31b01c8144e210613ddd89bcbfe0976f0f06",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "52ef33688cd05053e3dfc7a209487ee952b9f2198a36b961f2ae99c185793fd3",
+          "path": "godot/scripts/interaction_policy.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "479a1c15962e6fce5db0794baa61490251a90fb458441b39eeb719f4b86f4908",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "e78b37aa18c2f233da59c3e926181af421d6af64a2afef1fe85af7a046837c70",
+          "path": "godot/scripts/interaction_policy_probe.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "15b0785b674c58e8af641e51e30f4cf478e8bfcd5b785f4dc49f2d6ec408d116",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "974ad3b909ef021d10f07762598458b98194b5edefc568c560f9af8e9d7f5570",
+          "path": "godot/scripts/main.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "0f5bd16727e69db81757762ea9ea3db31e4bd7a2f99601c8bc6048ccef284f3a",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "8100acbcfda3150907ee6c023a5748530913af2c6f5faa85fe350e913557e723",
+          "path": "godot/scripts/material_appearance_lut.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "70d7d8a0fef3a92464f2d0123f25a5e9a79d83590db2c55e3822ed7f6f315595",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "f6346500b26ba260f962aa9ca05cc4d9db1774ccbec830d7b7412e1c6ec4fa70",
+          "path": "godot/scripts/microscenario_catalogue.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "80b4a55be1ea5c13b2e5e41e5bce7e69f4893da8878cc380a84c2b9548f792e8",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "584ebaed137d733951c618ecac33322ddbe022a9c8da07fa94d5d71a8e6eb058",
+          "path": "godot/scripts/microscenario_comparison.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "e2e952c9566e892b152d3cbfcd1e54c10e9a9066706b3981b5fef9c8fc79df4e",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "c5a1620f42c5e4701468df2d406abb5a4d1157a6f84f80b605321ca7b37b49de",
+          "path": "godot/scripts/microscenario_contract.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "5a5206f903d51fd10387f3c6c0f652adbc059b382415eb78f4a300d1fef24f01",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "f9cc9d0a6d0e87824be344c0c6d75848b28aa16c0b217e33dbe148fe452c37e6",
+          "path": "godot/scripts/microscenario_host.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "051828f03c3ac7363311c119f99805516f499a752fdfb0b18cee3c9bcc2d4d29",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "f857db376ea6170a0694d7342c4aa8b4f214956e4b443932352d4a1e9ca64334",
+          "path": "godot/scripts/microscenario_identity.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "b181cdce2d0bf3bf9642edc64863653f3e352390efa5722104627bdd47b7c7da",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "e55665c763ad0a18ac0551c6128fb913a6829b129f344f46b8c8d221947df464",
+          "path": "godot/scripts/microscenario_panel.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "1fa6bde05b71f531f9d504c44ecde5f9fdb46fbb1944bcc73c94c183453ac9a1",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "a0c1fe847f4baa2be9c212d804ae24fcbb51dd4594543e782ce72cfdf17c32cb",
+          "path": "godot/scripts/microscenario_reference_pack.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "b41e61035185f7c79cdfa6d05a290b9dbfba0f4fd3662ef21eadd8e50b8051d9",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "9455edc02f2f2f2ef6cfde52d58282bdf896d64305c25aee31d004e41dd65934",
+          "path": "godot/scripts/microscenario_telemetry.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "22a1ad4a4559f3c916276356f9c70e9dee91bdcfc9b2825f4ed65497ce810d51",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "8fdfde6f309d3cffcb28212cf047a88420207cb62f9be2fd6d38805166d605ce",
+          "path": "godot/scripts/microscenario_workbench.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "a8ecabfb76ef8f263023d17316152e9cac16c419c62e65f4e96018291f387a5c",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "ff041b155e2a3772ba7a883b8efd2d59a06438530a130e04bc97ff2d0cd5a1c0",
+          "path": "godot/scripts/middle_cyberberbia.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "8fbbc0dd7063efd862a43c0900d1a155a6e4fdfb427cd8951293bcad338186d6",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "a801193de3033544ff1616e91bf696c4bdaad9f32dfb04b679e217a99e6e452b",
+          "path": "godot/scripts/neon_reliquary.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "06ef38c37999ae6d004f07e557d125bca1c29617e9af043ddc2405ef02f4008b",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "673769ec96c56b0003621da526ba6484a454fe37296faa5b56fbbefbcbd05a84",
+          "path": "godot/scripts/physics_characterisation.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "19001b17eacc6a298eff495f8a34ee8fcd57b9b60174a96e95a821a2e46725a6",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "60767f4a0e6af0f1dded283c00da0b43dd77862aca103ab1b3c7e7d3c1720e92",
+          "path": "godot/scripts/rapier_physics_bridge.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "5ffd418c7242b70612ff49b6b013ed9df5c95abf3aabd39639c33c257d7b3e15",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "32409ddb456ba48a664c158f79ac8dfd65a1f431a9ce9101bc593ca01ca9261f",
+          "path": "godot/scripts/rigid_body_coupling.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "fc3e26489b52f12c64434b6d89463994d51d407076e3c99ee23b3815896ffa45",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "299c39b243c2b3548e56e7269c02e83bb683a88757e30b9af03af06afb8aa56a",
+          "path": "godot/scripts/sampled_character.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "f45a9c55560151da64a5e1fe26284d803d8b4d8a31f8c8612afe1b65c04fa82e",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "8292b8d085f49b73b5169c633cdb6f90bfa97b4ae32a2b60768308824ce253e1",
+          "path": "godot/scripts/sewertech_alley.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "e4c5fd34a8932824ea888a786eb970470db612072b143d6fbfb40ff07ad70235",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "399663ca3632b186c38fe2b81820431712d11dc4611c6d35ed2252d7c823ca99",
+          "path": "godot/scripts/showcase_presentation.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "c94557c7fbb74fce31ec9ea62c7e466ff39028d118402e71361b8177096b764a",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "a8305b8297f1473bbdc0c2f118e2d9225b38a8110f611eebedddd1d067608ed8",
+          "path": "godot/scripts/showcase_tiles.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "2fd298468c7a9ab9e96bbcb6595313fbbba5c1e626e0eff53e8e19013c7a666f",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "558f1c1285e050ef68e3eb9d088ed7a9e1dd1852646e51eb0d7ed36346226c44",
+          "path": "godot/scripts/simulation_snapshot.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "de2bf36c8321cee4c325ced60e135bb06a4bff1e4d6b3db554cff62d34b28e4f",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "0d964b1727005d022c0a469f229341ce143b56c188c67b704d05f47f59d229bf",
+          "path": "godot/scripts/simulation_worker.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "068b11068077bc3d23c1fbc266e5244f8dad5adf16885e297e429908cb950f31",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "f59fa0e4704a0b5b95ab3dca9d9d423b6f01d18c0bf1e4296617bb527c3679b4",
+          "path": "godot/scripts/tick_failure_probe.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "99c0cac05cae00b9466da37b46bc92157b6f60717379eb155b88f7fb0f6387b0",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "2dc28f60bb8451f86ba65804abb1152311972c142e3f3a300cd5e09bf7915516",
+          "path": "godot/scripts/tower_panel.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "eac1a3e65dff6df29d3c4f92e3892d4bb80deff477757cd1af467e592874de45",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "0beb8c737a163430b76bc461e2a88e86b60033cd4790152050c1f485f20650e8",
+          "path": "godot/scripts/transport_probe.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "3013a8f2b4fd8807f2abfb9a0c136a905c04d223385aef430cb7c1128be346cb",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "3650ec64c210c4268ec1e316fe79b6bd00c9b3c0cf31f8ecea8c35667935392f",
+          "path": "godot/scripts/transport_profile_panel.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "7a63dcc975921dea8950ca11e73b4be5c30c9ed6969f4d174242398b35e33d42",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "1c2c508ea427d0f383d5f65fe90f9ae96ede0b4ec963723caa756a00a35a2bb5",
+          "path": "godot/scripts/transport_profiles.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "3b6e9c976aa3f032f8500456084a178f4ce5c05cbd9922647e8afefb20dfb861",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "74cb63a1144dcea1953a7ad73efc3896fd298effc17ebfd9600fa8b47421bb1b",
+          "path": "godot/scripts/web_capabilities.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "e40f5aab1be70f17f8244ce0397bb0a2969625cd4e4d3048a7fae7f3dac2eeea",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "7f1362fec04f62f464c806451b0639f86caaed8f13cbb6bf44a359096b7c277c",
+          "path": "godot/scripts/web_demo_controller.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "757c3334da7cb7cd31f14d535f79f7c697c9b114d63d33bbbe3e2ca896fd1aa7",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "0d5574cc73022cfef9f6e54ff7be0d5d0007438ddce0767bbfe62c086da29456",
+          "path": "godot/scripts/web_demo_menu.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "b1740f65e59135beb335fde3e65a2421e4e6bf9677b706c11efc5c4c96cbb26f",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "e85e0501d951292fb80feddc33e57ac013238c75676b85205da41d51b10f1d8c",
+          "path": "godot/scripts/web_rapier_probe.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "54ac1756ee6660240fcccb33843590dd76c55c7ffa1aef421db047ec2bce4879",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "fc82557b95e88817e7946c68df730ede6045cd325b4e3c701cc300642c6dc36d",
+          "path": "godot/scripts/web_worker_probe.gd.uid",
+          "platform": "windows"
+        },
+        {
+          "checkout_sha256": "ca683f10594ca09e2235c67a89aa3e0807a4ac67a0f01e6ce707e648231ebd67",
+          "eol_attribute": "unspecified",
+          "git_blob_sha256": "764b18118c3f556fece83743ca1e8eb4e6ffaffdd4a84609e4929328a402418d",
+          "path": "godot/scripts/worker_benchmark.gd.uid",
+          "platform": "windows"
+        }
+      ],
+      "source_input_hashes_independently_verified": 591,
+      "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf"
+    }
+  },
+  "owner_physical_acceptance": false,
+  "schema": "cybersand.cumulative-admission.final-native-handoff.v3",
+  "scope": "Actual selected-engine coherent populations and complete native interval populations. Free rigid bodies do not enlarge coherent capacity.",
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf"
+}

@@ -4,6 +4,7 @@
 from contextlib import contextmanager
 import argparse
 from collections import Counter
+from dataclasses import replace
 import hashlib
 import json
 import os
@@ -12,6 +13,7 @@ import platform
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 
@@ -22,7 +24,10 @@ ROOT = runner.ROOT
 PROVENANCE = "godot/addons/cybersand_native/runtime-provenance.json"
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
-RAPIER_SHA256 = "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+# Selected production-repair runtime at ec375537, authenticated again through
+# the committed override manifest and canonical LFS pointer below. Historical
+# readback tools retain their original runtime pins.
+RAPIER_SHA256 = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
 GODOT_VERSION = "4.7.stable.official.5b4e0cb0f"
 GODOT_SHA512 = (
     "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e"
@@ -34,6 +39,11 @@ INPUT_SCOPES = (
     "tools/ci/run_windows_godot_regressions.py", "tools/ci/godot_timeout_diagnostics.py",
     "tools/ci/run_art_local_close.py",
     "tools/ci/_architecture_campaign_context.py",
+    "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
+    "tools/wb_ergonomics/common.py",
+    "tools/ci/windows_process_reader.py",
+    "tools/ci/mainline_feature_context.py", "tools/mainline_feature", "tools/ci/strata_generated_imports.py",
+    "tools/ci/water_dynamics_context.py", "tools/water_dynamics", "tools/ci/creative_gallery_context.py",
     "tools/ci/native_candidate_identity.py", "tools/ci/materialize_lfs.py", "tools/ci/lfs_runtime_artifact.py",
     "tools/ci/godot_process_monitor.py", "tools/ci/physical_progress_watchdog.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",
@@ -176,7 +186,9 @@ def prepare_godot(archive: Path) -> tuple[Path, dict]:
     # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE job. Killing it at the shared runner's
     # per-case timeout therefore also terminates its engine process tree.
     binary = directory / "Godot_v4.7-stable_win64_console.exe"
-    version = subprocess.check_output([str(binary), "--version"], text=True, timeout=metadata_remaining()).strip()
+    with tempfile.TemporaryDirectory(prefix="cybersand-windows-version-") as profile:
+        version = subprocess.check_output([str(binary), "--version"], text=True,
+            env=runner.isolated_engine_environment(Path(profile)), timeout=metadata_remaining()).strip()
     if version != GODOT_VERSION:
         raise RuntimeError("Windows Godot version mismatch: " + version)
     return binary, {
@@ -205,9 +217,34 @@ def tested_inputs(root: Path) -> dict[str, str]:
     }
 
 
+ARCHITECTURE_CASES = (
+    "test_architecture_flagships_native", "test_architecture_flagships_render",
+    "test_architecture_gameplay", "test_architecture_gameplay_reopen",
+)
+
+
+def select_architecture_cases(cases: list[runner.Case], arm: str) -> list[runner.Case]:
+    """Explicit focused scope; never substitute for full Windows coverage."""
+    if arm not in {"original", "observed"}:
+        raise ValueError("Unknown Architecture arm")
+    matched = [case for case in cases if case.name in ARCHITECTURE_CASES]
+    if Counter(case.name for case in matched) != Counter(ARCHITECTURE_CASES):
+        raise ValueError("Architecture population is missing or duplicated")
+    if not all(runner.architecture_context.windows_applicable(case) for case in matched):
+        raise ValueError("Architecture population is not fully Windows applicable")
+    if arm == "observed":
+        matched = [
+            replace(case, flags=("--script", "res://tests/probe_cumulative_architecture_recovery.gd"))
+            if case.name == "test_architecture_gameplay" else case
+            for case in matched
+        ]
+    return matched
+
+
 def plan_cases(report: dict, cases: list[runner.Case], *, shard_count: int, shard_index: int) -> list[runner.Case]:
     if shard_count < 1 or not 0 <= shard_index < shard_count:
         raise ValueError("Windows shard index/count must describe one valid shard")
+    cases = runner.platform_cases(cases, "windows")
     selected = [case for case in cases if runner.architecture_context.windows_applicable(case)]
     excluded = [case for case in cases if not runner.architecture_context.windows_applicable(case)]
     if not selected or any(count != 1 for count in Counter(case.name for case in cases).values()):
@@ -217,7 +254,9 @@ def plan_cases(report: dict, cases: list[runner.Case], *, shard_count: int, shar
     if not assigned:
         raise RuntimeError("Windows shard must have at least one applicable case")
     report.update({
-        "scope": "Actual Windows headless tests, profiles, scene startup and registered Architecture/Batch graphical cases; Linux owns other rendered pixel cases",
+        "scope": ("FOCUSED Windows Architecture component; not full regression coverage"
+                  if report.get("architecture_arm") else
+                  "Actual Windows headless tests, profiles, scene startup and registered Architecture/Batch/palette graphical cases; Linux owns other rendered pixel cases"),
         "all_discovered_case_count": len(cases), "applicable_case_count": len(selected),
         "out_of_scope_graphical_cases": [case.name for case in excluded],
         "applicable_cases": [case.name for case in selected],
@@ -237,6 +276,9 @@ def execute_cases(godot: str, output: Path, report: dict, cases: list[runner.Cas
     assigned = plan_cases(report, cases, shard_count=shard_count, shard_index=shard_index)
     report["execution_budget"] = budget.metadata()
     contexts = runner.architecture_context.prepare_contexts(assigned, output)
+    runner.mainline_feature_context.bind_suite_identity(contexts, report)
+    runner.water_dynamics_context.bind_suite_identity(contexts, report)
+    runner.creative_gallery_context.bind_suite_identity(contexts, report)
 
     def run(case: runner.Case, role: str) -> bool:
         record, failed = runner.run_case(godot, case, output, role,
@@ -284,7 +326,11 @@ def main() -> int:
                         help="same-run source-built candidate directory; retained provenance stays unchanged")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
+    parser.add_argument("--architecture-arm", choices=("original", "observed"),
+                        help="Focused four-case Architecture component; observed arm uses existing read-only probe")
     args = parser.parse_args()
+    if args.architecture_arm and (args.shard_count != 1 or args.shard_index != 0):
+        parser.error("Focused Architecture component must stay together")
     if args.shard_count < 1 or not 0 <= args.shard_index < args.shard_count:
         parser.error("--shard-index must be within the positive --shard-count")
     output = args.output.resolve()
@@ -298,7 +344,12 @@ def main() -> int:
     started = time.monotonic()
     try:
         budget = runner.scheduling.ExecutionBudget(args.execution_seconds, started=started)
-        cases = runner.discover_cases()
+        cases = runner.discover_cases(platform="windows")
+        if args.architecture_arm:
+            report.update(architecture_arm=args.architecture_arm,
+                          full_regression_qualification=False,
+                          original_discovered_case_count=len(cases))
+            cases = select_architecture_cases(cases, args.architecture_arm)
         plan_cases(report, cases, shard_count=args.shard_count, shard_index=args.shard_index)
         report["execution_budget"] = budget.metadata()
         runner.write_json(output / "windows-execution.json", report)
@@ -318,6 +369,10 @@ def main() -> int:
             godot, report["godot_identity"] = prepare_godot(args.godot_archive.resolve())
             report["godot_version"] = report["godot_identity"]["version"]
         os.environ["CYBERSAND_SOURCE_REVISION"] = source
+        # verify_retained_runtime above has already authenticated these bytes
+        # against the source-built candidate or retained provenance. Preserve
+        # that independent expected digest for the original botanical fixtures.
+        os.environ.update(runner.native_qualification_environment(report["cybersand_runtime"]["sha256"], source))
         execute_cases(str(godot), output, report, cases,
                       shard_count=args.shard_count, shard_index=args.shard_index, budget=budget)
         with metadata_budget():

@@ -1,0 +1,81 @@
+{
+  "disposition": "Draft/HOLD",
+  "execution_scope": "Source inspection and independently read C original actual-engine receipts; A did not rerun these graphical/application cases.",
+  "findings": [
+    {
+      "correction": "Explicit replacement-required query and navigation-refused callback preserve the retired World, refuse play/step/paint/legacy capture, and route Restore through fresh whole-session reconstruction.",
+      "discovered_failure": "Launcher admission failure after mechanical retirement left the stopped native worker behind an inactive controller, so Restore attempted normal editing and could not recover.",
+      "source": "a81ca9d112ca89c30e787fbb89c2fbc311996695"
+    },
+    {
+      "correction": "Both scheduling paths capture a recovery epoch; every cancellation increments it. An obsolete callback returns before retirement or scene metadata writes. New authored intent gets a new epoch.",
+      "discovered_failure": "An old deferred restart could become authorized again when a same-turn refused navigation cleared the cancellation boolean before a fresh Restore callback drained.",
+      "source": "5533edb48b1bb12f2bfc3207e748677a2559aa93"
+    }
+  ],
+  "receipts": [
+    {
+      "attempt": "navigation-recovery",
+      "raw": {
+        "gzip_sha256": "df99f9cd0528d4a86478239a93abb552a86957516833f3aebe9fdb4482e39beb",
+        "original_bytes": 636,
+        "original_sha256": "153e1bae0840aaf4de0ca921431a9d4a81219da722b89cbb985a22ce6a9d427f",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/navigation-recovery.log.gz"
+      },
+      "reported_natural_completion": true,
+      "reported_returncode": 0,
+      "terminal": {
+        "captures": [],
+        "checks": 13,
+        "display": "headless",
+        "engine": "4.7-stable (official)",
+        "failures": [],
+        "native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+        "ok": true,
+        "platform": "Linux",
+        "records": [
+          {
+            "injected_scene_error": 20,
+            "ordinary_menu_retry": true,
+            "phase": "actual_mechanical_navigation_refusal",
+            "restored_authored_start": true
+          }
+        ],
+        "renderer": "gl_compatibility"
+      }
+    },
+    {
+      "attempt": "navigation-recovery-epoch",
+      "raw": {
+        "gzip_sha256": "134800e167371e365eb13c92be4a608d8ac5cad20c73f123a0d284f88cd4f393",
+        "original_bytes": 636,
+        "original_sha256": "a8e89cef63ed4834d4d13ac9ec4deb12c1ef74306cb8b3041424dc8c0b2ad317",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/navigation-recovery-epoch.log.gz"
+      },
+      "reported_natural_completion": true,
+      "reported_returncode": 0,
+      "terminal": {
+        "captures": [],
+        "checks": 15,
+        "display": "headless",
+        "engine": "4.7-stable (official)",
+        "failures": [],
+        "native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+        "ok": true,
+        "platform": "Linux",
+        "records": [
+          {
+            "injected_scene_error": 20,
+            "ordinary_menu_retry": true,
+            "phase": "actual_mechanical_navigation_refusal",
+            "restored_authored_start": true
+          }
+        ],
+        "renderer": "gl_compatibility"
+      }
+    }
+  ],
+  "reviewer": "Specialist A, independent of Specialist C implementation",
+  "schema": "cybersand.cmr001.navigation-independent-review.v1",
+  "status": "PASS_SOURCE_AND_RECEIPT_REVIEW"
+}

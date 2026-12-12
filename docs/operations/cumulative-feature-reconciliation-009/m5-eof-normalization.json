@@ -1,0 +1,334 @@
+{
+  "schema": "cybersand.m5.eof-normalization.v1",
+  "source_before": "13ef4e96cea3f3723e0829231ceefb10da1593b4",
+  "change_scope": "Only redundant empty lines at EOF; one terminal newline retained. No source token, assertion, numerical input or runtime pointer change.",
+  "files": [
+    {
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "before_sha256": "a76bf0c3db51d139fee9b7622b02f6604976057dbc716d6c1be4fa4395b7d9cd",
+      "after_sha256": "2f6550d49c69e82f36537ca43b10d731fe13ba8a8684734e6a17f9007e227310",
+      "removed_terminal_newlines": 2,
+      "identical_non_eof_bytes": true
+    },
+    {
+      "path": "godot/tests/test_object_shard_m5_micro_material.gd",
+      "before_sha256": "21f0b80165f651ef32859a69999c94a364a3932aafde0ef08ab03595439cc57f",
+      "after_sha256": "ece9e6574b3a2f0525706079f487c935417a066293a86ef0588d97416ef227c3",
+      "removed_terminal_newlines": 1,
+      "identical_non_eof_bytes": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "before_sha256": "0ce8fb7b8f60510bf30435d7f7a76e00e5aa420ae70901d566fb26603c685473",
+      "after_sha256": "e9214d1450bb46302e5d4ea6d915204240057d8bf10c5c63045ab5051bceeff1",
+      "removed_terminal_newlines": 1,
+      "identical_non_eof_bytes": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "before_sha256": "b48f9d3ed92b4ae8ec0f491885c0f2554e0bc7572cc77a90b86fbc4acd200a55",
+      "after_sha256": "07bd476e2debe6a21588dd0040ebd7c5ab09c7df3c2db27aac2e19da18edc469",
+      "removed_terminal_newlines": 1,
+      "identical_non_eof_bytes": true
+    },
+    {
+      "path": "native/include/cybersand/object_shard_microfragment.hpp",
+      "before_sha256": "be6e568d8d69274717bb302473c26681d3d4d39937741acaf3a4ad62addad3b7",
+      "after_sha256": "e2e340b92307d05200995eabf5aa68a158460f2629724ecfe2db7d32f9b863b9",
+      "removed_terminal_newlines": 1,
+      "identical_non_eof_bytes": true
+    },
+    {
+      "path": "native/src/object_shard.cpp",
+      "before_sha256": "4eb1501ad96d79802bbb8f7eb765cc0eee202206d529645436e9f8c126938b21",
+      "after_sha256": "c76c07d85fd05298d954e0fb0bbb4e0899f29bd2497a4964c88aa8e5490656d5",
+      "removed_terminal_newlines": 1,
+      "identical_non_eof_bytes": true
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "before_sha256": "cad48f46230b4ad6174456812b439ca32837acfc103af8436e2ce8f97a18a030",
+      "after_sha256": "ac02c3a382effaed0f34cc263aa5c20f089adf8a04d31ced576e7711146bb44e",
+      "removed_terminal_newlines": 1,
+      "identical_non_eof_bytes": true
+    },
+    {
+      "path": "native/tests/test_object_shard_coordinator.cpp",
+      "before_sha256": "9a4406313e48bdd8ae781e880ff4094d761f48570fba1a3eaba0674fe9620bb6",
+      "after_sha256": "b9c465a3fa2595a57da2db5b5e0f244e1fe64ccded2ee460e30220667e43b973",
+      "removed_terminal_newlines": 1,
+      "identical_non_eof_bytes": true
+    },
+    {
+      "path": "native/tests/test_object_shard_microfragment.inc",
+      "before_sha256": "947bcf076c43cada29c3847b859aedf15cdeacaa964bf6c9c3bcdb0af3015efd",
+      "after_sha256": "ff950f3c5f9c36b8669abc6d4282d7474360cc7e85a98219eb8e3dc9fb158998",
+      "removed_terminal_newlines": 1,
+      "identical_non_eof_bytes": true
+    }
+  ],
+  "preprocessing": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "source_date_epoch": "0",
+    "line_markers_removed": true,
+    "native_optimization": "O2-g0",
+    "extension_optimization": "O3-DNDEBUG-fPIC",
+    "units": [
+      {
+        "scope": "native",
+        "translation_unit": "native/src/world.cpp",
+        "before_sha256": "2004eb5ac54f35561c740d6934f32fed63c317e755a0d8a7ee72d3b6a19b1b8a",
+        "after_sha256": "2004eb5ac54f35561c740d6934f32fed63c317e755a0d8a7ee72d3b6a19b1b8a",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/src/material_rules.cpp",
+        "before_sha256": "15842034ff1a050a0aca0b90b9ff5ca284b9e6d7d05ce81aabf3d3d4b09c00b9",
+        "after_sha256": "15842034ff1a050a0aca0b90b9ff5ca284b9e6d7d05ce81aabf3d3d4b09c00b9",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/src/scheduler_geometry.cpp",
+        "before_sha256": "4456bd6f200bb052db82441457e1d4466e5f94b353717a03bd2eed8e58a98715",
+        "after_sha256": "4456bd6f200bb052db82441457e1d4466e5f94b353717a03bd2eed8e58a98715",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/src/settled_world_discovery.cpp",
+        "before_sha256": "49c7ed1e433e85e26a24d609b85de2d12c29fa2ad5a519e26c7899a3c19ad10b",
+        "after_sha256": "49c7ed1e433e85e26a24d609b85de2d12c29fa2ad5a519e26c7899a3c19ad10b",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/src/object_shard.cpp",
+        "before_sha256": "21f8a8016d7102506af73d0081bdc01e6f9db602d49e25461fd863424f16766a",
+        "after_sha256": "21f8a8016d7102506af73d0081bdc01e6f9db602d49e25461fd863424f16766a",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/src/object_shard_coordinator.cpp",
+        "before_sha256": "e3045aacc53eccabeedf14cfa6a93caf698cb32219130bea070976834fdbbe93",
+        "after_sha256": "e3045aacc53eccabeedf14cfa6a93caf698cb32219130bea070976834fdbbe93",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_storage.cpp",
+        "before_sha256": "0d83d5cd96ca14554b280fb57319c7b6ff8042ff1a00c3cea66c9eb518de0b31",
+        "after_sha256": "0d83d5cd96ca14554b280fb57319c7b6ff8042ff1a00c3cea66c9eb518de0b31",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_contact.cpp",
+        "before_sha256": "e2ecb3d3d3c09ad838d745e84e86cab48739f5c2f1b1108390b2e46b65f2ed7a",
+        "after_sha256": "e2ecb3d3d3c09ad838d745e84e86cab48739f5c2f1b1108390b2e46b65f2ed7a",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_native_contact.cpp",
+        "before_sha256": "f28d1f8b72446a679bcb977fb14b8ba83ff002485a33d9f562f608e98f1bea6e",
+        "after_sha256": "f28d1f8b72446a679bcb977fb14b8ba83ff002485a33d9f562f608e98f1bea6e",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_chemistry.cpp",
+        "before_sha256": "9cdcef6cf718834281c641181c2ad918750fb5ffe78f60d1da538825568640fd",
+        "after_sha256": "9cdcef6cf718834281c641181c2ad918750fb5ffe78f60d1da538825568640fd",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_coordinator.cpp",
+        "before_sha256": "dbb240c72fe06e256257c457534182d8b9feb4924c3afeab08dd5ef2128c00a4",
+        "after_sha256": "dbb240c72fe06e256257c457534182d8b9feb4924c3afeab08dd5ef2128c00a4",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_admission.cpp",
+        "before_sha256": "0edcc9635e812716c645312857cdc06e470d56ae7f5e81b826769e4f92c81cd5",
+        "after_sha256": "0edcc9635e812716c645312857cdc06e470d56ae7f5e81b826769e4f92c81cd5",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_external_fire.cpp",
+        "before_sha256": "8b3430200f22e9355f91f50460fbe6a317223e2821e681f0d85e7f0e3a1e16e9",
+        "after_sha256": "8b3430200f22e9355f91f50460fbe6a317223e2821e681f0d85e7f0e3a1e16e9",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_material_census.cpp",
+        "before_sha256": "664500ad4d821208e2a5a0a20e391e226b1583134f70f8b4051cd297ad582306",
+        "after_sha256": "664500ad4d821208e2a5a0a20e391e226b1583134f70f8b4051cd297ad582306",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_digest_cache.cpp",
+        "before_sha256": "ebf3826718a280b48701d97131b19602550d3ea75880d17365d2abf0b835fbf1",
+        "after_sha256": "ebf3826718a280b48701d97131b19602550d3ea75880d17365d2abf0b835fbf1",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_stored_payload.cpp",
+        "before_sha256": "7096ef04a1c7dd6f2a7fd9f1eb46326575620d883268441504e70f42975f5af6",
+        "after_sha256": "7096ef04a1c7dd6f2a7fd9f1eb46326575620d883268441504e70f42975f5af6",
+        "identical": true
+      },
+      {
+        "scope": "native",
+        "translation_unit": "native/tests/test_object_shard_material_compatibility.cpp",
+        "before_sha256": "a0547f548ff544f54b150401e1be5b0c7ac36ad0f77ae03983effbc78c45ff0d",
+        "after_sha256": "a0547f548ff544f54b150401e1be5b0c7ac36ad0f77ae03983effbc78c45ff0d",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "godot/native_extension/cyber_native_cell_world.cpp",
+        "before_sha256": "5a16e863fd314ba05598e84d819f8a0e8348b792b3ce2561da4ec8d366044403",
+        "after_sha256": "5a16e863fd314ba05598e84d819f8a0e8348b792b3ce2561da4ec8d366044403",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "godot/native_extension/cyber_world_generator.cpp",
+        "before_sha256": "1bb9c13485451e0150b5711d8d07c7720439d67323b7779c4fd71d36751a73a2",
+        "after_sha256": "1bb9c13485451e0150b5711d8d07c7720439d67323b7779c4fd71d36751a73a2",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "godot/native_extension/cyber_object_shard_lab.cpp",
+        "before_sha256": "976eb1876de1345d8a7b1380903f0a81396be28608338f4ce51c45e74c5491a0",
+        "after_sha256": "976eb1876de1345d8a7b1380903f0a81396be28608338f4ce51c45e74c5491a0",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "godot/native_extension/material_baseline_file.cpp",
+        "before_sha256": "4619ece67202c7aa34b60ca7c212151388499e9221bbbc959e715cf925d6707c",
+        "after_sha256": "4619ece67202c7aa34b60ca7c212151388499e9221bbbc959e715cf925d6707c",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "godot/native_extension/persistent_area_storage.cpp",
+        "before_sha256": "e050b580cd8cf4e89c5271e8d62749832e725a705a291470efc20e44f3e8863b",
+        "after_sha256": "e050b580cd8cf4e89c5271e8d62749832e725a705a291470efc20e44f3e8863b",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "godot/native_extension/register_types.cpp",
+        "before_sha256": "6710ae07d955f5da74aad81c37687e0c954e7c4454292c514829b446986e2755",
+        "after_sha256": "6710ae07d955f5da74aad81c37687e0c954e7c4454292c514829b446986e2755",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/world.cpp",
+        "before_sha256": "2004eb5ac54f35561c740d6934f32fed63c317e755a0d8a7ee72d3b6a19b1b8a",
+        "after_sha256": "2004eb5ac54f35561c740d6934f32fed63c317e755a0d8a7ee72d3b6a19b1b8a",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/world_generation.cpp",
+        "before_sha256": "c17dcee7a704916684dac4381816d806218f9073d2185dab58371168fce23b41",
+        "after_sha256": "c17dcee7a704916684dac4381816d806218f9073d2185dab58371168fce23b41",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/generation_fields.cpp",
+        "before_sha256": "67b2e81f6fd92802316c9b531032ad84a2f0c201c49dbbd163ebac13d8adb43d",
+        "after_sha256": "67b2e81f6fd92802316c9b531032ad84a2f0c201c49dbbd163ebac13d8adb43d",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/generation_typed_fields.cpp",
+        "before_sha256": "2da7963862b6067ad5f754be73f88c1699cdccf2fc6e9e4a286e7f4c12f53825",
+        "after_sha256": "2da7963862b6067ad5f754be73f88c1699cdccf2fc6e9e4a286e7f4c12f53825",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/generation_spatial.cpp",
+        "before_sha256": "45bc36f5ba0155b8f98795602c5a836405bbfb1bc49972ca1f5233eaaa6ef20b",
+        "after_sha256": "45bc36f5ba0155b8f98795602c5a836405bbfb1bc49972ca1f5233eaaa6ef20b",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/generation_grammar.cpp",
+        "before_sha256": "7da42a879fdadc865299c3e6c61c20f117fb714550b026f07b828e001073aaec",
+        "after_sha256": "7da42a879fdadc865299c3e6c61c20f117fb714550b026f07b828e001073aaec",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/generation_planes.cpp",
+        "before_sha256": "d2394220a451ea5086b832142ffce680c3d1383a4eac90f45891973ba2b40c98",
+        "after_sha256": "d2394220a451ea5086b832142ffce680c3d1383a4eac90f45891973ba2b40c98",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/render_snapshot.cpp",
+        "before_sha256": "a3f470827ffedeb0c993f7046538ccdf57ea3e1bafbbe2196976fcc7a3e52d76",
+        "after_sha256": "a3f470827ffedeb0c993f7046538ccdf57ea3e1bafbbe2196976fcc7a3e52d76",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/settled_world_discovery.cpp",
+        "before_sha256": "49c7ed1e433e85e26a24d609b85de2d12c29fa2ad5a519e26c7899a3c19ad10b",
+        "after_sha256": "49c7ed1e433e85e26a24d609b85de2d12c29fa2ad5a519e26c7899a3c19ad10b",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/object_shard.cpp",
+        "before_sha256": "21f8a8016d7102506af73d0081bdc01e6f9db602d49e25461fd863424f16766a",
+        "after_sha256": "21f8a8016d7102506af73d0081bdc01e6f9db602d49e25461fd863424f16766a",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/object_shard_coordinator.cpp",
+        "before_sha256": "e3045aacc53eccabeedf14cfa6a93caf698cb32219130bea070976834fdbbe93",
+        "after_sha256": "e3045aacc53eccabeedf14cfa6a93caf698cb32219130bea070976834fdbbe93",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/material_rules.cpp",
+        "before_sha256": "15842034ff1a050a0aca0b90b9ff5ca284b9e6d7d05ce81aabf3d3d4b09c00b9",
+        "after_sha256": "15842034ff1a050a0aca0b90b9ff5ca284b9e6d7d05ce81aabf3d3d4b09c00b9",
+        "identical": true
+      },
+      {
+        "scope": "extension",
+        "translation_unit": "native/src/scheduler_geometry.cpp",
+        "before_sha256": "4456bd6f200bb052db82441457e1d4466e5f94b353717a03bd2eed8e58a98715",
+        "after_sha256": "4456bd6f200bb052db82441457e1d4466e5f94b353717a03bd2eed8e58a98715",
+        "identical": true
+      }
+    ],
+    "all_identical": true
+  },
+  "seconds": 8.643,
+  "gdscript_equivalence": "Both GDScript files retain identical complete byte prefixes and all tokens; only terminal empty lines removed."
+}

@@ -1,0 +1,796 @@
+{
+  "complete_window_comparisons": [
+    {
+      "all_equal_recipe_content_window": true,
+      "checks": [
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-4096x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-4096x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w2/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w2/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "wake-observer/botanical-rested-cut-recovery-2048x1024"
+        }
+      ],
+      "jointly_complete_windows": 37,
+      "left_source": "a7927aad8b0906006a44f928c56a4657d7662f69",
+      "right_source": "edb56fd871d10da4a0917e08d587c856fd567101"
+    },
+    {
+      "all_equal_recipe_content_window": true,
+      "checks": [
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-4096x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-4096x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w2/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w2/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "wake-observer/botanical-rested-cut-recovery-2048x1024"
+        }
+      ],
+      "jointly_complete_windows": 37,
+      "left_source": "a7927aad8b0906006a44f928c56a4657d7662f69",
+      "right_source": "e098bbf679189432328120f0b064029af3fe7bc0"
+    },
+    {
+      "all_equal_recipe_content_window": true,
+      "checks": [
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w1/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/candidate/w4/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w1/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/grove-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/isolated-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "comparisons/predecessor/w4/wide-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-forest-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-4096x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-1024x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-1024x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-4096x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-512x512"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-monument-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w2/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w2/botanical-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w2/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-forest-2048x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-forest-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "scale/w4/botanical-fungal-8192x1024"
+        },
+        {
+          "equal_final_content": true,
+          "equal_planned_and_observed_ticks": true,
+          "equal_recipe": true,
+          "path": "wake-observer/botanical-rested-cut-recovery-2048x1024"
+        }
+      ],
+      "jointly_complete_windows": 38,
+      "left_source": "edb56fd871d10da4a0917e08d587c856fd567101",
+      "right_source": "e098bbf679189432328120f0b064029af3fe7bc0"
+    }
+  ],
+  "inputs": [
+    {
+      "artifact_bytes": 14153492,
+      "artifact_sha256": "937c88daab2cbaa9cdb2799a3c1157bc5fa13c32fbdac9fddcba21d95a3db34c",
+      "path": "run46806734938-a7927aad/analysis.json",
+      "sha256": "ff1d68c9a149455f729d0ced2a3203ea1b4dc934d3ea5510438f312636ce2f3b",
+      "source_commit": "a7927aad8b0906006a44f928c56a4657d7662f69"
+    },
+    {
+      "artifact_bytes": 14016680,
+      "artifact_sha256": "bbdbc31cccd107b00855350f4a698ad9af12545ba236fff11f6925a8a897f0b1",
+      "path": "run46809919736-edb56fd8/analysis.json",
+      "sha256": "b4763c075b391f60a88676d3c7d600bd5d9f943c27bc617da620a4646b7fc0cf",
+      "source_commit": "edb56fd871d10da4a0917e08d587c856fd567101"
+    },
+    {
+      "artifact_bytes": 14086594,
+      "artifact_sha256": "7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560",
+      "path": "run46812216516-e098bbf6/analysis.json",
+      "sha256": "5a7d135193a80076dc72a792db087e292b103abb6496f580e03f03d869e08f48",
+      "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0"
+    }
+  ],
+  "interpretation": {
+    "cross_run_timing_difference_attributed_to_code": false,
+    "incomplete_windows_omitted_from_campaign_status": false,
+    "note": "Separate hosted executions; uncontrolled host scheduling. Complete content comparison does not promote partial windows or qualify the failed full campaign.",
+    "registered_95_percent_gate_evaluated": false,
+    "timing_pooled": false
+  },
+  "runs": [
+    {
+      "complete_windows": 37,
+      "forest4096_w1_observed_ticks": 15221,
+      "forest8192_w1_observed_ticks": 5818,
+      "forest8192_w2_complete": false,
+      "forest8192_w4_active_p95_ms": 54.007824,
+      "forest8192_w4_active_tps": 38.929397473676666,
+      "forest8192_w4_complete": true,
+      "forest8192_w4_content_hash": "417c0de03731a2d1",
+      "forest8192_w4_final_rest_ticks": 11522,
+      "forest8192_w4_flora": 812661,
+      "forest8192_w4_rest_max_ms": 6.829887,
+      "forest8192_w4_rest_p95_ms": 0.024066,
+      "incomplete_windows": 5,
+      "required_w1_extent_family_complete": 16,
+      "required_w1_extent_family_total": 18,
+      "run_id": "46806734938",
+      "runtime_windows": 42,
+      "source_commit": "a7927aad8b0906006a44f928c56a4657d7662f69",
+      "status": "failed"
+    },
+    {
+      "complete_windows": 38,
+      "forest4096_w1_observed_ticks": 19020,
+      "forest8192_w1_observed_ticks": 6302,
+      "forest8192_w2_complete": true,
+      "forest8192_w4_active_p95_ms": 45.801797,
+      "forest8192_w4_active_tps": 46.81313172367657,
+      "forest8192_w4_complete": true,
+      "forest8192_w4_content_hash": "417c0de03731a2d1",
+      "forest8192_w4_final_rest_ticks": 11522,
+      "forest8192_w4_flora": 812661,
+      "forest8192_w4_rest_max_ms": 2.343661,
+      "forest8192_w4_rest_p95_ms": 0.01344,
+      "incomplete_windows": 4,
+      "required_w1_extent_family_complete": 16,
+      "required_w1_extent_family_total": 18,
+      "run_id": "46809919736",
+      "runtime_windows": 42,
+      "source_commit": "edb56fd871d10da4a0917e08d587c856fd567101",
+      "status": "failed"
+    },
+    {
+      "complete_windows": 38,
+      "forest4096_w1_observed_ticks": 21168,
+      "forest8192_w1_observed_ticks": 6730,
+      "forest8192_w2_complete": true,
+      "forest8192_w4_active_p95_ms": 44.342964,
+      "forest8192_w4_active_tps": 47.591154836223055,
+      "forest8192_w4_complete": true,
+      "forest8192_w4_content_hash": "417c0de03731a2d1",
+      "forest8192_w4_final_rest_ticks": 11522,
+      "forest8192_w4_flora": 812661,
+      "forest8192_w4_rest_max_ms": 3.095618,
+      "forest8192_w4_rest_p95_ms": 0.013621,
+      "incomplete_windows": 4,
+      "required_w1_extent_family_complete": 16,
+      "required_w1_extent_family_total": 18,
+      "run_id": "46812216516",
+      "runtime_windows": 42,
+      "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0",
+      "status": "failed"
+    }
+  ],
+  "schema": "megaflora002.cross-source-costs.v1"
+}

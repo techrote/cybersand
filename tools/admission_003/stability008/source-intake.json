@@ -1,0 +1,97 @@
+{
+  "schema": "cybersand008.source-intake.v1",
+  "observed_utc": "2026-12-11T16:47:00Z",
+  "selected_base": "fbe7076f729cc8ab3582ae4a2c520adc106e2c36",
+  "assigned_branch": "integration/cumulative-stability-and-merge-closure-008",
+  "disposition": "Draft / HOLD",
+  "merge_authorized": false,
+  "live_refs": [
+    {
+      "branch": "main",
+      "commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+      "parents": [
+        "7b991938a2b66e3d82e062873eac654eada02282",
+        "cedeb5d48e85c7229dc8f92401d1cbfca4454e3d"
+      ],
+      "subject": "Merge pull request #920 from techrote/claude/pressureflow-performance-renaissance-001"
+    },
+    {
+      "branch": "integration/cumulative-foundation-performance-closure-002",
+      "commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+      "parents": [
+        "927cc44c46c9cfacd5017806d0f2bb51ea079a15"
+      ],
+      "subject": "Publish qualified cumulative application provenance after original 927 fresh and selected qualification"
+    },
+    {
+      "branch": "integration/admission-003-performance-purge-007",
+      "commit": "fbe7076f729cc8ab3582ae4a2c520adc106e2c36",
+      "tree": "b371c079171c5f3ae8a608234a4f4dea31d0d79e",
+      "parents": [
+        "9cfa524a892beccd700ff1d11cc8915c3169ecdf"
+      ],
+      "subject": "007 checkpoint017: close Windows comparison delivery with exact receipts"
+    },
+    {
+      "branch": "integration/admission-003-windows-delivery-recovery-007",
+      "commit": "e4c86e475757b78f9f54aea0281bfb5290759b2c",
+      "tree": "4e3a05208dc3a40a4beaf1a0f509e7f765cc1dc7",
+      "parents": [
+        "483261d29f9e42524279567962a50fc8ce65e49d"
+      ],
+      "subject": "ADMISSION-003 WINDOWS-DELIVERY-RECOVERY-001: deliver three launch-qualified portable products and seal independent evidence"
+    },
+    {
+      "branch": "integration/admission-003-performance-purge-007-water-pause-candidate",
+      "commit": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+      "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+      "parents": [
+        "5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db"
+      ],
+      "subject": "test: retain actual Water pause and reference-body operands"
+    },
+    {
+      "branch": "integration/admission-003-performance-purge-007-waterlab-successor-portable",
+      "commit": "c1ebf8764f975cb622f008986d7760db88b433d3",
+      "tree": "27d331c59e323784da9317073bcf5540ba617844",
+      "parents": [
+        "75eaef1d1677129c56ad95baca8cefa254e444b1"
+      ],
+      "subject": "docs: close successor portable delivery with validated external Water Feel launcher"
+    }
+  ],
+  "owner_archives": [
+    {
+      "name": "20261211-162541-candidate-source-default-w6(1).zip",
+      "bytes": 1130631,
+      "sha256": "fa0b645159065aa6892605f090440cd59bfe90ec956037f0e976c468b8ea43a7",
+      "members": 30,
+      "crc_ok": true
+    },
+    {
+      "name": "water-diagnostic-20261211-161907-629-candidate-w6(1).zip",
+      "bytes": 455419,
+      "sha256": "eec934a8de2969e25ac350b2187a5bfb77e12723d90b503f8037d4aa80ff3657",
+      "members": 9,
+      "crc_ok": true
+    }
+  ],
+  "native_runtime": {
+    "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+    "source_diff_to_selected_base": []
+  },
+  "physical_application": {
+    "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "source_diff_to_selected_base": []
+  },
+  "selection_reason": "Latest cumulative purge checkpoint retains the exact evaluated application and native source. Delivery-only branches are recovered selectively, not merged wholesale.",
+  "execution_team": [
+    "parent integration/review",
+    "native_stability",
+    "benchmark_delivery",
+    "integration_qa"
+  ]
+}

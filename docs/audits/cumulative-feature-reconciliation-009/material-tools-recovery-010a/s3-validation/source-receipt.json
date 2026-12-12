@@ -1,0 +1,37 @@
+{
+  "source_commit": "b561ab15724d260becf46cb91cc21abf8a8040a7",
+  "native_source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+  "case": "source",
+  "pass": false,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/material_catalogue/compatibility.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 15.02043865700034,
+      "log_sha256": "ecbecdcdbac70787da1601b2bda31b1ea9b9d9a7aa0f4297b2f5ba1b2b58c61c"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_native_warning_source_010a",
+        "test_botanical_optimizations.OptimizationCustody.test_development_baseline_retains_all_82_transitions_and_prior_scopes",
+        "test_botanical_optimizations.OptimizationCustody.test_development_baseline_has_exact_four_path_scope_and_cannot_reopen_m5",
+        "test_botanical_optimizations.OptimizationCustody.test_development_baseline_refuses_forged_hashes_record_and_later_drift",
+        "test_botanical_optimizations.OptimizationCustody.test_development_baseline_refuses_identical_bytes_from_unrelated_history"
+      ],
+      "returncode": 125,
+      "timed_out": false,
+      "elapsed_seconds": 1.6114089650000096,
+      "log_sha256": "a37221709d7cb4c2448952651463ab4a7b9f53dd18d1de903ddbb25bc93b05ed"
+    }
+  ],
+  "scope": "Original test predicates and compiler settings remain unchanged. This targeted run does not replace the complete hosted documentation gate."
+}

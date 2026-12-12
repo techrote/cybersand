@@ -1,0 +1,220 @@
+{
+  "schema": "workbench-api-publication-map-v1",
+  "method": "Exact trees published with authenticated GitHub Git-data API; commit metadata differs. Recovered from published commit messages after execution environment reset.",
+  "through": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+  "mappings": [
+    {
+      "local_commit": "fb4c7e5bd7c029e66dc6fabc899081a4c04c4e3f",
+      "published_commit": "1e9d7f89ad38174ae9ac5db85e6ca43bdf824163",
+      "tree": "f8953f4c147f1c1dd1c130dc60005dbca14a0ac8",
+      "subject": "Retry bounded transient Windows authored-file atomic replacement refusals"
+    },
+    {
+      "local_commit": "fdb11d2ded51c66a118136df98a606cc89bf9cc8",
+      "published_commit": "8d4ce9b0ff1f206b7774fc490a4ce2b3e4674def",
+      "tree": "d992c9f9c8e418c940efd773bf292074cbd9c9b4",
+      "subject": "Qualify complete Workbench populations from source and installed Windows packages"
+    },
+    {
+      "local_commit": "5e17b1c990d883e2629daaca51cc00c71acc3ac5",
+      "published_commit": "b5d823707b3e4c93a9bb003d155bbf42aa93b9ff",
+      "tree": "602bea9b8b9496e1a52f7b809ea17b7ad2682223",
+      "subject": "fix(workbench): refresh navigation menu from shared command state"
+    },
+    {
+      "local_commit": "606ef92934a73b8a852a594355ab906bee3eb061",
+      "published_commit": "b66f762c08fb96a7e7200cdc5ca58317250d2d11",
+      "tree": "247be357d6e00498da3303a76924e8968f996530",
+      "subject": "docs(workbench): authenticate persistence and ergonomics qualification"
+    },
+    {
+      "local_commit": "d1922243dc6f5cf0504073ad7298facdda1687d9",
+      "published_commit": "07afeb621c235de5eed361c4e05079c1ed14be83",
+      "tree": "b44f3be940df1ab381fb93291748dce8bfe96f94",
+      "subject": "Synchronize creative source-drift qualification with session retirement"
+    },
+    {
+      "local_commit": "7691813454b9fb9133b4e5d5c37aa1ce5ddfaefa",
+      "published_commit": "bb26236f7eb76946d60c3ee5b1286a054cf98eb8",
+      "tree": "ec8e8f7cdf4c0ffae735643546c70c52c0a35945",
+      "subject": "Assemble source-bound cumulative Workbench evaluator and qualify external-cwd launch"
+    },
+    {
+      "local_commit": "c4d5111574950a898700e281a4b042340d68b3d9",
+      "published_commit": "e369e49e7e31821670869d0afed6f0ade9789711",
+      "tree": "b39ed320f4b4d06af00f38c315bfe69f7bef04b1",
+      "subject": "Record creative extraction failure and focused source-retirement qualification"
+    },
+    {
+      "local_commit": "4b445ac8662a2b88023f77f6ad10cc2d8479933a",
+      "published_commit": "365f543f5ca58d93bb2a003281acae9caa9bcc55",
+      "tree": "d4e6d9c052cc658c87d2bdb9d77ecb386b482184",
+      "subject": "docs(netgraph): retain original numerical failures and model successor evidence"
+    },
+    {
+      "local_commit": "bd2b3184e28d98b968ec333c3ff7df64e4e7ceec",
+      "published_commit": "e25bb8e5ca32ac185aa167e1fde106026aeadd7c",
+      "tree": "0ba14c2b41ea803a6b6b6379cb80e07a347a2ba7",
+      "subject": "Exercise cumulative package assembly through the independent runtime reader"
+    },
+    {
+      "local_commit": "003c946ee4a9599a3dae275d8475f34271ca5de7",
+      "published_commit": "8312419414c1e2548f745ae37a788c2dd00f8d3e",
+      "tree": "5a0f0a060de445237a8e563611ee767a7eb18b9e",
+      "subject": "Keep synthetic assembly fixture cleanup portable on Windows"
+    },
+    {
+      "local_commit": "541624f884c5e8dd27503de02870893d49eabed8",
+      "published_commit": "a931a2edc80efd73270d707ecd0aaf84559a46a3",
+      "tree": "cc351e5e568af9f8a7e571235548b7905bbfc564",
+      "subject": "Clarify exact save and offline recovery routes in the Workbench owner guide"
+    },
+    {
+      "local_commit": "092913d6a4778010c6eb164af434e9733859669b",
+      "published_commit": "b60d7a062634f533635346e14935ed37409b1a4e",
+      "tree": "968c417981f66e2429f80267abeff4053aeb4723",
+      "subject": "Bind original persistence matrices and caller results in evaluator proof validation"
+    },
+    {
+      "local_commit": "5714e94a598148531db5b579015c296faf971475",
+      "published_commit": "3218c8cc8cf11599b8c7145fcb3ce3738725c421",
+      "tree": "2799e8dae832db04d227b984f64bce36db4fd1a1",
+      "subject": "fix(workbench): replay complete qualification and retire timed-out process trees"
+    },
+    {
+      "local_commit": "4328a6bb73cd0b78dd783fdb70803d357a1ca2bc",
+      "published_commit": "ad8cb5314377ee24d2ff2ce0116aa99b9f5e063a",
+      "tree": "6e82756ea19f2465ee24dbcbeca240afaefa3cf5",
+      "subject": "docs(workbench): inspect native performance admission interfaces without adoption"
+    },
+    {
+      "local_commit": "277e43a3cd09479aaf531e2f2a167567efa91f40",
+      "published_commit": "bcc9caa72aa1a6c2637e5247c4140a3fc09640e6",
+      "tree": "a19f4dd2920a79ce59f18ed767848ee4e7c53ef9",
+      "subject": "Record initial Workbench delivery handover and bounded Web compatibility seams"
+    },
+    {
+      "local_commit": "cf6692fa7c21a476b839a268cd8e90c233d65c15",
+      "published_commit": "c0d95337dfc1e541416b6aabb648be334d131de8",
+      "tree": "ac4f68fef6f0481953cc3a33faa495c8f411fd91",
+      "subject": "test(workbench): verify owned Windows child retirement independently"
+    },
+    {
+      "local_commit": "e56dd496e74f5f5e28bcc01599cacf64c6cfe702",
+      "published_commit": "70f79c9254b4cc01593dc7dfcd0b743d9a107bdd",
+      "tree": "f8d52b7dbdf15bf40b8fab07c52a10d54cc098d1",
+      "subject": "Prepare exact-source Workbench qualification and independent portable delivery"
+    },
+    {
+      "local_commit": "46caef0abd7cc35a5e183d7a9afff72a1595ee24",
+      "published_commit": "e6906ce032bd6811b49027d7cfa0c9e167c260fd",
+      "tree": "b118d54a7ffd06903ebd940f5e0de03b66eadba3",
+      "subject": "Explain the optional engineering component in the ordinary Workbench evaluator"
+    },
+    {
+      "local_commit": "bca7f98bb1bbbfd64426b66c80bcc6a5ea13d94d",
+      "published_commit": "33f11a7d91ee20b3c01b48d7887138da4dceb5b6",
+      "tree": "20f35835768ce7fefd22659efce0d6da8b48da64",
+      "subject": "test(workbench): retain actual command palette framebuffers"
+    },
+    {
+      "local_commit": "e1656f8dc9b9fa3fa0e1fc1f21a66299a2524e35",
+      "published_commit": "f71163f2bc88f0ecdf6f82010048ceda9eb57688",
+      "tree": "35b604def8bc1bf4c5e6276c4d2660ff04e22162",
+      "subject": "Reuse verified package inputs and start independent Windows execution promptly"
+    },
+    {
+      "local_commit": "b381e7947aa5c9b789d4124ad65736ea41794f37",
+      "published_commit": "2e0ee22d6596409e1e3ab3a8f5a8ed5d7604042f",
+      "tree": "7a575d07341c654835bddf7e0f6494ccf283998a",
+      "subject": "Canonicalize the Windows launcher harness path before exact comparison"
+    },
+    {
+      "local_commit": "01c4a7e1d5885b26206ab0481c61a12c1ac43284",
+      "published_commit": "3f32af2215d275d7f2eaf871eefe35f6f0540d43",
+      "tree": "e581ac16b94c2a017adc6db8fd71c35ea74a0def",
+      "subject": "Provide documented companion inputs and preserve actual package producer attempts"
+    },
+    {
+      "local_commit": "2e01ff64bb3b94bf8b8765fa81c676a08cc0dccb",
+      "published_commit": "f85bca9d21a7a640ce0067d3aca517d9d3acea00",
+      "tree": "8d757278038e2e296dc2a3b91cb5dfc8fe97d514",
+      "subject": "Report native context completion before returning its response owner"
+    },
+    {
+      "local_commit": "f2b6b067aad4bfb09b97d53d2bc6821f631f3cfd",
+      "published_commit": "44bf7af1eb4cccbe1db8197cb6fde6b0cb4052f5",
+      "tree": "7b2f58a9017a8ffa97e043cab483f0fbcc61484e",
+      "subject": "Recover published source custody and record adjacent application seams"
+    },
+    {
+      "local_commit": "f76f9ce689ecbc83747e2dd8a0bcdf863dc10e9c",
+      "published_commit": "34f569b3780b2f17a5300f9a8967c6388b8d04fc",
+      "tree": "342eb32ef716b8653e7ec53b58d1d638106e1b4b",
+      "subject": "Resolve the portable root guide link against its shipped document path"
+    },
+    {
+      "local_commit": "a845b5cf0a2f9965cb0463905c3989a664a1da6b",
+      "published_commit": "452646055487c0e9fe0433917bdaf40d4ce2a294",
+      "tree": "c999fbef15a99ef061c4197c9b38bf3f166a3d02",
+      "subject": "test(workbench): retain bounded actor refusal diagnostics"
+    },
+    {
+      "local_commit": "5e3c5fa6dd2cdc9a57b58a568ed3dcaf8ffaf783",
+      "published_commit": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+      "tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+      "subject": "docs(netgraph): authenticate isolated hosted Linux and Windows model evidence"
+    },
+    {
+      "local_commit": "fe1a8342db058e95699e762346359f9cd9080152",
+      "published_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+      "subject": "Correct retirement witness observation and owned cleanup without changing production repair"
+    }
+  ],
+  "direct_remote_checkpoints": [
+    {
+      "published_commit": "288613bf13d8b854b260cbfd55df9c776fd61be5",
+      "tree": "91a45dd58d20cd0de55194e03a970d5584078e8f",
+      "subject": "Materialize retained Windows payloads through normal verified LFS checkout",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "0d07629820ce08e04d1023f3bee595ccc7001f97",
+      "tree": "6b78182ab131f7c4f50dee561d576a0d79cca0c4",
+      "subject": "Retain complete Windows Micro and Laboratory successor measurements",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "4a79f21e3b24da5fd5af49f4caa135e9894b26e0",
+      "tree": "fc138c552bf580dc585a3e13f1806846c268d7c0",
+      "subject": "Preserve independently replayed creative delivery and original packaging failure",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "d2c74eb859af3dcfd9aa6c53f71ce5e5a878acb5",
+      "tree": "0bcfdf393bab57a7fa94f01adc1e6efb36985fd3",
+      "subject": "Bind the additive retirement witness to source and installed package identity",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "f893fb90afc4235eb9f62a8b8b9d51eac8e62075",
+      "tree": "1af4c83e6a84983a99a3f64890c0149f67a2d9c5",
+      "subject": "Retire stale coupling responses without reusing a native observation",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "5b8ae2846d19ee6c3776ce9bbcae15d215679821",
+      "tree": "3486cd529d1fb4825d7f02095014730c5b1dfe60",
+      "subject": "Qualify the additive owner repair and retain an actual source-bound gallery",
+      "local_tree_equivalence_claimed": false
+    },
+    {
+      "published_commit": "368a9243a9e6ce69c9c51f2ea42b30a20968c4fc",
+      "tree": "2a372a9a9b4158b177fca0349c5b7dec8c51ac7e",
+      "subject": "Document response ownership, recovered qualification and convergence seams",
+      "local_tree_equivalence_claimed": false
+    }
+  ],
+  "remote_checkpoint_scope": "Q4 was assembled through authenticated Git data while the executor was unavailable. Each selected blob and parent was reviewed. These commits have no invented local-tree mapping. The reconstructed LFS helper has a distinct hash and fresh Linux/Windows real-Git tests."
+}

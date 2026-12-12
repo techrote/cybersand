@@ -1,0 +1,346 @@
+{
+  "schema": "cybersand009.evidence-sha256-manifest.v1",
+  "base": "/dev/shm/cybersand009/evidence/creative-strata",
+  "files": [
+    {
+      "path": "authoring-display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/authoring-author.json",
+      "bytes": 14698,
+      "sha256": "cc697756aed1c5c4598253dc3344dc8e7c07fdb4a7c39422ca7edd8534984915"
+    },
+    {
+      "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-after.png",
+      "bytes": 79277,
+      "sha256": "b5c104682a816e93235aa53019326b56a6cfbac4634edc02bfca7273c9efad03"
+    },
+    {
+      "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-before.png",
+      "bytes": 77581,
+      "sha256": "4e9b9a31a14d6213146fa5e49910244799ae6e80c9d29098dc3639d13966fde9"
+    },
+    {
+      "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-after.png",
+      "bytes": 80637,
+      "sha256": "3bca77736f07113a24cef278e3a11920c5d603aa151d1ef5a19174df2260917e"
+    },
+    {
+      "path": "authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-before.png",
+      "bytes": 74937,
+      "sha256": "2c71ba142b4d668708d06eeba01b1f1d36704263c14baa698dea0496c3989d68"
+    },
+    {
+      "path": "authoring-native-burst-author/authoring-native-burst-author.log",
+      "bytes": 12793,
+      "sha256": "c2f866961cd3518da4f6595fa17e0d85e2f416723a1c4e008c7ba68c48e9b474"
+    },
+    {
+      "path": "authoring-scalar-author/authoring-scalar-author-artifacts/authoring-author.json",
+      "bytes": 14671,
+      "sha256": "9c6260293736980d20c018824b9855ba769d4595e7e7849ed2a9263644b9948c"
+    },
+    {
+      "path": "authoring-scalar-author/authoring-scalar-author-artifacts/legacy-eraser-after.png",
+      "bytes": 78320,
+      "sha256": "04849a8b227a38be7e970175155a3c4cceed70974f9b043f81f685dfafb0e497"
+    },
+    {
+      "path": "authoring-scalar-author/authoring-scalar-author-artifacts/legacy-eraser-before.png",
+      "bytes": 77555,
+      "sha256": "ad979a9e124b9bdf001fc33949d960807725059ddaa7ce3e71f37c162616953b"
+    },
+    {
+      "path": "authoring-scalar-author/authoring-scalar-author-artifacts/legacy-workbench-after.png",
+      "bytes": 80722,
+      "sha256": "a619d1a58201eed5189bfb060f2397acb0dbc9970ecd1a370fe623ec042750d3"
+    },
+    {
+      "path": "authoring-scalar-author/authoring-scalar-author-artifacts/legacy-workbench-before.png",
+      "bytes": 74925,
+      "sha256": "2ad2f0e5d970d9b89a5c73dc6ec5ee315da3266721cdff39c6481c8ef1db395e"
+    },
+    {
+      "path": "authoring-scalar-author/authoring-scalar-author.log",
+      "bytes": 12766,
+      "sha256": "ed60799616288f0e2fc82e46f9d3af3ec83ca916e5b51cda3ad9c3820d8f1822"
+    },
+    {
+      "path": "authoring-subset-receipt.json",
+      "bytes": 36440,
+      "sha256": "d0398f443a2ad4c66318a2f916545037655ddd448e62d5e54f8ad10971c1abd1"
+    },
+    {
+      "path": "native-retry-d973a95/authoring-display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-after.png",
+      "bytes": 78292,
+      "sha256": "91751d5be8f08dc1f65774e81bf45993937c9eb192a52da82ecf43a4e085b961"
+    },
+    {
+      "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-before.png",
+      "bytes": 77297,
+      "sha256": "6115bcd27b4144d762c36d8b85fdd197c0009616bc549aa9815e01992240cf0d"
+    },
+    {
+      "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-after.png",
+      "bytes": 80781,
+      "sha256": "0353d96e948b0d66dd1a9b6368aa4de8470670a6941e80d831f917d2646c4d6a"
+    },
+    {
+      "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-before.png",
+      "bytes": 75241,
+      "sha256": "2b1d505d571a8d7515cf7dbc6eb91de2d45e0dcc8e71baecca8a1f9f70441ff6"
+    },
+    {
+      "path": "native-retry-d973a95/authoring-native-burst-author/authoring-native-burst-author.log",
+      "bytes": 771,
+      "sha256": "59261ed7cc50b64aa224ff842dc2efb27e2d7c6a6a1e87c75e5e96858e34702a"
+    },
+    {
+      "path": "native-retry-d973a95/authoring-subset-receipt.json",
+      "bytes": 27297,
+      "sha256": "1c545276827bcdce8cb1952ce8b4f06ac215a645ae1135aaede9bd58b740b9bb"
+    },
+    {
+      "path": "native-retry-d973a95/source-custody.json",
+      "bytes": 236936,
+      "sha256": "6d019d7b52ee71bd4964c77804a3242d4b25a9668551050776c0f6cd54e926a6"
+    },
+    {
+      "path": "native-retry-driver.log",
+      "bytes": 1736,
+      "sha256": "39b527b44715a3641ff991376db7554d5980f87e04ed593841c740cee0c691b5"
+    },
+    {
+      "path": "post-run-resource-observation.json",
+      "bytes": 1720,
+      "sha256": "fdfe11ca0bd3c26390efdbb443ecdf43267e6114f15dc5310a6a0431b192060f"
+    },
+    {
+      "path": "refusal-observer/authoring-author.json",
+      "bytes": 14671,
+      "sha256": "fa887bd683cde5aae1218a346958dc6c232f549077a696e56b2c928baf7bc205"
+    },
+    {
+      "path": "refusal-observer/data/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 13597,
+      "sha256": "cc39d88ed64d2bd4be5d1bef3bb304c840d0d35e49de04d8f199923573696d80"
+    },
+    {
+      "path": "refusal-observer/display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "refusal-observer/legacy-eraser-after.png",
+      "bytes": 78454,
+      "sha256": "604152ab18b5b29af21f508449e2adcc75c2f951d7d421bbc8254451c7b40870"
+    },
+    {
+      "path": "refusal-observer/legacy-eraser-before.png",
+      "bytes": 76737,
+      "sha256": "d687276eac1f5b73871019cfe25624104fa86b4938e6af4cc786f94bc81480aa"
+    },
+    {
+      "path": "refusal-observer/legacy-workbench-after.png",
+      "bytes": 80886,
+      "sha256": "509c190f0702ba858c75525814c69afe162a2711307c062a36afaedbbe8e018e"
+    },
+    {
+      "path": "refusal-observer/legacy-workbench-before.png",
+      "bytes": 74917,
+      "sha256": "4f7019108520e7378a19edbdf0bf1227722581a9f739005072c96203be655320"
+    },
+    {
+      "path": "refusal-observer/run.log",
+      "bytes": 13715,
+      "sha256": "0bc562ea98820bf0b45687c65b7135ff709f9382cb49a43fdb2e4457746e9a3a"
+    },
+    {
+      "path": "retry-d973a95/authoring-display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-after.png",
+      "bytes": 77998,
+      "sha256": "5f795489be9cdef5157ae9375a21e11723330c9a30cf0e3caa41af1244a60696"
+    },
+    {
+      "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-eraser-before.png",
+      "bytes": 77722,
+      "sha256": "28e863548c712d3be0940ab48f4e4ddcebd6fc4f0ad07b353daeae44147d96a7"
+    },
+    {
+      "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-after.png",
+      "bytes": 80095,
+      "sha256": "d1cf011f31a1178898801d88c129ec02c6bbb15546cef1fe18f3981fd68b3038"
+    },
+    {
+      "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/legacy-workbench-before.png",
+      "bytes": 74831,
+      "sha256": "d7e7301f35e570aa54e9b90525b30e0a833a39bfa48d1e5b039b2661a4a9803e"
+    },
+    {
+      "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/strata-16384-after.png",
+      "bytes": 138863,
+      "sha256": "ab13f39529f79e5259b50ab164b803b09547ee796debf9e0c4e3f89b78b01a53"
+    },
+    {
+      "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author-artifacts/strata-16384-before.png",
+      "bytes": 77748,
+      "sha256": "06fa49b949077747a2bf48d2ef12c41967c54c7220220302c6284cbaa00eb9d6"
+    },
+    {
+      "path": "retry-d973a95/authoring-native-burst-author/authoring-native-burst-author.log",
+      "bytes": 771,
+      "sha256": "59261ed7cc50b64aa224ff842dc2efb27e2d7c6a6a1e87c75e5e96858e34702a"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/authoring-author.json",
+      "bytes": 41635,
+      "sha256": "29e9a40595524b878de53f45bd3c69e647968dd9dfb64de7c09e8f6137f94b39"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/legacy-eraser-after.png",
+      "bytes": 78116,
+      "sha256": "b42d70964300b01f47dc13b3d36d1345fd6f72a2312cfd7d79839da23550cc24"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/legacy-eraser-before.png",
+      "bytes": 76391,
+      "sha256": "509161a26256cfab1af38e159e6eccf60025d12a46ee918a012d0e80df2fc8db"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/legacy-workbench-after.png",
+      "bytes": 81438,
+      "sha256": "53b51debe87e3fe024a23b2a2bef6a914f23b218e08e8b0ac6a00cec9a17bff4"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/legacy-workbench-before.png",
+      "bytes": 73671,
+      "sha256": "52e713c6f049b280c201ecb93b154a3e144a153618ba68096852c2fe46b0394a"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/post-water-lab-taper-after.png",
+      "bytes": 135915,
+      "sha256": "301baf8a02a663be56a203a294ab055c984c48a365b3cd7f3768ca104c744fec"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/post-water-lab-taper-before.png",
+      "bytes": 135750,
+      "sha256": "6f44b777261c93a8549a0b6c552a2b4f5f7025172330a81f3553245d3a452d9d"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/strata-16384-after.png",
+      "bytes": 136860,
+      "sha256": "306aa8ff91f7af632b0303588d3861425dd77a8a1c87d20be2aba48a763f1c11"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/strata-16384-before.png",
+      "bytes": 75631,
+      "sha256": "35c3ecedf163228f51a995345dc1553b40d2bd3823ddaa9d885d70956b8e7247"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/strata-taper-after.png",
+      "bytes": 135683,
+      "sha256": "f04f0a843b67d6ff4782dcda52e956e8d2137423192e2c7ce73c9b6ddde80a8c"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author-artifacts/strata-taper-before.png",
+      "bytes": 135485,
+      "sha256": "51bfd60790c1938958f325dda281f208155e87e1430024b0454a3798f896c334"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-author/authoring-scalar-author.log",
+      "bytes": 32806,
+      "sha256": "3b21d8854b67161acb20dac63921f1ba57d36ff706c5ae074b0755b27cacef4e"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-reopen/authoring-scalar-reopen-artifacts/authoring-reopen.json",
+      "bytes": 21555,
+      "sha256": "9024064f5738959d55f540f788adba979f0e8734fc378858e14590e91291da57"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-reopen/authoring-scalar-reopen-artifacts/reopened-taper-after.png",
+      "bytes": 135452,
+      "sha256": "24cddbc43965afc36fa0d249c584f995d6350a58154379f0c76846a19164bc4f"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-reopen/authoring-scalar-reopen-artifacts/reopened-taper-before.png",
+      "bytes": 133962,
+      "sha256": "55b07df123cd5e792ea46353a4b6dcf26e59c7a66154c4d4570337dda073ad2d"
+    },
+    {
+      "path": "retry-d973a95/authoring-scalar-reopen/authoring-scalar-reopen.log",
+      "bytes": 16925,
+      "sha256": "e4b21d0aa100792ef5c24ca89581a33c9ef74e61743d8cec67ee06b0a54aaee6"
+    },
+    {
+      "path": "retry-d973a95/authoring-subset-receipt.json",
+      "bytes": 74723,
+      "sha256": "90eb272d3c0e3e3db3cdd4d317ab1d1ef5e1fd3ff4a2d72f67325f2382959cde"
+    },
+    {
+      "path": "retry-d973a95/source-custody.json",
+      "bytes": 236936,
+      "sha256": "6d019d7b52ee71bd4964c77804a3242d4b25a9668551050776c0f6cd54e926a6"
+    },
+    {
+      "path": "run_authoring_retry.py",
+      "bytes": 8068,
+      "sha256": "cd2e79de42dc27fa779f8c217198ec1e6df4786c1f727fc934d09cd6c57536ce"
+    },
+    {
+      "path": "run_authoring_subset.py",
+      "bytes": 7971,
+      "sha256": "a29af53f1e523277f515290179c60ebb61f4768ac130a854166cfb1e1b001a08"
+    },
+    {
+      "path": "run_native_retry.py",
+      "bytes": 8094,
+      "sha256": "6c438571b238010a46fc11eab866c78c3a3edc8d1beba19a5457cb6197060d53"
+    },
+    {
+      "path": "run_strata_subset.py",
+      "bytes": 6574,
+      "sha256": "69c63df5ec38235f0a3c31de078303b3b590dec1aa20f4705c9466c8fbccaa03"
+    },
+    {
+      "path": "source-custody.json",
+      "bytes": 236412,
+      "sha256": "02cef429b77c9731c970bfe0813df14e99681e291bce95688c6cf32e95011d20"
+    },
+    {
+      "path": "strata-controls-d973a95/source-custody.json",
+      "bytes": 236936,
+      "sha256": "6d019d7b52ee71bd4964c77804a3242d4b25a9668551050776c0f6cd54e926a6"
+    },
+    {
+      "path": "strata-controls-d973a95/strata-display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "strata-controls-d973a95/strata-scalar-interaction/strata-scalar-interaction-artifacts/scenes-controls.png",
+      "bytes": 74051,
+      "sha256": "4fb7edc3617c57b000f3041044949477053b59459134d98c7bc4132b01e78ada"
+    },
+    {
+      "path": "strata-controls-d973a95/strata-scalar-interaction/strata-scalar-interaction.log",
+      "bytes": 568,
+      "sha256": "1e87083aab030dfbb77c2515ae6e9857db5db371399a183d47900829c0186131"
+    },
+    {
+      "path": "strata-controls-d973a95/strata-subset-receipt.json",
+      "bytes": 22144,
+      "sha256": "333722a310fd99a67b79607d386395b51bbec02d10461a823b2942de6bd98e5f"
+    }
+  ]
+}

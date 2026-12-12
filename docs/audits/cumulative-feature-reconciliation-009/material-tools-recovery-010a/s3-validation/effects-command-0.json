@@ -1,0 +1,6 @@
+{
+  "raw_log_bytes": 1054,
+  "raw_log_sha256": "ab5d9d655063f4f53a10c57a2a2007d6b6bb643c6b01067d3f59824c854b0f30",
+  "encoding": "UTF-8",
+  "content": "test_combustible_state_is_a_real_burn_counter (test_reaction_effects.NativeReactionEffectsTests.test_combustible_state_is_a_real_burn_counter) ... ok\ntest_declared_first_state_endpoint_is_applied_from_reverse_source (test_reaction_effects.NativeReactionEffectsTests.test_declared_first_state_endpoint_is_applied_from_reverse_source) ... ok\ntest_keep_existing_retains_native_state_temperature_and_partial_quantity (test_reaction_effects.NativeReactionEffectsTests.test_keep_existing_retains_native_state_temperature_and_partial_quantity) ... ok\ntest_selected_same_value_effect_uses_bounded_sleep_wake_without_fake_motion (test_reaction_effects.NativeReactionEffectsTests.test_selected_same_value_effect_uses_bounded_sleep_wake_without_fake_motion) ... ok\ntest_set_state_reaches_native_charge_consumer_and_survives_persistence (test_reaction_effects.NativeReactionEffectsTests.test_set_state_reaches_native_charge_consumer_and_survives_persistence) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 458.818s\n\nOK\n"
+}

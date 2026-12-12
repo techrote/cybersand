@@ -31,6 +31,11 @@ CANONICAL_PROGRAM = zlib.decompress(base64.b64decode(
     'eNrtmL9v00AUx2/OzFAkdEohQW6jVDiOU/+4S6+oEFoaknTOwHQzcyYvzJ0tFiR2zx6tm++PIHPn7jzHThWjyI9ihJA4v8XWR9/zu2/ee7mEkIeLPcT+ax9n9bw9r+ditr2j/c+h8i0mTyq8oucQuV7Zyk5O5YnyxQKefGUTRrsx6B2e83wN50x6SS+awfNQvlQ+7To+YYvy/dTWrOUkL8jF7vqU043eCZ1QinSkjrJZff4Zsj/Mv+8LhGPri2b+t2/ArQHtSq/wxyp57qB+RQ+jK8KW4b0nPUIOnoEzvOTj+EKfEyZukPwQ/hXJ7yPiT7TLA+Vzlo4q+vmfqs/f9Hde1N+nsv7k1t8B4XLQeQ533jrIK44exi5hccnTUezqQI/byP7F9e7+73zrsf5dNqw/6L8E+g5yJ/IY8i/6b6CZcx6fkSFB9NGUsEmYnILmOPaVP9noaR8cEdCz/Ur/edCXTLkV/bzZfGrMRUOOrf8a5WwF9XX3U33BROSJc9CB+caejFbWbUC79x5htyW3hprr4ZcOeYOs/xbhE4S/Q/j7hvqGPML0l80+P6y/yBUyHxfNOOZvhPl//Yj5s299hGcIJ9NmXFS4VX6/tXqtHu2nIz2Mpuh8qs8fy+8Dkh/CowpPIXK+DJch7TtiPc4q/BvElkci6Wm2nxfnG5gJR1W+gticr1zlar4ePxVkVj9fsoXh/zmv7w/DDTe85Plc3pxv7Twk/E79u+/nAQ+K87kcKNthsf+v+4f+/2C44YYbbrjhhhtuuOGGG2644Yb/Av8BLU5WzA=='))
 
 
+# Independently frozen expanded rows only; legacy rows and neutral tail remain
+# reconstructed from the untouched original fixture above.
+CUMULATIVE_PROGRAM = (CANONICAL_PROGRAM[:132 * 32] + zlib.decompress(base64.b64decode(
+    'eJzVk79PwkAUx99AGJgdHEzDIIYIiO215N71rjiYMBmF2YHpZuZObv4FDt1M3LuZMJqb+SPwj+huGxp6rdVaSUTulpd88r73fT8OYHv49m7P1V0Wt1DhlLfIV7wsv61zWzC/wOdT4L4tzwgaHYLAZcqVCSIkx6dvN9/rP2j6zQviLlO+HAXOiq289rSGv1/wtabfoBMkPKKF+jJ/1gKL9a8r/M0ruN6fxolgIDZcsnAIHhln9T8NXgeSrdJ8ScmYoDKr+qPrN0cR7fIJ5vzX6M/fcWUqU1pBEs/KuN/3+/Gc7HtX503riHUL+s9afY+u+MTbs5/zwF3E+5FweR6SQEQ0HNbJL/2ft4YjLWMANJk/cAPzHK6zMHIC/sISbnTiDbAkI5j7PyOg76m+4YAXUf8ye1/GmQqz/QGbCPC0l+L8BUYp922FkktrP/PflYe9sBc4BCX9n/4OnVf1d1e+7/oOndfp/wf2ada+')) + CANONICAL_PROGRAM[198 * 32:])
+
 def shader(variant='angle_bounded_crossfade'):
     return {'variant': variant, 'source_bound': True, 'source_file_bound': True,
             'source_path': 'res://shaders/material_palette.gdshader',
@@ -54,8 +59,8 @@ def capture(directory, label, values):
             'png_sha256': c.sha(png), 'size': [values.shape[1], values.shape[0]], 'format': 15}
 
 
-def program_inputs(directory):
-    canonical = np.frombuffer(CANONICAL_PROGRAM, '<f2').reshape(256, 4, 4)
+def program_inputs(directory, canonical_bytes=CANONICAL_PROGRAM, registration='legacy-132'):
+    canonical = np.frombuffer(canonical_bytes, '<f2').reshape(256, 4, 4)
     edited = canonical.copy()
     for row in range(256):
         edited[row, 0] = (0, 1, 0, .5)
@@ -78,7 +83,7 @@ def program_inputs(directory):
         return {'role': role, 'binding_before': copy.deepcopy(texture), 'binding_after': copy.deepcopy(texture),
                 'requested_usec': begin, 'readback_usec': begin + 1,
                 'capture': capture(directory, 'program_' + role, scalar_image(values))}
-    return {'schema': 'palette-program-gpu-inputs-v1', 'scalar_count': 4096, 'flair_scale': 64,
+    return {'schema': 'palette-program-gpu-inputs-v1', 'registration': registration, 'scalar_count': 4096, 'flair_scale': 64,
             'canonical': cpu('canonical', canonical), 'edited': cpu('edited', edited),
             'probe_shader_sha256': c.PROGRAM_PROBE_SHA256,
             'production_bindings': [{'draw_index': i, 'before': copy.deepcopy(bound), 'after': copy.deepcopy(bound)}
@@ -178,10 +183,15 @@ class InventoryAndIdentity(unittest.TestCase):
             block = workflow.split('\n  ' + job + ':\n', 1)[1].split('\n  ' + following + ':\n', 1)[0]
             actual_metadata = len(re.findall(r'timeout-minutes: \$\{\{ matrix.metadata_step_minutes \}\}', block))
             self.assertIn('name: palette-lfs-runtime-${{ github.run_id }}-${{ github.run_attempt }}', block)
+            self.assertEqual(block.count("if: env.PALETTE_NATIVE_RUN_ID != ''"), 1)
             for row in c.hosted_plan()['include']:
                 if row['platform'] == platform:
-                    self.assertEqual(row['metadata_steps'], actual_metadata + 1,
+                    self.assertEqual(row['metadata_steps'], actual_metadata,
                                      'Retain every real metadata step and the existing scheduling reserve')
+            for row in c.hosted_plan(native_candidate=True)['include']:
+                if row['platform'] == platform:
+                    self.assertEqual(row['metadata_steps'], actual_metadata + 1,
+                                     'Explicit candidate mode reserves its additional artifact download')
         plan = workflow.split('\n  plan:\n', 1)[1].split('\n  linux:\n', 1)[0]
         parent = int(re.search(r'^    timeout-minutes: (\d+)$', plan, re.M).group(1))
         steps = sum(int(value) for value in re.findall(r'^        timeout-minutes: (\d+)$', plan, re.M))
@@ -341,6 +351,76 @@ class InventoryAndIdentity(unittest.TestCase):
                 with self.assertRaises(ValueError): c.file(root, 'link')
 
 
+class OriginalVisualProducerReadback(unittest.TestCase):
+    """Synthetic reader adversaries; these do not claim engine-rendered passes."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.directory = Path(self.temp.name)
+        self.guard = c.plan('linux', 'visual')[0]
+        self.material = c.plan('linux', 'visual')[2]
+        self.report = {'shader_hashes': HASHES, 'source_inputs': {
+            'godot/tests/' + case['script']: c.VISUAL_PRODUCERS[case['kind']][0]
+            for case in (self.guard, self.material)}}
+        self.guard_result = {'assertions': 34, 'failures': 0, 'production_variant': shader()}
+        self.material_marker = ('MATERIAL_PRESENTATION_RENDER: actual pixels passed '
+            '(time override, still scenery, anchoring, crossfade endpoints, conditions, all 198 ID slots, '
+            'invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks)\n')
+        Image.new('RGBA', (576, 408), (40, 60, 80, 255)).save(self.directory / 'material-id-slots-000-197.png')
+
+    def guard_log(self, value=None):
+        return ('PALETTE_COMPILE_BOUNDS_RESULT ' + json.dumps(self.guard_result if value is None else value)
+                + '\nPALETTE_COMPILE_BOUNDS: PASS\n')
+
+    def check(self, case, text):
+        c.verify_visual_completion(case, text, self.directory, self.report)
+
+    def test_exact_cumulative_producers_and_complete_inventories(self):
+        self.check(self.guard, self.guard_log())
+        self.check(self.material, self.material_marker)
+        for case in (self.guard, self.material):
+            source = c.ROOT / 'godot/tests' / case['script']
+            self.assertEqual(c.sha(source), c.VISUAL_PRODUCERS[case['kind']][0])
+
+    def test_guard_old_partial_extra_boolean_failed_or_forged_inventory_refuses(self):
+        for value in (0, 27, 31, 33, 35, True, 34.0, '34', None):
+            changed = dict(self.guard_result, assertions=value)
+            with self.subTest(assertions=value), self.assertRaises(ValueError):
+                self.check(self.guard, self.guard_log(changed))
+        for value in (1, True, 0.0, '0', None):
+            with self.subTest(failures=value), self.assertRaises(ValueError):
+                self.check(self.guard, self.guard_log(dict(self.guard_result, failures=value)))
+        changed = copy.deepcopy(self.guard_result); changed['production_variant']['source_bound'] = False
+        with self.assertRaises(ValueError): self.check(self.guard, self.guard_log(changed))
+
+    def test_missing_duplicate_and_incorrect_original_markers_refuse(self):
+        for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
+            for changed in ('', text + text, text.replace(': PASS', ': FAIL').replace('all 198', 'all 132')):
+                with self.subTest(kind=case['kind'], changed=changed), self.assertRaises(ValueError):
+                    self.check(case, changed)
+        packet = self.guard_log().splitlines()[0] + '\n'
+        with self.assertRaises(ValueError): self.check(self.guard, packet + self.guard_log())
+
+    def test_wrong_material_count_or_unknown_producer_refuses(self):
+        for count in (132, 197, 199):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                self.check(self.material, self.material_marker.replace('all 198', 'all ' + str(count)))
+        for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
+            key = 'godot/tests/' + case['script']; original = self.report['source_inputs'][key]
+            self.report['source_inputs'][key] = '0' * 64
+            with self.assertRaises(ValueError): self.check(case, text)
+            self.report['source_inputs'][key] = original
+
+    def test_legacy_filename_or_incomplete_material_image_refuses(self):
+        path = self.directory / 'material-id-slots-000-197.png'
+        path.rename(self.directory / 'material-id-slots-000-131.png')
+        with self.assertRaises(ValueError): self.check(self.material, self.material_marker)
+        for size in ((576, 264), (576, 384), (575, 408), (1, 1)):
+            Image.new('RGBA', size).save(path)
+            with self.subTest(size=size), self.assertRaises(ValueError):
+                self.check(self.material, self.material_marker)
+
+
 class PixelReadback(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
@@ -356,6 +436,33 @@ class PixelReadback(unittest.TestCase):
     def test_complete_independent_half_precision_oracle_passes(self):
         value = self.check()
         self.assertEqual((value['frames'], value['material_slots'], value['retained_images']), (9, 132, 24))
+
+    def test_cumulative_suffix_registration_preserves_original_132_rows(self):
+        self.assertEqual(CUMULATIVE_PROGRAM[:132 * 32], CANONICAL_PROGRAM[:132 * 32])
+        self.assertEqual(CUMULATIVE_PROGRAM[198 * 32:], CANONICAL_PROGRAM[198 * 32:])
+        changed = {row for row in range(256)
+                   if CUMULATIVE_PROGRAM[row * 32:(row + 1) * 32] != CANONICAL_PROGRAM[row * 32:(row + 1) * 32]}
+        self.assertEqual(changed, set(range(132, 198)))
+        self.result['program_inputs'] = program_inputs(self.directory, CUMULATIVE_PROGRAM, 'cumulative-198')
+        value = self.check()['program_inputs']
+        self.assertEqual(value['canonical_sha256'], c.PROGRAM_REGISTRATIONS['cumulative-198'])
+        for wrong in ('legacy-132', 'unregistered', None, []):
+            self.result['program_inputs']['registration'] = wrong
+            with self.subTest(registration=wrong), self.assertRaises(ValueError): self.check()
+        self.result['program_inputs']['registration'] = 'cumulative-198'
+        path = self.directory / 'program_canonical.rgba16f'
+        mutated = bytearray(path.read_bytes()); mutated[132 * 32] ^= 1; path.write_bytes(mutated)
+        self.result['program_inputs']['canonical']['sha256'] = c.sha(path)
+        with self.assertRaisesRegex(ValueError, 'independent byte registration'): self.check()
+
+    def test_cross_backend_cannot_mix_program_registrations(self):
+        other = self.directory / 'angle'; other.mkdir(); right = oracle(other)
+        right['backend'] = 'opengl3_angle'
+        right['program_inputs'] = program_inputs(other, CUMULATIVE_PROGRAM, 'cumulative-198')
+        self.check(); c.verify_oracle(right, other, {'shader_hashes': HASHES})
+        c.write(self.directory / 'crossfade.json', self.result); c.write(other / 'crossfade.json', right)
+        with self.assertRaisesRegex(ValueError, 'program registrations differ'):
+            c.compare_bounded_backends(self.directory, other)
 
     def test_registered_cpu_program_has_positive_outgoing_conditions(self):
         zero, full = c.reference_pixels(0), c.reference_pixels(255)
@@ -541,6 +648,75 @@ class MainReadback(unittest.TestCase):
             self.result[key] = 1
             with self.subTest(key=key), self.assertRaises(ValueError): self.check()
             self.result[key] = 2
+
+    def domain_report(self, canonical):
+        registration = c.MAIN_DOMAIN_PROGRAMS[canonical]
+        inputs = dict(c.MAIN_DOMAIN_PRODUCERS)
+        inputs['godot/scripts/palette_material_domain_variant.gd'] = registration['helper_sha256']
+        report = {'platform': 'win32', 'source_inputs': inputs,
+                  'shader_hashes': {'full_crossfade': canonical, 'angle_bounded_crossfade': 'b' * 64}}
+        for life in self.result['lifetimes']:
+            life['bounded_define_count'] = 1
+            life['shader'].update(variant='angle_bounded_crossfade', source_sha256=canonical,
+                source_file_sha256=canonical, variant_sha256=registration['variant_sha256'],
+                program_specialization='material_domain', absent_material_families=31,
+                full_history_transport=False)
+        return report
+
+    def test_original_main_accepts_only_exact_registered_mask31_programs(self):
+        for canonical in c.MAIN_DOMAIN_PROGRAMS:
+            report = self.domain_report(canonical)
+            self.assertEqual(c.verify_main(self.result, self.context, self.directory, report)['lifetimes'], 2)
+            for life in self.result['lifetimes']:
+                with self.assertRaisesRegex(ValueError, 'source-bound'):
+                    c.verify_shader(life['shader'], 'angle_bounded_crossfade', report['shader_hashes'])
+
+    def test_main_domain_rejects_missing_stale_or_forged_source_producers(self):
+        report = self.domain_report(next(iter(c.MAIN_DOMAIN_PROGRAMS)))
+        for path in list(report['source_inputs']):
+            for missing in (False, True):
+                damaged = copy.deepcopy(report)
+                if missing: del damaged['source_inputs'][path]
+                else: damaged['source_inputs'][path] = '0' * 64
+                with self.subTest(path=path, missing=missing), self.assertRaisesRegex(ValueError, 'producer'):
+                    c.verify_main(self.result, self.context, self.directory, damaged)
+        damaged = copy.deepcopy(report); damaged['shader_hashes']['full_crossfade'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'Unregistered Main material-domain source'):
+            c.verify_main(self.result, self.context, self.directory, damaged)
+
+    def test_main_domain_rejects_wrong_masks_programs_backends_and_binding(self):
+        report = self.domain_report(next(iter(c.MAIN_DOMAIN_PROGRAMS)))
+        original = copy.deepcopy(self.result)
+        mutations = [('absent_material_families', value) for value in (0, 7, 30, 32, True, 31.0)]
+        mutations += [('program_specialization', value) for value in ('none', 'unknown', None)]
+        mutations += [('variant_sha256', report['shader_hashes']['angle_bounded_crossfade']),
+                      ('variant_sha256', '0' * 64), ('full_history_transport', True),
+                      ('source_bound', False), ('source_file_bound', False),
+                      ('source_sha256', '0' * 64), ('source_file_sha256', '0' * 64),
+                      ('source_path', 'res://foreign.gdshader'), ('variant', 'full_crossfade')]
+        for key, value in mutations:
+            self.result = copy.deepcopy(original)
+            self.result['lifetimes'][0]['shader'][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                c.verify_main(self.result, self.context, self.directory, report)
+        self.result = original
+        with self.assertRaisesRegex(ValueError, 'specialization'):
+            c.verify_main(self.result, self.context, self.directory, {**report, 'platform': 'linux'})
+
+    def test_main_domain_retains_original_lifetime_progress_and_capture_refusals(self):
+        report = self.domain_report(next(iter(c.MAIN_DOMAIN_PROGRAMS)))
+        original = copy.deepcopy(self.result)
+        for key, value in [('worker_id', 10), ('session_id', 20), ('shader_instance_id', 31),
+                           ('bounded_define_count', 0), ('native_tick', 10), ('rapier_tick', 22),
+                           ('frames_after_ready', 0), ('worker_joined', False), ('session_retired', False),
+                           ('world_surface_visible', False), ('world_material_bound', False), ('world_texture_bound', False)]:
+            self.result = copy.deepcopy(original); self.result['lifetimes'][1][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                c.verify_main(self.result, self.context, self.directory, report)
+        self.result = original
+        self.result['lifetimes'][0]['capture'] = capture(self.directory, 'flat-domain', np.ones((540, 960, 4)))
+        with self.assertRaisesRegex(ValueError, 'empty/flat'):
+            c.verify_main(self.result, self.context, self.directory, report)
 
     def test_godot_opaque_signed_ids_are_nonzero_and_lossless(self):
         for index, life in enumerate(self.result['lifetimes']):

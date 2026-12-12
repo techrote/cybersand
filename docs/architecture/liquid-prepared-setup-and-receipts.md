@@ -4,11 +4,48 @@ status: Current
 document-kind: design
 scope: Accepted main LCB-001 native construction contract — immutable final tuples, explicit Water normalization, prepared World ownership, typed native outcomes, native run and attempt receipts, exact quantity aggregates, physical hash/CYPS2 and source-matched Windows/Linux acceptance; application-host proof and downstream family work remain open
 canonical-for: [liquid-prepared-setup, liquid-native-run-receipt, liquid-quantity-accounting]
-last-reviewed: 2026-11-20
+last-reviewed: 2026-12-06
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, liquid-state-transition-matrix.md, lcb-pressure-inertial-handoff.md, shared-workbench-authoring-data.md, ../operations/lcb-water-comparison-and-fixtures.md, ../operations/lcb-manual-comparison-ux.md, ../operations/current-and-historical-validation.md, ../reference/status-and-roadmap.md]
 ---
 
 # Native liquid prepared setup, receipts and quantity accounting
+
+## Parallel portfolio live-application receipts — Draft/HOLD
+
+The 6 December 2026 convergence candidate reconciles the independently selected
+Workbench application donor with the cumulative P5 owner. `queue_lab(command,
+true)` explicitly refuses a stopped, mechanically leased or unavailable
+persistent owner. Legacy pre-start staging remains available without that flag.
+Live positive-serial, non-persistent requests occupy a mutex-owned 32-entry
+receipt map; duplicate serials and exhausted unacknowledged capacity refuse
+without replacing older receipts. Each outcome binds the caller serial to its
+admission revision. Copies returned to Main carry no mutation authority.
+
+Queued replacement/reset supersession, preparation refusal, native commit and
+Stop have distinct terminal outcomes. Stop joins the native owner before
+finishing outstanding receipts; an already committed replacement remains
+committed. Reusing a worker cannot replay an unlatched command from its stopped
+lifetime. Persistent-area staging retains its separate transaction protocol.
+
+Main acknowledges a receipt after actual adoption or explicit retirement.
+Adoption still requires the matching scenario identity/hash, successful native
+application and exact committed physics World generation. Receipt completion
+or an empty pending dictionary alone does not establish adoption or rendering
+readiness. If a later native generation overtakes an unadopted commit, Main
+retires the pending graph, pauses and reports the result without claiming native
+rollback. Refusal preserves the previous valid application state; a failed
+retained-World snapshot cannot discard a newer pending recovery request.
+
+The cumulative requested-generation first-submission/returned-frame readiness,
+mechanical custody, pause acknowledgements and 90-second cold/60-second
+graphical boundaries remain unchanged. The newer P5 startup evidence remains
+the presentation authority. `test_live_scenario_receipts.gd` gates the real
+worker loop to exercise deterministic overwrite, duplicate/capacity refusal,
+actual commit/publication and Stop. `test_live_scenario_adoption.gd` deliberately
+lets two real native generations commit before Main consumes either. The
+original lifecycle fixture retains all predecessor checks and executes 26
+assertions; these additional headless witnesses do not replace its displayed
+population or physical-owner evaluation.
 
 ## Combined Trial successor scope
 
@@ -744,6 +781,17 @@ normalization receipt digest. An alternative before mass such as 128 versus
 129 cannot borrow the same after-255 World to assert a different installed
 normalization history.
 
+**MAINLINE-CONVERGENCE-002 capture candidate:** the fresh builder uses its
+immutable canonical tuple count only for the existing payload hash header. It
+scans every actual stored domain cell once, independently verifies the actual
+canonical count, and retains the full actual digest comparison. Generic live
+capture keeps its independent two-pass count/stream path. The scalar prepared
+installation and native World writer remain the existing implementation. No
+receipt, persistence schema, retained fingerprint or final admission guard is
+removed. The [admission audit](../audits/mainline-convergence-002/admission.md)
+separates selected capture work from the isolated bulk experiments and records
+actual qualification and measurement scope.
+
 Water `cellular_yield_v1/reference` is admitted in this native branch, with its
 own optional Water material block v2 (`viscosity_index` 0–255, default 0).
 Its ingress requires `maximum()` per Water cell. A fractional public bool
@@ -942,6 +990,16 @@ Run `python tools/lcb/water_normalization_contract.py --check` and
 accepts `--native-dir` to compare all complete native fixture bytes. These local
 proofs did not substitute for the final exact-head matrix linked above. Future
 source changes again require fresh source-matched publication and applicable gates.
+
+**MATERIAL-RENAISSANCE-001 successor:** the dated receipt JSON/include and Windows
+facts above are now explicit immutable historical evidence. The same
+`liquid_run_receipt_contract.py --check` command checks that archive and the
+separate current-source successor; `--scope historical` and `--scope current`
+produce separate checks. `--native-dir` selects the current oracle by default.
+The successor has fifteen liquid assignments while retaining the 81-entry
+transport schema. Its four freshly measured physical facts have Linux/GCC
+provenance. See the [receipt successor qualification](../operations/material-renaissance/receipt-successor.md)
+for exact tuple controls, complete-byte checks and the retained historical hashes.
 
 ## Imported CYSD payload preparation
 

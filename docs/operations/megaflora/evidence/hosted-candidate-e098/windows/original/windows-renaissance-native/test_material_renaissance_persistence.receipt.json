@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\a\\cybersand\\cybersand\\build\\renaissance-windows\\native\\test_material_renaissance_persistence.exe"
+  ],
+  "elapsed_seconds": 2.781000000000006,
+  "exit_code": 0,
+  "log_sha256": "5c32ca4fae98ed3ca676fdb35c98759608af5125d804fe4241a0d310fdc3911d",
+  "process_id": 3808,
+  "status": "passed",
+  "timeout_seconds": 1200
+}

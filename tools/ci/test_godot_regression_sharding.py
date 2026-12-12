@@ -11,6 +11,7 @@ import socket
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from urllib.parse import urlsplit
 from unittest import mock
@@ -130,6 +131,276 @@ class ArtDurabilityDiagnosticTests(unittest.TestCase):
                 self.assertEqual(failed, code != 0)
                 self.assertEqual(record["status"], "passed" if code == 0 else "failed")
                 self.assertEqual((output / record["log"]).read_text(), original)
+
+
+class EngineProfileIsolationTests(unittest.TestCase):
+    def test_process_receipt_observes_monotonic_clock_independently(self):
+        # Run a real child through the canonical producer, while giving only
+        # this module a distinct synthetic monotonic-clock observation. The
+        # process watchdog retains its real perf_counter clock throughout.
+        observed_monotonic = mock.Mock(side_effect=(1000.0, 1000.625))
+        clock = SimpleNamespace(perf_counter=time.perf_counter, monotonic=observed_monotonic)
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()), \
+                mock.patch.object(subject, "time", clock), \
+                mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", "print('timing custody child')"]):
+            record, failed = subject.run_case("unused", subject.Case("clock-custody", (), 5, 1), Path(directory), "case")
+        self.assertFalse(failed)
+        self.assertTrue(record["natural_completion"])
+        self.assertEqual(record["monotonic_seconds"], 0.625)
+        self.assertEqual(observed_monotonic.call_count, 2)
+        self.assertGreaterEqual(record["seconds"], 0)
+        self.assertEqual(record["timeout_seconds"], 5)
+
+    def test_import_and_ordinary_children_never_use_inherited_owner_profiles(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            inherited = {key: str(root / "owner" / name) for key, name in subject.PROFILE_DIRECTORIES.items()}
+            for value in inherited.values():
+                Path(value).mkdir(parents=True)
+            program = ("import os,json;from pathlib import Path;"
+                f"p={{key:os.environ[key] for key in {tuple(subject.PROFILE_DIRECTORIES)!r}}};"
+                "assert all(not (Path(v)/'written').exists() for v in p.values());"
+                "[(Path(v)/'written').write_text('isolated') for v in p.values()];"
+                "print(json.dumps(p))")
+            records = []
+            with mock.patch.dict(os.environ, inherited), mock.patch.object(subject, "case_command",
+                    return_value=[sys.executable, "-c", program]):
+                for name in ("import", "ordinary-profile-control"):
+                    record, failed = subject.run_case("unused", subject.Case(name, (), 10, 1), root, "case")
+                    self.assertFalse(failed)
+                    self.assertTrue(record["natural_completion"])
+                    self.assertEqual(json.loads((root / record["log"]).read_text()), record["application_profile"])
+                    records.append(record)
+            for record in records:
+                for key, value in record["application_profile"].items():
+                    self.assertNotEqual(value, inherited[key])
+                    self.assertFalse(Path(value).exists(), "temporary cache and profile must retire after child exit")
+                    self.assertFalse((Path(inherited[key]) / "written").exists())
+            self.assertTrue(all(records[0]["application_profile"][key] != records[1]["application_profile"][key]
+                                for key in inherited))
+
+    def test_explicit_component_profiles_share_data_config_and_cache_only_as_requested(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            shared = {key: str(root / "shared" / name) for key, name in subject.PROFILE_DIRECTORIES.items()}
+            environment = {**os.environ, **shared}
+            program = ("import os,json;from pathlib import Path;"
+                "p=Path(os.environ['XDG_DATA_HOME'])/'continuation';"
+                "n=int(p.read_text())+1 if p.exists() else 1;p.write_text(str(n));print(n)")
+            with mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", program]):
+                for index in (1, 2):
+                    record, failed = subject.run_case("unused", subject.Case('shared-'+str(index), (), 10, 1),
+                                                      root, "case", env=environment)
+                    self.assertFalse(failed)
+                    self.assertEqual(record["application_profile"], shared)
+                    self.assertEqual((root / record["log"]).read_text().strip(), str(index))
+            self.assertTrue(all(Path(value).is_dir() for value in shared.values()))
+
+
+class SessionSelectionGraphicsTests(unittest.TestCase):
+    def receipt(self, **overrides):
+        result = {"assertions": 95, "failures": 0, "accepted_sessions": 5,
+                  "policy_retaining_resets": 5, "native_refusals": 1,
+                  "graphical_layout_assertions": 5, "window_layout_checked": True,
+                  "actual_window_size": [1920, 1080], "actual_viewport_size": [1920.0, 1080.0]}
+        result.update(overrides)
+        return "PLAY_UI005_RESULT " + json.dumps(result) + "\n"
+
+    def test_complete_graphical_footer_required_by_both_original_readers(self):
+        name = "test_play_ui005_session_selection"
+        good = self.receipt()
+        self.assertFalse(subject.case_diagnostic_error(name, good, 0))
+        for changed in ({"assertions": 90}, {"graphical_layout_assertions": 0},
+                        {"window_layout_checked": False}, {"accepted_sessions": 4},
+                        {"policy_retaining_resets": 4}, {"native_refusals": 0},
+                        {"failures": 1}, {"failures": False}, {"assertions": 95.0},
+                        {"actual_window_size": [1, 1]}, {"actual_viewport_size": [1920, 0]},
+                        {"actual_viewport_size": [True, 1080]},
+                        {"actual_viewport_size": [float("nan"), 1080]}):
+            with self.subTest(changed=changed):
+                self.assertTrue(subject.case_diagnostic_error(name, self.receipt(**changed), 0))
+        for invalid in ("", good + good, "PLAY_UI005_RESULT not-json\n",
+                        "ERROR: actual shutdown failure\n" + good,
+                        good.replace('"failures": 0', '"failures": 1, "failures": 0')):
+            self.assertTrue(subject.case_diagnostic_error(name, invalid, 0))
+        for exit_code in (None, 1, -11, 3221225477):
+            self.assertTrue(subject.case_diagnostic_error(name, good, exit_code))
+
+    def test_original_session_case_keeps_full_deadline_and_gets_real_display(self):
+        case = next(case for case in subject.discover_cases()
+                    if case.name == "test_play_ui005_session_selection")
+        self.assertTrue(case.requires_display)
+        self.assertTrue(context.windows_applicable(case))
+        self.assertEqual(case.timeout, 3940)
+        self.assertEqual(case.flags, ("--script", "res://tests/test_play_ui005_session_selection.gd"))
+        for platform in ("linux", "win32"):
+            command = subject.case_command("godot", case, platform)
+            self.assertNotIn("--headless", command)
+            self.assertEqual(command[command.index("--rendering-method") + 1], "gl_compatibility")
+            if platform == "win32":
+                self.assertEqual(command[command.index("--rendering-driver") + 1], "opengl3_angle")
+            else:
+                self.assertEqual(command[command.index("--display-driver") + 1], "x11")
+
+    def test_opt_in_material_pixel_case_is_not_omitted_on_windows(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            tests = root / "godot/tests"
+            tests.mkdir(parents=True)
+            (tests / "test_material_primitive_render.gd").write_text("extends SceneTree\n")
+            case = next(case for case in subject.discover_cases(root)
+                        if case.name == "test_material_primitive_render")
+        self.assertTrue(case.requires_display)
+        self.assertTrue(context.windows_applicable(case))
+        self.assertEqual(case.timeout, subject.execution_policy.case_seconds(case.name, True))
+        command = subject.case_command("godot", case, "win32")
+        self.assertNotIn("--headless", command)
+        self.assertEqual(command[command.index("--rendering-driver") + 1], "opengl3_angle")
+
+
+class SourceBuiltRuntimeQualificationTests(unittest.TestCase):
+    """Artifact tamper controls; these small ELF headers are not engine evidence."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.artifact = self.root / "build-artifact"
+        self.installed = self.root / "installed"
+        self.artifact.mkdir()
+        self.installed.mkdir()
+        self.source = "a" * 40
+        self.native, self.rapier = (self.installed / path.name for path in subject.runtime_paths("linux"))
+        for binary, body in ((self.native, b"native compiled control"), (self.rapier, b"backend compiled control")):
+            binary.write_bytes(b"\x7fELF" + body)
+            (self.artifact / binary.name).write_bytes(binary.read_bytes())
+        (self.artifact / "source-sha.txt").write_text(self.source + "\n")
+        self.manifest = self.artifact / "runtime.sha256"
+        self.manifest.write_text("".join(subject.sha256(binary) + "  " + binary.name + "\n"
+                                         for binary in (self.native, self.rapier)))
+
+    def verify(self):
+        return subject.verify_source_built_runtime(self.artifact, self.source, self.native, self.rapier)
+
+    def test_separate_build_artifact_binds_source_manifest_and_installed_libraries(self):
+        result = self.verify()
+        self.assertEqual(result["source_sha"], self.source)
+        self.assertEqual(result["manifest_sha256"], subject.sha256(self.manifest))
+        self.assertEqual(result["native_sha256"], subject.sha256(self.artifact / self.native.name))
+        self.assertEqual(result["rapier_sha256"], subject.sha256(self.artifact / self.rapier.name))
+        self.assertEqual(result["authority"], "same-run-build-artifact")
+
+    def test_wrong_build_source_refuses_even_when_every_binary_matches(self):
+        (self.artifact / "source-sha.txt").write_text("b" * 40 + "\n")
+        with self.assertRaisesRegex(RuntimeError, "build source differs"):
+            self.verify()
+
+    def test_installed_or_artifact_byte_substitution_refuses(self):
+        for directory in (self.installed, self.artifact):
+            for name in (self.native.name, self.rapier.name):
+                with self.subTest(directory=directory.name, binary=name):
+                    path = directory / name
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"stale or substituted")
+                    with self.assertRaisesRegex(RuntimeError, "separate fresh build manifest"):
+                        self.verify()
+                    path.write_bytes(original)
+
+    def test_manifest_must_have_exact_unique_canonical_entries(self):
+        original = self.manifest.read_text()
+        first, second = original.splitlines()
+        controls = {
+            "missing": first + "\n",
+            "duplicate": original + first + "\n",
+            "unexpected": original + "c" * 64 + "  unrelated.so\n",
+            "directory": original.replace(self.native.name, "../" + self.native.name),
+            "malformed": "unparseable\n" + original,
+            "blank": original + "\n",
+        }
+        for name, value in controls.items():
+            with self.subTest(name=name):
+                self.manifest.write_text(value)
+                with self.assertRaises(RuntimeError):
+                    self.verify()
+        self.manifest.write_text(first.replace("  ", " *", 1) + "\n" + second + "\n")
+        self.assertEqual(self.verify()["native_sha256"], subject.sha256(self.native))
+
+    def test_self_consistent_lfs_pointer_is_not_an_executable_runtime(self):
+        for path in (self.native, self.artifact / self.native.name):
+            path.write_bytes(b"version https://git-lfs.github.com/spec/v1\noid sha256:control\n")
+        self.manifest.write_text(subject.sha256(self.native) + "  " + self.native.name + "\n"
+                                 + subject.sha256(self.rapier) + "  " + self.rapier.name + "\n")
+        with self.assertRaisesRegex(RuntimeError, "not an ELF binary"):
+            self.verify()
+
+    def test_authenticated_pin_reaches_actual_child_without_restricting_scene_population(self):
+        binding = self.verify()
+        qualified = subject.native_qualification_environment(binding["native_sha256"], self.source)
+        self.assertEqual(set(qualified), {"MEGAFLORA_EXPECTED_NATIVE_SHA256", "MEGAFLORA_SOURCE_SHA"})
+        command = [sys.executable, "-c", "import json,os; print(json.dumps({key:os.environ.get(key) for key in "
+                   "('MEGAFLORA_EXPECTED_NATIVE_SHA256','MEGAFLORA_SOURCE_SHA','MEGAFLORA_APP_SCENES')}))"]
+        output = self.root / "child"
+        output.mkdir()
+        environment = {**os.environ, **qualified}
+        environment.pop("MEGAFLORA_APP_SCENES", None)
+        with mock.patch.object(subject, "case_command", return_value=command), redirect_stdout(io.StringIO()):
+            record, failed = subject.run_case("unused", fake("external_native_pin_control", 1), output,
+                                              "case", env=environment)
+        self.assertFalse(failed)
+        observed = json.loads((output / record["log"]).read_text())
+        self.assertEqual(observed["MEGAFLORA_EXPECTED_NATIVE_SHA256"], binding["native_sha256"])
+        self.assertEqual(observed["MEGAFLORA_SOURCE_SHA"], self.source)
+        self.assertIsNone(observed["MEGAFLORA_APP_SCENES"])
+
+    def test_unqualified_digest_or_source_cannot_be_forwarded(self):
+        valid = subject.sha256(self.native)
+        for digest, source in (("", self.source), (valid.upper(), self.source), (valid, ""),
+                               (valid, "a" * 39), (valid, "not-a-commit")):
+            with self.subTest(digest=digest, source=source), self.assertRaises(RuntimeError):
+                subject.native_qualification_environment(digest, source)
+
+    def test_megaflora_observations_use_per_case_artifacts_without_selecting_scenes(self):
+        binding = self.verify()
+        environment = {**os.environ, **subject.native_qualification_environment(
+            binding["native_sha256"], self.source)}
+        environment.pop("MEGAFLORA_APP_SCENES", None)
+        environment["MEGAFLORA_APP_EVIDENCE_DIR"] = "unrelated-prior-case"
+        command = [sys.executable, "-c", "import json,os; print(json.dumps({key:os.environ.get(key) for key in "
+                   "('MEGAFLORA_APP_EVIDENCE_DIR','MEGAFLORA_EXPECTED_NATIVE_SHA256',"
+                   "'MEGAFLORA_SOURCE_SHA','MEGAFLORA_APP_SCENES')}))"]
+        for name in ("test_megaflora_app", "test_megaflora002_app",
+                     "test_megaflora_performance_app", "test_material_convergence_legacy_app"):
+            with self.subTest(name=name):
+                output = self.root / name
+                output.mkdir()
+                with mock.patch.object(subject, "case_command", return_value=command), redirect_stdout(io.StringIO()):
+                    record, failed = subject.run_case("unused", fake(name, 1), output, "case", env=environment)
+                self.assertFalse(failed)
+                observed = json.loads((output / record["log"]).read_text())
+                self.assertEqual(observed["MEGAFLORA_APP_EVIDENCE_DIR"],
+                                 str((output / (name + "-artifacts")).resolve()))
+                self.assertEqual(observed["MEGAFLORA_EXPECTED_NATIVE_SHA256"], binding["native_sha256"])
+                self.assertEqual(observed["MEGAFLORA_SOURCE_SHA"], self.source)
+                self.assertIsNone(observed["MEGAFLORA_APP_SCENES"])
+        self.assertEqual(environment["MEGAFLORA_APP_EVIDENCE_DIR"], "unrelated-prior-case")
+
+
+class ProcessCompletionTests(unittest.TestCase):
+    @unittest.skipIf(sys.platform == "win32", "POSIX signal-exit control requires a POSIX process")
+    def test_assertions_before_signal_death_never_become_natural_completion(self):
+        commands = [(0, "import sys; print('CONTROL_ASSERTIONS_COMPLETED',flush=True); sys.exit(0)"),
+                    (17, "import sys; print('CONTROL_REFUSAL_COMPLETED',flush=True); sys.exit(17)"),
+                    (-9, "import os,signal; print('CONTROL_ASSERTIONS_COMPLETED',flush=True); os.kill(os.getpid(),signal.SIGKILL)")]
+        for expected, program in commands:
+            with self.subTest(returncode=expected), tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+                output = Path(directory)
+                with mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", program]):
+                    record, failed = subject.run_case("unused", fake("completion_control", 1), output, "case")
+                self.assertEqual(record["returncode"], expected)
+                self.assertEqual(record["natural_completion"], expected >= 0)
+                self.assertEqual(failed, expected != 0)
+                self.assertEqual(record["status"], "passed" if expected == 0 else "failed")
+                self.assertIn("COMPLETED", (output / record["log"]).read_text())
 
 
 class ShardingTests(unittest.TestCase):
@@ -1077,7 +1348,7 @@ class Life011ReadbackTests(unittest.TestCase):
         self.assertGreater(kwargs["timeout"], 0)
         self.assertLessEqual(kwargs["timeout"], subject.execution_policy.watchdog_seconds("operation_seconds"))
         result = dict(self.contract.required_values, source_revision=self.source, rig="acrobat")
-        result["adverse_controls"] = [{"name": str(i), "rejected_for": "controlled"} for i in range(38)]
+        result["adverse_controls"] = [{"name": str(i), "rejected_for": "controlled"} for i in range(44)]
         for field, argument in (("process_sha256", "--process-json"), ("log_sha256", "--log"),
                                 ("result_sha256", "--result")):
             result[field] = subject.sha256(Path(command[command.index(argument) + 1]))
@@ -1132,6 +1403,7 @@ class Life011ReadbackTests(unittest.TestCase):
 
     def test_missing_or_duplicate_adverse_control_is_refused(self):
         for mutate in (lambda value: value["adverse_controls"].pop(),
+                       lambda value: value.update(adverse_controls=value["adverse_controls"][:37]),
                        lambda value: value["adverse_controls"].__setitem__(1, value["adverse_controls"][0])):
             with self.subTest(mutation=mutate):
                 result = self.alter_evidence(mutate)
@@ -1229,6 +1501,56 @@ def registered_cases():
 
 
 class ArchitectureContextTests(unittest.TestCase):
+    def test_megaflora_performance_uses_real_display_and_original_experiment(self):
+        case = next(case for case in subject.discover_cases()
+                    if case.name == "test_megaflora_performance_app")
+        self.assertTrue(case.requires_display)
+        self.assertTrue(context.windows_applicable(case))
+        self.assertEqual(case.timeout, subject.execution_policy.watchdog_seconds("graphical_case_seconds"))
+        for platform in ("linux", "win32"):
+            command = subject.case_command("godot", case, platform)
+            self.assertNotIn("--headless", command)
+            self.assertIn("res://tests/test_megaflora_performance_app.gd", command)
+            self.assertEqual(command[command.index("--rendering-method") + 1], "gl_compatibility")
+
+    def test_workbench_restart_pairs_keep_real_fixture_and_refuse_missing_context(self):
+        from workbench_restart_context import PREF_SEED, PREF_REOPEN, CANVAS_SEED, CANVAS_REOPEN
+        names = {PREF_SEED, PREF_REOPEN, CANVAS_SEED, CANVAS_REOPEN}
+        cases = [case for case in subject.discover_cases() if case.name in names]
+        self.assertEqual({case.name for case in cases}, names)
+        self.assertTrue(all(case.requires_display and context.windows_applicable(case) for case in cases))
+        self.assertEqual({tuple(case.name for case in group) for group in context.scheduling_units(cases)},
+                         {(PREF_SEED, PREF_REOPEN), (CANVAS_SEED, CANVAS_REOPEN)})
+        with tempfile.TemporaryDirectory() as directory:
+            contexts = context.prepare_contexts(cases, Path(directory))
+            self.assertEqual(contexts[PREF_SEED], contexts[PREF_REOPEN])
+            self.assertEqual(contexts[CANVAS_SEED], contexts[CANVAS_REOPEN])
+            self.assertNotEqual(contexts[PREF_SEED]["APPDATA"], contexts[CANVAS_SEED]["APPDATA"])
+            for name in (PREF_REOPEN, CANVAS_REOPEN):
+                case = next(case for case in cases if case.name == name)
+                kwargs = subject.context_case_kwargs(case, contexts, [])
+                self.assertIsNone(kwargs["restart_writer"])
+                self.assertEqual(len(kwargs["failed_context_producers"]), 1)
+
+    def test_workbench_restart_passes_only_original_closed_writer_witnesses(self):
+        import workbench_restart_context as restart
+        writer = {"name": restart.PREF_SEED, "role": "case", "status": "passed", "pid": 42,
+                  "restart_evidence": {"restart_input": {"relative_path": restart.maintenance.PREFERENCES_SAVE,
+                                                        "sha256": "a" * 64}}}
+        self.assertEqual(restart.writer_witness(restart.PREF_REOPEN, writer),
+                         ["--wb-preferences-writer-pid=42", "--wb-preferences-sha256=" + "a" * 64])
+        self.assertEqual(restart.writer_witness(restart.PREF_REOPEN, {**writer, "status": "failed"}), [])
+        with self.assertRaises(ValueError):
+            restart.writer_witness(restart.CANVAS_REOPEN, writer)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                restart.prepare(restart.PREF_SEED, {}, None)
+            env = {"WB_RESTART_ROOT": directory}
+            args = restart.prepare(restart.PREF_SEED, env, None)
+            self.assertIn("--wb-preferences-phase=seed", args)
+            with self.assertRaises(FileExistsError):
+                restart.prepare(restart.PREF_SEED, env, None)
+
     def test_legacy_graphical_driver_flags_keep_the_exact_original_windows_command(self):
         flags = ("--rendering-driver", "opengl3_angle", "--script", "res://tests/test_water_presentation_render.gd")
         case = subject.Case("water-render", flags, 1200, 0, True)
@@ -1304,7 +1626,7 @@ class ArchitectureContextTests(unittest.TestCase):
             for overrides in contexts.values():
                 for value in overrides.values():
                     self.assertTrue(Path(value).is_relative_to(output.resolve()))
-                for name in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME"):
+                for name in subject.PROFILE_DIRECTORIES:
                     self.assertTrue(Path(overrides[name]).is_dir())
             self.assertFalse(any(path.is_file() for path in output.rglob("*")))
             manifest = Path(contexts["test_architecture_gameplay"]["ARCHITECTURE_GAMEPLAY_MANIFEST"])
@@ -1322,7 +1644,7 @@ class ArchitectureContextTests(unittest.TestCase):
             provider = contexts["test_batch_lab_provider"]
             workbench = contexts["test_batch_lab_workbench"]
             ui = contexts["test_batch_lab_ui"]
-            for variable in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME"):
+            for variable in subject.PROFILE_DIRECTORIES:
                 self.assertEqual(provider[variable], workbench[variable])
                 self.assertNotEqual(provider[variable], ui[variable])
             self.assertNotEqual(provider["BATCH_LAB_EVIDENCE_DIR"], workbench["BATCH_LAB_EVIDENCE_DIR"])

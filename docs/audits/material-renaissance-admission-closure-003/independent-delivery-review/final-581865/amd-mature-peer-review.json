@@ -1,0 +1,102 @@
+{
+  "actual_archive_bytes": 11982818,
+  "actual_archive_sha256": "ab920b5833189596cd376e486a8f96b013db84509e6c3ed1e3b354d9939e71d8",
+  "actual_native_binaries": {
+    "candidate": {
+      "actual_format": "ELF64 little-endian x86_64",
+      "bytes": 1061512,
+      "member": "matched/build/candidate/megaflora-scale",
+      "sha256": "3c3559517b7ffcc067593f3f239c674d1936b2cd36da3508fde5ed3a55d9da86",
+      "source": "58186571629d0eba0cd9616b14b04b60921c77a5"
+    },
+    "control": {
+      "actual_format": "ELF64 little-endian x86_64",
+      "bytes": 1051920,
+      "member": "matched/build/control/megaflora-scale",
+      "sha256": "1d31a7f7f6a0994bcc75bf200a171c30ff5791b5fb16a64e6c31c7db2e9168b9",
+      "source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
+    }
+  },
+  "all_raw_members_checked": 418,
+  "artifact_metadata_independently_refetched": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15705426562/zip",
+    "created_at": "2026-12-03T09:44:53Z",
+    "digest": "sha256:ab920b5833189596cd376e486a8f96b013db84509e6c3ed1e3b354d9939e71d8",
+    "expired": false,
+    "expires_at": "2027-03-03T09:24:25Z",
+    "id": 15705426562,
+    "name": "material-closure-003-amd-mature-rest-a82aee095d4ed79167e7469ddce22b6a349d2725-47075696474-1",
+    "size_in_bytes": 11982818,
+    "updated_at": "2026-12-03T09:44:53Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15705426562",
+    "workflow_run": {
+      "head_branch": "work/material-closure-003-amd-mature-rest",
+      "head_repository_id": 1350077435,
+      "head_sha": "a82aee095d4ed79167e7469ddce22b6a349d2725",
+      "id": 47075696474,
+      "repository_id": 1350077435
+    }
+  },
+  "auxiliary_execution_source": "a82aee095d4ed79167e7469ddce22b6a349d2725",
+  "byte_equals_specialist_a_report": true,
+  "groups": [
+    {
+      "active_growth_ratio": 3.3302105710642453,
+      "complete_full_window": true,
+      "equal_complete_work": true,
+      "nonwrap_mature_rest_ratio": 3.6970352940265165,
+      "requested_workers": 1
+    },
+    {
+      "active_growth_ratio": 3.1552957860094857,
+      "complete_full_window": true,
+      "equal_complete_work": true,
+      "nonwrap_mature_rest_ratio": 2.9735001450968164,
+      "requested_workers": 2
+    },
+    {
+      "active_growth_ratio": 3.0221332703391317,
+      "complete_full_window": true,
+      "equal_complete_work": true,
+      "nonwrap_mature_rest_ratio": 4.174362863402669,
+      "requested_workers": 4
+    },
+    {
+      "active_growth_ratio": 3.0405160479490827,
+      "complete_full_window": true,
+      "equal_complete_work": true,
+      "nonwrap_mature_rest_ratio": 4.318358558698895,
+      "requested_workers": 6
+    }
+  ],
+  "historical_early_cut_requirement_claimed": false,
+  "independent_reexecution_report_sha256": "419fa9cae3aef849a105132164ffc343b24291d738e5a157c1d2edfd2e2b3cc2",
+  "observed_utc": "2026-12-03T10:12:58.067192+00:00",
+  "ordinary_tail_requirement_claimed": false,
+  "original_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "original_controller_returncode": 0,
+  "original_controller_status": "completed-original-population",
+  "original_host": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+  },
+  "physical_owner_acceptance": false,
+  "raw_member_bytes": 21226831,
+  "retained_reexecution_report": "amd-mature-shared-reader-reread.json.gz",
+  "retained_report_gzip_sha256": "22eb40ad98d699bf5f67c7c58663120b550a909b4e2bb76e0aebe49e7dfc553e",
+  "runtime_publication_performed": false,
+  "schema": "material-closure-003-specialist-c-amd-peer-review/v1",
+  "scope": "C independently refetched original GitHub metadata and read every original archive member from A's actual downloaded ZIP. C reexecuted A's reviewed reader unchanged and obtained byte-identical output, then separately checked the original controller completion, hardware and both actual ELF headers/hashes. This is a supplementary peer byte review, not a new native execution or an independent performance implementation.",
+  "selected_checkout_clean": true,
+  "selected_native_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "shared_reviewed_reader_sha256": "5fd16759fe56f13e5f5c96eb9ec28b410af138fdfcdaf8ea02960625e4e93e55",
+  "status": "passed"
+}

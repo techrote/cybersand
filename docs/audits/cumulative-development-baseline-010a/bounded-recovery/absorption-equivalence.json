@@ -1,0 +1,53 @@
+{
+  "schema": "cybersand-absorption-promotion-bit-equivalence-v1",
+  "original_commit": "c97ba10d7621ddcd65f3cc085f2255fc451c9d9d",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "all_uint16_input_values": 65536,
+  "every_output_byte_equal": true,
+  "runs": [
+    {
+      "lane": "original",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wconversion",
+        "-Wsign-conversion",
+        "-I/workspace/scratch/fff78be83af3/product/native/include",
+        "-DCYBERSAND_ABSORPTION_HEADER=\"/workspace/scratch/fff78be83af3/a-evidence/absorption-strict-010a/absorption-original.hpp\"",
+        "/workspace/scratch/fff78be83af3/a-evidence/absorption-strict-010a/all-states.cpp",
+        "-o",
+        "/workspace/scratch/fff78be83af3/a-evidence/absorption-strict-010a/all-states-original"
+      ],
+      "compile_returncode": 0,
+      "bytes": 65536,
+      "output_sha256": "626acced431d751fe5c7cb30ed2c4dd17f2a1b7ff6752d41abaa7adf431c94a1",
+      "header_sha256": "f7bb61783eb890e982da620ab50b11230e4b810024004cd5a46f18de391e6409"
+    },
+    {
+      "lane": "corrected",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wconversion",
+        "-Werror",
+        "-Wsign-conversion",
+        "-I/workspace/scratch/fff78be83af3/product/native/include",
+        "-DCYBERSAND_ABSORPTION_HEADER=\"/workspace/scratch/fff78be83af3/a-evidence/absorption-strict-010a/absorption-corrected.hpp\"",
+        "/workspace/scratch/fff78be83af3/a-evidence/absorption-strict-010a/all-states.cpp",
+        "-o",
+        "/workspace/scratch/fff78be83af3/a-evidence/absorption-strict-010a/all-states-corrected"
+      ],
+      "compile_returncode": 0,
+      "bytes": 65536,
+      "output_sha256": "626acced431d751fe5c7cb30ed2c4dd17f2a1b7ff6752d41abaa7adf431c94a1",
+      "header_sha256": "69a179d0d000f2c3421746421aee02ac291ae6771ea7b6cda9fe5a25490cd7ad"
+    }
+  ],
+  "scope": "Exhaustive visual-byte equivalence and local corrected-header warning check; actual original Windows Clang23 strict fixture still must rerun."
+}

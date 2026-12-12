@@ -1,0 +1,195 @@
+{
+  "schema": "cybersand007.documentation-gate-plan.v1",
+  "status": "source_review_only_not_dispatched",
+  "documentation_base": {
+    "source": "30a015a34b5e5587959582028d9df4b0dcf332f6",
+    "tree": "4c352bc4dac157846362d8f9c3571b868cf79c6b"
+  },
+  "source_to_validate": "Bind exact final assigned source/tree only after reviewed application integration and documentation patch; do not validate stale C2 as311.",
+  "proposed_branch": "integration/admission-003-performance-purge-007-documentation-gates",
+  "production_candidate": {
+    "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+    "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+    "application_followup": "passed: run48712081208/job149737609904; owner42, original pause302/Step268, four public Water cells",
+    "selected_at_plan": "311 experimental standalone; C2/Kit004/8eed retained separately; no accepted-main/default promotion"
+  },
+  "runtime": {
+    "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "windows_dll_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+    "native_rebuild": false,
+    "engine_execution": false,
+    "committed_B_pointer_or_provenance_rewritten": false,
+    "full_LFS_materialization": false
+  },
+  "runner": "ubuntu-24.04",
+  "job_timeout_minutes": 60,
+  "existing_policy": {
+    "source": "30a015a34b5e5587959582028d9df4b0dcf332f6",
+    "path": "tools/ci/execution_policy.py",
+    "blob": "6d515e4afd6b0902bd1743dcaf10c83b7c041046",
+    "scale": 1,
+    "operation_seconds": 300,
+    "change": false
+  },
+  "checkout": {
+    "layout": "workspace contains the pinned companion; workspace/source contains the exact target source; evidence outside both.",
+    "companion_source": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "lfs": false,
+    "fetch_depth": 1,
+    "persist_credentials": false,
+    "exact_source_closure": [
+      "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+      "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "927cc44c46c9cfacd5017806d0f2bb51ea079a15",
+      "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "311da0ce40a1f18a0913cead9e554f1f259e0502",
+      "30a015a34b5e5587959582028d9df4b0dcf332f6"
+    ],
+    "closure_note": "Original M11 checker reads exact audited blobs. The existing production provenance verifier reads exact backend/build/application/frontier objects; each declared commit is fetched and verified before checks. No substitute current bytes or fabricated Git identity.",
+    "environment": {
+      "GIT_LFS_SKIP_SMUDGE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "CYBERSAND_CI_WATCHDOG_SCALE": "1",
+      "PYTHONUTF8": "1"
+    },
+    "companion_tree": "2d52f4046458ce90ce7a884d733cff5789b67f21"
+  },
+  "commands": [
+    {
+      "name": "provider_policy",
+      "argv": [
+        "python3",
+        "tools/ci/check_ci_provider_policy.py"
+      ],
+      "timeout_policy": "operation_seconds"
+    },
+    {
+      "name": "documentation_structure",
+      "argv": [
+        "python3",
+        "tools/ci/check_docs.py",
+        "--json",
+        "EVIDENCE/check-docs.json"
+      ],
+      "timeout_policy": "operation_seconds"
+    },
+    {
+      "name": "historical_M11_integrity",
+      "argv": [
+        "python3",
+        "tools/ci/check_m11_consistency.py",
+        "--json",
+        "EVIDENCE/check-m11.json"
+      ],
+      "timeout_policy": "operation_seconds",
+      "compare_working_tree": false
+    },
+    {
+      "name": "committed_runtime_repository_identity",
+      "argv": [
+        "python3",
+        "tools/ci/check_repository.py",
+        "--json",
+        "EVIDENCE/check-repository.json"
+      ],
+      "timeout_policy": "operation_seconds",
+      "require_materialized": false,
+      "expected_result": "Unexecuted. Corrected native input scope differs from retained B provenance; preserve every actual failure unchanged."
+    },
+    {
+      "name": "frozen_retrieval",
+      "argv": [
+        "python3",
+        "tools/docs/retrieval_eval.py",
+        "--output",
+        "EVIDENCE/retrieval-frozen.json"
+      ],
+      "timeout_policy": "operation_seconds"
+    },
+    {
+      "name": "challenge_retrieval",
+      "argv": [
+        "python3",
+        "tools/docs/retrieval_eval.py",
+        "--queries",
+        "docs/reference/retrieval-challenges.json",
+        "--output",
+        "EVIDENCE/retrieval-challenges.json"
+      ],
+      "timeout_policy": "operation_seconds"
+    },
+    {
+      "name": "007_additive_retrieval",
+      "argv": [
+        "python3",
+        "tools/docs/retrieval_eval.py",
+        "--queries",
+        "docs/reference/retrieval-questions-performance-purge-007.json",
+        "--output",
+        "EVIDENCE/retrieval-007.json"
+      ],
+      "timeout_policy": "operation_seconds"
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "30a015a34b5e5587959582028d9df4b0dcf332f6",
+        "HEAD"
+      ],
+      "timeout_policy": "operation_seconds"
+    }
+  ],
+  "result_policy": [
+    "Run each original command once; retain complete stdout/stderr, returncode, timestamps, exact source/tree, checker blobs and policy identity.",
+    "Continue independent checks after a failure to collect their real results; no failed original command becomes PASS or accepted by an expected-failure wrapper.",
+    "Generic committed-runtime/provenance failure remains separate from already executed portable/native overlay custody and application results.",
+    "Retrieval process completion is not answer acceptance; retain hit@1/hit@5/MRR and manually review six new top-five contexts for required facts and limitations.",
+    "Original frozen and challenge fixtures, corpus policy, historical records/hashes and source guards remain unchanged.",
+    "Evidence upload runs even on failure. No native/app execution, LFS publication, accepted-default change, Ready or merge."
+  ],
+  "files_scope": [
+    "docs/operations/performance-purge-007.md",
+    "README.md",
+    "docs/operations/cybersand-codex-development-handover.md",
+    "docs/README.md",
+    "docs/reference/status-and-roadmap.md",
+    "docs/reference/retrieval-index.md",
+    "docs/architecture/data-ownership-and-lifetimes.md",
+    "docs/architecture/simulation-tick-and-threading.md",
+    "docs/reference/interfaces-and-message-contracts.md",
+    "docs/operations/workbench-water-lab.md",
+    "docs/reference/retrieval-questions-performance-purge-007.json"
+  ],
+  "base_blobs": {
+    "docs/operations/performance-purge-007.md": "435d9b6e2bb9a316639c082ef5f19d62abee20dd",
+    "README.md": "003d2233498932e87d5d00ec2ac54daddb8182cd",
+    "docs/operations/cybersand-codex-development-handover.md": "e3ce594bec379a14ff0f7444346f2bb2bee59394",
+    "docs/README.md": "0909da955a639d2d6b4ea391ecdbc3803d791834",
+    "docs/reference/status-and-roadmap.md": "1d87dc29b70ea22fc6f177cae561aed9a5fdeaa7",
+    "docs/reference/retrieval-index.md": "165ce3496c96c267a37bbf4e00e6f702989a82cf",
+    "docs/architecture/data-ownership-and-lifetimes.md": "28de1bd2f22608d30741fbe128dd464ac4c64a99",
+    "docs/architecture/simulation-tick-and-threading.md": "4f3ec2237ffe0c0a06c48c63459877be79b5ef8f",
+    "docs/reference/interfaces-and-message-contracts.md": "37ec585fa51fe1cb27456bdde273d51c9f9ec2f4",
+    "docs/operations/workbench-water-lab.md": "4882575fa168a7b7a052a220818c0d33db0762fc",
+    "docs/reference/retrieval-questions-performance-purge-007.json": null
+  },
+  "validation_limit": "No hosted checker, syntax, retrieval or runtime execution has been performed by this source-only plan.",
+  "prior_application_evidence": {
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "original_controls": 8,
+    "scope": "Retained original results/raw hashes, not newly executed on311."
+  },
+  "external_followup_evidence": {
+    "run": 48712081208,
+    "job": 149737609904,
+    "artifact": 16485813376,
+    "bytes": 10149844,
+    "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
+    "independent_terminal_log_readback": true
+  }
+}

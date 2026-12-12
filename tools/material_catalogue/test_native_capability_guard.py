@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -54,7 +55,9 @@ class NativeCapabilityGuardTests(unittest.TestCase):
 
     def test_coherent_authored_and_generated_change_cannot_rebaseline(self):
         path = self.root / "materials/catalogue/catalogue.json"
-        catalogue = compiler.load_catalogue(path)
+        # The retained route intentionally uses its original schema, even when
+        # the current compiler admits a later, separately pinned successor.
+        catalogue = json.loads(path.read_bytes())
         catalogue["native"]["capabilities"][7]["hard_surface"] = False
         path.write_bytes(compiler.canonical_json(catalogue))
         (self.root / guard.NATIVE_CAPABILITY_HEADER).write_bytes(native_capabilities.render(catalogue))

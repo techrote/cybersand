@@ -1,0 +1,29 @@
+{
+  "invocations": [
+    {
+      "cause": "Caller supplied nonexistent principal-execution-register-1113-bare-replay.json; immutable original input was not modified.",
+      "exit_code": 1,
+      "failed_input": "docs/audits/material-renaissance-admission-closure-003/qualification/principal-execution-register-1113-bare-replay.json",
+      "reader": "review_register_augmentation.py",
+      "status": "failed-before-output"
+    },
+    {
+      "actual_input": "docs/audits/material-renaissance-admission-closure-003/qualification/principal-execution-register-1113.json",
+      "exit_code": 0,
+      "output": "register-augmentation-1113-independent-review.json",
+      "output_sha256": "6ebf3c056d85d3bfdabf3981874af844e615811508e00c1497da5958d4dd2eed",
+      "reader": "review_register_augmentation.py",
+      "status": "passed"
+    },
+    {
+      "exit_code": 0,
+      "output": "expanded-final-reader-1113-calibration.json",
+      "output_sha256": "4d1656f46dcd8c7b681c59f8e2a6145e8e86581099fb8de5f34951af8b1b30b9",
+      "reader": "review_closure_register_final_augmented.py",
+      "status": "passed"
+    }
+  ],
+  "new_native_executions": 0,
+  "schema": "cybersand.material-closure-003.review-invocation-notes.v1",
+  "scope": "Reader intake and calibration only; no native/application execution and no product qualification failure."
+}

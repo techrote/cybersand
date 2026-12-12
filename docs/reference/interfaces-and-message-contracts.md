@@ -6,7 +6,7 @@ status: Current
 scope: Current C ABI, procedural-generation C++/Godot surfaces and private packed layouts; proposed gameplay/reconfiguration contracts remain distinct
 keywords: [C API v2, material_info_v3, material_info_v4, body packet, INPUT_STRIDE, RG8, gameplay command]
 related-documents: [../architecture/data-ownership-and-lifetimes.md, ../architecture/simulation-tick-and-threading.md, ../architecture/rendering-and-gameplay-bridges.md, level-saves-and-replay.md, ../architecture/pressure-optimization.md]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-11
 ---
 
 # Interfaces and message contracts
@@ -337,6 +337,13 @@ not complete replay capture or process-memory accounting.
 `request_render_full_refresh` are GDScript methods, not a stable native ABI.
 Web calls its exclusive native adapter synchronously and does not instantiate
 this worker protocol. Source: [simulation_worker.gd](../../godot/scripts/simulation_worker.gd).
+
+**007 experimental successor:** `workbench_pause_request_serial()` returns the
+mutex-protected submitted frame-Pause ticket. The existing worker-exclusive
+`lab_context.workbench_pause_ack_serial` now appears in common Water/Workbench
+publication; its meaning and writers are unchanged. A consumer still needs the
+actual submitted ticket, paused state and applicable generation/control fences.
+Absence is not success. See the [threading contract](../architecture/simulation-tick-and-threading.md#current-desktop-worker-loop).
 Ownership and timing are defined by [lifetimes](../architecture/data-ownership-and-lifetimes.md)
 and [step order](../architecture/simulation-tick-and-threading.md).
 
@@ -533,6 +540,27 @@ their displayed generation only after successful upload of the corresponding
 render serial; main uses that transition to invalidate vapour history. This is
 private GDScript snapshot metadata and does not change the native C ABI.
 
+Main's optional zero-source vapour certificate is private presentation state,
+not a snapshot field, worker acknowledgement or native C ABI extension. It
+observes the accepted copied image and immutable full upload on the main thread;
+it exposes neither mutable World storage nor a cross-thread resource. The
+[appearance contract](../systems/material-appearance-and-rendering.md) owns its
+source-ID, shader/binding and unknown-fallback conditions; the
+[lifetime table](../architecture/data-ownership-and-lifetimes.md) owns retirement.
+
+**Experimental admission-003 material-domain value API:**
+`CyberNativeCellWorld.presentation_material_domain(bytes, extent, channels)`
+returns a detached 32-byte material-ID bitset for one complete R8/RG8 plane.
+ID `i` occupies bit `i % 8` in byte `i / 8`; all IDs 0–255 are reported without
+catalogue interpretation. Only first-channel bytes contribute. Invalid positive
+extent, unsupported channels, nonexact payload length or a proof budget above
+4,194,304 pixels / 8,388,608 bytes returns an empty array. This pure classification
+reads no World, retains no input pointer and grants no publication/ACK authority.
+An actual shader specialization still requires both texture histories, immutable
+upload/ownership epochs, exact source compatibility and conservative fallback.
+The [component evidence](../audits/cumulative-foundation-definitive-admission-003/2026-12-08-material-domain-scanner.md)
+separates the scanner oracle from unexecuted final engine/Windows acceptance.
+
 See [snapshot fields](../../godot/scripts/simulation_snapshot.gd),
 [lifetime](../architecture/data-ownership-and-lifetimes.md) and
 [consumption/failure](../architecture/rendering-and-gameplay-bridges.md).
@@ -624,6 +652,31 @@ owns modes and limits. Body messages and saves retain their existing schemas.
 ## Issue #13 experiment checkpoint
 
 `CyberSimulationWorker.queue_lab(Dictionary)` is a developer-lab command boundary: reset/floor, single-step, release and a two-release schedule. `CyberSimulationSnapshot.lab_context` publishes copied status/input metadata. [Tower controls](../operations/experiment-tower.md) own semantics; this is separate from CYSD1 and the C ABI.
+
+The private desktop `try_queue_paused_step(command, fence)` fast path adds a
+non-overwriting accepted/deferred result for an already admitted cell-only
+Workbench Step. The fence contains copied `generation`, starting `tick`, request
+`serial` and `pause_ack`; accepted submission returns its token and consumes only
+the later dispatch flag. Deferral mutates neither the existing lab slot nor its
+revisions. The exclusive worker validates and claims the exact token before its
+ordinary native tick. A single copied `paused_step_disposition` identifies that
+token/generation/start tick/serial as completed or cancelled. Completion still
+requires healthy publication and the full ordinary Main snapshot consumer;
+cancellation never supplies success or automatic retry. Published cell-only and
+pause-ACK proof contains values, not live controller/World references. These are
+private desktop metadata, not a new C ABI, replay format, general queue or
+target-tick protocol. See the [thread/claim contract](../architecture/simulation-tick-and-threading.md)
+and [dated validation boundary](../audits/2026-12-07-paused-native-step-intent-admission.md).
+
+For a healthy completed private Step, copied `paused_step_completion_ready`
+metadata may provide distinct next-admission readiness while the ticking
+snapshot remains `paused=false`. A fence using that ticket adds
+`completion_publication` and `completion_step_serial`; the worker checks its
+private exact-publication ticket, current owner identity and all original idle
+fences. Pause ACK is not manufactured. The ticket is consumed once, and its
+pause/control/edit/settings epochs are revalidated before native execution.
+Ordinary paused proof remains valid; legacy fallback Steps do not mint a new
+ticket. See the [bounded protocol and tests](../audits/2026-12-07-paused-step-completion-readiness-proposal.md).
 
 ### Desktop Water exit receipts
 
@@ -1469,6 +1522,17 @@ and add `accepted`, `consumed`, `reason`, `changed_cells`, worker tick, charge a
 cooldown. `accept_equipment_feedback` admits only matching current identity and
 new readback; a matching pending token is consumed before applying recoil.
 Refused use cannot apply recoil or silently change item ownership.
+
+**007 C2 copy implementation retained in the selected successor:** owner-local
+`CyberPhysicalUsableRuntime.advance()` performs the same physical engine
+operation as `step()` without constructing a discarded return snapshot.
+The existing public `step()` continues returning its detached snapshot.
+Only the worker's two ignored-return calls use `advance()`; the completed
+publication boundary still obtains `physical_snapshot()`. Its actor rows and
+all other published owner collections remain detached. See
+[physical usable runtime](../../godot/scripts/physical_usable_runtime.gd),
+[shared snapshot assembly](../../godot/scripts/usable_runtime.gd) and the
+[source-specific comparison scope](../operations/performance-purge-007.md#selected-experimental-scope).
 
 `observation.equipment` exposes the physical grip/body pose, current and requested
 aim, limits, clearance, release/reattach readiness, selected usable, cooldown,

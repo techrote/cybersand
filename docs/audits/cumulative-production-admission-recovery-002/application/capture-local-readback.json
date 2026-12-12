@@ -1,0 +1,2184 @@
+{
+  "capsule": {
+    "bytes": 27687,
+    "members": {
+      "baseline-001-incomplete.json": {
+        "bytes": 231,
+        "sha256": "4c9a190229e19f1ef8171fa4a275bedf9518d3a364cfbd23f730498e6b5389d4"
+      },
+      "baseline-001-process.json": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "baseline-001.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "baseline-002-process.json": {
+        "bytes": 910,
+        "sha256": "e81ff80f2248dd31861899ec27e45b750b3fdaf9abeaca0971776816dba2a6a8"
+      },
+      "baseline-002.log": {
+        "bytes": 18075,
+        "sha256": "e519f9c55f19b34b546f532a501d6c161e63414b16a7e681896ce85b8544ba6b"
+      },
+      "candidate-003-process.json": {
+        "bytes": 2533,
+        "sha256": "4289a233b1b1c6605cea6e866c036b58200096aa3803f0617d87641eadfd0a99"
+      },
+      "candidate-003.log": {
+        "bytes": 18059,
+        "sha256": "f8a797a8ec098ce521df44e332081e91a6d05fadedcb6a7e188b2b738057c452"
+      },
+      "import.log": {
+        "bytes": 82939,
+        "sha256": "416faa6f4005a67dbc0f6ba53ad310460385aaa6d3a5aa07b7e918f8bfc05fae"
+      },
+      "original-controls/controls.json": {
+        "bytes": 3810,
+        "sha256": "e5ccc0c07b9d465db5a4a4e6b353c3f4e8259c1211eeb6eef0407f2f3762ae56"
+      },
+      "original-controls/test_art_undo-profile/godot/app_userdata/Cyber Sand Reference Sandbox/art-traffic/55155aa02c95dc4458446a205833488f.jsonl": {
+        "bytes": 25629,
+        "sha256": "0875f99ca01086ed0fa260b36268158ea596ba38ffdea29a57d16007b90ce405"
+      },
+      "original-controls/test_art_undo-profile/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+        "bytes": 22871,
+        "sha256": "419456559e53b3d61ba6c71289d7cdabb4385115a63e15a12251670581e59073"
+      },
+      "original-controls/test_art_undo.log": {
+        "bytes": 22985,
+        "sha256": "257eed386025731f87f965e56ff49ba56517ff8e1ad0d162e1c7499e1cbf885f"
+      },
+      "original-controls/test_paint_editor_executor-profile/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+        "bytes": 150,
+        "sha256": "0f52ff270e212cc7226b59e1378530dbc1b3021385f044031689328d84bc9787"
+      },
+      "original-controls/test_paint_editor_executor.log": {
+        "bytes": 264,
+        "sha256": "4ab51060968e060e1d12c8d7ea9a4b18f6c94e03fe1cea1e8ace6e453c6ec239"
+      },
+      "original-controls/test_paint_editor_native-profile/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+        "bytes": 6371,
+        "sha256": "a0be3e20aecf3bf2a98677eb6931db85abaa6fac49d8cc9a7561eba312afa6e6"
+      },
+      "original-controls/test_paint_editor_native.log": {
+        "bytes": 6485,
+        "sha256": "d3c56085f7a34dd3aaa195872305af61052773fa7ade2d805993b800112f8996"
+      },
+      "original-controls/test_paint_editor_workbench-profile/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log": {
+        "bytes": 127968,
+        "sha256": "e1806c703bfa4458ac4a17e2c651c98c138a0936ca9e7cd3e328d565fae79bfa"
+      },
+      "original-controls/test_paint_editor_workbench-profile/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-paint001-mounted-acceptance.json": {
+        "bytes": 1302,
+        "sha256": "d75c49d4a3fb42ac269882afeea2e6e0384e0b87617b12875972ac27bd31060d"
+      },
+      "original-controls/test_paint_editor_workbench.log": {
+        "bytes": 128082,
+        "sha256": "67914006aef356279ed99d820ded3f373b6b89d368618d597095e598ed569abe"
+      }
+    },
+    "path": "capture-local-originals.tar.gz",
+    "sha256": "862506f8c9d942194d807632144b1f2ecc6328042fa170a0482c9f80966285ad"
+  },
+  "censored": {
+    "acceptance_credit": false,
+    "actual_exit_unknown": true,
+    "raw_log_bytes": 0,
+    "raw_process_receipt_bytes": 0,
+    "reason": "ENOSPC before raw log and process receipt could be retained",
+    "status": "apparatus_incomplete"
+  },
+  "controls": [
+    {
+      "process": {
+        "command": [
+          "taskset",
+          "-c",
+          "0-4",
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cybersand-recovery-capture/godot",
+          "--script",
+          "res://tests/test_paint_editor_executor.gd"
+        ],
+        "engine_error": false,
+        "log_sha256": "4ab51060968e060e1d12c8d7ea9a4b18f6c94e03fe1cea1e8ace6e453c6ec239",
+        "name": "test_paint_editor_executor",
+        "registered_case": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_paint_editor_executor.gd"
+          ],
+          "name": "test_paint_editor_executor",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 0.9190525710000657,
+        "worker_sha256": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c"
+      },
+      "terminal_records": [
+        {
+          "prefix": "PAINT_EXECUTOR",
+          "record": {
+            "checks": 21,
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "process": {
+        "command": [
+          "taskset",
+          "-c",
+          "0-4",
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cybersand-recovery-capture/godot",
+          "--script",
+          "res://tests/test_paint_editor_native.gd"
+        ],
+        "engine_error": false,
+        "log_sha256": "d3c56085f7a34dd3aaa195872305af61052773fa7ade2d805993b800112f8996",
+        "name": "test_paint_editor_native",
+        "registered_case": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_paint_editor_native.gd"
+          ],
+          "name": "test_paint_editor_native",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 31.204387804998987,
+        "worker_sha256": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c"
+      },
+      "terminal_records": [
+        {
+          "prefix": "PAINT_EDITOR_NATIVE",
+          "record": {
+            "cancellation_observations": [
+              {
+                "before_stop": {
+                  "applied": 4096,
+                  "art_busy": false,
+                  "authoring_generation": 1,
+                  "busy": true,
+                  "changed": 4096,
+                  "checked": 16384,
+                  "epoch": 6,
+                  "erase_allowed": true,
+                  "error": "",
+                  "executing": true,
+                  "extent": "(512, 512)",
+                  "flatten_busy": false,
+                  "generation": 3,
+                  "legacy_busy": false,
+                  "operation_id": 18,
+                  "paint_allowed": true,
+                  "paused": true,
+                  "queued": false,
+                  "receipt_ready": false,
+                  "requested_cells": 16384,
+                  "result_operation_id": 0,
+                  "revision": 4138,
+                  "settings_revision": 3,
+                  "slices": 5,
+                  "status": "executing",
+                  "tick": 0,
+                  "transition_busy": false
+                },
+                "receipt": {
+                  "after_size": 8192,
+                  "applied": 8192,
+                  "authoring_generation": 1,
+                  "backend": "CyberNativeCellWorld",
+                  "before_size": 8192,
+                  "cells_size": 24576,
+                  "changed": 8192,
+                  "checked": 16384,
+                  "elapsed_usec": 136602,
+                  "generation": 3,
+                  "kind": "edit",
+                  "maximum_slice_usec": 33785,
+                  "observed_generation": 3,
+                  "operation_id": 18,
+                  "reason": "Operation cancelled.",
+                  "recovery_possible": true,
+                  "requested_cells": 16384,
+                  "revision": 8234,
+                  "slices": 7,
+                  "status": "partial",
+                  "termination": "cancelled",
+                  "tick": 0
+                },
+                "receipt_observed_usec": 20231044,
+                "stop_requested_usec": 20210302,
+                "stop_response": {
+                  "acknowledged": false,
+                  "epoch": 7
+                }
+              }
+            ],
+            "checks": 138,
+            "deterministic_cancellation": {
+              "after_size": 4096,
+              "applied": 4096,
+              "authoring_generation": 1,
+              "backend": "CyberNativeCellWorld",
+              "before_size": 4096,
+              "cells_size": 12288,
+              "changed": 4096,
+              "checked": 16384,
+              "elapsed_usec": 42813,
+              "generation": 1,
+              "kind": "edit",
+              "maximum_slice_usec": 11170,
+              "observed_generation": 1,
+              "operation_id": 1,
+              "reason": "Operation cancelled.",
+              "recovery_possible": true,
+              "requested_cells": 16384,
+              "revision": 4098,
+              "slices": 6,
+              "status": "partial",
+              "termination": "cancelled",
+              "tick": 0
+            },
+            "failures": [],
+            "measurements": [
+              {
+                "cells": 65536,
+                "elapsed_usec": 933575,
+                "extent": 512,
+                "maximum_slice_usec": 57369,
+                "slices": 32
+              },
+              {
+                "cells": 65536,
+                "elapsed_usec": 867215,
+                "extent": 1024,
+                "maximum_slice_usec": 44119,
+                "slices": 32
+              },
+              {
+                "cells": 65536,
+                "elapsed_usec": 818455,
+                "extent": 2048,
+                "maximum_slice_usec": 41126,
+                "slices": 32
+              },
+              {
+                "cells": 262144,
+                "elapsed_usec": 3348470,
+                "extent": 512,
+                "maximum_slice_usec": 46800,
+                "slices": 128
+              }
+            ],
+            "native_material_witnesses": [
+              {
+                "region": [
+                  40,
+                  40,
+                  3,
+                  3
+                ],
+                "sha256": "00aabbd38cdf9752c3e38db96f32defeee66108c481957a45419d864d31f0523"
+              },
+              {
+                "region": [
+                  44,
+                  40,
+                  3,
+                  1
+                ],
+                "sha256": "b1e0f36665e74869d646dd321b02c2317857510658a68c16428de5d5340df7c3"
+              },
+              {
+                "region": [
+                  41,
+                  40,
+                  3,
+                  3
+                ],
+                "sha256": "00aabbd38cdf9752c3e38db96f32defeee66108c481957a45419d864d31f0523"
+              },
+              {
+                "region": [
+                  100,
+                  100,
+                  2,
+                  1
+                ],
+                "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+              },
+              {
+                "region": [
+                  510,
+                  510,
+                  2,
+                  2
+                ],
+                "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+              },
+              {
+                "region": [
+                  120,
+                  120,
+                  128,
+                  128
+                ],
+                "sha256": "5e8e474ef089307d716973b6f748e64bbc641ecbd4c3fd95f5984bcce16dff19"
+              },
+              {
+                "region": [
+                  120,
+                  120,
+                  128,
+                  128
+                ],
+                "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+              },
+              {
+                "region": [
+                  256,
+                  256,
+                  256,
+                  256
+                ],
+                "sha256": "7ed74863c3516148177f129fb4468313a149b8d47ef42bff96c00524691f3cbd"
+              },
+              {
+                "region": [
+                  768,
+                  768,
+                  256,
+                  256
+                ],
+                "sha256": "7ed74863c3516148177f129fb4468313a149b8d47ef42bff96c00524691f3cbd"
+              },
+              {
+                "region": [
+                  1792,
+                  1792,
+                  256,
+                  256
+                ],
+                "sha256": "7ed74863c3516148177f129fb4468313a149b8d47ef42bff96c00524691f3cbd"
+              },
+              {
+                "region": [
+                  0,
+                  0,
+                  512,
+                  512
+                ],
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            ],
+            "replacement_retirement": {
+              "applied": 0,
+              "authoring_generation": 1,
+              "backend": "CyberNativeCellWorld",
+              "changed": 0,
+              "checked": 0,
+              "elapsed_usec": 28,
+              "generation": 9,
+              "kind": "edit",
+              "maximum_slice_usec": 21,
+              "observed_generation": 10,
+              "operation_id": 31,
+              "reason": "Operation cancelled.",
+              "recovery_possible": false,
+              "requested_cells": 65536,
+              "revision": 475184,
+              "slices": 1,
+              "status": "cancelled",
+              "termination": "cancelled",
+              "tick": 0
+            },
+            "source_identity": {
+              "main.gd": "fffabb222400df563b0fe492a4b9fe27d98f2dc626689ee80370675a8b3ee9ad",
+              "native_linux": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+              "shared_workbench.gd": "8361f86b28b13462be82aae46a8a45253c586f603f8bfc3d4c717f68825e0bbb",
+              "simulation_worker.gd": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c",
+              "test_paint_editor_native.gd": "7154c57b0a6375afbddc317f34207474f0773642d059fe9e0dde9e2b4cd09196",
+              "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+              "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+              "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+              "workbench_paint_editor_overlay.gd": "23b182e46738a94995dcc96b9f2619c395db27d809d8f4d4ce8cdc530da9d6c6",
+              "workbench_paint_editor_shapes.gd": "07dd9f1bb0f4468bbd7837f9b99e1d5c59aed8fb3a483cb8da9c6835ff0c9aac",
+              "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+            },
+            "witness_sha256": "ea6b77bff2f83d3a1248bc3589a47339722277ed17a3b44f3adba151b6d6f231",
+            "workers": 0
+          }
+        }
+      ]
+    },
+    {
+      "process": {
+        "command": [
+          "taskset",
+          "-c",
+          "0-4",
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cybersand-recovery-capture/godot",
+          "--script",
+          "res://tests/test_paint_editor_workbench.gd"
+        ],
+        "engine_error": false,
+        "log_sha256": "67914006aef356279ed99d820ded3f373b6b89d368618d597095e598ed569abe",
+        "name": "test_paint_editor_workbench",
+        "registered_case": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_paint_editor_workbench.gd"
+          ],
+          "name": "test_paint_editor_workbench",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 16.199493742002232,
+        "worker_sha256": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c"
+      },
+      "terminal_records": [
+        {
+          "prefix": "PAINT_EDITOR_WORKBENCH",
+          "record": {
+            "checks": 64,
+            "failures": [],
+            "frame_gap_p95_usec": 19391,
+            "frame_gap_p99_usec": 62141,
+            "frame_samples": 315,
+            "maximum_frame_gap_usec": 323086,
+            "reopen": ""
+          }
+        }
+      ]
+    },
+    {
+      "process": {
+        "command": [
+          "taskset",
+          "-c",
+          "0-4",
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cybersand-recovery-capture/godot",
+          "--script",
+          "res://tests/test_art_undo.gd"
+        ],
+        "engine_error": false,
+        "log_sha256": "257eed386025731f87f965e56ff49ba56517ff8e1ad0d162e1c7499e1cbf885f",
+        "name": "test_art_undo",
+        "registered_case": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_art_undo.gd"
+          ],
+          "name": "test_art_undo",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 33.91027364399997,
+        "worker_sha256": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c"
+      },
+      "terminal_records": [
+        {
+          "prefix": "ART_UNDO_RESULT",
+          "record": {
+            "checks": 260,
+            "failures": [],
+            "measurements": [
+              {
+                "cells": 262656,
+                "elapsed_usec": 16223160,
+                "history_segments": 2
+              }
+            ],
+            "native_material_witnesses": [
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  96
+                ],
+                "sha256": "89aff1346c08d21b569034d5e7a87b6653a60a296a1fcf8dc452abed594470ef"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  96
+                ],
+                "sha256": "53ccc85c5341f3da8f62e38bc27e8e11caaf1fde30289d9b93be5bcfee316268"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  96
+                ],
+                "sha256": "89aff1346c08d21b569034d5e7a87b6653a60a296a1fcf8dc452abed594470ef"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  96
+                ],
+                "sha256": "53ccc85c5341f3da8f62e38bc27e8e11caaf1fde30289d9b93be5bcfee316268"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  96
+                ],
+                "sha256": "89aff1346c08d21b569034d5e7a87b6653a60a296a1fcf8dc452abed594470ef"
+              },
+              {
+                "region": [
+                  250,
+                  250,
+                  1,
+                  1
+                ],
+                "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  96
+                ],
+                "sha256": "89aff1346c08d21b569034d5e7a87b6653a60a296a1fcf8dc452abed594470ef"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  96
+                ],
+                "sha256": "53ccc85c5341f3da8f62e38bc27e8e11caaf1fde30289d9b93be5bcfee316268"
+              },
+              {
+                "region": [
+                  60,
+                  60,
+                  2,
+                  1
+                ],
+                "sha256": "17e29c48e71601d203e91c44a410e01d871d1faee01c7f2eafd7c6b009cc2773"
+              },
+              {
+                "region": [
+                  60,
+                  60,
+                  2,
+                  1
+                ],
+                "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+              },
+              {
+                "region": [
+                  60,
+                  60,
+                  2,
+                  1
+                ],
+                "sha256": "17e29c48e71601d203e91c44a410e01d871d1faee01c7f2eafd7c6b009cc2773"
+              },
+              {
+                "region": [
+                  60,
+                  60,
+                  2,
+                  1
+                ],
+                "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+              },
+              {
+                "region": [
+                  50,
+                  50,
+                  401,
+                  401
+                ],
+                "sha256": "5340736973d29d62d7a90a622fef9dc4d85c3d9813b21659d0f5f0bd1531a1b3"
+              },
+              {
+                "region": [
+                  50,
+                  50,
+                  401,
+                  401
+                ],
+                "sha256": "f98ef9d71739a2c45888b8dbe5420010d6bc14a414e36fb27a1fea061d09e5c6"
+              },
+              {
+                "region": [
+                  50,
+                  50,
+                  401,
+                  401
+                ],
+                "sha256": "5340736973d29d62d7a90a622fef9dc4d85c3d9813b21659d0f5f0bd1531a1b3"
+              },
+              {
+                "region": [
+                  50,
+                  50,
+                  401,
+                  401
+                ],
+                "sha256": "5340736973d29d62d7a90a622fef9dc4d85c3d9813b21659d0f5f0bd1531a1b3"
+              },
+              {
+                "region": [
+                  50,
+                  50,
+                  401,
+                  401
+                ],
+                "sha256": "f98ef9d71739a2c45888b8dbe5420010d6bc14a414e36fb27a1fea061d09e5c6"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  128
+                ],
+                "sha256": "5e12ce84524396dcd794b2e13a4f97e41307ca43ac0c18333320db0852ba205a"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  128
+                ],
+                "sha256": "57383fd52ade5c377b137a936401302bb8b773f3481ae82efb23a8ee9252afc2"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  128
+                ],
+                "sha256": "c6662f60ca1a28c1a2c1b18eabe366bd7a460e172986bd3406c84e4f698aa205"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  128
+                ],
+                "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  128,
+                  128
+                ],
+                "sha256": "5e12ce84524396dcd794b2e13a4f97e41307ca43ac0c18333320db0852ba205a"
+              },
+              {
+                "region": [
+                  80,
+                  80,
+                  1,
+                  1
+                ],
+                "sha256": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece"
+              },
+              {
+                "region": [
+                  90,
+                  90,
+                  2,
+                  1
+                ],
+                "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  512,
+                  512
+                ],
+                "sha256": "759c6b182beb91cef9d7a9856d6854cb3f52dfd82698992aa82fb2b4694dcf01"
+              },
+              {
+                "region": [
+                  20,
+                  532,
+                  512,
+                  1
+                ],
+                "sha256": "780f55a1268c71fccc837223a13ada97dfa54d40d5380e7a566e5e3371870e50"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  512,
+                  512
+                ],
+                "sha256": "759c6b182beb91cef9d7a9856d6854cb3f52dfd82698992aa82fb2b4694dcf01"
+              },
+              {
+                "region": [
+                  20,
+                  532,
+                  512,
+                  1
+                ],
+                "sha256": "780f55a1268c71fccc837223a13ada97dfa54d40d5380e7a566e5e3371870e50"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  512,
+                  512
+                ],
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              {
+                "region": [
+                  20,
+                  532,
+                  512,
+                  1
+                ],
+                "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  512,
+                  512
+                ],
+                "sha256": "759c6b182beb91cef9d7a9856d6854cb3f52dfd82698992aa82fb2b4694dcf01"
+              },
+              {
+                "region": [
+                  20,
+                  532,
+                  512,
+                  1
+                ],
+                "sha256": "780f55a1268c71fccc837223a13ada97dfa54d40d5380e7a566e5e3371870e50"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  512,
+                  512
+                ],
+                "sha256": "759c6b182beb91cef9d7a9856d6854cb3f52dfd82698992aa82fb2b4694dcf01"
+              },
+              {
+                "region": [
+                  20,
+                  532,
+                  512,
+                  1
+                ],
+                "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  512,
+                  512
+                ],
+                "sha256": "759c6b182beb91cef9d7a9856d6854cb3f52dfd82698992aa82fb2b4694dcf01"
+              },
+              {
+                "region": [
+                  20,
+                  532,
+                  512,
+                  1
+                ],
+                "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  512,
+                  512
+                ],
+                "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              },
+              {
+                "region": [
+                  20,
+                  532,
+                  512,
+                  1
+                ],
+                "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+              },
+              {
+                "region": [
+                  20,
+                  20,
+                  512,
+                  512
+                ],
+                "sha256": "759c6b182beb91cef9d7a9856d6854cb3f52dfd82698992aa82fb2b4694dcf01"
+              },
+              {
+                "region": [
+                  20,
+                  532,
+                  512,
+                  1
+                ],
+                "sha256": "780f55a1268c71fccc837223a13ada97dfa54d40d5380e7a566e5e3371870e50"
+              }
+            ],
+            "provider_boundary_fixture": "controlled states; no HTTP request",
+            "source_identity": {
+              "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+              "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+              "display": "headless",
+              "godot": "4.7-stable (official)",
+              "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+              "os": "Linux",
+              "shared_workbench.gd": "8361f86b28b13462be82aae46a8a45253c586f603f8bfc3d4c717f68825e0bbb",
+              "simulation_worker.gd": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c",
+              "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+              "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+              "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+              "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+              "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+            },
+            "workers": 1
+          }
+        }
+      ]
+    }
+  ],
+  "disposition": "Draft/HOLD",
+  "experiments": [
+    {
+      "capture_512_median_usec": 1085803,
+      "label": "baseline-002",
+      "receipt": {
+        "command": [
+          "taskset",
+          "-c",
+          "0-4",
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cybersand-recovery-capture/godot",
+          "--script",
+          "res://tests/probe_recovery_capture_service.gd"
+        ],
+        "cpu_system_seconds": 8.250678,
+        "cpu_user_seconds": 27.094368,
+        "fixture_sha256": "6aa96316efd3f2125b1b449fdaa576a7819424da1227816c556febebb33b8e7e",
+        "label": "baseline-002",
+        "log_sha256": "e519f9c55f19b34b546f532a501d6c161e63414b16a7e681896ce85b8544ba6b",
+        "returncode": 0,
+        "source_commit": "c6fb494a5a67a055866bac5604774aaf503e8267",
+        "started_utc": "2026-12-04T15:59:16.018015+00:00",
+        "timed_out": false,
+        "timeout_seconds": 180,
+        "wall_seconds": 34.3830806320002,
+        "worker_sha256": "4073b1ea2ac4d447ff24f544e61d3f33acc230d135118f96c4499fe712016cd0"
+      },
+      "terminal_result": {
+        "checks": 83,
+        "failures": [],
+        "full_captures": [
+          {
+            "full_capture_cells": 2097152,
+            "sha256": "099dbf967fd5599037f74a6b6a7f8755dc97a1cd961791c3d98d5f7706699672",
+            "wall_usec": 9433571
+          }
+        ],
+        "material_witnesses": [
+          {
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          {
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+          },
+          {
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+          },
+          {
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          {
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+          },
+          {
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+          },
+          {
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          {
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+          },
+          {
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+          },
+          {
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              512,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              1024,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              1536,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "sha256": "170eef3f82505cba2e26279ebdee8e0d5c60fb41d719c7bdafce76769f9b974a"
+          },
+          {
+            "region": [
+              512,
+              512,
+              512,
+              512
+            ],
+            "sha256": "170eef3f82505cba2e26279ebdee8e0d5c60fb41d719c7bdafce76769f9b974a"
+          },
+          {
+            "region": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "sha256": "170eef3f82505cba2e26279ebdee8e0d5c60fb41d719c7bdafce76769f9b974a"
+          },
+          {
+            "region": [
+              1536,
+              512,
+              512,
+              512
+            ],
+            "sha256": "170eef3f82505cba2e26279ebdee8e0d5c60fb41d719c7bdafce76769f9b974a"
+          }
+        ],
+        "samples": [
+          {
+            "cells": 4096,
+            "checked": 4096,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "slices": 1,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 41745
+          },
+          {
+            "cells": 16384,
+            "checked": 16384,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "slices": 4,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 176166
+          },
+          {
+            "cells": 65536,
+            "checked": 65536,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "slices": 16,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 471784
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1582163
+          },
+          {
+            "cells": 4096,
+            "checked": 4096,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "slices": 1,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 17146
+          },
+          {
+            "cells": 16384,
+            "checked": 16384,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "slices": 4,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 68498
+          },
+          {
+            "cells": 65536,
+            "checked": 65536,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "slices": 16,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 269645
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1065777
+          },
+          {
+            "cells": 4096,
+            "checked": 4096,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "slices": 1,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 23239
+          },
+          {
+            "cells": 16384,
+            "checked": 16384,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "slices": 4,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 68525
+          },
+          {
+            "cells": 65536,
+            "checked": 65536,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "slices": 16,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 308097
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1509503
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1076191
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              512,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1077776
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              1024,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1084295
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              1536,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1148617
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1531093
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              512,
+              512,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1108176
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1081905
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              1536,
+              512,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1085803
+          }
+        ],
+        "scope": "Local headless causal observation; no application or physical acceptance",
+        "source_identity": {
+          "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+          "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+          "display": "headless",
+          "godot": "4.7-stable (official)",
+          "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+          "os": "Linux",
+          "probe_sha256": "6aa96316efd3f2125b1b449fdaa576a7819424da1227816c556febebb33b8e7e",
+          "shared_workbench.gd": "8361f86b28b13462be82aae46a8a45253c586f603f8bfc3d4c717f68825e0bbb",
+          "simulation_worker.gd": "4073b1ea2ac4d447ff24f544e61d3f33acc230d135118f96c4499fe712016cd0",
+          "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+          "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+          "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+          "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+          "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+        },
+        "workers": 1
+      }
+    },
+    {
+      "capture_512_median_usec": 607784,
+      "label": "candidate-003",
+      "receipt": {
+        "command": [
+          "taskset",
+          "-c",
+          "0-4",
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/tmp/cybersand-recovery-capture/godot",
+          "--script",
+          "res://tests/probe_recovery_capture_service.gd"
+        ],
+        "cpu_system_seconds": 6.055350000000001,
+        "cpu_user_seconds": 31.0075,
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "immutable_inputs": true,
+        "inputs_after": {
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+          "godot/scripts/simulation_worker.gd": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c",
+          "godot/scripts/workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+          "godot/tests/probe_recovery_capture_service.gd": "6aa96316efd3f2125b1b449fdaa576a7819424da1227816c556febebb33b8e7e",
+          "godot/tests/test_art_undo.gd": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599"
+        },
+        "inputs_before": {
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+          "godot/scripts/simulation_worker.gd": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c",
+          "godot/scripts/workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+          "godot/tests/probe_recovery_capture_service.gd": "6aa96316efd3f2125b1b449fdaa576a7819424da1227816c556febebb33b8e7e",
+          "godot/tests/test_art_undo.gd": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599"
+        },
+        "label": "candidate-003",
+        "log_sha256": "f8a797a8ec098ce521df44e332081e91a6d05fadedcb6a7e188b2b738057c452",
+        "returncode": 0,
+        "scope": "Local headless causal experiment on five selected CPUs; no hosted or physical acceptance",
+        "source_commit": "431b091ca7e5cdc1b6b6110b19baeb04e68314e0",
+        "started_utc": "2026-12-04T16:08:53.893672+00:00",
+        "timed_out": false,
+        "timeout_seconds": 180,
+        "wall_seconds": 33.75208632000067
+      },
+      "terminal_result": {
+        "checks": 83,
+        "failures": [],
+        "full_captures": [
+          {
+            "full_capture_cells": 2097152,
+            "sha256": "099dbf967fd5599037f74a6b6a7f8755dc97a1cd961791c3d98d5f7706699672",
+            "wall_usec": 7299339
+          }
+        ],
+        "material_witnesses": [
+          {
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          {
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+          },
+          {
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+          },
+          {
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          {
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+          },
+          {
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+          },
+          {
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          {
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+          },
+          {
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+          },
+          {
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              512,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              1024,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              1536,
+              0,
+              512,
+              512
+            ],
+            "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+          },
+          {
+            "region": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "sha256": "170eef3f82505cba2e26279ebdee8e0d5c60fb41d719c7bdafce76769f9b974a"
+          },
+          {
+            "region": [
+              512,
+              512,
+              512,
+              512
+            ],
+            "sha256": "170eef3f82505cba2e26279ebdee8e0d5c60fb41d719c7bdafce76769f9b974a"
+          },
+          {
+            "region": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "sha256": "170eef3f82505cba2e26279ebdee8e0d5c60fb41d719c7bdafce76769f9b974a"
+          },
+          {
+            "region": [
+              1536,
+              512,
+              512,
+              512
+            ],
+            "sha256": "170eef3f82505cba2e26279ebdee8e0d5c60fb41d719c7bdafce76769f9b974a"
+          }
+        ],
+        "samples": [
+          {
+            "cells": 4096,
+            "checked": 4096,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "slices": 1,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 20908
+          },
+          {
+            "cells": 16384,
+            "checked": 16384,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "slices": 4,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 40913
+          },
+          {
+            "cells": 65536,
+            "checked": 65536,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "slices": 16,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 231422
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 536390
+          },
+          {
+            "cells": 4096,
+            "checked": 4096,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "slices": 1,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 23106
+          },
+          {
+            "cells": 16384,
+            "checked": 16384,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "slices": 4,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 48144
+          },
+          {
+            "cells": 65536,
+            "checked": 65536,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "slices": 16,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 132912
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 578415
+          },
+          {
+            "cells": 4096,
+            "checked": 4096,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "slices": 1,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 25718
+          },
+          {
+            "cells": 16384,
+            "checked": 16384,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "slices": 4,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 47248
+          },
+          {
+            "cells": 65536,
+            "checked": 65536,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "slices": 16,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 373707
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1592226
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1696733
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              512,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 607784
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              1024,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 485725
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              1536,
+              0,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 527042
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 469730
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              512,
+              512,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 841035
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1309190
+          },
+          {
+            "cells": 262144,
+            "checked": 262144,
+            "final_generation": 3,
+            "final_revision": 3,
+            "final_tick": 0,
+            "region": [
+              1536,
+              512,
+              512,
+              512
+            ],
+            "slices": 64,
+            "source_generation": 3,
+            "source_revision": 3,
+            "source_tick": 0,
+            "status": "completed",
+            "wall_usec": 1165023
+          }
+        ],
+        "scope": "Local headless causal observation; no application or physical acceptance",
+        "source_identity": {
+          "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+          "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+          "display": "headless",
+          "godot": "4.7-stable (official)",
+          "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+          "os": "Linux",
+          "probe_sha256": "6aa96316efd3f2125b1b449fdaa576a7819424da1227816c556febebb33b8e7e",
+          "shared_workbench.gd": "8361f86b28b13462be82aae46a8a45253c586f603f8bfc3d4c717f68825e0bbb",
+          "simulation_worker.gd": "4ae2fc809b04e3b0551c39ddd8571c5d4190466b604c6b70e5932deb1ae1075c",
+          "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+          "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+          "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+          "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+          "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+        },
+        "workers": 1
+      }
+    }
+  ],
+  "schema": "cybersand.cumulative-recovery.capture-local-readback.v1",
+  "scope": "Local Linux headless causal observation and four original controls; no hosted, graphical, full botanical or physical acceptance",
+  "source_candidate": "431b091ca7e5cdc1b6b6110b19baeb04e68314e0",
+  "source_worker_parent": "8fc646460eb84ad626345fb725e1de477aa83b34"
+}

@@ -1,0 +1,94 @@
+{
+  "disposition": "Draft/HOLD",
+  "historical_admission_checkpoint": {
+    "application_run_id": 47319071240,
+    "evidence": "docs/audits/cumulative-production-admission-closure-001/delivery/frozen-T-application-readback.json",
+    "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+    "native_run_id": 47307671197,
+    "original_outcome": "FAIL on Linux and Windows: original projected material ownership assertion accepted a forbidden edit. Strict biology passed separately on both platforms; evaluator and publication remained blocked.",
+    "selection_sha256": "e1807982021e44bdd387cd5de9b4626552d61a63e9b7aaedbb99790c2d621b15",
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "tree": "98973bcd22b8abd58798eea7e881eaaaaaa5293e"
+  },
+  "historical_completion_002_selection": {
+    "native_run_id": 47687302652,
+    "native_source": "3667199f026de6f446e0f52b10c2fce029181936",
+    "outcome": "Historical producer cold-portable failure retained; superseded as input selection only.",
+    "selection_sha256": "0eda1755b4bbd22dafa472b2804828c0e4d9b5ae0f266ef7f8ff5583a35b897e"
+  },
+  "historical_predecessor": {
+    "scope": "Cumulative Mechanical001 candidate selects exact native builds at6a21e6276a58725e108f93ba3768777f4208bd15 from47267723795. All five native Linux, ASan/UBSan, Windows MSVC and GDExtension jobs completed successfully. Compiled and build inputs must independently match the application candidate. Backend selection retains corrected addon0.35.2/core0.35.1 at ec375537. Historical native publication records retain their original identities. No production default or owner acceptance change.",
+    "selection_sha256": "08668c3efd3ce6654aa393a4ff1ecaeda52f569ef73629614bcc8cf1a0ca593f",
+    "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7"
+  },
+  "owner_physical_acceptance": false,
+  "platforms": {
+    "linux": {
+      "backend": {
+        "artifact_id": 15662033718,
+        "artifact_name": "rapier-production-backend-linux-46987534903-1",
+        "manifest_member": "backend/rapier-build.json",
+        "run_id": 46987534903,
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
+      },
+      "native": {
+        "source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+        "run_id": 48937988579,
+        "artifact_id": 16601531890,
+        "zip_sha256": "997f2108c81dbb656459d2c52f941519056aacf8da57c1f3ae66b0840085a446",
+        "artifact_name": "baseline010-runtime-linux-48937988579-1",
+        "manifest_member": "native/native-candidate.json"
+      }
+    },
+    "windows": {
+      "backend": {
+        "artifact_id": 15663767459,
+        "artifact_name": "rapier-production-backend-windows-46987534903-1",
+        "manifest_member": "backend/rapier-build.json",
+        "run_id": 46987534903,
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
+      },
+      "native": {
+        "source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+        "run_id": 48937988579,
+        "artifact_id": 16601347347,
+        "zip_sha256": "bac3990ce34a309d285ad02129bc64d97fa4073f3ea8317246aa8205a1f4b330",
+        "artifact_name": "baseline010-runtime-windows-48937988579-1",
+        "manifest_member": "native/native-candidate.json"
+      }
+    }
+  },
+  "schema": "cybersand.rapier-production.runtime-selection.v1",
+  "scope": "010A genuine S3 producer selection: exact sourceae8c4270, originalrun48937988579/attempt1, authenticated API artifact IDs and complete ZIP SHA256. Current compiled/build inputs and the complete original application registries must independently match. Retained Rapier backend selection remains unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.",
+  "historical_development_009_selection": {
+    "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
+    "native_run_id": 48833335735,
+    "scope": "Original009 runtime selection retained as historical identity. Superseded only by independently authenticated genuine010A producer artifacts; no old receipt is relabelled."
+  },
+  "historical_development_010a_s2_selection": {
+    "native_source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+    "native_run_id": 48929659280,
+    "selection_sha256": "c230d32f76bbbfda3f26b04bc911d3e3c6f756b2d3a9737837efe7cb04f06a31",
+    "platforms": {
+      "linux": {
+        "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+        "run_id": 48929659280,
+        "artifact_id": 16598186030,
+        "zip_sha256": "d73cc308e3e1402af055f00cccffe0da411527bde2ece7c0351046934cea2675",
+        "artifact_name": "baseline010-runtime-linux-48929659280-1",
+        "manifest_member": "native/native-candidate.json"
+      },
+      "windows": {
+        "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+        "run_id": 48929659280,
+        "artifact_id": 16598175363,
+        "zip_sha256": "9440fcf489a0638b82cbfa22e2107bd20371f767659d1a37b7b4611b7281d4e0",
+        "artifact_name": "baseline010-runtime-windows-48929659280-1",
+        "manifest_member": "native/native-candidate.json"
+      }
+    },
+    "scope": "Genuine S2 producer and original Q1/Q2 outcomes retained. Superseded only after the strict-GCC World source correction and authenticated genuine S3 rebuild; no prior build or failed qualification receipt is relabelled."
+  }
+}

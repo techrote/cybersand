@@ -1,0 +1,50 @@
+name: Admission003 performance purge007 retained Water Lab failure operands
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007]
+    paths: ['.github/performance-purge-007-evidence-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: performance-purge-007-evidence-readback
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  retained-waterlab:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate existing failure artifact and expose original operands
+        timeout-minutes: 6
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          python -m py_compile tools/admission_003/performance_purge_007/read_retained_evidence.py
+          python tools/ci/check_ci_provider_policy.py
+          python tools/admission_003/performance_purge_007/read_retained_evidence.py --waterlab-only --output build/waterlab-failure-readback
+      - name: Preserve exact raw JSON and readback
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-waterlab-failure-readback-${{ github.sha }}-${{ github.run_id }}
+          path: build/waterlab-failure-readback/
+          retention-days: 90
+          if-no-files-found: error
+          compression-level: 3

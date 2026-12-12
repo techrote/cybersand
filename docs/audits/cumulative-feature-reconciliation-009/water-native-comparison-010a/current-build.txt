@@ -1,0 +1,68 @@
+mkdir -p build
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O3 -DNDEBUG -pthread native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/bench/wave_waterwall.cpp -o build/wave_waterwall
+native/src/world.cpp: In member function ‘void cybersand::World::restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint&)’:
+native/src/world.cpp:2833:21: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<long unsigned int, short unsigned int>’ [-Wrange-loop-construct]
+ 2833 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+native/src/world.cpp:2833:21: note: use reference type to prevent copying
+ 2833 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+      |                     &
+native/src/world.cpp:2841:21: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<long unsigned int, short unsigned int>’ [-Wrange-loop-construct]
+ 2841 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+native/src/world.cpp:2841:21: note: use reference type to prevent copying
+ 2841 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+      |                     &
+native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+native/src/world.cpp:3947:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 3947 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+      |                                                             ^~~~~~~~~~
+In file included from native/src/world.cpp:4310:
+native/src/world_megaflora.inc: In member function ‘bool cybersand::World::update_rule_kernel(cybersand::RuleKernel, cybersand::Material, int64_t, int64_t, JobEffects*, const KernelReadCursor&, BotanicalEvaluation*)’:
+native/src/world_megaflora.inc:49:24: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+   49 |             const auto neighbour=visible_material(offset.x,offset.y);
+      |                        ^~~~~~~~~
+In file included from native/src/world.cpp:4303:
+native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+   12 |     const auto neighbour = [this, x, y](std::size_t index) {
+      |                ^~~~~~~~~
+native/src/world_megaflora.inc:111:15: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+  111 |         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+      |               ^~~~~~~~~
+native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+   12 |     const auto neighbour = [this, x, y](std::size_t index) {
+      |                ^~~~~~~~~
+In file included from native/src/world.cpp:6236:
+native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+ 1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+      |                          ^~~~~~~~
+native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+  996 |     std::size_t position = 0;
+      |                 ^~~~~~~~
+native/src/world_pressure.inc: In lambda function:
+native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+ 1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+      |                    ^~~~~
+native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+ 1422 |     std::size_t begin = 0, column_task = 0;
+      |                 ^~~~~
+In file included from native/src/world.cpp:6237:
+native/src/world_pressure_bulk.inc: In lambda function:
+native/src/world_pressure_bulk.inc:572:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+  572 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+      |                                               ^
+native/src/world_pressure_bulk.inc:394:19: note: shadowed declaration is here
+  394 |         for (auto k = task.count; k-- > 0;) {
+      |                   ^
+native/src/world_pressure_bulk.inc:687:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  687 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+      |                                             ~~~~~~~~~^~~~
+native/src/world_pressure_bulk.inc:699:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  699 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+      |                                             ~~~~~~~~~~~~~~^~~
+native/src/world_pressure_bulk.inc:743:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  743 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+      |                                                 ~~~~~~~~~~~~~~^~~

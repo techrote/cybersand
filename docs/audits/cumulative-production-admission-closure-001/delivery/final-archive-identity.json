@@ -1,0 +1,63 @@
+{
+  "actual_windows_execution_review_pending": true,
+  "artifact_id": 15839839109,
+  "backend": {
+    "manifest_sha256": "db8bb04bd11f8f01194fe0a4ac5b57202f4fddd1cd28f75df36eefaeeee2d3bd",
+    "runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+    "runtime_size": 9985536
+  },
+  "disposition": "Draft/HOLD",
+  "entries": 2808,
+  "expanded_bytes": 262134649,
+  "immutable_payload_files": 2806,
+  "inner_bytes": 109621073,
+  "inner_name": "CyberSand-Cumulative-Production-Admission-001-Windows-9c80df0d4db2a2ce9b74885b5ee097030e82531f.zip",
+  "inner_sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+  "launchers": [
+    "Open Collision Bench.cmd",
+    "Open Compatibility Workbench.cmd",
+    "Open Cumulative Workbench.cmd",
+    "Open Ordinary Workbench.cmd",
+    "Open Physics Workshop.cmd"
+  ],
+  "longest_relative_path": "research/rapier-backend-repair-001/patches/addon-0.35.2-retired-object-shape-owners.patch",
+  "longest_relative_path_length": 89,
+  "manifest_sha256": "542fc60b10c40a8f892a3a8941a8863d8613425c9cee8ec9efc7324fe2e1806d",
+  "native": {
+    "manifest_sha256": "48eaaf84daa0d2fce9bad8ae6e608ca9f3e8dfe06c4745566d703ac227b27d4a",
+    "runtime_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+    "runtime_size": 7747584
+  },
+  "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+  "ok": true,
+  "original_producer_receipt": {
+    "bytes": 109621073,
+    "default_owner_launch_qualified": true,
+    "delivery_profile": "cumulative-mechanical",
+    "disposition": "Draft/HOLD",
+    "fresh_artifact_review_sha256": "29d432196f60086004a2ca2de57e24cff570ec41448116db8dfbccc7b333f14a",
+    "graphical_scope": "Hosted graphical smoke and default owner launch qualified",
+    "graphical_smoke_qualified": true,
+    "manifest_sha256": "542fc60b10c40a8f892a3a8941a8863d8613425c9cee8ec9efc7324fe2e1806d",
+    "ok": true,
+    "owner_physical_acceptance": false,
+    "primary_launcher": "Open Cumulative Workbench.cmd",
+    "schema": "cybersand.rapier-production.evaluator-delivery.v1",
+    "sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+    "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+    "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+    "zip": "CyberSand-Cumulative-Production-Admission-001-Windows-9c80df0d4db2a2ce9b74885b5ee097030e82531f.zip"
+  },
+  "outer_bytes": 109622619,
+  "outer_sha256": "2fc56158947429b912abe11e38fb0516647a05d6ed89e6157ebc3a48d9436c18",
+  "owner_physical_acceptance": false,
+  "packaged_launchers_count": 5,
+  "packaged_smoke_count": 18,
+  "primary_launcher": "Open Cumulative Workbench.cmd",
+  "primary_scene": "res://main.tscn",
+  "schema": "cybersand.cumulative-admission.delivered-archive-readback.v1",
+  "scope": "Independent archive/static source/runtime verification; fresh Windows extraction/application review remains separate.",
+  "selected_shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf"
+}

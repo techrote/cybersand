@@ -1,0 +1,157 @@
+{
+  "application_execution_status": "BOTH_ACTUAL_WINDOWS_CONSUMERS_PENDING",
+  "artifacts": {
+    "package": {
+      "complete_member_inventory": "package-members.json",
+      "complete_member_inventory_sha256": "c0adaf6c0b796726212ced86ee08c59b9e387f311cb28f24f44e749dc6e20aea",
+      "downloaded_archive_bytes": 97041314,
+      "downloaded_archive_sha256": "a8610c39ce893906a33fe8b0335b088cde3ee1e21ca647659f9b5cae63317b07",
+      "metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15710202344/zip",
+        "created_at": "2026-12-03T10:47:25Z",
+        "digest": "sha256:a8610c39ce893906a33fe8b0335b088cde3ee1e21ca647659f9b5cae63317b07",
+        "expired": false,
+        "expires_at": "2027-03-03T08:25:30Z",
+        "id": 15710202344,
+        "name": "material-closure-003-owner-compact-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "size_in_bytes": 97041314,
+        "updated_at": "2026-12-03T10:47:25Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15710202344",
+        "workflow_run": {
+          "head_branch": "integration/material-renaissance-convergence-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+          "id": 47066389080,
+          "repository_id": 1350077435
+        }
+      },
+      "regular_members": 2,
+      "uncompressed_file_bytes": 97456140
+    },
+    "producer": {
+      "complete_member_inventory": "producer-members.json",
+      "complete_member_inventory_sha256": "247601974da091038aa0cdcfc39fb941e0051eafafbe591059add404a263ec59",
+      "downloaded_archive_bytes": 99582,
+      "downloaded_archive_sha256": "c050f514983569b5858824b9d7dbd86202f207e4474c15772d51f29d8a32aa9b",
+      "metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15710267315/zip",
+        "created_at": "2026-12-03T10:47:26Z",
+        "digest": "sha256:c050f514983569b5858824b9d7dbd86202f207e4474c15772d51f29d8a32aa9b",
+        "expired": false,
+        "expires_at": "2027-03-03T08:25:30Z",
+        "id": 15710267315,
+        "name": "material-closure-003-compact-package-evidence-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "size_in_bytes": 99582,
+        "updated_at": "2026-12-03T10:47:26Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15710267315",
+        "workflow_run": {
+          "head_branch": "integration/material-renaissance-convergence-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+          "id": 47066389080,
+          "repository_id": 1350077435
+        }
+      },
+      "regular_members": 2,
+      "uncompressed_file_bytes": 386418
+    },
+    "runtime": {
+      "complete_member_inventory": "runtime-members.json",
+      "complete_member_inventory_sha256": "97e13db478eb89a29535f121465b6052ac70824d75364901e361ed353a13e460",
+      "downloaded_archive_bytes": 11431491,
+      "downloaded_archive_sha256": "df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+      "metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683/zip",
+        "created_at": "2026-12-03T08:32:32Z",
+        "digest": "sha256:df93098b8d3fbac96b125eab6576a0600fc16102131c9fa2aef7c07b271b04a9",
+        "expired": false,
+        "expires_at": "2027-03-03T08:25:30Z",
+        "id": 15698704683,
+        "name": "megaflora-performance-001-windows-build-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+        "size_in_bytes": 11431491,
+        "updated_at": "2026-12-03T08:32:32Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15698704683",
+        "workflow_run": {
+          "head_branch": "integration/material-renaissance-convergence-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "58186571629d0eba0cd9616b14b04b60921c77a5",
+          "id": 47066389080,
+          "repository_id": 1350077435
+        }
+      },
+      "regular_members": 24,
+      "uncompressed_file_bytes": 35495664
+    }
+  },
+  "canonical_normalization_difference_count": 2,
+  "canonical_source_members": 1530,
+  "compact_archive": {
+    "archive_bytes": 97455689,
+    "archive_sha256": "b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74",
+    "manifest_sha256": "07af46e3bc305d1ea5ecac0a0dd64d3f28071e279578f9a353b878594697c17b",
+    "payload_files": 1657,
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "status": "passed"
+  },
+  "complete_raw_inner_bytes": 222592072,
+  "complete_raw_inner_members": 1658,
+  "disposition": "Draft/HOLD",
+  "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "frozen_compact_validator_sha256": "bca0d52c95f4ed4146fe80ad3a41b70f973723b4f9cfcaec20af1f74ec962de5",
+  "full_engineering_archive_locally_replayed": false,
+  "full_engineering_archive_required": true,
+  "longest_relative_path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+  "longest_relative_path_characters": 82,
+  "new_target_execution": false,
+  "observed_utc": "2026-12-03T10:52:06.549281+00:00",
+  "original_engineering_archive": {
+    "bytes": 2196721808,
+    "manifest_sha256": "156752fc56ba5433387ad319caf28264751d7f09bea2dfb15b4f5e1b6fd7da4a",
+    "raw_revalidation": {
+      "all_original_members_rehashed": true,
+      "archive_sha256": "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451",
+      "package_manifest_sha256": "156752fc56ba5433387ad319caf28264751d7f09bea2dfb15b4f5e1b6fd7da4a",
+      "payload_bytes": 3261585679,
+      "payload_files": 31413,
+      "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+      "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "status": "passed"
+    },
+    "sha256": "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451"
+  },
+  "original_engineering_longest_relative_path_characters": 242,
+  "original_engineering_payload_files": 31413,
+  "payload_bytes": 222206602,
+  "payload_files": 1657,
+  "physical_owner_acceptance": false,
+  "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "retained_launcher_names": [
+    "Open Workbench.cmd",
+    "Verify and Open Workbench.cmd"
+  ],
+  "reviewer_sha256": "c6bd31c4c1d20ce20795189f2a89ec50d175207dd15e63a6e8544ffcec48c225",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "runtime": {
+    "candidate_manifest_sha256": "6c9db494da3a324e1d529754f2cc8a3092d0b975804984954d61b5461f9f6b72",
+    "execution_inputs": 2926,
+    "native_inputs": 128,
+    "platform": "windows",
+    "runtime": {
+      "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+      "size": 7030272
+    },
+    "scope": "Actual binary format/hash/size and complete selected-source ledgers; build alone does not prove execution.",
+    "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+    "status": "passed",
+    "toolchain_sha256": "3f2ab9b7375ec73cf71f9156331267d2eab0295296706c4c1e1bb7f1dc2356cd"
+  },
+  "runtime_publication_performed": false,
+  "schema": "material-closure-003-compact-producer-byte-review/v1",
+  "scope": "Actual compact producer archive and every raw payload member independently reread, exact frozen dependency layout and included canonical source inputs verified. The original full archive is referenced through its raw manifest and producer receipt; it was not downloaded here. Actual Windows compact consumer execution remains pending.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed"
+}

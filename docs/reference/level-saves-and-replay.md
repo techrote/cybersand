@@ -2,9 +2,9 @@
 title: Level saves and exact replay
 status: Current
 document-kind: contract
-scope: CYSD1 finite-level format, ownership and omitted continuation state; accepted main LCB CYPS2 exact accounting/continuation, explicit historical CYPS1 refusal and remaining application replay gaps
+scope: CYSD1 finite-level ownership, accepted LCB continuation, bounded cumulative Wave6 and paired boat checkpoint candidates, explicit refusal boundaries and remaining application replay gaps
 canonical-for: [cysd1-level-format, save-import-export, replay-persistence]
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-12
 related-documents: [interfaces-and-message-contracts.md, ../architecture/pressure-flow-v1.md, ../architecture/determinism-and-boundary-transfers.md, validation-evidence.md]
 ---
 
@@ -14,12 +14,75 @@ The later [synchronous Water Feel body route](../architecture/liquid-prepared-se
 reconstructs its accepted original recipe/policy/normalization on Restart. A
 generic import of identical native tuples retires its native generation and
 cannot acquire Water recipe/transport origin from the UI label. This adds no
-save schema or policy persistence; moving-body imports and separately restored
-host masks remain unsupported work.
+save schema or policy persistence; that route still does not admit moving-body
+imports or independently restored host masks. The separately versioned cumulative
+boat checkpoint below has its own paired ownership and admission contract.
 
 ## Experimental whole-area continuation
 
 The opt-in [persistent authored-area prototype](../systems/persistent-authored-areas.md) composes the existing admitted native CYPS2 domain with a versioned desktop profile manifest and separate Workbench authoring metadata. Current/FreeMass native fire/reactions, temperature/activity state, Sand/Water quantities, completed clocks and explicit Empty edits are retained. The exact supported domain has source-bound continuation tests; actors, Rapier/controller graphs, external queues, other solvers and general application replay remain unsupported. Ordinary CYSD1, named starting-map Save and Flatten contracts below are unchanged. The [candidate ledger](../audits/2026-11-21-gen006-persistent-areas.md) separates executed qualification from remaining delivery gates.
+
+## Bounded native boat checkpoints
+
+**Current only in the joined 010B native / 010C consumer candidate with the
+companion adapter correction, 12 December 2026.** The [shared native interfaces](../architecture/wave-flow-v1.md#shared-boat-consumer-interfaces-010b010c-candidate)
+add bounded Water custody and serialization without replacing the authoritative
+World or its generation owner. The implementation lives in
+[`world_pressure.inc`](../../native/src/world_pressure.inc) and the consumer's
+[`pixelboats_checkpoint.inc`](https://github.com/techrote/cybersand/blob/c8f5625833b0df2ec3aab7c8024552ab55313642/godot/native_extension/pixelboats_checkpoint.inc).
+The adapter qualification joins consumer union `456640482352aa3ea91c30535c5262aa0a8d95d6`
+with the 010B native core/observer dependencies and the companion guards through
+`c8f5625833b0df2ec3aab7c8024552ab55313642`. The standalone 010B core donor
+does not expose these boat adapter operations through its older GDExtension.
+Integration must include the native dependencies and companion consumer route.
+Their source-specific evidence does not promote an untested runtime.
+
+| Checkpoint route | Required identity and retained scope |
+|---|---|
+| Native Wave CYPS6 | Admitted Wave law, physical format6 and hash6. Retains native cells, full botanical state, clocks, retained flux, ballistic/arrival state and Wave mask state. Primitive/audition refusal precedence remains. |
+| Boat capsule schema1 | Requires the pending World to use Wave before staged reset, then checks its independently reported format and hash versions, exact bytes, tick and physical hash. Adds paired driver/flooding values and consumer setup checks. |
+| Boat capsule schema2 | Requires explicit pressure-voyage admission, the exact PF or retained B2 law and C1024 capacity. The cumulative admitted pressure route retains format4/hash4. A separately validated host-mask adjunct restores the reserved domain and canonical occupied indices before the final hash check. |
+
+Schema identity must agree with the native law even when no mask cells are
+occupied. Changing a genuine pressure capsule's schema to1 is refused before
+replacement. Physical hash equality alone does not establish custody of an
+empty reserved mask domain; the actual regression and correction check native
+mask capacity and generation independently. Format and hash versions are
+separate fields: the older donor's B2 format8 expectation does not redefine the
+cumulative codec or the material-primitives hash8 reservation.
+
+Capture requires a healthy, completed native frontier with exclusive owner
+access. A bound mechanical lease, coherent registry or M5 owner refuses capture,
+and `pixelboats_checkpoint_supported` reports the same boundary. The capsule
+contains no complete coherent/compact/held ObjectShard ledger. Mechanical
+retirement and acknowledged release remain prerequisites for replacing those
+owners; a native or boat capture cannot bypass them.
+
+Nonzero compartment Water can be restored only through the private prepared
+checkpoint path paired with its matching native World. Public
+`restore_pixelboat_flooding_state` accepts only exact current fresh dry
+initialization at an admitted unbound frontier. An independently valid reservoir
+value is insufficient proof of a preceding native withdrawal. Refusal preserves
+the complete live native and reservoir state. Decode and validation use a private
+World, and only the existing prepared commit changes the live generation.
+
+The optional third native `restore_physical_state` argument enables cold legacy
+granular-arrival observation before adopting the saved clock. Existing two-argument
+calls keep their defaults; Wave6 uses its serialized witness settings. The native
+198-slot material catalogue, full botanical state, eight-byte Cell and existing
+32,768 terrain rectangle limit are retained. These changes do not extend the
+older CYSD1 wire format, serialize Rapier caches or prove arbitrary future input
+replay. The qualified original boat checkpoint configures its driver; equivalence
+of future commands after restoring a never-configured driver remains unqualified.
+
+The [adapter audit](../audits/cumulative-development-baseline-010b/shared-boat-adapter-guards.md)
+and [schema audit](../audits/cumulative-development-baseline-010b/shared-boat-schema-consistency.json)
+preserve exact source/runtime identities and negative evidence. The original
+Wave engine fixture passes 501 assertions; the unchanged original pressure
+fixture still reports its single inherited B2 format8 expectation failure. The
+separate independent boundary fixture checks actual reservoir and mechanical
+custody plus PF/B2 empty-mask refusal; those results do not claim full M5 or
+complete vehicle qualification.
 
 ## Does an identical save reproduce the next tick?
 
@@ -179,12 +242,11 @@ typed native receipt and provides no full host-replay proof.
 
 ## Which evidence applies?
 
-Experimental [Wave Flow](../architecture/wave-flow-v1.md) refuses physical-state
-save and restore, including restoring a legacy save into an existing Wave World.
-Its complete physical identity includes retained face flux and scheduling state;
-physical save format 0 explicitly reports unsupported continuation. This does
-not change legacy CYPS semantics. A material projection or level export is not
-a Wave continuation and must never be presented as one.
+The cumulative [Wave Flow](../architecture/wave-flow-v1.md) candidate has the
+[bounded CYPS6 route](#bounded-native-boat-checkpoints) above. Earlier Wave
+source/artifacts explicitly refused physical persistence; their evidence retains
+that historical scope. Format0 continues to report unsupported domains. A
+material projection or ordinary authored start is not a Wave continuation.
 
 `test_web_demo_setup.gd` covers construction, native rejection and exact level
 payload restoration; `test_web_rapier.gd` exercises body/lifecycle restoration.

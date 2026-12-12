@@ -1,0 +1,662 @@
+// Original kernel family, shared verbatim between the ordinary computation
+// boundary and general dispatcher (including explicit recursive redispatch).
+        case RuleKernel::None:
+            return false;
+
+        case RuleKernel::Sand:
+            update_absorption();
+            return fall_as_powder();
+
+        case RuleKernel::Water:
+#include "world_water_rule.inc"
+
+        case RuleKernel::YieldingLiquid: {
+            // Viscosity affects only lateral yield. Gravity and density exchange
+            // remain responsive, while paste/slush deliberately retain stable
+            // heap-capable behaviour unavailable to free-leveling Water.
+            if (inertial_family(material)) return update_inertial(material,x,y,effects);
+            return flow_as_yielding_liquid(91U);
+        }
+
+        case RuleKernel::Steam: {
+            const auto lifetime = state_a(x, y);
+            if (lifetime <= 1U) {
+                return write_kernel_cell(x, y, Material::Water,
+                                  config_.water_experiment_policy.maximum(), 0, effects);
+            }
+            bool changed = write_kernel_cell(x, y, Material::Steam,
+                                      static_cast<std::uint8_t>(lifetime - 1U), 0,
+                                      effects);
+            if (try_move(material, x, y, x, y - 1, true, effects)) return true;
+            if (try_move(material, x, y, x + direction, y - 1, true, effects)) return true;
+            if (try_move(material, x, y, x - direction, y - 1, true, effects)) return true;
+            return try_move(material, x, y, x + direction, y, false, effects) || changed;
+        }
+
+        case RuleKernel::Foam: {
+            const auto lifetime = state_a(x, y);
+            if (lifetime <= 1U) {
+                return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
+            }
+            bool changed = write_kernel_cell(x, y, Material::Foam,
+                                      static_cast<std::uint8_t>(lifetime - 1U), 0,
+                                      effects);
+            if (try_move(material, x, y, x, y - 1, true, effects)) return true;
+            if (try_move(material, x, y, x + direction, y - 1, true, effects)) return true;
+            if (try_move(material, x, y, x - direction, y - 1, true, effects)) return true;
+            return try_move(material, x, y, x + direction, y, false, effects) || changed;
+        }
+
+        case RuleKernel::Gas: {
+            bool changed = false;
+            if (slow_lifecycle_due) {
+                const auto lifetime = state_a(x, y);
+                std::uint8_t smoke_neighbours = 0;
+                for (const auto offset : kMooreNeighbours) {
+                    smoke_neighbours += static_cast<std::uint8_t>(
+                        cursor.visible(x + offset.x, y + offset.y) == Material::Smoke);
+                }
+                const auto step = material_lifecycle::smoke_lifetime(
+                    material, lifetime, smoke_neighbours, true);
+                if (step.material == Material::Empty) {
+                    return write_kernel_cell(x, y, step.material, step.state_a,
+                                             step.state_b, effects);
+                }
+                changed = write_kernel_cell(x, y, step.material, step.state_a,
+                                             step.state_b, effects);
+            }
+            if (try_move(material, x, y, x, y - 1, true, effects)) return true;
+            if (try_move(material, x, y, x + direction, y - 1, true, effects)) return true;
+            if (try_move(material, x, y, x - direction, y - 1, true, effects)) return true;
+            if (try_move(material, x, y, x + direction, y, false, effects)) return true;
+            keep_cell_active(x, y, effects);
+            return changed;
+        }
+
+        case RuleKernel::Fire: {
+            bool changed = false;
+            if (slow_interaction_due(10U) && (object_shard_mutations_ == nullptr ||
+                !object_shard_mutations_->external_fire_claimed(x, y, tick_index_))) {
+                const auto sample_index = deterministic_random(x, y, 10U);
+                const auto [sample_x, sample_y] = neighbour(sample_index);
+                changed = ignite(sample_x, sample_y, 240) || changed;
+            }
+
+            const auto step = material_lifecycle::fire_lifetime(state_a(x, y));
+            if (step.material == Material::Smoke) {
+                return write_kernel_cell(x, y, step.material, step.state_a,
+                                         step.state_b, effects) || changed;
+            }
+            changed = write_kernel_cell(x, y, step.material, step.state_a,
+                                         step.state_b, effects) || changed;
+
+            const auto drift = kMooreNeighbours[static_cast<std::size_t>(
+                deterministic_random(x, y, 11U) % kMooreNeighbours.size())];
+            if (drift.y <= 0 && cursor.visible(x + drift.x, y + drift.y) == Material::Empty) {
+                move_cell(x, y, x + drift.x, y + drift.y, false, effects);
+                return true;
+            }
+            return changed;
+        }
+
+        case RuleKernel::Combustible: {
+            const auto burn = state_b(x, y);
+            if (burn == 0U) return false;
+            if (!lifecycle_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
+            const bool water_neighbour = find_neighbour([](Material candidate, auto, auto) {
+                return candidate == Material::Water;
+            }).has_value();
+            const auto step = material_lifecycle::combustible(
+                material, state_a(x, y), burn, true, water_neighbour);
+            bool changed = write_kernel_cell(x, y, step.material, step.state_a,
+                                             step.state_b, effects);
+            if (step.sample_fire_emission) {
+                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 12U));
+                if (cursor.visible(target_x, target_y) == Material::Empty) {
+                    changed = write_kernel_cell(target_x, target_y, Material::Fire,
+                        material_lifecycle::kWoodFireLifetime, 0, effects) || changed;
+                }
+            }
+            return changed;
+        }
+
+        case RuleKernel::Gunpowder:
+            update_absorption();
+            if (lifecycle_due && !absorption_quenched(material, x, y) && find_neighbour([](Material candidate, auto, auto) {
+                    return is_hot(candidate);
+                })) {
+                return write_kernel_cell(x, y, Material::Fire, 64, 0, effects);
+            }
+            return fall_as_powder();
+
+        case RuleKernel::Coal: {
+            auto burn = state_b(x, y);
+            if (burn == 0U) {
+                if (lifecycle_due && find_neighbour([](Material candidate, auto, auto) {
+                        return is_hot(candidate);
+                    })) {
+                    return write_kernel_cell(x, y, Material::Coal, state_a(x, y), 160,
+                                      effects);
+                }
+                return fall_as_powder();
+            }
+            if (!lifecycle_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
+            if (find_neighbour([](Material candidate, auto, auto) {
+                    return candidate == Material::Water || candidate == Material::Brine;
+                })) {
+                return write_kernel_cell(x, y, Material::Coal, state_a(x, y), 0, effects);
+            }
+            if (burn <= 1U) return write_kernel_cell(x, y, Material::Dust, 0, 0, effects);
+            bool changed = write_kernel_cell(x, y, Material::Coal, state_a(x, y),
+                                      static_cast<std::uint8_t>(burn - 1U), effects);
+            if ((burn & 7U) == 0U) {
+                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 121U));
+                if (cursor.visible(target_x, target_y) == Material::Empty) {
+                    const auto emission = (burn & 15U) == 0U ? Material::Fire : Material::Smoke;
+                    const auto& definition = MaterialRules::descriptor(emission);
+                    changed = write_kernel_cell(target_x, target_y, emission,
+                                         definition.initial_state_a,
+                                         definition.initial_state_b, effects) ||
+                              changed;
+                }
+            }
+            return changed;
+        }
+
+        case RuleKernel::Metal: {
+            const auto charge = state_b(x, y);
+            if (charge == 0U) return false;
+            if (!lifecycle_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
+            bool changed = false;
+            const auto start = deterministic_random(x, y, 122U);
+            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+                const auto [target_x, target_y] = neighbour(start + step);
+                if (cursor.visible(target_x, target_y) == Material::Metal &&
+                    state_b(target_x, target_y) == 0U) {
+                    changed = write_kernel_cell(target_x, target_y, Material::Metal, 0,
+                                         static_cast<std::uint8_t>(charge / 2U), effects) ||
+                              changed;
+                    break;
+                }
+            }
+            if ((charge & 3U) == 0U) {
+                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 123U));
+                if (cursor.visible(target_x, target_y) == Material::Water) {
+                    changed = write_kernel_cell(target_x, target_y, Material::Steam, 90, 0,
+                                         effects) ||
+                              changed;
+                }
+            }
+            changed = write_kernel_cell(x, y, Material::Metal, 0,
+                                 static_cast<std::uint8_t>(charge - 1U), effects) ||
+                      changed;
+            return changed;
+        }
+
+        case RuleKernel::Cement: {
+            auto cure = state_a(x, y);
+            bool changed = false;
+            if (lifecycle_due) {
+                bool touches_air = false;
+                bool touches_water = false;
+                bool touches_concrete = false;
+                for (const auto offset : kMooreNeighbours) {
+                    const auto candidate = cursor.visible(x + offset.x, y + offset.y);
+                    touches_air = touches_air || candidate == Material::Empty;
+                    touches_water = touches_water || candidate == Material::Water ||
+                                    candidate == Material::Brine;
+                    touches_concrete = touches_concrete || candidate == Material::Concrete;
+                }
+                if (touches_air || touches_water || touches_concrete) {
+                    const auto cure_rate = static_cast<std::uint8_t>(
+                        touches_water ? 4U : (touches_concrete ? 2U : 1U));
+                    if (cure <= cure_rate) {
+                        return write_kernel_cell(x, y, Material::Concrete, 0, 0, effects);
+                    }
+                    cure = static_cast<std::uint8_t>(cure - cure_rate);
+                    changed = write_kernel_cell(x, y, Material::Cement, cure, 0, effects);
+                }
+            }
+            return flow_as_yielding_liquid(124U) || changed;
+        }
+
+        case RuleKernel::Spark: {
+            if (const auto metal = find_neighbour([](Material candidate, auto, auto) {
+                    return candidate == Material::Metal;
+                })) {
+                bool changed = write_kernel_cell(metal->first, metal->second, Material::Metal, 0,
+                                          24, effects);
+                changed = write_kernel_cell(x, y, Material::Empty, 0, 0, effects) || changed;
+                return changed;
+            }
+            const auto [sample_x, sample_y] = neighbour(deterministic_random(x, y, 125U));
+            if (ignite(sample_x, sample_y, 48)) {
+                (void)write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
+                return true;
+            }
+            const auto lifetime = state_a(x, y);
+            if (lifetime <= 1U) return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
+            bool changed = write_kernel_cell(x, y, Material::Spark,
+                                      static_cast<std::uint8_t>(lifetime - 1U), 0,
+                                      effects);
+            const auto drift = kMooreNeighbours[static_cast<std::size_t>(
+                deterministic_random(x, y, 126U) % kMooreNeighbours.size())];
+            if (drift.y <= 0 && cursor.visible(x + drift.x, y + drift.y) == Material::Empty) {
+                move_cell(x, y, x + drift.x, y + drift.y, false, effects);
+                return true;
+            }
+            return changed;
+        }
+
+        case RuleKernel::MoltenGlass: {
+            auto cooling = state_a(x, y);
+            bool changed = false;
+            if (thermal_change_due) {
+                const auto cooling_before = cooling;
+                if (find_neighbour([](Material candidate, auto, auto) {
+                        return candidate == Material::Fire || candidate == Material::Lava ||
+                               candidate == Material::MoltenGlass;
+                    })) {
+                    cooling = 180;
+                } else if (cooling != 0U) {
+                    --cooling;
+                }
+                if (cooling == 0U) {
+                    return write_kernel_cell(x, y, Material::Glass, 0, 0, effects);
+                }
+                if (cooling != cooling_before) {
+                    changed = write_kernel_cell(x, y, Material::MoltenGlass, cooling, 0,
+                                         effects);
+                }
+            }
+            return flow_as_yielding_liquid(127U) || changed;
+        }
+
+        case RuleKernel::Lava: {
+            bool changed = false;
+            if (contact_chemistry_due) {
+                const auto sample_index = deterministic_random(x, y, 20U);
+                const auto [sample_x, sample_y] = neighbour(sample_index);
+                const auto sampled = cursor.visible(sample_x, sample_y);
+                if (sampled == Material::Ice) {
+                    changed = write_kernel_cell(sample_x, sample_y, Material::Water,
+                                         config_.water_experiment_policy.maximum(), 0, effects);
+                } else {
+                    changed = ignite(sample_x, sample_y, 64);
+                    // The collision sentinel remains Wall to every ordinary
+                    // transport rule. Offer only this actual selected Lava
+                    // ignition to the installed mutable material owner.
+                    if(!changed && sampled==Material::Wall && object_shard_mutations_ &&
+                        object_shard_mutations_->lava_mask_candidate(
+                            transient_obstacle_at(sample_x,sample_y),tick_index_))
+                        object_shard_mutations_->stage_lava(x,y,tick_index_,
+                            static_cast<std::uint8_t>(sample_index%kMooreNeighbours.size()));
+                }
+            }
+            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
+            if (try_move(material, x, y, x - direction, y + 1, true, effects)) return true;
+            if (lateral_due(material,x,y,effects) && try_lateral(material,x,y,direction,true,effects)) return true;
+            return changed;
+        }
+
+        case RuleKernel::Ice: {
+            if (!thermal_change_due) return false;
+            if (find_neighbour([](Material candidate, auto, auto) {
+                    return is_hot(candidate);
+                })) {
+                return write_kernel_cell(x, y, Material::Water,
+                                  config_.water_experiment_policy.maximum(), 0, effects);
+            }
+            if (!temporal_lane_due(16U, 192U)) return false;
+            const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 30U));
+            if (cursor.visible(target_x, target_y) != Material::Water) return false;
+            return write_kernel_cell(target_x, target_y, Material::Ice, 0, 0, effects);
+        }
+
+        case RuleKernel::Acid: {
+            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
+            if (lateral_due(material,x,y,effects) && try_lateral(material,x,y,direction,true,effects)) return true;
+
+            if (!lifecycle_due) return false;
+            const auto strength = state_a(x, y);
+            const auto direction_index=static_cast<std::uint8_t>(deterministic_random(x,y,40U)%kMooreNeighbours.size());
+            const auto [target_x, target_y] = neighbour(direction_index);
+            const auto target = cursor.visible(target_x, target_y);
+            if (!material_lifecycle::acid_susceptible(target)) {
+                // Never expose shard material to ordinary World collision/transport.
+                // Only this consuming kernel can offer an owner-boundary transaction.
+                if (target==Material::Wall && object_shard_mutations_ &&
+                    object_shard_mutations_->acid_mask_candidate(transient_obstacle_at(target_x,target_y),tick_index_))
+                    object_shard_mutations_->stage_acid(x,y,tick_index_,direction_index);
+                return false;
+            }
+            const auto remaining=material_lifecycle::acid_remaining(strength);
+            bool changed = write_kernel_cell(target_x, target_y, Material::Empty, 0, 0, effects);
+            changed = write_kernel_cell(x, y, remaining == 0U ? Material::Empty : Material::Acid,
+                                 remaining, 0, effects) ||
+                      changed;
+            return changed;
+        }
+
+        case RuleKernel::Stone:
+            if (state_b(x, y) == 0U && cursor.visible(x - 1, y - 1) == Material::Stone &&
+                cursor.visible(x + 1, y - 1) == Material::Stone) {
+                return false;
+            }
+            return try_move(material, x, y, x, y + 1, true, effects);
+
+        case RuleKernel::Dust:
+            update_absorption();
+            if (contact_chemistry_due && !absorption_quenched(material, x, y) &&
+                find_neighbour([](Material candidate, auto, auto) {
+                    return is_hot(candidate);
+                })) {
+                return write_kernel_cell(x, y, Material::Fire, 40, 0, effects);
+            }
+            // Same moves as before (fall_as_powder adds only absorption effects).
+            return fall_as_powder();
+
+        case RuleKernel::Oil: {
+            auto burn = state_b(x, y);
+            bool changed = false;
+            if (burn == 0U && contact_chemistry_due &&
+                find_neighbour([this](Material candidate, auto target_x,
+                                      auto target_y) {
+                    return is_hot(candidate) ||
+                           (candidate == Material::Oil && state_b(target_x, target_y) != 0U);
+                })) {
+                burn = 64;
+                changed = write_kernel_cell(x, y, Material::Oil, state_a(x, y), burn, effects);
+            }
+            if (burn != 0U && lifecycle_due) {
+                if (find_neighbour([](Material candidate, auto, auto) {
+                        return candidate == Material::Water;
+                    })) {
+                    burn = 0;
+                    changed = write_kernel_cell(x, y, Material::Oil, state_a(x, y), 0, effects) ||
+                              changed;
+                } else if (burn <= 1U) {
+                    return write_kernel_cell(x, y, Material::Empty, 0, 0, effects) || changed;
+                } else {
+                    burn = static_cast<std::uint8_t>(burn - 1U);
+                    changed = write_kernel_cell(x, y, Material::Oil, state_a(x, y), burn, effects) ||
+                              changed;
+                    if ((burn & 3U) == 0U) {
+                        const auto [target_x, target_y] =
+                            neighbour(deterministic_random(x, y, 50U));
+                        if (cursor.visible(target_x, target_y) == Material::Empty) {
+                            changed = write_kernel_cell(target_x, target_y, Material::Fire, 32, 0,
+                                                 effects) ||
+                                      changed;
+                        }
+                    }
+                }
+            }
+            // Wave moves Water in bulk, so the Oil cell schedules this local
+            // density exchange. Use the ordinary downward Water swap to carry
+            // both complete tuples and stamp the lifted Oil for this tick.
+            if (wave_ != nullptr && cursor.visible(x, y - 1) == Material::Water) {
+                // The scheduled Oil is selected. Its immediate upper neighbour
+                // can only be outside the region across the top edge.
+                const auto upper = address(x, y - 1);
+                const bool water_already_moved =
+                    find_chunk(upper.chunk)->cells[upper.index].epoch_value() == update_epoch_;
+                const bool water_paused = selected_core_region_ &&
+                    scheduler_geometry_.core_for_cell(x, y - 1).y < selected_core_region_->min_y;
+                if (water_already_moved || water_paused) {
+                    keep_cell_active(x, y, effects);
+                } else if (try_move(Material::Water, x, y - 1, x, y, true, effects)) {
+                    return true;
+                }
+            }
+            if (try_move(material, x, y, x, y + 1, false, effects)) return true;
+            if (try_move(material, x, y, x + direction, y + 1, false, effects)) return true;
+            if (try_move(material, x, y, x - direction, y + 1, false, effects)) return true;
+            // Once afloat, an Oil cell needs a lower opening to spread.
+            // Random level moves on Water keep stirring a resting slick.
+            if (wave_) {
+                const auto support = cursor.visible(x, y + 1);
+                if (support == Material::Water ||
+                    (support == Material::Oil && config_.maximum_rule_radius >= 2 &&
+                     cursor.visible(x, y + 2) == Material::Water)) {
+                    return changed;
+                }
+            }
+            if (lateral_due(material,x,y,effects) && try_lateral(material,x,y,direction,false,effects)) return true;
+            return changed;
+        }
+
+        case RuleKernel::Cloner: {
+            if (!contact_chemistry_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
+            auto captured = state_b(x, y);
+            if (!valid_material(captured) || captured == static_cast<std::uint8_t>(Material::Empty) ||
+                captured == static_cast<std::uint8_t>(Material::Wall) ||
+                captured == static_cast<std::uint8_t>(Material::Cloner)) {
+                const auto start = deterministic_random(x, y, 60U);
+                for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+                    const auto [target_x, target_y] = neighbour(start + step);
+                    const auto candidate = cursor.visible(target_x, target_y);
+                    if (candidate == Material::Empty || candidate == Material::Wall ||
+                        candidate == Material::Cloner) {
+                        continue;
+                    }
+                    captured = static_cast<std::uint8_t>(candidate);
+                    return write_kernel_cell(x, y, Material::Cloner, state_a(x, y), captured,
+                                      effects);
+                }
+                return false;
+            }
+
+            const auto start = deterministic_random(x, y, 61U);
+            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+                const auto [target_x, target_y] = neighbour(start + step);
+                if (cursor.visible(target_x, target_y) != Material::Empty) continue;
+                const auto cloned = static_cast<Material>(captured);
+                const auto& definition = MaterialRules::descriptor(cloned);
+                const auto initial_state_a = cloned == Material::Water
+                    ? config_.water_experiment_policy.maximum()
+                    : static_cast<std::uint16_t>(definition.initial_state_a);
+                return write_kernel_cell(target_x, target_y, cloned, initial_state_a,
+                                  definition.initial_state_b, effects);
+            }
+            return false;
+        }
+
+        case RuleKernel::Plant:
+        case RuleKernel::Fungus: {
+            if (state_b(x, y) != 0U) {
+                return update_rule_kernel(RuleKernel::Combustible, material, x, y, effects, cursor);
+            }
+            if (contact_chemistry_due && find_neighbour([](Material candidate, auto, auto) {
+                    return is_hot(candidate);
+                })) {
+                return write_kernel_cell(x, y, material, state_a(x, y), 48, effects);
+            }
+
+            const auto energy = state_a(x, y);
+            if (energy == 0U) return false;
+            if (!contact_chemistry_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
+            const auto start = deterministic_random(
+                x, y, kernel == RuleKernel::Plant ? 70U : 71U);
+            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+                const auto [target_x, target_y] = neighbour(start + step);
+                const auto target = cursor.visible(target_x, target_y);
+                const bool eligible =
+                    kernel == RuleKernel::Plant
+                        ? (target == Material::Empty || target == Material::Water ||
+                           target == Material::Fungus)
+                        : (target == Material::Empty || is_timber(target));
+                if (!eligible) continue;
+
+                const auto child_energy = static_cast<std::uint8_t>((energy - 1U) / 2U);
+                const auto parent_energy = static_cast<std::uint8_t>(energy - 1U - child_energy);
+                bool changed = write_kernel_cell(target_x, target_y, material, child_energy, 0,
+                                          effects);
+                changed = write_kernel_cell(x, y, material, parent_energy, 0, effects) || changed;
+                return changed;
+            }
+            return false;
+        }
+
+        case RuleKernel::Mite: {
+            std::size_t nearby_mites = 0;
+            for (const auto offset : kMooreNeighbours) {
+                const auto candidate = cursor.visible(x + offset.x, y + offset.y);
+                if (candidate == Material::Mite) ++nearby_mites;
+                if (candidate == Material::Fire || candidate == Material::Lava ||
+                    candidate == Material::Water || candidate == Material::Oil) {
+                    return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
+                }
+            }
+            if (nearby_mites >= 5U) {
+                return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
+            }
+
+            if (try_move(material, x, y, x, y + 1, false, effects)) return true;
+            const auto heading = state_a(x, y) == 255U ? -1 : 1;
+            const auto target_x = x + heading;
+            const auto target = cursor.visible(target_x, y);
+            if (target == Material::Empty) {
+                move_cell(x, y, target_x, y, false, effects);
+                return true;
+            }
+            const bool edible_target = target == Material::Plant || is_timber(target) ||
+                                         target == Material::Seed ||
+                                         target == Material::Dust;
+            if (edible_target && !contact_chemistry_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
+            if (edible_target) {
+                bool changed = write_kernel_cell(target_x, y, Material::Mite, state_a(x, y),
+                                          state_b(x, y), effects);
+                changed = write_kernel_cell(x, y, Material::Empty, 0, 0, effects) || changed;
+                return changed;
+            }
+            if (cursor.visible(x, y + 1) == Material::Ice &&
+                try_move(material, x, y, target_x, y, false, effects)) {
+                return true;
+            }
+            if ((deterministic_random(x, y, 80U) & 3U) == 0U &&
+                try_move(material, x, y, target_x, y - 1, false, effects)) {
+                return true;
+            }
+            const auto reversed = state_a(x, y) == 255U ? std::uint8_t{1} : std::uint8_t{255};
+            return write_kernel_cell(x, y, Material::Mite, reversed, state_b(x, y), effects);
+        }
+
+        case RuleKernel::Rocket: {
+            auto flight = state_a(x, y);
+            auto payload = state_b(x, y);
+            if (!valid_material(payload) || payload == static_cast<std::uint8_t>(Material::Empty) ||
+                payload == static_cast<std::uint8_t>(Material::Wall) ||
+                payload == static_cast<std::uint8_t>(Material::Cloner) ||
+                payload == static_cast<std::uint8_t>(Material::Rocket)) {
+                payload = static_cast<std::uint8_t>(Material::Sand);
+            }
+
+            if (flight == 0U) {
+                if (find_neighbour([](Material candidate, auto, auto) {
+                        return is_hot(candidate);
+                    }) ||
+                    temperature(x, y) > static_cast<std::int32_t>(config_.ambient_temperature) +
+                                            400) {
+                    flight = static_cast<std::uint8_t>(
+                        deterministic_random(x, y, 90U) % kMooreNeighbours.size() + 1U);
+                    return write_kernel_cell(x, y, Material::Rocket, flight, payload, effects);
+                }
+
+                const auto start = deterministic_random(x, y, 91U);
+                for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+                    const auto [target_x, target_y] = neighbour(start + step);
+                    const auto candidate = cursor.visible(target_x, target_y);
+                    if (candidate == Material::Empty || candidate == Material::Wall ||
+                        candidate == Material::Cloner || candidate == Material::Rocket) {
+                        continue;
+                    }
+                    payload = static_cast<std::uint8_t>(candidate);
+                    break;
+                }
+                (void)write_kernel_cell(x, y, Material::Rocket, 0, payload, effects);
+                if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+                if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
+                return try_move(material, x, y, x - direction, y + 1, true, effects);
+            }
+
+            const auto offset = kMooreNeighbours[static_cast<std::size_t>(flight - 1U)];
+            const auto target_x = x + static_cast<std::int64_t>(offset.x) * 2;
+            const auto target_y = y + static_cast<std::int64_t>(offset.y) * 2;
+            const auto target = cursor.visible(target_x, target_y);
+            if (target == Material::Empty || target == Material::Fire ||
+                target == Material::Smoke) {
+                const auto payload_material = static_cast<Material>(payload);
+                const auto& payload_definition = MaterialRules::descriptor(payload_material);
+                const auto payload_state_a = payload_material == Material::Water
+                    ? config_.water_experiment_policy.maximum()
+                    : static_cast<std::uint16_t>(payload_definition.initial_state_a);
+                bool changed = write_kernel_cell(target_x, target_y, Material::Rocket, flight, payload,
+                                          effects);
+                changed = write_kernel_cell(x, y, payload_material,
+                                     payload_state_a,
+                                     payload_definition.initial_state_b, effects) ||
+                          changed;
+                return changed;
+            }
+            return write_kernel_cell(x, y, Material::Fire, 24, 0, effects);
+        }
+
+        case RuleKernel::Seed: {
+            if (contact_chemistry_due && find_neighbour([](Material candidate, auto, auto) {
+                    return is_hot(candidate);
+                })) {
+                return write_kernel_cell(x, y, Material::Fire, 24, 0, effects);
+            }
+
+            auto stage = state_a(x, y);
+            auto germinated = state_b(x, y);
+            if (germinated == 0U) {
+                const auto support = cursor.visible(x, y + 1);
+                if (support == Material::Sand || support == Material::Plant ||
+                    support == Material::Fungus) {
+                    if (!contact_chemistry_due) {
+                        keep_cell_active(x, y, effects);
+                        return false;
+                    }
+                    return write_kernel_cell(x, y, Material::Seed, 8, 1, effects);
+                }
+                if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+                if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
+                return try_move(material, x, y, x - direction, y + 1, true, effects);
+            }
+
+            if (!contact_chemistry_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
+            if (stage == 0U) return write_kernel_cell(x, y, Material::Plant, 16, 0, effects);
+            bool changed = false;
+            if ((stage & 1U) == 0U && cursor.visible(x, y - 1) == Material::Empty) {
+                changed = write_kernel_cell(x, y - 1, Material::Plant,
+                                     static_cast<std::uint8_t>(stage / 2U), 0, effects);
+            }
+            --stage;
+            changed = write_kernel_cell(x, y, Material::Seed, stage, germinated, effects) || changed;
+            return changed;
+        }

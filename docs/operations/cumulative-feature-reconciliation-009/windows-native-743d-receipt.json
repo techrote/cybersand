@@ -1,0 +1,55 @@
+{
+  "schema": "cybersand.windows-native-source-qualification.v1",
+  "source": {
+    "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+    "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+  },
+  "run": {
+    "id": 48892800210,
+    "url": "https://github.com/techrote/cybersand/actions/runs/48892800210",
+    "workflow": "PressureFlow source-built Windows native qualification",
+    "path": ".github/workflows/pf-gas-exact-windows-native.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-11T22:51:29Z",
+    "updated_at": "2026-12-11T22:57:51Z"
+  },
+  "job": {
+    "id": 150363464284,
+    "name": "native-windows-source",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48892800210/job/150363464284",
+    "conclusion": "success",
+    "started_at": "2026-12-11T22:51:32Z",
+    "completed_at": "2026-12-11T22:57:50Z"
+  },
+  "compiler": {
+    "family": "MSVC",
+    "toolset_version": "14.52.37025",
+    "architecture": "Hostx64/x64",
+    "flags": "/std:c++20 /EHsc /W4 /O2 /DNDEBUG /DCYBERSAND_PHYSICAL_HASH_ORACLE",
+    "build_command": "cl /nologo /std:c++20 /EHsc /W4 /I native\\include /O2 /DNDEBUG /DCYBERSAND_PHYSICAL_HASH_ORACLE native\\src\\world.cpp native\\src\\material_rules.cpp native\\src\\scheduler_geometry.cpp native\\src\\settled_world_discovery.cpp native\\src\\render_snapshot.cpp native\\src\\c_api.cpp native\\tests\\test_world.cpp native\\tests\\test_liquid_solver_policy.cpp native\\tests\\test_lcb_inertial.cpp native\\tests\\test_water_inertial.cpp native\\tests\\test_lcb_pressure.cpp native\\tests\\test_pressure_moving_mask.cpp native\\tests\\test_pressure_setup_capacity.cpp native\\tests\\test_water_cellular_yield.cpp native\\tests\\test_water_normalization.cpp native\\tests\\test_liquid_run_receipt.cpp native\\tests\\test_liquid_construction_refusal.cpp native\\tests\\test_quantity_ledger.cpp native\\tests\\test_physical_hash_oracle.cpp native\\tests\\test_ballistic_water.cpp native\\tests\\test_workbench_pressure_heads.cpp native\\tests\\test_pf_renaissance.cpp /Fe:build\\pf_gas_exact_windows_tests.exe"
+  },
+  "results": {
+    "native_tests_passed": 215,
+    "native_test_failures": 0,
+    "additional_strict_deadline_repetitions": 12,
+    "repetition_passes": 12,
+    "total_deadline_case_pass_markers": 13,
+    "summary": "215-test native World suite plus twelve additional exact activity-deadline repetitions passed."
+  },
+  "artifacts": [
+    {
+      "id": 16578237960,
+      "name": "pf-gas-windows-native-48892800210-1",
+      "size_in_bytes": 1261562,
+      "digest": "sha256:292e4a20129c7561c3d93c8200e114676a059bc1ac13739da9cb0c3e76e660a5",
+      "expired": false,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16578237960/zip",
+      "digest_scope": "GitHub authenticated artifact metadata; this reduction did not download the ZIP."
+    }
+  ],
+  "scope": "Fresh source-built Windows native core tests at the actual published M5 source. This workflow does not build or qualify the Windows GDExtension, M5 actual-engine application, portable evaluator or production runtime. Separate Linux M5 and earlier85cd Windows receipts remain distinct.",
+  "raw_log_relative_path": "c-native/windows-source-743d-job.log",
+  "raw_log_sha256": "55cca11c6edd3c2c95c36eb478eef712fac2e5d5f990e2ef9241bc574b67274b",
+  "raw_log_newline_policy": "GitHub log CRLF normalized to LF; original text otherwise retained."
+}

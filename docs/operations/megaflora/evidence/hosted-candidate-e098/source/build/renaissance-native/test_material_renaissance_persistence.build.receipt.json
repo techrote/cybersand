@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/g++-13",
+    "-std=c++20",
+    "-O1",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-pthread",
+    "-I",
+    "/home/runner/work/cybersand/cybersand/native/include",
+    "/home/runner/work/cybersand/cybersand/native/tests/test_material_renaissance_persistence.cpp",
+    "/home/runner/work/cybersand/cybersand/native/src/material_rules.cpp",
+    "/home/runner/work/cybersand/cybersand/native/src/scheduler_geometry.cpp",
+    "/home/runner/work/cybersand/cybersand/native/src/settled_world_discovery.cpp",
+    "/home/runner/work/cybersand/cybersand/native/src/world.cpp",
+    "-o",
+    "/home/runner/work/cybersand/cybersand/build/renaissance-native/test_material_renaissance_persistence"
+  ],
+  "elapsed_seconds": 15.904218160000028,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_id": 51326,
+  "status": "passed",
+  "timeout_seconds": 900
+}

@@ -1,0 +1,6 @@
+{
+  "artifact": "water-original-comparison-6f79c3dc.zip",
+  "bytes": 4348497,
+  "sha256": "551f68f87a5f99ae4d912bc272be368ef333ba569f47844679e41253e8b19bd3",
+  "contents": "Both exact source materializations, actual benchmark binaries, compiler input closures, all 20 commands/logs/receipts, all 220 PPM frames and strict comparison runner/results."
+}

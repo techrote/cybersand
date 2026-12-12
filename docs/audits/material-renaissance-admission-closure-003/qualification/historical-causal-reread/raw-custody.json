@@ -1,0 +1,58 @@
+{
+  "archive_bytes": 2888696,
+  "archive_sha256": "b0a9145bbf8d25b0585c8adaa24217bc3302657cdf09f7790270d2af1b8eeb69",
+  "parts": [
+    {
+      "name": "original-archives.tar.xz.part001",
+      "bytes": 2097152,
+      "sha256": "fd369f34c4642e8467f78b447016f9ce3fb6b86a6654faa9b6fbf16273eb0331"
+    },
+    {
+      "name": "original-archives.tar.xz.part002",
+      "bytes": 791544,
+      "sha256": "25cc4a4503ed52c680941349199494839e3dde521b1e8aab2b00697901103281"
+    }
+  ],
+  "original_zip_count": 3,
+  "original_raw_member_count": 1827,
+  "original_native_processes": 192,
+  "new_native_executions": 0,
+  "files": {
+    "15677497622.zip": {
+      "bytes": 4096895,
+      "sha256": "2f50a53836a9542297405c9868b295bc9f20e2bc938a3bb67a257884f8509edb"
+    },
+    "15677516432.zip": {
+      "bytes": 4096753,
+      "sha256": "dd1c3b35a77695cf4eb0804f52672e1c2f2b72cf075f88e3cde2960153a22d48"
+    },
+    "15676896316.zip": {
+      "bytes": 4097225,
+      "sha256": "309ed35428972edf465a7a43db6a56abbbcaaf9c720a7494abbbdcbe4e255431"
+    },
+    "reread.json": {
+      "bytes": 34725,
+      "sha256": "534c3054117b5527a922eeb3c92fa832133b0c7e211c77b3054c218e37f092a7"
+    },
+    "inventories.json": {
+      "bytes": 330588,
+      "sha256": "a1f831f1b485eebc30883606f13be7125033fd1a287e93e7665cc11c82b5c304"
+    },
+    "current-api-metadata.json": {
+      "bytes": 13254,
+      "sha256": "bf1dacf293b97008afbe6621110034df6af2271c98529e78d06fd89b09b7b243"
+    },
+    "replay_existing.py": {
+      "bytes": 3782,
+      "sha256": "2f3551267840a8b12bcac577d9a4d22ca6b6deccf2e04685b802475e6f30b972"
+    },
+    "readers/review.py": {
+      "bytes": 26496,
+      "sha256": "81317a1b469a7cfc8875c16b0561b971713339403d31678dc47a758444e02f4b"
+    },
+    "readers/review_causal.py": {
+      "bytes": 15069,
+      "sha256": "34f4f9315549e43d78f0daeaaac447083b08cfb90704f45c2de819d98e1c0fb4"
+    }
+  }
+}

@@ -1,11 +1,20 @@
-extends "res://scripts/rapier_physics_bridge.gd"
+extends "res://scripts/rapier_owned_session.gd"
 
 # Each physical part has one response owner; authored actors retain independent
 # stable identity above this bounded body map. Compound proxies own occupancy
 # only, never duplicate inertia, drive, history or impulse authority.
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const MAX_AGE: int = 1
 const MAX_CORNER_TRAVEL: float = 0.5
+# Delayed wrenches remain usable during smooth COM motion, but large loading
+# jumps must wait for a sample of the new plant.
+const MAX_DYNAMIC_PROPERTY_FRACTION: float = 0.05
+const MAX_DYNAMIC_COM_TRAVEL: float = 0.25
+# Same dimensionless rigid-basis bound as presentation coherence. Rapier's
+# float rotation basis can accumulate a few ulps of scale during long motion;
+# the native packet represents rotation by angle and cannot encode that drift.
+const RIGID_BASIS_TOLERANCE: float = 0.0001
 const MAX_SESSION: int = 9007199254740991
 # Godot 4.7's static-variable script lifetime can retain unrelated preloaded
 # scripts or fault while retiring a stepped Rapier session. The main loop owns
@@ -26,44 +35,147 @@ var _history: Array[Dictionary] = []
 var _accepted_samples := PackedInt64Array()
 var _last_snapshot: int = -1
 var last_application: Dictionary = {}
+var _hydro_rigs: Array = []
+var production_owned_requested: bool = false
+var _configuring_instances: bool = false
+
+
+func initialize(space: RID, bodies: Array[RigidBody2D], body_sizes: PackedVector2Array) -> Error:
+	# One adapter owns this space in either route; compatibility keeps the old step.
+	if production_owned_requested:
+		return super.initialize(space, bodies, body_sizes)
+	return initialize_compatibility(space, bodies, body_sizes)
+
+
+func production_owner_active() -> bool:
+	return production_owned_requested and is_initialized()
+
+
+func step() -> void:
+	if production_owned_requested:
+		super.step()
+	else:
+		step_compatibility()
 
 
 func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return ERR_INVALID_DATA
+	if _configuring_instances: return ERR_BUSY
+	_configuring_instances = true
+	var result: Error = _prepare_instance_roster(definitions, rigs, epoch)
+	_configuring_instances = false
+	return result
+
+
+func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Error:
 	var owner: MainLoop = Engine.get_main_loop()
 	if owner == null: return ERR_INVALID_DATA
 	var previous_session: int = int(owner.get_meta(SESSION_META,0))
 	if not _initialized or definitions.size() != rigs.size() or rigs.is_empty() or rigs.size() > Capacity.MAX_ACTORS \
-		or _session != 0 or previous_session < 0 or previous_session >= MAX_SESSION: return ERR_INVALID_DATA
+		or _session != 0 or previous_session < 0 or previous_session >= MAX_SESSION \
+		or epoch < 1 or epoch > MAX_SESSION: return ERR_INVALID_DATA
+	# Prepare every roster value privately. A late refusal must not leave a
+	# prefix of members or consume the next global native-session identity.
+	var members: Array[Dictionary] = []
+	var rects: Array = []
+	var hydro_rigs: Array = []
+	var geometry := PackedFloat64Array()
+	var actor_offsets := PackedInt32Array()
+	var actor_counts := PackedInt32Array()
+	var actor_ids := PackedInt64Array()
+	var identities: Dictionary = {}
+	var response: String = ""
+	var prepared_definitions: Array = definitions.duplicate(true)
+	var prepared_rigs: Array = rigs.duplicate()
+	var prepared_generation: int = generation()
 	var first: int = 1
 	var body_index: int = 0
 	# Preserve the original single-body packet identities. Multipart sessions use
 	# private bounded body identities; the immutable session/epoch and explicit
 	# authored mapping disambiguate them from identities in every other session.
-	var legacy_identity: bool = rigs.size() == _body_rids.size()
-	for actor_slot: int in range(rigs.size()):
-		var rig_bodies: Array = rigs[actor_slot].bodies()
-		if rig_bodies.is_empty() or rig_bodies.size() > 8: return ERR_INVALID_DATA
-		var definition: Dictionary = definitions[actor_slot]
-		_actor_body_offsets.append(body_index)
-		_actor_body_counts.append(rig_bodies.size())
-		_actor_instance_ids.append(int(definition.instance_id))
+	var legacy_identity: bool = prepared_rigs.size() == _body_rids.size()
+	for actor_slot: int in range(prepared_rigs.size()):
+		if not prepared_definitions[actor_slot] is Dictionary: return ERR_INVALID_DATA
+		var definition: Dictionary = prepared_definitions[actor_slot]
+		if typeof(definition.get("instance_id")) != TYPE_INT or definition.instance_id < 1 \
+			or definition.instance_id > MAX_SESSION or identities.has(definition.instance_id) \
+			or not definition.get("workbench_options") is Dictionary: return ERR_INVALID_DATA
+		var options: Dictionary = definition.workbench_options
+		if not options.get("response") is String or options.response not in ["LA", "LA-EVENT-OFF", "LA-SELECTIVE", "RFT"] \
+			or typeof(options.get("budget")) not in [TYPE_INT, TYPE_FLOAT]: return ERR_INVALID_DATA
+		var budget: float = float(options.budget)
+		if not is_finite(budget) or budget < 5.0 or budget > 80.0 \
+			or (options.response == "RFT" and budget != 20.0) \
+			or (not response.is_empty() and response != options.response): return ERR_INVALID_DATA
+		response = options.response
+		var instance_id: int = definition.instance_id
+		identities[instance_id] = true
+		var rig: Variant = prepared_rigs[actor_slot]
+		if typeof(rig) != TYPE_OBJECT or not is_instance_valid(rig) or rig.is_queued_for_deletion() or not rig.has_method("bodies") \
+			or not rig.has_method("collision_rects"): return ERR_INVALID_DATA
+		var supplied_bodies: Variant = rig.bodies()
+		if not is_instance_valid(rig) or rig.is_queued_for_deletion() or not supplied_bodies is Array \
+			or supplied_bodies.is_empty() or supplied_bodies.size() > 8: return ERR_INVALID_DATA
+		var rig_bodies: Array = supplied_bodies.duplicate()
+		actor_offsets.append(body_index)
+		actor_counts.append(rig_bodies.size())
+		actor_ids.append(instance_id)
 		for part: int in range(rig_bodies.size()):
-			var rectangles: Array = rigs[actor_slot].collision_rects(part)
-			if body_index >= _body_rids.size() or rig_bodies[part].get_rid() != _body_rids[body_index] \
-				or rectangles.is_empty() or rectangles.size() > 8 or first + rectangles.size() - 1 > Capacity.MAX_BODIES: return ERR_INVALID_DATA
-			_members.append({"id":body_index + 1,
-				"instance_id":int(definition.instance_id) if legacy_identity else body_index + 1,
-				"actor_instance_id":int(definition.instance_id), "actor_slot":actor_slot, "part_index":part,
+			# A provider may retire another provider or registered part from a
+			# callback. Validate lifetime before type tests and every callout:
+			# GDScript's type test on a freed Object raises instead of returning false.
+			if not is_instance_valid(rig) or rig.is_queued_for_deletion() or body_index >= _body_rids.size() \
+				or not is_instance_valid(rig_bodies[part]) or not rig_bodies[part] is RigidBody2D \
+				or rig_bodies[part].is_queued_for_deletion() or rig_bodies[part].get_rid() != _body_rids[body_index]: return ERR_INVALID_DATA
+			var rectangles: Variant = rig.collision_rects(part)
+			if not is_instance_valid(rig) or rig.is_queued_for_deletion() or not is_instance_valid(rig_bodies[part]) \
+				or rig_bodies[part].is_queued_for_deletion() or rig_bodies[part].get_rid() != _body_rids[body_index] \
+				or not rectangles is Array or rectangles.is_empty() or rectangles.size() > 8 \
+				or first + rectangles.size() - 1 > Capacity.MAX_BODIES: return ERR_INVALID_DATA
+			for rect: Variant in rectangles:
+				if not rect is Dictionary or not rect.get("center") is Vector2 or not rect.get("size") is Vector2 \
+					or not rect.center.is_finite() or not rect.size.is_finite() \
+					or rect.size.x < 1.0 or rect.size.y < 1.0 or rect.size.x > 128.0 or rect.size.y > 128.0:
+					return ERR_INVALID_DATA
+			members.append({"id":body_index + 1,
+				"instance_id":instance_id if legacy_identity else body_index + 1,
+				"actor_instance_id":instance_id, "actor_slot":actor_slot, "part_index":part,
 				"generation":epoch, "first_proxy":first, "count":rectangles.size(),
-				"budget":float(definition.workbench_options.budget)})
-			_rects.append(rectangles)
+				"budget":budget})
+			# Keep the cumulative roster transactional: maritime metadata and rig
+			# callbacks become visible only with the fully validated successor.
+			var authored: Variant = rig.get("_definition")
+			if not is_instance_valid(rig) or rig.is_queued_for_deletion(): return ERR_INVALID_DATA
+			var physical_definition: Dictionary = authored if authored is Dictionary else {}
+			var hydro: Variant = options.get("hydromechanics",physical_definition.get("hydromechanics",null))
+			if hydro != null:
+				if not BoatProfile.validate_hydro(hydro).is_empty(): return ERR_INVALID_DATA
+				members[-1]["hydromechanics"] = hydro.duplicate(true)
+				if part != 0: members[-1].hydromechanics.erase("planing")
+				members[-1]["hydromechanical_probe"] = Vector2(physical_definition.get("propulsor_mount",Vector2.ZERO)) if part == 0 else Vector2.ZERO
+				if part == 0 and StringName(str(physical_definition.get("id",""))) in BoatProfile.IDS:
+					if not rig.has_method("pixelboat_flood_settings") or not rig.has_method("accept_pixelboat_flooding"): return ERR_INVALID_DATA
+					members[-1]["dynamic_mass"] = true
+				if not rig.has_method("accept_hydromechanical_observation"): return ERR_INVALID_DATA
+			hydro_rigs.append(rig if hydro != null else null)
+			rects.append(rectangles.duplicate(true))
 			for rect: Dictionary in rectangles:
-				_geometry.append_array(PackedFloat64Array([rect.center.x, rect.center.y, rect.size.x, rect.size.y]))
+				geometry.append_array(PackedFloat64Array([rect.center.x, rect.center.y, rect.size.x, rect.size.y]))
 			first += rectangles.size()
 			body_index += 1
-	if body_index != _body_rids.size(): return ERR_INVALID_DATA
-	_response = definitions[0].workbench_options.response
+	# Rig methods are application callouts. Their reentrant work cannot grant
+	# this stale preparation a replaced lease or reuse another allocated serial.
+	if body_index != _body_rids.size() or not _initialized or _session != 0 \
+		or generation() != prepared_generation or int(owner.get_meta(SESSION_META,0)) != previous_session \
+		or not _live_members(): return ERR_INVALID_DATA
+	_members = members
+	_rects = rects
+	_hydro_rigs = hydro_rigs
+	_geometry = geometry
+	_actor_body_offsets = actor_offsets
+	_actor_body_counts = actor_counts
+	_actor_instance_ids = actor_ids
+	_response = response
 	_epoch = epoch
 	_session = previous_session + 1
 	owner.set_meta(SESSION_META,_session)
@@ -117,10 +229,20 @@ func equipment_parts(actor_slot: int) -> Array:
 	return result
 
 
+static func admissible_rigid_basis(pose: Transform2D) -> bool:
+	return pose.is_finite() and absf(pose.x.length_squared()-1.0)<=RIGID_BASIS_TOLERANCE \
+		and absf(pose.y.length_squared()-1.0)<=RIGID_BASIS_TOLERANCE \
+		and absf(pose.x.dot(pose.y))<=RIGID_BASIS_TOLERANCE and pose.x.cross(pose.y)>0.0
+
+
 func pack_sample(drives: Array[bool]) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0 or drives.size() != _members.size(): return {}
+	# A Node can be reparented into another World between native boundaries.
+	# An old lease must neither sample its new space nor deliver into it.
+	if not _live_members(): return {}
 	var serial: int = (_serial + 1) % SAMPLE_SERIAL_LIMIT
 	var states := PackedFloat64Array()
+	var geometry := _geometry.duplicate()
 	var bodies: Array[Dictionary] = []
 	var history: Array[Dictionary] = []
 	var display_poses: Array[Transform2D] = []
@@ -128,9 +250,14 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		var rid: RID = _body_rids[slot]
 		var direct := PhysicsServer2D.body_get_direct_state(rid)
 		if direct == null: return {}
-		var pose: Transform2D = direct.transform
+		var actual_pose: Transform2D = direct.transform
+		if not admissible_rigid_basis(actual_pose): return {}
+		# One canonical rigid sample supplies COM, proxies, display and response
+		# history. Never alter the authoritative PhysicsServer pose or momentum.
+		var pose:=Transform2D(actual_pose.get_rotation(),actual_pose.origin)
 		display_poses.append(pose)
-		var com: Vector2 = pose * direct.center_of_mass_local
+		var local_com: Vector2 = _bodies[slot].center_of_mass if bool(_members[slot].get("dynamic_mass",false)) and _bodies[slot].center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
+		var com: Vector2 = pose * local_com
 		# Frozen provisional bodies have zero inverse mass. Read the authored
 		# server properties directly, also for a hull with a custom COM.
 		var mass: float = PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_MASS)
@@ -140,19 +267,35 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		if not pose.is_finite() or not com.is_finite() or not direct.linear_velocity.is_finite() or not is_finite(direct.angular_velocity): return {}
 		if not is_finite(mass) or not is_finite(inertia) or not is_finite(gravity) or not is_finite(friction) or mass <= 0 or inertia <= 0: return {}
 		var member: Dictionary = _members[slot].duplicate()
-		member.merge({"gravity":gravity, "external_drive":drives[slot]})
+		member.merge({"gravity":gravity, "external_drive":drives[slot], "local_com":local_com})
+		if member.has("hydromechanics"):
+			member["hydromechanical_probe"]=Vector2(member.hydromechanical_probe)-local_com
+			member["hydromechanical_com_offset"]=local_com
+			if bool(member.get("dynamic_mass",false)):
+				member["pixelboat_flood"]=_hydro_rigs[slot].pixelboat_flood_settings()
 		bodies.append(member)
-		history.append({"pose":pose, "com":com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot]})
+		# Retain authored backend properties and static/frozen mode. The selected
+		# backend's direct inverse-inertia cache can lag edits to a fixed body;
+		# native response authority therefore uses the same raw getters as this
+		# sample. Local COM also determines occupancy origin and moment arm.
+		history.append({"pose":pose, "com":com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot],
+			"local_com":local_com,"mode":PhysicsServer2D.body_get_mode(rid)})
 		var proxy_id: int = member.first_proxy
 		for rectangle: Dictionary in _rects[slot]:
 			var center: Vector2 = pose * Vector2(rectangle.center)
+			# Rig rectangles remain body-origin coordinates. Native geometry is
+			# relative to the authored COM whose world point accompanies each
+			# proxy, including rotated bodies and compound occupancy shapes.
+			var relative_center: Vector2 = Vector2(rectangle.center) - local_com
+			geometry[(proxy_id - 1) * 4] = relative_center.x
+			geometry[(proxy_id - 1) * 4 + 1] = relative_center.y
 			states.append_array(PackedFloat64Array([proxy_id, center.x, center.y, pose.get_rotation(),
 				rectangle.size.x, rectangle.size.y, direct.linear_velocity.x, direct.linear_velocity.y,
 				direct.angular_velocity, mass, serial, inertia, com.x, com.y, friction, fixed_delta(), _session]))
 			proxy_id += 1
 	_serial = serial
 	_history[serial % _history.size()] = {"serial":serial, "bodies":history, "step":manual_step_count()}
-	return {"session":_session, "epoch":_epoch, "states":states, "geometry":_geometry.duplicate(), "bodies":bodies, "display_poses":display_poses}
+	return {"session":_session, "epoch":_epoch, "states":states, "geometry":geometry, "bodies":bodies, "display_poses":display_poses}
 
 
 # Copied sample geometry for comparing a published result with the actual
@@ -190,6 +333,7 @@ func _refuse(reason: String) -> int:
 func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 	last_application = {"accepted":false, "refusal":"", "snapshot":snapshot_serial, "bodies":[]}
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0: return _refuse("retired")
+	if not _live_members(): return _refuse("retired_body")
 	if packet.get("epoch") != _epoch or packet.get("session") != _session or packet.get("response") != _response: return _refuse("owner_or_response")
 	if not packet.get("valid",false): return _refuse("native_refusal")
 	if snapshot_serial <= _last_snapshot: return _refuse("duplicate_snapshot")
@@ -197,6 +341,7 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 	if not rows is Array or rows.size() != _members.size(): return _refuse("layout")
 	var seen: Dictionary = {}
 	var actions: Array[Dictionary] = []
+	var flooding_receipts: Array[Dictionary] = []
 	for row: Variant in rows:
 		if not row is Dictionary or not row.get("id") is int: return _refuse("body")
 		var slot: int = row.id - 1
@@ -204,6 +349,33 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		seen[slot] = true
 		var member: Dictionary = _members[slot]
 		if row.get("instance_id") != member.instance_id or row.get("generation") != member.generation or row.get("budget") != member.budget: return _refuse("identity")
+		if member.has("hydromechanics"):
+			var hydro: Variant=row.get("hydromechanics")
+			var model: String=str(member.hydromechanics.get("model","wet-surface-v1"))
+			if not hydro is Dictionary or hydro.get("version")!=1 or hydro.get("model")!="displaced-volume/"+model: return _refuse("hydromechanics")
+			for key: String in ["wet_area","area","wetted_surface","propulsor_wetness","capacity_scale","resistance_scale","torque"]:
+				if not (hydro.get(key) is int or hydro.get(key) is float) or not is_finite(float(hydro[key])): return _refuse("hydromechanics")
+			if float(hydro.propulsor_wetness)<0.0 or float(hydro.propulsor_wetness)>1.0+0.000000001 \
+				or float(hydro.wet_area)<0.0 or float(hydro.wet_area)>float(hydro.area)+0.00001: return _refuse("hydromechanics")
+			for key: String in ["impulse","buoyancy_impulse","resistance_impulse","mean_flow"]:
+				if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics")
+			if hydro.has("propulsor_flow") and (not hydro.propulsor_flow is Vector2 or not Vector2(hydro.propulsor_flow).is_finite()): return _refuse("hydromechanics")
+			if member.hydromechanics.has("planing"):
+				if not hydro.get("planing_impulse") is Vector2 or not Vector2(hydro.planing_impulse).is_finite(): return _refuse("hydromechanics_planing")
+				if not (hydro.get("planing_torque") is float or hydro.get("planing_torque") is int) or not is_finite(float(hydro.planing_torque)): return _refuse("hydromechanics_planing")
+				if not (hydro.get("planing_coefficient") is float or hydro.get("planing_coefficient") is int) or not is_equal_approx(float(hydro.planing_coefficient),float(member.hydromechanics.planing)): return _refuse("hydromechanics_planing")
+			if model=="maritime-v2":
+				for key: String in ["entry_torque","immersion","hull_length","hull_depth","froude_number","sampled_water_work","resistance_energy_change","resistance_dissipation"]:
+					if not (hydro.get(key) is int or hydro.get(key) is float) or not is_finite(float(hydro[key])): return _refuse("hydromechanics_maritime")
+				for key: String in ["entry_impulse","wave_resistance_impulse","center_of_buoyancy"]:
+					if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics_maritime")
+				if float(hydro.immersion)<0.0 or float(hydro.immersion)>1.0 or float(hydro.froude_number)<0.0 \
+					or float(hydro.hull_length)<=0.0 or float(hydro.hull_depth)<=0.0: return _refuse("hydromechanics_maritime")
+		elif row.has("hydromechanics"):
+			return _refuse("hydromechanics")
+		if row.has("flooding"):
+			if not bool(member.get("dynamic_mass",false)) or not _valid_flood_receipt(row.flooding) or row.flooding.instance_id!=member.instance_id: return _refuse("flooding")
+			flooding_receipts.append({"slot":slot,"value":row.flooding.duplicate(true)})
 		if not row.get("sample") is int or row.sample < 0 or row.sample >= SAMPLE_SERIAL_LIMIT: return _refuse("sample")
 		for key: String in ["impulse","correction","com"]:
 			if not row.get(key) is Vector2 or not Vector2(row[key]).is_finite(): return _refuse("wrench")
@@ -223,30 +395,71 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		if sample.com != row.com or sample.gravity != row.get("gravity") or sample.external_drive != row.get("external_drive") or not is_equal_approx(sample.mass, float(row.get("mass",-1))) or not is_equal_approx(sample.inertia,float(row.get("inertia",-1))): return _refuse("sample_properties")
 		var direct := PhysicsServer2D.body_get_direct_state(_body_rids[slot])
 		if direct == null: return _refuse("retired")
+		var dynamic_mass: bool = bool(member.get("dynamic_mass",false))
+		var current_mass: float = float(PhysicsServer2D.body_get_param(_body_rids[slot], PhysicsServer2D.BODY_PARAM_MASS))
+		var current_inertia: float = float(PhysicsServer2D.body_get_param(_body_rids[slot], PhysicsServer2D.BODY_PARAM_INERTIA))
+		if (PhysicsServer2D.body_get_mode(_body_rids[slot]) != sample.mode
+				or (not dynamic_mass and (current_mass != sample.mass or current_inertia != sample.inertia
+				or direct.center_of_mass_local != sample.local_com))):
+			# Refuse only this body's stale authority, as for age/geometry. The
+			# complete batch remains validated before any valid peer is applied,
+			# and the refused body does not spend its retained sample identity.
+			actions.append({"id":row.id, "sample":serial, "refusal":"mass_properties"})
+			continue
 		var pose: Transform2D = direct.transform
 		if not pose.is_finite(): return _refuse("nonfinite_pose")
+		var current_com: Vector2 = _bodies[slot].center_of_mass if dynamic_mass and _bodies[slot].center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
+		var properties_scale: float=1.0
+		if dynamic_mass:
+			var mass_ratio: float = current_mass/float(sample.mass)
+			var inertia_ratio: float = current_inertia/float(sample.inertia)
+			if absf(mass_ratio-1.0)>MAX_DYNAMIC_PROPERTY_FRACTION or absf(inertia_ratio-1.0)>MAX_DYNAMIC_PROPERTY_FRACTION or current_com.distance_to(sample.local_com)>MAX_DYNAMIC_COM_TRAVEL:
+				actions.append({"id":row.id,"sample":serial,"refusal":"mass_properties_changed"})
+				continue
+			properties_scale=minf(1.0,minf(mass_ratio,inertia_ratio))
 		if not _within_sample_geometry(slot, sample.pose, pose):
 			actions.append({"id":row.id, "sample":serial, "refusal":"geometry"})
 			continue
 		var correction: Vector2 = row.correction
 		if correction.length_squared() <= MOTION_EPSILON_SQUARED: correction = Vector2.ZERO
-		var torque: float = float(row.torque) + (row.com - pose * direct.center_of_mass_local - correction).cross(row.impulse)
-		var scale: float = 1.0 / (1.0 + float(age) * 0.25)
+		var torque: float = float(row.torque) + (row.com - pose * current_com - correction).cross(row.impulse)
+		var scale: float = properties_scale / (1.0 + float(age) * 0.25)
 		if not is_finite(torque) or not (Vector2(row.impulse) * scale).is_finite(): return _refuse("wrench")
 		actions.append({"id":row.id, "instance_id":member.instance_id, "sample":serial, "age":age,
-			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction})
+			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction, "dynamic_properties_scale":properties_scale,
+			"hydromechanics":row.get("hydromechanics",{}).duplicate(true),"flooding":row.get("flooding",{}).duplicate(true)})
 	# Validate the complete batch before mutating any RID. A stale peer does
 	# not spend another body's independently retained sample authority.
 	_last_snapshot = snapshot_serial
 	_last_results_applied = 0
+	# Owned Water changes independently of whether an old force is still safe.
+	# Delivery is staged until the whole packet validates, and revision-deduped
+	# by the rig. Never lose mass accounting behind a wrench freshness guard.
+	for receipt: Dictionary in flooding_receipts:
+		var slot: int=receipt.slot
+		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null:
+			_hydro_rigs[slot].accept_pixelboat_flooding(receipt.value)
 	for action: Dictionary in actions:
 		if action.has("refusal"): continue
 		var slot: int = action.id - 1
 		_accepted_samples[slot] = action.sample
 		_apply(slot, action)
+		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null and not action.hydromechanics.is_empty():
+			_hydro_rigs[slot].accept_hydromechanical_observation(action.hydromechanics,int(_members[slot].part_index))
 	last_application.bodies = actions
 	last_application.accepted = actions.any(func(row: Dictionary) -> bool: return not row.has("refusal"))
 	return _last_results_applied
+
+
+func _valid_flood_receipt(value: Variant) -> bool:
+	if not value is Dictionary or value.get("version")!=1 or not value.get("instance_id") is int: return false
+	for key: String in ["generation","revision","quantity","quantity_per_cell","ingress_total","discharge_total"]:
+		if not value.get(key) is int or int(value[key])<0: return false
+	if int(value.quantity_per_cell)<=0 or int(value.ingress_total)-int(value.discharge_total)!=int(value.quantity): return false
+	if not BoatProfile._range(value.get("mass"),0.0,32.0) or not BoatProfile._range(value.get("inertia"),0.0,10000.0): return false
+	for key: String in ["center_of_mass_local","incoming_velocity"]:
+		if not value.get(key) is Vector2 or not Vector2(value[key]).is_finite(): return false
+	return Vector2(value.center_of_mass_local).length()<=64.0
 
 
 func _within_sample_geometry(slot: int, sampled: Transform2D, current: Transform2D) -> bool:
@@ -281,9 +494,13 @@ func shutdown() -> void:
 	_session = 0
 	_history.clear()
 	_members.clear()
+	_hydro_rigs.clear()
 	_rects.clear()
 	_geometry.clear()
 	_actor_body_offsets.clear()
 	_actor_body_counts.clear()
 	_actor_instance_ids.clear()
-	super.shutdown()
+	if production_owned_requested:
+		super.shutdown()
+	else:
+		shutdown_compatibility()

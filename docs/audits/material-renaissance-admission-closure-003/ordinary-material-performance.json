@@ -1,0 +1,1077 @@
+{
+  "current_disposition": "HOLD_CORRECTIVE_ENGINEERING_REQUIRED",
+  "engineering_handover": {
+    "earlier_host_allocation_protocols_reopened": false,
+    "measured_and_unresolved": {
+      "amd_cache_allocation_or_worker_scheduling_cause_isolated": false,
+      "both_original_campaigns_have_nine_of_nine_candidate_p50_above_control_pairs": true,
+      "compiler_frame_or_symbol_reduction_alone_is_not_a_demonstrated_correction": true,
+      "fresh_p99_populations_overlap": true,
+      "historical_and_fresh_median_p50_increases_approximate_percent": [
+        2.74,
+        2.77
+      ],
+      "intel_phase_samples_are_not_amd_phase_attribution": true,
+      "no_measured_epoch_rollover_in_adverse_window": true
+    },
+    "new_experiment_launched_by_this_handover": false,
+    "next_registration": {
+      "candidate_identity": "Exact immutable commit/tree, complete native/apparatus inputs and actual binary hashes, registered before measurement",
+      "compiler_recipe": "g++-13 -std=c++20 -O2 -pthread; identical remaining build inputs/flags and actual full compiler version retained",
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "exact_setup_and_final_tuple_identity_required": true,
+      "frozen_reference": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "logical_cpus": 4,
+      "measured_epoch_wrap_ticks": [],
+      "measured_ticks": 128,
+      "ordinary_control": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "participating_workers": 4,
+      "per_repeat_work": {
+        "moved_cells": 4404848,
+        "scheduled_cores": 8192,
+        "visited_cells": 7571256,
+        "water_quantity": 7050240
+      },
+      "platform_family": "Linux",
+      "repetition_policy": "Bounded complete repeats and counterbalanced order fixed before execution; every process, interval, outlier and supported/unsupported host outcome retained",
+      "requested_workers": 4,
+      "scene": "active_liquids",
+      "seed": 807,
+      "selected_reference": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "separate_sensitivity_conditions": [
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 1
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 4
+        }
+      ],
+      "side": 512,
+      "targeted_subset_replaces_complete_original_matrix": false,
+      "warmup_ticks": 32
+    },
+    "reference": "ordinary-material-tail-investigation.md#engineering-handover",
+    "selected_demand_allocated_architecture_unchanged": true,
+    "selected_native_correction_adopted": false,
+    "selection_criteria": {
+      "allocation_refusal_cache_disabled_and_invalidation_qualification_required": true,
+      "applicable_native_three_oracle_worker_sanitizer_and_windows_qualification_required": true,
+      "botanical_comparison_also_requires_unchanged_selected_reference": true,
+      "botanical_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "complete_original_final_source_matrix_and_admission_required_before_publication": true,
+      "different_cpu_or_instrumented_comparison_is_supplementary_only": true,
+      "exact_state_and_counted_work_required": true,
+      "new_numeric_botanical_tolerance_invented": false,
+      "nonreproducing_reference_condition_is_supplementary_only": true,
+      "ordinary_nonbotanical_certificate_payload_bytes": 0,
+      "original_botanical_extents_windows_and_budgets_preserved": true,
+      "ratio_definition": "Original ratio of medians of per-repeat p99 observations, without pooling conditions",
+      "substantial_botanical_or_memory_regression_refuses_automatic_adoption": true,
+      "unchanged_original_median_retention_minimum": 0.95,
+      "unchanged_original_p99_review_ratio_maximum": 1.1,
+      "unresolved_original_tail_retains_hold": true
+    }
+  },
+  "fresh_original": {
+    "affected_condition": {
+      "baseline": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0,
+        "maximum_active_blocks": 256,
+        "mean_active_blocks": 256,
+        "median_tick_ms": 5.815742,
+        "nano_cells": 0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 6.287494,
+        "p99_tick_ms": 6.64607,
+        "peak_process_rss_bytes": 52600832,
+        "repeats": 3,
+        "resident_chunks": 28,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 171.2745864,
+        "zero_work_ticks": 0
+      },
+      "candidate": {
+        "deterministic_repeat_digests": true,
+        "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+        "living_cells": 0,
+        "maximum_active_blocks": 256,
+        "mean_active_blocks": 256,
+        "median_tick_ms": 5.97675,
+        "nano_cells": 0,
+        "observed_workers_maximum": 4,
+        "p95_tick_ms": 6.400321,
+        "p99_tick_ms": 7.396363,
+        "peak_process_rss_bytes": 52604928,
+        "repeats": 3,
+        "resident_chunks": 28,
+        "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+        "ticks_per_second": 167.352289385,
+        "zero_work_ticks": 0
+      },
+      "epoch_wrap_ticks": [],
+      "equal_counted_work_and_state": true,
+      "median_throughput_gate_pass": true,
+      "p95_tail_ratio": 1.0179446692116128,
+      "p99_tail_ratio": 1.11289273209581,
+      "per_repeat": {
+        "baseline": [
+          {
+            "hardware_threads": 4,
+            "maximum_tick_ms": 7.257103,
+            "median_tick_ms": 5.748616,
+            "moved_cells": 4404848,
+            "observed_workers": 4,
+            "p95_tick_ms": 6.172425,
+            "p99_tick_ms": 6.491606,
+            "peak_process_rss_bytes": 52670464,
+            "repeat": 0,
+            "scheduled_cores": 8192,
+            "ticks_per_second": 173.347152406,
+            "visited_cells": 7571256,
+            "water_quantity": 7050240
+          },
+          {
+            "hardware_threads": 4,
+            "maximum_tick_ms": 7.437238,
+            "median_tick_ms": 5.815742,
+            "moved_cells": 4404848,
+            "observed_workers": 4,
+            "p95_tick_ms": 6.287494,
+            "p99_tick_ms": 6.64607,
+            "peak_process_rss_bytes": 52600832,
+            "repeat": 1,
+            "scheduled_cores": 8192,
+            "ticks_per_second": 171.2745864,
+            "visited_cells": 7571256,
+            "water_quantity": 7050240
+          },
+          {
+            "hardware_threads": 4,
+            "maximum_tick_ms": 9.224478,
+            "median_tick_ms": 5.830654,
+            "moved_cells": 4404848,
+            "observed_workers": 4,
+            "p95_tick_ms": 6.831041,
+            "p99_tick_ms": 8.104272,
+            "peak_process_rss_bytes": 52543488,
+            "repeat": 2,
+            "scheduled_cores": 8192,
+            "ticks_per_second": 169.017095198,
+            "visited_cells": 7571256,
+            "water_quantity": 7050240
+          }
+        ],
+        "candidate": [
+          {
+            "hardware_threads": 4,
+            "maximum_tick_ms": 7.76621,
+            "median_tick_ms": 5.97675,
+            "moved_cells": 4404848,
+            "observed_workers": 4,
+            "p95_tick_ms": 6.400321,
+            "p99_tick_ms": 7.396363,
+            "peak_process_rss_bytes": 52604928,
+            "repeat": 0,
+            "scheduled_cores": 8192,
+            "ticks_per_second": 167.352289385,
+            "visited_cells": 7571256,
+            "water_quantity": 7050240
+          },
+          {
+            "hardware_threads": 4,
+            "maximum_tick_ms": 7.70422,
+            "median_tick_ms": 6.102525,
+            "moved_cells": 4404848,
+            "observed_workers": 4,
+            "p95_tick_ms": 7.080344,
+            "p99_tick_ms": 7.589791,
+            "peak_process_rss_bytes": 52719616,
+            "repeat": 1,
+            "scheduled_cores": 8192,
+            "ticks_per_second": 160.904248893,
+            "visited_cells": 7571256,
+            "water_quantity": 7050240
+          },
+          {
+            "hardware_threads": 4,
+            "maximum_tick_ms": 6.479426,
+            "median_tick_ms": 5.966932,
+            "moved_cells": 4404848,
+            "observed_workers": 4,
+            "p95_tick_ms": 6.245899,
+            "p99_tick_ms": 6.455002,
+            "peak_process_rss_bytes": 52604928,
+            "repeat": 2,
+            "scheduled_cores": 8192,
+            "ticks_per_second": 168.336131262,
+            "visited_cells": 7571256,
+            "water_quantity": 7050240
+          }
+        ]
+      },
+      "scene": "active_liquids",
+      "side": 512,
+      "tail_review_required": true,
+      "throughput_retention": 0.9770993636741896,
+      "tuple_identity_pass": true,
+      "unchanged_default_workload": true,
+      "workers": 4,
+      "worst_observed_tick_ms": 9.224478
+    },
+    "archive": {
+      "archive_bytes": 185210,
+      "archive_members": 7,
+      "archive_sha256": "10e47639604e2c402538a7dd70ef4e86c394d69d6e758d85842f35fe61828027",
+      "artifact_id": 15701189590,
+      "artifact_name": "megaflora-performance-001-performance-58186571629d0eba0cd9616b14b04b60921c77a5-47066389080-1",
+      "download_receipt_sha256": "7a5c1acc86cf1c26ba13445a412bc3fd7a14dcf7e7dffd9e57c4676c698613f5"
+    },
+    "complete_review": "performance/final-source-581865/ordinary/independent-ordinary-review.json",
+    "complete_review_sha256": "b895b6465ddf837ef3f13db86125e609966bf21ed534093f6f62db20f47d8f86",
+    "every_candidate_p99_above_every_control": false,
+    "groups": 24,
+    "hardware": {
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "median_floor_met": true,
+    "minimum_ordinary_median_retention": 0.9696320210333581,
+    "original_intervals": 156672,
+    "processes": 108,
+    "producer_gate_scope": "The original workflow job enforces the 95% median floor. Its successful status does not close the independent p99 requirement.",
+    "run_attempt": 1,
+    "run_id": 47066389080,
+    "tail_review_required": true
+  },
+  "historical_disposition": "failed",
+  "historical_original": {
+    "archive_bytes": 184311,
+    "archive_sha256": "f5b587879908fd479c8ddd5738770a34a2ff70c008af3ec6b54fb93b24e13105",
+    "artifact_id": 15672553848,
+    "causal_review_path": "docs/operations/material-convergence-002/final-evidence/ordinary-tail-causal-review.json",
+    "epoch_wrap_ticks": [],
+    "equal_counted_work_and_state": true,
+    "every_candidate_p99_above_every_control": true,
+    "evidence_commit": "f61556f05881d45bf77b1080b2c68396f1ff3510",
+    "job_id": 143906277549,
+    "median_throughput_retention": 0.9613279256808945,
+    "p99_ratio": 1.1119136211877647,
+    "run_id": 47004333542,
+    "source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+  },
+  "lead_finding": "Fresh complete original qualification reproduces the p99 trigger failure on the original AMD EPYC 7763, with identical counted work and no epoch rollover.",
+  "memory_scope": "Peak process RSS is retained per original repeat. It is distinct from derived certificate payload, requested allocation and reservation estimates.",
+  "physical_owner_acceptance": false,
+  "publication_authorized": false,
+  "recommendation": "Retain Draft/HOLD. Select no corrective source without adverse-host evidence and renewed applicable exactness, botanical preservation and complete source-bound qualification.",
+  "registered_ordinary_control": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "requirement": "ordinary-material-tail",
+  "schema": "cybersand.material-closure-003.ordinary-performance.final.v1",
+  "selected_implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "selected_implementation_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "separate_amd_mature_rest_renewal": {
+    "evidence": "performance/amd-mature-rest/summary.json",
+    "execution_source": "a82aee095d4ed79167e7469ddce22b6a349d2725",
+    "native_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "ordinary_tail_requirement_claimed": false,
+    "requirement": "amd-mature-rest-coverage",
+    "run_id": 47075696474,
+    "status": "passed"
+  },
+  "unchanged_thresholds": {
+    "median_throughput_retention_minimum": 0.95,
+    "p99_review_ratio_maximum": 1.1
+  },
+  "unselected_dispatch_value_experiment": {
+    "code_generation": {
+      "abi": "observed Linux SysV GCC 14",
+      "candidate_update_cell_symbol_bytes": 927,
+      "candidate_update_rule_kernel_prologue_reserved_bytes": 680,
+      "candidate_update_rule_kernel_symbol_bytes": 73278,
+      "frozen_update_cell_symbol_bytes": 918,
+      "frozen_update_rule_kernel_prologue_reserved_bytes": 696,
+      "frozen_update_rule_kernel_symbol_bytes": 73205,
+      "interpretation": "One removed argument push is replaced by eight bytes of alignment padding. Nominal argument count does not establish a lower dispatch cost or an AMD causal benefit.",
+      "ordinary_call_outgoing_stack_adjustment_bytes_both": 16,
+      "update_cell_prologue_reserved_bytes_both": 168
+    },
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "disposition": "UNSELECTED: mixed shared-Intel timing includes worse512/four-worker p99 and worse512/one-worker throughput and p99; no original AMD tail closure.",
+    "evidence_source": "83f1cb50dcae9e4885a733493875860ed5ed824b",
+    "evidence_tree": "764364ddd9ed816cf33765b5fea8afebb2b4eee5",
+    "evidence_url": "https://github.com/techrote/cybersand/blob/83f1cb50dcae9e4885a733493875860ed5ed824b/docs/audits/material-renaissance-admission-closure-003/performance/dispatch-value/README.md",
+    "frozen_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "further_host_allocations_authorized": false,
+    "groups": [
+      {
+        "epoch_wraps": [],
+        "identical_work": {
+          "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+          "maximum_active_blocks": 256,
+          "mean_active_blocks": 256,
+          "moved_cells": 4404848,
+          "scheduled_cores": 8192,
+          "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+          "visited_cells": 7571256,
+          "water_quantity": 7050240
+        },
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 1.0085994822092568,
+              "p95": 1.0143489598173676,
+              "p99": 1.1232090318800267,
+              "throughput": 0.9867945872431372
+            },
+            "frozen": {
+              "p50": 0.9850834521741463,
+              "p95": 0.9402775306959366,
+              "p99": 1.0921829082050207,
+              "throughput": 1.0176081188483963
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 1.023872119649568,
+              "p95": 1.0787761343893942,
+              "p99": 1.0284074429675858,
+              "throughput": 0.9697196484240613
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 4.841338,
+            "p95_tick_ms": 5.5363595,
+            "p99_tick_ms": 6.799116,
+            "per_repeat_p99_ms": [
+              5.923439,
+              8.362342,
+              5.732359,
+              6.594015,
+              5.871446,
+              7.399741,
+              13.949291,
+              6.111678,
+              7.004217,
+              7.211833,
+              5.711239,
+              8.509237
+            ],
+            "ticks_per_second": 203.018201162,
+            "worst_tick_ms": 14.457857
+          },
+          "candidate": {
+            "median_tick_ms": 4.8829709999999995,
+            "p95_tick_ms": 5.615800500000001,
+            "p99_tick_ms": 7.6368285,
+            "per_repeat_p99_ms": [
+              5.9142,
+              10.964147,
+              5.767903,
+              9.40072,
+              6.664299,
+              8.249148,
+              5.905474,
+              9.202343,
+              7.024509,
+              15.784957,
+              5.996634,
+              15.54623
+            ],
+            "ticks_per_second": 200.33726201849998,
+            "worst_tick_ms": 110.454324
+          },
+          "frozen": {
+            "median_tick_ms": 4.956911,
+            "p95_tick_ms": 5.9724924999999995,
+            "p99_tick_ms": 6.9922615,
+            "per_repeat_p99_ms": [
+              5.606787,
+              8.610094,
+              7.12334,
+              6.7246,
+              6.861183,
+              6.662482,
+              19.589636,
+              6.566537,
+              20.758003,
+              6.67365,
+              7.541089,
+              13.910187
+            ],
+            "ticks_per_second": 196.8707386545,
+            "worst_tick_ms": 57.78283
+          }
+        },
+        "size": 512,
+        "workers": 4
+      },
+      {
+        "epoch_wraps": [],
+        "identical_work": {
+          "final_tuple_digest": "199d045a8cfceefb35f4ac0ce00db386f1c7ecdf9f9299ab4030b8c47a545557",
+          "maximum_active_blocks": 1024,
+          "mean_active_blocks": 1024,
+          "moved_cells": 17638109,
+          "scheduled_cores": 32768,
+          "setup_tuple_digest": "5904ade03d98e1f8ad05f8a662e9e48327d59c8b1f5b5fa4761ce2a5e66fc44c",
+          "visited_cells": 30288702,
+          "water_quantity": 28200960
+        },
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 0.9994435678661034,
+              "p95": 0.9844772396364848,
+              "p99": 0.9660118109762603,
+              "throughput": 0.9984091653411675
+            },
+            "frozen": {
+              "p50": 0.9879395561757098,
+              "p95": 0.9636784016252995,
+              "p99": 0.8419625697547082,
+              "throughput": 1.0121085678769703
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 1.011644448912366,
+              "p95": 1.0215827582895982,
+              "p99": 1.14733343936856,
+              "throughput": 0.9864644930686249
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 18.5718965,
+            "p95_tick_ms": 20.5745945,
+            "p99_tick_ms": 25.519821,
+            "per_repeat_p99_ms": [
+              25.653112,
+              36.219485,
+              22.427359,
+              34.356222,
+              39.080085,
+              24.163339,
+              32.915282,
+              22.313975,
+              28.099023,
+              24.114418,
+              24.72572,
+              25.38653
+            ],
+            "ticks_per_second": 53.1447169136,
+            "worst_tick_ms": 45.109482
+          },
+          "candidate": {
+            "median_tick_ms": 18.5615625,
+            "p95_tick_ms": 20.25522,
+            "p99_tick_ms": 24.6524485,
+            "per_repeat_p99_ms": [
+              37.377539,
+              31.781012,
+              36.973334,
+              21.381791,
+              23.947689,
+              24.69427,
+              21.311278,
+              24.610627,
+              23.909068,
+              26.072342,
+              25.316807,
+              21.315676
+            ],
+            "ticks_per_second": 53.060172456000004,
+            "worst_tick_ms": 117.417495
+          },
+          "frozen": {
+            "median_tick_ms": 18.788156,
+            "p95_tick_ms": 21.018651,
+            "p99_tick_ms": 29.279744,
+            "per_repeat_p99_ms": [
+              47.202701,
+              36.099502,
+              34.79518,
+              33.164343,
+              23.017036,
+              50.710919,
+              21.66603,
+              25.395145,
+              25.087625,
+              23.958863,
+              24.561503,
+              33.42727
+            ],
+            "ticks_per_second": 52.42537622945,
+            "worst_tick_ms": 71.33474
+          }
+        },
+        "size": 1024,
+        "workers": 4
+      },
+      {
+        "epoch_wraps": [],
+        "identical_work": {
+          "final_tuple_digest": "64eb929790c98e324ae4078f4c563dda3fa1c69def3353dc40af2219a3d7b6ce",
+          "maximum_active_blocks": 256,
+          "mean_active_blocks": 256,
+          "moved_cells": 4404848,
+          "scheduled_cores": 8192,
+          "setup_tuple_digest": "28cdb7c43461379da38c7231c3b0521ab9fc46166631da95e37f2f07e8d37e01",
+          "visited_cells": 7571256,
+          "water_quantity": 7050240
+        },
+        "ratios": {
+          "candidate": {
+            "baseline": {
+              "p50": 1.0231347133114588,
+              "p95": 1.0481286819499214,
+              "p99": 1.0566458560219416,
+              "throughput": 0.9690191256141268
+            },
+            "frozen": {
+              "p50": 1.02504592045672,
+              "p95": 1.0394951877075451,
+              "p99": 1.1343808047437653,
+              "throughput": 0.977314675076494
+            }
+          },
+          "frozen": {
+            "baseline": {
+              "p50": 0.9981354911939851,
+              "p95": 1.0083054682161792,
+              "p99": 0.9314736740988997,
+              "throughput": 0.9915118951204555
+            },
+            "frozen": {
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "throughput": 1.0
+            }
+          }
+        },
+        "roles": {
+          "baseline": {
+            "median_tick_ms": 9.754043500000002,
+            "p95_tick_ms": 10.9170245,
+            "p99_tick_ms": 13.585194999999999,
+            "per_repeat_p99_ms": [
+              13.467381,
+              13.91386,
+              12.226996,
+              11.082004,
+              13.703009,
+              14.207216,
+              19.324616,
+              15.094499,
+              11.025489,
+              11.502808,
+              13.938538,
+              11.948667
+            ],
+            "ticks_per_second": 101.303990196,
+            "worst_tick_ms": 24.496672
+          },
+          "candidate": {
+            "median_tick_ms": 9.9797005,
+            "p95_tick_ms": 11.442446499999999,
+            "p99_tick_ms": 14.35474,
+            "per_repeat_p99_ms": [
+              13.051439,
+              25.591552,
+              11.763649,
+              14.173599,
+              20.174345,
+              14.284293,
+              14.425187,
+              17.463854,
+              12.55342,
+              15.845689,
+              18.613033,
+              13.872812
+            ],
+            "ticks_per_second": 98.16550400095,
+            "worst_tick_ms": 37.447311
+          },
+          "frozen": {
+            "median_tick_ms": 9.735857,
+            "p95_tick_ms": 11.0076955,
+            "p99_tick_ms": 12.6542515,
+            "per_repeat_p99_ms": [
+              20.205273,
+              16.192252,
+              12.182828,
+              11.04272,
+              11.929696,
+              11.03277,
+              11.642695,
+              14.143683,
+              13.087146,
+              15.04493,
+              12.827774,
+              12.480729
+            ],
+            "ticks_per_second": 100.4441113025,
+            "worst_tick_ms": 21.03411
+          }
+        },
+        "size": 512,
+        "workers": 1
+      }
+    ],
+    "hardware": {
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 9,
+      "shared_host": true,
+      "timing_affinity": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "hosted_native_alias": "1a2bf517de9c411041dd1a1348efbb7d038baa33",
+    "independent_review_files_sha256": {
+      "dispatch-value-independent-codegen.json": "eba172f91126dc56b109e1d33128394657ee9d200d3b2773cd1ebd6dfe3e5dee",
+      "dispatch-value-independent-timing.json": "d1797eacf3674923096737b0e3260c4045ffb3bb5a50b0a16a13b7cb4217349e",
+      "review_dispatch_codegen.py": "77154bd57e83edfc5721a66e2d4278548ddacff6a0198ccf10754d71ad0316b1",
+      "review_dispatch_timing.py": "47a1842ab069c26a2cf1fa4608bb8bba160419c93f48518c85919f6cb6b46230"
+    },
+    "local_native_source": "eec95775ec44283f4aae5f31cf0c01913cc97fef",
+    "mechanism": "Pass existing immutable RuleKernel and Material byte enums together in one private transient RuleDispatch value. Preserve all rule bodies, classification values, explicit Combustible redispatch, cache/literal paths and mutation authority.",
+    "native_tree": "fd0bd2674828b732b3fc1371345619e8de89800f",
+    "ordinary_control": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "original_amd_cause_demonstrated": false,
+    "population": {
+      "all_original_samples_retained": true,
+      "all_state_and_work_equal": true,
+      "cases": [
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 4
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 4
+        },
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 1
+        }
+      ],
+      "full_registered_ordinary_population": false,
+      "measured_intervals": 13824,
+      "measured_ticks": 128,
+      "original_adverse_cpu_observed": false,
+      "processes": 108,
+      "repeats_per_role_per_case": 12,
+      "seed": 807,
+      "warmup_ticks": 32
+    },
+    "prior_outline_scope": "The historical complete botanical update_cell path outline and miss-only outline remain separate recovered experiments, not a newly repeated or selected mechanism.",
+    "raw_archive": {
+      "bytes": 2145364,
+      "parts": [
+        {
+          "bytes": 2097152,
+          "name": "original-raw.tar.xz.part001",
+          "sha256": "75e19f4dcb4f64b090abb4ae9d13e5b07783f6b3c8d21c94768b195acab2540b"
+        },
+        {
+          "bytes": 48212,
+          "name": "original-raw.tar.xz.part002",
+          "sha256": "cef0e49a4b7ccceac6056f8e56d87bd3b66e625389f2dfa06b398fb1d5e5e9c5"
+        }
+      ],
+      "raw_files": 667,
+      "sha256": "1860a17ed8e55b69279868595761d4cc3fc0bb8e3ae1579afb45893a487c868b"
+    },
+    "selected_for_principal": false,
+    "separate_quick_exactness": {
+      "botanical_performance_qualification": false,
+      "evidence_source": "ee8d0ab5f228d9027b58db1eca17f39b54fd8d63",
+      "literal_pairs": 864,
+      "new_windows_execution": false,
+      "processes": 32,
+      "source_comparisons": 16,
+      "trace_pairs": 2688,
+      "worker_comparisons": 16
+    }
+  },
+  "unselected_native_experiment": {
+    "additional_exactness": {
+      "address_undefined_without_lsan": {
+        "leak_detection_qualified": false,
+        "literal_pairs": 864,
+        "processes": 32,
+        "receipt": "performance/local-sanitizer-without-lsan-quick.json",
+        "source_comparisons": 16,
+        "trace_pairs": 2688,
+        "worker_comparisons": 16
+      },
+      "cache_disabled": {
+        "literal_pairs": 864,
+        "processes": 32,
+        "receipt": "performance/local-cache-disabled-quick.json",
+        "source_comparisons": 16,
+        "trace_pairs": 2688,
+        "worker_comparisons": 16
+      }
+    },
+    "botanical_preservation": {
+      "against_frozen_material_not_historical_botanical_control": true,
+      "case": "botanical-forest-512x512",
+      "completed_32768_tick_windows": 8,
+      "equal_visited_work": true,
+      "native_budget_seconds": 600,
+      "phase_speedups": {
+        "active": {
+          "candidate_max_ms": [
+            64.64927,
+            75.698337,
+            52.295603,
+            32.548914
+          ],
+          "candidate_over_control": 0.9958918712492696,
+          "candidate_p95_ms": [
+            3.799248,
+            3.798884,
+            4.215182,
+            3.932876
+          ],
+          "candidate_p99_ms": [
+            4.405838,
+            4.4945,
+            5.834536,
+            5.406331
+          ],
+          "candidate_ticks_per_second": [
+            427.7486520136917,
+            426.2982593290771,
+            406.6219241271774,
+            394.0934144860716
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            108.044904,
+            40.132181,
+            89.527413,
+            73.380712
+          ],
+          "control_p95_ms": [
+            4.266656,
+            3.835922,
+            3.906077,
+            3.870975
+          ],
+          "control_p99_ms": [
+            6.555286,
+            4.746796,
+            5.358859,
+            5.416881
+          ],
+          "control_ticks_per_second": [
+            401.14810304834896,
+            427.916839440328,
+            416.4386014999431,
+            419.91744025730156
+          ]
+        },
+        "all": {
+          "candidate_max_ms": [
+            64.64927,
+            75.698337,
+            52.295603,
+            32.548914
+          ],
+          "candidate_over_control": 0.995912927874749,
+          "candidate_p95_ms": [
+            3.368247,
+            3.354938,
+            3.430517,
+            3.479509
+          ],
+          "candidate_p99_ms": [
+            3.916854,
+            3.923536,
+            4.656007,
+            4.089505
+          ],
+          "candidate_ticks_per_second": [
+            1556.263309472304,
+            1550.9946832305532,
+            1479.4168759842141,
+            1433.8451279675019
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            108.044904,
+            40.132181,
+            89.527413,
+            73.380712
+          ],
+          "control_p95_ms": [
+            3.459075,
+            3.371245,
+            3.421787,
+            3.387078
+          ],
+          "control_p99_ms": [
+            4.560659,
+            3.952935,
+            4.073033,
+            4.021706
+          ],
+          "control_ticks_per_second": [
+            1459.4988679536755,
+            1556.8944607926708,
+            1515.1186057829393,
+            1527.7292922572867
+          ]
+        },
+        "rest": {
+          "candidate_max_ms": [
+            0.086984,
+            0.064077,
+            0.083719,
+            0.055787
+          ],
+          "candidate_over_control": 1.0324877467163323,
+          "candidate_p95_ms": [
+            0.000135,
+            0.000137,
+            0.000137,
+            0.000137
+          ],
+          "candidate_p99_ms": [
+            0.00019,
+            0.000189,
+            0.000179,
+            0.000182
+          ],
+          "candidate_ticks_per_second": [
+            6828071.554672846,
+            7032268.889956223,
+            7013373.605950698,
+            7151432.016855506
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.174078,
+            0.018532,
+            0.107994,
+            0.809124
+          ],
+          "control_p95_ms": [
+            0.000137,
+            0.000152,
+            0.000143,
+            0.000141
+          ],
+          "control_p99_ms": [
+            0.000193,
+            0.000198,
+            0.000197,
+            0.000198
+          ],
+          "control_ticks_per_second": [
+            6840934.9479279425,
+            7382764.477603315,
+            6762754.336111424,
+            5747403.050818188
+          ]
+        },
+        "rest_epoch_wraps": {
+          "candidate_max_ms": [
+            0.007974,
+            0.008338,
+            0.008199,
+            0.008178
+          ],
+          "candidate_over_control": 1.014206844961125,
+          "candidate_p95_ms": [
+            0.000194,
+            0.000193,
+            0.000203,
+            0.000189
+          ],
+          "candidate_p99_ms": [
+            0.007974,
+            0.008338,
+            0.008199,
+            0.008178
+          ],
+          "candidate_ticks_per_second": [
+            3933178.261788962,
+            3934675.9180910476,
+            3950386.5431993883,
+            3941178.9634275544
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.008364,
+            0.009971,
+            0.008035,
+            0.008107
+          ],
+          "control_p95_ms": [
+            0.000201,
+            0.000197,
+            0.000201,
+            0.000246
+          ],
+          "control_p99_ms": [
+            0.008364,
+            0.009971,
+            0.008035,
+            0.008107
+          ],
+          "control_ticks_per_second": [
+            3882279.2736380715,
+            3672115.6124141198,
+            3966392.2889921954,
+            3883251.9103094074
+          ]
+        },
+        "rest_nonwrap": {
+          "candidate_max_ms": [
+            0.086984,
+            0.064077,
+            0.083719,
+            0.055787
+          ],
+          "candidate_over_control": 1.032681426981388,
+          "candidate_p95_ms": [
+            0.000134,
+            0.000136,
+            0.000136,
+            0.000136
+          ],
+          "candidate_p99_ms": [
+            0.000188,
+            0.000189,
+            0.000178,
+            0.000181
+          ],
+          "candidate_ticks_per_second": [
+            6847874.482829251,
+            7054088.19726175,
+            7034804.599163254,
+            7174392.601434151
+          ],
+          "comparable": true,
+          "control_max_ms": [
+            0.174078,
+            0.018532,
+            0.107994,
+            0.809124
+          ],
+          "control_p95_ms": [
+            0.000136,
+            0.000149,
+            0.000142,
+            0.000137
+          ],
+          "control_p99_ms": [
+            0.000193,
+            0.000198,
+            0.000197,
+            0.000197
+          ],
+          "control_ticks_per_second": [
+            6861480.1375078885,
+            7412192.75959976,
+            6781539.314878302,
+            5758263.850607233
+          ]
+        }
+      },
+      "qualified_comparison": true,
+      "receipt": "performance/local-forest-preservation.json",
+      "workers": 1
+    },
+    "diagnostic_phase_attribution": {
+      "botanical_visits": 0,
+      "epoch_clear_cells": 0,
+      "equal_state_and_work": true,
+      "original_adverse_amd_attribution": false,
+      "production_timing": false,
+      "receipt": "performance/local-phase-profile/report.json"
+    },
+    "evidence_source": "fb54321e89745a6aa2a3eb01d483068be264759b",
+    "evidence_url": "https://github.com/techrote/cybersand/blob/fb54321e89745a6aa2a3eb01d483068be264759b/docs/audits/material-renaissance-admission-closure-003/ordinary-material-tail-investigation.md",
+    "exactness": {
+      "literal_pairs": 2700,
+      "new_msvc_execution": false,
+      "processes": 80,
+      "receipt": "performance/local-three-oracle-full.json",
+      "source_comparisons": 40,
+      "status": "passed",
+      "trace_pairs": 27400,
+      "worker_comparisons": 60
+    },
+    "hosted_supplement": {
+      "archive_sha256": "82fd215ade511028670ccb2e197557fe58c8663bb73395acbf6be8e8383c2c68",
+      "artifact_id": 15698231003,
+      "execution_source": "b75dfced6705b7db602bc5cd18392c8f8ecaf74f",
+      "full_registered_population": false,
+      "intervals": 13824,
+      "job_id": 144100872592,
+      "native_candidate": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+      "original_adverse_cpu": false,
+      "original_adverse_failure_reproduced": false,
+      "processes": 108,
+      "receipt": "performance/hosted-9v74/independent-reduction.json",
+      "run_attempt": 1,
+      "run_id": 47062397189
+    },
+    "local_evidence_source": "efa96d609e0c673e4193e47fb66d759a62da18bb",
+    "local_native_source": "d7907dc86aa9834582ce571802403bf552f96bea",
+    "mechanism": "Extract unchanged botanical rule body into a private helper, reducing ordinary dispatcher frame and symbol size without changing rule order or authority.",
+    "native_source": "c6ec40d9608d5dcac75b21d959b0288a495e746f",
+    "original_7763_screen": {
+      "allocations": 4,
+      "fifth_allocation_authorized": false,
+      "observed_cpus": [
+        "AMD EPYC 9V74 80-Core Processor",
+        "AMD EPYC 9V45 96-Core Processor",
+        "Intel(R) Xeon(R) 6975P-C",
+        "Intel(R) Xeon(R) 6975P-C"
+      ],
+      "plan_sha256": "84fbafcfdb261bcd0145b6ddcda779ed3d982ff01385b95b0f94e29feabcc96c",
+      "protocol": "MATERIAL-CLOSURE-003-ORIGINAL-AMD-SCREEN-001",
+      "status": "exhausted-without-supported-original-host",
+      "timing_processes": 0
+    },
+    "original_amd_cause_demonstrated": false,
+    "relative_receipt_scope": "All receipt paths inside this experiment object are relative to the separate immutable experimental evidence source; they are not principal-source qualification.",
+    "selected_for_principal": false,
+    "tree": "c690e8667b27a50f8904c6e77215a1154f7e8827"
+  }
+}

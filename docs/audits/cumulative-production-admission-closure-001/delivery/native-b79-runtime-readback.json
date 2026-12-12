@@ -1,0 +1,68 @@
+[
+  {
+    "platform": "linux",
+    "artifact": {
+      "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+      "run_id": 47307671197,
+      "artifact_id": 15827772604,
+      "zip_sha256": "e260abc3901f9cb00e9bd06f7114a0e876159783385287f5ed984c83a9fe4a3d",
+      "artifact_name": "rapier-production-native-linux-47307671197-1",
+      "manifest_member": "native-candidate.json"
+    },
+    "artifact_bytes": 2544921,
+    "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+    "native_build_tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+    "candidate_source": "343e9a95fd4e5243b3f74cbad1592f203efecc87",
+    "candidate_tree": "c925778215d9f4f2f6ea83f5a49255391c03787a",
+    "source_input_count": 150,
+    "build_input_count": 6,
+    "source_inputs_match": true,
+    "library": "libcybersand_native.linux.x86_64.so",
+    "runtime_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+    "runtime_size": 6557000,
+    "manifest_sha256": "da0d42b02c6bbd0b581d0fc979836db775e709f8aef718414f9920098528a193",
+    "toolchain": {
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+      "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+      "platform": "linux",
+      "scons": "4.10.1",
+      "toolchain_drift": false,
+      "windows_toolchain_archive_sha256": null
+    },
+    "accepted_runtime_publication": false
+  },
+  {
+    "platform": "windows",
+    "artifact": {
+      "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+      "run_id": 47307671197,
+      "artifact_id": 15827887322,
+      "zip_sha256": "03428589d1d2e5ed9e4351cabf0791fff90f52da636b8d455d49667d8889014d",
+      "artifact_name": "rapier-production-native-windows-47307671197-1",
+      "manifest_member": "native-candidate.json"
+    },
+    "artifact_bytes": 2865201,
+    "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+    "native_build_tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+    "candidate_source": "343e9a95fd4e5243b3f74cbad1592f203efecc87",
+    "candidate_tree": "c925778215d9f4f2f6ea83f5a49255391c03787a",
+    "source_input_count": 150,
+    "build_input_count": 6,
+    "source_inputs_match": true,
+    "library": "cybersand_native.windows.x86_64.dll",
+    "runtime_sha256": "31604dd7be5dd157e287fa7f66b6aa9188736b9bf259c82271f920987c1a2159",
+    "runtime_size": 7746048,
+    "manifest_sha256": "91d040a12cd1d29d16cf02ecc105f587ec54abfb5dec8ebe45ecb82d3e874b82",
+    "toolchain": {
+      "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n",
+      "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+      "godot_cpp_library_sha256": "76b9fdf4c242657abb0f36a374ada20db10f73e6c376674b776527e376c7bcfa",
+      "platform": "windows",
+      "scons": "4.10.1",
+      "toolchain_drift": false,
+      "windows_toolchain_archive_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65"
+    },
+    "accepted_runtime_publication": false
+  }
+]

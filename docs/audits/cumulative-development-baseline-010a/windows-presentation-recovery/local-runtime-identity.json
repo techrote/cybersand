@@ -1,0 +1,9 @@
+{
+  "source": "2524ab8db92e4bc933f3e9940c38880645a44083",
+  "tree": "77d928a170754986694fc74ccc37c892ca670512",
+  "native_sha256": "f5b48c64f5c4758446f6a588281ccca5436142f5b484e78ae52a7e542783753a",
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "stage": "/workspace/scratch/fff78be83af3/a-evidence/palette-2524-stage",
+  "engine": "Godot_v4.7-stable_linux.x86_64",
+  "scope": "Exact committed Godot source, shared authenticated836 Linux native and retainedRapier; headless source/custody test only."
+}

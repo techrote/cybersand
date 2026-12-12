@@ -1,0 +1,48 @@
+{
+  "schema": "cybersand-010a-water-artifact-transport-repair-v1",
+  "actual_failed_application_source": "f41e27a0725d1a10a8c6f4ef4c9cdcb4a67904a5",
+  "actual_failed_runtime_source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+  "actual_workflow_run": 48932778947,
+  "actual_windows_job": 150499465975,
+  "actual_execution_artifact": 16600610774,
+  "actual_execution_archive_bytes": 23278405,
+  "actual_execution_archive_sha256": "cb7509d8bf5d4bbf5aee235802709f14b2802025bd9a5efaefbd422b962499ed",
+  "failure_stage": "Artifact ZIP redirect request after authentic metadata and candidate package/runtime join; before reference checkout or simulation",
+  "error": "HTTP Error 415: Unsupported Media Type",
+  "actual_parity_report_exists": false,
+  "documentation": "https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#download-an-artifact",
+  "correction": "Use application/vnd.github+json for the GitHub API archive redirect request; preserve original archive bytes and scoped HTTPS redirect handling.",
+  "api_version_unchanged": "2022-11-28",
+  "original_probe_sha256": "04b4cf48d45a23f1d58874a52a553296cc9b7824d6d5ba5977a52cdf4b319aa1",
+  "original_probe_byte_identical_to_q": true,
+  "strict_wrapper_byte_identical_to_q": true,
+  "existing_test_method_count": 6,
+  "existing_test_method_asts_unchanged": true,
+  "transport_control_before": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tools/water_dynamics/test_cumulative_fidelity.py",
+      "EvidenceBoundaryTests.test_artifact_api_request_uses_github_redirect_media_type",
+      "-v"
+    ],
+    "returncode": 1,
+    "seconds": 0.16456663899953128,
+    "scope": "New transport control against unchanged Q helper; expected415 refusal, not a hosted rerun"
+  },
+  "custody_controls_after": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tools/water_dynamics/test_cumulative_fidelity.py",
+      "-v"
+    ],
+    "returncode": 0,
+    "seconds": 0.2653046199993696,
+    "tests": 7,
+    "scope": "All original custody controls plus observed415 transport regression; no hosted original comparison claimed",
+    "log_sha256": "1886ec7da0cc9a29c3758b761cc63dd12bd25243748313e0f1b404236664ae50"
+  },
+  "original_source_and_runtime_pins_unchanged": true,
+  "native_or_godot_application_source_changed": false,
+  "fresh_hosted_download_or_trajectory_pass_claimed": false,
+  "scope": "Transport repair only. The first real original/current Windows trajectory comparison remains required; all strict launch/configuration/trajectory equality and failure predicates stay unchanged."
+}

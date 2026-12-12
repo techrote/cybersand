@@ -1,0 +1,49 @@
+{
+  "schema": "cybersand.stability008.runner-smoke.v1",
+  "source_commit": "86f967d7adaab57ff15118bab6d08c890261e7a6",
+  "compile_exit_code": 0,
+  "executable_sha256": "75070829028788e9722ed89be3f537d9841784730549111014f298d3f4fa858e",
+  "ok": true,
+  "full_report_sha256": "7e4d769cafb630ed1c5cd42c7e45dc7fd8809fd1b38bcdd6206ac9265309f156",
+  "cases": [
+    {
+      "name": "owner-water-c1024-w6-v2-t180",
+      "exit_code": 1,
+      "native_outcome": "FAIL",
+      "witness_verified": true,
+      "completed_ticks": 91,
+      "peak_live_completed": 991
+    },
+    {
+      "name": "owner-water-c2048-w6-v2-t900",
+      "exit_code": 0,
+      "native_outcome": "PASS",
+      "witness_verified": true,
+      "completed_ticks": 900,
+      "peak_live_completed": 1082
+    },
+    {
+      "name": "ordinary-mixed-c1024-w6-v2-t240",
+      "exit_code": 0,
+      "native_outcome": "PASS",
+      "witness_verified": true,
+      "completed_ticks": 240,
+      "peak_live_completed": 9
+    },
+    {
+      "name": "owner-water-c2048-w6-v0-t180",
+      "exit_code": 0,
+      "native_outcome": "PASS",
+      "witness_verified": true,
+      "completed_ticks": 180,
+      "peak_live_completed": 1082
+    }
+  ],
+  "comparisons": [
+    {
+      "compared_ticks": 180,
+      "equal": true,
+      "kind": "literal_vs_cached"
+    }
+  ]
+}

@@ -6,8 +6,10 @@ extends RefCounted
 const VERSION: int = 2
 const SIDE: int = 1024
 const WORKBENCH_ID := "workbench/blank"
-const WORKBENCH_MAX_SIDE := 2048
-const MATERIAL_COUNT: int = 132
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+const WORKBENCH_MAX_SIDE := 8192
+const WORKBENCH_MAX_CELLS := 8192 * 1024
+const MATERIAL_COUNT: int = 198
 const MAX_RECORDS: int = 4096
 # Bound for the interactive Workbench only, never controlled scenarios.
 const WORKBENCH_MAX_RECORDS: int = 32768
@@ -57,11 +59,13 @@ static func validate(value: Variant) -> Dictionary:
 		if version != 2 or not _integers(value.get("extent"),2,256,WORKBENCH_MAX_SIDE):
 			return _error("Invalid finite workbench extent")
 		extent = Vector2i(int(value.extent[0]),int(value.extent[1]))
-		if extent.x % 64 or extent.y % 64:
+		if extent.x % CanvasLimits.ALIGNMENT or extent.y % CanvasLimits.ALIGNMENT:
 			return _error("Workbench extent must be aligned to 64 cells")
+		if extent.x * extent.y > WORKBENCH_MAX_CELLS:
+			return _error("Workbench extent exceeds the 8,388,608-cell construction budget")
 	if not _keys(value, keys):
 		return _error("Missing or unknown scenario field")
-	var presentation: Variant = _presentation(value.presentation) if version == 2 else {}
+	var presentation: Variant = _presentation(value.presentation,extent) if version == 2 else {}
 	if presentation == null: return _error("Invalid presentation or presentation capacity exceeded")
 	if not _identifier(value.id) or not _integer(value.recipe_version, 1, 0x7FFFFFFF):
 		return _error("Invalid scenario identity")
@@ -215,7 +219,7 @@ static func validate(value: Variant) -> Dictionary:
 	return {"ok":true, "definition":definition, "hash":canonical.sha256_text(),
 		"canonical_json":canonical, "transport":transport}
 
-static func _presentation(value: Variant) -> Variant:
+static func _presentation(value: Variant, extent: Vector2i = Vector2i(SIDE,SIDE)) -> Variant:
 	if not value is Dictionary or not _keys(value, ["title", "instructions", "duration_ticks", "baseline", "profile", "regions"]):
 		return null
 	for key: String in ["title", "instructions", "baseline", "profile"]:
@@ -227,7 +231,7 @@ static func _presentation(value: Variant) -> Variant:
 	var ids: Array = []
 	for region: Variant in value.regions:
 		if not region is Dictionary or not _keys(region, ["id", "label", "region"]): return null
-		if not _identifier(region.id) or region.id in ids or not _region(region.region): return null
+		if not _identifier(region.id) or region.id in ids or not _region(region.region,extent): return null
 		if not region.label is String or region.label.is_empty() or region.label.length() > 96: return null
 		ids.append(region.id)
 		regions.append({"id":str(region.id), "label":str(region.label), "region":_int_array(region.region)})

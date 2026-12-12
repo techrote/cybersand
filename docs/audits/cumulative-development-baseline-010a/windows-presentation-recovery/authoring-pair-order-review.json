@@ -1,0 +1,12 @@
+{
+  "scope": "Ordering only: exact complete scalar author/reopen and painting author/reopen ASTs preserved, including every deadline, user-data path, receipt predicate and the accepted string footer contract. All remaining module AST is unchanged.",
+  "before": {
+    "paint-": "d31ccf3b263ce475d18faac9006f2bc9b9f3ab739060a33f4e853c2579da418b",
+    "cumulative-scalar-": "72c2f72bc25a84413125abade9b4fdf46cf17f320032fd8a7bcd94f5094ef514"
+  },
+  "after": {
+    "cumulative-scalar-": "72c2f72bc25a84413125abade9b4fdf46cf17f320032fd8a7bcd94f5094ef514",
+    "paint-": "d31ccf3b263ce475d18faac9006f2bc9b9f3ab739060a33f4e853c2579da418b"
+  },
+  "result": "PASS"
+}

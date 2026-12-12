@@ -11,6 +11,8 @@ import subprocess
 
 NAME = "candidate-provenance.json"
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+SOURCE_DIRS = ("native/include", "native/src", "godot/native_extension",
+               "native/experiments/terramechanics", "tools/objectshard_m5/native_debris")
 
 
 def sha(path):
@@ -21,18 +23,19 @@ def source(root):
     def git(*args):
         return subprocess.check_output(["git", "-C", str(root), *args], timeout=60).decode().strip()
     suffixes = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl", ".tpp"}
-    git("diff", "--exit-code", "HEAD", "--", "native/include", "native/src", "godot/native_extension")
-    tracked = set(git("ls-files", "--", "native/include", "native/src", "godot/native_extension").splitlines())
+    git("diff", "--exit-code", "HEAD", "--", *SOURCE_DIRS)
+    tracked = {name for name in git("ls-files", "--", *SOURCE_DIRS).splitlines()
+               if Path(name).suffix in suffixes}
     inputs = {}
-    for directory in ("native/include", "native/src", "godot/native_extension"):
+    for directory in SOURCE_DIRS:
         for path in sorted((root / directory).rglob("*")):
             if path.is_file() and path.suffix in suffixes:
                 if path.relative_to(root).as_posix() not in tracked:
                     raise ValueError("Untracked native candidate source: " + str(path))
                 inputs[path.relative_to(root).as_posix()] = hashlib.sha256(
                     path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-    if not inputs:
-        raise ValueError("Missing native candidate inputs")
+    if not inputs or set(inputs) != tracked:
+        raise ValueError("Missing native candidate inputs or incomplete source population")
     return git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}"), inputs
 
 

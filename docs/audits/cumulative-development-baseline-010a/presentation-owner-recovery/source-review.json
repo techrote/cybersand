@@ -1,0 +1,81 @@
+{
+  "schema": "cybersand-010a-presentation-owner-recovery-v1",
+  "observed_source": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+  "observed_tree": "8968d9dc027db2986dc9f19c0989bffea101bfb8",
+  "failed_windows_run": 48939505078,
+  "failed_windows_artifact": 16603345706,
+  "failed_windows_zip_sha256": "61b2965e53a201527dd45eb3406891dc4d78f0a6e0057ce266ff4612bb4be19f",
+  "strata_fix_commit": "6d67aa2d95880ebe365af4e5764e253b4794e648",
+  "policy_fix_commit": "8a125f238d09108977cd83c586533895fa7adceb",
+  "files": {
+    "godot/scripts/main.gd": {
+      "before_sha256": "3a59a1f1b6d83582d034fdc4c762966a49b0451ea77517903d36e224cc0c7b6d",
+      "after_sha256": "cf2d575d28f82aa5567c70c8628d7283de052d753508f02c53c4192067c68f15",
+      "byte_identical": false
+    },
+    "godot/scripts/depth/workbench_strata_controller.gd": {
+      "before_sha256": "749216f71564abcb52f0cda1befcafc90f996a69f8f184adc39ec1e2789ec67f",
+      "after_sha256": "020eec5da69f85bc63023fb8da1d544d4b57d079cd46883e857ffbeccd4fe879",
+      "byte_identical": false
+    },
+    "godot/scripts/depth/workbench_strata_presentation.gd": {
+      "before_sha256": "3f5db05e69c30aff86a48c6801fec36ec53fec61d8c5795a3565e8677c7ddf7b",
+      "after_sha256": "3f5db05e69c30aff86a48c6801fec36ec53fec61d8c5795a3565e8677c7ddf7b",
+      "byte_identical": true
+    },
+    "godot/scripts/palette_material_domain_variant.gd": {
+      "before_sha256": "8463c36904d3c228746e042add7741a0d97781c2082c40b3948fb341f8ae28a2",
+      "after_sha256": "32372fb9d6302fbc877c2bfd232540673e30b38458b8fe5f4a751171088c0ca8",
+      "byte_identical": false
+    },
+    "godot/scripts/palette_material_domain_certificate.gd": {
+      "before_sha256": "ff47c3546df1fa5f217c8211365c71d1550e4e291be4805a3277418761553dc7",
+      "after_sha256": "ff47c3546df1fa5f217c8211365c71d1550e4e291be4805a3277418761553dc7",
+      "byte_identical": true
+    },
+    "godot/shaders/material_palette.gdshader": {
+      "before_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+      "after_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+      "byte_identical": true
+    },
+    "godot/tests/test_palette_material_domain.gd": {
+      "before_sha256": "2e8f73e43e6c67616a3f6c02cbc35c7a97b55722a78f05cea6e09ddd22d0c22a",
+      "after_sha256": "2e8f73e43e6c67616a3f6c02cbc35c7a97b55722a78f05cea6e09ddd22d0c22a",
+      "byte_identical": true
+    },
+    "godot/tests/test_mainline_feature_authoring.gd": {
+      "before_sha256": "8fb3265f465f50a2e136d97a68e9f5ed6c9f3b7188fb668d6c98b37206632278",
+      "after_sha256": "8fb3265f465f50a2e136d97a68e9f5ed6c9f3b7188fb668d6c98b37206632278",
+      "byte_identical": true
+    },
+    "godot/tests/test_paint_editor_workbench.gd": {
+      "before_sha256": "ff7bc47998a41089a0814fdf6c0b215cfb7cc2403b7117a61856aeef075d0529",
+      "after_sha256": "ff7bc47998a41089a0814fdf6c0b215cfb7cc2403b7117a61856aeef075d0529",
+      "byte_identical": true
+    }
+  },
+  "original_deadlines_preserved": {
+    "strata_native_owners_ms": 180000,
+    "paint_outline_ms": 30000
+  },
+  "default_policy": {
+    "empty_environment": "measured",
+    "allowed_masks": [
+      31,
+      7
+    ]
+  },
+  "evaluator_policy": {
+    "environment": "CYBERSAND_PALETTE_MATERIAL_DOMAIN=baseline010",
+    "allowed_masks": [
+      31,
+      30,
+      7
+    ],
+    "unknown_environment": "off",
+    "reversals": {
+      "palette-measured": "",
+      "palette-full": "0"
+    }
+  }
+}

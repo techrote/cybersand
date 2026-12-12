@@ -1,0 +1,110 @@
+{
+  "source": "6a21e6276a58725e108f93ba3768777f4208bd15",
+  "tree": "6b3ecde698190da60192d3d7b9d1b033a48806e3",
+  "run_id": 47267723990,
+  "disposition": "Draft/HOLD",
+  "original_failures": [
+    {
+      "job_id": 144822384597,
+      "outcome": "FAIL",
+      "reason": "Windows long-path setup added an unbudgeted preparation step:10 allowances for11 setup/retention steps."
+    },
+    {
+      "job_id": 144822384713,
+      "outcome": "FAIL",
+      "reason": "Canonical selected Rapier LFS acquisition succeeded, but stale baseline Linux pin e6649698 rejected selected e2be5d38."
+    }
+  ],
+  "corrections": [
+    "Move the existing independent Windows engine download before checkout; configure core.longpaths within its unchanged20-minute allowance. All setup remains within original70-minute reserve.",
+    "Linux workflow and current Windows regression/reducer pins now equal the already selected ec375537 manifests and LFS pointers; historical readback pins and runtime manifests unchanged."
+  ],
+  "runtime": {
+    "linux": {
+      "source_commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "source_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "size": 117219088,
+      "manifest_sha256": "fcd95e8c4d85ae82ef9af66da8bbd51421a1afe3b47abf6e39850177126640be"
+    },
+    "windows": {
+      "source_commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "source_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "size": 9985536,
+      "manifest_sha256": "4802120dc46667703e242b216c7bc08b3581a2b54cefc9a8dd60f7d0b744246f"
+    }
+  },
+  "local_verification": [
+    {
+      "command": [
+        "python3",
+        "tools/ci/test_godot_job_plan.py"
+      ],
+      "exit": 0,
+      "log": "/tmp/cmr001-full-godot-correction/test_godot_job_plan.log",
+      "log_sha256": "b45318ad90f47ca549a159fd8253ce4d11105a42b3318ae752d799c7c0a6bf4e",
+      "summary_lines": [
+        "................",
+        "----------------------------------------------------------------------",
+        "Ran 16 tests in 1.796s",
+        "",
+        "OK"
+      ],
+      "retained_log": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/test_godot_job_plan.log.gz"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/ci/test_windows_godot_regressions.py"
+      ],
+      "exit": 0,
+      "log": "/tmp/cmr001-full-godot-correction/test_windows_godot_regressions.log",
+      "log_sha256": "8b4bd53946b6fd12811aeb6980735ad0ab388a310538c5c08399465c587d0a64",
+      "summary_lines": [
+        "......................",
+        "----------------------------------------------------------------------",
+        "Ran 22 tests in 0.690s",
+        "",
+        "OK"
+      ],
+      "retained_log": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/test_windows_godot_regressions.log.gz"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/ci/test_verify_windows_godot_shards.py"
+      ],
+      "exit": 0,
+      "log": "/tmp/cmr001-full-godot-correction/test_verify_windows_godot_shards.log",
+      "log_sha256": "8995b511bed8d8c1c7684bf01487bfab1c8ad870fd1fe3fff861545ce1b177d7",
+      "summary_lines": [
+        "..........................................................",
+        "----------------------------------------------------------------------",
+        "Ran 58 tests in 1.005s",
+        "",
+        "OK"
+      ],
+      "retained_log": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/test_verify_windows_godot_shards.log.gz"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/ci/test_ci_provider_policy.py"
+      ],
+      "exit": 0,
+      "log": "/tmp/cmr001-full-godot-correction/test_ci_provider_policy.log",
+      "log_sha256": "1e43b905e11ca028139fe5078016515111aaf7cebf8d6a3e224b7d03b9cb6ac9",
+      "summary_lines": [
+        "......",
+        "----------------------------------------------------------------------",
+        "Ran 6 tests in 0.006s",
+        "",
+        "OK"
+      ],
+      "retained_log": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/test_ci_provider_policy.log.gz"
+    }
+  ],
+  "fresh_full_godot_execution": "NOT-RUN at this checkpoint",
+  "physical_owner_acceptance": false
+}

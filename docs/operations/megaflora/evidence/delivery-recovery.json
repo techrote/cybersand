@@ -1,0 +1,70 @@
+{
+  "schema": "cybersand.megaflora002.delivery-recovery.v1",
+  "date": "2026-12-02",
+  "event": "Execution workspace replaced during final evidence publication at approximately 06:37 UTC",
+  "published_checkpoint_preserved": "0d0297faba9591f6db69f91f189dfd2685d7725a",
+  "qualified_runtime_source": "e098bbf679189432328120f0b064029af3fe7bc0",
+  "recovery_scope": "Final documentation, package-guide correction and hosted evidence; no native morphology changes or benchmark reruns",
+  "linux": {
+    "files": 82,
+    "exact_pre_interruption_git_blobs": 80,
+    "newly_reconstructed_metadata": [
+      "hosted-candidate-e098/linux/review.json",
+      "hosted-candidate-e098/linux/provenance.json"
+    ],
+    "all_original_hosted_receipts_logs_and_frames_preserved": true,
+    "artifact_id": 15576816185,
+    "artifact_bytes": 48780767,
+    "artifact_sha256": "7bfc91885cb21da966aca912ac4c3eb5ad2bb86ab992ef657d826a7fb0ea174f",
+    "pre_interruption_source_exact_validation": "passed",
+    "optional_broad_recovery_validator_rerun": "not completed; no replacement acceptance claim"
+  },
+  "cost_original_logs": {
+    "first_source_original_logs_already_retained": 47,
+    "second_and_current_original_logs_recovered": 94,
+    "recovered_bytes": 166934,
+    "cause": "Default Git log ignore rule omitted raw log files from two added folders",
+    "authority": "Original inventory hashes and independently authenticated hosted ZIPs; exact bytes restored"
+  },
+  "owner_guide": {
+    "recovered_exact_sha256": "1fee8abc135c9e5431283b4cd0ff8ef242fdd1eb1bde42e764fdf3dfa6fe89d8"
+  },
+  "package_wrapper": {
+    "source_reconstructed": true,
+    "focused_recovery_tests": 23,
+    "status": "passed",
+    "evidence": "owner-wrapper-recovery/receipt.json",
+    "windows_execution": false
+  },
+  "pre_interruption_documentation_observation": {
+    "documents": 229,
+    "canonical_claims": 390,
+    "local_links": 5147,
+    "heading_anchors": 849,
+    "questions": 33,
+    "status": "passed",
+    "scope": "Recorded before workspace replacement; full report files were not recovered. This is not a claim that later reconstructed documentation reran that exact broad corpus."
+  },
+  "pre_interruption_repository_publication_observation": {
+    "status": "failed",
+    "source_runtime_identity_errors": 32,
+    "historical_publication_records_changed": false
+  },
+  "pre_interruption_retrieval_observation": {
+    "frozen": {
+      "questions": 33,
+      "hit_at_1": 19,
+      "hit_at_5": 31,
+      "mrr": 0.7298
+    },
+    "challenges": {
+      "questions": 170,
+      "hit_at_1": 127,
+      "hit_at_5": 166,
+      "mrr": 0.8472
+    },
+    "answer_sufficiency": "Lexical rank is not answer correctness; recovered text is not relabelled as the exact tested corpus"
+  },
+  "physical_windows_acceptance": "PENDING",
+  "runtime_publication_authorized": false
+}

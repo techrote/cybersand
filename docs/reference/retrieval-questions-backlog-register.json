@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-04",
+  "purpose": "Additive portfolio questions; existing frozen and historical sets unchanged.",
+  "questions": [
+    {
+      "id": "BACKLOG-COMPLETE",
+      "query": "How does the offline backlog register establish complete captured open PR pagination?",
+      "canonical": [
+        "tools/backlog-register.md"
+      ],
+      "facts": [
+        "Contiguous pages must end with an explicit empty terminal page; duplicates, missing pages, reversed creation order and population after a short page are refused.",
+        "The capture remains non-atomic and does not independently prove API authenticity."
+      ],
+      "sources": [
+        "../tools/portfolio/backlog_register.py",
+        "../tools/portfolio/test_backlog_register.py"
+      ]
+    },
+    {
+      "id": "BACKLOG-READY",
+      "query": "Can a skipped Draft check or an older source green establish backlog ADMISSION READY?",
+      "canonical": [
+        "tools/backlog-register.md"
+      ],
+      "facts": [
+        "Required gates and successful qualification records must match exactly and have full executed source identities.",
+        "Reused source requires explicit input-invariance evidence; applicable physical owner acceptance remains separate."
+      ],
+      "sources": [
+        "../tools/portfolio/backlog_register.py",
+        "../tools/portfolio/test_backlog_register.py"
+      ]
+    },
+    {
+      "id": "BACKLOG-RETIREMENT",
+      "query": "Does donor ancestry or an unaccepted cumulative source justify already-in-main retirement?",
+      "canonical": [
+        "tools/backlog-register.md"
+      ],
+      "facts": [
+        "Ancestry alone is refused; semantic inclusion, unique residual disposition and original failure/artifact custody remain required.",
+        "ALREADY REPRESENTED IN MAIN binds successor main and the captured accepted-main SHA; automatic closure must be false."
+      ],
+      "sources": [
+        "../tools/portfolio/backlog_register.py",
+        "../tools/portfolio/test_backlog_register.py"
+      ]
+    },
+    {
+      "id": "BACKLOG-COUNTS",
+      "query": "Does a complete portfolio census imply every PR received deep semantic review?",
+      "canonical": [
+        "tools/backlog-register.md"
+      ],
+      "facts": [
+        "Metadata-only, source-inspected, full-relevant-tree, semantic-and-obligations-reviewed and actual-resulting-source-execution are distinct.",
+        "Deep semantic review and source inspection have separate counts; unknown executed sources stay null."
+      ],
+      "sources": [
+        "../tools/portfolio/backlog_register.py",
+        "../tools/portfolio/test_backlog_register.py"
+      ]
+    },
+    {
+      "id": "BACKLOG-AUTHORITY",
+      "query": "Can the offline portfolio register merge PRs, select a runtime or skip CI gates?",
+      "canonical": [
+        "tools/backlog-register.md"
+      ],
+      "facts": [
+        "The tool performs no network or repository mutation and grants no merge, closure, runtime or gate-skip authority.",
+        "Title classifications and branch-target edges are preliminary metadata rather than scientific execution order."
+      ],
+      "sources": [
+        "../tools/portfolio/backlog_register.py",
+        "../tools/portfolio/test_backlog_register.py"
+      ]
+    }
+  ]
+}

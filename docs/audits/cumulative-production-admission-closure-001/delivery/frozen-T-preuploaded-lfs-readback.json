@@ -1,0 +1,35 @@
+{
+  "application_source": "162fec06b38c161f2645dc31ca45386136eaed99",
+  "branch_refs_modified": false,
+  "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+  "native_objects_uploaded_by_this_readback": false,
+  "qualified_runtime_publication": false,
+  "rows": [
+    {
+      "bytes": 6557000,
+      "download_log_sha256": "501d7a50b3757956730d0d6c15907bb764aba323169a17a084adec64e9fa2fdb",
+      "original_upload_job": 144954707689,
+      "original_upload_run": 47307671197,
+      "original_upload_step": "Upload candidate objects without moving any Git branch",
+      "original_upload_step_conclusion": "success",
+      "platform": "linux",
+      "pointer_sha256": "2a0e9b40370498a9108251deb36593b6026ef784405f2405a56abc8164dc5d0a",
+      "read_only_repository_LFS_download": "PASS; isolated cache, git lfs smudge natural0, returned complete exact binary",
+      "sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d"
+    },
+    {
+      "bytes": 7746048,
+      "download_log_sha256": "800b2be21d3e76492c462cacb151c4806524031ab6c60f96cd52d859b727af12",
+      "original_upload_job": 144954707968,
+      "original_upload_run": 47307671197,
+      "original_upload_step": "Upload candidate objects without moving any Git branch",
+      "original_upload_step_conclusion": "success",
+      "platform": "windows",
+      "pointer_sha256": "1874c5d760ca92ce728514e0fdb186383b17655dde82a0275c9e6c6e56f38aaf",
+      "read_only_repository_LFS_download": "PASS; isolated cache, git lfs smudge natural0, returned complete exact binary",
+      "sha256": "31604dd7be5dd157e287fa7f66b6aa9188736b9bf259c82271f920987c1a2159"
+    }
+  ],
+  "schema": "cybersand.cumulative-admission.preuploaded-lfs-readback.v1",
+  "scope": "Confirms prior authenticated Actions upload and current repository LFS byte availability only; pending application gates remain mandatory."
+}

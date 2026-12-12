@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tools/water_dynamics/test_cumulative_fidelity.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "seconds": 0.2653046199993696,
+  "tests": 7,
+  "scope": "All original custody controls plus observed415 transport regression; no hosted original comparison claimed",
+  "log_sha256": "1886ec7da0cc9a29c3758b761cc63dd12bd25243748313e0f1b404236664ae50"
+}

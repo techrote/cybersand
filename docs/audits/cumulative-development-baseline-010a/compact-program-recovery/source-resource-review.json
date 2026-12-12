@@ -1,0 +1,140 @@
+{
+  "schema": "cybersand-010a-compact-program-review-v1",
+  "status": "SOURCE_AND_RESOURCE_PASS_RENDER_AND_TIMING_PENDING",
+  "canonical_source_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+  "old_program30_sha256": "c8b81a591200b708bd6ee8c1a2f4cdf5fe7df64185de8c190fab8c4ac799ef16",
+  "compact_program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+  "construction": "compact-v1",
+  "policy": "baseline010-compact",
+  "rewrite_count": 17,
+  "all_prior_policy_and_constructor_bytes_retained": true,
+  "input_boundary": {
+    "source_parent": "475d9f45c1f6c2d3b812c86aedb713452b3f80ea",
+    "compiled_inputs_equal": 299,
+    "definition_inputs_equal": 52,
+    "definition": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+    "producer_source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+    "unchanged": {
+      "godot/shaders/material_palette.gdshader": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+      "godot/scripts/main.gd": "cf2d575d28f82aa5567c70c8628d7283de052d753508f02c53c4192067c68f15",
+      "godot/tests/test_paint_editor_workbench.gd": "05c3cc51be2322b1972110e2eef27af64d90866cec915afca37b96a6e7d79a12",
+      "godot/tests/test_palette_material_domain.gd": "2e8f73e43e6c67616a3f6c02cbc35c7a97b55722a78f05cea6e09ddd22d0c22a",
+      "godot/tests/test_palette_material_domain_render.gd": "30404ea002a97210933e38b5c8edb6996efa7dee03f1016460a3efb9cf9bf2dc",
+      "godot/tests/test_palette_baseline010_policy.gd": "5e79b69cf9805684dbb35961040a898ef9e894ae5d70b50c72f1c7bfb4eea2d8",
+      "godot/tests/test_palette_conservative_program.gd": "6f4316763ef926d64d7bf7461963c58985470590224041caf7183f2aa655c1e9",
+      "godot/tests/test_palette_conservative_program_render.gd": "42ce0e0887fe9c3c765443bc14e48a31c47f8b202e9686937aa1e7f1e46af80d",
+      "godot/tests/test_mainline_feature_authoring.gd": "d62f6a2ac69af3f9039642fc89e5f315e9331dcadbaa3b2b3df00f5378684566"
+    }
+  },
+  "actual_local_controls": [
+    {
+      "case": "test_palette_compact_program",
+      "natural_exit": 0,
+      "timed_out": false,
+      "log_sha256": "1db2b59c12988d3273183a9edbc2feb124a4e60ce6ac7b58739f2a5edda4e01e",
+      "log_bytes": 417,
+      "terminal": {
+        "checks": 394,
+        "exact_domains": [
+          31,
+          30,
+          7
+        ],
+        "failures": [],
+        "policy": "baseline010-compact",
+        "scope": "complete native-classified planes and unchanged resource/refusal controls; no timing or rendered-pixel claim",
+        "selected_programs": [
+          30,
+          7
+        ],
+        "source_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      }
+    },
+    {
+      "case": "test_palette_conservative_program",
+      "natural_exit": 0,
+      "timed_out": false,
+      "log_sha256": "a4de1b37c3fbbb591050e817386f87cce4e24982ca1f321676e3d7ddabb9f247",
+      "log_bytes": 427,
+      "terminal": {
+        "checks": 338,
+        "exact_domains": [
+          31,
+          30,
+          7
+        ],
+        "failures": [],
+        "policy": "baseline010-conservative",
+        "scope": "complete native-classified planes and unchanged resource/refusal controls; no timing or rendered-pixel claim",
+        "selected_programs": [
+          30,
+          7
+        ],
+        "source_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      }
+    },
+    {
+      "case": "test_palette_material_domain",
+      "natural_exit": 0,
+      "timed_out": false,
+      "log_sha256": "f5c1ed46c6a0ebff0f78af07b2129ad4c1f7ac051a7bc901f593fa7f3dfb8492",
+      "log_bytes": 2221,
+      "terminal": {
+        "checks": 686,
+        "failures": 0,
+        "native_domain": true,
+        "scope": "source transform and owned publication controls; not rendered pixels or cold startup",
+        "source_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      }
+    },
+    {
+      "case": "test_palette_baseline010_policy",
+      "natural_exit": 0,
+      "timed_out": false,
+      "log_sha256": "386a0926ac410306daad4564c23773cde97bf79aacd3aaf4d67c99bb7a567f14",
+      "log_bytes": 391,
+      "terminal": {
+        "allowed_masks": [
+          31,
+          30,
+          7
+        ],
+        "checks": 106,
+        "failures": [],
+        "policy": "baseline010",
+        "scope": "exact native-classified current/previous resource custody; rendered pixels and operation deadlines remain separate",
+        "source_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      }
+    }
+  ],
+  "initial_adverse_failure": {
+    "scope": "The new numeric-construction metadata mutation initially exposed an int/String cache comparison error. Exact-type validation was added; the same new adversary then passed. No old fixture changed.",
+    "exit_code": 1,
+    "terminal_checks": 394,
+    "raw_log": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nSCRIPT ERROR: Invalid operands 'int' and 'String' in operator '!='.\n          at: material_domain_for_driver (res://scripts/palette_shader_selector.gd:59)\n          GDScript backtrace (most recent call first):\n              [0] material_domain_for_driver (res://scripts/palette_shader_selector.gd:59)\n              [1] test_compact_construction (res://tests/test_palette_compact_program.gd:178)\n              [2] run (res://tests/test_palette_compact_program.gd:10)\nPALETTE_COMPACT_PROGRAM_RESULT {\"checks\":394,\"exact_domains\":[31,30,7],\"failures\":[\"corrupt construction metadata requires a new exact owned program\"],\"policy\":\"baseline010-compact\",\"scope\":\"complete native-classified planes and unchanged resource/refusal controls; no timing or rendered-pixel claim\",\"selected_programs\":[30,7],\"source_sha256\":\"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396\"}\n"
+  },
+  "rendered_population": {
+    "rows": 36,
+    "channels": [
+      1,
+      2
+    ],
+    "kinds": [
+      "legacy",
+      "current_building",
+      "previous_building",
+      "custom47_empty_unknown",
+      "custom47_building",
+      "custom47_suppressed"
+    ],
+    "blends": [
+      0.0,
+      0.375,
+      1.0
+    ],
+    "ids": "0\u2013131 and198\u2013255; original multi-ID domain planes, all51 building IDs and both histories",
+    "readback": "unchanged exact raw HDR with changed-player adverse per row",
+    "status": "PENDING_ACTUAL_RENDERER"
+  },
+  "timing": "Original PAINT60-second startup/30-second operations and original mechanical startup remain mandatory; no prewarm, shifted clock, retry-pass or extra allowance."
+}

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+  "mode": "reuse",
+  "deliver": true,
+  "canonical_registry": true,
+  "additional_application_cases": [
+    {
+      "name": "mechanical-contact-roster-frontier",
+      "script": "test_mechanical_contact_roster_frontier.gd",
+      "marker": "MECHANICAL_CONTACT_ROSTER_FRONTIER ",
+      "graphical": false
+    },
+    {
+      "name": "mechanical-persistence-boundaries",
+      "script": "test_mechanical_persistence_boundaries.gd",
+      "marker": "MECHANICAL_PERSISTENCE_BOUNDARIES ",
+      "graphical": false
+    },
+    {
+      "name": "workbench-engine-lab",
+      "script": "test_workbench_engine_lab.gd",
+      "marker": "ENGINE_LAB_RESULT ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-mechanical-workbench",
+      "script": "test_cumulative_mechanical_workbench.gd",
+      "marker": "CUMULATIVE_MECHANICAL_WORKBENCH ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-navigation",
+      "script": "test_cumulative_vehicle_navigation.gd",
+      "marker": "CUMULATIVE_VEHICLE_NAVIGATION ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-water-controls",
+      "script": "test_cumulative_vehicle_water_controls.gd",
+      "marker": "CUMULATIVE_VEHICLE_WATER_CONTROLS ",
+      "graphical": true
+    },
+    {
+      "name": "pixeltanks-cumulative-water",
+      "script": "pixeltanks/test_cumulative_water_configuration.gd",
+      "marker": "PIXELTANKS_CUMULATIVE_WATER ",
+      "graphical": false
+    },
+    {
+      "name": "water-original-fixture",
+      "script": "test_water_original_fixture.gd",
+      "marker": "WATER_ORIGINAL_FIXTURE ",
+      "graphical": false
+    },
+    {
+      "name": "water-original-access",
+      "script": "test_water_original_access.gd",
+      "marker": "WATER_ORIGINAL_ACCESS ",
+      "graphical": false
+    },
+    {
+      "name": "m5-native-contact-support",
+      "script": "test_object_shard_m5_native_contact_support.gd",
+      "marker": "M5_RENAISSANCE_NATIVE_CONTACT ",
+      "graphical": false
+    },
+    {
+      "name": "m5-cut-geometry-boundaries",
+      "script": "test_object_shard_m5_cut_geometry_boundaries.gd",
+      "marker": "M5_RENAISSANCE_CUT_GEOMETRY_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "m5-continuing-mixed",
+      "script": "test_object_shard_m5_continuing_mixed.gd",
+      "marker": "M5_RENAISSANCE_MIXED_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "water-original-saves",
+      "script": "test_water_original_saves.gd",
+      "marker": "WATER_ORIGINAL_SAVES_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "cumulative-vehicle-water-restore",
+      "script": "test_cumulative_vehicle_water_restore.gd",
+      "marker": "CUMULATIVE_VEHICLE_WATER_CONTROLS ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-native-admission",
+      "script": "test_cumulative_vehicle_native_admission.gd",
+      "marker": "CUMULATIVE_VEHICLE_NATIVE_ADMISSION ",
+      "graphical": false
+    },
+    {
+      "name": "mechanical-boat-boundaries",
+      "script": "test_mechanical_boat_boundaries.gd",
+      "marker": "MECHANICAL_BOAT_BOUNDARIES ",
+      "graphical": false
+    },
+    {
+      "name": "strata-palette-handoff",
+      "script": "test_strata_palette_handoff.gd",
+      "marker": "STRATA_PALETTE_HANDOFF_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "palette-baseline010-policy",
+      "script": "test_palette_baseline010_policy.gd",
+      "marker": "PALETTE_BASELINE010_POLICY_RESULT ",
+      "graphical": false
+    }
+  ],
+  "disposition": "Full resulting-source qualification after the separately retained Q8 compact diagnostic passed original cold PAINT85 checks with41.996901s readiness under60s, ordinary mechanical124 checks, and independent394 resource/36 exact-HDR/adverse rows. Explicit baseline010-compact package and all25 application cases must now pass freshly on both platforms with every original deadline and predicate preserved. Retain original palette686/default59/mask-batch2 and independent conservative338/18 plus compact394/36 raw campaigns. Reuse genuine S3 ae8c4270/run48937988579/attempt1 only after complete299 compiled/build and52 definition equality. Always retain the unchanged strict Water whole-record FAIL and exact child exit1, and require the separate exhaustive source-bound development-fidelity assessment. Guarded candidate runtime publication requires both complete original canonical registries and all mandatory ordinary/native/launcher/benchmark/palette/Water checks, expected-head lease and unchanged eight-path frontier. Final P package must independently extract and execute its actual ordinary launchers and modules. Q7 and all earlier failures remain retained. No mainline merge, Ready/default promotion, owner physical acceptance or universal performance/scientific qualification is authorized.",
+  "publish_runtime": true,
+  "producer": {
+    "run_id": 48937988579,
+    "run_attempt": 1,
+    "source_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+    "manifest_sha256": {
+      "linux": "534d175268eaa8a6b992dad1c2676379d69bc576d76e92164182dab2cbc23086",
+      "windows": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad"
+    }
+  },
+  "paint_trace": false
+}

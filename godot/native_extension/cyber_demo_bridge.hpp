@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cyber_native_cell_world.hpp"
+#include "cyber_object_shard_m5_state.hpp"
 #include "cyber_observation_values.hpp"
 #include "material_baseline_file.hpp"
 #include "cybersand/demo_snapshot.hpp"
@@ -25,6 +26,10 @@ class CyberDemoBridge final : public RefCounted {
     GDCLASS(CyberDemoBridge, RefCounted)
     String error_;
     Dictionary last_liquid_policy_refusal_;
+    // Diagnostic-only phase durations of the latest prepared candidate. Never
+    // a receipt, hash, refusal or admission input.
+    Dictionary last_liquid_preparation_timing_;
+    Dictionary last_liquid_commit_timing_;
 
     static PackedInt32Array policy_request_values(const cybersand::LiquidSolverPolicy& policy,
         std::span<const cybersand::LiquidSolverAssignment> assignments,
@@ -111,7 +116,13 @@ class CyberDemoBridge final : public RefCounted {
         return result;
     }
 
-    static void install(CyberNativeCellWorld& adapter, std::unique_ptr<cybersand::World> candidate) {
+    static void install(CyberNativeCellWorld& adapter, std::unique_ptr<cybersand::World> candidate,
+                        bool legacy_demo = false) {
+        // Share the actual resource/owner barrier with reset and prepared Apply.
+        // Neither completed compact custody nor an ordinary coherent body may
+        // disappear merely because the caller bypassed a Workbench control.
+        if (const auto* refusal = adapter.mechanical_world_replacement_refusal())
+            throw std::invalid_argument(refusal);
         if (adapter.active_resident_handle_!=0)
             throw std::invalid_argument("Resident active World requires an admitted handoff before replacement");
         auto exchange = std::make_unique<cybersand::RenderSnapshotExchange>(
@@ -119,12 +130,20 @@ class CyberDemoBridge final : public RefCounted {
         candidate->set_liquid_surface_adhesion_enabled(adapter.liquid_surface_adhesion_enabled_);
         candidate->set_simulation_region(adapter.world_->simulation_region());
         // All fallible allocation and validation precede these no-throw swaps.
+        adapter.retire_shard_for_world_replacement();
+        adapter.terramechanics_.reset(); // Retire the borrowed World before swapping authority.
         adapter.world_.swap(candidate);
+        if (legacy_demo) {
+            // The candidate is admitted. Retire only the old Workbench owner;
+            // a refused construction never reaches these no-throw resets.
+            if (adapter.workbench_) adapter.reset_demo_coupling_parameters();
+            adapter.workbench_.reset();
+            adapter.extent_ = {CyberNativeCellWorld::kWorldWidth, CyberNativeCellWorld::kWorldHeight};
+        }
         adapter.render_exchange_.swap(exchange);
         adapter.retire_liquid_construction_identity();
         ++adapter.liquid_policy_session_generation_;
-        adapter.current_bodies_.fill({});
-        adapter.previous_bodies_.fill({});
+        adapter.reset_body_states();
         adapter.clear_observations();
         adapter.raster_indices_.clear();
         adapter.last_stats_ = {};
@@ -161,14 +180,15 @@ public:
             out["detail"] = "The API-reported path bytes are unavailable to FileAccess";
             return out;
         }
-        const auto file = FileAccess::open(path,FileAccess::READ);
-        const auto digest = FileAccess::get_sha256(path);
-        if (file.is_null() || digest.length() != 64) {
+        // Fresh on every call: one handle, bounded chunks, native SHA-256. The
+        // size and digest both come from the bytes actually read.
+        const auto observed = observe_file_sha256(path, kRuntimeFileChunkBytes, false);
+        if (String(observed["status"]) != "observed") {
             out["detail"] = "The API-reported path bytes could not be read completely";
             return out;
         }
-        out["current_file_size"] = static_cast<std::int64_t>(file->get_length());
-        out["current_file_sha256"] = digest;
+        out["current_file_size"] = observed["size"];
+        out["current_file_sha256"] = observed["sha256"];
         out["status"] = "path_file_observed";
         out["detail"] = "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence";
         return out;
@@ -494,6 +514,15 @@ public:
         return out;
     }
 
+    static void require_native_only_capture(const CyberNativeCellWorld& adapter) {
+        // These formats contain only native cells. The structural Registry,
+        // held transfers and actual physical bodies are separate authoritative
+        // material, including when M5 itself is disabled. UI refusal must also
+        // hold at this public bridge before copy_level can clear body occupancy.
+        if (adapter.shard_lab_.is_valid() || adapter.object_shard_m5_)
+            throw std::invalid_argument("Native-only capture cannot encode coherent material ownership; save the authored start or retire and replace this World");
+    }
+
     // Called by the existing exclusive simulation owner. Flatten receives one
     // owned immutable payload and receipt; capture never calls install(), clears
     // a mask, replaces World, resets tick, or changes physical/actor state.
@@ -504,6 +533,7 @@ public:
         try {
             if (adapter.is_null() || !adapter->world_ || !adapter->workbench_)
                 throw std::invalid_argument("Material baseline capture requires an installed native Workbench");
+            require_native_only_capture(*adapter.ptr());
             const auto extent = adapter->extent_;
             const auto length = cybersand::material_baseline::byte_count(extent.x, extent.y);
             PackedByteArray cells;
@@ -539,12 +569,11 @@ public:
             config.interaction_policy = {};
             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
             config.liquid_solver_policy = {};
-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate=cybersand::demo::construct(config,
                 {rectangles.ptr(),static_cast<std::size_t>(rectangles.size())});
-            install(*adapter.ptr(),std::move(candidate));
+            install(*adapter.ptr(),std::move(candidate), true);
             return true;
         } catch(const std::exception& error) { error_=error.what(); return false; }
     }
@@ -610,6 +639,62 @@ public:
     }
 
     [[nodiscard]] Dictionary get_last_liquid_policy_refusal() const { return last_liquid_policy_refusal_; }
+    [[nodiscard]] Dictionary get_last_liquid_preparation_timing() const { return last_liquid_preparation_timing_; }
+    [[nodiscard]] Dictionary get_last_liquid_commit_timing() const { return last_liquid_commit_timing_; }
+    // Qualification evidence: which SHA-256 compression this process runs, and
+    // a digest of caller bytes through it ("x86_sha_extensions" or "portable").
+    [[nodiscard]] static String get_sha256_compression() {
+        return cybersand::Sha256::hardware_accelerated() ? "x86_sha_extensions" : "portable";
+    }
+    [[nodiscard]] static String sha256_hex(const PackedByteArray& bytes, bool portable) {
+        const std::span<const std::uint8_t> view{bytes.ptr(), static_cast<std::size_t>(bytes.size())};
+        return String(cybersand::Sha256::hex(portable ? cybersand::Sha256::portable_of(view) : cybersand::Sha256::of(view)).c_str());
+    }
+
+    // Streamed SHA-256 of the current bytes at path, read freshly through one
+    // FileAccess handle in chunks of at most chunk_bytes. Status is "observed"
+    // only when exactly the length seen at open was read, nothing follows it and
+    // the length is unchanged afterwards; "size" is the number of bytes hashed.
+    // Otherwise status is "invalid_request", "unavailable", "open_failed",
+    // "incomplete_read" or "inconsistent_length", with no digest. portable
+    // forces the portable compression (digest unchanged). Never cached.
+    static constexpr std::int64_t kRuntimeFileChunkBytes = std::int64_t{1} << 20;
+    static constexpr std::int64_t kMaximumFileChunkBytes = std::int64_t{1} << 26;
+    [[nodiscard]] static Dictionary observe_file_sha256(const String& path, std::int64_t chunk_bytes, bool portable) {
+        Dictionary out;
+        out["status"] = "invalid_request";
+        out["sha256"] = Variant();
+        out["size"] = Variant();
+        if (chunk_bytes <= 0 || chunk_bytes > kMaximumFileChunkBytes) return out;
+        out["status"] = "unavailable";
+        if (path.is_empty() || !FileAccess::file_exists(path)) return out;
+        const auto file = FileAccess::open(path, FileAccess::READ);
+        out["status"] = "open_failed";
+        if (file.is_null()) return out;
+        const std::uint64_t length = file->get_length();
+        cybersand::Sha256 hash;
+        if (portable) hash.use_portable_compression();
+        std::uint64_t hashed = 0;
+        while (hashed < length) {
+            const auto want = static_cast<std::int64_t>(
+                std::min<std::uint64_t>(static_cast<std::uint64_t>(chunk_bytes), length - hashed));
+            const PackedByteArray bytes = file->get_buffer(want);
+            if (bytes.size() != want) {
+                out["status"] = "incomplete_read";
+                return out;
+            }
+            hash.update(std::span<const std::uint8_t>{bytes.ptr(), static_cast<std::size_t>(want)});
+            hashed += static_cast<std::uint64_t>(want);
+        }
+        if (!file->get_buffer(1).is_empty() || file->get_length() != length) {
+            out["status"] = "inconsistent_length";
+            return out;
+        }
+        out["status"] = "observed";
+        out["sha256"] = String(cybersand::Sha256::hex(hash.finish()).c_str());
+        out["size"] = static_cast<std::int64_t>(hashed);
+        return out;
+    }
 
     // The UI receives native-generated request values and actual admission
     // outcomes. GDScript never reconstructs the policy wire layout or infers
@@ -832,18 +917,22 @@ public:
         }
         try {
             const auto& pending = *adapter->pending_liquid_world_;
-            PackedByteArray cells;
-            const auto size = static_cast<std::int64_t>(pending.extent.x) * pending.extent.y;
-            if (cells.resize(size) != OK) throw std::bad_alloc();
-            pending.world->copy_material_cells({0,0,pending.extent.x,pending.extent.y},
-                std::span<std::uint8_t>{cells.ptrw(),static_cast<std::size_t>(size)},pending.extent.x);
+            // Stored hard-surface bits equal is_hard_surface of the display
+            // projection cell by cell, so the tiles are those of that
+            // projection without copying and dithering every material byte.
+            if (pending.extent.x <= 0 || pending.extent.y <= 0 || pending.extent.x % 64 || pending.extent.y % 64)
+                throw std::invalid_argument("Invalid terrain chunk extent");
+            std::vector<std::uint64_t> rows(static_cast<std::size_t>(pending.extent.x / 64) *
+                static_cast<std::size_t>(pending.extent.y));
+            pending.world->copy_hard_surface_bits({0,0,pending.extent.x,pending.extent.y}, rows);
             Dictionary out;
             out["token"] = token;
-            out["terrain"] = CyberNativeCellWorld::hard_surface_chunks_from_cells(cells,pending.extent);
+            out["terrain"] = CyberNativeCellWorld::hard_surface_chunks_from_rows(rows,pending.extent);
             out["initial_bodies"] = pending.initial_body_input.duplicate();
             if (pending.workbench) out["workbench_initial_sample_sha256"] = pending.workbench_initial_digest;
             out["initial_body_state_sha256"] = pending.initial_body_digest;
-            out["candidate_physical_state_hash"] = String::num_uint64(pending.world->physical_state_hash(),16).lpad(16,"0");
+            out["candidate_physical_state_hash"] = String::num_uint64(pending.candidate_physical_hash
+                ? *pending.candidate_physical_hash : pending.world->physical_state_hash(),16).lpad(16,"0");
             // Candidate facts are explicitly pending values. No applied receipt
             // or mutable native storage is exposed before the final owner swap.
             return out;
@@ -956,6 +1045,7 @@ private:
                 static_cast<std::uint8_t>(policy[2]),
                 cybersand::WaterRestPolicy::CurrentNormalizedV1);
             config.liquid_solver_policy = liquid_policy;
+            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = static_cast<std::int32_t>(maximum_rule_radius);
             auto candidate = cybersand::demo::construct(
                 config, {rectangles.ptr(), static_cast<std::size_t>(rectangles.size())});
@@ -1015,7 +1105,7 @@ private:
                     }
                 }
             }
-            install(*adapter.ptr(), std::move(candidate));
+            install(*adapter.ptr(), std::move(candidate), true);
             return true;
         } catch (const cybersand::LiquidPolicyRefused& refused) {
             refuse_liquid_policy(refused.refusal());
@@ -1035,6 +1125,7 @@ public:
             return bytes;
         }
         try {
+            require_native_only_capture(*adapter.ptr());
             bytes.resize(static_cast<std::int64_t>(cybersand::demo::kPayloadBytes));
             cybersand::demo::copy_level(*adapter->world_,
                 {bytes.ptrw(), static_cast<std::size_t>(bytes.size())});
@@ -1056,6 +1147,7 @@ public:
             return bytes;
         }
         try {
+            require_native_only_capture(*adapter.ptr());
             const auto saved = adapter->world_->save_physical_state();
             bytes.resize(static_cast<std::int64_t>(saved.size()));
             std::copy(saved.begin(), saved.end(), bytes.ptrw());
@@ -1076,7 +1168,8 @@ public:
         try {
             auto execution = adapter->world_->config();
             auto candidate = cybersand::World::restore_physical_state(
-                execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())});
+                execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())},
+                adapter->mechanical_terrain_ != nullptr && adapter->workbench_ != nullptr);
             const auto region = candidate->simulation_region();
             const auto adhesion = candidate->liquid_surface_adhesion_enabled();
             install(*adapter.ptr(), std::move(candidate));
@@ -1107,12 +1200,11 @@ public:
             auto config = adapter->world_->config();
             CyberNativeCellWorld::select_gameplay_water(config, false);
             config.liquid_solver_policy = {};
-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate = cybersand::demo::reconstruct(config,
                 {bytes.ptr(), static_cast<std::size_t>(bytes.size())});
-            install(*adapter.ptr(), std::move(candidate));
+            install(*adapter.ptr(), std::move(candidate), true);
             return true;
         } catch (const std::exception& error) {
             error_ = error.what();
@@ -1132,12 +1224,11 @@ public:
             config.transport_policy = {}; // Ordinary demos retain production Baseline.
             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
             config.liquid_solver_policy = {};
-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate = cybersand::demo::construct(config,
                 {rectangles.ptr(), static_cast<std::size_t>(rectangles.size())});
-            install(*adapter.ptr(), std::move(candidate));
+            install(*adapter.ptr(), std::move(candidate), true);
             return true;
         } catch (const std::exception& error) {
             error_ = error.what();
@@ -1237,6 +1328,16 @@ protected:
                              &CyberDemoBridge::validate_liquid_policy);
         ClassDB::bind_method(D_METHOD("get_last_liquid_policy_refusal"),
                              &CyberDemoBridge::get_last_liquid_policy_refusal);
+        ClassDB::bind_method(D_METHOD("get_last_liquid_preparation_timing"),
+                             &CyberDemoBridge::get_last_liquid_preparation_timing);
+        ClassDB::bind_method(D_METHOD("get_last_liquid_commit_timing"),
+                             &CyberDemoBridge::get_last_liquid_commit_timing);
+        ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("get_sha256_compression"),
+                                    &CyberDemoBridge::get_sha256_compression);
+        ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("sha256_hex", "bytes", "portable"),
+                                    &CyberDemoBridge::sha256_hex);
+        ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("observe_file_sha256", "path", "chunk_bytes", "portable"),
+                                    &CyberDemoBridge::observe_file_sha256);
         ClassDB::bind_method(D_METHOD("queue_explosion", "world", "x", "y", "radius"), &CyberDemoBridge::queue_explosion);
         ClassDB::bind_method(D_METHOD("get_last_error"), &CyberDemoBridge::get_last_error);
     }

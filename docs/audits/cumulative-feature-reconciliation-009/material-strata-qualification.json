@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "disposition": "Draft/HOLD",
+  "executed_source": {
+    "source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+    "source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+    "native_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2"
+  },
+  "published_source": {
+    "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+    "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9",
+    "relation": "Actual tested implementation b3ab was followed by evidence-only updates and nine EOF-only normalizations; see m5-eof-normalization.json. Tests are not relabelled as executions of the later commit."
+  },
+  "runtime": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "native_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "toolchain_note": "Local development runtime: GCC14.2 / Godot4.7.2, explicit drift from release GCC13.3 / Godot4.7. No runtime promotion."
+  },
+  "material_and_document_cases": [
+    {
+      "case": "test_material_primitive_configuration",
+      "args": [],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_material_primitive_configuration.gd"
+      ],
+      "returncode": 0,
+      "status": "completed",
+      "elapsed_seconds": 0.666,
+      "log_sha256": "2739ab6dd77e3c5ce24318cd3ac0ddbcae15dfec996601a5fcb5eb5fab5191bd",
+      "script_sha256": "3e326d08462f4db38c973cfd563b9d8d9ccd1389861ea2c5e38cf979b81a766c",
+      "summary": [
+        "MATERIAL_PRIMITIVE_CONFIGURATION: 27 assertions; 0 failures",
+        "PASS: material primitive configuration (default/off-on/transactional/reset)"
+      ]
+    },
+    {
+      "case": "test_material_primitives_worker",
+      "args": [],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_material_primitives_worker.gd"
+      ],
+      "returncode": 0,
+      "status": "completed",
+      "elapsed_seconds": 1.668,
+      "log_sha256": "f12147328c7154884e70530bb56cf925817f77c05ff25ccd5c124ccbe8134035",
+      "script_sha256": "c24eaa9965fd5e70c9f3f6ab45ca949373c3bfd1deb5e8d90262233f1065ca92",
+      "summary": [
+        "MATERIAL_PRIMITIVES_WORKER_RESULT {\"checks\":74,\"failures\":[],\"final\":{\"absorption_mechanisms\":15,\"absorption_state_owned\":true,\"available\":true,\"behaviour_primitives_enabled\":false,\"last_request\":{\"accepted\":false,\"generation\":1,\"kind\":\"profiles\",\"observed_generation\":1,\"reason\":\"Native state ownership refused this option; the prior configuration is retained.\",\"sequence\":3,\"status\":\"refused\",\"value\":true},\"observed_generation\":1,\"ok\":true,\"physical_continuation_supported\":false,\"profile_count\":0,\"profile_set\":\"none\",\"request_pending\":false,\"requests\":{\"1\":{\"accepted\":true,\"generation\":1,\"kind\":\"wetting\",\"observed_generation\":1,\"reason\":\"\",\"sequence\":1,\"status\":\"applied\",\"value\":true},\"2\":{\"accepted\":true,\"generation\":1,\"kind\":\"mechanisms\",\"observed_generation\":1,\"reason\":\"\",\"sequence\":2,\"status\":\"applied\",\"value\":15},\"3\":{\"accepted\":false,\"generation\":1,\"kind\":\"profiles\",\"observed_generation\":1,\"reason\":\"Native state ownership refused this option; the prior configuration is retained.\",\"sequence\":3,\"status\":\"refused\",\"value\":true}},\"sand_wetting_enabled\":true,\"startup_refusal\":\"\",\"world_generation\":1},\"startup_mask\":0,\"startup_profiles\":false,\"startup_wet\":false,\"workers\":2}"
+      ]
+    },
+    {
+      "case": "test_material_primitives_worker",
+      "args": [
+        "--sand-wetting",
+        "--endampen-all",
+        "--material-primitives"
+      ],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_material_primitives_worker.gd",
+        "--",
+        "--sand-wetting",
+        "--endampen-all",
+        "--material-primitives"
+      ],
+      "returncode": 0,
+      "status": "completed",
+      "elapsed_seconds": 1.568,
+      "log_sha256": "cbcd1b58f4ddb77d99f45faf16d6d2cef377891669d6b883c05c7b96e4b22752",
+      "script_sha256": "c24eaa9965fd5e70c9f3f6ab45ca949373c3bfd1deb5e8d90262233f1065ca92",
+      "summary": [
+        "MATERIAL_PRIMITIVES_WORKER_RESULT {\"checks\":74,\"failures\":[],\"final\":{\"absorption_mechanisms\":15,\"absorption_state_owned\":true,\"available\":true,\"behaviour_primitives_enabled\":true,\"last_request\":{\"accepted\":false,\"generation\":1,\"kind\":\"profiles\",\"observed_generation\":1,\"reason\":\"Native state ownership refused this option; the prior configuration is retained.\",\"sequence\":3,\"status\":\"refused\",\"value\":false},\"observed_generation\":1,\"ok\":true,\"physical_continuation_supported\":false,\"profile_count\":7,\"profile_set\":\"portfolio-evaluation-v1\",\"request_pending\":false,\"requests\":{\"1\":{\"accepted\":true,\"generation\":1,\"kind\":\"wetting\",\"observed_generation\":1,\"reason\":\"\",\"sequence\":1,\"status\":\"applied\",\"value\":false},\"2\":{\"accepted\":true,\"generation\":1,\"kind\":\"mechanisms\",\"observed_generation\":1,\"reason\":\"\",\"sequence\":2,\"status\":\"applied\",\"value\":15},\"3\":{\"accepted\":false,\"generation\":1,\"kind\":\"profiles\",\"observed_generation\":1,\"reason\":\"Native state ownership refused this option; the prior configuration is retained.\",\"sequence\":3,\"status\":\"refused\",\"value\":false}},\"sand_wetting_enabled\":false,\"startup_refusal\":\"\",\"world_generation\":1},\"startup_mask\":15,\"startup_profiles\":true,\"startup_wet\":true,\"workers\":2}"
+      ]
+    },
+    {
+      "case": "test_workbench_strata_document",
+      "args": [],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_workbench_strata_document.gd"
+      ],
+      "returncode": 0,
+      "status": "completed",
+      "elapsed_seconds": 0.766,
+      "log_sha256": "2738e0f20a86ac49ba734458919f6363d6ddd52598fae27c1178cabadd7ff1a1",
+      "script_sha256": "ed1bfa3513810b9a282d46b779e98ac39e635072c22609e9163f31ce74c962b0",
+      "summary": [
+        "STRATA_DOCUMENT {\"checks\":176,\"completed\":true,\"corrupt_envelopes\":8,\"failures\":[],\"invalid_candidates\":27,\"original_saved_sha256\":\"59d4c9cc45f4330ff195e61d5cc444cb2992f860770ef1862995ea5c0cab1dd3\"}"
+      ]
+    },
+    {
+      "case": "test_workbench_strata_layers",
+      "args": [],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_workbench_strata_layers.gd"
+      ],
+      "returncode": 0,
+      "status": "completed",
+      "elapsed_seconds": 0.869,
+      "log_sha256": "b3401197206dfeff61d855f5d53f963b71cf4f7ce4569227618af11a2bf86998",
+      "script_sha256": "010ea848cfa8216de63bacc7230f70f17bab56f26d2575dd9560d9bd4bbfd5e9",
+      "summary": [
+        "STRATA_LAYER_REGRESSION {\"backend\":\"CyberNativeCellWorld\",\"checks\":111,\"domain\":\"headless-layer-owner-only\",\"failures\":0,\"godot\":\"4.7.2-stable (official)\"}"
+      ]
+    },
+    {
+      "case": "test_workbench_authoring_patch",
+      "args": [],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_workbench_authoring_patch.gd"
+      ],
+      "returncode": 0,
+      "status": "completed",
+      "elapsed_seconds": 0.817,
+      "log_sha256": "d531a1f85d5346d5c7418f7943f33aa548bb235d25a09702576f3893563626eb",
+      "script_sha256": "1fea8485377fc070fd10e531f7afd664f304cdde1f27110c2410441575117cf3",
+      "summary": [
+        "WORKBENCH_AUTHORING_PATCH: 131 assertions, 0 failures"
+      ]
+    }
+  ],
+  "strata_catalogue_cases": [
+    {
+      "case": "test_strata_worldgen",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_strata_worldgen.gd"
+      ],
+      "returncode": 0,
+      "status": "completed",
+      "seconds": 1.016,
+      "checks": 285,
+      "failures": [],
+      "environment_ids": [
+        "industrial-valley",
+        "ancient-mountain-citadel",
+        "flooded-underground-metropolis",
+        "coastal-megastructure",
+        "volcanic-foundry",
+        "alpine-viaduct",
+        "overgrown-botanical-temple",
+        "deep-geological-cavern",
+        "abandoned-research-city",
+        "grand-reservoir-aqueduct",
+        "native-architecture-quarter"
+      ],
+      "log_sha256": "26b4f3199e4307724eb98432943f74d789ffb5962305d3a2c91cf6dbd0ddd112",
+      "test_source_sha256": "cc7cc36fc613ec5e5ac4033fc14d80538a71dc39ab125358d81106cb64da4e78"
+    },
+    {
+      "case": "test_strata_native_districts",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_strata_native_districts.gd"
+      ],
+      "returncode": 0,
+      "status": "completed",
+      "seconds": 15.103,
+      "checks": 6402,
+      "failures": [],
+      "environment_ids": [
+        "industrial-canyon-metropolis",
+        "subterranean-megastructure",
+        "mountainside-transit-arcology",
+        "flooded-industrial-underworks",
+        "terraced-coastal-settlement",
+        "suspension-bridge-complex"
+      ],
+      "log_sha256": "105f0334b6e7d44343e09d5537b763d321d1e68b2ff57e6a81e98f332b6337ac",
+      "test_source_sha256": "961b494f07823d9e4bcce0f3645510b9c9638a769618348a7f646f691e4540a5"
+    }
+  ],
+  "unchanged_original_test_custody": [
+    {
+      "path": "godot/tests/test_material_primitive_configuration.gd",
+      "sha256": "3e326d08462f4db38c973cfd563b9d8d9ccd1389861ea2c5e38cf979b81a766c",
+      "identical_at_tested_and_published_source": true
+    },
+    {
+      "path": "godot/tests/test_material_primitives_worker.gd",
+      "sha256": "c24eaa9965fd5e70c9f3f6ab45ca949373c3bfd1deb5e8d90262233f1065ca92",
+      "identical_at_tested_and_published_source": true
+    },
+    {
+      "path": "godot/tests/test_strata_native_districts.gd",
+      "sha256": "961b494f07823d9e4bcce0f3645510b9c9638a769618348a7f646f691e4540a5",
+      "identical_at_tested_and_published_source": true
+    },
+    {
+      "path": "godot/tests/test_strata_worldgen.gd",
+      "sha256": "cc7cc36fc613ec5e5ac4033fc14d80538a71dc39ab125358d81106cb64da4e78",
+      "identical_at_tested_and_published_source": true
+    },
+    {
+      "path": "godot/tests/test_workbench_authoring_patch.gd",
+      "sha256": "1fea8485377fc070fd10e531f7afd664f304cdde1f27110c2410441575117cf3",
+      "identical_at_tested_and_published_source": true
+    },
+    {
+      "path": "godot/tests/test_workbench_strata_document.gd",
+      "sha256": "ed1bfa3513810b9a282d46b779e98ac39e635072c22609e9163f31ce74c962b0",
+      "identical_at_tested_and_published_source": true
+    },
+    {
+      "path": "godot/tests/test_workbench_strata_layers.gd",
+      "sha256": "010ea848cfa8216de63bacc7230f70f17bab56f26d2575dd9560d9bd4bbfd5e9",
+      "identical_at_tested_and_published_source": true
+    }
+  ],
+  "scope_limits": [
+    "Headless native configuration, owner, authored document save/reopen and generation tests; not displayed material appearance qualification.",
+    "All17 STRATA environments were generated and validated by original recipes; not17 ordinary Main install/reopen processes.",
+    "Ordinary authoring exposed a separate private display shader integration refusal. Fifteen exact-seam source controls pass after d973a95; original displayed author/reopen renewal is recorded separately.",
+    "Experimental material profiles remain opt-in and unsupported physical continuation remains explicit refusal. No acceptance of owner-deferred PF defects."
+  ],
+  "descriptor_fixture": {
+    "source_commit": "d97fb70ae2f2f8480166e7b8872452e0ae0237e9",
+    "published_native_source": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "build_command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g0",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wconversion",
+      "-Wshadow",
+      "-Inative/include",
+      "-MMD",
+      "-MF",
+      "/dev/shm/cybersand009/evidence/material-descriptor-final/inputs.d",
+      "native/tests/test_material_mechanical_descriptor.cpp",
+      "-o",
+      "/dev/shm/cybersand009/build/material_mechanical_descriptor_009"
+    ],
+    "build_returncode": 0,
+    "build_seconds": 0.376,
+    "returncode": 0,
+    "run_seconds": 0.001,
+    "result": {
+      "test": "material_mechanical_descriptor",
+      "checks": 134455,
+      "failures": 0,
+      "valid": 197,
+      "liquids": 16,
+      "gases": 6,
+      "structural": 14,
+      "flora": 31,
+      "compact_material": 1
+    },
+    "binary_sha256": "b4f6283f88b9c17055a449c1049c7f6b07a3493c16bcfb20055c85f1a974f59b",
+    "source_inputs_sha256": {
+      "native/tests/test_material_mechanical_descriptor.cpp": "e699cff5c72b83fb71560b441a029093365d6836af759c9ec787754947c1269d",
+      "native/include/cybersand/material_mechanical_compat.hpp": "e5a7bb9a1ca273e44c5b0afa5f2584438f0c3245131f36c9bd9e0e8e3296f0ff",
+      "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "native/include/cybersand/material_capabilities.hpp": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+      "native/include/cybersand/liquid_policy_catalogue.hpp": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+      "native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+    },
+    "all_compiled_source_inputs_match_published743d": true,
+    "logs_sha256": {
+      "run.log": "c5c67423c63e54661701e6b056799a2e47286274a7b3e16247f7fddd375b38ef",
+      "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "strata_private_shader_adapter": {
+    "source_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+    "source_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc",
+    "command": [
+      "godot",
+      "--headless",
+      "--path",
+      "/dev/shm/cybersand009/c-application/godot",
+      "--script",
+      "res://tests/test_strata_play_opacity_seam.gd"
+    ],
+    "returncode": 0,
+    "seconds": 0.827,
+    "native_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+    "input_sha256": {
+      "scripts/depth/workbench_strata_presentation.gd": "3f5db05e69c30aff86a48c6801fec36ec53fec61d8c5795a3565e8677c7ddf7b",
+      "tests/test_strata_play_opacity_seam.gd": "de79120bc58a5c1284426d9dd3edd161e621262ec95692c24fb9390a840f91d0",
+      "shaders/material_palette.gdshader": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+    },
+    "log_sha256": "6ab323a21fc4a724c5d71619975246a101f886e540d64186a860c5bcd3040d3a",
+    "scope": "Narrow shader adapter structure and adverse controls; B separately authenticated full1927-file d973 project and actual scalar author/reopen."
+  },
+  "source_guard_results": {
+    "world_custody": {
+      "source": "f3c8503227476fac3949ae2664a2b9eec0400591",
+      "command": [
+        "python",
+        "tools/material_catalogue/test_botanical_optimizations.py"
+      ],
+      "tests": 64,
+      "status": "PASS",
+      "log_sha256": "fe713f1d03b79633a80bea7d0b02e6429b2f4fd8b1625d5357d0ad3d1dcd34b4"
+    },
+    "first_full_compatibility_attempt": {
+      "source": "f3c8503227476fac3949ae2664a2b9eec0400591",
+      "status": "FAIL",
+      "reason": "botanical successor: unadmitted capability consumer",
+      "classification": "New M5 material adapter and descriptor test needed their own exact reader registration; original refusal retained.",
+      "log_sha256": "846bda5b8200979c75faf7486e7ef57803b78f7b9acd1df6efdf9ee4e5a81096"
+    },
+    "reader_custody": {
+      "source": "d97fb70ae2f2f8480166e7b8872452e0ae0237e9",
+      "command": [
+        "python",
+        "tools/material_catalogue/test_botanical_successor.py"
+      ],
+      "tests": 17,
+      "status": "PASS",
+      "log_sha256": "9141a8efcc001ead7bfa9a8f5e4aebda8bfd1edc123a578e2f069d5680af9ba2"
+    },
+    "full_compatibility": {
+      "source": "d97fb70ae2f2f8480166e7b8872452e0ae0237e9",
+      "command": [
+        "python",
+        "tools/material_catalogue/compatibility.py",
+        "--check"
+      ],
+      "status": "PASS",
+      "protected_sources": 37,
+      "runtime_execution": false,
+      "consumers": [
+        "native/include/cybersand/material_mechanical_compat.hpp",
+        "native/src/material_rules.cpp",
+        "native/tests/test_material_mechanical_descriptor.cpp"
+      ],
+      "log_sha256": "1199612f7c65cc92df89bae3b711f8e423f9ccc554c0ff8d8c960786b9a0febe"
+    },
+    "compiler": {
+      "source": "f3c8503227476fac3949ae2664a2b9eec0400591",
+      "command": [
+        "python",
+        "tools/material_catalogue/compiler.py",
+        "--check"
+      ],
+      "status": "PASS",
+      "log_sha256": "bc00bbaa8af2e9783c6242fdca6a311bfd422d439248b0952bf8c94199f76acc"
+    }
+  },
+  "ordinary_displayed_result": {
+    "executed_source": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+    "scalar_author_checks": 1440,
+    "scalar_reopen_checks": 469,
+    "status": "PASS for the unchanged scalar author/reopen pair",
+    "native_burst_author_status": "Two externally SIGKILL(-9) incomplete attempts; no terminal predicate/reducer, no reopen witness",
+    "ordinary_strata_controls_status": "Externally SIGKILL(-9) incomplete; no terminal/reducer result",
+    "cause": "No kernel/cgroup event evidence; do not infer OOM or physical failure.",
+    "full_receipt": "The separate creative/STRATA execution receipt records source custody, graphics, captures, resources and initial real shader refusal."
+  }
+}

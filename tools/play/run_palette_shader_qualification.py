@@ -22,10 +22,12 @@ import uuid
 import zipfile
 
 import palette_qualification_contract as c
+import palette_native_candidate as candidate_runtime
 
 ROOT = c.ROOT
 SCOPES = ('.gitattributes', 'build_windows_msvc.bat', 'tools/launch_desktop.ps1',
-          'godot', 'native', 'third_party', 'tools/ci', 'tools/play', '.github/workflows')
+          'godot', 'native', 'third_party', 'tools/ci', 'tools/play', '.github/workflows',
+          candidate_runtime.AUTHORITY)
 NORMALIZED_IMPORTS = {
     'godot/addons/godot-rapier2d/Radial2D.svg.import',
     'godot/addons/godot-rapier2d/icons/Fluid2D.svg.import',
@@ -39,6 +41,7 @@ REQUIRED_APPARATUS = {
     'tools/ci/materialize_lfs.py', 'tools/ci/lfs_runtime_artifact.py', 'tools/ci/godot_timeout_diagnostics.py',
     'godot/tests/palette_qualification_context.gd', 'godot/tests/support/ci_execution_policy.gd',
     'godot/tests/support/ci_execution_policy.json',
+    'tools/play/palette_native_candidate.py', candidate_runtime.AUTHORITY,
 }
 _METADATA_DEADLINE: float | None = None
 
@@ -116,17 +119,22 @@ def export_source(destination: Path, source: str) -> str:
     return c.sha(destination)
 
 
-def verify_source(directory: Path, report: dict, expected_source: str) -> None:
+def verify_source(directory: Path, report: dict, expected_source: str, *,
+                  native_candidate: Path | None = None, candidate_origin: dict | None = None) -> None:
     with metadata_budget('independent source/archive verification'):
-        _verify_source(directory, report, expected_source)
+        _verify_source(directory, report, expected_source, native_candidate=native_candidate,
+                       candidate_origin=candidate_origin)
 
 
-def _verify_source(directory: Path, report: dict, expected_source: str) -> None:
+def _verify_source(directory: Path, report: dict, expected_source: str, *,
+                   native_candidate: Path | None = None, candidate_origin: dict | None = None) -> None:
     c.require(re.fullmatch(r'[0-9a-f]{40}', expected_source) is not None
               and report['source_commit'] == expected_source, 'Unexpected independently supplied shader source')
     c.require(git('rev-parse', 'HEAD').decode().strip() == expected_source,
               'Shader readback must run from the independently expected source checkout')
     c.require(report['source_tree'] == git('rev-parse', expected_source + '^{tree}').decode().strip(), 'Shader source tree differs')
+    candidate = candidate_runtime.readback(ROOT, directory, report, native_candidate,
+                                           metadata_remaining, candidate_origin)
     archive_path = c.file(directory, 'executed-source.tar')
     c.require(c.sha(archive_path) == report['source_archive_sha256'], 'Shader source archive changed')
     # The fresh reader's exact source checkout supplies the independent Git
@@ -156,9 +164,13 @@ def _verify_source(directory: Path, report: dict, expected_source: str) -> None:
             if name in report['runtimes']:
                 pointer = re.fullmatch(rb'version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n', data)
                 runtime = report['runtimes'][name]
-                c.require(pointer is not None and runtime['sha256'] == pointer[1].decode()
-                          and runtime['bytes'] == int(pointer[2]) and report['source_inputs'][name] == runtime['sha256'],
-                          'Selected shader runtime differs from committed LFS identity')
+                expected_hash = candidate['sha256'] if candidate is not None and name == candidate['artifact'] else (
+                    pointer[1].decode() if pointer is not None else None)
+                expected_bytes = candidate['size'] if candidate is not None and name == candidate['artifact'] else (
+                    int(pointer[2]) if pointer is not None else None)
+                c.require(pointer is not None and runtime['sha256'] == expected_hash
+                          and runtime['bytes'] == expected_bytes and report['source_inputs'][name] == runtime['sha256'],
+                          'Selected shader runtime differs from its authenticated selection')
             else:
                 import palette_checkout_custody as checkout
                 forms = checkout.allowed_checkout_digests(name, data, attributes)
@@ -180,6 +192,15 @@ def _verify_source(directory: Path, report: dict, expected_source: str) -> None:
         provenance_names = [f'godot/addons/cybersand_native/runtime-provenance{("" if platform_name == "windows" else ".linux")}.json',
                             f'godot/addons/godot-rapier2d/runtime-provenance.{platform_name}.json']
         for name in provenance_names:
+            if candidate is not None and name.startswith('godot/addons/cybersand_native/'):
+                # The original retained provenance remains in the exact source
+                # archive. Only this explicitly selected overlay uses its own
+                # already independently authenticated build input manifest.
+                for dependency, value in candidate['source_inputs'].items():
+                    canonical = archive.extractfile(dependency).read().replace(b'\r\n', b'\n')
+                    c.require(hashlib.sha256(canonical).hexdigest() == value,
+                              'Candidate build input differs from executed source archive: ' + dependency)
+                continue
             manifest = json.loads(archive.extractfile(name).read())
             runtime = report['runtimes'].get(manifest['artifact'], {})
             c.require(runtime.get('sha256') == manifest['sha256'] and runtime.get('bytes') == manifest['size'],
@@ -305,12 +326,15 @@ def seal(directory: Path) -> None:
     c.write(directory / 'manifest.json', {'schema': 'palette-qualification-manifest-v1', 'files': files})
 
 
-def verify_directory(directory: Path, source: str, *, sealed=True) -> dict:
+def verify_directory(directory: Path, source: str, *, sealed=True,
+                     native_candidate: Path | None = None, candidate_origin: dict | None = None) -> dict:
     with metadata_budget('complete retained cohort readback', c.policy.watchdog_seconds('godot_metadata_seconds')):
-        return _verify_directory(directory, source, sealed=sealed)
+        return _verify_directory(directory, source, sealed=sealed, native_candidate=native_candidate,
+                                 candidate_origin=candidate_origin)
 
 
-def _verify_directory(directory: Path, source: str, *, sealed=True) -> dict:
+def _verify_directory(directory: Path, source: str, *, sealed=True,
+                      native_candidate: Path | None = None, candidate_origin: dict | None = None) -> dict:
     c.require(not directory.is_symlink(), 'Shader cohort directory is a symlink')
     if sealed:
         inventory = json.loads(c.file(directory, 'manifest.json').read_text())
@@ -328,10 +352,11 @@ def _verify_directory(directory: Path, source: str, *, sealed=True) -> dict:
     c.require(not sealed or report.get('status') == 'passed', 'Sealed shader cohort has no passing original verdict')
     c.require(report.get('python_packages') == {name: version for name, version in
               (item.split('==') for item in c.PYTHON_PACKAGES)}, 'Shader pixel-reader package identity differs')
-    verify_source(directory, report, source)
+    verify_source(directory, report, source, native_candidate=native_candidate, candidate_origin=candidate_origin)
     expected = c.cohort_plan(report['platform'], report['group'], report['shard_index'])
     c.require(report.get('shard_count') == (2 if report['group'] == 'visual' else 1)
-              and report.get('budgets') == c.budgets(report['platform'], report['group'], report['shard_index']),
+              and report.get('budgets') == c.budgets(report['platform'], report['group'], report['shard_index'],
+                                                    native_candidate=native_candidate is not None),
               'Shader cohort budget or shard registration differs')
     c.require(report['case_plan'] == expected and [row['case'] for row in report['rows']] == expected,
               'Incomplete/duplicate shader case inventory')
@@ -386,11 +411,16 @@ def _verify_directory(directory: Path, source: str, *, sealed=True) -> dict:
             'scope': 'registered actual shader/backend/managed-cache and Main controls; no physical device or universal performance claim'}
 
 
-def verify_suite(directory: Path, source: str) -> dict:
+def verify_suite(directory: Path, source: str, *, native_candidates: Path | None = None,
+                 candidate_origin: dict | None = None) -> dict:
     required = {(row['platform'], row['group'], row['shard_index']) for row in c.hosted_plan()['include']}
     observed = {}; originals = {}
     for path in sorted(directory.rglob('qualification.json')):
-        result = verify_directory(path.parent, source)
+        platform_name = json.loads(c.file(path.parent, 'qualification.json').read_text())['platform']
+        c.require(platform_name in ('linux', 'win32'), 'Unregistered candidate cohort platform')
+        candidate = (native_candidates / ('windows' if platform_name == 'win32' else 'linux')
+                     if native_candidates is not None else None)
+        result = verify_directory(path.parent, source, native_candidate=candidate, candidate_origin=candidate_origin)
         key = result['platform'], result['group'], result['shard_index']
         c.require(key in required and key not in observed, 'Duplicate/unregistered shader cohort')
         observed[key] = result; originals[key] = path.parent
@@ -429,7 +459,8 @@ def prepare_engine(archive: Path, platform_name: str) -> tuple[Path, dict]:
     return binary, {'version': version, 'archive_sha256': c.sha(archive), 'runtime_sha256': c.sha(binary)}
 
 
-def execute(output: Path, source: str, archive: Path, group: str, shard_index: int) -> int:
+def execute(output: Path, source: str, archive: Path, group: str, shard_index: int, *,
+            native_candidate: Path | None = None, candidate_origin: dict | None = None) -> int:
     import run_godot_regressions as runner
     import run_windows_godot_regressions as windows
     from check_repository import verify_runtime, verify_rapier_overrides
@@ -439,7 +470,7 @@ def execute(output: Path, source: str, archive: Path, group: str, shard_index: i
         'platform': sys.platform, 'group': group, 'completed': False, 'errors': [], 'rows': [],
         'case_plan': c.cohort_plan(sys.platform, group, shard_index), 'execution_policy': c.policy.identity(),
         'shard_index': shard_index, 'shard_count': 2 if group == 'visual' else 1,
-        'budgets': c.budgets(sys.platform, group, shard_index),
+        'budgets': c.budgets(sys.platform, group, shard_index, native_candidate=native_candidate is not None),
         'python_packages': {item.split('==')[0]: importlib.metadata.version(item.split('==')[0]) for item in c.PYTHON_PACKAGES},
         'run_id': os.getenv('GITHUB_RUN_ID'), 'run_attempt': os.getenv('GITHUB_RUN_ATTEMPT')}
     before = {}
@@ -450,7 +481,13 @@ def execute(output: Path, source: str, archive: Path, group: str, shard_index: i
     try:
         with metadata_budget('execution source/runtime preflight'):
             c.require(git('rev-parse', 'HEAD').decode().strip() == source, 'Shader execution checkout differs from expected source')
-            git('diff', '--exit-code', 'HEAD', '--', *SCOPES, ':!godot/.godot')
+            exclusions = ([':!godot/addons/cybersand_native/bin/' + candidate_runtime.NAMES[sys.platform]]
+                          if native_candidate is not None else [])
+            git('diff', '--exit-code', 'HEAD', '--', *SCOPES, ':!godot/.godot', *exclusions)
+            report['source_tree'] = git('rev-parse', 'HEAD^{tree}').decode().strip()
+            if native_candidate is not None:
+                report['native_candidate'] = candidate_runtime.retain(ROOT, native_candidate, output, sys.platform,
+                    source, report['source_tree'], metadata_remaining, candidate_origin)
             before = source_inputs()
             c.require(REQUIRED_APPARATUS.issubset(before), 'All shader apparatus and policy dependencies must be committed')
             c.require(all('godot/tests/' + case['script'] in before for case in report['case_plan']), 'Shader apparatus must be committed before qualification')
@@ -460,9 +497,10 @@ def execute(output: Path, source: str, archive: Path, group: str, shard_index: i
                 data = (ROOT / name).read_bytes()
                 c.require(data.startswith(b'MZ' if sys.platform == 'win32' else b'\x7fELF'), 'Unmaterialized shader runtime')
                 report['runtimes'][name] = {'sha256': c.sha(ROOT / name), 'bytes': len(data)}
-            native_manifest = 'runtime-provenance.json' if sys.platform == 'win32' else 'runtime-provenance.linux.json'
-            native = json.loads((ROOT / 'godot/addons/cybersand_native' / native_manifest).read_text())
-            c.require(set(native['source_inputs']) == windows.native_input_paths(ROOT) and not verify_runtime(ROOT, native), 'Shader native runtime/source provenance mismatch')
+            if native_candidate is None:
+                native_manifest = 'runtime-provenance.json' if sys.platform == 'win32' else 'runtime-provenance.linux.json'
+                native = json.loads((ROOT / 'godot/addons/cybersand_native' / native_manifest).read_text())
+                c.require(set(native['source_inputs']) == windows.native_input_paths(ROOT) and not verify_runtime(ROOT, native), 'Shader native runtime/source provenance mismatch')
             c.require(not verify_rapier_overrides(ROOT, json.loads((ROOT / 'godot/third_party/rapier2d.lock.json').read_text())), 'Shader Rapier provenance mismatch')
             binary, report['engine'] = prepare_engine(archive, sys.platform)
             report['host_paths'] = {'source_root': str(ROOT.resolve()), 'project_root': str((ROOT / 'godot').resolve()),
@@ -476,7 +514,7 @@ def execute(output: Path, source: str, archive: Path, group: str, shard_index: i
             if sys.platform == 'linux' and group == 'visual':
                 (sources / 'baseline-full.gdshader').write_bytes(git('show', c.BASELINE + ':' + c.PALETTE))
             report['source_archive_sha256'] = export_source(output / 'executed-source.tar', source)
-            save(); verify_source(output, report, source)
+            save(); verify_source(output, report, source, native_candidate=native_candidate, candidate_origin=candidate_origin)
             environment = os.environ | {'CYBERSAND_SOURCE_REVISION': source, 'GODOT_SILENCE_ROOT_WARNING': '1'}
             import_env = environment | cache_environment(output / 'import-cache')
         imported, failed = run(binary, runner.Case('import', ('--editor', '--quit'), c.policy.watchdog_seconds('godot_import_seconds'), 0), output, import_env)
@@ -553,7 +591,8 @@ def execute(output: Path, source: str, archive: Path, group: str, shard_index: i
                 report['native_parity'] = atlas.compare(output / 'atlas-baseline-full/captures', output / 'atlas-candidate-full/captures')
                 c.require(report['native_parity']['passed'], 'Native full shader differs from original byte-exact atlas')
             save()
-            result = verify_directory(output, source, sealed=False)
+            result = verify_directory(output, source, sealed=False, native_candidate=native_candidate,
+                                      candidate_origin=candidate_origin)
             report['status'] = 'passed'; c.write(output / 'readback.json', result)
     except Exception as error:
         report['status'] = 'failed'; report['errors'].append('Final readback: ' + str(error))
@@ -643,7 +682,8 @@ def prepare_dependencies(output: Path, source: str, archive: Path | None, *, rea
                     '--max-time', str(seconds), '--output', str(archive), url],
                     seconds + c.policy.watchdog_seconds('terminate_grace_seconds'))
         command('pinned-pixel-reader-wheels', [sys.executable, '-m', 'pip', 'install', '--only-binary=:all:', *c.PYTHON_PACKAGES], seconds)
-        for script in ('test_palette_qualification.py', 'test_palette_windows_compiler.py', 'test_palette_checkout_custody.py'):
+        for script in ('test_palette_qualification.py', 'test_palette_windows_compiler.py',
+                       'test_palette_checkout_custody.py', 'test_palette_native_candidate.py'):
             for optimize in ([], ['-O']):
                 setup('portable-controls-' + script + ('-optimized' if optimize else ''),
                       [sys.executable, *optimize, str(ROOT / 'tools/play' / script)])
@@ -671,11 +711,29 @@ def main() -> int:
     parser.add_argument('--attempt', type=int)
     parser.add_argument('--verify-only', action='store_true')
     parser.add_argument('--verify-suite', action='store_true')
+    parser.add_argument('--native-candidate', type=Path,
+                        help='Explicit source-built native artifact for one platform; retained mode remains default')
+    parser.add_argument('--native-candidates', type=Path,
+                        help='Independent suite-reader artifact root containing linux/ and windows/ candidates')
+    parser.add_argument('--native-candidate-run-id')
+    parser.add_argument('--native-candidate-attempt', type=int)
+    parser.add_argument('--candidate-plan', action='store_true',
+                        help='Reserve only the additional candidate artifact download metadata steps')
     args = parser.parse_args()
     if args.plan_json:
-        print(json.dumps({**c.hosted_plan(), 'reducer': c.reducer_budget()}, separators=(',', ':'))); return 0
+        print(json.dumps({**c.hosted_plan(native_candidate=args.candidate_plan),
+                          'reducer': c.reducer_budget(native_candidate=args.candidate_plan)}, separators=(',', ':'))); return 0
+    c.require(not args.candidate_plan, '--candidate-plan is only valid with --plan-json')
+    c.require(not (args.native_candidate and args.native_candidates), 'Select a single candidate or a suite candidate root')
+    c.require(args.native_candidates is None or args.verify_suite, '--native-candidates is only valid for suite readback')
+    c.require(args.native_candidate is None or not args.verify_suite, 'Suite readback requires both platform candidates')
+    selected_origin = candidate_runtime.origin(args.native_candidate_run_id, args.native_candidate_attempt)
+    c.require(selected_origin is None or args.native_candidate is not None or args.native_candidates is not None,
+              'Candidate producer expectation requires an explicitly supplied candidate')
     c.require(args.output is not None and args.expected_source_sha is not None, 'Exact source and artifact directory required')
     if args.prepare_dependencies or args.prepare_reader:
+        c.require(args.native_candidate is None and args.native_candidates is None,
+                  'Candidate selection belongs to execution/readback, not retained dependency preparation')
         return prepare_dependencies(args.output.resolve(), args.expected_source_sha,
                                     args.godot_archive.resolve() if args.godot_archive is not None else None,
                                     reader_only=args.prepare_reader,
@@ -683,12 +741,18 @@ def main() -> int:
                                     run_id=args.run_id, attempt=args.attempt)
     if args.verify_suite:
         c.require(not args.output.is_symlink(), 'Shader suite directory is a symlink')
-        print(json.dumps(verify_suite(args.output.absolute(), args.expected_source_sha), sort_keys=True)); return 0
+        print(json.dumps(verify_suite(args.output.absolute(), args.expected_source_sha,
+              native_candidates=args.native_candidates.absolute() if args.native_candidates is not None else None,
+              candidate_origin=selected_origin), sort_keys=True)); return 0
     if args.verify_only:
-        value = verify_directory(args.output.absolute(), args.expected_source_sha)
+        value = verify_directory(args.output.absolute(), args.expected_source_sha,
+            native_candidate=args.native_candidate.absolute() if args.native_candidate is not None else None,
+            candidate_origin=selected_origin)
         print(json.dumps({key: value[key] for key in ('source_commit', 'platform', 'group', 'status')})); return 0
     c.require(args.group is not None and args.godot_archive is not None, 'Shader execution requires group and pinned engine archive')
-    return execute(args.output.resolve(), args.expected_source_sha, args.godot_archive.resolve(), args.group, args.shard_index)
+    return execute(args.output.resolve(), args.expected_source_sha, args.godot_archive.resolve(), args.group, args.shard_index,
+                   native_candidate=args.native_candidate.absolute() if args.native_candidate is not None else None,
+                   candidate_origin=selected_origin)
 
 
 if __name__ == '__main__':

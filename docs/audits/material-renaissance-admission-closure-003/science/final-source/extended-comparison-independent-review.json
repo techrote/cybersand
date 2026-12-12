@@ -1,0 +1,541 @@
+{
+  "apparatus_source": "935850ef18ad2220a23abb7fd7dad9bea5faa0f1",
+  "complete_semantic_work_rows_per_run": 32768,
+  "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "executed_candidate_source": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+  "final_source_with_identical_native_inputs": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2
+    ],
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "local_timing_relabelled_as_final_execution": false,
+  "median_throughput_ratios": {
+    "active": 3.7696315465233874,
+    "all": 3.7696268004795956,
+    "rest": 3.808243762711893,
+    "rest_epoch_wraps": 316.7749410713589,
+    "rest_nonwrap": 2.384135858737532
+  },
+  "native_input_counts": {
+    "candidate": 98,
+    "control": 95
+  },
+  "official_budget_changed": false,
+  "original_600_second_matched_requirement": "failed",
+  "owner_adjudication_required": true,
+  "physical_owner_acceptance": false,
+  "registration": {
+    "biological_algorithm_changed": false,
+    "case": "botanical-forest-8192x1024",
+    "native_timer_changed": false,
+    "order": [
+      "control",
+      "candidate",
+      "candidate",
+      "control"
+    ],
+    "original_admission_changed": false,
+    "original_native_budget_seconds": 600,
+    "planned_ticks": 32768,
+    "supplementary_native_budget_seconds": 3600,
+    "wall_watchdog_seconds": 4200,
+    "workers": 1
+  },
+  "report_sha256": "2556dbffe5cb492df06b24e06f39a26398b36d314c3e8fc4104ef20e45616a0b",
+  "runs": [
+    {
+      "host_after": {
+        "controller_affinity": [
+          0,
+          1,
+          2
+        ],
+        "frequency_or_contention_controlled": false,
+        "load_average": [
+          1.638671875,
+          1.8623046875,
+          2.21142578125
+        ],
+        "shared_host": true,
+        "utc_epoch_seconds": 1796286745.901664
+      },
+      "host_before": {
+        "controller_affinity": [
+          0,
+          1,
+          2
+        ],
+        "frequency_or_contention_controlled": false,
+        "load_average": [
+          3.45947265625,
+          4.25390625,
+          3.7734375
+        ],
+        "shared_host": true,
+        "utc_epoch_seconds": 1796285105.8071094
+      },
+      "memory": {
+        "owned_storage_estimate_bytes": 155710440,
+        "pre_growth_owned_storage_estimate_bytes": 155447368,
+        "resident_cell_bytes": 67502592
+      },
+      "process": {
+        "command": [
+          "taskset",
+          "-c",
+          "1",
+          "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/build/control/extended-window",
+          "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/runs/0-control",
+          "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
+        ],
+        "log": "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/0-control.log",
+        "log_sha256": "4fbfd700fb7c6ea87c7ae3b0b0afb8e7db8ac51744dd8ef7236a7e8f5904a8a5",
+        "memory_scope": "OS wait4 peak resident set of this native child process",
+        "peak_process_rss_bytes": 161824768,
+        "process_cpu_system_seconds": 2.508564,
+        "process_cpu_user_seconds": 1627.479521,
+        "returncode": 0,
+        "timeout_seconds": 4200,
+        "wall_seconds": 1640.0927549899998
+      },
+      "raw_tick_sha256": "145eee60c3de74c83463648ff7d9e3cd1437a45dd9dfd0f976548e1bef20282d",
+      "role": "control",
+      "sequence": 0,
+      "windows": {
+        "active": {
+          "maximum_ms": 415.795881,
+          "native_seconds": 1637.261354126,
+          "observed_workers_maximum": 1,
+          "p50_ms": 50.897434,
+          "p95_ms": 174.818607,
+          "p99_ms": 223.381954,
+          "scheduled_cores": 5682503,
+          "ticks": 21246,
+          "ticks_per_second": 12.976547663852667,
+          "visited_cells": 4555558449
+        },
+        "all": {
+          "maximum_ms": 415.795881,
+          "native_seconds": 1637.675978622,
+          "observed_workers_maximum": 1,
+          "p50_ms": 34.794601,
+          "p95_ms": 162.178387,
+          "p99_ms": 211.772508,
+          "scheduled_cores": 5682503,
+          "ticks": 32768,
+          "ticks_per_second": 20.008842058959786,
+          "visited_cells": 4555558449
+        },
+        "rest": {
+          "maximum_ms": 10.305773,
+          "native_seconds": 0.414624496,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.020083,
+          "p95_ms": 0.021084,
+          "p99_ms": 0.100613,
+          "scheduled_cores": 0,
+          "ticks": 11522,
+          "ticks_per_second": 27788.999712163655,
+          "visited_cells": 0
+        },
+        "rest_epoch_wraps": {
+          "maximum_ms": 10.305773,
+          "native_seconds": 0.158572536,
+          "observed_workers_maximum": 0,
+          "p50_ms": 3.102525,
+          "p95_ms": 5.950506,
+          "p99_ms": 10.305773,
+          "scheduled_cores": 0,
+          "ticks": 45,
+          "ticks_per_second": 283.78180191303744,
+          "visited_cells": 0
+        },
+        "rest_nonwrap": {
+          "maximum_ms": 3.076202,
+          "native_seconds": 0.25605196,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.020083,
+          "p95_ms": 0.021009,
+          "p99_ms": 0.074856,
+          "scheduled_cores": 0,
+          "ticks": 11477,
+          "ticks_per_second": 44822.93359519685,
+          "visited_cells": 0
+        }
+      }
+    },
+    {
+      "host_after": {
+        "controller_affinity": [
+          0,
+          1,
+          2
+        ],
+        "frequency_or_contention_controlled": false,
+        "load_average": [
+          1.578125,
+          1.7998046875,
+          2.03466796875
+        ],
+        "shared_host": true,
+        "utc_epoch_seconds": 1796287170.0311964
+      },
+      "host_before": {
+        "controller_affinity": [
+          0,
+          1,
+          2
+        ],
+        "frequency_or_contention_controlled": false,
+        "load_average": [
+          1.638671875,
+          1.8623046875,
+          2.21142578125
+        ],
+        "shared_host": true,
+        "utc_epoch_seconds": 1796286746.2833958
+      },
+      "memory": {
+        "owned_storage_estimate_bytes": 156265528,
+        "pre_growth_owned_storage_estimate_bytes": 155533384,
+        "resident_cell_bytes": 67502592
+      },
+      "process": {
+        "command": [
+          "taskset",
+          "-c",
+          "1",
+          "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/build/candidate/extended-window",
+          "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/runs/1-candidate",
+          "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+        ],
+        "log": "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/1-candidate.log",
+        "log_sha256": "38ee2a2e3cf00bfe537a47e41fa221d12ca39158ee1c64c8d769194786b8f37f",
+        "memory_scope": "OS wait4 peak resident set of this native child process",
+        "peak_process_rss_bytes": 162279424,
+        "process_cpu_system_seconds": 0.736007,
+        "process_cpu_user_seconds": 420.340262,
+        "returncode": 0,
+        "timeout_seconds": 4200,
+        "wall_seconds": 423.74579585600077
+      },
+      "raw_tick_sha256": "a6f3cb5ed9449e36d5068309feacc402b2b9755cc05ee8d21125b3bd9cead09d",
+      "role": "candidate",
+      "sequence": 1,
+      "windows": {
+        "active": {
+          "maximum_ms": 159.891298,
+          "native_seconds": 421.059967897,
+          "observed_workers_maximum": 1,
+          "p50_ms": 12.097128,
+          "p95_ms": 48.456766,
+          "p99_ms": 74.266761,
+          "scheduled_cores": 5682503,
+          "ticks": 21246,
+          "ticks_per_second": 50.45837082569011,
+          "visited_cells": 4555558449
+        },
+        "all": {
+          "maximum_ms": 159.891298,
+          "native_seconds": 421.157484137,
+          "observed_workers_maximum": 1,
+          "p50_ms": 5.592359,
+          "p95_ms": 46.012135,
+          "p99_ms": 66.156138,
+          "scheduled_cores": 5682503,
+          "ticks": 32768,
+          "ticks_per_second": 77.8046247169165,
+          "visited_cells": 4555558449
+        },
+        "rest": {
+          "maximum_ms": 0.358436,
+          "native_seconds": 0.09751624,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.007946,
+          "p95_ms": 0.008023,
+          "p99_ms": 0.023328,
+          "scheduled_cores": 0,
+          "ticks": 11522,
+          "ticks_per_second": 118154.6786463465,
+          "visited_cells": 0
+        },
+        "rest_epoch_wraps": {
+          "maximum_ms": 0.019346,
+          "native_seconds": 0.000479553,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.010462,
+          "p95_ms": 0.010536,
+          "p99_ms": 0.019346,
+          "scheduled_cores": 0,
+          "ticks": 45,
+          "ticks_per_second": 93837.38606577375,
+          "visited_cells": 0
+        },
+        "rest_nonwrap": {
+          "maximum_ms": 0.358436,
+          "native_seconds": 0.097036687,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.007946,
+          "p95_ms": 0.008021,
+          "p99_ms": 0.023381,
+          "scheduled_cores": 0,
+          "ticks": 11477,
+          "ticks_per_second": 118274.8541281093,
+          "visited_cells": 0
+        }
+      }
+    },
+    {
+      "host_after": {
+        "controller_affinity": [
+          0,
+          1,
+          2
+        ],
+        "frequency_or_contention_controlled": false,
+        "load_average": [
+          1.70068359375,
+          1.56591796875,
+          1.81689453125
+        ],
+        "shared_host": true,
+        "utc_epoch_seconds": 1796287592.815891
+      },
+      "host_before": {
+        "controller_affinity": [
+          0,
+          1,
+          2
+        ],
+        "frequency_or_contention_controlled": false,
+        "load_average": [
+          1.578125,
+          1.7998046875,
+          2.03466796875
+        ],
+        "shared_host": true,
+        "utc_epoch_seconds": 1796287170.4066992
+      },
+      "memory": {
+        "owned_storage_estimate_bytes": 156265528,
+        "pre_growth_owned_storage_estimate_bytes": 155533384,
+        "resident_cell_bytes": 67502592
+      },
+      "process": {
+        "command": [
+          "taskset",
+          "-c",
+          "1",
+          "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/build/candidate/extended-window",
+          "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/runs/2-candidate",
+          "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b"
+        ],
+        "log": "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/2-candidate.log",
+        "log_sha256": "295e55684f4bf48533ecac99f339002bf20420f4cd3b3257d11a6b429dde0d93",
+        "memory_scope": "OS wait4 peak resident set of this native child process",
+        "peak_process_rss_bytes": 162340864,
+        "process_cpu_system_seconds": 0.757984,
+        "process_cpu_user_seconds": 418.719568,
+        "returncode": 0,
+        "timeout_seconds": 4200,
+        "wall_seconds": 422.4074403040004
+      },
+      "raw_tick_sha256": "4cde5e17eb2bb494f743887b82092654487b2b752584c6725bee8278f609c59a",
+      "role": "candidate",
+      "sequence": 2,
+      "windows": {
+        "active": {
+          "maximum_ms": 260.575468,
+          "native_seconds": 419.518828477,
+          "observed_workers_maximum": 1,
+          "p50_ms": 12.275908,
+          "p95_ms": 47.21574,
+          "p99_ms": 64.818244,
+          "scheduled_cores": 5682503,
+          "ticks": 21246,
+          "ticks_per_second": 50.64373410159064,
+          "visited_cells": 4555558449
+        },
+        "all": {
+          "maximum_ms": 260.575468,
+          "native_seconds": 419.644656256,
+          "observed_workers_maximum": 1,
+          "p50_ms": 5.605859,
+          "p95_ms": 45.636631,
+          "p99_ms": 60.45432,
+          "scheduled_cores": 5682503,
+          "ticks": 32768,
+          "ticks_per_second": 78.08511203824364,
+          "visited_cells": 4555558449
+        },
+        "rest": {
+          "maximum_ms": 7.206425,
+          "native_seconds": 0.125827779,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.007931,
+          "p95_ms": 0.011119,
+          "p99_ms": 0.03938,
+          "scheduled_cores": 0,
+          "ticks": 11522,
+          "ticks_per_second": 91569.60483264987,
+          "visited_cells": 0
+        },
+        "rest_epoch_wraps": {
+          "maximum_ms": 0.039929,
+          "native_seconds": 0.000516972,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.010457,
+          "p95_ms": 0.01345,
+          "p99_ms": 0.039929,
+          "scheduled_cores": 0,
+          "ticks": 45,
+          "ticks_per_second": 87045.33320953553,
+          "visited_cells": 0
+        },
+        "rest_nonwrap": {
+          "maximum_ms": 7.206425,
+          "native_seconds": 0.125310807,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.007931,
+          "p95_ms": 0.011119,
+          "p99_ms": 0.03938,
+          "scheduled_cores": 0,
+          "ticks": 11477,
+          "ticks_per_second": 91588.26979703354,
+          "visited_cells": 0
+        }
+      }
+    },
+    {
+      "host_after": {
+        "controller_affinity": [
+          0,
+          1,
+          2
+        ],
+        "frequency_or_contention_controlled": false,
+        "load_average": [
+          1.46484375,
+          1.3369140625,
+          1.40625
+        ],
+        "shared_host": true,
+        "utc_epoch_seconds": 1796289130.698072
+      },
+      "host_before": {
+        "controller_affinity": [
+          0,
+          1,
+          2
+        ],
+        "frequency_or_contention_controlled": false,
+        "load_average": [
+          1.70068359375,
+          1.56591796875,
+          1.81689453125
+        ],
+        "shared_host": true,
+        "utc_epoch_seconds": 1796287593.1817012
+      },
+      "memory": {
+        "owned_storage_estimate_bytes": 155710440,
+        "pre_growth_owned_storage_estimate_bytes": 155447368,
+        "resident_cell_bytes": 67502592
+      },
+      "process": {
+        "command": [
+          "taskset",
+          "-c",
+          "1",
+          "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/build/control/extended-window",
+          "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/runs/3-control",
+          "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
+        ],
+        "log": "/workspace/scratch/53dd52080383/material-b/build/closure003-largest-extended-retry/3-control.log",
+        "log_sha256": "ac62d2a1f79b257a18146e16c4c75b1b5a03e6922f526f8f66a1b5adc08c0774",
+        "memory_scope": "OS wait4 peak resident set of this native child process",
+        "peak_process_rss_bytes": 161783808,
+        "process_cpu_system_seconds": 1.742791,
+        "process_cpu_user_seconds": 1527.184614,
+        "returncode": 0,
+        "timeout_seconds": 4200,
+        "wall_seconds": 1537.514020429
+      },
+      "raw_tick_sha256": "ccf10c6f8f1edf59621c5619ef5bd2a881c63eb5e029e69a929b9a405f1e2396",
+      "role": "control",
+      "sequence": 3,
+      "windows": {
+        "active": {
+          "maximum_ms": 410.167887,
+          "native_seconds": 1534.715514767,
+          "observed_workers_maximum": 1,
+          "p50_ms": 49.312991,
+          "p95_ms": 158.282556,
+          "p99_ms": 189.808987,
+          "scheduled_cores": 5682503,
+          "ticks": 21246,
+          "ticks_per_second": 13.843608014365817,
+          "visited_cells": 4555558449
+        },
+        "all": {
+          "maximum_ms": 410.167887,
+          "native_seconds": 1535.137842507,
+          "observed_workers_maximum": 1,
+          "p50_ms": 32.822739,
+          "p95_ms": 150.824051,
+          "p99_ms": 179.117477,
+          "scheduled_cores": 5682503,
+          "ticks": 32768,
+          "ticks_per_second": 21.345314467974614,
+          "visited_cells": 4555558449
+        },
+        "rest": {
+          "maximum_ms": 10.809656,
+          "native_seconds": 0.42232774,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.019959,
+          "p95_ms": 0.028431,
+          "p99_ms": 0.104198,
+          "scheduled_cores": 0,
+          "ticks": 11522,
+          "ticks_per_second": 27282.129277134387,
+          "visited_cells": 0
+        },
+        "rest_epoch_wraps": {
+          "maximum_ms": 10.809656,
+          "native_seconds": 0.156668029,
+          "observed_workers_maximum": 0,
+          "p50_ms": 3.079728,
+          "p95_ms": 6.310608,
+          "p99_ms": 10.809656,
+          "scheduled_cores": 0,
+          "ticks": 45,
+          "ticks_per_second": 287.2315448610131,
+          "visited_cells": 0
+        },
+        "rest_nonwrap": {
+          "maximum_ms": 3.003977,
+          "native_seconds": 0.265659711,
+          "observed_workers_maximum": 0,
+          "p50_ms": 0.019958,
+          "p95_ms": 0.025591,
+          "p99_ms": 0.083529,
+          "scheduled_cores": 0,
+          "ticks": 11477,
+          "ticks_per_second": 43201.88393188458,
+          "visited_cells": 0
+        }
+      }
+    }
+  ],
+  "schema": "cybersand.material-closure-003.independent-extended-review.v1",
+  "scope": "Shared Intel Xeon 8573C/GCC14, one-worker supplementary 3600-native-second ABBA; not a pristine-host, AMD or original-budget admission",
+  "status": "passed"
+}

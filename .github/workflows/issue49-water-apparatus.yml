@@ -26,6 +26,9 @@ on:
       - 'tools/physics/water_issue49.py'
       - 'tools/physics/test_water_issue49.py'
   workflow_dispatch:
+  # The owner-authorized principal request can execute this unchanged apparatus
+  # while the PR remains Draft. Reuse keeps the original job and all deadlines.
+  workflow_call:
 
 permissions:
   contents: read

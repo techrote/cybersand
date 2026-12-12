@@ -4,11 +4,21 @@ status: Current
 document-kind: guide
 scope: Merged MAT-AUTH-001 353-A shadow tooling and source guards; legacy production authority persists, with consumer migration and production liveness corrections separately gated
 canonical-for: [material-catalogue-shadow-compiler, material-catalogue-compatibility-guards, material-catalogue-authoring-workflow]
-last-reviewed: 2026-11-11
+last-reviewed: 2026-11-30
 related-documents: [../architecture/material-authoring-catalogue-plan.md, ../systems/materials-and-rule-kernels.md, ../systems/intermaterial-interactions.md, ../architecture/liquid-solver-family-policy.md, documentation-maintenance.md]
 ---
 
 # Material catalogue shadow compiler and compatibility guards
+
+**30 November Draft/HOLD successor — [Material Renaissance](../systems/material-renaissance.md):**
+the explicit authoring catalogue is now schema 2 with 161 allocated slots. IDs
+0–131, invalid10, all 56 pair rows and 19 specialized records are preserved;
+29 IDs are appended through160. The isolated synthetic powder is161.
+The [successor transition](../audits/2026-11-30-material-renaissance-source-transition.md)
+adds three protected source owners and 34 exact input pins while preserving
+the immutable baseline and historical lock. No source-and-lock edit can grant
+its own authority. Historical candidate statements below retain their dated
+scope. Production descriptors remain compiled; shadow outputs remain metadata.
 
 **Separate native capability candidate — [Draft #563](https://github.com/techrote/cybersand/pull/563):**
 the [bounded native cutover](../audits/2026-11-11-material-native-capability-cutover.md)
@@ -67,10 +77,11 @@ defaults or runtime loader. Identity-bearing arrays normalize using declared
 IDs, keys and legacy slots rather than authoring order. It emits inspection
 metadata and C++/GDScript shadows under `materials/catalogue/generated/`.
 No native target or Godot production script consumes that directory.
-Production material physics and the existing generated liquid-policy artifacts
-remain unchanged.
+This shadow directory remains unconsumed. Renaissance separately extends
+compiled native physics and regenerates the existing liquid-policy identity
+artifacts under its explicit protected-source successor admission.
 
-The records cover all 132 descriptor slots and all 15 descriptor fields,
+The current successor records cover all 161 descriptor slots and all 15 descriptor fields,
 explicit hard/granular capabilities, visual-state projections, the 56 ordered
 compact pairs, 19 specialized provenance records, seven families and 33
 memberships. Numeric enum encodings have fixed schema domains. Invalid10 and
@@ -149,6 +160,14 @@ updates the record.
 `--root <candidate>` validates a candidate tree against the entries and `HEAD`
 of the tool's own checkout, so a candidate still at baseline bytes for a moved
 path fails once that path has an entry.
+
+Schema-5's separate botanical-optimization chain also has the palette-only
+`CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003` mission. Its
+[exact source record](../audits/cumulative-foundation-definitive-admission-003/palette-source-admission.md)
+connects the previously admitted P4 palette to the retained corrective
+implementation without widening older mission scopes or changing the lock.
+This admits source bytes only. Registration changes lie outside the eight-path
+runtime publication frontier and require fresh application/provenance evidence.
 
 For #354, the [Phase A correction memo](../audits/2026-11-04-mat354-correction-admission.md)
 identifies protected `native/src/world.cpp` as the prospective deadline edit.

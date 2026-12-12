@@ -4,12 +4,21 @@ extends RefCounted
 # or automated parameter change. Loading one is an explicit scene replacement;
 # live material Apply is a different operation and never calls this module.
 const Setup = preload("res://scripts/workbench_setup.gd")
-const SCENES := [
+const Renaissance = preload("res://scripts/workbench_material_renaissance_scenes.gd")
+const Laboratory = preload("res://scripts/workbench_material_laboratory_scenes.gd")
+const Megaflora = preload("res://scripts/megaflora_starts.gd")
+const BotanicalRenaissance = preload("res://scripts/megaflora002_starts.gd")
+const BASE_SCENES := [
 	{"id":"density-sorter","label":"Density sorter · 512²","help":"Sand on the left and lighter Dust on the right fall into independent Oil basins through sloped hoppers. Compare Sand 500 below Oil's declared 800 with 1600 and 2400 above it; both heavy settings share the same exchange eligibility. Dust stays an unchanged control. Powder–powder swaps remain forbidden. Repaint a dose to compare within the continuing scene."},
 	{"id":"viscosity-channel","label":"Brine flow channels · 512²","help":"Three finite Brine reservoirs feed covered horizontal throats before dropping into stepped channels. Compare lateral advance: viscosity changes sideways yield, while gravity stays unchanged. Select Brine 24 and compare 0, 96 and 240 when its generic consumer is active. High values can enter existing activity rest; changing the configuration wakes the affected cells. An inertial Brine assignment has no live viscosity control. Applied solver settings are preserved."},
 	{"id":"reaction-contact","label":"Salt contact gallery · 512²","help":"Salt doses fall into Water through contact trays; a separate Salt and Ice pocket exposes another authored pair. Select Salt 23 and inspect each pair's roles and products. Active Salt can initiate its admitted Water contact even when Wave Water cannot. Compare an admitted threshold of 0 with 255. Zero remains 1/256; reactions already consumed are not undone by Revert."},
 	{"id":"industrial-loop","label":"Industrial settling works · 1024×512","help":"A finite industrial apparatus combines Sand/Oil classification, a Brine raceway and Salt/Water processing among Metal supports, glass windows and a timber service deck. Paint fresh material, remove a gate, and refine one current-scene profile while the ordinary Workbench keeps running."},
+	{"id":"material-industrial-bench","label":"Afterhours foundry · 1024×512","help":"Compare rising Fuel Gas and sinking finite Vapour; slow Resin cure and a cured contact seed; Aerogel sorption and charged grains. Below, isolated Molten Glass cools beside a hot pool. Paint Fire into a fuel vessel to ignite it. Steam, Rust, Sludge and timber retain existing finishes. All contents are ordinary editable material."},
+	{"id":"material-programmable-garden","label":"Pulse garden · 1024×512","help":"Feed-backed NanoSeeds branch until their budgets are spent. MorphGel needs local anchors; RepairGel needs opposing anchors and Feed. The last repair slit has no Feed. PulseCells drive one-cell Synaptech wires and loops; Inhibitors block neighbours. Erase the loop gate after a pulse starts to explore circulation. GreyGoo spends finite potential on organic feedstock."},
+	{"id":"material-living-terrarium","label":"Lumen conservatory · 1024×512","help":"Six finite growth forms occupy a vine canopy, flower trellis, wet kelp margin, coral ledge, creeping shoreline and fungal compost. Nibblebytes graze; Bloomboings transport pollen; Lanternsnails recycle waste into Feed; Coilvipers hunt grazers. Life never replenishes. Growth preserves Water. Zoom into the sparse living pixels and add a small fresh dose to extend the experiment."},
+	{"id":"material-mixed-playground","label":"Spillway wilds · 1024×512","help":"An editable research ruin joins wet kelp, a finite nano-scaffold, pulsing service deck, climbing flowers and a decomposer floor. Erase the Oil tank's small Rubber gate above the Aerogel. Paint Fire into the separate Fuel Gas flask. Repair, feed, obstruct and repaint with the ordinary PAINT palette. No hidden emitters or automatic replenishment."},
 ]
+static var SCENES: Array = BASE_SCENES + Laboratory.descriptions() + Megaflora.descriptions() + BotanicalRenaissance.descriptions()
 
 static func description(id: String) -> Dictionary:
 	for scene: Dictionary in SCENES:
@@ -24,6 +33,10 @@ static func build(id: String, policy: PackedInt32Array) -> Dictionary:
 
 static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	if description(id).is_empty(): return {}
+	if id in Renaissance.IDS: return Renaissance.create(id,policy)
+	if Laboratory.has_scene(id): return Laboratory.create(id,policy)
+	if Megaflora.has_scene(id): return Megaflora.create(id,policy)
+	if BotanicalRenaissance.has_scene(id): return BotanicalRenaissance.create(id,policy)
 	var size := Vector2i(1024,512) if id == "industrial-loop" else Vector2i(512,512)
 	var data := Setup.fresh(policy,size)
 	data.material = Setup.SAND

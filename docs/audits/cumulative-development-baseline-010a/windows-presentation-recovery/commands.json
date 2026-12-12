@@ -1,0 +1,36 @@
+[
+  {
+    "case": "test_palette_material_domain",
+    "command": [
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/palette-2524-stage/godot",
+      "--script",
+      "res://tests/test_palette_material_domain.gd"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "elapsed_seconds": 4.898794225000529,
+    "log_sha256": "992330e9661b73d9738c1e786b6634d635a7f181e82e4d730dee028b55dc3a5e"
+  },
+  {
+    "case": "test_palette_shader_compile_bounds",
+    "command": [
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/palette-2524-stage/godot",
+      "--script",
+      "res://tests/test_palette_shader_compile_bounds.gd"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "elapsed_seconds": 1.0702324510002654,
+    "log_sha256": "3254bdcd07d530d96f09228057f9736d54ac2654615aa23a975ad8ebeed45255"
+  }
+]

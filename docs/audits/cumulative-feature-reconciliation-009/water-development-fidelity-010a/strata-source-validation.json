@@ -1,0 +1,30 @@
+{
+  "actual_local_source_review": {
+    "commit": "6d67aa2d95880ebe365af4e5764e253b4794e648",
+    "input_counts": {
+      "candidate": 299,
+      "definition": 52,
+      "reference": 116
+    },
+    "review": {
+      "actual_sha256": "cf2d575d28f82aa5567c70c8628d7283de052d753508f02c53c4192067c68f15",
+      "before_sha256": "3a59a1f1b6d83582d034fdc4c762966a49b0451ea77517903d36e224cc0c7b6d",
+      "path": "godot/scripts/main.gd",
+      "reviewed_successor_sha256": "cf2d575d28f82aa5567c70c8628d7283de052d753508f02c53c4192067c68f15",
+      "scope": "Identity-checked STRATA borrowed-palette handoff; exact two helpers and one owner exclusion. All Water launch/profile/voyages methods and all other Main bytes remain unchanged.",
+      "selected": "strata-palette-owner-handoff-v1"
+    },
+    "scope": "Exact source only; fresh Windows comparison remains required.",
+    "source_proof_sha256": "312c49ed30fba33bb2279695da9bb7a6e0f23f971d54083cb3ce39a45c642ef8",
+    "tree": "804f90f45012cfb5eea1e830b2c054f660e23e02"
+  },
+  "controls": {
+    "bytes": 3084,
+    "sha256": "c751a1ca23f5deb3a1c4cb0eb462a8091250b5740138630d1b2ff8070180e1e7",
+    "utf8": "test_actual_eight_process_comparison_revalidates_without_relabelling_strict_failure (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_actual_eight_process_comparison_revalidates_without_relabelling_strict_failure) ... ok\ntest_all_eight_processes_are_required_and_natural (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_all_eight_processes_are_required_and_natural) ... ok\ntest_all_three_added_readbacks_require_exact_values_and_boolean_types (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_all_three_added_readbacks_require_exact_values_and_boolean_types) ... ok\ntest_every_policy_word_assignment_and_parameter_block_remains_significant (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_every_policy_word_assignment_and_parameter_block_remains_significant) ... ok\ntest_exact_original_trajectory_cannot_be_mutually_rewritten (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_exact_original_trajectory_cannot_be_mutually_rewritten) ... ok\ntest_final_consumer_recomputes_the_record_instead_of_trusting_pass (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_final_consumer_recomputes_the_record_instead_of_trusting_pass) ... ok\ntest_fixture_engine_probe_and_before_after_runtime_identity_cannot_drift (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_fixture_engine_probe_and_before_after_runtime_identity_cannot_drift) ... ok\ntest_launch_arguments_and_original_apply_control_cannot_be_replaced (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_launch_arguments_and_original_apply_control_cannot_be_replaced) ... ok\ntest_mutually_changed_missing_or_unknown_configuration_refuses (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_mutually_changed_missing_or_unknown_configuration_refuses) ... ok\ntest_only_the_exact_strata_ownership_successor_is_source_reviewed (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_only_the_exact_strata_ownership_successor_is_source_reviewed) ... ok\ntest_original_and_frozen_runtime_source_inputs_cannot_be_relabeled (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_original_and_frozen_runtime_source_inputs_cannot_be_relabeled) ... ok\ntest_terminal_log_and_independent_receipt_custody_refuse_drift (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_terminal_log_and_independent_receipt_custody_refuse_drift) ... ok\ntest_unknown_missing_duplicate_json_and_raw_population_refuse (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_unknown_missing_duplicate_json_and_raw_population_refuse) ... ok\ntest_unpaired_current_pressure_default_is_fully_preserved (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_unpaired_current_pressure_default_is_fully_preserved) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 31.271s\n\nOK\n"
+  },
+  "native_changed": false,
+  "original_q3_main_pin_retained": true,
+  "preserved_raw_comparison_sha256": "82b27c7d8c5d0c4da38f066373076930e3a9857ea5c4f4b59ce486ca40032309",
+  "schema": "cybersand-010a-strata-water-source-successor-validation-v1"
+}

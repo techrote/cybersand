@@ -6,16 +6,61 @@ status: Current
 scope: Native publication outcomes, Godot render consumption and current gameplay commands; resource lifetime and wire layouts are linked
 keywords: [RenderBridge, GameplayBridge, RG8, immutable snapshot, full texture upload, backpressure, emission queue]
 related-documents: [data-ownership-and-lifetimes.md, rigid-body-and-cellular-coupling.md, ../reference/interfaces-and-message-contracts.md, ../systems/material-appearance-and-rendering.md]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-08
 ---
 
 # Rendering and gameplay bridges
+
+The bounded [material-domain construction candidate](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
+keeps the existing full immutable upload and both history slots. Its value-only
+native scanner retains no World, image or pointer. Main's certificate alone
+owns texture creation/update, revokes old shader admission before an upload,
+and classifies the exact private payload. Live scene resources remain on the
+main thread. Foreign publishers, custom resources and unsupported draw-callback
+ownership fall back to the ordinary shader; no worker calls Godot APIs.
+Its default measured policy selects only masks31 and7: all five optional finish
+families absent, or building/exotic/living absent with laboratory/megaflora
+retained. Both histories participate in the exact domain. Any other resulting
+mask restores the full program before drawing. The internal startup-only
+comparison policy remains mask31-only.
+Explicit0 disables it and explicit1 requests all proved masks for investigation.
+The explicit 010A evaluator value `baseline010` separately admits only31/30/7;
+its building30 arm does not change the empty-environment default. The separate
+`baseline010-conservative` value admits those same complete domains and selects
+program30 for exact31/30, preserving program7 for exact7. Selected absent bits
+must remain a subset of exact absent bits; both are reported independently.
+An eligible31↔30 publication can therefore retain the same existing program,
+while every foreign-resource and reentrant refusal remains. Package
+configuration exposes `palette-measured`, `palette-full` and
+`palette-baseline010` reversals. The separate `baseline010-compact` value uses
+the same exact-domain projection but selects source-sealed `compact-v1` only
+for program30. It shares mutually exclusive cell-search and burn calculations
+without altering the canonical shader, live LUT semantics or original effect
+order. Actual construction and generated-program identity are reported and
+checked independently of the family mask. `palette-conservative` restores the
+previous constructor. All previous policies and program7 remain unchanged.
+Unknown values, constructors and unselected masks retain the complete program. The exact
+[development choice and qualification scope](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/README.md)
+preserve the original controls and actual failed attempts.
+This source policy retains Experimental / Draft / HOLD and grants no admission.
+
+The separate default-off regional cache may derive a shorter vertical prefix
+from byte-identical current and previous private captures. Complete Empty/Wall
+classification, both eight-cell neighbour margins and the existing storage cap
+remain required. Publication invalidates the retained proof and any pending
+fill synchronously; unchanged revisions reuse the private bounded proof.
+Outside the admitted prefix the original shader remains authoritative.
 
 The opt-in [Strata Workbench adapter](../systems/strata-workbench.md) borrows the
 ordinary play drawable/textures and camera while admitting copied decorative
 publications into three private static surfaces. It adds no play publication,
 ACK, scheduling or physical ownership path. The default renderer remains this
 page's existing path; source-bound integration qualification is separate.
+Before the adapter prepares its private palette, its actual Workbench controller
+requests Main's synchronous canonical-resource handoff. Pending and retained
+compositions reserve that borrowed source even in flat inspection; cancellation
+or retirement releases the reservation. The original strict mount still rejects
+changed source, drawable or material identity.
 
 ## Can rendering read native cells directly?
 
@@ -34,6 +79,17 @@ Lease and acknowledgement lifetimes are canonical in
 [interfaces](../reference/interfaces-and-message-contracts.md).
 
 ## What does native publication return under pressure?
+
+A completed ordinary paused Workbench Step with a changed material revision
+captures that revision in the same immutable completion, without waiting for
+the next ordinary render-publication interval. A worker-owned per-turn fact is
+consumed once; a retained Step serial cannot accelerate later live or status
+publications. Unchanged Steps do not force an image upload. Native health,
+revision comparison, the existing diagnostic ACK gate and ownership remain
+unchanged. The [Step material proof](../../tools/admission_003/completion_002/qualification/WORKBENCH-STEP-MATERIAL.md)
+retains the actual old ACK4/render3/upload3 failure and repaired4/4/4 control,
+alongside the unchanged original Wave assertions. Normal cadence and scientific
+work are unaffected; fresh Windows and full-source qualification remain required.
 
 **Current:** the single producer serializes publication with World mutation.
 It copies dirty rectangles in deterministic chunk-coordinate order into

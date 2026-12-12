@@ -1,0 +1,41 @@
+{
+  "archive": "cybersand-010a-q3-generated-control-logs.zip",
+  "archive_bytes": 31536,
+  "archive_sha256": "22b378dd278837d30ca03d5ff5b648c920a08e6e748b724ca582dc5221e14d91",
+  "backing_file_id": "file_00000000be9081f4a3cb463644230cd9",
+  "library_file_id": "libfile_77fadf4b97508191abb3f0b5b3b0208a",
+  "library_version": 0,
+  "members": [
+    {
+      "bytes": 605,
+      "git_blob": "081849f4867e19801f658eb999ab9e644f29aa79",
+      "path": "docs/audits/cumulative-development-baseline-010a/reader-boundary/hosted-q-boat-reducer.log",
+      "sha256": "7d7d506fee57039d26a390e37b22446a0c58a35e651154c951679ef758d0e344"
+    },
+    {
+      "bytes": 822,
+      "git_blob": "86825e84ca3aef862b0715cb1f509614ee881642",
+      "path": "docs/audits/cumulative-development-baseline-010a/reader-boundary/hosted-q-original-import-failure.log",
+      "sha256": "cfd67d223ac3e064abcf99d0329efb311380a39b7ae21e25ce02f3e819c20385"
+    },
+    {
+      "bytes": 2103,
+      "git_blob": "bab9f3658978961bbbc62c4e4d69e72c942a442b",
+      "path": "docs/audits/cumulative-development-baseline-010a/reader-boundary/local-original-v1-v2.log",
+      "sha256": "5aa8f24c5a7f999635beca964870c2075e9aa3c62ce38570d163a9ef50659a36"
+    },
+    {
+      "bytes": 834,
+      "git_blob": "77a5392100756632dd1cb2109604e6653db8ea58",
+      "path": "docs/audits/cumulative-development-baseline-010a/reader-boundary/original-import-failure.log",
+      "sha256": "2e97680ec88ad27bd34966b7f7b2d91dc8326378e784613093af04fa5c116177"
+    }
+  ],
+  "original_base": "0622eada8ac16ab5d67857ccc27a6a5e482a74b0",
+  "raw_log_archive_population": 25,
+  "readback_verified": true,
+  "schema": "cybersand.archived-generated-logs.v1",
+  "scope": "Exact generated raw log bytes moved out of the source checkout after durable archive and independent complete member-hash verification. Original result JSON and test predicates are unchanged. The files remain available at their original immutable Git source commit as well.",
+  "source_commit": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+  "source_tree": "8968d9dc027db2986dc9f19c0989bffea101bfb8"
+}

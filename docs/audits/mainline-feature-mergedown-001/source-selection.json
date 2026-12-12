@@ -1,0 +1,353 @@
+{
+  "main": {
+    "commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc"
+  },
+  "provisional_foundation": {
+    "commit": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+    "tree": "ed8032d130a7c902a024cc8951481b1a58e8a364",
+    "changed_file_count_against_main": 7779
+  },
+  "donors": {
+    "914": {
+      "commit": "764aae74282f1cf4dc6bdd7d322f5b816b36950d",
+      "tree": "b7af743f5f5268b3e627da1d71881490faee78c2",
+      "main_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "foundation_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "changed_files": [
+        "docs/README.md",
+        "docs/operations/map-authoring-design-and-materials.md",
+        "docs/operations/map-authoring-native-layers-and-programmes.md",
+        "docs/operations/map-authoring-validation-and-acceptance.md",
+        "docs/operations/map-authoring-walkthrough.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/retrieval-questions-map-authoring.json"
+      ],
+      "foundation_intersection": [
+        "docs/README.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md"
+      ]
+    },
+    "915": {
+      "commit": "e544fad25ef17589906bda378befecaa489bb701",
+      "tree": "75e26b5e5b1c552c1f3b5b644509bf2deb3a52df",
+      "main_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "foundation_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "changed_files": [
+        ".github/workflows/documentation.yml",
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/retrieval-questions-backlog-register.json",
+        "docs/reference/status-and-roadmap.md",
+        "docs/tools/backlog-register.md",
+        "tools/portfolio/backlog_register.py",
+        "tools/portfolio/test_backlog_register.py"
+      ],
+      "foundation_intersection": [
+        ".github/workflows/documentation.yml",
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/status-and-roadmap.md"
+      ]
+    },
+    "946": {
+      "commit": "3af38ea9635445c4e415fef8acd688859fd26649",
+      "tree": "99d78829d6c91adba35be065eab51c9be93482dc",
+      "main_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "foundation_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "changed_files": [
+        ".github/workflows/strata-native-districts-004.yml",
+        ".github/workflows/strata-worldgen-004.yml",
+        ".github/workflows/strata-worldgen-portable-004.yml",
+        "docs/README.md",
+        "docs/operations/strata-worldgen-renaissance-004.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/retrieval-questions.json",
+        "docs/reference/status-and-roadmap.md",
+        "docs/systems/strata-environments.md",
+        "godot/scripts/depth/strata_native_districts.gd",
+        "godot/scripts/depth/strata_worldgen_scenes.gd",
+        "godot/scripts/depth/workbench_strata_controller.gd",
+        "godot/scripts/depth/workbench_strata_district_panel.gd",
+        "godot/scripts/depth/workbench_strata_panel.gd",
+        "godot/tests/test_strata_native_districts.gd",
+        "godot/tests/test_strata_worldgen.gd",
+        "godot/tools/launch_strata4.gd",
+        "godot/tools/qualify_workbench_strata4.gd",
+        "tools/ci/qualify_strata_worldgen.py",
+        "tools/package_strata_worldgen.py"
+      ],
+      "foundation_intersection": [
+        "docs/README.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/retrieval-questions.json",
+        "docs/reference/status-and-roadmap.md"
+      ]
+    },
+    "947": {
+      "commit": "54f5c6262127045820db8b59e403685b62487d77",
+      "tree": "e96584a529b63f262817a3e4c5c767041352e7e1",
+      "main_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "foundation_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "changed_files": [
+        ".github/workflows/water-dynamics-006-application.yml",
+        ".github/workflows/water-dynamics-006-native.yml",
+        ".github/workflows/water-dynamics-006-sustained.yml",
+        "docs/audits/water-dynamics-006/README.md",
+        "docs/audits/water-dynamics-006/campaign-47511385100.md",
+        "docs/operations/water-dynamics-evaluation.md",
+        "docs/operations/workbench-water-lab.md",
+        "godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "godot/scripts/workbench_water_comparison_scenes.gd",
+        "godot/scripts/workbench_water_renaissance_scenes.gd",
+        "godot/scripts/workbench_water_spray_panel.gd",
+        "godot/tests/test_water_dynamics_gallery.gd",
+        "godot/tests/test_water_dynamics_graphical.gd",
+        "godot/tests/test_water_dynamics_profiles.gd",
+        "native/bench/data/water_dynamics/canal-006-canvas.txt",
+        "native/bench/data/water_dynamics/cavern-006-canvas.txt",
+        "native/bench/data/water_dynamics/coast-006-canvas.txt",
+        "native/bench/data/water_dynamics/floodplain-006-canvas.txt",
+        "native/bench/data/water_dynamics/gorge-006-canvas.txt",
+        "native/bench/data/water_dynamics/lip-006-canvas.txt",
+        "native/bench/data/water_dynamics/mountain-006-canvas.txt",
+        "native/bench/data/water_dynamics/oil-006-canvas.txt",
+        "native/bench/data/water_dynamics/reservoir-006-canvas.txt",
+        "native/bench/data/water_dynamics/river-006-canvas.txt",
+        "native/bench/data/water_dynamics/spillway-006-canvas.txt",
+        "native/bench/pf_renaissance_bench.cpp",
+        "tools/water_dynamics/adapt_package.py",
+        "tools/water_dynamics/prepare_dependencies.sh",
+        "tools/water_dynamics/reduce_original.py",
+        "tools/water_dynamics/run_application.py",
+        "tools/water_dynamics/run_comparison.py",
+        "tools/water_dynamics/validate_gallery.py"
+      ],
+      "foundation_intersection": [
+        "godot/native_extension/cyber_prepared_liquid_world.hpp"
+      ]
+    },
+    "949": {
+      "commit": "7fe1c1c20c7dab08f81397cd5e6d6b8ba43091f9",
+      "tree": "6512d96a1c4a3531d3970180354e9a2814b3b0f7",
+      "main_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "foundation_merge_base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "changed_files": [
+        ".github/workflows/native-creative-authoring-003.yml",
+        ".github/workflows/native-creative-script-check.yml",
+        "docs/audits/native-authoring-hotpath-004/README.md",
+        "docs/audits/native-creative-authoring-003/OWNER-WINDOWS.md",
+        "docs/audits/native-creative-authoring-003/README.md",
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/scripts/simulation_worker.gd",
+        "godot/scripts/workbench_paint_editor_controller.gd",
+        "godot/scripts/workbench_paint_editor_executor.gd",
+        "godot/scripts/workbench_paint_editor_overlay.gd",
+        "godot/scripts/workbench_paint_editor_shapes.gd",
+        "godot/scripts/workbench_paint_procedural.gd",
+        "godot/tests/bench_native_authoring_hotpath_004.gd",
+        "godot/tests/bench_native_creative_authoring.gd",
+        "godot/tests/creative_framebuffer_coordinates.gd",
+        "godot/tests/run_native_creative_owner.gd",
+        "godot/tests/test_creative_procedural_gallery.gd",
+        "godot/tests/test_paint_editor_native.gd",
+        "godot/tests/test_paint_editor_shapes.gd",
+        "native/bench/authoring_row.cpp",
+        "native/include/cybersand/world.hpp",
+        "native/src/world.cpp",
+        "tools/ci/check_native_creative_scripts.sh",
+        "tools/ci/summarize_native_authoring_hotpath_004.py",
+        "tools/ci/summarize_native_creative_authoring.py",
+        "tools/package_native_creative_authoring.py",
+        "tools/windows/Run-Creative-Evaluator.ps1"
+      ],
+      "foundation_intersection": [
+        "godot/native_extension/cyber_native_cell_world.cpp",
+        "godot/native_extension/cyber_native_cell_world.hpp",
+        "godot/scripts/simulation_worker.gd",
+        "godot/scripts/workbench_paint_editor_controller.gd",
+        "godot/scripts/workbench_paint_editor_shapes.gd",
+        "godot/tests/test_paint_editor_native.gd",
+        "godot/tests/test_paint_editor_shapes.gd",
+        "native/include/cybersand/world.hpp",
+        "native/src/world.cpp"
+      ]
+    }
+  },
+  "intersections": {
+    "949-946": [],
+    "949-947": [],
+    "949-914": [],
+    "949-915": [],
+    "946-947": [],
+    "946-914": [
+      "docs/README.md",
+      "docs/reference/retrieval-corpus.json",
+      "docs/reference/retrieval-index.md"
+    ],
+    "946-915": [
+      "docs/README.md",
+      "docs/reference/retrieval-corpus.json",
+      "docs/reference/retrieval-index.md",
+      "docs/reference/status-and-roadmap.md"
+    ],
+    "947-914": [],
+    "947-915": [],
+    "914-915": [
+      "docs/README.md",
+      "docs/reference/retrieval-corpus.json",
+      "docs/reference/retrieval-index.md"
+    ]
+  },
+  "schema": "cybersand-mainline-feature-source-selection-v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "integration_branch": "integration/mainline-feature-mergedown-001",
+  "integration_pr": 970,
+  "foundation_admission": {
+    "status": "awaiting-corrected-foundation-on-main",
+    "principal_pr": 966,
+    "accepted_commit": null,
+    "accepted_tree": null,
+    "observed_main_commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "final_qualification_allowed": false
+  },
+  "excluded": [
+    {
+      "commit": "9f42706e0dab7921290af0010604144bda4e8294",
+      "reason": "Newer PF bulk sample-pruning experiment is not the selected qualified Water product."
+    },
+    {
+      "pull_request": 953,
+      "reason": "Native hierarchy research remains independent."
+    }
+  ],
+  "donor_runs": [
+    {
+      "id": 47550392354,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47550392354",
+      "head_sha": "7fe1c1c20c7dab08f81397cd5e6d6b8ba43091f9",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "attempt": 1,
+      "path": ".github/workflows/native-creative-authoring-003.yml",
+      "updated_at": "2026-12-05T18:25:24Z"
+    },
+    {
+      "id": 47543238255,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47543238255",
+      "head_sha": "3af38ea9635445c4e415fef8acd688859fd26649",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "attempt": 1,
+      "path": ".github/workflows/strata-worldgen-004.yml",
+      "updated_at": "2026-12-05T17:27:29Z"
+    },
+    {
+      "id": 47543238220,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47543238220",
+      "head_sha": "3af38ea9635445c4e415fef8acd688859fd26649",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "attempt": 1,
+      "path": ".github/workflows/strata-native-districts-004.yml",
+      "updated_at": "2026-12-05T17:06:04Z"
+    },
+    {
+      "id": 47543238216,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47543238216",
+      "head_sha": "3af38ea9635445c4e415fef8acd688859fd26649",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "attempt": 1,
+      "path": ".github/workflows/strata-worldgen-portable-004.yml",
+      "updated_at": "2026-12-05T16:43:21Z"
+    },
+    {
+      "id": 47527202396,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47527202396",
+      "head_sha": "54f5c6262127045820db8b59e403685b62487d77",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "attempt": 1,
+      "path": ".github/workflows/water-dynamics-006-native.yml",
+      "updated_at": "2026-12-05T13:56:05Z"
+    },
+    {
+      "id": 47527202357,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47527202357",
+      "head_sha": "54f5c6262127045820db8b59e403685b62487d77",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "attempt": 1,
+      "path": ".github/workflows/water-dynamics-006-sustained.yml",
+      "updated_at": "2026-12-05T14:48:24Z"
+    },
+    {
+      "id": 47527202385,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47527202385",
+      "head_sha": "54f5c6262127045820db8b59e403685b62487d77",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "attempt": 1,
+      "path": ".github/workflows/water-dynamics-006-application.yml",
+      "updated_at": "2026-12-05T14:01:12Z"
+    },
+    {
+      "id": 47509193394,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47509193394",
+      "head_sha": "764aae74282f1cf4dc6bdd7d322f5b816b36950d",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "attempt": 1,
+      "path": ".github/workflows/documentation.yml",
+      "updated_at": "2026-12-05T10:36:28Z"
+    },
+    {
+      "id": 47509297349,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47509297349",
+      "head_sha": "e544fad25ef17589906bda378befecaa489bb701",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "attempt": 1,
+      "path": ".github/workflows/documentation.yml",
+      "updated_at": "2026-12-05T10:34:58Z"
+    }
+  ],
+  "evidence_limits": [
+    "Donor passes establish selection only, not cumulative-source qualification.",
+    "#914 run 47509193394 succeeded overall but skipped materialized-runtime provenance.",
+    "Strata portable smoke independently sampled two scenes; it did not establish owner 1920x1080 usability.",
+    "Selected Water river decreases are now exactly attributed to Plant growth for the bounded eleven-profile, workers1/4,120-tick population; see water-material-causes.json. Other mixed-material populations remain separate gates.",
+    "Local native build uses GCC 14.2 and is development evidence; final pinned Linux/Windows gates require accepted corrected foundation.",
+    "Frozen foundation and its dependency selections are inherited by explicit owner instruction; no additional unrelated feature branch is imported."
+  ],
+  "publication": {
+    "initial_integration_commit": "55727c4148b01baf674bfc55f0286c5a4d906c5c",
+    "initial_integration_tree": "8acc94f3526c0fc960657136960f9fe51fe6cc29",
+    "source_reconciliation_commits": [
+      "e4972b0d83ed4fbbf6ff8d6031074dbeaabfec6c",
+      "b3f3c06ec2365c5aeaf096e399ff72d5adb9bc48",
+      "919684ab98195c4bf6de4027993b96b197a061b2",
+      "f9c7f2eab9aa10b58e05e7e548f1e23dff3155b5",
+      "55727c4148b01baf674bfc55f0286c5a4d906c5c"
+    ]
+  }
+}

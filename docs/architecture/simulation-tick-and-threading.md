@@ -6,10 +6,21 @@ status: Current
 scope: Desktop, Web and native stage ordering, fixed quanta, failure behavior and permitted thread access
 keywords: [fixed tick, desktop worker, Web synchronous, Rapier order, character order, tick failure, backlog]
 related-documents: [data-ownership-and-lifetimes.md, determinism-and-boundary-transfers.md, rigid-body-and-cellular-coupling.md, ../operations/web-threading.md]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-12-11
 ---
 
 # Simulation tick and threading
+
+The optional [zero-source vapour proof](../systems/material-appearance-and-rendering.md)
+is main-thread presentation work over an accepted copied image and its immutable
+upload. It schedules no native or Rapier work, changes no simulation deadline,
+backlog, Step credit or publication acknowledgement, and introduces no worker
+access to Godot resources. It may omit only an exactly zero history pass under
+the rendering contract; all unknown cases retain the ordinary presentation path.
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+The [material configuration boundary](../operations/parallel-portfolio-convergence-001.md#controls-and-native-ownership) is a value-only, generation-fenced mailbox on the existing exclusive native owner, serviced between turns including paused turns. Main reads copies. Authoring/replacement/lease custody fences admission; bounded terminal receipts survive until acknowledged. Existing snapshot retirement and failure rules remain.
+
 
 ## PLAY native worker observation and reference measurements
 
@@ -114,6 +125,43 @@ serial checks prevent duplicate application. See
 [main `_physics_process`](../../godot/scripts/main.gd) and
 [Rapier `step`](../../godot/scripts/rapier_physics_bridge.gd).
 
+**Current source, qualification pending (2026-12-07):** a paused pending native
+Step without a physical actor session may adopt an already completed immutable
+publication in Main's existing physics callback, before later process-frame
+waiters inspect it. Copied generation, starting tick and exact request serial
+must agree with both publication and worker state. The early and ordinary
+`_process` paths share the complete snapshot consumer and failure reconciliation;
+duplicate, stale and reentrant consumption is refused. This adds no native or
+Rapier step, physical credit, rendered-frame acknowledgement or growth-clock
+change. The [bounded implementation record](../audits/2026-12-07-paused-native-step-early-adoption.md)
+separates component proof from the still-required original Mature and graphical
+admission populations.
+
+The bounded paused native Step path may also submit copied intent immediately
+from the existing Workbench action. It uses the same single lab slot and requires
+a published pause acknowledgement, exact generation/tick/new request serial,
+cell-only owner proof and idle edit/control/lease fences. A deferred attempt
+changes no slot or revision and retains ordinary physics dispatch. The exclusive
+worker validates before controls and claims again before its existing native
+tick; no mutex is held across native execution. Before-claim supersession cancels
+that intent, while later controls remain next-turn work. The reservation survives
+execution until healthy immutable publication; cancellation grants no completion
+and never retries automatically. Stop retires any residual reservation after
+join. The [intent admission record](../audits/2026-12-07-paused-native-step-intent-admission.md)
+separates controlled and actual-native component checks from still-required
+joined-source Mature, graphical, portable and hosted qualification.
+
+A healthy private Step completion may retain one copied readiness ticket for the
+next admission without an intervening idle publication. The ticking snapshot
+keeps `paused=false`; the existing pause ACK still advances only on a non-ticking
+paused turn. The ticket binds that exact publication, generation, completed
+tick/serial and current pause/control/edit/settings epochs. Acceptance consumes
+it and owner claim checks those epochs again. Failure, replacement, supersession
+or a changed pause fence cannot reuse it. Ordinary paused proof and legacy
+fallback remain. The [completion-readiness record](../audits/2026-12-07-paused-step-completion-readiness-proposal.md)
+separates synthetic protocol checks and a controlled actual-native chain from
+natural Mature throughput and final admission.
+
 **Opt-in prototype, default off (2026-11-06):** with `set_lockstep_coupling(true)` the
 ordinary coupling path ticks only after a body publication newer than its
 previous tick's. It does not wait on the wall-clock deadline. Holds poll every
@@ -130,6 +178,40 @@ fence inactive (`lockstep_fence_active` false: labs, MicroScenarios, prepared
 liquid), main does not hold and counts an unfenced step. The default launch
 keeps the asynchronous pacing above. See
 [coupled desktop determinism](determinism-and-boundary-transfers.md#coupled-desktop-determinism--2026-11-06).
+
+**007 experimental Water successor:** the existing
+`lab_context.workbench_pause_ack_serial` is published for Water as well as
+Workbench snapshots. Frame Pause requests already use that monotonic counter
+across owner modes. Its existing owner writers remain unchanged, including the
+generic requirement for a paused turn with no native tick; no Step ticket or
+ticking snapshot is reclassified. `SharedWorkbench.toggle_pause()` submits
+frame state synchronously before a caller can read the new request serial.
+The [source review and actual application scope](../operations/performance-purge-007.md#workbench-to-water-feel-successor)
+preserve the earlier missing-field failures and exact predicates.
+
+### Short worker poll waits
+
+The desktop owner's sample-idle, sample-aware pacing and optional lockstep holds
+use `CyberNativeCellWorld.precise_delay_usec` for their existing 250/100 µs polls.
+The helper owns no World, snapshot or Rapier state. Predicates, mutex boundaries,
+deadlines, one-tick-per-sample fencing and coupling-only turns are unchanged.
+Ordinary timer-paced sleeps and the separate prepared-installation waits retain
+their existing policy.
+
+On Windows, one thread-local RAII object owns a high-resolution waitable timer;
+it closes the handle when that thread exits. A creation failure is remembered for
+that thread, and arming/wait failures fall back to `std::this_thread::sleep_for`.
+Other platforms use that portable sleep directly. Nonpositive requests return
+immediately; positive requests are capped at one second before duration
+conversion. No process-wide timer-resolution or power-throttling policy changes.
+
+The [production helper](../../godot/native_extension/worker_poll_wait.hpp) is also
+compiled by `make worker-poll-test`, including 2,000 worker lifetimes and actual
+handle-count checks on Windows. Linux's `worker-poll-failure-test` supplies a
+test-only Win32 boundary for deterministic overflow, API-failure, reuse and
+concurrent-thread ownership checks. These tests do not establish graphical
+cadence or physical Windows acceptance; source-matched application/lifecycle
+qualification remains separate.
 
 ## Physical actor scheduling
 
@@ -240,7 +322,9 @@ not an equivalence guarantee; a common production order remains undecided.
 
 Source: [World `begin_tick`, `tick_phased`, `finish_tick`, `tick`](../../native/src/world.cpp).
 
-1. Increment tick and compact update epoch; clear all cell epochs at wrap.
+1. Increment tick and compact update epoch; clear potentially nonzero cell epochs
+   at wrap. A conservative chunk certificate skips only chunks already proven
+   to contain zero epochs; the stored result is the same literal all-zero reset.
    Reset change observations and apply phased interest transitions in the same
    metadata pass, then apply queued external explosions in enqueue
    order before gathering active work. Event-written cells carry this epoch

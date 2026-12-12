@@ -1,0 +1,34 @@
+{
+  "source": {
+    "commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+    "tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956"
+  },
+  "scope": "Diagnostic Linux GDExtension; no release qualification or runtime promotion",
+  "build_command": "GODOT_CPP_ROOT=<pinned101ae38034304346a46ea9ea84ae156d3e860496> CYBERSAND_ALLOW_TOOLCHAIN_DRIFT=1 CYBERSAND_NATIVE_BUILD_JOBS=1 CYBERSAND_NATIVE_OUTPUT=<outside-repository>/libcybersand_native.linux.x86_64.so TMPDIR=<outside-repository> bash tools/build_native_extension.sh",
+  "native_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+  "native_bytes": 8590560,
+  "godot_cpp_revision": "101ae38034304346a46ea9ea84ae156d3e860496",
+  "compiler": "g++ (Debian14.2.0-19)14.2.0",
+  "flags": "-std=c++20 -O3 -DNDEBUG -fPIC -shared -pthread -fno-math-errno; sequential19 translation units",
+  "build_log_sha256": "50cfb59d4f1787f1d16e6f310873322808152169781fbecc167c21dea63c16eb",
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "rapier": {
+    "runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "bytes": 117219088,
+    "retained_pointer_blob": "2ce64981f722dbbed2f9abebfb7046699a30df23",
+    "same_selected_pointer_at": [
+      "35a741e8350422b44cffe6ac98311d69f7d6c5ac",
+      "85cd549d4b88556256d9e82c604bebc602ae46ed",
+      "b3abff64ac8fff3dae093f52709fd27d997fadf3"
+    ],
+    "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "backend_adoption": "No new backend implementation or runtime promotion; exact005-C/008/009 retained artifact."
+  },
+  "import": {
+    "command": "godot --headless --path <exact-source-application>/godot --editor --import --quit",
+    "exit_code": 0,
+    "error_count": 0,
+    "log_sha256": "cc322ce59cbaa06e6ab997a0a5057185967d47cbd0e91e6d0a7e0e62e488cde6"
+  },
+  "setup_adverse": "Initial temporary-project import used an unmaterialized retained Rapier LFS pointer at its declared filename and aborted134; the selected byte-authenticated library was then installed at that exact declared path and clean import rerun. Production pointer files remain untouched."
+}

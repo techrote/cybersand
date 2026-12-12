@@ -634,6 +634,7 @@ and the owner launch in [`main.gd`](../../godot/scripts/main.gd) and
 
 | Construction option | Native default and admitted values | Scope |
 |---|---|---|
+| `pressure_gas_compartment_capacity` | 1024; explicit 1024 or 2048 | Existing PressureFlow gas construction profile. C2048 requires gas-enabled PressureFlow. No live resizing; exact restoration retains the capacity contract. |
 | `pressure_bulk_transport` | false; boolean | B2 alternate approximate Water transport on the PressureFlow head field. Requires PressureFlow Water, no Wave or B1, and at most 4×4 activity blocks per chunk. |
 | `pressure_bulk_ballistic_pour` | 0; integer 0..32 | Zero disables pour. A nonzero native request requires B2; actual parcel launch also needs Ballistic Water. The Workbench toggle stages 8 when enabled. |
 | `pressure_bulk_inertia` | false; boolean | Requires B2; selected lateral speed cap is `PressureFlowParameters::kBulkFlowCells` = 6 cells/tick. |
@@ -653,6 +654,20 @@ on and Wave off. **Fast PF gas remains off:** cadence 1, atmosphere threshold
 the other existing desktop entry points keep their selected gameplay profile.
 The exact O1/O1b derived repair budget above is a separate execution change,
 not activation of B2 or approximate gas.
+
+The 008 launch option `--workbench-pressure-gas-capacity=1024|2048` explicitly
+selects the existing gas capacity for a fresh `--workbench` session. It does not
+change the ordinary default, override caller-supplied capacity or replace
+accepted recovery settings. Unsupported values and conflicting flags refuse
+before World construction. Water Lab retains the same capacity checkbox and
+shows actual native capacity beside it; a capacity change needs **Load / reset
+scene**, while Apply retains its refusal of incompatible live state. This option
+does not select a solver, approximate gas cadence or a graphics profile.
+The ordinary launcher readiness receipt includes `water_options_requested`,
+`native_water_options`, `native_water_solver`, `native_workers_requested` and
+`native_workers_effective` from that installed World and its immutable completed
+snapshot. Package qualification must compare the native capacity with the
+selected profile; the requested value alone is not proof of application.
 
 `BallisticWaterConfig::capacity` remains 4,096 by default. The prepared Workbench
 path raises it to at least **32,768 parcel slots** when both PF bulk inertia and
@@ -781,6 +796,7 @@ Sources: [main.gd](../../godot/scripts/main.gd),
 | `VIEW_SIZE_PRESETS` | 320×180; 480×270; 640×360; 960×540; default first |
 | `SIMULATION_MARGIN_PRESETS` | Per side: 0×0; 32×36; 128×128; 256×256; default second |
 | Output/window viewport | 1920×1080, logical view aspect-fitted |
+| Launch window placement | [`CyberWindowPlacement`](../../godot/scripts/window_placement.gd), first feature-launcher entry only: preserve a contained window, otherwise centre/clamp its decorated bounds on a usable monitor. Invalid monitor/decoration bounds refuse. Web, headless, script, editor-embedded, non-windowed and explicit evaluation geometry remain unchanged; `--preserve-window-geometry` (user argument) or `CYBERSAND_PRESERVE_WINDOW_GEOMETRY=1` explicitly retains equal-size evaluations too. The receipt reports observed client/viewport dimensions; pure geometry/hosted execution do not establish physical mixed-DPI or multi-monitor acceptance. |
 | `SIMULATION_HZ` / `FIXED_TIMESTEP` | 60 / 1÷60 s |
 | `TICK_INTERVAL_USEC` / `MAX_BACKLOG_TICKS` | 16667 / 3 |
 | Render publication choices/default | 30/45/60 Hz; default 45 |
@@ -793,6 +809,55 @@ Sources: [main.gd](../../godot/scripts/main.gd),
 | `MAX_PENDING_RENDER_PATCHES` | 256 before full-refresh recovery |
 | Pending render-byte recovery threshold | Greater than 2,097,152 bytes |
 | `RENDER_PATCH_METADATA_STRIDE` | 6 integers |
+| `CYBERSAND_PALETTE_RGBA_CACHE` | Experimental/HOLD, default OFF. Exact `1` requests one straight RGBA16F texel per logical sample through a source-sealed blend-disabled cache writer, retaining material effects and physical raster. Original side/texel limits remain; new eligible views retain original HDR quantization obligations. Full-history stays paired; static-region reuse refuses this layout. Unset/`0` retains the literal paired-texel programme. |
+| `CYBERSAND_VAPOUR_SEED_SCAN` | 007 CPU-only simplification: unset uses the existing native detached-image material bitmap for RG8 Smoke/Steam absence checks. Exact `literal` restores the original duplicate/convert/count implementation. Missing or refused native helpers and R8 images retain the original implementation. Publication authority and source guards are unchanged. |
+| `CYBERSAND_RENDER_PADDED_COPY` | 007 CPU-only compaction: unset copies validated padded rows of at least 16 bytes with native PackedByteArray slice/append operations. Exact `literal` restores the per-byte GDScript loop. Narrow rows, tight rows, validation, image ownership and patch order retain their existing paths. No native rebuild, pixel or physical-work change. |
+| `CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES` | `1` enables optional 007 publication subcall wall-clock observations. Default OFF. These include notifications, waits and scheduling; callback sums can overlap under reentry and are not GPU execution time. |
+| `CYBERSAND_WATER_NEIGHBOUR_REUSE_006A` | Experimental/HOLD, default OFF. Exact `1` selects the independently guarded 006A Water-neighbour transport in ANGLE bounded/full-history programmes. Unset/`0` preprocesses to the literal shader path. Native OpenGL does not enable this donor. Effective code identity is included in shader provenance. |
+| `CYBERSAND_EXACT_MATERIAL_UPLOAD` | Experimental/HOLD, default OFF. Exact `1` enables 006C's owned complete-input equality proof before suppressing an identical R8/RG8 texture transfer. Both histories, observer notifications, source guards and literal fallback remain. This option has CPU proof costs and requires physical gameplay comparison. |
+| `CYBERSAND_EXPERIMENTAL_EMISSION_REUSE` | Experimental/HOLD, default OFF. Exact `1` enables 006C's returned emission-target proof. It is independent of exact-upload reuse; live composition, literal emission shader and both-history ownership remain. Time-dependent or unproved inputs execute the literal path. |
+| `CYBERSAND_PALETTE_FULL_HISTORY` | Experimental Main rendering contract: only exact `1` selects `CANONICAL_FULL_HISTORY`; default/off is `SELECTED_SHADER`, preserving P5's bounded previous colour on ANGLE and existing full previous finish on native OpenGL |
+| `CYBERSAND_PALETTE_MATERIAL_DOMAIN` | Experimental/HOLD candidate: unset/empty selects measured masks31 or7 from both complete histories. Mask31 excludes all five optional finish families; mask7 excludes building/exotic/living while retaining laboratory/megaflora. Exact `baseline010` selects only31/30/7; mask30 retains the building finish. Exact `baseline010-conservative` admits those same exact domains but selects program30 for exact31 or30, and program7 for exact7. It retains the building finish at startup without changing shader arithmetic. Exact `baseline010-compact` uses the same complete-domain mapping but selects the separately sealed `compact-v1` construction only for program30; program7 remains original. That construction shares mutually exclusive cell and burn calculations while preserving their arithmetic and effect order. Exact `0` retains the complete original program; exact `1` enables all31 proved masks for investigation; other nonempty values refuse. Ordinary ANGLE two-slot full-image publication only. Prepared or retained STRATA compositions use their canonical borrowed-owner handoff. Unknown resources, callbacks, source edits, unselected masks, unsupported contracts and proof-capacity refusal preserve ordinary rendering. |
+| `CYBERSAND_PALETTE_STATIC_REGION_CACHE` | Experimental/HOLD, off by default. Exact `1` requests one bounded static Empty/Wall region only when the ordinary complete-grid cache is ineligible. Main may shorten its height using complete byte equality of both private histories and at most ten bounded prefix predicates per changed revision. The entire eight-cell halo, live uniforms, custom-resource ownership and returned-target state must remain proved; every refused region uses the original direct shader. Existing 1,048,576 storage-texel and 32,768 rectangle caps are unchanged. |
+| `CYBERSAND_PALETTE_STATIC_REGION_TRACE` | Diagnostic only, off by default. Exact `1` emits at most128 source/process/Main-bound observations per lifetime at ten-second intervals and one retirement summary, including actual guarded returned reuse, drops and elapsed observer cost. It does not enable the cache or establish admission/performance by itself. |
+| Material-domain proof capacities | Two texture records, 4,194,304 pixels / 8,388,608 bytes per plane; four source identities × at most 31 original variants plus one separately sealed compact program30 per source. These limits do not change World capacity, image format or the 32,768-rectangle production cap. |
+
+The [rendering contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
+separates this experimental picture from ordinary cache reuse. `CYBERSAND_PALETTE_CACHE=0`
+disables reuse; it does not select a different rendering contract. In the explicit
+full-history experiment, side passes may still be required with reuse off.
+On ANGLE, exact opt-in also selects the separately compiled
+`CYBER_FULL_HISTORY_TRANSPORT` shader variant. The default program excludes
+that side-transport ABI; the opt-in changes no engine, renderer or driver setting.
+
+The [material-domain experiment](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
+has an independent construction policy and refuses the explicit full-history contract. Its domain
+includes both complete material planes and every byte ID. It prunes no live
+appearance-program arm, changes no cadence and supplies no cold-cache claim.
+Default policy restores the complete shader before drawing any complete-domain
+mask other than31 or7. The internal `startup` comparison policy remains31-only.
+The explicitly named `baseline010` evaluator adds only mask30 under the same
+complete current/previous proof; it does not alter that default. The separate
+`baseline010-conservative` evaluator admits exact domains31/30/7 but uses the
+existing program30 for both31 and30. Every removed family must still be absent
+from both complete planes. Readback separates `exact_absent_families` from the
+selected program's `absent_families`, including retained31↔30 publications.
+The separate `baseline010-compact` policy keeps that same exact-domain mapping
+and ownership proof. Only selected program30 uses the source-sealed `compact-v1`
+construction. Its actual generated SHA-256 is
+`ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3`;
+readback adds `program_construction` and `program_sha256` for that construction.
+Unknown construction metadata, source changes or unsupported masks refuse.
+The canonical shader, program7 and all earlier constructors remain unchanged.
+Configure's `palette-measured`, `palette-full`, `palette-baseline010` and
+`palette-conservative` profiles restore the inherited default, complete program,
+original named 31/30/7 selection and original conservative construction,
+respectively. STRATA preparation synchronously releases Main's domain
+binding before pinning its borrowed palette, and pending or retained
+compositions exclude further specialization until cancellation or retirement.
+See the [010A Design choices and scope](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/README.md).
+The original Main60,
+launcher90 and Mature1200 gates still apply to the actual selected source.
 
 The 750 µs check excludes extraction and packet validation/copy/queueing; a single
 chunk can exceed it. Pending limits trigger recovery after accumulation and are
@@ -1395,3 +1460,15 @@ these declared logical charges.
 `CyberSimulationWorker.MAX_PENDING_BRUSH_COMMANDS` admits eight pending disc commands and eight pending explicit-footprint commands, each footprint containing at most 4,096 cells. A full queue refuses admission; bulk apparatus must wait for acknowledged publication before sending another batch. This bound also applies to retained desktop scene tools. The Blacksite integration test submits its seam and nine room probes in two acknowledged batches.
 
 The main loop owns the workbench's monotonically increasing session identity, from 1 through 9,007,199,254,740,991. Closing/reconstructing a bridge does not recycle its ID; exhaustion refuses configuration. Only the main thread allocates IDs, and the metadata stores one integer rather than a script/resource reference. Response history retains two samples, permitting age at most one and corner travel at most 0.5 cells. Rendering retains its independently copied publication pose; test census copies do not extend response admission. See the [resulting-source qualification](../audits/2026-11-04-workbench394-ready-validation.md).
+
+## Opt-in portfolio material configuration
+
+Default: wetting false, mechanism mask 0, no profiles. Application arguments
+`--sand-wetting`, `--endampen-all` (mask 15 only), `--material-primitives` (seven
+existing-ID evaluation profiles) require explicit opt-in. The compact Material
+options menu shows native acknowledgments. One pending request and 16 unacknowledged
+terminal receipts bound the mailbox; scenario receipts separately retain 32.
+Stale generation, authoring/lease conflicts, compact-state collisions or occupied
+profile changes refuse without resetting state. Experimental CYSD1/CYPS refuses.
+See [state ownership](../systems/material-behaviour-primitives.md) and the
+[configuration protocol](../operations/parallel-portfolio-convergence-001.md#controls-and-native-ownership).

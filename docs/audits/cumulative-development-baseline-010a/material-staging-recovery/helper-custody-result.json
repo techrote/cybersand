@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_world_candidate.WorldCandidateAdmissionTests.test_staging_is_external_exact_and_only_two_tables_change",
+    "test_world_candidate.WorldCandidateAdmissionTests.test_publication_rechecks_the_copied_bytes",
+    "test_world_candidate.WorldCandidateAdmissionTests.test_custody_precedes_preflight_and_blocks_drift",
+    "test_development_staging_boundary"
+  ],
+  "definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+  "elapsed_seconds": 1.7250164580000273,
+  "log_sha256": "fda5f478ddfb0301267a388cc1f21e2dad75f5f1e11d7152ec5ff75ce60b614e",
+  "returncode": 0,
+  "runtime_input_equality": [
+    {
+      "all_compiled_inputs_equal": 299,
+      "all_definition_inputs_equal": 52,
+      "manifest_sha256": "534d175268eaa8a6b992dad1c2676379d69bc576d76e92164182dab2cbc23086",
+      "platform": "linux",
+      "producer_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8"
+    },
+    {
+      "all_compiled_inputs_equal": 299,
+      "all_definition_inputs_equal": 52,
+      "manifest_sha256": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad",
+      "platform": "windows",
+      "producer_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8"
+    }
+  ],
+  "scope": "Three original exact-staging/publication/source-drift tests plus three narrow reader staging and helper-source custody controls. No native execution claim.",
+  "source_base": "36e6a1f285d07a4a7754e1f095acbb1f27687208",
+  "test_methods": 6,
+  "tested_files_sha256": {
+    "tools/material_catalogue/test_development_staging_boundary.py": "7284f6d555f0bf104b50ccab4d04d6ad1cfa43f5280b1edd3196f63299052873",
+    "tools/material_catalogue/world_candidate.py": "b7b9979336627e5bc0b80ae4a9e92a8d7b5f459dace291b904cd356549d2d9c0"
+  },
+  "timed_out": false
+}

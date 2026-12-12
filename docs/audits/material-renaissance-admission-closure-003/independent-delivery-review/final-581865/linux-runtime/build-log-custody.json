@@ -1,0 +1,18 @@
+{
+  "checkout_observations": [
+    "2026-12-03T08:26:24.2161289Z   ref: 58186571629d0eba0cd9616b14b04b60921c77a5",
+    "2026-12-03T08:26:55.4523070Z HEAD is now at 581865716 ci(materials): freeze admission closure source for complete original qualification",
+    "2026-12-03T08:27:13.2994617Z HEAD is now at 101ae38 Merge pull request #2047 from marcozee03/sync-godot-math-structs"
+  ],
+  "decoded_log_bytes": 180453,
+  "decoded_log_sha256": "e63f2a7ff03c5d43da22160178ac4e69c24028350d8faf1472d4d4ddaf216939",
+  "gzip_bytes": 30405,
+  "gzip_sha256": "8d203d4bc4e283ab70e93e6d9a0a39e422d1ca31fedd276278856ed5a74ef31d",
+  "job_id": 144114772461,
+  "job_url": "https://github.com/techrote/cybersand/actions/runs/47066389080/job/144114772461",
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "cybersand.material-closure.decoded-build-log.v1",
+  "scope": "Exact UTF-8 bytes returned by the GitHub decoded job-log API; not provider redirect transport bytes. Actual native build, not application execution.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5"
+}

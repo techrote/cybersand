@@ -1,0 +1,329 @@
+{
+  "schema": "cmr001-material-retirement-custody-qualification-v1",
+  "date_utc": "2026-12-04",
+  "disposition": "Draft/HOLD",
+  "native_source": "45f1ce8de6332f5cc5d480708dfe599608186018",
+  "script_base": "221b7c09b4e01a3ab0bc2de0e4f5d20fcf931d8e",
+  "scope": "Private selected mechanical donor script layer plus B changes, cumulative native; actual contact-callback and caller-host destruction. C worker-lease transfer and whole Main exit require separate integrated qualification.",
+  "inputs": {
+    "godot/scripts/workbench_mechanical_material.gd": {
+      "sha256": "4928bf98091a54507ecac4a3e914cb0bd2037fd6ae28eb4019eb43a603a9bdbd",
+      "bytes": 18653
+    },
+    "godot/tests/test_workbench_mechanical_retirement.gd": {
+      "sha256": "f6a2deac6d91fbdaa18e3f48f8c6815972b2db6d926c7aae9db08bf44cdd86a8",
+      "bytes": 4127
+    },
+    "godot/tests/test_workbench_mechanical_material.gd": {
+      "sha256": "a937d46f8c74279ee3b8496b05dd4e71fbd778cec0837961cbd0a129286127fb",
+      "bytes": 19295
+    }
+  },
+  "native_runtime": {
+    "sha256": "a58cd16ec1e2ab2f8f2a2f69a48f6cf3c28df107906c98f36f346cb17190d60e",
+    "bytes": 6400576
+  },
+  "campaigns": [
+    {
+      "args": "--script res://tests/test_workbench_mechanical_retirement.gd",
+      "exit_code": 0,
+      "natural_exit": true,
+      "error_lines": [],
+      "log": {
+        "sha256": "749d40b92f95be8fc0196a5ba40e37f0dce9a22276870308976217ef54747765",
+        "bytes": 5214
+      },
+      "terminal_record": {
+        "callback": {
+          "body_survived_caller_free": true,
+          "custody_during_query": {
+            "complete": false,
+            "material_bodies": 1,
+            "owner_id": -9223372005682706959,
+            "private_viewports": 1,
+            "receipt": {},
+            "retained_worlds": 1,
+            "scope": "native material owner and isolated physical-space retirement"
+          },
+          "inside_selected_backend_step": true,
+          "native_world_survived_caller_free": true,
+          "private_viewport_survived_caller_free": true,
+          "retry_during_query": {
+            "complete": false,
+            "material_bodies": 1,
+            "owner_id": -9223372005682706959,
+            "private_viewports": 1,
+            "receipt": {
+              "accepted": false,
+              "deferred": true,
+              "reason": "material_retirement_pending",
+              "requires_world_replacement": true
+            },
+            "retained_worlds": 1,
+            "scope": "native material owner and isolated physical-space retirement"
+          },
+          "stop": {
+            "accepted": false,
+            "deferred": true,
+            "reason": "material_retirement_pending",
+            "requires_world_replacement": true
+          }
+        },
+        "checks": 24,
+        "failures": [],
+        "final_custody": {
+          "complete": true,
+          "material_bodies": 0,
+          "owner_id": -9223372005682706959,
+          "private_viewports": 0,
+          "receipt": {
+            "accepted": true,
+            "message": "Restart or replace this session before native-only continuation.",
+            "reason": "material_component_retired",
+            "requires_world_replacement": true
+          },
+          "retained_worlds": 0,
+          "scope": "native material owner and isolated physical-space retirement"
+        },
+        "interval": {
+          "accepted": false,
+          "detail": {
+            "accepted": false,
+            "partial": true,
+            "reason": "retired_after_consumed_segment",
+            "status": {
+              "cancelled_sustained_loads": 0,
+              "completed_segments": 4,
+              "consumed_delta": 0.0166666666666667,
+              "fault": "retired_after_consumed_segment",
+              "generation": 1,
+              "interval_delta": 0.0166666666666667,
+              "interval_id": 10,
+              "last_native_receipt": {
+                "accepted": true,
+                "committed_native_operations": 3,
+                "completed_segments": 3,
+                "consumed_delta": 0.0125,
+                "fault": "",
+                "identity": {
+                  "generation": 1,
+                  "interval_delta": 0.0166666666666667,
+                  "interval_id": 10,
+                  "native_generation": 2,
+                  "native_instance_id": -9223372005716261394,
+                  "native_lease": 10,
+                  "physics_step": 40,
+                  "segment_count": 4,
+                  "segment_delta": 0.00416666666666667,
+                  "segment_index": 3,
+                  "shard_session": 1,
+                  "world_incarnation": 1
+                },
+                "interval_delta": 0.0166666666666667,
+                "material_effects_committed": false,
+                "material_frontier_recorded": true,
+                "native_material_revision_before": 16390,
+                "native_revision_before": 7,
+                "native_tick": 10,
+                "native_tick_before": 10,
+                "native_tick_completed": false,
+                "occupancy_committed": true,
+                "ok": true,
+                "owned_material_domains_before": 1,
+                "owner_bound": true,
+                "phase": "prepared",
+                "physics_step": 39,
+                "prepared_native_operations": 0,
+                "readback": {
+                  "active_bodies": 1,
+                  "cohort": [
+                    {
+                      "angular_velocity": 0.0,
+                      "body_generation": 1,
+                      "generation": 1,
+                      "geometry_revision": 1,
+                      "id": 1,
+                      "pose_serial": 39,
+                      "rotation": 0.0,
+                      "session": 1,
+                      "sleeping": false,
+                      "vx": 0.0,
+                      "vy": 25.140007019043,
+                      "x": 59.0,
+                      "y": 105.061805725098
+                    }
+                  ],
+                  "geometry_pending": false,
+                  "immutable_proxies": 0,
+                  "material_revision": 16390,
+                  "native_generation": 2,
+                  "native_instance_id": -9223372005716261394,
+                  "native_tick": 10,
+                  "object_shard_attached": true,
+                  "promotion_pending": false,
+                  "revision": 7,
+                  "shard_session": 1,
+                  "world_healthy": true,
+                  "world_incarnation": 1
+                },
+                "reason": "native_segment_prepared",
+                "schema": "cybersand-native-mechanical-interval-v1",
+                "segment_count": 4,
+                "segment_delta": 0.00416666666666667
+              },
+              "native_completed_segments": 3,
+              "native_consumed_delta": 0.0125,
+              "native_effects_committed": true,
+              "native_generation": 2,
+              "native_instance_id": -9223372005716261394,
+              "native_lease": 10,
+              "native_reference_held": false,
+              "native_retirement": {
+                "accepted": true,
+                "committed_native_operations": 3,
+                "completed_segments": 3,
+                "consumed_delta": 0.0125,
+                "fault": "native_owner_retired_requires_world_replacement",
+                "identity": {
+                  "generation": 1,
+                  "interval_delta": 0.0166666666666667,
+                  "interval_id": 10,
+                  "native_generation": 2,
+                  "native_instance_id": -9223372005716261394,
+                  "native_lease": 10,
+                  "physics_step": 39,
+                  "segment_count": 4,
+                  "segment_delta": 0.0,
+                  "segment_index": 3,
+                  "shard_session": 1,
+                  "world_incarnation": 1
+                },
+                "interval_delta": 0.0166666666666667,
+                "material_effects_committed": false,
+                "material_frontier_recorded": true,
+                "native_material_revision_before": 16390,
+                "native_revision_before": 7,
+                "native_tick": 10,
+                "native_tick_before": 10,
+                "native_tick_completed": false,
+                "occupancy_committed": true,
+                "ok": true,
+                "owned_material_domains_before": 1,
+                "owner_bound": true,
+                "phase": "held",
+                "physics_step": 39,
+                "prepared_native_operations": 0,
+                "readback": {
+                  "active_bodies": 1,
+                  "cohort": [
+                    {
+                      "angular_velocity": 0.0,
+                      "body_generation": 1,
+                      "generation": 1,
+                      "geometry_revision": 1,
+                      "id": 1,
+                      "pose_serial": 39,
+                      "rotation": 0.0,
+                      "session": 1,
+                      "sleeping": false,
+                      "vx": 0.0,
+                      "vy": 25.140007019043,
+                      "x": 59.0,
+                      "y": 105.061805725098
+                    }
+                  ],
+                  "geometry_pending": false,
+                  "immutable_proxies": 0,
+                  "material_revision": 16390,
+                  "native_generation": 2,
+                  "native_instance_id": -9223372005716261394,
+                  "native_tick": 10,
+                  "object_shard_attached": true,
+                  "promotion_pending": false,
+                  "revision": 7,
+                  "shard_session": 1,
+                  "world_healthy": true,
+                  "world_incarnation": 1
+                },
+                "reason": "native_owner_retired",
+                "schema": "cybersand-native-mechanical-interval-v1",
+                "segment_count": 4,
+                "segment_delta": 0.00416666666666667
+              },
+              "native_tick_before": 10,
+              "phase": "fault",
+              "remaining_delta": 0.0,
+              "roster_revision": 2,
+              "segment_count": 4
+            }
+          },
+          "reason": "material_interval_readback",
+          "requires_world_replacement": true
+        },
+        "ok": true
+      }
+    },
+    {
+      "args": "--script res://tests/test_workbench_mechanical_material.gd -- --cumulative-materials",
+      "exit_code": 0,
+      "natural_exit": true,
+      "error_lines": [],
+      "log": {
+        "sha256": "cea793d1e7e269521f90fbb2f8594a49547fad81bf5f6ae8e98c5133985cd261",
+        "bytes": 950
+      },
+      "terminal_record": {
+        "checks": 448,
+        "cumulative_materials": true,
+        "failures": [],
+        "ok": true,
+        "records": [
+          {
+            "authored_destroyed": 1,
+            "body_count": 2,
+            "case": "ordinary_material_component",
+            "native_tick": 8,
+            "wood": 4
+          },
+          {
+            "all_wood": 51,
+            "body_count": 16,
+            "case": "capacity_material_continuity",
+            "native_wood": 3
+          },
+          {
+            "capacity": 32768,
+            "case": "terrain_capacity",
+            "preserved_hash": true,
+            "reason": "material_terrain_global_capacity",
+            "rectangles": 33280
+          },
+          {
+            "body_count": 0,
+            "case": "component_acid_return_same_world",
+            "destroyed_wood": 2,
+            "native_instance": -9223372001991719434,
+            "native_tick": 19,
+            "world_wood": 3
+          },
+          {
+            "case": "component_lava_ignition",
+            "ignited": true,
+            "lava": 1,
+            "native_tick": 10
+          },
+          {
+            "body_count": 0,
+            "case": "botanical_native_only",
+            "materials": [
+              11,
+              167,
+              186,
+              197
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

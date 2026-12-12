@@ -1,0 +1,444 @@
+{
+  "source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+  "source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+  "native_runtime_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "test_project": "/dev/shm/cybersand009/c-application/godot",
+  "source_file_verification": "Both interface test scripts, Water panel and Shared Workbench file bytes independently match selected Git source; both runtime hashes independently recomputed before execution.",
+  "status": "INTERFACES_PASS_NATIVE_ORACLE_FAILURES_RETAINED",
+  "planned_cases": [
+    "test_wave_fast_lip_workbench_apply",
+    "test_water_dynamics_profiles",
+    "test_workbench_wave_spill",
+    "test_water_workbench_accessibility"
+  ],
+  "scope": "Diagnostic M5 candidate interface preservation; earlier common-foundation608d evidence remains separate.",
+  "results": [
+    {
+      "case": "test_wave_fast_lip_workbench_apply",
+      "command": [
+        "timeout",
+        "240s",
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_wave_fast_lip_workbench_apply.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.038,
+      "status": "PASS",
+      "log_path": "/dev/shm/cybersand009/evidence/water/test_wave_fast_lip_workbench_apply-m5-b3abff6.log",
+      "log_sha256": "77f2411766760cdf4a424c79a0db9afff4adf9b1517d89c96f5df2392eb63338"
+    },
+    {
+      "case": "test_water_dynamics_profiles",
+      "command": [
+        "timeout",
+        "240s",
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_water_dynamics_profiles.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.937,
+      "status": "PASS",
+      "log_path": "/dev/shm/cybersand009/evidence/water/test_water_dynamics_profiles-m5-b3abff6.log",
+      "log_sha256": "638b2b77a782c0a6d304ff7603b915d16bb8ba23692e8ed9b2ce0146f4a123d6"
+    },
+    {
+      "case": "test_workbench_wave_spill",
+      "command": [
+        "timeout",
+        "240s",
+        "godot",
+        "--headless",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--script",
+        "res://tests/test_workbench_wave_spill.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.306,
+      "status": "PASS",
+      "log_path": "/dev/shm/cybersand009/evidence/water/test_workbench_wave_spill-m5-b3abff6.log",
+      "log_sha256": "2173a2a04417da3cf34b66c9fd8104832bfb6016b1604048d059dc59c91fa0ee"
+    },
+    {
+      "case": "test_water_workbench_accessibility",
+      "command": [
+        "godot",
+        "--path",
+        "/dev/shm/cybersand009/c-application/godot",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_water_workbench_accessibility.gd",
+        "--",
+        "--wb-evidence=/dev/shm/cybersand009/evidence/water/accessibility-m5-b3abff6"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.511,
+      "status": "PASS",
+      "log_path": "/dev/shm/cybersand009/evidence/water/accessibility-m5-b3abff6/run.log",
+      "log_sha256": "b6da72957fa3c904efa4da6cd296055f6143364afb8b86a765c7fd0c65b5bdc9",
+      "artifacts": [
+        {
+          "filename": "workspace-water-coast-vehicle-collapsed.png",
+          "sha256": "e4aada3fe91a79fc021fcb28ba7c862ab4597626d86771626618c955fcbcec31"
+        },
+        {
+          "filename": "workspace-water-vehicle-collapsed.png",
+          "sha256": "57c6d069843970cb2a49a2b42f633642a2743ee8a21f63a9dc68cf4fb18ec889"
+        },
+        {
+          "filename": "workspace-water-vehicle-compact.png",
+          "sha256": "c4a564283866b1d120c877df4e53d951cf4f1f1de57b446291c1195404c27dd8"
+        }
+      ],
+      "layout_report": {
+        "before": false,
+        "checks": 33,
+        "display": "X11",
+        "errors": [],
+        "failures": 0,
+        "godot": {
+          "build": "official",
+          "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+          "hex": 263938,
+          "major": 4,
+          "minor": 7,
+          "patch": 2,
+          "status": "stable",
+          "string": "4.7.2-stable (official)",
+          "timestamp": 0
+        },
+        "graphical": true,
+        "metrics": {
+          "water-coast-vehicle-collapsed": {
+            "actors": 1,
+            "generation": 5,
+            "performance": "[P: (20.0, 46.0), S: (1240.0, 39.0)]",
+            "performance_lines": 2,
+            "text": "FPS 67 \u00b7 frame 15.51 ms \u00b7 native-phased 0.0 Hz \u00b7 tick 0.00 ms \u00b7 worker step 0.16 ms \u00b7 Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms \u00b7 snapshot copy 0.01 ms \u00b7 upload 3.31 ms \u00b7 workers 2 requested / 2 capacity",
+            "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+            "visible_lines": 2,
+            "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+          },
+          "water-vehicle-collapsed": {
+            "actors": 3,
+            "generation": 3,
+            "performance": "[P: (20.0, 46.0), S: (1240.0, 39.0)]",
+            "performance_lines": 2,
+            "text": "FPS 23 \u00b7 frame 12.50 ms \u00b7 native-phased 0.0 Hz \u00b7 tick 0.00 ms \u00b7 worker step 0.08 ms \u00b7 Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms \u00b7 snapshot copy 0.01 ms \u00b7 upload 0.46 ms \u00b7 workers 2 requested / 2 capacity",
+            "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+            "visible_lines": 2,
+            "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+          },
+          "water-vehicle-compact": {
+            "actors": 3,
+            "generation": 3,
+            "performance": "[P: (20.0, 75.0), S: (920.0, 39.0)]",
+            "performance_lines": 2,
+            "text": "FPS 23 \u00b7 frame 20.83 ms \u00b7 native-phased 0.0 Hz \u00b7 tick 0.00 ms \u00b7 worker step 0.10 ms \u00b7 Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms \u00b7 snapshot copy 0.01 ms \u00b7 upload 0.46 ms \u00b7 workers 2 requested / 2 capacity",
+            "viewport": "[P: (0.0, 0.0), S: (960.0, 640.0)]",
+            "visible_lines": 2,
+            "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+          }
+        },
+        "process_id": 9,
+        "schema": 1,
+        "screenshots": [
+          "workspace-water-vehicle-collapsed.png",
+          "workspace-water-vehicle-compact.png",
+          "workspace-water-coast-vehicle-collapsed.png"
+        ]
+      }
+    }
+  ],
+  "recorded_utc": "2026-12-11T22:28:05.423140+00:00",
+  "interface_suite_status": "PASS",
+  "native_oracle_tests": {
+    "source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+    "source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+    "native_objects_origin": "935e91f8 (full identity in C source receipt); native inputs equal to current source",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "new_flags": [
+      "-std=c++20",
+      "-O2",
+      "-g0",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wconversion",
+      "-Wshadow",
+      "-Inative/include",
+      "-DCYBERSAND_PHYSICAL_HASH_ORACLE"
+    ],
+    "reused_flags": "-std=c++20 -O2 -g0 -pthread -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include",
+    "reused_objects": [
+      {
+        "path": "/dev/shm/cybersand009/c-native/material_rules.o",
+        "sha256": "0fcaaee6cd135b6663ea3650a9982096ad0b88e0007d0369724e31d37e79781b"
+      },
+      {
+        "path": "/dev/shm/cybersand009/c-native/scheduler_geometry.o",
+        "sha256": "16015546891748bc7aaec1fa8bbcd25eee1370d4d42a5caf0576e8e4b04f9719"
+      },
+      {
+        "path": "/dev/shm/cybersand009/c-native/settled_world_discovery.o",
+        "sha256": "9013090435d4e315066afba2e3947a6fa11d25eb7cdc50785c7ad3de24b10d37"
+      },
+      {
+        "path": "/dev/shm/cybersand009/c-native/object_shard.o",
+        "sha256": "07eeca2258a069193d79f28faf4b3ae4854cca46b9d0b5b8f59d4c0671bb1650"
+      },
+      {
+        "path": "/dev/shm/cybersand009/c-native/object_shard_coordinator.o",
+        "sha256": "d6f80cbd3383aff370fee01d2afcbbd4f220042b119a93a9b32f83c9bf3e4b98"
+      }
+    ],
+    "compiles": [
+      {
+        "source": "world",
+        "returncode": 0,
+        "seconds": 21.683,
+        "command": [
+          "g++",
+          "-std=c++20",
+          "-O2",
+          "-g0",
+          "-pthread",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wconversion",
+          "-Wshadow",
+          "-Inative/include",
+          "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+          "-c",
+          "native/src/world.cpp",
+          "-o",
+          "/dev/shm/cybersand009/wave-m5/world.o"
+        ]
+      },
+      {
+        "source": "render_snapshot",
+        "returncode": 0,
+        "seconds": 1.222,
+        "command": [
+          "g++",
+          "-std=c++20",
+          "-O2",
+          "-g0",
+          "-pthread",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wconversion",
+          "-Wshadow",
+          "-Inative/include",
+          "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+          "-c",
+          "native/src/render_snapshot.cpp",
+          "-o",
+          "/dev/shm/cybersand009/wave-m5/render_snapshot.o"
+        ]
+      },
+      {
+        "source": "c_api",
+        "returncode": 0,
+        "seconds": 2.273,
+        "command": [
+          "g++",
+          "-std=c++20",
+          "-O2",
+          "-g0",
+          "-pthread",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wconversion",
+          "-Wshadow",
+          "-Inative/include",
+          "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+          "-c",
+          "native/src/c_api.cpp",
+          "-o",
+          "/dev/shm/cybersand009/wave-m5/c_api.o"
+        ]
+      },
+      {
+        "source": "test_wave_flow",
+        "returncode": 0,
+        "seconds": 5.337,
+        "command": [
+          "g++",
+          "-std=c++20",
+          "-O2",
+          "-g0",
+          "-pthread",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wconversion",
+          "-Wshadow",
+          "-Inative/include",
+          "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+          "native/tests/test_wave_flow.cpp",
+          "/dev/shm/cybersand009/wave-m5/world.o",
+          "/dev/shm/cybersand009/wave-m5/render_snapshot.o",
+          "/dev/shm/cybersand009/wave-m5/c_api.o",
+          "/dev/shm/cybersand009/c-native/material_rules.o",
+          "/dev/shm/cybersand009/c-native/scheduler_geometry.o",
+          "/dev/shm/cybersand009/c-native/settled_world_discovery.o",
+          "/dev/shm/cybersand009/c-native/object_shard.o",
+          "/dev/shm/cybersand009/c-native/object_shard_coordinator.o",
+          "-o",
+          "/dev/shm/cybersand009/wave-m5/test_wave_flow"
+        ]
+      },
+      {
+        "source": "test_wave_spill",
+        "returncode": 0,
+        "seconds": 7.796,
+        "command": [
+          "g++",
+          "-std=c++20",
+          "-O2",
+          "-g0",
+          "-pthread",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wconversion",
+          "-Wshadow",
+          "-Inative/include",
+          "-DCYBERSAND_PHYSICAL_HASH_ORACLE",
+          "native/tests/test_wave_spill.cpp",
+          "/dev/shm/cybersand009/wave-m5/world.o",
+          "/dev/shm/cybersand009/wave-m5/render_snapshot.o",
+          "/dev/shm/cybersand009/wave-m5/c_api.o",
+          "/dev/shm/cybersand009/c-native/material_rules.o",
+          "/dev/shm/cybersand009/c-native/scheduler_geometry.o",
+          "/dev/shm/cybersand009/c-native/settled_world_discovery.o",
+          "/dev/shm/cybersand009/c-native/object_shard.o",
+          "/dev/shm/cybersand009/c-native/object_shard_coordinator.o",
+          "-o",
+          "/dev/shm/cybersand009/wave-m5/test_wave_spill"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "case": "test_wave_flow",
+        "command": [
+          "/dev/shm/cybersand009/wave-m5/test_wave_flow"
+        ],
+        "returncode": 0,
+        "seconds": 21.959,
+        "executable_sha256": "44456dec503cbe22635ddae9808736758e7edfcdeaae3f16bd13400817f65c60",
+        "log_sha256": "e5e746975b1c6729cebcfab81562aab1b7ab388eaa2b5f08e1973e8d3c9f982a",
+        "source_sha256": "4d980af234f37d082819fc56e66735338f4c13bd647efb093b2b9090d78973a1",
+        "terminal_lines": [
+          "WAVE_FLOW: 34 tests; 0 failures (34 registered)"
+        ]
+      },
+      {
+        "case": "test_wave_spill",
+        "command": [
+          "/dev/shm/cybersand009/wave-m5/test_wave_spill"
+        ],
+        "returncode": 1,
+        "seconds": 33.889,
+        "executable_sha256": "6591e90940ceebee5d66a77847f4f5fb0249191855753dc5b82b6fdea1a3c53b",
+        "log_sha256": "73b255ba08c40abca9a9956a93cf3b9b7151899f26a9d4029c76321b10dd94e4",
+        "source_sha256": "d354b7430d9cf492b02443f467cee3cbb2e5fc2b656f73855a09e168d8c32deb",
+        "terminal_lines": [
+          "FAIL disabled spill reproduces the base law: spill-disabled Wave diverged from the pinned base law (scene 0, substeps 1, workers 1)",
+          "FAIL stream draw zero is the earlier spill World: stream_draw = 0 diverged from the pinned spill World (ballistic 0, share 0)",
+          "WAVE_SPILL: 47 tests; 2 failures (47 registered)"
+        ]
+      }
+    ],
+    "authenticated_native_objects_source": {
+      "commit": "935e91f8febbc21a088764d9557dde8c79b311db",
+      "tree": "1f6dbfcce918b59be53c67eedcf2e84b1f09c832",
+      "native_and_gdextension_inputs_equal_to_tested_b3abff64": true,
+      "check": "git diff --quiet 935e91f8 b3abff64ac8fff3dae093f52709fd27d997fadf3 -- native godot/native_extension; exit0"
+    }
+  },
+  "failure_classification": "Both original failures reproduce on published foundation85cd and M5b3ab at the first failing inputs. Print-only observer logs are byte-identical across arms: physical hashes differ from historical pins; state/content hashes match at observed points. This establishes inherited foundation pin divergence for these cases, not M5 introduction. Underlying cause and full historical hash compatibility remain unresolved; no oracle or tolerance change.",
+  "qualification_limits": [
+    "No original vertical/angled/shallow-angle owner Waterwall replay or physical acceptance.",
+    "No performance acceptance from software-rendered timing.",
+    "No production runtime promotion or Windows qualification.",
+    "Passing application interfaces and45 native spill cases do not cancel the two pinned hash-oracle failures."
+  ],
+  "bounded_pin_comparison": {
+    "scope": "Supplemental print-only observer; no original predicates, goldens or control populations modified. Original unmodified runs retained separately. Extra const hash reads do not change World state.",
+    "original_fixture_sha256": "d354b7430d9cf492b02443f467cee3cbb2e5fc2b656f73855a09e168d8c32deb",
+    "observer_fixture_sha256": "6f8be839fc2f2c851beaa0f1ec17918f5cccd7435c58457b78b71fed03465f81",
+    "rows": [
+      {
+        "arm": "foundation",
+        "source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "case": "disabled spill reproduces the base law",
+        "returncode": 1,
+        "command": [
+          "/dev/shm/cybersand009/wave-pin-observer/observer-foundation",
+          "--filter",
+          "disabled spill reproduces the base law"
+        ],
+        "log_sha256": "77127577ad2fce9813bc9e66589d8f772231aa1fd510f42d6c3ba06defdfa33e",
+        "output": "PIN_OBSERVER base scene=0 substeps=1 workers=1 physical_actual=a5e14a56ac287996 physical_expected=844fd61f59021a8a state_actual=25901bdfd968b993 state_expected=25901bdfd968b993 content_actual=fa45619fc83ac4cd content_expected=fa45619fc83ac4cd\nFAIL disabled spill reproduces the base law: spill-disabled Wave diverged from the pinned base law (scene 0, substeps 1, workers 1)\nWAVE_SPILL: 1 tests; 1 failures (47 registered)\n"
+      },
+      {
+        "arm": "foundation",
+        "source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "case": "stream draw zero is the earlier spill World",
+        "returncode": 1,
+        "command": [
+          "/dev/shm/cybersand009/wave-pin-observer/observer-foundation",
+          "--filter",
+          "stream draw zero is the earlier spill World"
+        ],
+        "log_sha256": "9da649520da5430b421691ca4445b006910165089078b82aa4969f7f130a2339",
+        "output": "PIN_OBSERVER stream ballistic=0 share=0 physical_actual=da3e0ecfe8efbf99 physical_expected=52e829f3cb1be141 state_actual=f005b77dbc1b9234 state_expected=f005b77dbc1b9234 content_actual=b44791811117ed51\nFAIL stream draw zero is the earlier spill World: stream_draw = 0 diverged from the pinned spill World (ballistic 0, share 0)\nWAVE_SPILL: 1 tests; 1 failures (47 registered)\n"
+      },
+      {
+        "arm": "m5",
+        "source": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+        "case": "disabled spill reproduces the base law",
+        "returncode": 1,
+        "command": [
+          "/dev/shm/cybersand009/wave-pin-observer/observer-m5",
+          "--filter",
+          "disabled spill reproduces the base law"
+        ],
+        "log_sha256": "77127577ad2fce9813bc9e66589d8f772231aa1fd510f42d6c3ba06defdfa33e",
+        "output": "PIN_OBSERVER base scene=0 substeps=1 workers=1 physical_actual=a5e14a56ac287996 physical_expected=844fd61f59021a8a state_actual=25901bdfd968b993 state_expected=25901bdfd968b993 content_actual=fa45619fc83ac4cd content_expected=fa45619fc83ac4cd\nFAIL disabled spill reproduces the base law: spill-disabled Wave diverged from the pinned base law (scene 0, substeps 1, workers 1)\nWAVE_SPILL: 1 tests; 1 failures (47 registered)\n"
+      },
+      {
+        "arm": "m5",
+        "source": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+        "case": "stream draw zero is the earlier spill World",
+        "returncode": 1,
+        "command": [
+          "/dev/shm/cybersand009/wave-pin-observer/observer-m5",
+          "--filter",
+          "stream draw zero is the earlier spill World"
+        ],
+        "log_sha256": "9da649520da5430b421691ca4445b006910165089078b82aa4969f7f130a2339",
+        "output": "PIN_OBSERVER stream ballistic=0 share=0 physical_actual=da3e0ecfe8efbf99 physical_expected=52e829f3cb1be141 state_actual=f005b77dbc1b9234 state_expected=f005b77dbc1b9234 content_actual=b44791811117ed51\nFAIL stream draw zero is the earlier spill World: stream_draw = 0 diverged from the pinned spill World (ballistic 0, share 0)\nWAVE_SPILL: 1 tests; 1 failures (47 registered)\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,353 @@
+name: Workbench production 002 source and independent Windows evaluator
+on:
+  push:
+    branches: ['integration/workbench-production-completion-002']
+    paths:
+      - 'godot/**'
+      - 'tools/**'
+      - 'docs/operations/workbench-production-002-evaluation.md'
+      - '.github/workflows/workbench-production-completion-002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: workbench-production-002-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+jobs:
+  linux-source:
+    name: Linux complete ordinary Workbench source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: candidate
+    steps:
+      - name: Preserve committed line endings
+        working-directory: .
+        run: git config --global core.autocrlf false
+      - name: Check out the pinned companion documentation workspace
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          persist-credentials: false
+          path: .
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: candidate
+      - name: Resolve the selected application tree
+        id: source_identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize retained native and Rapier inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          python - <<'PYCODE'
+          import os, subprocess, sys
+          paths = subprocess.check_output(['git', 'lfs', 'ls-files', '--name-only'], text=True).splitlines()
+          if not paths:
+              raise SystemExit('Missing committed runtime input population')
+          command = [sys.executable, 'tools/ci/materialize_lfs.py', '--expected-source', os.environ['GITHUB_SHA'],
+                     '--allowance-seconds', '1200', '--output', 'evidence/lfs']
+          for path in paths:
+              command.extend(['--include', path])
+          subprocess.run(command, check=True)
+          PYCODE
+          mkdir -p evidence
+          python -c "import sys,json; from pathlib import Path; sys.path.insert(0,'tools/ci'); from check_repository import verify_runtime; root=Path('.').resolve(); errors=[e for p in (root/'godot/addons/cybersand_native').glob('runtime-provenance*.json') for e in verify_runtime(root,json.loads(p.read_text()))]; report={'scope':'native source/runtime identity','errors':errors}; Path('evidence/source-runtime.json').write_text(json.dumps(report,indent=2)); print(report); sys.exit(bool(errors))"
+          python tools/ci/check_ci_provider_policy.py
+          python tools/ci/test_creative_workflow_003.py
+          python -m unittest discover -s tools/wb_production -p 'test_*.py'
+          python tools/wb_ergonomics/test_maintenance_native_camera_qualification.py
+          python tools/wb_ergonomics/test_maintenance_restart_qualification.py
+          python tools/ci/test_workbench_production_package.py
+          python tools/ci/test_reuse_verified_lfs.py
+      - name: Evaluate focused creative workflow retrieval routes
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-creative-workflow.json --output evidence/creative-workflow-retrieval.json
+          python -c "import json; from pathlib import Path; print('CREATIVE_WORKFLOW_RETRIEVAL ' + json.dumps(json.loads(Path('evidence/creative-workflow-retrieval.json').read_text())['summary'], sort_keys=True))"
+          python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-workbench-production-002.json --output evidence/workbench-production-retrieval.json
+          python -c "import json; from pathlib import Path; print('WORKBENCH_PRODUCTION_RETRIEVAL ' + json.dumps(json.loads(Path('evidence/workbench-production-retrieval.json').read_text())['summary'], sort_keys=True))"
+      - name: Check complete documentation and acquire the pinned official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/check_docs.py
+          python tools/ci/check_m11_consistency.py
+          python tools/ci/check_repository.py
+          python tools/wb_ergonomics/setup_engine.py --output "$RUNNER_TEMP/workbench-engine"
+      - name: Check out accepted main for the original Linux save control
+        if: runner.os == 'Linux'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7b991938a2b66e3d82e062873eac654eada02282
+          persist-credentials: false
+          path: baseline-source
+      - name: Copy identical committed runtime objects into the baseline
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PYCODE'
+          import shutil, subprocess
+          from pathlib import Path
+          for path in subprocess.check_output(['git', 'lfs', 'ls-files', '--name-only'], text=True).splitlines():
+              current = subprocess.check_output(['git', 'show', 'HEAD:' + path])
+              baseline = subprocess.check_output(['git', '-C', '../baseline-source', 'show', 'HEAD:' + path])
+              if current != baseline:
+                  raise SystemExit('Baseline runtime pointer differs: ' + path)
+              shutil.copyfile(path, Path('../baseline-source') / path)
+          PYCODE
+      - name: Prepare the retained Linux software display
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash tools/ci/prepare_linux_display.sh
+      - name: Execute complete Linux A+B+C source populations and baseline control
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        run: xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' python tools/wb_production/qualification.py source --expected-source "$GITHUB_SHA" --engine "$GODOT_EXE" --console "$GODOT_CONSOLE" --archive "$GODOT_ARCHIVE" --baseline ../baseline-source --output evidence/source
+      - name: Verify additive source retirement and preserve the actual gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/wb_production/retirement.py --expected-source "$GITHUB_SHA" --expected-tree "${{ steps.source_identity.outputs.tree }}" --engine "$GODOT_CONSOLE" --output evidence/response-retirement
+          python tools/wb_production/gallery.py --evidence evidence/source --output evidence/gallery --expected-source "$GITHUB_SHA" --expected-tree "${{ steps.source_identity.outputs.tree }}" --emit-frames
+      - name: Retain original source evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workbench-production-002-${{ runner.os }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/evidence/
+          if-no-files-found: warn
+
+  windows-source:
+    name: Windows complete Workbench and portable evaluator
+    outputs:
+      application_tree: ${{ steps.source_identity.outputs.tree }}
+      evaluator_artifact_id: ${{ steps.evaluator_artifact.outputs.artifact-id }}
+    runs-on: windows-2022
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: candidate
+    steps:
+      - name: Preserve committed line endings
+        working-directory: .
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: candidate
+      - name: Resolve the selected application tree
+        id: source_identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize retained native and Rapier inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          python - <<'PYCODE'
+          import os, subprocess, sys
+          paths = subprocess.check_output(['git', 'lfs', 'ls-files', '--name-only'], text=True).splitlines()
+          if not paths:
+              raise SystemExit('Missing committed runtime input population')
+          command = [sys.executable, 'tools/ci/materialize_lfs.py', '--expected-source', os.environ['GITHUB_SHA'],
+                     '--allowance-seconds', '1200', '--output', 'evidence/lfs']
+          for path in paths:
+              command.extend(['--include', path])
+          subprocess.run(command, check=True)
+          PYCODE
+          mkdir -p evidence
+          python -c "import sys,json; from pathlib import Path; sys.path.insert(0,'tools/ci'); from check_repository import verify_runtime; root=Path('.').resolve(); errors=[e for p in (root/'godot/addons/cybersand_native').glob('runtime-provenance*.json') for e in verify_runtime(root,json.loads(p.read_text()))]; report={'scope':'native source/runtime identity','errors':errors}; Path('evidence/source-runtime.json').write_text(json.dumps(report,indent=2)); print(report); sys.exit(bool(errors))"
+          python tools/ci/check_ci_provider_policy.py
+          python tools/ci/test_creative_workflow_003.py
+          python -m unittest discover -s tools/wb_production -p 'test_*.py'
+          python tools/wb_ergonomics/test_maintenance_native_camera_qualification.py
+          python tools/wb_ergonomics/test_maintenance_restart_qualification.py
+          python tools/ci/test_workbench_production_package.py
+          python tools/ci/test_reuse_verified_lfs.py
+      - name: Acquire and authenticate the pinned official engine
+        shell: bash
+        run: python tools/wb_ergonomics/setup_engine.py --output "$RUNNER_TEMP/workbench-engine"
+      - name: Execute complete Windows A+B+C source populations
+        if: runner.os == 'Windows'
+        shell: bash
+        run: python tools/wb_production/qualification.py source --expected-source "$GITHUB_SHA" --engine "$GODOT_EXE" --console "$GODOT_CONSOLE" --archive "$GODOT_ARCHIVE" --output evidence/source
+      - name: Verify additive source retirement and preserve the actual gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/wb_production/retirement.py --expected-source "$GITHUB_SHA" --expected-tree "${{ steps.source_identity.outputs.tree }}" --engine "$GODOT_CONSOLE" --output evidence/response-retirement
+          python tools/wb_production/gallery.py --evidence evidence/source --output evidence/gallery --expected-source "$GITHUB_SHA" --expected-tree "${{ steps.source_identity.outputs.tree }}" --emit-frames
+      - name: Checkout pristine packaging source
+        if: runner.os == 'Windows'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: packaging-source
+      - name: Build portable workflow evaluator
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: packaging-source
+        run: |
+          git lfs install --local
+          python tools/ci/reuse_verified_lfs.py --source ../candidate --destination . --expected-source $env:GITHUB_SHA --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:GITHUB_WORKSPACE/candidate/evidence/packaging-lfs-reuse.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Verified packaging input reuse failed' }
+          $notices = Join-Path $env:RUNNER_TEMP 'workflow-notices'
+          New-Item -ItemType Directory -Force $notices | Out-Null
+          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe -fL --retry 3 -o (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Pinned notices acquisition failed' }
+          }
+          $license = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          curl.exe -fL --retry 3 -o $license 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime license acquisition failed' }
+          curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Developer license acquisition failed' }
+          $vc = Join-Path $env:RUNNER_TEMP 'workflow-vc-runtime'
+          ./tools/ci/stage_windows_vc_runtime.ps1 -Output $vc -License $license -DeveloperLicense $developerLicense
+          $engine = Join-Path (Split-Path $env:GODOT_EXE) 'Godot_v4.7-stable_win64.exe'
+          $headless = Join-Path $env:GITHUB_WORKSPACE 'candidate/evidence/source/creative-headless/summary.json'
+          $displayed = Join-Path $env:GITHUB_WORKSPACE 'candidate/evidence/source/creative-displayed/summary.json'
+          $persistence = Join-Path $env:GITHUB_WORKSPACE 'candidate/evidence/source/persistence/qualification.json'
+          $ergonomics = Join-Path $env:GITHUB_WORKSPACE 'candidate/evidence/source/ergonomics/qualification.json'
+          python tools/package_workbench_production_002.py build --engine $engine --engine-notices $notices --vc-runtime $vc --headless $headless --displayed $displayed --persistence $persistence --ergonomics $ergonomics --output build/CyberSand-Workbench-Production-002-Windows
+          if ($LASTEXITCODE -ne 0) { throw 'Source-bound packaging refused' }
+          python tools/package_workbench_production_002.py zip --output build/CyberSand-Workbench-Production-002-Windows
+          if ($LASTEXITCODE -ne 0) { throw 'Archive verification failed' }
+          python -c "import hashlib,json; from pathlib import Path; p=Path('build/CyberSand-Workbench-Production-002-Windows'); m=json.loads((p/'candidate-manifest.json').read_text()); z=p.with_suffix('.zip'); print('WORKFLOW_PORTABLE_PACKAGE ' + json.dumps({'source_commit':m['source_commit'],'source_tree':m['source_tree'],'archive_sha256':z.with_suffix('.zip.sha256').read_text().split()[0],'archive_bytes':z.stat().st_size,'manifest_sha256':hashlib.sha256((p/'candidate-manifest.json').read_bytes()).hexdigest(),'immutable_file_count':len(m['files_sha256'])},sort_keys=True))"
+          if ($LASTEXITCODE -ne 0) { throw 'Portable identity recording failed' }
+          $archive = Get-Item 'build/CyberSand-Workbench-Production-002-Windows.zip'
+          $manifest = Get-Content 'build/CyberSand-Workbench-Production-002-Windows/candidate-manifest.json' -Raw | ConvertFrom-Json
+          @{schema='workbench-production-002-producer-v1'; source_commit=$manifest.source_commit; source_tree=$manifest.source_tree; archive_sha256=(Get-FileHash $archive.FullName -Algorithm SHA256).Hash.ToLowerInvariant(); archive_bytes=$archive.Length; producer=@{repository=$env:GITHUB_REPOSITORY; run_id=$env:GITHUB_RUN_ID; run_attempt=$env:GITHUB_RUN_ATTEMPT; job=$env:GITHUB_JOB}} | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 'build/workbench-production-002-producer.json'
+      - name: Upload Windows evaluator for independent extraction
+        if: runner.os == 'Windows' && success()
+        id: evaluator_artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workbench-production-002-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            packaging-source/build/CyberSand-Workbench-Production-002-Windows.zip
+            packaging-source/build/CyberSand-Workbench-Production-002-Windows.zip.sha256
+            packaging-source/build/workbench-production-002-producer.json
+          if-no-files-found: error
+          compression-level: 0
+      - name: Retain original source evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workbench-production-002-${{ runner.os }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/evidence/
+          if-no-files-found: warn
+
+  extracted-windows:
+    name: Independent extracted Windows execution
+    needs: [windows-source]
+    if: ${{ always() && needs.windows-source.result == 'success' }}
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-source.outputs.evaluator_artifact_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: downloaded
+      - name: Verify actual archive and extract to a fresh path containing spaces
+        shell: pwsh
+        run: |
+          $zip = (Resolve-Path 'downloaded/CyberSand-Workbench-Production-002-Windows.zip').Path
+          $expected = ((Get-Content ($zip + '.sha256') -Raw) -split '\s+')[0]
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'Archive hash mismatch' }
+          $producer = Get-Content 'downloaded/workbench-production-002-producer.json' -Raw | ConvertFrom-Json
+          if ($producer.schema -ne 'workbench-production-002-producer-v1' -or $producer.source_commit -ne $env:GITHUB_SHA -or $producer.source_tree -ne '${{ needs.windows-source.outputs.application_tree }}') { throw 'Producer source identity mismatch' }
+          if ($producer.producer.repository -ne $env:GITHUB_REPOSITORY -or $producer.producer.run_id -ne $env:GITHUB_RUN_ID -or $producer.archive_sha256 -ne $actual -or $producer.archive_bytes -ne (Get-Item $zip).Length) { throw 'Producer archive custody mismatch' }
+          $evidence = Join-Path $env:RUNNER_TEMP 'independent-evidence'
+          New-Item -ItemType Directory -Force $evidence | Out-Null
+          @{schema='workbench-production-002-independent-transfer-v1'; artifact_id='${{ needs.windows-source.outputs.evaluator_artifact_id }}'; producer=$producer; consumer=@{run_id=$env:GITHUB_RUN_ID; run_attempt=$env:GITHUB_RUN_ATTEMPT; job=$env:GITHUB_JOB}; actual_archive_sha256=$actual; actual_archive_bytes=(Get-Item $zip).Length} | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $evidence 'archive-transfer.json')
+          Write-Output ('WORKFLOW_EXTRACTED_ARCHIVE ' + (@{sha256=$actual; bytes=(Get-Item $zip).Length; expected_source=$env:GITHUB_SHA} | ConvertTo-Json -Compress))
+          $destination = Join-Path $env:RUNNER_TEMP 'Independent Workflow Installation'
+          Expand-Archive $zip $destination
+          'PACKAGE=' + (Join-Path $destination 'CyberSand-Workbench-Production-002-Windows') | Out-File -Append $env:GITHUB_ENV
+          'EVIDENCE=' + (Join-Path $env:RUNNER_TEMP 'independent-evidence') | Out-File -Append $env:GITHUB_ENV
+      - name: Verify all immutable bytes and execute the shipped CMD
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          $identity = Get-Content 'candidate-manifest.json' -Raw | ConvertFrom-Json
+          if ($identity.source_commit -ne $env:GITHUB_SHA) { throw 'Extracted source differs from this campaign' }
+          if ($identity.source_tree -ne '${{ needs.windows-source.outputs.application_tree }}') { throw 'Extracted tree differs from the producing source job' }
+          python tools/package_workbench_production_002.py verify --output .
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted inventory rejected' }
+          python tools/package_workbench_production_002.py smoke --output . --evidence "$env:EVIDENCE/launcher"
+          if ($LASTEXITCODE -ne 0) { throw 'Actual extracted launcher failed' }
+      - name: Exercise every original A+B+C population from the actual installation
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          $engine = Join-Path $env:PACKAGE 'Godot_v4.7-stable_win64.exe'
+          $console = Join-Path $env:PACKAGE 'Godot_v4.7-stable_win64_console.exe'
+          python tools/wb_production/qualification.py extracted --expected-source $env:GITHUB_SHA --engine $engine --console $console --output "$env:EVIDENCE/populations"
+          if ($LASTEXITCODE -ne 0) { throw 'Installed complete Workbench campaign failed' }
+          python tools/package_workbench_production_002.py verify --output .
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable payload changed during qualification' }
+      - name: Verify additive installed retirement and preserve the actual gallery
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          $console = Join-Path $env:PACKAGE 'Godot_v4.7-stable_win64_console.exe'
+          python tools/wb_production/retirement.py --installed --expected-source $env:GITHUB_SHA --expected-tree '${{ needs.windows-source.outputs.application_tree }}' --engine $console --output "$env:EVIDENCE/response-retirement"
+          if ($LASTEXITCODE -ne 0) { throw 'Installed retirement witness failed' }
+          python tools/wb_production/gallery.py --evidence "$env:EVIDENCE/populations" --output "$env:EVIDENCE/gallery" --expected-source $env:GITHUB_SHA --expected-tree '${{ needs.windows-source.outputs.application_tree }}' --emit-frames
+          if ($LASTEXITCODE -ne 0) { throw 'Actual installed gallery refused' }
+      - name: Recheck independent original evidence and frames
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/populations/creative-headless/summary.json" --summary "$env:EVIDENCE/populations/creative-displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/05-art-menu-arcology-review.png --frame-file test_art_workflow_extension/06-art-menu-arcology-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_architecture_collaborative_ui/collaborative-module-semantics.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
+          if ($LASTEXITCODE -ne 0) { throw 'Independent original evidence replay failed' }
+      - name: Retain independent original receipts and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workbench-production-002-extracted-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/independent-evidence/
+          if-no-files-found: warn

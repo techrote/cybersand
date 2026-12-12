@@ -1,0 +1,29 @@
+{
+  "all_processes_natural_zero": true,
+  "all_raw_logs_processes_and_commands_exact": true,
+  "attempt": 1,
+  "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+  "case_count": 99,
+  "delivered_inner_sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+  "job_id": 145037913222,
+  "lifecycle": {
+    "checks": 4580,
+    "failures": [],
+    "natural_returncode": 0,
+    "seconds": 1.0309999999999775
+  },
+  "native_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+  "ok": true,
+  "original_artifact_id": 15841525955,
+  "original_zip_sha256": "1618bea91d32d553e32f20aafe82669d645eadcfb5700010991a08d1bcdac180",
+  "owner_physical_acceptance": false,
+  "payload_files": 2806,
+  "rows_verified": 100,
+  "run_id": 47327522673,
+  "schema": "cybersand.cumulative-admission.extracted-registry-independent-readback.v1",
+  "scope": "Actual independently downloaded/extracted Windows complete99 registry; separate graphical archive review originally failed its capture-label apparatus and requires a new unchanged-ZIP run.",
+  "sealed_payload_unchanged": true,
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "strict_utf8_terminals_verified": 89,
+  "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf"
+}

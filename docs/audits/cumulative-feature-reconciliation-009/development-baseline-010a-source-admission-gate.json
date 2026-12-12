@@ -1,0 +1,1542 @@
+{
+  "baseline": "0fd4af5987e77db4da3e37c757cf2c0917ae9e15",
+  "capability_digest": "c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92",
+  "catalogue_digest": "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d",
+  "fallback_slush_density": 1100,
+  "generated_native_consumer": {
+    "consumer": "native/src/material_rules.cpp",
+    "disposition": "Draft/HOLD",
+    "fields": [
+      "hard_surface",
+      "granular_support"
+    ],
+    "identity_transition": true,
+    "input_count": 4,
+    "issue": 807,
+    "record": "docs/audits/2026-12-02-megaflora-002-source-transition.md",
+    "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb"
+  },
+  "identity_successor": {
+    "additional_cell_bytes": 0,
+    "appended_ids": [
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197
+    ],
+    "appended_kernels": [],
+    "development_bits": 8,
+    "disposition": "Draft/HOLD",
+    "existing_cell_bytes": 8,
+    "explicit_new_hard_surface_ids": [
+      186,
+      187,
+      188,
+      189,
+      191,
+      194,
+      196,
+      197
+    ],
+    "from_schema": 4,
+    "identity_source_commit": "3c5e95ca71f5b4276e2607979ae6d11378b51a32",
+    "input_count": 41,
+    "invalid_id": 10,
+    "mission": "MEGAFLORA-002",
+    "nutrient_bits": 8,
+    "predecessor_commit": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+    "prior_identity_successor": {
+      "appended_ids": [
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185
+      ],
+      "appended_kernels": [
+        33
+      ],
+      "disposition": "Draft/HOLD",
+      "explicit_new_hard_surface_ids": [
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        175,
+        176,
+        181,
+        182,
+        183,
+        184
+      ],
+      "from_schema": 3,
+      "input_count": 41,
+      "invalid_id": 10,
+      "material_id_bits": 8,
+      "maximum_write_radius": 1,
+      "mission": "MEGAFLORA-001",
+      "predecessor_commit": "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4",
+      "prior_identity_successor": {
+        "appended_ids": [
+          161,
+          162,
+          163,
+          164,
+          165,
+          166
+        ],
+        "appended_kernels": [
+          31,
+          32
+        ],
+        "disposition": "Draft/HOLD",
+        "from_schema": 2,
+        "input_count": 36,
+        "invalid_id": 10,
+        "material_id_bits": 8,
+        "maximum_write_radius": 1,
+        "mission": "MATERIAL-RENAISSANCE-002",
+        "predecessor_commit": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+        "prior_identity_successor": {
+          "appended_ids": [
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160
+          ],
+          "disposition": "Draft/HOLD",
+          "from_schema": 1,
+          "input_count": 34,
+          "invalid_id": 10,
+          "issue": 807,
+          "material_id_bits": 8,
+          "maximum_write_radius": 2,
+          "predecessor_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+          "record": "docs/audits/2026-11-30-material-renaissance-source-transition.md",
+          "retained_material_rows": 132,
+          "retained_pair_rules": 56,
+          "retained_specialized_rules": 19,
+          "runtime_execution": false,
+          "source_commit": "6daaf1f3b9680778d0af2f5fff8c25318d6a2a96",
+          "to_schema": 2
+        },
+        "record": "docs/audits/2026-12-01-material-renaissance002-capability-fallback-correction.md",
+        "retained_material_rows": 161,
+        "retained_pair_rules": 56,
+        "retained_specialized_rules": 19,
+        "runtime_execution": false,
+        "source_commit": "31d704d494ff0d777bda25e210c0cec2d2749467",
+        "to_schema": 3
+      },
+      "record": "docs/audits/2026-12-01-megaflora-001-catalogue-transition.md",
+      "retained_material_rows": 167,
+      "retained_pair_rules": 56,
+      "retained_specialized_rules": 19,
+      "runtime_execution": false,
+      "source_commit": "3fe916bd53f6bb1dd14254d8f9583be878498e06",
+      "to_schema": 4
+    },
+    "record": "docs/audits/2026-12-02-megaflora-002-source-transition.md",
+    "retained_material_rows": 186,
+    "reviewed_capability_readers": {
+      "consumers": [
+        "native/include/cybersand/material_mechanical_compat.hpp",
+        "native/src/material_rules.cpp",
+        "native/tests/test_material_mechanical_descriptor.cpp"
+      ],
+      "disposition": "Draft/HOLD",
+      "fields": [
+        "hard_surface",
+        "granular_support"
+      ],
+      "identity_transition": false,
+      "inputs_lf_sha256": {
+        "native/include/cybersand/material_mechanical_compat.hpp": "e5a7bb9a1ca273e44c5b0afa5f2584438f0c3245131f36c9bd9e0e8e3296f0ff",
+        "native/tests/test_material_mechanical_descriptor.cpp": "e699cff5c72b83fb71560b441a029093365d6836af759c9ec787754947c1269d"
+      },
+      "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJECTSHARD-M5",
+      "record": "docs/audits/cumulative-feature-reconciliation-009/objectshard-capability-readers.md",
+      "runtime_execution": false,
+      "source_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5"
+    },
+    "reviewed_optimizations": {
+      "base_source_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "disposition": "Draft/HOLD",
+      "input_count": 50,
+      "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+      "runtime_execution": false,
+      "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+      "transitions": [
+        {
+          "from_lf_sha256": "72c02ca9174392daca812b4f521ae73fbaaac21d228fdea6bbbbc7589e24896b",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "a52f9f16510283c35d332e6edab9024d47e6a6c0",
+          "to_lf_sha256": "919591b3243a245f3d4c136aaaaec633a5fddb8324dd2fa2809d7282ab166e5a"
+        },
+        {
+          "from_lf_sha256": "22a0fb3bbdd55782c7453043c4054711edc5dad6d6b46c0e070d299b23393ccb",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world_megaflora.inc",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "a45b299bfbcbb96b9bda9c5bdc15436b15e9b660",
+          "to_lf_sha256": "eac2c31a8570202055fe3c9b5963487b9895333c3cf90f64f6caeaa2af20bcf8"
+        },
+        {
+          "from_lf_sha256": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/megaflora.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "44c5ae87ee123b4e1cff986619f1e48a66dd798f",
+          "to_lf_sha256": "684c59de7646802a9f9e798075ba38970262b193d7e2b9e221e6cbfa95b58dda"
+        },
+        {
+          "from_lf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/megaflora_work_census.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "44c5ae87ee123b4e1cff986619f1e48a66dd798f",
+          "to_lf_sha256": "dc55edd7bc2a9a00a6b33b1e08ea3c2fa001c029020443f9023a241d71159f2d"
+        },
+        {
+          "from_lf_sha256": "eac2c31a8570202055fe3c9b5963487b9895333c3cf90f64f6caeaa2af20bcf8",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world_megaflora.inc",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "44c5ae87ee123b4e1cff986619f1e48a66dd798f",
+          "to_lf_sha256": "053187d4f575c04195cfe42a136cda6d4d2989a63ed0367d76d830eefe19a157"
+        },
+        {
+          "from_lf_sha256": "684c59de7646802a9f9e798075ba38970262b193d7e2b9e221e6cbfa95b58dda",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/megaflora.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "efb048e2effb0c27667a7aa295dc187bd134c6a2",
+          "to_lf_sha256": "1dca4d6f9d13c5f25b58615babc50523b07ae107c5f85608ea3c38e560cd5ab4"
+        },
+        {
+          "from_lf_sha256": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/megaflora_fungal.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "efb048e2effb0c27667a7aa295dc187bd134c6a2",
+          "to_lf_sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604"
+        },
+        {
+          "from_lf_sha256": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/megaflora_woody.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "efb048e2effb0c27667a7aa295dc187bd134c6a2",
+          "to_lf_sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469"
+        },
+        {
+          "from_lf_sha256": "053187d4f575c04195cfe42a136cda6d4d2989a63ed0367d76d830eefe19a157",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world_megaflora.inc",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "efb048e2effb0c27667a7aa295dc187bd134c6a2",
+          "to_lf_sha256": "84d79096683170d34a1a01b7cc2a0b8ba5ff9bffe8c3c4b9c83b97ac9fbf494e"
+        },
+        {
+          "from_lf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/native_work_profile.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "a063bbd79a964b330daa2786d37764602b522701",
+          "to_lf_sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441"
+        },
+        {
+          "from_lf_sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "a063bbd79a964b330daa2786d37764602b522701",
+          "to_lf_sha256": "464a18114c585cd72efce43d05d8bae36f871b0e4005d1e3dc91eb4bcb1e2783"
+        },
+        {
+          "from_lf_sha256": "919591b3243a245f3d4c136aaaaec633a5fddb8324dd2fa2809d7282ab166e5a",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "a063bbd79a964b330daa2786d37764602b522701",
+          "to_lf_sha256": "ab3df5b881a17c8e18bd923bf62073e72326eaedfa28c1f3359a1f0246d03846"
+        },
+        {
+          "from_lf_sha256": "84d79096683170d34a1a01b7cc2a0b8ba5ff9bffe8c3c4b9c83b97ac9fbf494e",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world_megaflora.inc",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "1643fb9188efd301d4a068c2cd5e643c5e81a0b5",
+          "to_lf_sha256": "d0f7e2ea8bfc461f21b8366eb2917362736d0276051c50efb57c7d03d4294023"
+        },
+        {
+          "from_lf_sha256": "1dca4d6f9d13c5f25b58615babc50523b07ae107c5f85608ea3c38e560cd5ab4",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/megaflora.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "bd2aec0bdbf73f4cb377a2f7896986a81845b1bf",
+          "to_lf_sha256": "61a8e7a88d5caac4b7cbaf4ea860ae0c58b6baba8e3433b13711449b6db195a0"
+        },
+        {
+          "from_lf_sha256": "dc55edd7bc2a9a00a6b33b1e08ea3c2fa001c029020443f9023a241d71159f2d",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/megaflora_work_census.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "bd2aec0bdbf73f4cb377a2f7896986a81845b1bf",
+          "to_lf_sha256": "560a2f7d7b1bb8df7a65d59baa8d935a6b621c87ea711b949124a0381ddb3843"
+        },
+        {
+          "from_lf_sha256": "d0f7e2ea8bfc461f21b8366eb2917362736d0276051c50efb57c7d03d4294023",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world_megaflora.inc",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "bd2aec0bdbf73f4cb377a2f7896986a81845b1bf",
+          "to_lf_sha256": "b206792052c2769251d579ca6b606a2e05702a835b02406ee062c5620d9a4fa3"
+        },
+        {
+          "from_lf_sha256": "61a8e7a88d5caac4b7cbaf4ea860ae0c58b6baba8e3433b13711449b6db195a0",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/megaflora.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "09e0496158d21e97116f2c79c89bf12cc5c7b21d",
+          "to_lf_sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4"
+        },
+        {
+          "from_lf_sha256": "b206792052c2769251d579ca6b606a2e05702a835b02406ee062c5620d9a4fa3",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world_megaflora.inc",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "09e0496158d21e97116f2c79c89bf12cc5c7b21d",
+          "to_lf_sha256": "5ac149832d033ae08670e22950f3d6bd6648aaf20a9a6cc76700e84374585c09"
+        },
+        {
+          "from_lf_sha256": "464a18114c585cd72efce43d05d8bae36f871b0e4005d1e3dc91eb4bcb1e2783",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1",
+          "to_lf_sha256": "a1a5541773a3e3499c4bfbab5a08ae2a82eaec413471c43d059f367e77784e17"
+        },
+        {
+          "from_lf_sha256": "ab3df5b881a17c8e18bd923bf62073e72326eaedfa28c1f3359a1f0246d03846",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1",
+          "to_lf_sha256": "63715b8683ac0a343866b6db6d2960897ff352df3f9a6eedb2d0d5826b9a48ed"
+        },
+        {
+          "from_lf_sha256": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world_wave.inc",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1",
+          "to_lf_sha256": "9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f"
+        },
+        {
+          "from_lf_sha256": "a1a5541773a3e3499c4bfbab5a08ae2a82eaec413471c43d059f367e77784e17",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "fcfc1a3df22c7b8f60a557648a6cac9903fe664b",
+          "to_lf_sha256": "6d7f8aca6158c98cc84355309dcf4dc770764ca89421ee44cfebf9e818a4c6a0"
+        },
+        {
+          "from_lf_sha256": "63715b8683ac0a343866b6db6d2960897ff352df3f9a6eedb2d0d5826b9a48ed",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "fcfc1a3df22c7b8f60a557648a6cac9903fe664b",
+          "to_lf_sha256": "b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6"
+        },
+        {
+          "from_lf_sha256": "5ac149832d033ae08670e22950f3d6bd6648aaf20a9a6cc76700e84374585c09",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/src/world_megaflora.inc",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "fcfc1a3df22c7b8f60a557648a6cac9903fe664b",
+          "to_lf_sha256": "5aaf395caaf9e5c1b68074bec93f132a0b603116ff10d24d0eb921e43cb98f82"
+        },
+        {
+          "from_lf_sha256": "6d7f8aca6158c98cc84355309dcf4dc770764ca89421ee44cfebf9e818a4c6a0",
+          "mission": "MEGAFLORA-PERFORMANCE-001",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/megaflora-performance-001-exact-source-admission.md",
+          "source_commit": "6e4b6d7560f1cb7c8ed12b6de5558b8530e08cab",
+          "to_lf_sha256": "226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba"
+        },
+        {
+          "from_lf_sha256": "b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/material-renaissance-convergence-002/exact-source-admission.md",
+          "source_commit": "0da79b4716889bd4916ddf0c59b30c9d6f646a30",
+          "to_lf_sha256": "976d7f776f773c3059866b754f6048bd346e2cfc75355be05131daa3ae93b6a5"
+        },
+        {
+          "from_lf_sha256": "226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/material-renaissance-convergence-002/exact-source-admission.md",
+          "source_commit": "0da79b4716889bd4916ddf0c59b30c9d6f646a30",
+          "to_lf_sha256": "579c341dc5b996eb638b63bf14b62327705623d50f7a5dee8665ab37fa7e8b14"
+        },
+        {
+          "from_lf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/include/cybersand/botanical_noop_cache.hpp",
+          "record": "docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md",
+          "source_commit": "ec22e4db8f91354c8b65bee7975c1dd0246e5414",
+          "to_lf_sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939"
+        },
+        {
+          "from_lf_sha256": "976d7f776f773c3059866b754f6048bd346e2cfc75355be05131daa3ae93b6a5",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md",
+          "source_commit": "ec22e4db8f91354c8b65bee7975c1dd0246e5414",
+          "to_lf_sha256": "8061280136ee99db6a61abfa0ac23f5727542675099fd8fc9c459fe554587296"
+        },
+        {
+          "from_lf_sha256": "8061280136ee99db6a61abfa0ac23f5727542675099fd8fc9c459fe554587296",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md",
+          "source_commit": "165e3cca1c7e7319f4c4e714b8931407c964e690",
+          "to_lf_sha256": "d617add8f3912352b3cd7d0a16b7d22b0f9105347d558630cf9b87142091572c"
+        },
+        {
+          "from_lf_sha256": "579c341dc5b996eb638b63bf14b62327705623d50f7a5dee8665ab37fa7e8b14",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md",
+          "source_commit": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+          "to_lf_sha256": "6665dce0f5fbf6f5e5ab592cce6f47857ff37b5706446a7a3116c66a599b80be"
+        },
+        {
+          "from_lf_sha256": "d617add8f3912352b3cd7d0a16b7d22b0f9105347d558630cf9b87142091572c",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md",
+          "source_commit": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+          "to_lf_sha256": "23923b61749a263be5d3b55be7e5528299e8a80d901a3afa624138ecf7ba3bdd"
+        },
+        {
+          "from_lf_sha256": "5aaf395caaf9e5c1b68074bec93f132a0b603116ff10d24d0eb921e43cb98f82",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/src/world_megaflora.inc",
+          "record": "docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md",
+          "source_commit": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+          "to_lf_sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+        },
+        {
+          "from_lf_sha256": "23923b61749a263be5d3b55be7e5528299e8a80d901a3afa624138ecf7ba3bdd",
+          "mission": "MATERIAL-RENAISSANCE-CONVERGENCE-002",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/material-renaissance-convergence-002/kernel-projection-source-admission.md",
+          "source_commit": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+          "to_lf_sha256": "b2a0912d335acc717e1c17e016b6871e1b90257733850ffccd5927f9dd63d477"
+        },
+        {
+          "from_lf_sha256": "560a2f7d7b1bb8df7a65d59baa8d935a6b621c87ea711b949124a0381ddb3843",
+          "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+          "path": "native/include/cybersand/megaflora_work_census.hpp",
+          "record": "docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md",
+          "source_commit": "abdc119f935d2a0f36bbd5cb9b28710cada12366",
+          "to_lf_sha256": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558"
+        },
+        {
+          "from_lf_sha256": "6665dce0f5fbf6f5e5ab592cce6f47857ff37b5706446a7a3116c66a599b80be",
+          "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md",
+          "source_commit": "abdc119f935d2a0f36bbd5cb9b28710cada12366",
+          "to_lf_sha256": "9944741399fab74528e3165bfff6672ad26226b3e75d1d6e1fccd7ca2e3e2af3"
+        },
+        {
+          "from_lf_sha256": "b2a0912d335acc717e1c17e016b6871e1b90257733850ffccd5927f9dd63d477",
+          "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md",
+          "source_commit": "abdc119f935d2a0f36bbd5cb9b28710cada12366",
+          "to_lf_sha256": "360505adfb17e2c665076008872df7770befae647fddf9c382ae070206a3cb8a"
+        },
+        {
+          "from_lf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+          "path": "native/src/world_base_kernels.inc",
+          "record": "docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md",
+          "source_commit": "abdc119f935d2a0f36bbd5cb9b28710cada12366",
+          "to_lf_sha256": "27791b071532d55026a5ba647238e8b1e103ecacf215a0b3d90983abeedaf8d0"
+        },
+        {
+          "from_lf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+          "path": "native/src/world_pair_reaction.inc",
+          "record": "docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md",
+          "source_commit": "abdc119f935d2a0f36bbd5cb9b28710cada12366",
+          "to_lf_sha256": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5"
+        },
+        {
+          "from_lf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+          "path": "native/src/world_rule_prelude.inc",
+          "record": "docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md",
+          "source_commit": "abdc119f935d2a0f36bbd5cb9b28710cada12366",
+          "to_lf_sha256": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478"
+        },
+        {
+          "from_lf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mission": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+          "path": "native/src/world_water_rule.inc",
+          "record": "docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md",
+          "source_commit": "abdc119f935d2a0f36bbd5cb9b28710cada12366",
+          "to_lf_sha256": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70"
+        },
+        {
+          "from_lf_sha256": "9944741399fab74528e3165bfff6672ad26226b3e75d1d6e1fccd7ca2e3e2af3",
+          "mission": "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+          "to_lf_sha256": "9e0041ef3d8afa74aa3cefe0c7b3c3729dfa64a8ca7b19828d11016434c145b8"
+        },
+        {
+          "from_lf_sha256": "360505adfb17e2c665076008872df7770befae647fddf9c382ae070206a3cb8a",
+          "mission": "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+          "to_lf_sha256": "5bbd171ed83498bf97ba991a1a68a95a7464e1a01686578a5fe6dd64e3a7c93a"
+        },
+        {
+          "from_lf_sha256": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04",
+          "mission": "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002",
+          "path": "native/src/world_pressure.inc",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+          "to_lf_sha256": "e7c7980c490ccf1bbc9019b2be45dbff3bcf16e3670412d458710438c4c58ec6"
+        },
+        {
+          "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+          "mission": "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002",
+          "path": "native/src/world_quantity.inc",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+          "to_lf_sha256": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97"
+        },
+        {
+          "from_lf_sha256": "9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f",
+          "mission": "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002",
+          "path": "native/src/world_wave.inc",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+          "to_lf_sha256": "b76e05837703c5d1977ad0dcfe7105e938db3974fdda5c551a7e4beffdc408dd"
+        },
+        {
+          "from_lf_sha256": "9e0041ef3d8afa74aa3cefe0c7b3c3729dfa64a8ca7b19828d11016434c145b8",
+          "mission": "CUMULATIVE-MECHANICAL-RECONCILIATION-001",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+          "to_lf_sha256": "c1eb17e7bbc4bad3b9491057bbea486013f524d5afa7879b229a29937f8d59d2"
+        },
+        {
+          "from_lf_sha256": "5bbd171ed83498bf97ba991a1a68a95a7464e1a01686578a5fe6dd64e3a7c93a",
+          "mission": "CUMULATIVE-MECHANICAL-RECONCILIATION-001",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+          "to_lf_sha256": "41b910937856bc42692bc4d126f372078cc8d7e38c4b5b213b3faee1b04ae488"
+        },
+        {
+          "from_lf_sha256": "27791b071532d55026a5ba647238e8b1e103ecacf215a0b3d90983abeedaf8d0",
+          "mission": "CUMULATIVE-MECHANICAL-RECONCILIATION-001",
+          "path": "native/src/world_base_kernels.inc",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+          "to_lf_sha256": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df"
+        },
+        {
+          "from_lf_sha256": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97",
+          "mission": "CUMULATIVE-MECHANICAL-RECONCILIATION-001",
+          "path": "native/src/world_quantity.inc",
+          "record": "docs/audits/cumulative-mechanical-reconciliation-001/exact-material-source-admission.md",
+          "source_commit": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+          "to_lf_sha256": "1c8e5742eafd6540a8d31521ac1d4c3ce9531c08e062d1bb63a9a7fb102cc027"
+        },
+        {
+          "from_lf_sha256": "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425",
+          "mission": "CUMULATIVE-PRODUCTION-ADMISSION-CLOSURE-001",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-production-admission-closure-001/palette-source-admission.md",
+          "source_commit": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+          "to_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+        },
+        {
+          "from_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+          "mission": "CUMULATIVE-PRODUCTION-ADMISSION-CLOSURE-001",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-production-admission-closure-001/palette-source-admission.md",
+          "source_commit": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+          "to_lf_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc"
+        },
+        {
+          "from_lf_sha256": "305282c4f54ce80267eb8cf233c30badab5b32455c992b7aca3cc5c92a3f7afc",
+          "mission": "CUMULATIVE-PRODUCTION-ADMISSION-CLOSURE-001",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-production-admission-closure-001/palette-source-admission.md",
+          "source_commit": "f6a7291d4c2fd398867ea0b30e60ebfe71884061",
+          "to_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+        },
+        {
+          "from_lf_sha256": "c1eb17e7bbc4bad3b9491057bbea486013f524d5afa7879b229a29937f8d59d2",
+          "mission": "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+          "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+          "to_lf_sha256": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6"
+        },
+        {
+          "from_lf_sha256": "41b910937856bc42692bc4d126f372078cc8d7e38c4b5b213b3faee1b04ae488",
+          "mission": "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+          "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+          "to_lf_sha256": "434b12147abf565cbc11ff36b517944e7d58a2510f8c579de2626e4fafc35841"
+        },
+        {
+          "from_lf_sha256": "e7c7980c490ccf1bbc9019b2be45dbff3bcf16e3670412d458710438c4c58ec6",
+          "mission": "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001",
+          "path": "native/src/world_pressure.inc",
+          "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+          "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+          "to_lf_sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33"
+        },
+        {
+          "from_lf_sha256": "1c8e5742eafd6540a8d31521ac1d4c3ce9531c08e062d1bb63a9a7fb102cc027",
+          "mission": "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001",
+          "path": "native/src/world_quantity.inc",
+          "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+          "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+          "to_lf_sha256": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1"
+        },
+        {
+          "from_lf_sha256": "b76e05837703c5d1977ad0dcfe7105e938db3974fdda5c551a7e4beffdc408dd",
+          "mission": "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001",
+          "path": "native/src/world_wave.inc",
+          "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+          "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+          "to_lf_sha256": "5d6939f3b8a6c4a8fcf520e610bc379168439ac79371f67c29d1795bbf16c6f7"
+        },
+        {
+          "from_lf_sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491",
+          "mission": "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001",
+          "path": "native/src/world_inertial.inc",
+          "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
+          "source_commit": "a93d504eed5130909cbe634ad9aff144fe4522cc",
+          "to_lf_sha256": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231"
+        },
+        {
+          "from_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+          "mission": "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-foundation-performance-closure-002/palette-source-admission.md",
+          "source_commit": "fdcf4f6ae761a148efed41cd722ab8d75d6922cd",
+          "to_lf_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b"
+        },
+        {
+          "from_lf_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "mission": "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-foundation-performance-closure-002/palette-source-admission.md",
+          "source_commit": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
+          "to_lf_sha256": "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f"
+        },
+        {
+          "from_lf_sha256": "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f",
+          "mission": "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-source-admission.md",
+          "source_commit": "02ce8dbbd5996c22be295660efce4f3036aa6ea0",
+          "to_lf_sha256": "67ace26cc55a8840b6d38b1325efac5798a0dba2ea68c9076921d31fd9f08ed1"
+        },
+        {
+          "from_lf_sha256": "67ace26cc55a8840b6d38b1325efac5798a0dba2ea68c9076921d31fd9f08ed1",
+          "mission": "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-exact-noise-source-admission.md",
+          "source_commit": "2172c95cf27d8d9cbbca37f42f9e21c4f3dc583e",
+          "to_lf_sha256": "28d5947e26b2169465c9cc1472888b5496737b06cbe5a82140fba5b5f1eb1472"
+        },
+        {
+          "from_lf_sha256": "28d5947e26b2169465c9cc1472888b5496737b06cbe5a82140fba5b5f1eb1472",
+          "mission": "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-transport-source-admission.md",
+          "source_commit": "63a18c96e1697f992c32024f7e471489bd5b305a",
+          "to_lf_sha256": "7dafec1f96e39a7bf7a47555c1cf6f9523bfb5655f73a78dea079065b5faf94f"
+        },
+        {
+          "from_lf_sha256": "7dafec1f96e39a7bf7a47555c1cf6f9523bfb5655f73a78dea079065b5faf94f",
+          "mission": "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-source-seam-admission.md",
+          "source_commit": "881bcf2405a2c7f1fb9b2a924c2b2011ade6d2e1",
+          "to_lf_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+        },
+        {
+          "from_lf_sha256": "434b12147abf565cbc11ff36b517944e7d58a2510f8c579de2626e4fafc35841",
+          "mission": "ADMISSION-003-ASTRA-PRO-COMPLETION-003",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-native-copy-wave-source-admission.md",
+          "source_commit": "c877383205797aab4408250f6c942867d93e702b",
+          "to_lf_sha256": "df7959f047b6c3cd08e5c6adc29f98ea14714c4e5603a02b74f78cd950936462"
+        },
+        {
+          "from_lf_sha256": "5d6939f3b8a6c4a8fcf520e610bc379168439ac79371f67c29d1795bbf16c6f7",
+          "mission": "ADMISSION-003-ASTRA-PRO-COMPLETION-003",
+          "path": "native/src/world_wave.inc",
+          "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-native-copy-wave-source-admission.md",
+          "source_commit": "c877383205797aab4408250f6c942867d93e702b",
+          "to_lf_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b"
+        },
+        {
+          "from_lf_sha256": "df7959f047b6c3cd08e5c6adc29f98ea14714c4e5603a02b74f78cd950936462",
+          "mission": "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-COLUMN-SUCCESSOR",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
+          "source_commit": "1957805834dbd07361e5f68b9ee78f3041d9aa9e",
+          "to_lf_sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58"
+        },
+        {
+          "from_lf_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b",
+          "mission": "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-COLUMN-SUCCESSOR",
+          "path": "native/src/world_wave.inc",
+          "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
+          "source_commit": "1957805834dbd07361e5f68b9ee78f3041d9aa9e",
+          "to_lf_sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+        },
+        {
+          "from_lf_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "mission": "ADMISSION-003-ASTRA-PRO-COMPLETION-004",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion004-eight-id-source-admission.md",
+          "source_commit": "3daa5b2993968993e28444d5d9c4184f08205140",
+          "to_lf_sha256": "02351ec1b2cee3f21272c74f6f1952c0152cac1141ec780a00251c7c68fceecf"
+        },
+        {
+          "from_lf_sha256": "02351ec1b2cee3f21272c74f6f1952c0152cac1141ec780a00251c7c68fceecf",
+          "mission": "ADMISSION-003-ASTRA-PRO-COMPLETION-005",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion005-native-gl-endpoint-source-admission.md",
+          "source_commit": "00f95fbca36142fdedd47ffdde1ee645edf73626",
+          "to_lf_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+        },
+        {
+          "from_lf_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "mission": "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-stability-and-merge-closure-008/2026-12-11-retained-007-palette-source-admission.md",
+          "source_commit": "dea8c13bedfd2fc8c58e1303ee634b5aa2b6ef80",
+          "to_lf_sha256": "5c9235de94958dfd1e9d806fff9362892873a91d9ddfc371071a2a0ffaf954c5"
+        },
+        {
+          "from_lf_sha256": "5c9235de94958dfd1e9d806fff9362892873a91d9ddfc371071a2a0ffaf954c5",
+          "mission": "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-stability-and-merge-closure-008/2026-12-11-retained-007-palette-source-admission.md",
+          "source_commit": "5d0cf68a91ceae671802b2a01ed488e8e09d7577",
+          "to_lf_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840"
+        },
+        {
+          "from_lf_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
+          "path": "godot/shaders/material_palette.gdshader",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md",
+          "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+          "to_lf_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+        },
+        {
+          "from_lf_sha256": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md",
+          "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+          "to_lf_sha256": "32ca48821998716f94f35a0c8d10712e23a3809f43d1079fdecdf34d2a44caad"
+        },
+        {
+          "from_lf_sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md",
+          "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+          "to_lf_sha256": "ffa06ab159d6a3cf4f89c9c8e4f4ec3efd53e0e407d248c5730f2c21d253d320"
+        },
+        {
+          "from_lf_sha256": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
+          "path": "native/src/world_base_kernels.inc",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md",
+          "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+          "to_lf_sha256": "3fe49a01d592148eccebb45f7bd3d67195c19e4484f258ee09387804631c9cbe"
+        },
+        {
+          "from_lf_sha256": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
+          "path": "native/src/world_pair_reaction.inc",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md",
+          "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+          "to_lf_sha256": "ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce"
+        },
+        {
+          "from_lf_sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
+          "path": "native/src/world_pressure.inc",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md",
+          "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+          "to_lf_sha256": "e2570fdb4e48b12e8c30bac625072b20dc13e042f72fde0271468ce0727e3379"
+        },
+        {
+          "from_lf_sha256": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
+          "path": "native/src/world_rule_prelude.inc",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md",
+          "source_commit": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+          "to_lf_sha256": "efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5"
+        },
+        {
+          "from_lf_sha256": "32ca48821998716f94f35a0c8d10712e23a3809f43d1079fdecdf34d2a44caad",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJECTSHARD-M5",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/objectshard-world-source-admission.md",
+          "source_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+          "to_lf_sha256": "37e30b77c709e9e8cb6115a6857e997d5d314b3e24101b5b7a166e2169623546"
+        },
+        {
+          "from_lf_sha256": "ffa06ab159d6a3cf4f89c9c8e4f4ec3efd53e0e407d248c5730f2c21d253d320",
+          "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJECTSHARD-M5",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/objectshard-world-source-admission.md",
+          "source_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+          "to_lf_sha256": "3eec4000882a1a069b9452327e76d08ca64d3eda6b4490ed3a93ea299dd3ce74"
+        },
+        {
+          "from_lf_sha256": "37e30b77c709e9e8cb6115a6857e997d5d314b3e24101b5b7a166e2169623546",
+          "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+          "path": "native/include/cybersand/world.hpp",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-source-admission.md",
+          "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+          "to_lf_sha256": "0601dd4969181e73124f68f08631fc44aab54b57c3a665d574d668d30e694703"
+        },
+        {
+          "from_lf_sha256": "3eec4000882a1a069b9452327e76d08ca64d3eda6b4490ed3a93ea299dd3ce74",
+          "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+          "path": "native/src/world.cpp",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-source-admission.md",
+          "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+          "to_lf_sha256": "0fc7f7d50468eb50f4c9142118897eea3ee6b9a5cf5f1c764304445f04d70572"
+        },
+        {
+          "from_lf_sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1",
+          "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+          "path": "native/src/world_wave.inc",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-source-admission.md",
+          "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+          "to_lf_sha256": "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4"
+        },
+        {
+          "from_lf_sha256": "e2570fdb4e48b12e8c30bac625072b20dc13e042f72fde0271468ce0727e3379",
+          "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+          "path": "native/src/world_pressure.inc",
+          "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-source-admission.md",
+          "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+          "to_lf_sha256": "3d39f927e183c73cde70e1f379cf99615015573c901ecc74c03cd55f3e1b87f5"
+        }
+      ]
+    },
+    "runtime_execution": false,
+    "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+    "to_schema": 5
+  },
+  "production_cutover": true,
+  "protected_sources": 37,
+  "reviewed_donor_forks": [
+    {
+      "from_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+      "issue": 840,
+      "path": "native/src/world.cpp",
+      "pr": 886,
+      "record": "docs/audits/rapier-mechanical-consumer-convergence-005/material-world-transition.md",
+      "source_commit": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+      "to_lf_sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf"
+    },
+    {
+      "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+      "issue": 840,
+      "path": "native/src/world_quantity.inc",
+      "pr": 886,
+      "record": "docs/audits/rapier-mechanical-consumer-convergence-005/material-world-transition.md",
+      "source_commit": "b13c59f570351268f42ed8d13c952d6d4fc101f4",
+      "to_lf_sha256": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5"
+    }
+  ],
+  "reviewed_transitions": [
+    {
+      "from_lf_sha256": "c8cb11512e935d05e099d8f155c1659473a7f61aa301e2e4900e55bdcfe4024b",
+      "issue": 201,
+      "path": "native/src/world_pressure.inc",
+      "pr": 382,
+      "record": "docs/audits/2026-11-04-lcb201-world-pressure-transition.md",
+      "source_commit": "e5416b81bebf7ce79ac9894f7f9edf88f63b58da",
+      "to_lf_sha256": "d766e808e88287f3f9ef1b833d790106e56eb512654a350716c8573beb30a874"
+    },
+    {
+      "from_lf_sha256": "b7a129f44eccc7c33dbd2f0d84802ab096140dcaa9b5b3a83d45dd3bf85fbad1",
+      "issue": 391,
+      "path": "native/src/world.cpp",
+      "pr": 394,
+      "record": "docs/audits/2026-11-04-workbench394-material-source-transition.md",
+      "source_commit": "1ca90de5181953f9ebd95ef19c920d8dee7e17e2",
+      "to_lf_sha256": "a47955f79ed5fbc8bc0ca8e2892ed4eb0ddbd728b841bc08ccee14a4c239e4a7"
+    },
+    {
+      "from_lf_sha256": "f9e891dafa9c61e76460b5b3a720e3e522e7b63c381e81539e5e508b2719a0dd",
+      "issue": 391,
+      "path": "native/src/world_inertial.inc",
+      "pr": 394,
+      "record": "docs/audits/2026-11-04-workbench394-material-source-transition.md",
+      "source_commit": "1ca90de5181953f9ebd95ef19c920d8dee7e17e2",
+      "to_lf_sha256": "8a5d3680e96ca47a3f496be5a8b953084d2c6d2e0bd723c3214b87bdbc3580b5"
+    },
+    {
+      "from_lf_sha256": "d766e808e88287f3f9ef1b833d790106e56eb512654a350716c8573beb30a874",
+      "issue": 391,
+      "path": "native/src/world_pressure.inc",
+      "pr": 394,
+      "record": "docs/audits/2026-11-04-workbench394-ready-validation.md",
+      "source_commit": "d04fe009c2d5ab45f49a1d02cd36bb377f5d9873",
+      "to_lf_sha256": "9977b8c49bfb523acf2f0abcedfc6cc99e2348c60e2bbbfeb29d1fc53738c1a8"
+    },
+    {
+      "from_lf_sha256": "9977b8c49bfb523acf2f0abcedfc6cc99e2348c60e2bbbfeb29d1fc53738c1a8",
+      "issue": 391,
+      "path": "native/src/world_pressure.inc",
+      "pr": 394,
+      "record": "docs/audits/2026-11-04-workbench394-ready-validation.md",
+      "source_commit": "acce570e667c7e2cc3ef83ab451e7dff262006a9",
+      "to_lf_sha256": "7b28bf216bf70af7059267cae31117f1f01e88d0e5f276f61d67280ab5c6d2e5"
+    },
+    {
+      "from_lf_sha256": "4345032e718b601a33ac3ffb69a456cd91bcf05ee3ab503650dcb7c06a59c6ad",
+      "issue": 362,
+      "path": "native/include/cybersand/quantity_ledger.hpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-05-wcx-ballistic-water.md",
+      "source_commit": "30419bdac24902b47bab3756d3116008bec8f0ca",
+      "to_lf_sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+    },
+    {
+      "from_lf_sha256": "627936a33c9ed58b6841f04466bf83aefe83b451ceb0da22baa19269ed5ef074",
+      "issue": 362,
+      "path": "native/src/world_quantity.inc",
+      "pr": 406,
+      "record": "docs/audits/2026-11-05-wcx-ballistic-water.md",
+      "source_commit": "30419bdac24902b47bab3756d3116008bec8f0ca",
+      "to_lf_sha256": "d9e6835d092193e4976c728d90121c6dee4b421337e056b5fc3c74975491af6e"
+    },
+    {
+      "from_lf_sha256": "a47955f79ed5fbc8bc0ca8e2892ed4eb0ddbd728b841bc08ccee14a4c239e4a7",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-05-wcx-ballistic-water.md",
+      "source_commit": "30419bdac24902b47bab3756d3116008bec8f0ca",
+      "to_lf_sha256": "93ab7874e913bf696ffcdb85724d01f860bbd53c160dd9b7ea3f8daf28026b85"
+    },
+    {
+      "from_lf_sha256": "7b28bf216bf70af7059267cae31117f1f01e88d0e5f276f61d67280ab5c6d2e5",
+      "issue": 362,
+      "path": "native/src/world_pressure.inc",
+      "pr": 406,
+      "record": "docs/audits/2026-11-05-wcx-ballistic-water.md",
+      "source_commit": "30419bdac24902b47bab3756d3116008bec8f0ca",
+      "to_lf_sha256": "21fade10be70387a41438586a3ca88c022af078e5ea11bc016ee20e7a9792573"
+    },
+    {
+      "from_lf_sha256": "8a5d3680e96ca47a3f496be5a8b953084d2c6d2e0bd723c3214b87bdbc3580b5",
+      "issue": 362,
+      "path": "native/src/world_inertial.inc",
+      "pr": 406,
+      "record": "docs/audits/2026-11-05-wcx-ballistic-water.md",
+      "source_commit": "30419bdac24902b47bab3756d3116008bec8f0ca",
+      "to_lf_sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+    },
+    {
+      "from_lf_sha256": "21fade10be70387a41438586a3ca88c022af078e5ea11bc016ee20e7a9792573",
+      "issue": 362,
+      "path": "native/src/world_pressure.inc",
+      "pr": 406,
+      "record": "docs/audits/2026-11-05-wcx-ballistic-water.md",
+      "source_commit": "f666a6c6e4a4e5fd4091129df463b59ef79acebd",
+      "to_lf_sha256": "8f7649cda6561eb6d44ebca5b11cfeec41210105bf7e0d20435ede4b03077012"
+    },
+    {
+      "from_lf_sha256": "93ab7874e913bf696ffcdb85724d01f860bbd53c160dd9b7ea3f8daf28026b85",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-workbench-pf-tick-cost.md",
+      "source_commit": "6c69ba072f0507a3f6ee5966186fecb5070a45b2",
+      "to_lf_sha256": "09685e01cdd7e2bb898f46ce3c9ab97b7427ac34e7568875a3bdfd7866190ac5"
+    },
+    {
+      "from_lf_sha256": "8f7649cda6561eb6d44ebca5b11cfeec41210105bf7e0d20435ede4b03077012",
+      "issue": 362,
+      "path": "native/src/world_pressure.inc",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-workbench-pf-tick-cost.md",
+      "source_commit": "6c69ba072f0507a3f6ee5966186fecb5070a45b2",
+      "to_lf_sha256": "f89c9d6b6bcb1f4c76e2432ab4bc99ae22c45f0587aea0de33c06b21e13cac27"
+    },
+    {
+      "from_lf_sha256": "f89c9d6b6bcb1f4c76e2432ab4bc99ae22c45f0587aea0de33c06b21e13cac27",
+      "issue": 362,
+      "path": "native/src/world_pressure.inc",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-workbench-pf-tick-cost.md",
+      "source_commit": "b4e78e5d425023156f1b8ca4b2ca4e2f81a2505a",
+      "to_lf_sha256": "af5bcaf27e4e7bd17d65279aaddb074359db20ff9c06cb5dfabf1a573e02be18"
+    },
+    {
+      "from_lf_sha256": "09685e01cdd7e2bb898f46ce3c9ab97b7427ac34e7568875a3bdfd7866190ac5",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-whole-engine-bench.md",
+      "source_commit": "35c1373ef31c8ed96fd9752eecbc3f129b34c5ba",
+      "to_lf_sha256": "a69a70332450ed246753457f85fcedfa0e3a36e848486e12c441a059c3574d1e"
+    },
+    {
+      "from_lf_sha256": "8fd1509bfcef162c5cb6028e9af38c563ad651822b9fcfcc2e79a569d185afa3",
+      "issue": 362,
+      "path": "native/src/material_rules.cpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-whole-engine-bench.md",
+      "source_commit": "35c1373ef31c8ed96fd9752eecbc3f129b34c5ba",
+      "to_lf_sha256": "3afda824571842e387b0cac70218ee5f1f96005d07aaaafcf95c146c3eee3254"
+    },
+    {
+      "from_lf_sha256": "a69a70332450ed246753457f85fcedfa0e3a36e848486e12c441a059c3574d1e",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-stress-canvas.md",
+      "source_commit": "5fbf0a39c43a234fec2c092d52ea43066bf49335",
+      "to_lf_sha256": "3c90c5887800f75936a3e75c57030dcf4c7809640652ea2fc03f3e6b597ab654"
+    },
+    {
+      "from_lf_sha256": "3c90c5887800f75936a3e75c57030dcf4c7809640652ea2fc03f3e6b597ab654",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-pf-ballistic-tick-cost.md",
+      "source_commit": "fd061dd098d2e4b277141b76ada7f4b340e02e97",
+      "to_lf_sha256": "97e605b556c178f6169c1c89fff49041d5640b8fb0f728a6fc3d6c43506f4f00"
+    },
+    {
+      "from_lf_sha256": "af5bcaf27e4e7bd17d65279aaddb074359db20ff9c06cb5dfabf1a573e02be18",
+      "issue": 362,
+      "path": "native/src/world_pressure.inc",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-pf-ballistic-tick-cost.md",
+      "source_commit": "fd061dd098d2e4b277141b76ada7f4b340e02e97",
+      "to_lf_sha256": "894068b587b17b215c993d0eea5c5f14a8a818d4c1430c246f13bdec66653738"
+    },
+    {
+      "from_lf_sha256": "97e605b556c178f6169c1c89fff49041d5640b8fb0f728a6fc3d6c43506f4f00",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-pf-ballistic-tick-cost.md",
+      "source_commit": "481011090a9a56fb06311144b5bfb26f8f1028a4",
+      "to_lf_sha256": "5f510058ae43c8dcf6adc2df62b7fde580d5f509012c8c7a358a54f2a7dc2129"
+    },
+    {
+      "from_lf_sha256": "5f510058ae43c8dcf6adc2df62b7fde580d5f509012c8c7a358a54f2a7dc2129",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-pf-ballistic-tick-cost.md",
+      "source_commit": "0b408ae97c061d7263a3322022429aa32a0385a6",
+      "to_lf_sha256": "5a9de5e09a8665392677902ab501696aafefb5bbd2d2800e3dc1059b87a6f17d"
+    },
+    {
+      "from_lf_sha256": "894068b587b17b215c993d0eea5c5f14a8a818d4c1430c246f13bdec66653738",
+      "issue": 362,
+      "path": "native/src/world_pressure.inc",
+      "pr": 406,
+      "record": "docs/audits/2026-11-06-pf-ballistic-tick-cost.md",
+      "source_commit": "a2373e12fb87d8d5b28efcc6037316fb6f605a14",
+      "to_lf_sha256": "26051b0d10ab10d65db822c993742e0a0bf13711f3bd56158e95d77735737aca"
+    },
+    {
+      "from_lf_sha256": "5a9de5e09a8665392677902ab501696aafefb5bbd2d2800e3dc1059b87a6f17d",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 470,
+      "record": "docs/audits/2026-11-06-hard-surface-packet-incremental.md",
+      "source_commit": "51d462537480324a4c11b3bf92f1ecb1882d8685",
+      "to_lf_sha256": "d743ca60406fc8f220206e005b37996f1d182005b1b86e0ed6591f050608fe1c"
+    },
+    {
+      "from_lf_sha256": "d743ca60406fc8f220206e005b37996f1d182005b1b86e0ed6591f050608fe1c",
+      "issue": 362,
+      "path": "native/src/world.cpp",
+      "pr": 470,
+      "record": "docs/audits/2026-11-06-hard-surface-packet-incremental.md",
+      "source_commit": "9ad76b21854b3e44fc9444f8293d3c36c619746b",
+      "to_lf_sha256": "8bf0cb0058b139c32c030f5bbbc7e7e4555814c601598e1d6c7abecf7397d7fb"
+    },
+    {
+      "from_lf_sha256": "8bf0cb0058b139c32c030f5bbbc7e7e4555814c601598e1d6c7abecf7397d7fb",
+      "issue": 492,
+      "path": "native/src/world.cpp",
+      "pr": 471,
+      "record": "docs/audits/2026-11-07-pf471-world-transition-proposal.md",
+      "source_commit": "484b48f67ba4db68b1b4c73cd63f1a187594523d",
+      "to_lf_sha256": "e23935738a1424b6e0009ae935e6f79fdc0d56c4162766061acb0ae2ec3de6ee"
+    },
+    {
+      "from_lf_sha256": "e23935738a1424b6e0009ae935e6f79fdc0d56c4162766061acb0ae2ec3de6ee",
+      "issue": 200,
+      "path": "native/src/world.cpp",
+      "pr": 491,
+      "record": "docs/audits/2026-11-07-pf-c2048-mat-auth-transition.md",
+      "source_commit": "5f107db52a2c002e19f5f8ff284cf8f4ebeeb421",
+      "to_lf_sha256": "8a40c7dff894a121a234fbd18de6fa21a43c0c5330ccdc9e12b200af14a4f37d"
+    },
+    {
+      "from_lf_sha256": "26051b0d10ab10d65db822c993742e0a0bf13711f3bd56158e95d77735737aca",
+      "issue": 200,
+      "path": "native/src/world_pressure.inc",
+      "pr": 491,
+      "record": "docs/audits/2026-11-07-pf-c2048-mat-auth-transition.md",
+      "source_commit": "5f107db52a2c002e19f5f8ff284cf8f4ebeeb421",
+      "to_lf_sha256": "71723fa32bbd29aafe93f1a8dd233cece1eec7ed295da81c1e021f635085c17a"
+    },
+    {
+      "from_lf_sha256": "8a40c7dff894a121a234fbd18de6fa21a43c0c5330ccdc9e12b200af14a4f37d",
+      "issue": 201,
+      "path": "native/src/world.cpp",
+      "pr": 405,
+      "record": "docs/audits/2026-11-07-pr405-current-main-reconciliation.md",
+      "source_commit": "e77ca8475bbe5333d1af520e44b400e70ba8570c",
+      "to_lf_sha256": "b6cedf52e795073630f12f77668a461b6f9c3bb5fe02c64e7b6649bee4a6239a"
+    },
+    {
+      "from_lf_sha256": "71723fa32bbd29aafe93f1a8dd233cece1eec7ed295da81c1e021f635085c17a",
+      "issue": 504,
+      "path": "native/src/world_pressure.inc",
+      "pr": 504,
+      "record": "docs/audits/2026-11-07-pf-gas-c2048-merge-transition.md",
+      "source_commit": "d8b314deb8164f9641117a13fce286d23340936b",
+      "to_lf_sha256": "899ada71b89d30ba063e047bdd5b02346948008f1b7c0bec9fa0f2272e4d86ec"
+    },
+    {
+      "from_lf_sha256": "b6cedf52e795073630f12f77668a461b6f9c3bb5fe02c64e7b6649bee4a6239a",
+      "issue": 292,
+      "path": "native/src/world.cpp",
+      "pr": 538,
+      "record": "docs/audits/2026-11-07-native-copy292-mat-auth-transition.md",
+      "source_commit": "7a2bab58bfb193b3f10e55bf63cdeec2a17f549f",
+      "to_lf_sha256": "36f928740f554cde7542bc16e8ef897317ea51f3897af665ff6bb7f9e1ca812b"
+    },
+    {
+      "from_lf_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
+      "issue": 353,
+      "path": "godot/shaders/material_palette.gdshader",
+      "pr": 682,
+      "record": "docs/audits/2026-11-20-pubpres-sampler-transition.md",
+      "source_commit": "6a7069cc67167661497c319b4a73e8d381ea2564",
+      "to_lf_sha256": "b8e5542dae2c36fd6fbef0170a7b537bce5c853fc10920174cefe13dbec78d4f"
+    },
+    {
+      "from_lf_sha256": "b8e5542dae2c36fd6fbef0170a7b537bce5c853fc10920174cefe13dbec78d4f",
+      "issue": 717,
+      "path": "godot/shaders/material_palette.gdshader",
+      "pr": 767,
+      "record": "docs/audits/2026-11-27-pubpres-definitive.md",
+      "source_commit": "1d4b6756b1ef245ecd9c9aeba88733fdce513a19",
+      "to_lf_sha256": "c63cc54c572a1c5a3cd26cc3480057f6fcbb4a0280764cafa27cea06ed706057"
+    },
+    {
+      "from_lf_sha256": "3afda824571842e387b0cac70218ee5f1f96005d07aaaafcf95c146c3eee3254",
+      "issue": 353,
+      "path": "native/src/material_rules.cpp",
+      "pr": 563,
+      "record": "docs/audits/2026-11-11-material-native-capability-cutover.md",
+      "source_commit": "b432d52d0d9acaa22f93eeb8d1fad48c64b4c087",
+      "to_lf_sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+    },
+    {
+      "from_lf_sha256": "36f928740f554cde7542bc16e8ef897317ea51f3897af665ff6bb7f9e1ca812b",
+      "issue": 618,
+      "path": "native/src/world.cpp",
+      "pr": 618,
+      "record": "docs/audits/2026-11-15-wave-mt-001-completion.md",
+      "source_commit": "1e7fac9eb909b982c961f34eefe7859430728de8",
+      "to_lf_sha256": "9600f625792929db95481f45cca2233716df921ff5001a052d0839de043ff384"
+    },
+    {
+      "from_lf_sha256": "899ada71b89d30ba063e047bdd5b02346948008f1b7c0bec9fa0f2272e4d86ec",
+      "issue": 618,
+      "path": "native/src/world_pressure.inc",
+      "pr": 618,
+      "record": "docs/audits/2026-11-15-wave-mt-001-completion.md",
+      "source_commit": "1e7fac9eb909b982c961f34eefe7859430728de8",
+      "to_lf_sha256": "a545d153f0f68c930837c59be449ac455b3fd35f36e268f21cffbfc940cb6da9"
+    },
+    {
+      "from_lf_sha256": "d9e6835d092193e4976c728d90121c6dee4b421337e056b5fc3c74975491af6e",
+      "issue": 618,
+      "path": "native/src/world_quantity.inc",
+      "pr": 618,
+      "record": "docs/audits/2026-11-15-wave-mt-001-completion.md",
+      "source_commit": "1e7fac9eb909b982c961f34eefe7859430728de8",
+      "to_lf_sha256": "1dc5ac99aacb1bac6a41edb0aa7479ed4dbef2b493e1d26b02e185aaff9c3e1d"
+    },
+    {
+      "from_lf_sha256": "9600f625792929db95481f45cca2233716df921ff5001a052d0839de043ff384",
+      "issue": 618,
+      "path": "native/src/world.cpp",
+      "pr": 618,
+      "record": "docs/audits/2026-11-15-wave-mt-001-completion.md",
+      "source_commit": "d3c2cacdf1c083b1c1bf0bfd0ed0e14690a48fe2",
+      "to_lf_sha256": "09a34956642a203ae9b725875f0773001ab70bc22b478a904588604c7de866c1"
+    },
+    {
+      "from_lf_sha256": "09a34956642a203ae9b725875f0773001ab70bc22b478a904588604c7de866c1",
+      "issue": 631,
+      "path": "native/src/world.cpp",
+      "pr": 631,
+      "record": "docs/audits/2026-11-15-wave-mt-001-astra-takeover.md",
+      "source_commit": "66b7107dca129b85f5bcb1099b4d60149f87f429",
+      "to_lf_sha256": "911ac9df96c34f7bbc24e9de8b53099ba779ff6cc999c6ff349b61e4379ee143"
+    },
+    {
+      "from_lf_sha256": "a545d153f0f68c930837c59be449ac455b3fd35f36e268f21cffbfc940cb6da9",
+      "issue": 631,
+      "path": "native/src/world_pressure.inc",
+      "pr": 631,
+      "record": "docs/audits/2026-11-16-pr631-wave-workbench-transition.md",
+      "source_commit": "9bf39e70df4fbfdee87222cc8fa208a932729f72",
+      "to_lf_sha256": "ccd3c773992560a22989a3009c5dc383e4a16cc83d6dd21be0ca4b5111a842b4"
+    },
+    {
+      "from_lf_sha256": "ccd3c773992560a22989a3009c5dc383e4a16cc83d6dd21be0ca4b5111a842b4",
+      "issue": 631,
+      "path": "native/src/world_pressure.inc",
+      "pr": 631,
+      "record": "docs/audits/2026-11-16-wave-workbench-631-finisher.md",
+      "source_commit": "1ca6da11427291a87409f7583df8cb4831a03bca",
+      "to_lf_sha256": "9ee31ffc4ea89b50f78e39eecc8f5c9be5944bcbc2f6ead48698c714564b7067"
+    },
+    {
+      "from_lf_sha256": "1dc5ac99aacb1bac6a41edb0aa7479ed4dbef2b493e1d26b02e185aaff9c3e1d",
+      "issue": 631,
+      "path": "native/src/world_quantity.inc",
+      "pr": 631,
+      "record": "docs/audits/2026-11-16-wave-workbench-631-finisher.md",
+      "source_commit": "1ca6da11427291a87409f7583df8cb4831a03bca",
+      "to_lf_sha256": "75f9743ee614fd6e5ee6ae96d3f35445b3162e19c9f7686b9eefc29f97e52dae"
+    },
+    {
+      "from_lf_sha256": "911ac9df96c34f7bbc24e9de8b53099ba779ff6cc999c6ff349b61e4379ee143",
+      "issue": 661,
+      "path": "native/src/world.cpp",
+      "pr": 661,
+      "record": "docs/audits/2026-11-17-wave-waterwall-001.md",
+      "source_commit": "751c1a951a8f76c397dd3f903f378208119d29f1",
+      "to_lf_sha256": "80e05f673b3d6ba35daa7c741805aa272f149e7742d162c94c8c0bd9bdbc1e83"
+    },
+    {
+      "from_lf_sha256": "9ee31ffc4ea89b50f78e39eecc8f5c9be5944bcbc2f6ead48698c714564b7067",
+      "issue": 661,
+      "path": "native/src/world_pressure.inc",
+      "pr": 661,
+      "record": "docs/audits/2026-11-17-wave-waterwall-001.md",
+      "source_commit": "26d032f14820d6d46272d487d56cacaee4544368",
+      "to_lf_sha256": "64c3afbe1e368d24d3ac4d484a78fa8cd3fc380c80fe54bfeb8661738048254f"
+    },
+    {
+      "from_lf_sha256": "64c3afbe1e368d24d3ac4d484a78fa8cd3fc380c80fe54bfeb8661738048254f",
+      "issue": 661,
+      "path": "native/src/world_pressure.inc",
+      "pr": 661,
+      "record": "docs/audits/2026-11-17-wave-waterwall-001.md",
+      "source_commit": "1d71202a35a7945e496b0cb83a2d639b2ad2b5bc",
+      "to_lf_sha256": "df6558560b4bfe946a86826c83559138d279f94d77d0a7309a3551e671386fe8"
+    },
+    {
+      "from_lf_sha256": "df6558560b4bfe946a86826c83559138d279f94d77d0a7309a3551e671386fe8",
+      "issue": 661,
+      "path": "native/src/world_pressure.inc",
+      "pr": 661,
+      "record": "docs/audits/2026-11-17-wave-waterwall-001.md",
+      "source_commit": "d07f24c89b88a95803602d4187bd71e7f8933ec6",
+      "to_lf_sha256": "c5d639212290c9a4faee47f86a3cfe5bf664a5a51d241d4b5c9c1cdb985b6105"
+    },
+    {
+      "from_lf_sha256": "80e05f673b3d6ba35daa7c741805aa272f149e7742d162c94c8c0bd9bdbc1e83",
+      "issue": 672,
+      "path": "native/src/world.cpp",
+      "pr": 676,
+      "record": "docs/audits/2026-11-19-wave-waterwall-002.md",
+      "source_commit": "d876bd57897dd421b720e73d15d7c89a830b4896",
+      "to_lf_sha256": "fef05d7f0318f0a54948144ee22f30721555a567ac3963309c927b60fbfb0cf0"
+    },
+    {
+      "from_lf_sha256": "c5d639212290c9a4faee47f86a3cfe5bf664a5a51d241d4b5c9c1cdb985b6105",
+      "issue": 672,
+      "path": "native/src/world_pressure.inc",
+      "pr": 676,
+      "record": "docs/audits/2026-11-19-wave-waterwall-002.md",
+      "source_commit": "d876bd57897dd421b720e73d15d7c89a830b4896",
+      "to_lf_sha256": "bce02406c837967e95206ea6f6e93145b2b327a1d42e3e6e29da9d3507603d03"
+    },
+    {
+      "from_lf_sha256": "bce02406c837967e95206ea6f6e93145b2b327a1d42e3e6e29da9d3507603d03",
+      "issue": 672,
+      "path": "native/src/world_pressure.inc",
+      "pr": 676,
+      "record": "docs/audits/2026-11-19-wave-waterwall-002.md",
+      "source_commit": "d4df71fc6bc1bf6267270a4c1445207a02716317",
+      "to_lf_sha256": "0e012c7f2944cf8d5f9d8aa383e8635bbbd313d26fc5079160a02d5f4e1e3a0f"
+    },
+    {
+      "from_lf_sha256": "0e012c7f2944cf8d5f9d8aa383e8635bbbd313d26fc5079160a02d5f4e1e3a0f",
+      "issue": 676,
+      "path": "native/src/world_pressure.inc",
+      "pr": 677,
+      "record": "docs/audits/2026-11-19-wave-water-ramp-003.md",
+      "source_commit": "1604b66b19705d79d2704e5119a25823caee0973",
+      "to_lf_sha256": "fca639dfbf6274c590fb38283207aa838d6aa659e3ed0e95b397f6a7d8ab5be1"
+    },
+    {
+      "from_lf_sha256": "fef05d7f0318f0a54948144ee22f30721555a567ac3963309c927b60fbfb0cf0",
+      "issue": 678,
+      "path": "native/src/world.cpp",
+      "pr": 679,
+      "record": "docs/audits/2026-11-19-wave-oil-buoyancy.md",
+      "source_commit": "b8db73ce7d0f37c1a38690ea34749d1ccba3474b",
+      "to_lf_sha256": "fd8052ee6630ee5c9a664ff30611eddcbf9d74ac88203ac5143bbc9a2bcb52fc"
+    },
+    {
+      "from_lf_sha256": "fd8052ee6630ee5c9a664ff30611eddcbf9d74ac88203ac5143bbc9a2bcb52fc",
+      "issue": 678,
+      "path": "native/src/world.cpp",
+      "pr": 679,
+      "record": "docs/audits/2026-11-19-wave-oil-buoyancy.md",
+      "source_commit": "0b2a46cee3598ae8e6ce481167ff3f482f83580f",
+      "to_lf_sha256": "c5b768aa5b2f80782f2c70327f8e267936bd0bc862f7fdcc72117d364e84bd0b"
+    },
+    {
+      "from_lf_sha256": "c5b768aa5b2f80782f2c70327f8e267936bd0bc862f7fdcc72117d364e84bd0b",
+      "issue": 678,
+      "path": "native/src/world.cpp",
+      "pr": 679,
+      "record": "docs/audits/2026-11-19-wave-oil-buoyancy.md",
+      "source_commit": "932a811c474de7f2720719f258a9fd38d8aecdfd",
+      "to_lf_sha256": "9969471e50b6f462dcd62dd66c9986d453b037f71d84d21f14a50859c86bebaf"
+    },
+    {
+      "from_lf_sha256": "9969471e50b6f462dcd62dd66c9986d453b037f71d84d21f14a50859c86bebaf",
+      "issue": 678,
+      "path": "native/src/world.cpp",
+      "pr": 679,
+      "record": "docs/audits/2026-11-19-wave-oil-buoyancy.md",
+      "source_commit": "461b1c1485418bcd8f83f29efe1cccf7ef4a9928",
+      "to_lf_sha256": "ec3034850af97e790dfc3855411bba5be60c820cb623a6df62ca09c70aeb761a"
+    },
+    {
+      "from_lf_sha256": "75f9743ee614fd6e5ee6ae96d3f35445b3162e19c9f7686b9eefc29f97e52dae",
+      "issue": 679,
+      "path": "native/src/world_quantity.inc",
+      "pr": 679,
+      "record": "docs/audits/2026-11-19-wave-oil-lava.md",
+      "source_commit": "baa5699083f5f668f9c03309aceaccd0f1fb80d9",
+      "to_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+    },
+    {
+      "from_lf_sha256": "ec3034850af97e790dfc3855411bba5be60c820cb623a6df62ca09c70aeb761a",
+      "issue": 587,
+      "path": "native/src/world.cpp",
+      "pr": 768,
+      "record": "docs/audits/material-audition-live-20261124/independent-native-review.md",
+      "source_commit": "f66e0949dfd5257bc926adc87988ddd0f4634761",
+      "to_lf_sha256": "c5bd52b8827e5edef262ae2e9df2ec286abb9140d2e7ba6471b40d187e24ef14"
+    },
+    {
+      "from_lf_sha256": "fca639dfbf6274c590fb38283207aa838d6aa659e3ed0e95b397f6a7d8ab5be1",
+      "issue": 587,
+      "path": "native/src/world_pressure.inc",
+      "pr": 768,
+      "record": "docs/audits/material-audition-live-20261124/independent-native-review.md",
+      "source_commit": "f66e0949dfd5257bc926adc87988ddd0f4634761",
+      "to_lf_sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817"
+    },
+    {
+      "from_lf_sha256": "c5bd52b8827e5edef262ae2e9df2ec286abb9140d2e7ba6471b40d187e24ef14",
+      "issue": 737,
+      "path": "native/src/world.cpp",
+      "pr": 762,
+      "record": "docs/audits/2026-11-27-actor-material-world-transition.md",
+      "source_commit": "53b2202408fea7130fd354ae35540880e926ba5e",
+      "to_lf_sha256": "98254d531ca7ca8f8e76f6d963f15b26b772777dc5633718a92cc637217eb77c"
+    },
+    {
+      "from_lf_sha256": "98254d531ca7ca8f8e76f6d963f15b26b772777dc5633718a92cc637217eb77c",
+      "issue": 591,
+      "path": "native/src/world.cpp",
+      "pr": 745,
+      "record": "docs/audits/2026-11-27-persistent-area-world-integration.md",
+      "source_commit": "3ad6541a6211f85672789fcf9b8271ab02609d67",
+      "to_lf_sha256": "54a727f6eb0543c2d9cdd868ed0486bf6e68d1b98c03c7a86a260891b49b1c24"
+    },
+    {
+      "from_lf_sha256": "54a727f6eb0543c2d9cdd868ed0486bf6e68d1b98c03c7a86a260891b49b1c24",
+      "issue": 717,
+      "path": "native/src/world.cpp",
+      "pr": 767,
+      "record": "docs/audits/2026-11-28-pubpres-mainline/world-transition.md",
+      "source_commit": "378c478b800a87075f8f35fa24df9c3860720300",
+      "to_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10"
+    },
+    {
+      "from_lf_sha256": "c63cc54c572a1c5a3cd26cc3480057f6fcbb4a0280764cafa27cea06ed706057",
+      "issue": 717,
+      "path": "godot/shaders/material_palette.gdshader",
+      "pr": 767,
+      "record": "docs/audits/2026-11-28-pubpres-mainline/shader-transition.md",
+      "source_commit": "910ac36d5804cb49d2d7d13c67a6ee42115a8bdc",
+      "to_lf_sha256": "57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36"
+    },
+    {
+      "from_lf_sha256": "5497757c0950082b57be0f95760680cb05c631422940a1d6efcbff010a42b6a0",
+      "issue": 717,
+      "path": "godot/scripts/transport_profiles.gd",
+      "pr": 767,
+      "record": "docs/audits/2026-11-28-pubpres-mainline/transport-transition.md",
+      "source_commit": "d906d18d0c63b471b176f99a8e4f57e87b836c2c",
+      "to_lf_sha256": "4e97c1d67ef87b8a610024c71837a506ff13d95181179bbc7bd8e17cd361241a"
+    },
+    {
+      "from_lf_sha256": "4e97c1d67ef87b8a610024c71837a506ff13d95181179bbc7bd8e17cd361241a",
+      "issue": 717,
+      "path": "godot/scripts/transport_profiles.gd",
+      "pr": 767,
+      "record": "docs/audits/2026-11-28-pubpres-mainline/transport-transition.md",
+      "source_commit": "7f9bc26c1c5e51de9497868f4604ea07458c870c",
+      "to_lf_sha256": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21"
+    },
+    {
+      "from_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+      "issue": 804,
+      "path": "native/src/world.cpp",
+      "pr": 815,
+      "record": "docs/audits/2026-11-30-production-convergence/protected-source.md",
+      "source_commit": "06807a3a484738f612015458c3f61bd2a154814a",
+      "to_lf_sha256": "4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97"
+    },
+    {
+      "from_lf_sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+      "issue": 804,
+      "path": "native/src/world_pressure.inc",
+      "pr": 815,
+      "record": "docs/audits/2026-11-30-production-convergence/protected-source.md",
+      "source_commit": "06807a3a484738f612015458c3f61bd2a154814a",
+      "to_lf_sha256": "1cb8628740938f4785cfbf41b184463dfab9c4cdba1a35a632664bdb0ea6d485"
+    },
+    {
+      "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+      "issue": 717,
+      "path": "native/src/world_quantity.inc",
+      "pr": 800,
+      "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+      "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+      "to_lf_sha256": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97"
+    },
+    {
+      "from_lf_sha256": "4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97",
+      "issue": 838,
+      "path": "native/src/world.cpp",
+      "pr": 878,
+      "record": "docs/audits/mainline-convergence-002/protected-source-union.md",
+      "source_commit": "40df42bf1159aad9da480195b61028597c60f153",
+      "to_lf_sha256": "c64f2cd9c5925d65ce38b0dad94abab55477743dc6975b3a1d05c690a9e3af3b"
+    },
+    {
+      "from_lf_sha256": "1cb8628740938f4785cfbf41b184463dfab9c4cdba1a35a632664bdb0ea6d485",
+      "issue": 838,
+      "path": "native/src/world_pressure.inc",
+      "pr": 878,
+      "record": "docs/audits/mainline-convergence-002/protected-source-union.md",
+      "source_commit": "40df42bf1159aad9da480195b61028597c60f153",
+      "to_lf_sha256": "d1c7985bc310c2303afb5965939b209c91e3303524a957123d2bced9025f5c95"
+    }
+  ],
+  "runtime_execution": false,
+  "status": "PASS"
+}

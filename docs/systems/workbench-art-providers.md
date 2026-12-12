@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Art providers, same-session collaboration, failure lifecycle, consolidated Draft UI and qualification
 canonical-for: [workbench-art-providers]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-12-06
 related-documents: [workbench-direct-art-batches.md, ../architecture/shared-workbench-authoring-data.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -192,6 +192,21 @@ again before publication. There is at most one retained preparation job per
 provider; repeated Send while a cancelled job drains asks the user to retry
 shortly. The main thread reaps completed tasks and owns durable append and
 assistant/native ordering.
+
+**Parallel portfolio candidate, 6 December 2026 — Draft/HOLD:** already-prepared
+large successful assistant replies publish in three ordered owner-frame slices:
+response audit, usage/assistant audit, then the existing completion/panel chain.
+One pending prepared value remains bound to its provider serial, credential
+snapshot and live dispatch owner. Every slice rechecks those fences; Stop,
+owner retirement or changed credentials prevents further completion while
+retaining the exact durable prefix. Small replies and error paths retain their
+existing synchronous behavior. Closed-byte journal verification, request/body
+limits and native approval remain unchanged. Timing distinguishes total owner
+callback work, maximum slice and elapsed publication interval; it does not
+represent GPU time or physical frame visibility. The real loopback response
+preparation fixture exercises success, Stop and credential/owner invalidation
+at both new publication boundaries. The original network, graphical panel,
+large-response responsiveness and portable-consumer gates remain separate.
 
 Large conversation edits have a separate finite pure-value preparation slot.
 `begin_conversation_edit` snapshots typed turns, a bounded host identity and the

@@ -12,6 +12,11 @@ mingw_cxx="${WINDOWS_CXX:-${MINGW_CXX:-x86_64-w64-mingw32-g++}}"
 expected_llvm_fragment="23.1.0"
 expected_library_sha="db7a8c71f32ba9168b380d6a2599352bb2182178797745dd93956e5294638b09"
 expected_output_sha="58451b8aad79fbaed7833707c26d3f6c54da07cfb26cd2c59ed6ef87651b2aa9"
+compile_jobs="${CYBERSAND_NATIVE_BUILD_JOBS:-1}"
+if [[ "$compile_jobs" != "1" && "$compile_jobs" != "2" ]]; then
+    echo "CYBERSAND_NATIVE_BUILD_JOBS must be 1 or 2" >&2
+    exit 2
+fi
 
 if [[ -z "$godot_cpp_root" ]]; then
     echo "GODOT_CPP_ROOT must point to a godot-cpp checkout built for Windows x86_64" >&2
@@ -84,8 +89,12 @@ fi
 mkdir -p "$(dirname "$output")"
 build_output="$output"
 if [[ "${CYBERSAND_DRY_RUN:-0}" != "1" ]]; then
-    build_output="$(mktemp "$(dirname "$output")/.$(basename "$output").partial.XXXXXX")"
-    trap 'rm -f -- "$build_output"' EXIT
+    # PE export metadata embeds the linker's output basename. Preserve the final
+    # basename inside a unique private directory beside the destination; final
+    # publication remains an atomic rename on the same filesystem.
+    build_directory="$(mktemp -d "$(dirname "$output")/.$(basename "$output").partial.XXXXXX")"
+    build_output="$build_directory/$(basename "$output")"
+    trap 'rm -rf -- "$build_directory"' EXIT
 fi
 command=(
     "$mingw_cxx" -std=c++20 -O3 -DNDEBUG -DWINDOWS_ENABLED
@@ -98,9 +107,11 @@ command=(
     -I"$godot_cpp_root/gdextension"
     "$project_root/godot/native_extension/cyber_native_cell_world.cpp"
     "$project_root/godot/native_extension/cyber_world_generator.cpp"
+    "$project_root/godot/native_extension/cyber_object_shard_lab.cpp"
     "$project_root/godot/native_extension/material_baseline_file.cpp"
     "$project_root/godot/native_extension/persistent_area_storage.cpp"
     "$project_root/godot/native_extension/register_types.cpp"
+    "$project_root/native/experiments/terramechanics/lab.cpp"
     "$project_root/native/src/world.cpp"
     "$project_root/native/src/world_generation.cpp"
     "$project_root/native/src/generation_fields.cpp"
@@ -110,6 +121,8 @@ command=(
     "$project_root/native/src/generation_planes.cpp"
     "$project_root/native/src/render_snapshot.cpp"
     "$project_root/native/src/settled_world_discovery.cpp"
+    "$project_root/native/src/object_shard.cpp"
+    "$project_root/native/src/object_shard_coordinator.cpp"
     "$project_root/native/src/material_rules.cpp"
     "$project_root/native/src/scheduler_geometry.cpp"
     "$godot_cpp_library"
@@ -123,7 +136,16 @@ printf '\n'
 if [[ "${CYBERSAND_DRY_RUN:-0}" == "1" ]]; then
     exit 0
 fi
-env LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=0 "${command[@]}"
+if [[ "$compile_jobs" == "1" ]]; then
+    env LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=0 "${command[@]}"
+else
+    parallel_args=(--jobs "$compile_jobs")
+    if [[ -n "${CYBERSAND_NATIVE_BUILD_EVIDENCE:-}" ]]; then
+        parallel_args+=(--evidence-dir "$CYBERSAND_NATIVE_BUILD_EVIDENCE")
+    fi
+    env LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=0 python3 "$project_root/tools/ci/parallel_native_compile.py" \
+        "${parallel_args[@]}" -- "${command[@]}"
+fi
 
 actual_output_sha="$(sha256sum "$build_output" | awk '{print $1}')"
 if [[ "$actual_output_sha" != "$expected_output_sha" && "${CYBERSAND_VERIFY_M11_OUTPUT:-0}" == "1" ]]; then
@@ -133,6 +155,7 @@ if [[ "$actual_output_sha" != "$expected_output_sha" && "${CYBERSAND_VERIFY_M11_
     exit 3
 fi
 mv -f -- "$build_output" "$output"
+rmdir -- "$build_directory"
 trap - EXIT
 
 echo "$output"

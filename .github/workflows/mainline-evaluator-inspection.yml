@@ -1,0 +1,42 @@
+name: Mainline convergence independent evaluator inventory
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-evidence-001]
+    paths: ['.github/mainline-evaluator-inspection-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mainline-evaluator-inventory-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  inspect-delivered-archive:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-evidence-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Download and authenticate exact original outer archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/mainline_convergence/inspect_evaluator_archive.py
+          python3 tools/ci/check_ci_provider_policy.py
+          mkdir -p build/original-evaluator
+          gh api repos/techrote/cybersand/actions/artifacts/15673198916/zip > build/original-evaluator/owner.zip
+          gh api repos/techrote/cybersand/actions/artifacts/15672158838/zip > build/original-evaluator/headless.zip
+          gh api repos/techrote/cybersand/actions/artifacts/15674135588/zip > build/original-evaluator/graphical.zip
+          python3 tools/mainline_convergence/inspect_evaluator_archive.py \
+            --workflow-sha "$GITHUB_SHA" --directory build/original-evaluator --output build/evaluator-inspection.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-evaluator-independent-inventory-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/evaluator-inspection.json
+          if-no-files-found: error
+          retention-days: 90

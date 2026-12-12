@@ -37,6 +37,8 @@ func run() -> void:
 	expect(desktop.microscenario_apply_definition(definition,"Inspect"),"desktop definition refused")
 	expect(await wait_for(func() -> bool: return desktop.pending_microscenario_apply.is_empty() and desktop.tower_context.get("micro_active",false)),
 		"desktop definition did not acknowledge")
+	expect(desktop.simulation_worker.live_scenario_outcome(desktop._microscenario_request_serial).is_empty(),
+		"successful Main adoption acknowledges the exact owner receipt")
 	desktop._refresh_microscenario_controls()
 	var panel: CyberMicroScenarioPanel = desktop.microscenario_panel
 	var bench: CyberMicroScenarioWorkbench = panel.workbench
@@ -59,6 +61,39 @@ func run() -> void:
 	expect(not desktop.status_label.visible,"normal status refresh restored telemetry in clean view")
 	desktop.microscenario_toggle_hud()
 
+	# The ordinary application admits only one scene replacement at a time.
+	# Exercise a live command overwrite and Stop without yielding to Main.
+	# The native thread may win the race; committed and stopped are both
+	# legitimate outcomes, but an abandoned pending receipt is not.
+	expect(desktop.microscenario_apply_definition(definition,"Inspect"),"second live scenario request refused")
+	var pending_serial: int = desktop._microscenario_request_serial
+	expect(not desktop.microscenario_apply_definition(definition,"Inspect"),"overlapping Main scenario unexpectedly admitted")
+	expect(int(desktop.pending_microscenario_apply.get("serial",0)) == pending_serial,
+		"overlap changed the admitted Main identity")
+	expect(desktop.simulation_worker.queue_lab({"step":true},true),"live successor command refused")
+	desktop.simulation_worker.stop_worker()
+	var terminal: Dictionary = desktop.simulation_worker.live_scenario_outcome(pending_serial)
+	expect(not terminal.is_empty() and terminal.get("status","") in ["superseded","committed","refused","stopped"]
+		and int(terminal.get("revision",0)) > 0 and int(terminal.get("completed_usec",0)) >= int(terminal.get("admitted_usec",1))
+		and (terminal.get("status","") == "committed" or not str(terminal.get("reason","")).is_empty()),
+		"admitted scenario did not reach an explicit terminal owner outcome")
+	desktop.consume_worker_snapshot()
+	desktop._reconcile_live_scenario_outcome()
+	expect(desktop.pending_microscenario_apply.is_empty() and desktop._pending_physical_candidate == null
+		and desktop.simulation_worker.live_scenario_outcome(pending_serial).is_empty(),
+		"Main left a stopped or superseded transaction awaiting adoption")
+
+	# A live application request to a stopped worker must not report success
+	# or leave a pending transition that no owner can acknowledge.
+	var retained_pause: bool = desktop.paused
+	var retained_mode: String = desktop.microscenario_mode
+	desktop.simulation_worker.stop_worker()
+	expect(not desktop.simulation_worker.queue_lab({"step":true},true),"stopped live owner refuses command")
+	expect(not desktop.microscenario_apply_definition(definition,"Inspect"),"stopped owner refuses application transition")
+	expect(desktop.pending_microscenario_apply.is_empty() and desktop._pending_physical_candidate == null,
+		"queue refusal retires pending transaction and prepared graph")
+	expect(not desktop.microscenario_error.is_empty() and desktop.paused == retained_pause
+		and desktop.microscenario_mode == retained_mode,"queue refusal reports error and restores retained state")
 	desktop.simulation_worker.stop_worker()
 	desktop.rapier_bridge.shutdown()
 	desktop.queue_free()

@@ -1,0 +1,68 @@
+[
+  {
+    "label": "eager",
+    "source_commit": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+    "command": [
+      "taskset",
+      "-c",
+      "0-3",
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g0",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-I/tmp/cybersand-mrc002/principal-native/eager-include",
+      "/tmp/cybersand-mrc002/lane-principal/native/bench/botanical_process_residency.cpp",
+      "/tmp/cybersand-mrc002/material-build-normal/85d9cbbb9761876c/world.o",
+      "/tmp/cybersand-mrc002/material-build-normal/85d9cbbb9761876c/material_rules.o",
+      "/tmp/cybersand-mrc002/material-build-normal/85d9cbbb9761876c/scheduler_geometry.o",
+      "/tmp/cybersand-mrc002/material-build-normal/85d9cbbb9761876c/settled_world_discovery.o",
+      "-o",
+      "/tmp/cybersand-mrc002/process-residency/eager"
+    ],
+    "returncode": 0,
+    "apparatus_sha256": "53669e5dbb38eb2229d2520aaac6b771b2aa84b6938349bba83d72cb9e3c63b6",
+    "objects": {
+      "/tmp/cybersand-mrc002/material-build-normal/85d9cbbb9761876c/world.o": "0cffc5e7ce8054050213629effa7fa7111ebef390c450f6f9d78ed4f1ddb3fdb",
+      "/tmp/cybersand-mrc002/material-build-normal/85d9cbbb9761876c/material_rules.o": "0fcaaee6cd135b6663ea3650a9982096ad0b88e0007d0369724e31d37e79781b",
+      "/tmp/cybersand-mrc002/material-build-normal/85d9cbbb9761876c/scheduler_geometry.o": "16015546891748bc7aaec1fa8bbcd25eee1370d4d42a5caf0576e8e4b04f9719",
+      "/tmp/cybersand-mrc002/material-build-normal/85d9cbbb9761876c/settled_world_discovery.o": "9013090435d4e315066afba2e3947a6fa11d25eb7cdc50785c7ad3de24b10d37"
+    },
+    "binary_sha256": "5127cd1df7775f25a5bd0f77ae6da0461bbc3d82adb60f4a27668b3cbdefb3ab"
+  },
+  {
+    "label": "selected",
+    "source_commit": "a569b1b7fc236b488ac89170da91ad2958268b1f",
+    "command": [
+      "taskset",
+      "-c",
+      "0-3",
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g0",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-I/tmp/cybersand-mrc002/lane-principal/native/include",
+      "/tmp/cybersand-mrc002/lane-principal/native/bench/botanical_process_residency.cpp",
+      "/tmp/cybersand-mrc002/performance-compact-rest-contact/build/candidate/world.o",
+      "/tmp/cybersand-mrc002/performance-compact-rest-contact/build/candidate/material_rules.o",
+      "/tmp/cybersand-mrc002/performance-compact-rest-contact/build/candidate/scheduler_geometry.o",
+      "/tmp/cybersand-mrc002/performance-compact-rest-contact/build/candidate/settled_world_discovery.o",
+      "-o",
+      "/tmp/cybersand-mrc002/process-residency/selected"
+    ],
+    "returncode": 0,
+    "apparatus_sha256": "53669e5dbb38eb2229d2520aaac6b771b2aa84b6938349bba83d72cb9e3c63b6",
+    "objects": {
+      "/tmp/cybersand-mrc002/performance-compact-rest-contact/build/candidate/world.o": "0e0ce27177d5f61ce975fea14204bdde7ef2fab924a88505215ca56b13f2a468",
+      "/tmp/cybersand-mrc002/performance-compact-rest-contact/build/candidate/material_rules.o": "0fcaaee6cd135b6663ea3650a9982096ad0b88e0007d0369724e31d37e79781b",
+      "/tmp/cybersand-mrc002/performance-compact-rest-contact/build/candidate/scheduler_geometry.o": "16015546891748bc7aaec1fa8bbcd25eee1370d4d42a5caf0576e8e4b04f9719",
+      "/tmp/cybersand-mrc002/performance-compact-rest-contact/build/candidate/settled_world_discovery.o": "9013090435d4e315066afba2e3947a6fa11d25eb7cdc50785c7ad3de24b10d37"
+    },
+    "binary_sha256": "e0f34a13492b52030d647c318ff3e460e9dca244e8a058aa3702c3ef7f96dcdf"
+  }
+]

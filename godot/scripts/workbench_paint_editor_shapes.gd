@@ -6,13 +6,14 @@ extends RefCounted
 const MAX_CELLS: int = 4096
 const MAX_OPERATION_CELLS: int = 262144
 const MAX_RADIUS: int = 24
-const MAX_EXTENT: int = 2048
+const Setup = preload("res://scripts/workbench_setup.gd")
+const MAX_EXTENT: int = Setup.MAX_CANVAS_SIDE
 
-# Accepted native/include/cybersand/material.hpp currently enumerates 0..131
+# This candidate native/include/cybersand/material.hpp enumerates 0..197
 # with slot 10 explicitly invalid. A rejection-only source compatibility
 # fence, not an alternative material catalogue or a host authorization.
 # Integration must requalify this bound when MAT-AUTH/native source evolves.
-const MAX_ACCEPTED_NATIVE_MATERIAL_ID: int = 131
+const MAX_ACCEPTED_NATIVE_MATERIAL_ID: int = 197
 
 
 static func _valid_native_material_id(material_id: int) -> bool:
@@ -26,7 +27,8 @@ static func _valid_cell_limit(cell_limit: int) -> bool:
 static func _valid_extent(extent: Vector2i) -> bool:
 	return extent.x >= 512 and extent.y >= 512 \
 		and extent.x <= MAX_EXTENT and extent.y <= MAX_EXTENT \
-		and extent.x % 64 == 0 and extent.y % 64 == 0
+		and extent.x % 64 == 0 and extent.y % 64 == 0 \
+		and extent.x * extent.y <= Setup.MAX_CANVAS_CELLS
 
 
 static func _inside(point: Vector2i, extent: Vector2i) -> bool:
@@ -73,11 +75,11 @@ static func _finish(selected: Dictionary, state: Dictionary, extent: Vector2i) -
 
 # Bresenham centreline unioned with the exact integer-radius native disc lattice.
 # Radius zero is a one-cell line; every cell is submitted at most once.
-static func line(from_cell: Vector2i, to_cell: Vector2i, radius: int, extent: Vector2i, cell_limit: int = MAX_CELLS) -> Dictionary:
+static func line(from_cell: Vector2i, to_cell: Vector2i, radius: int, extent: Vector2i, cell_limit: int = MAX_CELLS, taper: bool = false) -> Dictionary:
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse("Canvas extent exceeds the admitted side or 8,388,608-cell budget.")
 	if not _inside(from_cell, extent) or not _inside(to_cell, extent):
 		return _refuse("Both line endpoints must lie within the canvas.")
 	if radius < 0 or radius > MAX_RADIUS:
@@ -99,10 +101,17 @@ static func line(from_cell: Vector2i, to_cell: Vector2i, radius: int, extent: Ve
 	var step_x: int = 1 if x < end_cell.x else -1
 	var step_y: int = 1 if y < end_cell.y else -1
 	var error: int = dx + dy
+	# A tapered drag is directed from full radius to a one-cell tip. The
+	# canonical centreline stays identical; only the integer disc radius varies.
+	var distance: int = maxi(absi(to_cell.x-from_cell.x), absi(to_cell.y-from_cell.y))
 	while true:
-		for offset_y: int in range(-radius, radius + 1):
-			for offset_x: int in range(-radius, radius + 1):
-				if offset_x * offset_x + offset_y * offset_y > radius * radius:
+		var brush_radius: int = radius
+		if taper and distance > 0:
+			var travelled: int = maxi(absi(x-from_cell.x), absi(y-from_cell.y))
+			brush_radius = int(radius * (distance-travelled) / distance)
+		for offset_y: int in range(-brush_radius, brush_radius + 1):
+			for offset_x: int in range(-brush_radius, brush_radius + 1):
+				if offset_x * offset_x + offset_y * offset_y > brush_radius * brush_radius:
 					continue
 				if not _include(selected, state, extent, x + offset_x, y + offset_y, cell_limit):
 					return _refuse("Line exceeds the %d-cell operation budget; shorten the line or reduce the radius." % cell_limit)
@@ -124,7 +133,7 @@ static func rectangle(from_cell: Vector2i, to_cell: Vector2i, filled: bool, exte
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse("Canvas extent exceeds the admitted side or 8,388,608-cell budget.")
 	if not _inside(from_cell, extent) or not _inside(to_cell, extent):
 		return _refuse("Both rectangle corners must lie within the canvas.")
 	var left: int = mini(from_cell.x, to_cell.x)
@@ -178,7 +187,7 @@ static func stamp(
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse("Canvas extent exceeds the admitted side or 8,388,608-cell budget.")
 	if not _inside(source_origin, extent) or not _inside(destination_origin, extent):
 		return _refuse("Both stencil anchors must lie within the canvas.")
 	if source_cells.is_empty() or (source_cells.size() & 1) != 0:
@@ -281,7 +290,7 @@ static func fill_connected_reference(
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse("Canvas extent exceeds the admitted side or 8,388,608-cell budget.")
 	if sample_size.x <= 0 or sample_size.y <= 0:
 		return _refuse("Connected fill requires a nonempty native source sample.")
 	if not _inside(sample_origin, extent) or sample_origin.x + sample_size.x > extent.x \
@@ -381,7 +390,7 @@ static func stamp_materials(
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse("Canvas extent exceeds the admitted side or 8,388,608-cell budget.")
 	if not _inside(source_origin, extent) or not _inside(destination_origin, extent):
 		return _refuse("Multi-material stencil anchors must lie within the canvas.")
 	if source_cells.is_empty() or (source_cells.size() & 1) != 0:

@@ -1,0 +1,18 @@
+{
+  "schema": "cybersand007.independent-water-application-apparatus-review.v1",
+  "reviewed_source": "c18b3eaf7c448d2b364f935641f5e5cfa2c756b0",
+  "runner_git_blob": "b431ab71f0cae88ee8d26b24326d2c7836e0686e",
+  "reader_git_blob": "fc26164b9cde527e4bb73c7dafacef97d4f69eba",
+  "status": "No concrete source/custody/API blocker identified; execution remains separately required",
+  "checks": [
+    "Exact8eed consumer vs compiled7e kept distinct; originalnative_runtime and full163 custody guard workingbytes before/after",
+    "Original retained Rapier checker and bounded exact Git source closure preserved",
+    "Original runner context_case_kwargs and basename log contract checked; source/runtime environment retained",
+    "Ten original/additive application processes plus four declared WaterLab cells; originalMain60 selection/command/readiness retained",
+    "Four strict WaterLab reader changes bind expectedsource/tree only; policy/reset/generation/completed-image/pause/cap/cadence/frame/upload/cache predicates unchanged",
+    "Supplemental base observer staged after originals, byte-authenticated and removed before final original source guard"
+  ],
+  "execution_performed_by_review": false,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}
