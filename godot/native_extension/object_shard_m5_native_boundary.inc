@@ -147,7 +147,8 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         auto& boundary=object_shard_m5_->native_boundary;
         auto refuse=[&](const char* reason) {boundary.hold_reason=reason;++boundary.lifetime_holds;return OwnerContactDecision{};};
         if(!Thread::is_main_thread() || !boundary.prepared || boundary.applied || boundary.held || boundary.pending ||
-            request.incompatible_tie || request.world!=world_->material_audition_world_id() ||
+            (request.incompatible_tie&&!request.single_owner_raster) ||
+            request.world!=world_->material_audition_world_id() ||
             request.session!=boundary.session || request.completed_tick!=boundary.tick ||
             request.completed_tick!=world_->completed_tick_index() || world_->is_tick_in_progress() ||
             request.lane_generation!=boundary.lane_generation ||
@@ -164,6 +165,10 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         std::uint32_t budget=65536;
         std::size_t index=boundary.owner_count;nc::SweptContact hit{};
         double other_contact_lower=std::numeric_limits<double>::infinity();
+        // Different normals from raster cells of the same owner do not prove
+        // simultaneous physical contacts. The exact bounded owner cohort below
+        // still has to prove one earliest contact; static/mixed raster ties
+        // remain refused above and physical ties remain refused below.
         // A raster cell retains one mask ID even when different parts of that
         // cell meet several disjoint bodies. It authenticates occupancy, not
         // which finite mass receives an impulse. Sweep the complete bounded

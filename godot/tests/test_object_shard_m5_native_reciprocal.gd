@@ -22,6 +22,19 @@ func reciprocal_target(value: Dictionary, compact: bool, id: int) -> Dictionary:
 		"inertia":PhysicsServer2D.body_get_param(rid,PhysicsServer2D.BODY_PARAM_INERTIA)}
 
 
+func retained_cut_snapshot(value: Dictionary, id: int) -> Dictionary:
+	var status: Dictionary = value.owner.m5_status()
+	var compact: Array[Dictionary] = []
+	for slot: Dictionary in value.owner._m5_micro_destination._slots.values():
+		compact.append(value.owner._m5_micro_destination._read_slot(slot).duplicate(true))
+	return {"tick":value.world.get_tick_index(),"physics_step":value.owner._manual_step_count,
+		"source":value.owner._find_material(id).duplicate(true),
+		"physical":reciprocal_target(value,false,id),"inventory":material_readback(value.owner),"counts":complete_material_counts(value.owner),
+		"motion":status.get("motion",[]).duplicate(true),"debris":status.get("debris",{}).duplicate(true),
+		"compact":compact,"compact_inventory":status.get("microfragments",[]).duplicate(true),"roster":value.owner.roster_status().body_ids.duplicate(),
+		"pending":value.owner._m5_pending}
+
+
 func erase_retained_target(value: Dictionary, id: int) -> bool:
 	for operation: int in range(64):
 		if not value.owner._material_bodies.has(id):
@@ -34,7 +47,32 @@ func erase_retained_target(value: Dictionary, id: int) -> bool:
 				break
 		if found < 0:
 			return true
+		var structural: int = 0
+		for role: int in shard.roles:
+			structural += int(role == 1)
+		var before: Dictionary = retained_cut_snapshot(value,id) if structural == 1 else {}
 		var erased: Dictionary = value.owner.request_material_action(id,found,"erase")
+		if structural == 1:
+			# The accepted native-claim lane requires the last coherent body to
+			# survive a paused cut (object_shard_m5_continuing_edit.inc). Keep
+			# this boundary adverse, and continue all original contact intervals.
+			var after: Dictionary = retained_cut_snapshot(value,id)
+			var refused: bool = check(not erased.get("ok",false) and not erased.get("accepted",false)
+				and erased.get("reason","") == "m5_cut_retained_geometry_required",
+				"last-cell cut with live native claims refuses before roster retirement")
+			refused = check(int(after.debris.managed_edit_boundaries) == int(before.debris.managed_edit_boundaries)+1,
+				"refused cut accounts for exactly one managed edit boundary") and refused
+			# Attempt accounting advances; physical and ownership state does not.
+			var stable_before: Dictionary = before.duplicate(true)
+			var stable_after: Dictionary = after.duplicate(true)
+			stable_before.debris.erase("managed_edit_boundaries")
+			stable_after.debris.erase("managed_edit_boundaries")
+			refused = check(stable_before == stable_after,"final-cell refusal preserves exact clocks, payload, physical owners and claims") and refused
+			refused = check(not before.motion.is_empty() and not before.compact.is_empty()
+				and not before.pending,"final-cell adverse witness has actual mixed owners") and refused
+			records.append({"case_id":"M5-native-reciprocal-v4-retained-refusal","operation":operation,
+				"receipt":erased,"before":before,"after":after,"original_405_identity":"NOT_AN_ORIGINAL_CASE"})
+			return refused
 		if not check(erased.get("ok",false),
 				"actual retained target material is cut away"):
 			records.append({"case_id":"M5-native-reciprocal-v3-retained-recut","failure":"retained_target_cut",
@@ -116,8 +154,9 @@ func reciprocal_case(compact: bool, segments: int, workers: int, retained_recut:
 			close(value)
 			return
 	observe_reciprocal(value,compact,source_id,target_id,segments,workers,release,
-		"v3-retained-recut" if retained_recut else "v1-full")
+		"v4-retained-refusal" if retained_recut else "v1-full")
 	close(value)
+
 
 
 func observe_reciprocal(value: Dictionary, compact: bool, source_id: int, target_id: int,

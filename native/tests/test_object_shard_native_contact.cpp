@@ -130,6 +130,41 @@ void fixed_angle_relative_sweeps_use_linear_intervals() {
     const auto endpoint=native_contact::sweep({0,0,0},{1,0,0},{.5,.5},unit,{2.5,.5},budget);
     check(endpoint.valid&&endpoint.hit&&endpoint.fraction==1,"final-endpoint first contact retains its actual frontier");
 }
+
+void same_owner_raster_corner_has_one_physical_contact() {
+    // Actual retained-recut s4/w1 frontier17: two cells of raster owner4082
+    // meet the snapped diagonal at equal lattice time, but the installed
+    // rotated one-cell body has one unique later physical contact. The compact
+    // body and remaining full source are independently separated throughout.
+    struct Fixture {contact::Pose pose;contact::Vec com;Rect rect;bool hit;};
+    const std::array<Fixture,3> owners{{
+        {{21.,39.,0.},{2.5,2.5},{1,1,3,3},false},
+        {{48.496177673339844,39.18867492675781,.04930751770734787},{3.5,3.5},{3,3,1,1},true},
+        {{50.97478485107422,39.530860900878906,-.20809321105480194},{2.5,2.5},{1,1,3,3},false}}};
+    const contact::Vec native{50.5,42.5};unsigned hits=0;
+    native_contact::SweptContact selected{};
+    for(const auto& owner:owners) {
+        auto after=owner.pose;after.x-=1;after.y-=1;
+        const std::array<Rect,1> rectangles{{owner.rect}};std::uint32_t budget=65536;
+        const auto result=native_contact::sweep(owner.pose,after,owner.com,rectangles,native,budget);
+        check(result.valid&&!result.initial_penetration&&result.hit==owner.hit,
+            "same-owner raster corner is resolved against each actual physical owner");
+        if(result.hit){++hits;selected=result;}
+        const auto preceding=result.hit?result.fraction_lower:1.;
+        for(unsigned sample=0;sample<64;++sample)
+            check(projected_gap(owner.pose,after,owner.com,owner.rect,native,preceding*sample/64.L)>0,
+                "independent vertex sweep certifies the actual separated owner paths");
+    }
+    check(hits==1&&selected.fraction_lower>0&&selected.fraction<1,
+        "a raster corner cannot replace unique authenticated physical contact");
+    // A genuinely coincident second physical owner has the same bracket and
+    // therefore still fails the unchanged strict unique-owner predicate.
+    const auto& target=owners[1];auto after=target.pose;after.x-=1;after.y-=1;
+    const std::array<Rect,1> rectangle{{target.rect}};std::uint32_t budget=65536;
+    const auto duplicate=native_contact::sweep(target.pose,after,target.com,rectangle,native,budget);
+    check(duplicate.valid&&duplicate.hit&&!(selected.fraction<duplicate.fraction_lower)&&
+        !(duplicate.fraction<selected.fraction_lower),"actual simultaneous physical owners remain ambiguous");
+}
 }
 int main() {
     using native_contact::sweep;
@@ -195,6 +230,7 @@ int main() {
     check(!fake.admissible,"genuine quantized impulse injection rejected despite rounded target");
     rotating_translating_contact_advances_without_a_distance_epsilon();
     fixed_angle_relative_sweeps_use_linear_intervals();
+    same_owner_raster_corner_has_one_physical_contact();
     std::printf("ObjectShard native contact: %d checks, %d failures; case0291 entry %.17g lower %.17g probes %u normal %.17g,%.17g\n",
         checks,failures,historical.fraction,historical.fraction_lower,historical.probes,historical.normal.x,historical.normal.y);
     return failures?1:0;
