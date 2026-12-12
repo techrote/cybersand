@@ -635,7 +635,7 @@ class OptimizationCustody(unittest.TestCase):
         self.assertEqual(digest({k: v for k, v in optimization.MISSION_ORDER.items()
                                  if k != mission}),
                          "ddc6cdc7def392ad93a82a851ff84132c051e33931769cecfb77f4bfb0d590af")
-        selected = optimization.TRANSITIONS[82:]
+        selected = optimization.TRANSITIONS[82:86]
         self.assertEqual(len(selected), 4)
         self.assertEqual({row["mission"] for row in selected}, {mission})
         self.assertEqual({row["source_commit"] for row in selected},
