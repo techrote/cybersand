@@ -1,0 +1,290 @@
+name: 001C exact-source Windows owner evaluator and remaining gallery qualification
+on:
+  push:
+    branches: [qualification/001c-waveflow-owner-windows]
+    paths: ['.github/workflows/admission-001c-owner.yml','tools/001c_owner/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: 001c-owner-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  SOURCE_SHA: 6050d0bf8934ff462f5bd3f388d005b3a174b8a2
+  SOURCE_TREE: 05d702db76d0155ebc862b2b0f9d8e18b92efe1c
+  DELIVERY_SHA: 71bdb9a37b7c988ee29ab31c21af3f3eb73abd0d
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+jobs:
+  windows-native:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: cmd
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          lfs: false
+          persist-credentials: false
+      - name: Execute both original MSVC Wave populations, unchanged
+        run: |
+          @echo on
+          for /f "tokens=*" %%I in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%%I"
+          if not defined VS_ROOT exit /b 1
+          call "%VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          mkdir build\001c-windows-native
+          git rev-parse HEAD "HEAD^{tree}" > build\001c-windows-native\source.txt
+          if errorlevel 1 exit /b 1
+          cl /nologo /std:c++20 /EHsc /W4 /I native\include /O2 /DNDEBUG native\src\world.cpp native\src\material_rules.cpp native\src\scheduler_geometry.cpp native\src\settled_world_discovery.cpp native\src\render_snapshot.cpp native\src\c_api.cpp native\tests\test_wave_flow.cpp /Fe:build\001c-windows-native\wave.exe > build\001c-windows-native\wave-build.log 2>&1
+          if errorlevel 1 (type build\001c-windows-native\wave-build.log & exit /b 1)
+          build\001c-windows-native\wave.exe > build\001c-windows-native\wave.log 2>&1
+          if errorlevel 1 (type build\001c-windows-native\wave.log & exit /b 1)
+          type build\001c-windows-native\wave.log
+          cl /nologo /std:c++20 /EHsc /W4 /I native\include /O2 /DNDEBUG native\src\world.cpp native\src\material_rules.cpp native\src\scheduler_geometry.cpp native\src\settled_world_discovery.cpp native\src\render_snapshot.cpp native\src\c_api.cpp native\tests\test_wave_spill.cpp /Fe:build\001c-windows-native\spill.exe > build\001c-windows-native\spill-build.log 2>&1
+          if errorlevel 1 (type build\001c-windows-native\spill-build.log & exit /b 1)
+          build\001c-windows-native\spill.exe > build\001c-windows-native\spill.log 2>&1
+          if errorlevel 1 (type build\001c-windows-native\spill.log & exit /b 1)
+          type build\001c-windows-native\spill.log
+      - name: Require exact population sizes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $ids=Get-Content build/001c-windows-native/source.txt
+          if($ids[0] -cne $env:SOURCE_SHA -or $ids[1] -cne $env:SOURCE_TREE){throw 'Source mismatch'}
+          if(@(Select-String -Path build/001c-windows-native/wave.log -Pattern '^PASS ').Count -ne 34 -or @(Select-String -Path build/001c-windows-native/spill.log -Pattern '^PASS ').Count -ne 47){throw 'Original population count mismatch'}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 001c-original-windows-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/001c-windows-native/*.log
+            build/001c-windows-native/source.txt
+          if-no-files-found: warn
+  windows-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          lfs: false
+          persist-credentials: false
+      - name: Freeze original 001C source and prepare pinned dependencies
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          python3 tools/ci/check_ci_provider_policy.py
+          bash tools/water_dynamics/prepare_dependencies.sh windows
+      - name: Build genuine Windows candidate with 001B prescribed native custody
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          PUBPRES_GODOT_CPP_BUILD_LOG: ${{ runner.temp }}/001c-godot-cpp.log
+        run: |
+          set -euo pipefail
+          timeout 45m tools/build_pinned_godot_cpp.sh windows 2>&1 | tee "$PUBPRES_GODOT_CPP_BUILD_LOG"
+          export GODOT_CPP_LIBRARY="$(tail -n 1 "$PUBPRES_GODOT_CPP_BUILD_LOG")"
+          test -f "$GODOT_CPP_LIBRARY"
+          python3 tools/pubpres_playability_build/build_runtime.py --source-root . --source-sha "$SOURCE_SHA" --platform windows --output-dir build/001c-runtime
+          file build/001c-runtime/cybersand_native.windows.x86_64.dll | grep -E 'PE32\+.*DLL.*x86-64'
+          python3 tools/ci/native_candidate_identity.py build/001c-runtime --create
+          git rev-parse HEAD HEAD^{tree} > build/001c-runtime/source.txt
+          python3 -c 'import sys,json;from pathlib import Path;sys.path.insert(0,"tools/pubpres_playability_build");import dependency_custody as c;d=Path("build/001c-runtime");r=json.loads((d/"PUBPRES-RUNTIME.json").read_text());c.verify(d,r);c.verify_driver(Path("tools/pubpres_playability_build"),r);assert r["returncode"]==0 and c.digest(d/r["runtime_file"])==r["runtime_sha256"]'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 001c-windows-native-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/001c-runtime/
+            ${{ runner.temp }}/001c-godot-cpp.log
+          if-no-files-found: warn
+  windows-owner:
+    needs: [windows-build, windows-native]
+    runs-on: windows-2022
+    timeout-minutes: 65
+    defaults:
+      run:
+        shell: bash
+        working-directory: source
+    steps:
+      - run: git config --global core.longpaths true
+        working-directory: .
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          lfs: false
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.DELIVERY_SHA }}
+          path: delivery
+          sparse-checkout: |
+            tools/pubpres_final
+            tools/ci/stage_windows_vc_runtime.ps1
+          sparse-checkout-cone-mode: false
+          lfs: false
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: carrier
+          sparse-checkout: tools/001c_owner
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: 001c-windows-native-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: source/build/native-artifact
+      - name: Verify source and actual Windows candidate; restore committed Rapier and generator
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          test "$(git -C ../delivery rev-parse HEAD)" = "$DELIVERY_SHA"
+          manifest="$(find build/native-artifact -name candidate-provenance.json -print -quit)"
+          test -n "$manifest"
+          cp -r "$(dirname "$manifest")" build/water-runtime
+          python tools/ci/native_candidate_identity.py build/water-runtime
+          python -c 'import sys,json;from pathlib import Path;sys.path.insert(0,"tools/pubpres_playability_build");import dependency_custody as c;d=Path("build/water-runtime");r=json.loads((d/"PUBPRES-RUNTIME.json").read_text());c.verify(d,r);c.verify_driver(Path("tools/pubpres_playability_build"),r);assert r["returncode"]==0 and c.digest(d/r["runtime_file"])==r["runtime_sha256"]'
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe" --exclude=""
+          echo "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7  godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" | sha256sum --check --strict
+          cp build/water-runtime/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+          archive="$RUNNER_TEMP/godot-windows.zip"
+          curl -fL --retry 3 --max-time 600 -o "$archive" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools/ci");from run_windows_godot_regressions import prepare_godot; print(prepare_godot(Path(sys.argv[1])))' "$archive"
+      - name: Execute exact Windows application regressions
+        run: |
+          set -euo pipefail
+          python tools/water_dynamics/run_application.py --godot "$RUNNER_TEMP/godot-windows/Godot_v4.7-stable_win64_console.exe" --output build/water-windows-regressions --regressions
+      - name: Use frozen 001B licensed dependency helper, package exact source, verify and extract
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $deps=Join-Path $env:RUNNER_TEMP '001c-dependencies'
+          & ../delivery/tools/pubpres_final/prepare_windows_dependencies.ps1 -Output $deps
+          $notices=Join-Path $deps 'notices'
+          if ((Get-FileHash (Join-Path $notices 'LICENSE.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80' -or (Get-FileHash (Join-Path $notices 'COPYRIGHT.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d'){throw 'Godot notices differ'}
+          $gui=Join-Path $env:RUNNER_TEMP 'godot-windows/Godot_v4.7-stable_win64.exe'
+          python tools/package_explore001_candidate.py --engine $gui --engine-notices $notices --native-candidate build/water-runtime --vc-runtime (Join-Path $deps 'vc') --output build/water-owner --readme docs/operations/water-dynamics-evaluation.md
+          if($LASTEXITCODE -ne 0){throw 'Candidate packaging failed'}
+          python ../carrier/tools/001c_owner/adapt_package.py build/water-owner
+          if($LASTEXITCODE -ne 0){throw 'Water launcher adaptation failed'}
+          $archive="build/CyberSand-001C-WaveFlow-$($env:SOURCE_SHA.Substring(0,12))-Windows.zip"
+          python -c 'import shutil,sys;shutil.make_archive(sys.argv[1][:-4],"zip",sys.argv[2])' $archive build/water-owner
+          if($LASTEXITCODE -ne 0){throw 'ZIP creation failed'}
+          $archiveHash=(Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          $manifestHash=(Get-FileHash build/water-owner/candidate-manifest.json -Algorithm SHA256).Hash.ToLowerInvariant()
+          ($archiveHash+'  '+(Split-Path $archive -Leaf)) | Set-Content "$archive.sha256" -Encoding ascii
+          ($manifestHash+'  candidate-manifest.json') | Set-Content build/001c-manifest.sha256 -Encoding ascii
+          $validation=Join-Path $env:RUNNER_TEMP '001C Owner Extracted Package'
+          & tools/acceptance/gentek80_owner.ps1 -Action Extract -ArchivePath $archive -ExpectedArchiveSha256 $archiveHash -Destination $validation -ExpectedSource $env:SOURCE_SHA -ExpectedManifestSha256 $manifestHash
+          $copy=Join-Path $env:RUNNER_TEMP '001C Graphical Execution Copy'
+          Copy-Item -Recurse -LiteralPath $validation -Destination $copy
+          python tools/water_dynamics/run_application.py --godot "$copy/Godot_v4.7-stable_win64_console.exe" --project-root $copy --output build/water-extracted-graphical --scene lip-006
+          if($LASTEXITCODE -ne 0){throw 'Extracted graphical Water Lab regression failed'}
+          & ../carrier/tools/001c_owner/smoke.ps1 -Package $validation -Evidence build/001c-launcher -Source $env:SOURCE_SHA -ManifestHash $manifestHash
+      - name: Retain only qualified source-bound portable ZIP and checksums
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 001c-owner-windows-${{ env.SOURCE_SHA }}-${{ github.run_attempt }}
+          path: |
+            source/build/CyberSand-001C-WaveFlow-*-Windows.zip
+            source/build/CyberSand-001C-WaveFlow-*-Windows.zip.sha256
+            source/build/001c-manifest.sha256
+          if-no-files-found: error
+      - name: Preserve all actual Windows execution evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 001c-windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            source/build/water-windows-regressions/*.json
+            source/build/water-windows-regressions/*.log
+            source/build/water-extracted-graphical/*.json
+            source/build/water-extracted-graphical/*.log
+            source/build/water-extracted-graphical/frames/
+            source/build/001c-launcher/
+            source/build/water-runtime/candidate-provenance.json
+            source/build/water-runtime/PUBPRES-RUNTIME.json
+            source/build/water-runtime/GODOT-CPP-DEPENDENCY.json
+            ${{ runner.temp }}/001c-dependencies/LICENSE-RECOVERY.json
+            ${{ runner.temp }}/001c-dependencies/vc/vc-runtime-provenance.json
+          if-no-files-found: warn
+  remaining-gallery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - group: falls
+            scenes: gorge-006 reservoir-006 spillway-006
+          - group: coast-and-river
+            scenes: floodplain-006 coast-006 river-006
+          - group: geology
+            scenes: cavern-006 oil-006 mountain-006 canal-006
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          lfs: false
+          persist-credentials: false
+      - name: Authenticate exact original Linux artifact, not a rebuild or donor runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          mkdir -p build/water-runtime
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16585073824" --jq '.workflow_run.head_sha' | grep -Fx "$SOURCE_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16585073824/zip" > "$RUNNER_TEMP/linux-candidate.zip"
+          echo "edab5e42d69fced3c00728235e602bee818a4380a20cfc22c6d711488bcccbcf  $RUNNER_TEMP/linux-candidate.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/linux-candidate.zip" -d build/water-runtime
+          test "$(sed -n '1p' build/water-runtime/source.txt)" = "$SOURCE_SHA"
+          test "$(sed -n '2p' build/water-runtime/source.txt)" = "$SOURCE_TREE"
+          (cd build/water-runtime; sha256sum --check --strict runtime.sha256)
+          cp build/water-runtime/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/
+          cp build/water-runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so godot/addons/godot-rapier2d/bin/
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  build/water-runtime/godot-linux.zip" | sha256sum --check --strict
+          unzip -q build/water-runtime/godot-linux.zip -d "$RUNNER_TEMP/water-godot"
+          GODOT_BIN="$(find "$RUNNER_TEMP/water-godot" -maxdepth 1 -type f -name 'Godot*' -print -quit)"
+          chmod +x "$GODOT_BIN"
+          test "$("$GODOT_BIN" --version)" = "4.7.stable.official.5b4e0cb0f"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+      - name: Execute every remaining original gallery scene with all twelve profiles
+        env:
+          SCENES: ${{ matrix.scenes }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -uo pipefail
+          failed=0
+          for scene in $SCENES; do
+            xvfb-run -a --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/water_dynamics/run_application.py --godot "$GODOT_BIN" --output "build/gallery/$scene" --scene "$scene" || failed=1
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 001c-gallery-${{ matrix.group }}-${{ github.run_id }}
+          path: |
+            build/gallery/**/*.json
+            build/gallery/**/*.log
+            build/gallery/**/frames/*.png
+            build/water-runtime/source.txt
+            build/water-runtime/runtime.sha256
+          if-no-files-found: warn
