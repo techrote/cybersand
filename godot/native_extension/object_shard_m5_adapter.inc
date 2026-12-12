@@ -218,11 +218,12 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
     if(s.debris){
         Dictionary stats;const auto& t=s.debris->stats();
 #define M5_COUNT(name) stats[#name]=number(t.name)
-        M5_COUNT(admitted);M5_COUNT(deposited);M5_COUNT(revoked);M5_COUNT(contacts);
+        M5_COUNT(admitted);M5_COUNT(deposited);M5_COUNT(revoked);M5_COUNT(contacts);M5_COUNT(contact_events);
         M5_COUNT(queries);M5_COUNT(relocations);M5_COUNT(intervals);M5_COUNT(updates);
         M5_COUNT(peer_contacts);M5_COUNT(motion_ns);M5_COUNT(native_ns);M5_COUNT(publication_ns);
         M5_COUNT(witnessed_refreshes);M5_COUNT(preserved_claims);M5_COUNT(managed_edit_boundaries);
         M5_COUNT(unsupported_contacts);M5_COUNT(qualified_support_contacts);M5_COUNT(withdrawn_support_contacts);
+        M5_COUNT(prepared_support_contacts);
         M5_COUNT(owner_contacts);M5_COUNT(owner_contact_holds);M5_COUNT(owner_mask_misses);M5_COUNT(owner_commit_holds);
         M5_COUNT(peer_projection_passes);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
         M5_COUNT(peer_sweep_impulses);M5_COUNT(peer_position_corrections);M5_COUNT(peer_maximum_position_correction_q);

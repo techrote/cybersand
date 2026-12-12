@@ -67,11 +67,16 @@ Hit finite_prefix(Pos from,Pos to,Blocked&& blocked) {
 }
 struct Stats {
     std::uint64_t admitted{},deposited{},revoked{},contacts{},queries{},relocations{},intervals{},updates{},peer_contacts{};
+    // contacts counts affected carrier commits, at most once per motion
+    // update (or once per separately acknowledged owner relocation).
+    // Preserve every prepared projection and final-hit event separately.
+    std::uint64_t contact_events{};
     // Unit-square structural policy, represented q256 linear momentum only.
     std::int64_t launch_x{},launch_y{},gravity_y{},clamp_y{},contact_x{},contact_y{},revoked_x{},revoked_y{};
     std::uint64_t motion_ns{},native_ns{},publication_ns{};
     std::uint64_t witnessed_refreshes{},preserved_claims{},managed_edit_boundaries{};
     std::uint64_t unsupported_contacts{},qualified_support_contacts{},withdrawn_support_contacts{};
+    std::uint64_t prepared_support_contacts{};
     std::uint64_t owner_contacts{},owner_contact_holds{},owner_mask_misses{},owner_commit_holds{};
     std::uint64_t peer_dependency_visits{},peer_impulse_events{},peer_impulse_cells{},peer_contact_holds{},peer_sweep_holds{};
     std::uint64_t peer_sweep_impulses{},peer_path_misses{},peer_projection_passes{};
@@ -718,7 +723,7 @@ public:
                 piece.residual.velocity=receipt.velocity_residual;
                 // Integer carrier translation preserves its exact subcell
                 // phase, including the independent position residual.
-                piece.parked=false;++stats_.contacts;++stats_.relocations;
+                piece.parked=false;++stats_.contacts;++stats_.contact_events;++stats_.relocations;
             }
             revision_=w_.hard_surface_revision();mutation_frontier_=w_.stored_mutation_frontier();
             publish();return true;
@@ -1052,11 +1057,13 @@ public:
                     held_=true;w_.quarantine_external_coupling();revoke_all();return false;
                 }
                 ++stats_.updates;stats_.gravity_y+=accelerated-previous_v;
+                if(hit||(uses_peer_mechanics()&&prepared_pieces_[piece_index].contacts))
+                    ++stats_.contacts;
                 if(uses_peer_mechanics()){
                     const auto& step=prepared_pieces_[piece_index];
                     stats_.clamp_y+=std::min(accelerated,speed_cap)-accelerated;
                     stats_.contact_x+=step.contact_x;stats_.contact_y+=step.contact_y;
-                    stats_.contacts+=step.contacts;stats_.peer_contacts+=step.peer_contacts;
+                    stats_.contact_events+=step.contacts;stats_.peer_contacts+=step.peer_contacts;
                     stats_.peer_impulse_events+=step.peer_contacts;stats_.peer_impulse_cells+=step.peer_contacts;
                 }else stats_.clamp_y+=p.v.y-accelerated;
                 if(hit){
@@ -1079,7 +1086,14 @@ public:
                         }
                     }
                     stats_.contact_x+=p.v.x-incoming.x;stats_.contact_y+=p.v.y-incoming.y;
-                    ++stats_.contacts;if(active_peer)++stats_.peer_contacts;
+                    ++stats_.contact_events;if(active_peer)++stats_.peer_contacts;
+                }
+                // Initial/column preparation can already certify hard support
+                // and stop the proposal before a final sweep hits anything.
+                // Account only after its carrier placement commits, once;
+                // prune(true) still checks support after the native tick.
+                if(!hit&&uses_peer_mechanics()&&rest_support_==RestSupport::completed_hard_below&&p.parked){
+                    ++stats_.qualified_support_contacts;++stats_.prepared_support_contacts;
                 }
                 live_[piece_index]=p;
                 if(uses_peer_mechanics())prepared_pieces_[piece_index].committed=true;
