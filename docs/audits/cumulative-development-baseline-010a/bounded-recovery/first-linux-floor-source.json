@@ -1,0 +1,19 @@
+{
+  "schema": "cybersand-010a-local-runtime-floor-observation-v1",
+  "source": "c97ba10d7621ddcd65f3cc085f2255fc451c9d9d",
+  "producer_run": 48927007709,
+  "producer_artifact": 16596224691,
+  "artifact_zip_sha256": "ca9bf3aace6da8c6dd76ea368fa9f98f3577bb1cd050bc2cc86a2b468d8d9815",
+  "actual_local_symbol_inspection": true,
+  "native_floor_passed": false,
+  "cli_floor_passed": true,
+  "offending_import": "hypot@GLIBC_2.35",
+  "locked_glibc_ceiling": "2.34",
+  "original_inspector": "tools/swarm45/linux_floor.py",
+  "files_sha256": {
+    "gentek_reciprocal.objdump-T.log": "6276e50e38f22c3f2bd01690579b0d3377e768d1cbaa7819cf1ee557058c4afd",
+    "libcybersand_native.linux.x86_64.so.objdump-T.log": "d2723e836543e467b31a8b02e0334b2c25fdbe04750dee5ec0c4ebba76ccad04",
+    "linux-runtime-floor.json": "a5fae480abbb094063d75904ca7806949de151bdfc219a6550c1b78fa64f95e8"
+  },
+  "qualification_claim": "Original binary floor failure retained; no hosted application execution claim"
+}

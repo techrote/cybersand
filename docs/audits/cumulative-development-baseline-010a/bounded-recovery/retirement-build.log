@@ -1,0 +1,243 @@
+mkdir -p /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects
+mkdir -p /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects
+/usr/bin/g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread -c native/src/world.cpp -o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/world.o
+/usr/bin/g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread -c native/src/material_rules.cpp -o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/material_rules.o
+mkdir -p /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects
+/usr/bin/g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread -c native/src/scheduler_geometry.cpp -o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/scheduler_geometry.o
+mkdir -p /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects
+/usr/bin/g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread -c native/src/settled_world_discovery.cpp -o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/settled_world_discovery.o
+native/src/world.cpp: In member function ‘void cybersand::World::restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint&)’:
+native/src/world.cpp:2833:21: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<long unsigned int, short unsigned int>’ [-Wrange-loop-construct]
+ 2833 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+native/src/world.cpp:2833:21: note: use reference type to prevent copying
+ 2833 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+      |                     &
+native/src/world.cpp:2841:21: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<long unsigned int, short unsigned int>’ [-Wrange-loop-construct]
+ 2841 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+native/src/world.cpp:2841:21: note: use reference type to prevent copying
+ 2841 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+      |                     &
+native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+native/src/world.cpp:3947:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 3947 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+      |                                                             ^~~~~~~~~~
+In file included from native/src/world.cpp:4310:
+native/src/world_megaflora.inc: In member function ‘bool cybersand::World::update_rule_kernel(cybersand::RuleKernel, cybersand::Material, int64_t, int64_t, JobEffects*, const KernelReadCursor&, BotanicalEvaluation*)’:
+native/src/world_megaflora.inc:49:24: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+   49 |             const auto neighbour=visible_material(offset.x,offset.y);
+      |                        ^~~~~~~~~
+In file included from native/src/world.cpp:4303:
+native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+   12 |     const auto neighbour = [this, x, y](std::size_t index) {
+      |                ^~~~~~~~~
+native/src/world_megaflora.inc:111:15: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+  111 |         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+      |               ^~~~~~~~~
+native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+   12 |     const auto neighbour = [this, x, y](std::size_t index) {
+      |                ^~~~~~~~~
+In file included from native/src/world.cpp:6236:
+native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+ 1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+      |                          ^~~~~~~~
+native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+  996 |     std::size_t position = 0;
+      |                 ^~~~~~~~
+native/src/world_pressure.inc: In lambda function:
+native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+ 1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+      |                    ^~~~~
+native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+ 1422 |     std::size_t begin = 0, column_task = 0;
+      |                 ^~~~~
+In file included from native/src/world.cpp:6237:
+native/src/world_pressure_bulk.inc: In lambda function:
+native/src/world_pressure_bulk.inc:572:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+  572 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+      |                                               ^
+native/src/world_pressure_bulk.inc:394:19: note: shadowed declaration is here
+  394 |         for (auto k = task.count; k-- > 0;) {
+      |                   ^
+native/src/world_pressure_bulk.inc:687:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  687 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+      |                                             ~~~~~~~~~^~~~
+native/src/world_pressure_bulk.inc:699:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  699 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+      |                                             ~~~~~~~~~~~~~~^~~
+native/src/world_pressure_bulk.inc:743:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  743 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+      |                                                 ~~~~~~~~~~~~~~^~~
+mkdir -p /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects
+/usr/bin/g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread -c native/src/object_shard.cpp -o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/object_shard.o
+mkdir -p /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects
+/usr/bin/g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread -c native/src/object_shard_coordinator.cpp -o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/object_shard_coordinator.o
+native/src/object_shard_coordinator.cpp: In member function ‘void cybersand::object_shard::Coordinator::refresh_admission(uint32_t)’:
+native/src/object_shard_coordinator.cpp:1821:119: warning: conversion from ‘std::array<cybersand::object_shard::AdmissionCandidate, 16>::size_type’ {aka ‘long unsigned int’} to ‘unsigned int’ may change value [-Wconversion]
+ 1821 |             admission_.candidate_count=std::min<std::uint32_t>(admission_.candidate_count+1,admission_.candidates.size());
+      |                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from native/src/object_shard_coordinator.cpp:4266:
+native/src/object_shard_microfragment_retirement.inc: In member function ‘cybersand::object_shard::Outcome cybersand::object_shard::Coordinator::prepare_microfragment_retirement(uint32_t, uint64_t, cybersand::object_shard::MicrofragmentRetirementReservation&)’:
+native/src/object_shard_microfragment_retirement.inc:47:30: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   47 |     if (observation.x<bounds.x-65536. || observation.x>bounds.x+bounds.width+65536. ||
+      |                       ~~~~~~~^
+native/src/object_shard_microfragment_retirement.inc:47:64: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   47 |     if (observation.x<bounds.x-65536. || observation.x>bounds.x+bounds.width+65536. ||
+      |                                                        ~~~~~~~~^~~~~~~~~~~~~
+native/src/object_shard_microfragment_retirement.inc:48:30: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   48 |         observation.y<bounds.y-65536. || observation.y>bounds.y+bounds.height+65536.) return Outcome::NotResident;
+      |                       ~~~~~~~^
+native/src/object_shard_microfragment_retirement.inc:48:64: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   48 |         observation.y<bounds.y-65536. || observation.y>bounds.y+bounds.height+65536.) return Outcome::NotResident;
+      |                                                        ~~~~~~~~^~~~~~~~~~~~~~
+native/src/object_shard_microfragment_retirement.inc:62:54: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   62 |                 observation.x+cs*(lx+dx)-sn*(ly+dy)-(px+lx+dx),
+      |                                                      ^~
+native/src/object_shard_microfragment_retirement.inc:63:54: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   63 |                 observation.y+sn*(lx+dx)+cs*(ly+dy)-(py+ly+dy)));
+      |                                                      ^~
+In file included from native/src/object_shard_coordinator.cpp:4267:
+native/src/object_shard_microfragment_split.inc: In member function ‘cybersand::object_shard::Outcome cybersand::object_shard::Coordinator::prepare_microfragment_split(uint32_t, const cybersand::object_shard::MicrofragmentObservation&, uint32_t, uint32_t, cybersand::object_shard::Payload, std::span<const cybersand::object_shard::PoseSample>, std::span<const cybersand::object_shard::MicrofragmentObservation>)’:
+native/src/object_shard_microfragment_split.inc:70:65: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   70 |     if (!microfragment_detail::finite(expected) || minx<bounds.x+2 || miny<bounds.y+2 ||
+      |                                                         ~~~~~~~~^~
+native/src/object_shard_microfragment_split.inc:70:84: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   70 |     if (!microfragment_detail::finite(expected) || minx<bounds.x+2 || miny<bounds.y+2 ||
+      |                                                                            ~~~~~~~~^~
+native/src/object_shard_microfragment_split.inc:71:35: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   71 |         maxx>bounds.x+bounds.width-2 || maxy>bounds.y+bounds.height-2) return Outcome::NotResident;
+      |              ~~~~~~~~~~~~~~~~~~~~~^~
+native/src/object_shard_microfragment_split.inc:71:68: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+   71 |         maxx>bounds.x+bounds.width-2 || maxy>bounds.y+bounds.height-2) return Outcome::NotResident;
+      |                                              ~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from native/include/cybersand/material.hpp:3,
+                 from native/include/cybersand/precision_storage.hpp:3,
+                 from native/include/cybersand/object_shard.hpp:3,
+                 from native/include/cybersand/object_shard_coordinator.hpp:3,
+                 from native/src/object_shard_coordinator.cpp:1:
+In member function ‘constexpr std::array<_Tp, _Nm>::value_type& std::array<_Tp, _Nm>::operator[](size_type) [with _Tp = std::vector<cybersand::World::TransientCompositionCell>; long unsigned int _Nm = 4]’,
+    inlined from ‘cybersand::object_shard::Outcome cybersand::object_shard::Coordinator::prepare_microfragment_hold(cybersand::object_shard::Handle, cybersand::object_shard::FragmentReservation&)’ at native/src/object_shard_microfragment.inc:161:31:
+/usr/include/c++/14/array:209:24: warning: array subscript 4 is above array bounds of ‘std::__array_traits<std::vector<cybersand::World::TransientCompositionCell>, 4>::_Type’ {aka ‘std::vector<cybersand::World::TransientCompositionCell> [4]’} [-Warray-bounds=]
+  209 |         return _M_elems[__n];
+      |                ~~~~~~~~^
+/usr/include/c++/14/array: In member function ‘cybersand::object_shard::Outcome cybersand::object_shard::Coordinator::prepare_microfragment_hold(cybersand::object_shard::Handle, cybersand::object_shard::FragmentReservation&)’:
+/usr/include/c++/14/array:115:55: note: while referencing ‘std::array<std::vector<cybersand::World::TransientCompositionCell>, 4>::_M_elems’
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+In member function ‘constexpr std::array<_Tp, _Nm>::value_type& std::array<_Tp, _Nm>::operator[](size_type) [with _Tp = std::vector<cybersand::World::TransientCompositionCell>; long unsigned int _Nm = 4]’,
+    inlined from ‘cybersand::object_shard::Outcome cybersand::object_shard::Coordinator::prepare_microfragment_hold(cybersand::object_shard::Handle, cybersand::object_shard::FragmentReservation&)’ at native/src/object_shard_microfragment.inc:161:31:
+/usr/include/c++/14/array:209:24: warning: array subscript 4 is above array bounds of ‘std::__array_traits<std::vector<cybersand::World::TransientCompositionCell>, 4>::_Type’ {aka ‘std::vector<cybersand::World::TransientCompositionCell> [4]’} [-Warray-bounds=]
+  209 |         return _M_elems[__n];
+      |                ~~~~~~~~^
+/usr/include/c++/14/array: In member function ‘cybersand::object_shard::Outcome cybersand::object_shard::Coordinator::prepare_microfragment_hold(cybersand::object_shard::Handle, cybersand::object_shard::FragmentReservation&)’:
+/usr/include/c++/14/array:115:55: note: while referencing ‘std::array<std::vector<cybersand::World::TransientCompositionCell>, 4>::_M_elems’
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+In member function ‘constexpr std::array<_Tp, _Nm>::value_type& std::array<_Tp, _Nm>::operator[](size_type) [with _Tp = std::vector<cybersand::World::TransientCompositionCell>; long unsigned int _Nm = 4]’,
+    inlined from ‘cybersand::object_shard::Outcome cybersand::object_shard::Coordinator::prepare_microfragment_hold(cybersand::object_shard::Handle, cybersand::object_shard::FragmentReservation&)’ at native/src/object_shard_microfragment.inc:161:31:
+/usr/include/c++/14/array:209:24: warning: array subscript 4 is above array bounds of ‘std::__array_traits<std::vector<cybersand::World::TransientCompositionCell>, 4>::_Type’ {aka ‘std::vector<cybersand::World::TransientCompositionCell> [4]’} [-Warray-bounds=]
+  209 |         return _M_elems[__n];
+      |                ~~~~~~~~^
+/usr/include/c++/14/array: In member function ‘cybersand::object_shard::Outcome cybersand::object_shard::Coordinator::prepare_microfragment_hold(cybersand::object_shard::Handle, cybersand::object_shard::FragmentReservation&)’:
+/usr/include/c++/14/array:115:55: note: while referencing ‘std::array<std::vector<cybersand::World::TransientCompositionCell>, 4>::_M_elems’
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/bin/g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread native/tests/test_object_shard_contact.cpp /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/world.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/material_rules.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/scheduler_geometry.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/settled_world_discovery.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/object_shard.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/object_shard_coordinator.o -o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/test_object_shard_contact
+/usr/bin/g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread native/tests/test_object_shard_coordinator.cpp /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/world.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/material_rules.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/scheduler_geometry.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/settled_world_discovery.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/object_shard.o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/objectshard-objects/object_shard_coordinator.o -o /workspace/scratch/fff78be83af3/a-evidence/retirement-floor-010a/build/test_object_shard_coordinator
+native/tests/test_object_shard_contact.cpp: In function ‘void {anonymous}::bounded_wide_aperture_and_rotated_world_carriers()’:
+native/tests/test_object_shard_contact.cpp:356:74: warning: conversion from ‘std::size_t’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+  356 |         const auto witness = sand_pocket_witness(*shard, pose, pose, {10 + x + .5, 23.5});
+      |                                                                       ~~~^~~
+In file included from native/tests/../../tools/objectshard_m5/native_debris/world_lane.hpp:417,
+                 from native/tests/test_object_shard_coordinator.cpp:8:
+native/tests/../../tools/objectshard_m5/native_debris/peer_sweep_chain.inc: In member function ‘bool m5_debris::world_v2::Lane::project_swept_chain(std::size_t, std::size_t, unsigned int, const m5_debris::world_v2::MaskSweepContact&)’:
+native/tests/../../tools/objectshard_m5/native_debris/peer_sweep_chain.inc:22:2: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   22 |  for(std::size_t i=0;i<count;++i)peer_chain_[i]=*(lo+i);peer_chain_.resize(count);
+      |  ^~~
+native/tests/../../tools/objectshard_m5/native_debris/peer_sweep_chain.inc:22:57: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   22 |  for(std::size_t i=0;i<count;++i)peer_chain_[i]=*(lo+i);peer_chain_.resize(count);
+      |                                                         ^~~~~~~~~~~
+native/tests/test_object_shard_coordinator.cpp: In function ‘void {anonymous}::acid_wood_ownership_continuity()’:
+native/tests/test_object_shard_coordinator.cpp:636:90: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  636 |     for (const bool active : {false,true}) for (const std::uint16_t strength : {24,48,255}) {
+      |                                                                                          ^
+native/tests/test_object_shard_coordinator.cpp: In function ‘void {anonymous}::lava_wood_ownership_continuity()’:
+native/tests/test_object_shard_coordinator.cpp:853:92: warning: conversion from ‘int’ to ‘int16_t’ {aka ‘short int’} may change value [-Wconversion]
+  853 |         for (const bool falling:{false,true}) for (const std::int16_t temperature:{200,1200}) {
+      |                                                                                            ^
+native/tests/test_object_shard_coordinator.cpp: In function ‘void {anonymous}::two_shards_contend_for_one_real_output_destination()’:
+native/tests/test_object_shard_coordinator.cpp:1877:34: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+ 1877 |         pose.x += wx - ports[i][0]; pose.y += wy - ports[i][1];
+      |                                  ^
+native/tests/test_object_shard_coordinator.cpp:1877:62: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+ 1877 |         pose.x += wx - ports[i][0]; pose.y += wy - ports[i][1];
+      |                                                              ^
+native/tests/test_object_shard_coordinator.cpp: In function ‘void m4_native_hard_retirement_preserves_stationary_edit_custody()’:
+native/tests/test_object_shard_coordinator.cpp:2493:21: warning: loop variable ‘xy’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+ 2493 |     for (const auto xy:std::array<std::pair<int,int>,3>{{{27,30},{28,30},{28,29}}})
+      |                     ^~
+native/tests/test_object_shard_coordinator.cpp:2493:21: note: use reference type to prevent copying
+ 2493 |     for (const auto xy:std::array<std::pair<int,int>,3>{{{27,30},{28,30},{28,29}}})
+      |                     ^~
+      |                     &
+In file included from native/tests/test_object_shard_coordinator.cpp:4600:
+native/tests/test_object_shard_microfragment_cover.inc: In function ‘cybersand::object_shard::FragmentCapture micro_cover_test::capture(uint16_t, uint16_t, const std::vector<unsigned int>&)’:
+native/tests/test_object_shard_microfragment_cover.inc:45:32: warning: conversion from ‘std::vector<unsigned int>::size_type’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+   45 |     result.mass.mass=cells.size();
+      |                      ~~~~~~~~~~^~
+native/tests/test_object_shard_microfragment_cover.inc:47:39: warning: conversion from ‘std::vector<unsigned int>::size_type’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+   47 |         result.mass.com_x/=cells.size();result.mass.com_y/=cells.size();
+      |                                       ^
+native/tests/test_object_shard_microfragment_cover.inc:47:71: warning: conversion from ‘std::vector<unsigned int>::size_type’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+   47 |         result.mass.com_x/=cells.size();result.mass.com_y/=cells.size();
+      |                                                                       ^
+native/tests/test_object_shard_native_debris.inc: In function ‘void m5_native_debris_translation_preserves_exact_custody()’:
+native/tests/test_object_shard_native_debris.inc:65:68: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘double’ may change value [-Wconversion]
+   65 |     CHECK(candidate.parent_pose.x!=candidate.capture.source_bounds.x);
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+native/tests/test_object_shard_coordinator.cpp:97:34: note: in definition of macro ‘CHECK’
+   97 | #define CHECK(expression) check((expression), #expression, __LINE__)
+      |                                  ^~~~~~~~~~
+In file included from /usr/include/c++/14/array:43,
+                 from native/include/cybersand/material.hpp:3,
+                 from native/include/cybersand/precision_storage.hpp:3,
+                 from native/include/cybersand/object_shard.hpp:3,
+                 from native/include/cybersand/object_shard_coordinator.hpp:3,
+                 from native/tests/test_object_shard_coordinator.cpp:1:
+In static member function ‘static constexpr _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = unsigned int; _Up = unsigned int; bool _IsMove = false]’,
+    inlined from ‘constexpr _OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = unsigned int*; _OI = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:521:30,
+    inlined from ‘constexpr _OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = unsigned int*; _OI = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:548:42,
+    inlined from ‘constexpr _OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = unsigned int*; _OI = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:555:31,
+    inlined from ‘constexpr _OI std::copy(_II, _II, _OI) [with _II = unsigned int*; _OI = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:651:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<true>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = unsigned int*; _ForwardIterator = unsigned int*]’ at /usr/include/c++/14/bits/stl_uninitialized.h:147:27,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = unsigned int*; _ForwardIterator = unsigned int*]’ at /usr/include/c++/14/bits/stl_uninitialized.h:185:15,
+    inlined from ‘constexpr _ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = unsigned int*; _ForwardIterator = unsigned int*; _Tp = unsigned int]’ at /usr/include/c++/14/bits/stl_uninitialized.h:373:37,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(const std::vector<_Tp, _Alloc>&) [with _Tp = unsigned int; _Alloc = std::allocator<unsigned int>]’ at /usr/include/c++/14/bits/vector.tcc:257:35,
+    inlined from ‘constexpr cybersand::object_shard::OriginalInitialFixture& cybersand::object_shard::OriginalInitialFixture::operator=(const cybersand::object_shard::OriginalInitialFixture&)’ at native/include/cybersand/object_shard_coordinator.hpp:17:8,
+    inlined from ‘constexpr std::enable_if_t<((bool)__and_v<std::__not_<std::is_same<std::optional<_Tp>, typename std::remove_cv<typename std::remove_reference<_Iter>::type>::type> >, std::__not_<std::__and_<std::is_scalar<_Tp>, std::is_same<_Tp, typename std::decay<_Up>::type> > >, std::is_constructible<_Tp, _Up>, std::is_assignable<_Tp&, _Up> >), std::optional<_Tp>&> std::optional<_Tp>::operator=(_Up&&) [with _Up = cybersand::object_shard::OriginalInitialFixture&; _Tp = cybersand::object_shard::OriginalInitialFixture]’ at /usr/include/c++/14/optional:849:21,
+    inlined from ‘void m5_compact_swept_claim_response_retains_exact_frontier()’ at native/tests/test_object_shard_native_contact.inc:304:29:
+/usr/include/c++/14/bits/stl_algobase.h:452:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 4 is out of the bounds [0, 4] [-Warray-bounds=]
+  452 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In static member function ‘static constexpr _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = const unsigned int; _Up = unsigned int; bool _IsMove = false]’,
+    inlined from ‘constexpr _OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = const unsigned int*; _OI = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:521:30,
+    inlined from ‘constexpr _OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = const unsigned int*; _OI = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:548:42,
+    inlined from ‘constexpr _OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = __gnu_cxx::__normal_iterator<const unsigned int*, vector<unsigned int> >; _OI = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:555:31,
+    inlined from ‘constexpr _OI std::copy(_II, _II, _OI) [with _II = __gnu_cxx::__normal_iterator<const unsigned int*, vector<unsigned int> >; _OI = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:651:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<true>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = __gnu_cxx::__normal_iterator<const unsigned int*, std::vector<unsigned int> >; _ForwardIterator = unsigned int*]’ at /usr/include/c++/14/bits/stl_uninitialized.h:147:27,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = __gnu_cxx::__normal_iterator<const unsigned int*, vector<unsigned int> >; _ForwardIterator = unsigned int*]’ at /usr/include/c++/14/bits/stl_uninitialized.h:185:15,
+    inlined from ‘constexpr _ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = __gnu_cxx::__normal_iterator<const unsigned int*, vector<unsigned int> >; _ForwardIterator = unsigned int*; _Tp = unsigned int]’ at /usr/include/c++/14/bits/stl_uninitialized.h:373:37,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = unsigned int; _Alloc = std::allocator<unsigned int>]’ at /usr/include/c++/14/bits/stl_vector.h:606:31,
+    inlined from ‘constexpr cybersand::object_shard::OriginalInitialFixture::OriginalInitialFixture(const cybersand::object_shard::OriginalInitialFixture&)’ at native/include/cybersand/object_shard_coordinator.hpp:17:8,
+    inlined from ‘constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = cybersand::object_shard::OriginalInitialFixture; _Args = {cybersand::object_shard::OriginalInitialFixture&}]’ at /usr/include/c++/14/bits/stl_construct.h:119:7,
+    inlined from ‘constexpr void std::_Optional_payload_base<_Tp>::_M_construct(_Args&& ...) [with _Args = {cybersand::object_shard::OriginalInitialFixture&}; _Tp = cybersand::object_shard::OriginalInitialFixture]’ at /usr/include/c++/14/optional:274:19,
+    inlined from ‘constexpr void std::_Optional_base_impl<_Tp, _Dp>::_M_construct(_Args&& ...) [with _Args = {cybersand::object_shard::OriginalInitialFixture&}; _Tp = cybersand::object_shard::OriginalInitialFixture; _Dp = std::_Optional_base<cybersand::object_shard::OriginalInitialFixture, false, false>]’ at /usr/include/c++/14/optional:455:52,
+    inlined from ‘constexpr std::enable_if_t<((bool)__and_v<std::__not_<std::is_same<std::optional<_Tp>, typename std::remove_cv<typename std::remove_reference<_Iter>::type>::type> >, std::__not_<std::__and_<std::is_scalar<_Tp>, std::is_same<_Tp, typename std::decay<_Up>::type> > >, std::is_constructible<_Tp, _Up>, std::is_assignable<_Tp&, _Up> >), std::optional<_Tp>&> std::optional<_Tp>::operator=(_Up&&) [with _Up = cybersand::object_shard::OriginalInitialFixture&; _Tp = cybersand::object_shard::OriginalInitialFixture]’ at /usr/include/c++/14/optional:851:24,
+    inlined from ‘void m5_compact_swept_claim_response_retains_exact_frontier()’ at native/tests/test_object_shard_native_contact.inc:304:29:
+/usr/include/c++/14/bits/stl_algobase.h:452:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 4 is out of the bounds [0, 4] [-Warray-bounds=]
+  452 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

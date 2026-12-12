@@ -1,0 +1,33 @@
+{
+  "binaries": [
+    {
+      "error": "Raised Linux GLIBC requirement: 2.35",
+      "file": "libcybersand_native.linux.x86_64.so",
+      "passed": false,
+      "sha256": "a7c2181ecb283df088944e6623c3b51bde91ced0110801944e882b7c8cbc0faa",
+      "symbol_table": "libcybersand_native.linux.x86_64.so.objdump-T.log",
+      "symbol_table_sha256": "d2723e836543e467b31a8b02e0334b2c25fdbe04750dee5ec0c4ebba76ccad04"
+    },
+    {
+      "file": "gentek_reciprocal",
+      "maximum_imported_versions": {
+        "CXXABI": "1.3.9",
+        "GLIBC": "2.34",
+        "GLIBCXX": "3.4.29"
+      },
+      "passed": true,
+      "sha256": "2d1b09c3d49fcdecbcabe467df6cb07e19b885454602f719d43f5ba0805521aa",
+      "symbol_table": "gentek_reciprocal.objdump-T.log",
+      "symbol_table_sha256": "6276e50e38f22c3f2bd01690579b0d3377e768d1cbaa7819cf1ee557058c4afd"
+    }
+  ],
+  "ceilings": {
+    "CXXABI": "1.3.9",
+    "GLIBC": "2.34",
+    "GLIBCXX": "3.4.30"
+  },
+  "errors": [
+    "libcybersand_native.linux.x86_64.so: Raised Linux GLIBC requirement: 2.35"
+  ],
+  "passed": false
+}

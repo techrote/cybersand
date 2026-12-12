@@ -268,3 +268,16 @@ then passed all sixteen checks and completed naturally with actual cleanup.
 No numerical setting, test predicate, timeout, renderer selection or original
 external comparator changed. The diagnostic application overlay is explicitly
 separate from final corrected-runtime platform admission.
+
+
+The [bounded recovery outputs](bounded-recovery/README.md) retain the exact failed
+attempts, source identities, original fixture outputs and diagnostic probes.
+The corrected-source full Windows native gate subsequently passed
+[run 48929671280, attempt 1, job 150488572514](https://github.com/techrote/cybersand/actions/runs/48929671280/job/150488572514)
+on published `83608c95362ca6bd174b482b0ef62c6ccf25acbb`: 215 tests, 723 direct
+World comparisons, 51,299 production/per-byte physical-hash checks with zero
+differences, and twelve strict-worker repetitions of eighty hashes each with
+zero differences. Its artifact `16597840867` is 1,266,865 bytes with GitHub
+archive SHA-256 `40a88b9f336b1975d783eafa0ac73d43a416551bcbb1bf941c0d608d093474fb`.
+This exact-source result is distinct from the earlier c97 gate and from native
+extension/CLI production, loaded-module and complete application qualification.

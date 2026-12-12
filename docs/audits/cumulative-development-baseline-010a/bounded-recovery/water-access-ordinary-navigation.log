@@ -1,0 +1,24 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+CYBERSAND_WINDOW_PLACEMENT {"client_size":[1280,720],"display":"headless","disposition":"host_preserved","moved":false,"physical_display_qualified":false,"viewport_size":[1920.0,1080.0]}
+WATER_ACCESS_TRACE initial Workbench /  outcome=true
+WATER_ACCESS_TRACE ordinary Water Lab exposes scene selector outcome=true
+WATER_ACCESS_TRACE appended original scene is selectable outcome=true
+WATER_ACCESS_TRACE stage complete Fast Lip profile outcome=true
+WATER_ACCESS_TRACE staging retains current owner outcome=true
+WATER_ACCESS_TRACE ordinary scene load requests confirmation outcome=true
+WATER_ACCESS_TRACE confirmation identifies actual original scene outcome=true
+WATER_ACCESS_TRACE cancel retains original owner outcome=true
+WATER_ACCESS_TRACE confirmed reset can be requested again outcome=true
+WATER_ACCESS_TRACE original canvas native installation /  outcome=true
+WATER_ACCESS_TRACE exact ordered original stamps reach ordinary native owner outcome=true
+WATER_ACCESS_TRACE original reset stays paused at tick zero outcome=true
+WATER_ACCESS_TRACE applied native Fast Lip Wave settings outcome=true
+WATER_ACCESS_TRACE applied native spill settings outcome=true
+WATER_ACCESS_TRACE native original Water inventory outcome=true
+WATER_ACCESS_TRACE ordinary authored name identifies original scene outcome=true
+WATER_ACCESS_TRACE ordinary F2 exit asks for confirmation outcome=true
+WATER_ACCESS_TRACE ordinary F2 retires Main and returns to launcher outcome=true
+WATER_ORIGINAL_ACCESS {"checks":18,"failures":[],"source":"27d41d8b8512bab6220be3e6ae707499a44ba84c","source_sha256":"10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276"}

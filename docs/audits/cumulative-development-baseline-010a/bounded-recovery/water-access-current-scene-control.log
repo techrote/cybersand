@@ -1,0 +1,39 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+CYBERSAND_WINDOW_PLACEMENT {"client_size":[1280,720],"display":"headless","disposition":"host_preserved","moved":false,"physical_display_qualified":false,"viewport_size":[1920.0,1080.0]}
+WATER_ACCESS_TRACE initial Workbench /  outcome=true
+WATER_ACCESS_TRACE ordinary Water Lab exposes scene selector outcome=true
+WATER_ACCESS_TRACE appended original scene is selectable outcome=true
+WATER_ACCESS_TRACE stage complete Fast Lip profile outcome=true
+WATER_ACCESS_TRACE staging retains current owner outcome=true
+WATER_ACCESS_TRACE ordinary scene load requests confirmation outcome=true
+WATER_ACCESS_TRACE confirmation identifies actual original scene outcome=true
+WATER_ACCESS_TRACE cancel retains original owner outcome=true
+WATER_ACCESS_TRACE confirmed reset can be requested again outcome=true
+WATER_ACCESS_TRACE original canvas native installation /  outcome=true
+WATER_ACCESS_TRACE exact ordered original stamps reach ordinary native owner outcome=true
+WATER_ACCESS_TRACE original reset stays paused at tick zero outcome=true
+WATER_ACCESS_TRACE applied native Fast Lip Wave settings outcome=true
+WATER_ACCESS_TRACE applied native spill settings outcome=true
+WATER_ACCESS_TRACE native original Water inventory outcome=true
+WATER_ACCESS_TRACE ordinary authored name identifies original scene outcome=true
+
+================================================================
+handle_crash: Program crashed with signal 11
+Engine version: Godot Engine v4.7.stable.official (5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88)
+Dumping the backtrace. Please include this when reporting the bug on: https://github.com/godotengine/godot/issues
+Load address: 400000
+
+[1] 7fd528ae2d70 (libc.so.6+3fd70) - /lib/x86_64-linux-gnu/libc.so.6(+0x3fd70) [0x7fd528ae2d70]
+[2] 2ae974a (main+26e974a) - /workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64() [0x2ae974a]
+[3] 4e623fd (main+4a623fd) - /workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64() [0x4e623fd]
+[4] 495ca74 (main+455ca74) - /workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64() [0x495ca74]
+[5] 562cdc (main+162cdc) - /workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64() [0x562cdc]
+[6] 42c58f (main+2c58f) - /workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64() [0x42c58f]
+[7] 7fd528accca8 (libc.so.6+29ca8) - /lib/x86_64-linux-gnu/libc.so.6(+0x29ca8) [0x7fd528accca8]
+[8] 7fd528accd65 (libc.so.6+29d65) - /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x85) [0x7fd528accd65]
+[9] 4870fa (main+870fa) - /workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64() [0x4870fa]
+-- END OF C++ BACKTRACE --
+================================================================

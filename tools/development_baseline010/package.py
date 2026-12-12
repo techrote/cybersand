@@ -41,7 +41,7 @@ SOURCES = (
     "docs/operations/cumulative-development-baseline-010a/feature-register.json",
     "docs/operations/cumulative-development-baseline-010a/feature-register.md",
     "docs/operations/cumulative-development-baseline-010a/remaining-defects.md",
-    "docs/audits/cumulative-development-baseline-010a/interface-preservation.md",
+    "docs/audits/cumulative-development-baseline-010a",
     "docs/audits/cumulative-feature-reconciliation-009/water-fidelity-010a.md",
     "docs/audits/cumulative-feature-reconciliation-009/water-native-comparison-010a",
     "docs/operations/pixelboats-cumulative-010c.md",
