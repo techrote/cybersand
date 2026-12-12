@@ -78,6 +78,48 @@ must separately establish which paths executed in the resulting evaluator.
 | Art and Architecture | **Tools & settings** retains **Art batches**, **Architecture…**, **Batch Lab…** and **Reciprocal assembly…**, without creating any provider session until its existing explicit action. |
 | Save and reopen | **Paint & save → Save start [Ctrl+S] / Load start**, plus **Tools & settings → Restore start**. These persist the supported authored starting document, not complete evolved physical continuation. Flatten remains a distinct explicit operation. |
 | Navigation and recovery | F2/Workspace opens the existing feature launcher through the owner-retirement path. Stop/Cancel remains outside the collapsed control shelf. |
+| PixelTanks | The ordinary feature launcher and `--pixeltanks-mechanogenesis` open the mature tank Workshop. Environment, vehicle, canvas, fleet, cargo, authoring, Pause/Step, save/reopen, F1 Controls and F3 Engineering remain. **Water settings** exposes all twelve profiles, individual controls and native readback. Apply rebuilds the selected original environment and definition through the existing owner lifecycle. |
+| PixelBoats | The ordinary feature launcher and `--pixelboats` open the same cumulative Workbench. Permanent **Boating…** and the compact boating strip expose **World / vessel…**, **Water Lab…**, **Physics Lab**, **Save voyage** and **Open voyage**. The full authoring shelf remains recoverable; boating retains permanent Quick Actions and live instrumentation. |
+
+## Integrated vehicle preservation
+
+The first 010C tank checkpoint `8eb104e5e34ed7c379aac3a11ca2ec0305c44897`
+imports the selected historical `8928d12b9f106515f797bdd6bb443a140a67756b`
+lineage. Of 145 imported tank, machinery, Track Lab and soil paths, 137 are
+byte-identical to that donor. Three original tests differ only in their final
+blank line; their predicates are unchanged. Three implementation adapters
+preserve cumulative physical COM geometry and add Water configuration; two
+new files provide the tank Water panel and staging helper. Every pre-existing
+cumulative script remains present.
+
+The subsequent 010C checkpoint
+`456640482352aa3ea91c30535c5262aa0a8d95d6` recovers the CP13 maritime
+consumer `519482693611b1d5602218f5b77219cc10b12a69`, while 010B
+`2146dce5939647a7a32f1bc9936b579226d142fa` supplies its bounded shared
+native interfaces and cumulative Wave checkpoint extraction. Neither replaces
+the cumulative World or PressureFlow kernels. The ordinary F5 catalogue keeps
+its original 46 indices and host capabilities; the Workbench independently
+appends nine boat identities. The catalogue regression checks the exact original
+prefix and appended boat identities, then executes every original per-model,
+schema and malformed-input assertion over the complete expanded population.
+
+The maritime merge retains the later material catalogue, Art, STRATA, native
+authoring, resident-area transactions, initial Fast Lip policy guard and corrected
+performance sampling. Water Lab staging remains independent of applying a
+configuration. A freshly created boat environment deliberately restores its
+marine profile, so a controlled Water comparison creates or resets the boat
+world **before** staging and applying the chosen complete Water profile. Tank
+PressureFlow gas is separately selectable and initially off; comparisons must
+match that condition explicitly.
+
+PixelTanks Wave continuation remains an explicit refused operation in this
+development baseline, preserving the previous save. The recovered native Wave6
+format and boat voyage path do not by themselves qualify tank continuation.
+Original vehicle physical failures, including the Windows held-load restart and
+CP13 Reef/Cargo limitations, remain in the attributable donor records. The
+[boat guide](../../operations/pixelboats-cumulative-010c.md) and the
+[tank checkpoint](../../checkpoints/cumulative-development-baseline-010c-pixeltanks.md)
+retain exact original maps, controls and evidence scopes.
 
 ## Qualification boundary
 

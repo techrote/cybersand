@@ -7,6 +7,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const Physical = preload("res://scripts/physical_actor_catalog.gd")
 const Flight = preload("res://scripts/physical_flight_profile.gd")
+const Boats = preload("res://scripts/pixelboat_profile.gd")
 const Generated = preload("res://scripts/workbench_generated_map.gd")
 const Baseline = preload("res://scripts/workbench_material_baseline.gd")
 var checks := 0
@@ -30,8 +31,19 @@ func run() -> void:
 		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 		policy = bridge.call(&"default_liquid_policy")
 	var models := Catalog.ids()
-	check(models.size() == Fleet.count() + Physical.RIG_IDS.size() + Flight.IDS.size() + 1,
+	check(models.size() == Fleet.count() + Physical.RIG_IDS.size() + Flight.IDS.size() + Boats.IDS.size() + 1,
 		"all accepted physical identities and unchanged fleet are discoverable")
+	var historical_models: Array[String] = []
+	for index: int in Fleet.count(): historical_models.append(Fleet.stable_id(index))
+	historical_models.append(Setup.BARREL)
+	for model: StringName in Physical.RIG_IDS: historical_models.append(str(model))
+	for model: StringName in Flight.IDS: historical_models.append(str(model))
+	check(models.slice(0,historical_models.size()) == historical_models,
+		"complete original fleet, barrel, physical and 4LY catalogue retains its exact ordering")
+	var boat_models: Array[String] = []
+	for model: StringName in Boats.IDS: boat_models.append(str(model))
+	check(models.slice(historical_models.size()) == boat_models and boat_models.size() == 9,
+		"exact nine recovered boat identities append without replacing an original family")
 	var seen := {}
 	var maximum_parts := 0
 	for model: String in models:
