@@ -1,0 +1,2619 @@
+{
+  "schema": "010b-c-shared-boat-custody-audit-v2",
+  "captured_at_utc": "2026-12-12T03:41:47.195662+00:00",
+  "source_binding": {
+    "producer_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+    "producer_tree": "250d10a19358aa18eacac05dc2d88b46c2c37479",
+    "recorded_source_files": 1101,
+    "raw_before_after_unchanged": true,
+    "recorded_sources_match_commit": true,
+    "crlf_checkout_only_files": [
+      "tools/ci/actor_results_collector.ps1",
+      "tools/ci/check_windows_package_modules.ps1",
+      "tools/ci/stage_windows_vc_runtime.ps1",
+      "tools/ci/test_gen006_packaged_smoke.ps1",
+      "tools/ci/test_gen006_ramcache_packaged_smoke.ps1"
+    ],
+    "source_hash_manifest_sha256": "9a14a5909ab513552c3b357ba4ed25d7636209f86be042ac060846d9e3908438",
+    "qualification_commit": "8d5620d14c414f15c0a166ba81ef3dbbd328cd1f",
+    "named_fixture_script_and_reducer_sources": {
+      "tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json": {
+        "sha256": "7c7c13125fcbf4e6f07317efa2190656840417c8ce328820adb7dfea7ba9f78e",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "0cef1462fe35c58dc76a3e49b849624ba43d6672"
+      },
+      "tests/test_mechanical_boat_boundaries.gd": {
+        "sha256": "eaaa683a53328032a47b3300f98eee50e2e5d2bfaedb82796e41ab8060f31951",
+        "source_commit": "8d5620d14c414f15c0a166ba81ef3dbbd328cd1f",
+        "git_blob": "98621532403e7f5aafff896f132c0aa98f482211"
+      },
+      "scripts/microscenario_contract.gd": {
+        "sha256": "40117a44ad8b154d2cc29ea6df5230576a2559357f5b08d8a7fe76a35e7e60ca",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "d00559cd640fe8c6f4c214900c9f94537c66dbac"
+      },
+      "scripts/workbench_canvas_limits.gd": {
+        "sha256": "c165443fc83a37c1b87f5f5a2f3467ac365e6d09d8ad08404fae7fb102bc4de2",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "68c1c6560769bb93f03b83c6fb099f6d51f9a538"
+      },
+      "tests/test_mechanical_persistence_boundaries.gd": {
+        "sha256": "0eb805eb916b8aff695ec302e082b7fdeb420ae4380149decdc02710d1f6c5cd",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "20eeff06f6c4b12d2f88065ef4620a383f900605"
+      },
+      "tests/test_object_shard_m5_partial_native_credit.gd": {
+        "sha256": "02bdd307901aa861df2bdda9aea47c7918840d518fb700cea3f63dc2dc9dbbcd",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "7dcda5031e43042957d316c8082a51291c76fc0b"
+      },
+      "tests/test_object_shard_m5_micro_material.gd": {
+        "sha256": "ece9e6574b3a2f0525706079f487c935417a066293a86ef0588d97416ef227c3",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "80beedb1b4cb4731c8b3659c1de54e1fe87f8d44"
+      },
+      "tests/test_object_shard_m5_synthesis.gd": {
+        "sha256": "afd822f9a4734ba1c2a20d9b42741c4f02f5a1ef92c143ef2aaeb05a1998f0c2",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "e729358f75a655aa5933fb6a1a1b7036143a7e13"
+      },
+      "scripts/object_shard_owned_session.gd": {
+        "sha256": "2f6550d49c69e82f36537ca43b10d731fe13ba8a8684734e6a17f9007e227310",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "de02ac0e34aa6b4889c2d5fc687b34a8fdc24b00"
+      },
+      "scripts/object_shard_microfragment_destination.gd": {
+        "sha256": "4746d1680a2fdae53eccf9f12ad9c1372360d3da87570a95cd19421f9c4ffec7",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "323cf968441635fc0ba4fc00603cbc59201149a7"
+      },
+      "scripts/mechanical_interval_session.gd": {
+        "sha256": "99cdda83b2270bf6c4118ad624a406b81447e9644efab74a6229452417b67f6e",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "9574fb19f3ef0cdb760cac109cc6d53e224bc517"
+      },
+      "scripts/rapier_owned_session.gd": {
+        "sha256": "14dda9c9791d4e33ab0f2a649d4c485086f85c641f4bb8f09dee8ca97b31f020",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "b28a8be0a0554dc9f55f7f04bc464b8328440386"
+      },
+      "scripts/mechanical_member_roster.gd": {
+        "sha256": "ef0303ebf70377c826742f5129059ed65c8b0b3a302bb2ea6cea98eb9f867c5c",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "c1f9ea0599b70789c9006feb6e8dab17aa4c612a"
+      },
+      "scripts/rapier_physics_bridge.gd": {
+        "sha256": "3422f5bc3425fb22421af93b1e90bc18a93c6c63a7a246db56b6e0c2df575c47",
+        "source_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+        "git_blob": "2b8af238aa4e7338c8a4b26f1f1b2b48a301bd26"
+      },
+      "tools/objectshard_m5/synthesis_qualification/reduce_boat_boundaries.py": {
+        "sha256": "17c7d4a5cf5e0e3eb30af1571cf3f21c0ea49e012dcf7eac52b00832f298ea81",
+        "source_commit": "8d5620d14c414f15c0a166ba81ef3dbbd328cd1f",
+        "git_blob": "5e1535f72fe4aaeadbe2beadc847e652a2ddd703"
+      },
+      "tools/objectshard_m5/synthesis_qualification/reduce_persistence_boundaries.py": {
+        "sha256": "faa071000dfb2c82ebb0871e8ae3ba9811da309bab7758e0b872ce85b2e72533",
+        "source_commit": "8d5620d14c414f15c0a166ba81ef3dbbd328cd1f",
+        "git_blob": "e83f5d8100fbb56d77cd16d40bf5d622a0fb3192"
+      }
+    },
+    "build_receipt_sha256": "04c6aec55f613386171f5049dce37b3127c5c7ef67497a1ed0fa39bccd00b55a",
+    "verification_phase": "Immediately after execution; the fixture hash was checked before execution. All recorded source bytes remained unchanged through compilation and match the committed producer, with only the five listed PowerShell CRLF checkout conversions. All native C++ and header bytes match directly."
+  },
+  "execution": {
+    "command": [
+      "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/081358d8b52c/evidence-c/boat-boundaries-v2-app",
+      "--script",
+      "res://tests/test_mechanical_boat_boundaries.gd"
+    ],
+    "exit": 0,
+    "seconds": 3.273014881000563,
+    "runtime": {
+      "native": "665d38e6cd99b3762673879d81f8a44c7ac37b8e64f2c0518311d7eecf3bf5db",
+      "godot": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "rapier": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    },
+    "native_build_receipt": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-build-v4/build.json",
+    "native_build_receipt_sha256": "04c6aec55f613386171f5049dce37b3127c5c7ef67497a1ed0fa39bccd00b55a",
+    "producer_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+    "native_build_inputs_unchanged": true,
+    "diagnostic_toolchain_drift": true,
+    "release_qualified": false,
+    "fixture_sha256": "eaaa683a53328032a47b3300f98eee50e2e5d2bfaedb82796e41ab8060f31951",
+    "qualification_source_commit": "8d5620d14c414f15c0a166ba81ef3dbbd328cd1f",
+    "raw_sha256": "2c8fb1b4b57f4aa77c654db77587cdc315ca0dd25667882a74219ee134f0dfc7",
+    "terminal_records": 1,
+    "diagnostics": []
+  },
+  "reduction": {
+    "acknowledged_retirements": 4,
+    "actual_source_quantity": 25704000,
+    "actual_wet_quantity": 204,
+    "adverse_controls_rejected": 26,
+    "empty_mask_pressure_schema_refusals": 2,
+    "engine_checks": 174,
+    "mechanical_cases": 3,
+    "mechanical_operations": 12,
+    "native_only_lease_cases": 1,
+    "ok": true,
+    "paired_continuation_ticks": 4,
+    "pressure_ticks_after_refusal": 2,
+    "schema": "cybersand.mechanical-boat-boundaries.reduction.v2",
+    "scope": "shared mechanical resource isolation and paired native/reservoir custody; prescribed native boat, not free Rapier voyage or full M5 qualification"
+  },
+  "qualified_records": [
+    {
+      "case": "full-boat-boundary",
+      "representation": "full",
+      "operations": [
+        {
+          "operation": "checkpoint_capture",
+          "result": {
+            "accepted": false,
+            "bytes": 0,
+            "error": "Pixelboats voyage cannot capture an active mechanical lease or coherent structure custody; release the lease and replace a structural native World before saving"
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "201f77ed48205bd59ff1fa70ddf9eda802a55c34a055ea164787887c6cab290f",
+          "after_sha256": "201f77ed48205bd59ff1fa70ddf9eda802a55c34a055ea164787887c6cab290f",
+          "actual_full_body_rid": "185",
+          "actual_compact_rid": null,
+          "native_hash": "1502a5d8cff41734",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "direct_flood_restore",
+          "result": {
+            "accepted": false,
+            "generation": 2,
+            "refusal": "Direct flooding restore requires an exact dry state; nonzero inventory requires its paired native checkpoint and exclusive owner."
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "201f77ed48205bd59ff1fa70ddf9eda802a55c34a055ea164787887c6cab290f",
+          "after_sha256": "201f77ed48205bd59ff1fa70ddf9eda802a55c34a055ea164787887c6cab290f",
+          "actual_full_body_rid": "185",
+          "actual_compact_rid": null,
+          "native_hash": "1502a5d8cff41734",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "water_driver_settings",
+          "result": {
+            "accepted": false,
+            "refusal": "Water driver requires the unbound native Workbench owner at a completed tick"
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "201f77ed48205bd59ff1fa70ddf9eda802a55c34a055ea164787887c6cab290f",
+          "after_sha256": "201f77ed48205bd59ff1fa70ddf9eda802a55c34a055ea164787887c6cab290f",
+          "actual_full_body_rid": "185",
+          "actual_compact_rid": null,
+          "native_hash": "1502a5d8cff41734",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "water_driver_before_tick",
+          "result": {
+            "void_operation": true
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "201f77ed48205bd59ff1fa70ddf9eda802a55c34a055ea164787887c6cab290f",
+          "after_sha256": "201f77ed48205bd59ff1fa70ddf9eda802a55c34a055ea164787887c6cab290f",
+          "actual_full_body_rid": "185",
+          "actual_compact_rid": null,
+          "native_hash": "1502a5d8cff41734",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        }
+      ],
+      "retirement": {
+        "owner_initialized": false,
+        "owner_world_present": false,
+        "receipt": {
+          "accepted": true,
+          "committed_native_operations": 0,
+          "completed_segments": 0,
+          "consumed_delta": 0.0,
+          "fault": "native_owner_retired_requires_world_replacement",
+          "identity": {
+            "generation": 1,
+            "interval_delta": 0.0,
+            "interval_id": 0,
+            "native_generation": 2,
+            "native_instance_id": -9223372003803658755,
+            "native_lease": 0,
+            "physics_step": 0,
+            "segment_count": 0,
+            "segment_delta": 0.0,
+            "segment_index": 0,
+            "shard_session": 0,
+            "world_incarnation": 0
+          },
+          "interval_delta": 0.0,
+          "material_effects_committed": false,
+          "material_frontier_recorded": false,
+          "native_material_revision_before": 0,
+          "native_revision_before": 0,
+          "native_tick": 1,
+          "native_tick_before": 1,
+          "native_tick_completed": false,
+          "occupancy_committed": false,
+          "ok": true,
+          "owned_material_domains_before": 0,
+          "owner_bound": true,
+          "phase": "held",
+          "physics_step": 0,
+          "prepared_native_operations": 0,
+          "readback": {
+            "active_bodies": 1,
+            "cohort": [
+              {
+                "angular_velocity": 0.0,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 0,
+                "rotation": 0.0,
+                "session": 1,
+                "sleeping": false,
+                "vx": 0.0,
+                "vy": 0.0,
+                "x": 19.0,
+                "y": 39.0
+              }
+            ],
+            "geometry_pending": false,
+            "immutable_proxies": 0,
+            "material_revision": 262182,
+            "native_generation": 2,
+            "native_instance_id": -9223372003803658755,
+            "native_tick": 1,
+            "object_shard_attached": true,
+            "promotion_pending": false,
+            "revision": 23,
+            "shard_session": 1,
+            "world_healthy": true,
+            "world_incarnation": 1
+          },
+          "reason": "native_owner_retired",
+          "schema": "cybersand-native-mechanical-interval-v1",
+          "segment_count": 0,
+          "segment_delta": 0.0
+        },
+        "resources_empty": true
+      },
+      "reopen": {
+        "accepted": true,
+        "advanced": true,
+        "attached": false,
+        "error": "",
+        "m5_enabled": false,
+        "tick": 2
+      }
+    },
+    {
+      "case": "compact-boat-boundary",
+      "representation": "compact",
+      "operations": [
+        {
+          "operation": "checkpoint_capture",
+          "result": {
+            "accepted": false,
+            "bytes": 0,
+            "error": "Pixelboats voyage cannot capture an active mechanical lease or coherent structure custody; release the lease and replace a structural native World before saving"
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "55b37c4927f89d1664225b49a0f36515e32b19ef5b03ceb5915327fa212afb4d",
+          "after_sha256": "55b37c4927f89d1664225b49a0f36515e32b19ef5b03ceb5915327fa212afb4d",
+          "actual_full_body_rid": "362",
+          "actual_compact_rid": "380",
+          "native_hash": "de16b19255fee3cf",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "direct_flood_restore",
+          "result": {
+            "accepted": false,
+            "generation": 2,
+            "refusal": "Direct flooding restore requires an exact dry state; nonzero inventory requires its paired native checkpoint and exclusive owner."
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "55b37c4927f89d1664225b49a0f36515e32b19ef5b03ceb5915327fa212afb4d",
+          "after_sha256": "55b37c4927f89d1664225b49a0f36515e32b19ef5b03ceb5915327fa212afb4d",
+          "actual_full_body_rid": "362",
+          "actual_compact_rid": "380",
+          "native_hash": "de16b19255fee3cf",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "water_driver_settings",
+          "result": {
+            "accepted": false,
+            "refusal": "Water driver requires the unbound native Workbench owner at a completed tick"
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "55b37c4927f89d1664225b49a0f36515e32b19ef5b03ceb5915327fa212afb4d",
+          "after_sha256": "55b37c4927f89d1664225b49a0f36515e32b19ef5b03ceb5915327fa212afb4d",
+          "actual_full_body_rid": "362",
+          "actual_compact_rid": "380",
+          "native_hash": "de16b19255fee3cf",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "water_driver_before_tick",
+          "result": {
+            "void_operation": true
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "55b37c4927f89d1664225b49a0f36515e32b19ef5b03ceb5915327fa212afb4d",
+          "after_sha256": "55b37c4927f89d1664225b49a0f36515e32b19ef5b03ceb5915327fa212afb4d",
+          "actual_full_body_rid": "362",
+          "actual_compact_rid": "380",
+          "native_hash": "de16b19255fee3cf",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        }
+      ],
+      "retirement": {
+        "owner_initialized": false,
+        "owner_world_present": false,
+        "receipt": {
+          "accepted": true,
+          "committed_native_operations": 0,
+          "completed_segments": 0,
+          "consumed_delta": 0.0,
+          "fault": "native_owner_retired_requires_world_replacement",
+          "identity": {
+            "generation": 2,
+            "interval_delta": 0.0,
+            "interval_id": 0,
+            "native_generation": 2,
+            "native_instance_id": -9223372001907833350,
+            "native_lease": 0,
+            "physics_step": 0,
+            "segment_count": 0,
+            "segment_delta": 0.0,
+            "segment_index": 0,
+            "shard_session": 0,
+            "world_incarnation": 0
+          },
+          "interval_delta": 0.0,
+          "m5_micro_resource_retirement": {
+            "all_bodies_freed": true,
+            "body_freed": true,
+            "completed_tick": "1",
+            "destination_generation": "1",
+            "material_slot_active_at_disposal": true,
+            "natural_material_retirement": false,
+            "owner_generation": "2",
+            "resource_id": "380",
+            "resources": [
+              {
+                "body_freed": true,
+                "completed_tick": "1",
+                "destination_generation": "1",
+                "material_slot_active_at_disposal": true,
+                "natural_material_retirement": false,
+                "owner_generation": "2",
+                "resource_id": "380",
+                "scope": "explicit_whole_owner_disposal",
+                "shape_count": 1,
+                "slot": 0,
+                "space_id": "203",
+                "transaction": "3"
+              }
+            ],
+            "scope": "explicit_whole_owner_disposal",
+            "shape_count": 1,
+            "slot": 0,
+            "space_id": "203",
+            "transaction": "3"
+          },
+          "material_effects_committed": false,
+          "material_frontier_recorded": false,
+          "native_material_revision_before": 0,
+          "native_revision_before": 0,
+          "native_tick": 1,
+          "native_tick_before": 1,
+          "native_tick_completed": false,
+          "occupancy_committed": false,
+          "ok": true,
+          "owned_material_domains_before": 0,
+          "owner_bound": true,
+          "phase": "held",
+          "physics_step": 0,
+          "prepared_native_operations": 0,
+          "readback": {
+            "active_bodies": 1,
+            "cohort": [
+              {
+                "angular_velocity": 0.0,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_revision": 3,
+                "id": 1,
+                "pose_serial": 0,
+                "rotation": 0.0,
+                "session": 2,
+                "sleeping": false,
+                "vx": 0.0,
+                "vy": 0.0,
+                "x": 19.0,
+                "y": 39.0
+              }
+            ],
+            "geometry_pending": false,
+            "immutable_proxies": 0,
+            "material_revision": 262182,
+            "native_generation": 2,
+            "native_instance_id": -9223372001907833350,
+            "native_tick": 1,
+            "object_shard_attached": true,
+            "promotion_pending": false,
+            "revision": 24,
+            "shard_session": 2,
+            "world_healthy": true,
+            "world_incarnation": 2
+          },
+          "reason": "native_owner_retired",
+          "schema": "cybersand-native-mechanical-interval-v1",
+          "segment_count": 0,
+          "segment_delta": 0.0
+        },
+        "resources_empty": true
+      },
+      "reopen": {
+        "accepted": true,
+        "advanced": true,
+        "attached": false,
+        "error": "",
+        "m5_enabled": false,
+        "tick": 2
+      }
+    },
+    {
+      "case": "pending-boat-boundary",
+      "representation": "pending",
+      "operations": [
+        {
+          "operation": "checkpoint_capture",
+          "result": {
+            "accepted": false,
+            "bytes": 0,
+            "error": "Pixelboats voyage cannot capture an active mechanical lease or coherent structure custody; release the lease and replace a structural native World before saving"
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "ca8999a74f7ef4592e2193301583b184b2810b081613f6cd74df6744f227fd39",
+          "after_sha256": "ca8999a74f7ef4592e2193301583b184b2810b081613f6cd74df6744f227fd39",
+          "actual_full_body_rid": "547",
+          "actual_compact_rid": null,
+          "native_hash": "3031940a49321f40",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "direct_flood_restore",
+          "result": {
+            "accepted": false,
+            "generation": 2,
+            "refusal": "Direct flooding restore requires an exact dry state; nonzero inventory requires its paired native checkpoint and exclusive owner."
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "ca8999a74f7ef4592e2193301583b184b2810b081613f6cd74df6744f227fd39",
+          "after_sha256": "ca8999a74f7ef4592e2193301583b184b2810b081613f6cd74df6744f227fd39",
+          "actual_full_body_rid": "547",
+          "actual_compact_rid": null,
+          "native_hash": "3031940a49321f40",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "water_driver_settings",
+          "result": {
+            "accepted": false,
+            "refusal": "Water driver requires the unbound native Workbench owner at a completed tick"
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "ca8999a74f7ef4592e2193301583b184b2810b081613f6cd74df6744f227fd39",
+          "after_sha256": "ca8999a74f7ef4592e2193301583b184b2810b081613f6cd74df6744f227fd39",
+          "actual_full_body_rid": "547",
+          "actual_compact_rid": null,
+          "native_hash": "3031940a49321f40",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        },
+        {
+          "operation": "water_driver_before_tick",
+          "result": {
+            "void_operation": true
+          },
+          "authority_and_resource_observations_equal": true,
+          "before_sha256": "ca8999a74f7ef4592e2193301583b184b2810b081613f6cd74df6744f227fd39",
+          "after_sha256": "ca8999a74f7ef4592e2193301583b184b2810b081613f6cd74df6744f227fd39",
+          "actual_full_body_rid": "547",
+          "actual_compact_rid": null,
+          "native_hash": "3031940a49321f40",
+          "native_tick": 1,
+          "native_generation": 2,
+          "checkpoint_supported": false
+        }
+      ],
+      "retirement": {
+        "owner_initialized": false,
+        "owner_world_present": false,
+        "receipt": {
+          "accepted": true,
+          "committed_native_operations": 0,
+          "completed_segments": 0,
+          "consumed_delta": 0.0,
+          "fault": "native_owner_retired_requires_world_replacement",
+          "identity": {
+            "generation": 3,
+            "interval_delta": 0.0,
+            "interval_id": 0,
+            "native_generation": 2,
+            "native_instance_id": -9223371999861012999,
+            "native_lease": 0,
+            "physics_step": 0,
+            "segment_count": 0,
+            "segment_delta": 0.0,
+            "segment_index": 0,
+            "shard_session": 0,
+            "world_incarnation": 0
+          },
+          "interval_delta": 0.0,
+          "material_effects_committed": false,
+          "material_frontier_recorded": false,
+          "native_material_revision_before": 0,
+          "native_revision_before": 0,
+          "native_tick": 1,
+          "native_tick_before": 1,
+          "native_tick_completed": false,
+          "occupancy_committed": false,
+          "ok": true,
+          "owned_material_domains_before": 0,
+          "owner_bound": true,
+          "phase": "held",
+          "physics_step": 0,
+          "prepared_native_operations": 0,
+          "readback": {
+            "active_bodies": 1,
+            "cohort": [
+              {
+                "angular_velocity": 0.0,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_revision": 2,
+                "id": 1,
+                "pose_serial": 0,
+                "rotation": 0.0,
+                "session": 3,
+                "sleeping": false,
+                "vx": 0.0,
+                "vy": 0.0,
+                "x": 19.0,
+                "y": 39.0
+              }
+            ],
+            "geometry_pending": false,
+            "immutable_proxies": 0,
+            "material_revision": 262182,
+            "native_generation": 2,
+            "native_instance_id": -9223371999861012999,
+            "native_tick": 1,
+            "object_shard_attached": true,
+            "promotion_pending": false,
+            "revision": 23,
+            "shard_session": 3,
+            "world_healthy": true,
+            "world_incarnation": 3
+          },
+          "reason": "native_owner_retired",
+          "schema": "cybersand-native-mechanical-interval-v1",
+          "segment_count": 0,
+          "segment_delta": 0.0
+        },
+        "resources_empty": true
+      },
+      "reopen": {
+        "accepted": true,
+        "advanced": true,
+        "attached": false,
+        "error": "",
+        "m5_enabled": false,
+        "tick": 2
+      },
+      "cancel": {
+        "accepted": true,
+        "capture": {
+          "atoms": [
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 6,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 14,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 7,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 15,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 8,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 16,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 11,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 23,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 12,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 24,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 13,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 25,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 16,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 32,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 17,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 33,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 18,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 34,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            }
+          ],
+          "bounds": [
+            23.0,
+            39.0,
+            5.0,
+            5.0
+          ],
+          "captured_tick": "1",
+          "component_digest": "5722751751767071771",
+          "component_root": 15,
+          "contract_version": 1,
+          "digest_scheme": "registry-fragment-atom-fnv64-v1",
+          "geometry_revision": "2",
+          "mask_digest": "3424808338031631120",
+          "mass": [
+            9.0,
+            2.5,
+            2.5,
+            13.5
+          ],
+          "material_revision": "21",
+          "owns_material": false,
+          "parent_mass": [
+            18.0,
+            4.5,
+            2.5,
+            99.0
+          ],
+          "parent_payload_digest": "2842059125377398377",
+          "parent_pose": [
+            19.0,
+            39.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "proposed_pose": [
+            23.0,
+            39.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shape_digest": "1078991757485238064",
+          "source_bounds": [
+            19.0,
+            39.0,
+            9.0,
+            5.0
+          ],
+          "source_generation": "1",
+          "source_id": "1",
+          "source_session": "3",
+          "topology_revision": "21",
+          "world_incarnation": "3"
+        },
+        "committed_atoms": 0,
+        "compact_split": {
+          "children": [],
+          "compact_before": [],
+          "completed_native_tick": "0",
+          "disposal_acknowledgement": {},
+          "disposal_requested": false,
+          "full_before": [],
+          "full_resources": [],
+          "installed_children": [],
+          "material_committed": false,
+          "native_stage": 0,
+          "pending": false,
+          "phase": "Empty",
+          "physical_before": {},
+          "physical_frozen": {},
+          "prepared_children": [],
+          "removed": {
+            "birth_tick": "0",
+            "incarnation": 1,
+            "local_index": 0,
+            "material": 0,
+            "next_due_tick": "0",
+            "role": 0,
+            "source_index": 0,
+            "state_a": 0,
+            "state_b": 0,
+            "temperature": 200
+          },
+          "scope": "explicit one-cell compact severance into two exact connected children; existing four slots",
+          "source": {
+            "completed_tick": "0",
+            "component_digest": "0",
+            "destination_generation": "0",
+            "geometry_revision": "0",
+            "owner_generation": "0",
+            "physics_step": "0",
+            "pose": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose_serial": "0",
+            "reservation_generation": "0",
+            "resource_id": "0",
+            "sleeping": false,
+            "space_id": "0",
+            "transaction": "0"
+          },
+          "source_atoms": [],
+          "source_bounds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_mass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_retirement": {},
+          "source_slot": -1,
+          "transaction": "0"
+        },
+        "continuing_geometry_pending": false,
+        "continuing_geometry_revision": "0",
+        "continuing_geometry_source_id": "0",
+        "continuing_support_wake_compact_count": 0,
+        "continuing_support_wake_conservative": false,
+        "continuing_support_wake_full_count": 0,
+        "destination": "microfragment",
+        "destination_generation": "1",
+        "dynamic": false,
+        "enabled": true,
+        "experimental": true,
+        "held_atoms": 0,
+        "held_inventory": [],
+        "installed_terrain": [],
+        "last_credit_progress": {},
+        "micro_slot": 0,
+        "microfragment": {
+          "active": false,
+          "bounds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "capacity_atoms": 64,
+          "capacity_shapes": 16,
+          "capacity_slots": 4,
+          "completed_native_tick": "0",
+          "installation": {},
+          "inventory": [],
+          "observation": {
+            "completed_tick": "0",
+            "component_digest": "0",
+            "destination_generation": "0",
+            "geometry_revision": "0",
+            "owner_generation": "0",
+            "physics_step": "0",
+            "pose": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose_serial": "0",
+            "reservation_generation": "0",
+            "resource_id": "0",
+            "sleeping": false,
+            "space_id": "0",
+            "transaction": "0"
+          },
+          "quarantined": false,
+          "resource_retirement": {},
+          "retirement_pending": false,
+          "slot": 0,
+          "world_credited_atoms": 0
+        },
+        "microfragment_atoms": 0,
+        "microfragment_capacity_atoms": 256,
+        "microfragment_capacity_shapes": 64,
+        "microfragment_capacity_slots": 4,
+        "microfragment_count": 0,
+        "microfragments": [
+          {
+            "active": false,
+            "bounds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "capacity_atoms": 64,
+            "capacity_shapes": 16,
+            "capacity_slots": 4,
+            "completed_native_tick": "0",
+            "installation": {},
+            "inventory": [],
+            "observation": {
+              "completed_tick": "0",
+              "component_digest": "0",
+              "destination_generation": "0",
+              "geometry_revision": "0",
+              "owner_generation": "0",
+              "physics_step": "0",
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pose_serial": "0",
+              "reservation_generation": "0",
+              "resource_id": "0",
+              "sleeping": false,
+              "space_id": "0",
+              "transaction": "0"
+            },
+            "quarantined": false,
+            "resource_retirement": {},
+            "retirement_pending": false,
+            "slot": 0,
+            "world_credited_atoms": 0
+          },
+          {
+            "active": false,
+            "bounds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "capacity_atoms": 64,
+            "capacity_shapes": 16,
+            "capacity_slots": 4,
+            "completed_native_tick": "0",
+            "installation": {},
+            "inventory": [],
+            "observation": {
+              "completed_tick": "0",
+              "component_digest": "0",
+              "destination_generation": "0",
+              "geometry_revision": "0",
+              "owner_generation": "0",
+              "physics_step": "0",
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pose_serial": "0",
+              "reservation_generation": "0",
+              "resource_id": "0",
+              "sleeping": false,
+              "space_id": "0",
+              "transaction": "0"
+            },
+            "quarantined": false,
+            "resource_retirement": {},
+            "retirement_pending": false,
+            "slot": 1,
+            "world_credited_atoms": 0
+          },
+          {
+            "active": false,
+            "bounds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "capacity_atoms": 64,
+            "capacity_shapes": 16,
+            "capacity_slots": 4,
+            "completed_native_tick": "0",
+            "installation": {},
+            "inventory": [],
+            "observation": {
+              "completed_tick": "0",
+              "component_digest": "0",
+              "destination_generation": "0",
+              "geometry_revision": "0",
+              "owner_generation": "0",
+              "physics_step": "0",
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pose_serial": "0",
+              "reservation_generation": "0",
+              "resource_id": "0",
+              "sleeping": false,
+              "space_id": "0",
+              "transaction": "0"
+            },
+            "quarantined": false,
+            "resource_retirement": {},
+            "retirement_pending": false,
+            "slot": 2,
+            "world_credited_atoms": 0
+          },
+          {
+            "active": false,
+            "bounds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "capacity_atoms": 64,
+            "capacity_shapes": 16,
+            "capacity_slots": 4,
+            "completed_native_tick": "0",
+            "installation": {},
+            "inventory": [],
+            "observation": {
+              "completed_tick": "0",
+              "component_digest": "0",
+              "destination_generation": "0",
+              "geometry_revision": "0",
+              "owner_generation": "0",
+              "physics_step": "0",
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pose_serial": "0",
+              "reservation_generation": "0",
+              "resource_id": "0",
+              "sleeping": false,
+              "space_id": "0",
+              "transaction": "0"
+            },
+            "quarantined": false,
+            "resource_retirement": {},
+            "retirement_pending": false,
+            "slot": 3,
+            "world_credited_atoms": 0
+          }
+        ],
+        "motion_admitted": 0,
+        "motion_capacity": 4096,
+        "native_contact": {
+          "applied": false,
+          "applied_tick": "0",
+          "bound": false,
+          "contacts": 0,
+          "contract": "cybersand.m5.native-coherent-contact.v1",
+          "fixed_state_bytes": "95840",
+          "held": false,
+          "hold_reason": "",
+          "lifetime_contacts": "0",
+          "lifetime_holds": "0",
+          "lifetime_mask_misses": "0",
+          "mass_contract": "one structural unit per native cell, matching coherent unit-square mass",
+          "native_tick": "0",
+          "owners": 0,
+          "pending_reciprocal_receipt": false,
+          "prepared": false,
+          "receipt_capacity": 0,
+          "receipt_memory_bytes": "0",
+          "receipts": [],
+          "time_contract": "one native interval; velocity-only reaction at its completed boundary"
+        },
+        "native_credit": [],
+        "native_edit": {
+          "capture": {},
+          "changed_cells": 0,
+          "compact_after": [],
+          "compact_before": [],
+          "completed_revision": "0",
+          "created_cells": 0,
+          "destroyed_cells": 0,
+          "exceptional_resume_supported": false,
+          "installed_terrain": [],
+          "native_after": [],
+          "native_before": [],
+          "pending": false,
+          "physical_after": [],
+          "physical_before": [],
+          "reservation": {
+            "frontier": {
+              "completed_tick": "0",
+              "revision": "0",
+              "session": "0",
+              "watch_generation": "0",
+              "watch_incarnation": "0",
+              "world_identity": "0",
+              "world_incarnation": "0"
+            },
+            "target_count": 0,
+            "transaction": "0"
+          },
+          "scope": "bounded remote ambient native authoring with actual terrain acknowledgement",
+          "stage": "Empty",
+          "targets": []
+        },
+        "native_instance_id": "9223372073848538617",
+        "ok": true,
+        "ordinary_full_body_limit": 16,
+        "owner_generation": "3",
+        "owner_operation_usec": 304,
+        "pending": false,
+        "phase": "Cancelled",
+        "physical_after": {},
+        "physical_before": {
+          "admitted_space_id": "388",
+          "com": [
+            4.5,
+            2.5
+          ],
+          "completed_source_pose": [
+            19.0,
+            39.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frozen": false,
+          "geometry_revision": "2",
+          "inertia": 99.0,
+          "instance_id": "38570821204",
+          "mass": 18.0,
+          "motion_basis": "actual completed moving resource",
+          "pose": [
+            19.0,
+            39.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "resource_id": "547",
+          "shapes": [
+            {
+              "rectangle": [
+                1.0,
+                1.0,
+                3.0,
+                3.0
+              ],
+              "shape_rid": "562"
+            },
+            {
+              "rectangle": [
+                5.0,
+                1.0,
+                3.0,
+                3.0
+              ],
+              "shape_rid": "564"
+            }
+          ],
+          "space_id": "388",
+          "verified": true
+        },
+        "physical_credit_source": {},
+        "physical_frozen": {},
+        "retirement": {
+          "bounds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "captured_atoms": [],
+          "completed_tick": "0",
+          "component_digest": "0",
+          "destination_generation": "0",
+          "installed_terrain": [],
+          "maximum_projection_residual": 0.0,
+          "native_credit": [],
+          "native_support": [],
+          "native_support_prepared": [],
+          "original_transaction": "0",
+          "pending": false,
+          "phase": "Empty",
+          "physical_before": {},
+          "physical_frozen": {},
+          "progress": {},
+          "projected_origin": [
+            0.0,
+            0.0
+          ],
+          "projection_residual_limit": 0.05,
+          "receipt": {},
+          "scope": "ambient RedBrick resting native deposition; bounded explicit projection residual",
+          "slot": -1,
+          "source_observation": {
+            "completed_tick": "0",
+            "component_digest": "0",
+            "destination_generation": "0",
+            "geometry_revision": "0",
+            "owner_generation": "0",
+            "physics_step": "0",
+            "pose": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose_serial": "0",
+            "reservation_generation": "0",
+            "resource_id": "0",
+            "sleeping": false,
+            "space_id": "0",
+            "transaction": "0"
+          },
+          "total_atoms": 0,
+          "transaction": "0",
+          "watch_generation": "0",
+          "watch_incarnation": "0",
+          "watch_revision": "0",
+          "world_credited_atoms": 0
+        },
+        "schema": "cybersand.m5.actual-owner.v1",
+        "source_after": {
+          "atoms": [
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 10,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 10,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 11,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 11,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 12,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 12,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 14,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 14,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 15,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 15,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 16,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 16,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 19,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 19,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 20,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 20,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 21,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 21,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 23,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 23,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 24,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 24,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 25,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 25,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 28,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 28,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 29,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 29,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 30,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 30,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 32,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 32,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 33,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 33,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 34,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 34,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            }
+          ],
+          "generation": "1",
+          "geometry_revision": "2",
+          "id": "1",
+          "material_revision": "21",
+          "owns_inventory": true,
+          "payload_digest": "2842059125377398377",
+          "session": "3",
+          "topology_revision": "21"
+        },
+        "source_before": {
+          "atoms": [
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 10,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 10,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 11,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 11,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 12,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 12,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 14,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 14,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 15,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 15,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 16,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 16,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 19,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 19,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 20,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 20,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 21,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 21,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 23,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 23,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 24,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 24,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 25,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 25,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 28,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 28,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 29,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 29,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 30,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 30,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 32,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 32,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 33,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 33,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            },
+            {
+              "birth_tick": "1",
+              "incarnation": 2,
+              "local_index": 34,
+              "material": 43,
+              "next_due_tick": "2",
+              "role": 1,
+              "source_index": 34,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200
+            }
+          ],
+          "generation": "1",
+          "geometry_revision": "2",
+          "id": "1",
+          "material_revision": "21",
+          "owns_inventory": true,
+          "payload_digest": "2842059125377398377",
+          "session": "3",
+          "topology_revision": "21"
+        },
+        "source_object_id": "38570821204",
+        "source_resource_id": "547",
+        "tick": 1,
+        "transaction": "3",
+        "transfer_atom_limit": 256,
+        "world_credited_atoms": 0,
+        "world_identity": "44",
+        "world_incarnation": "3"
+      }
+    }
+  ],
+  "native_only_lease_control": {
+    "advanced": true,
+    "after": {
+      "attached": false,
+      "driver": {
+        "applied_flux": 0,
+        "available": false,
+        "changed_faces": 0,
+        "last": {
+          "applied_flux": 0,
+          "blocked_faces": 0,
+          "changed_faces": 0,
+          "dry_faces": 0,
+          "nonresident_faces": 0,
+          "outcome": "invalid_request",
+          "paused_faces": 0,
+          "requested_faces": 0,
+          "saturated_faces": 0
+        },
+        "last_delta_flux": 0,
+        "phase_ticks": 0,
+        "quantity_source": false,
+        "saturated_faces": 0,
+        "schema": "bounded-water-driver-v1",
+        "session_generation": 2,
+        "settings": {
+          "amplitude": 0.0,
+          "current": 0.0,
+          "enabled": false,
+          "period_ticks": 180,
+          "region": "[P: (0, 0), S: (0, 0)]"
+        },
+        "skipped_faces": 0,
+        "ticks": 0,
+        "wake": {
+          "applied_flux": 0,
+          "capacity_hits": 0,
+          "changed_faces": 0,
+          "last_changed_faces": 0,
+          "last_sample_points": 0,
+          "samples": 0,
+          "schema": "wet-surface-horizontal-transfer-v1",
+          "skipped_faces": 0
+        }
+      },
+      "flooding": {
+        "cell_count": 168,
+        "generation": 2,
+        "owners": [],
+        "quantity": 0,
+        "tick": 0,
+        "version": 1
+      },
+      "generation": 2,
+      "hash": "5f1225ea0ef6ff68",
+      "lease": {
+        "committed_native_operations": 0,
+        "completed_segments": 0,
+        "consumed_delta": 0.0,
+        "fault": "",
+        "identity": {
+          "generation": 31,
+          "interval_delta": 0.0,
+          "interval_id": 0,
+          "native_generation": 2,
+          "native_instance_id": -9223372003988208135,
+          "native_lease": 0,
+          "physics_step": 0,
+          "segment_count": 0,
+          "segment_delta": 0.0,
+          "segment_index": 0,
+          "shard_session": 0,
+          "world_incarnation": 0
+        },
+        "interval_delta": 0.0,
+        "material_effects_committed": false,
+        "material_frontier_recorded": false,
+        "native_material_revision_before": 0,
+        "native_revision_before": 0,
+        "native_tick": 0,
+        "native_tick_before": 0,
+        "native_tick_completed": false,
+        "occupancy_committed": false,
+        "owned_material_domains_before": 0,
+        "owner_bound": true,
+        "phase": "idle",
+        "physics_step": 0,
+        "prepared_native_operations": 0,
+        "readback": {
+          "active_bodies": 0,
+          "cohort": [],
+          "geometry_pending": false,
+          "immutable_proxies": 0,
+          "material_revision": 0,
+          "native_generation": 2,
+          "native_instance_id": -9223372003988208135,
+          "native_tick": 0,
+          "object_shard_attached": false,
+          "promotion_pending": false,
+          "revision": 2,
+          "shard_session": 0,
+          "world_healthy": true,
+          "world_incarnation": 0
+        },
+        "schema": "cybersand-native-mechanical-interval-v1",
+        "segment_count": 0,
+        "segment_delta": 0.0
+      },
+      "tick": 0
+    },
+    "before": {
+      "attached": false,
+      "driver": {
+        "applied_flux": 0,
+        "available": false,
+        "changed_faces": 0,
+        "last": {
+          "applied_flux": 0,
+          "blocked_faces": 0,
+          "changed_faces": 0,
+          "dry_faces": 0,
+          "nonresident_faces": 0,
+          "outcome": "invalid_request",
+          "paused_faces": 0,
+          "requested_faces": 0,
+          "saturated_faces": 0
+        },
+        "last_delta_flux": 0,
+        "phase_ticks": 0,
+        "quantity_source": false,
+        "saturated_faces": 0,
+        "schema": "bounded-water-driver-v1",
+        "session_generation": 2,
+        "settings": {
+          "amplitude": 0.0,
+          "current": 0.0,
+          "enabled": false,
+          "period_ticks": 180,
+          "region": "[P: (0, 0), S: (0, 0)]"
+        },
+        "skipped_faces": 0,
+        "ticks": 0,
+        "wake": {
+          "applied_flux": 0,
+          "capacity_hits": 0,
+          "changed_faces": 0,
+          "last_changed_faces": 0,
+          "last_sample_points": 0,
+          "samples": 0,
+          "schema": "wet-surface-horizontal-transfer-v1",
+          "skipped_faces": 0
+        }
+      },
+      "flooding": {
+        "cell_count": 168,
+        "generation": 2,
+        "owners": [],
+        "quantity": 0,
+        "tick": 0,
+        "version": 1
+      },
+      "generation": 2,
+      "hash": "5f1225ea0ef6ff68",
+      "lease": {
+        "committed_native_operations": 0,
+        "completed_segments": 0,
+        "consumed_delta": 0.0,
+        "fault": "",
+        "identity": {
+          "generation": 31,
+          "interval_delta": 0.0,
+          "interval_id": 0,
+          "native_generation": 2,
+          "native_instance_id": -9223372003988208135,
+          "native_lease": 0,
+          "physics_step": 0,
+          "segment_count": 0,
+          "segment_delta": 0.0,
+          "segment_index": 0,
+          "shard_session": 0,
+          "world_incarnation": 0
+        },
+        "interval_delta": 0.0,
+        "material_effects_committed": false,
+        "material_frontier_recorded": false,
+        "native_material_revision_before": 0,
+        "native_revision_before": 0,
+        "native_tick": 0,
+        "native_tick_before": 0,
+        "native_tick_completed": false,
+        "occupancy_committed": false,
+        "owned_material_domains_before": 0,
+        "owner_bound": true,
+        "phase": "idle",
+        "physics_step": 0,
+        "prepared_native_operations": 0,
+        "readback": {
+          "active_bodies": 0,
+          "cohort": [],
+          "geometry_pending": false,
+          "immutable_proxies": 0,
+          "material_revision": 0,
+          "native_generation": 2,
+          "native_instance_id": -9223372003988208135,
+          "native_tick": 0,
+          "object_shard_attached": false,
+          "promotion_pending": false,
+          "revision": 2,
+          "shard_session": 0,
+          "world_healthy": true,
+          "world_incarnation": 0
+        },
+        "schema": "cybersand-native-mechanical-interval-v1",
+        "segment_count": 0,
+        "segment_delta": 0.0
+      },
+      "tick": 0
+    },
+    "bound": {
+      "accepted": true,
+      "committed_native_operations": 0,
+      "completed_segments": 0,
+      "consumed_delta": 0.0,
+      "fault": "",
+      "identity": {
+        "generation": 31,
+        "interval_delta": 0.0,
+        "interval_id": 0,
+        "native_generation": 2,
+        "native_instance_id": -9223372003988208135,
+        "native_lease": 0,
+        "physics_step": 0,
+        "segment_count": 0,
+        "segment_delta": 0.0,
+        "segment_index": 0,
+        "shard_session": 0,
+        "world_incarnation": 0
+      },
+      "interval_delta": 0.0,
+      "material_effects_committed": false,
+      "material_frontier_recorded": false,
+      "native_material_revision_before": 0,
+      "native_revision_before": 0,
+      "native_tick": 0,
+      "native_tick_before": 0,
+      "native_tick_completed": false,
+      "occupancy_committed": false,
+      "ok": true,
+      "owned_material_domains_before": 0,
+      "owner_bound": true,
+      "phase": "idle",
+      "physics_step": 0,
+      "prepared_native_operations": 0,
+      "readback": {
+        "active_bodies": 0,
+        "cohort": [],
+        "geometry_pending": false,
+        "immutable_proxies": 0,
+        "material_revision": 0,
+        "native_generation": 2,
+        "native_instance_id": -9223372003988208135,
+        "native_tick": 0,
+        "object_shard_attached": false,
+        "promotion_pending": false,
+        "revision": 2,
+        "shard_session": 0,
+        "world_healthy": true,
+        "world_incarnation": 0
+      },
+      "reason": "native_owner_bound",
+      "schema": "cybersand-native-mechanical-interval-v1",
+      "segment_count": 0,
+      "segment_delta": 0.0
+    },
+    "capture_bytes": 0,
+    "capture_error": "Pixelboats voyage cannot capture an active mechanical lease or coherent structure custody; release the lease and replace a structural native World before saving",
+    "capture_ok": false,
+    "checkpoint_supported": false,
+    "driver": {
+      "accepted": false,
+      "refusal": "Water driver requires the unbound native Workbench owner at a completed tick"
+    },
+    "flood": {
+      "accepted": false,
+      "generation": 2,
+      "refusal": "Direct flooding restore requires an exact dry state; nonzero inventory requires its paired native checkpoint and exclusive owner."
+    },
+    "reset": true,
+    "retired": {
+      "accepted": true,
+      "committed_native_operations": 0,
+      "completed_segments": 0,
+      "consumed_delta": 0.0,
+      "fault": "native_owner_retired_requires_world_replacement",
+      "identity": {
+        "generation": 31,
+        "interval_delta": 0.0,
+        "interval_id": 0,
+        "native_generation": 2,
+        "native_instance_id": -9223372003988208135,
+        "native_lease": 0,
+        "physics_step": 0,
+        "segment_count": 0,
+        "segment_delta": 0.0,
+        "segment_index": 0,
+        "shard_session": 0,
+        "world_incarnation": 0
+      },
+      "interval_delta": 0.0,
+      "material_effects_committed": false,
+      "material_frontier_recorded": false,
+      "native_material_revision_before": 0,
+      "native_revision_before": 0,
+      "native_tick": 0,
+      "native_tick_before": 0,
+      "native_tick_completed": false,
+      "occupancy_committed": false,
+      "ok": true,
+      "owned_material_domains_before": 0,
+      "owner_bound": true,
+      "phase": "held",
+      "physics_step": 0,
+      "prepared_native_operations": 0,
+      "readback": {
+        "active_bodies": 0,
+        "cohort": [],
+        "geometry_pending": false,
+        "immutable_proxies": 0,
+        "material_revision": 0,
+        "native_generation": 2,
+        "native_instance_id": -9223372003988208135,
+        "native_tick": 0,
+        "object_shard_attached": false,
+        "promotion_pending": false,
+        "revision": 2,
+        "shard_session": 0,
+        "world_healthy": true,
+        "world_incarnation": 0
+      },
+      "reason": "native_owner_retired",
+      "schema": "cybersand-native-mechanical-interval-v1",
+      "segment_count": 0,
+      "segment_delta": 0.0
+    },
+    "unbound_capture_ok": true
+  },
+  "pressure_schema_controls": [
+    {
+      "advanced": true,
+      "after": {
+        "external_quantity": 25704000,
+        "flooding": {
+          "cell_count": 168,
+          "generation": 2,
+          "owners": [],
+          "quantity": 0,
+          "tick": 0,
+          "version": 1
+        },
+        "generation": 2,
+        "hash": "f71787ad6f51f159",
+        "mask_reserved": 262144,
+        "tick": 0
+      },
+      "after_tick": {
+        "external_quantity": 25704000,
+        "flooding": {
+          "cell_count": 168,
+          "generation": 2,
+          "owners": [],
+          "quantity": 0,
+          "tick": 1,
+          "version": 1
+        },
+        "generation": 2,
+        "hash": "4ef57e391d75d5d8",
+        "mask_reserved": 262144,
+        "tick": 1
+      },
+      "bad_token": 0,
+      "before": {
+        "external_quantity": 25704000,
+        "flooding": {
+          "cell_count": 168,
+          "generation": 2,
+          "owners": [],
+          "quantity": 0,
+          "tick": 0,
+          "version": 1
+        },
+        "generation": 2,
+        "hash": "f71787ad6f51f159",
+        "mask_reserved": 262144,
+        "tick": 0
+      },
+      "changed_schema": 1,
+      "committed": false,
+      "law": "pressure",
+      "occupied_entries": 0,
+      "refusal": "Liquid solver policy refused; running world preserved: malformed_policy: Wave checkpoint schema requires the Wave native law",
+      "source_format": 4,
+      "source_hash_version": 4,
+      "source_schema": 2,
+      "valid_restored": true
+    },
+    {
+      "advanced": true,
+      "after": {
+        "external_quantity": 25704000,
+        "flooding": {
+          "cell_count": 168,
+          "generation": 2,
+          "owners": [],
+          "quantity": 0,
+          "tick": 0,
+          "version": 1
+        },
+        "generation": 2,
+        "hash": "611cb72f5888efb8",
+        "mask_reserved": 262144,
+        "tick": 0
+      },
+      "after_tick": {
+        "external_quantity": 25704000,
+        "flooding": {
+          "cell_count": 168,
+          "generation": 2,
+          "owners": [],
+          "quantity": 0,
+          "tick": 1,
+          "version": 1
+        },
+        "generation": 2,
+        "hash": "c2ea5736ed4946b9",
+        "mask_reserved": 262144,
+        "tick": 1
+      },
+      "bad_token": 0,
+      "before": {
+        "external_quantity": 25704000,
+        "flooding": {
+          "cell_count": 168,
+          "generation": 2,
+          "owners": [],
+          "quantity": 0,
+          "tick": 0,
+          "version": 1
+        },
+        "generation": 2,
+        "hash": "611cb72f5888efb8",
+        "mask_reserved": 262144,
+        "tick": 0
+      },
+      "changed_schema": 1,
+      "committed": false,
+      "law": "bulk",
+      "occupied_entries": 0,
+      "refusal": "Liquid solver policy refused; running world preserved: malformed_policy: Wave checkpoint schema requires the Wave native law",
+      "source_format": 4,
+      "source_hash_version": 4,
+      "source_schema": 2,
+      "valid_restored": true
+    }
+  ],
+  "wet_wave_control": {
+    "initial_external_quantity": 25704000,
+    "actual_withdrawn_quantity": 204,
+    "source_tick": 3,
+    "native_hash": "2776f6450e4bf1d8",
+    "bytes": 10051822,
+    "format": 6,
+    "hash_version": 6,
+    "unpaired_refusal": {
+      "accepted": false,
+      "generation": 2,
+      "refusal": "Direct flooding restore requires an exact dry state; nonzero inventory requires its paired native checkpoint and exclusive owner."
+    },
+    "target_preserved": true,
+    "paired_restored": true,
+    "continued_ticks": [
+      {
+        "tick": 4,
+        "source_hash": "662ecf5e6b5caf45",
+        "restored_hash": "662ecf5e6b5caf45",
+        "source_external_quantity": 25703728,
+        "restored_external_quantity": 25703728,
+        "source_reservoir_quantity": 272,
+        "restored_reservoir_quantity": 272
+      },
+      {
+        "tick": 5,
+        "source_hash": "30502d508c7bc191",
+        "restored_hash": "30502d508c7bc191",
+        "source_external_quantity": 25703660,
+        "restored_external_quantity": 25703660,
+        "source_reservoir_quantity": 340,
+        "restored_reservoir_quantity": 340
+      },
+      {
+        "tick": 6,
+        "source_hash": "36f010b672e165b3",
+        "restored_hash": "36f010b672e165b3",
+        "source_external_quantity": 25703592,
+        "restored_external_quantity": 25703592,
+        "source_reservoir_quantity": 408,
+        "restored_reservoir_quantity": 408
+      },
+      {
+        "tick": 7,
+        "source_hash": "af3a44813f0a8346",
+        "restored_hash": "af3a44813f0a8346",
+        "source_external_quantity": 25703524,
+        "restored_external_quantity": 25703524,
+        "source_reservoir_quantity": 476,
+        "restored_reservoir_quantity": 476
+      }
+    ]
+  },
+  "retained_v1_158_checks_20_controls": {
+    "execution": {
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-app",
+        "--script",
+        "res://tests/test_mechanical_boat_boundaries.gd"
+      ],
+      "exit": 0,
+      "seconds": 2.1029307819999303,
+      "runtime": {
+        "native": "68bc25552794717b522823d36a149cd973e18051fe01fcf84c3047781102175c",
+        "godot": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "rapier": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "native_build_receipt": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-build-v3/build.json",
+      "native_build_receipt_sha256": "8cc51dd4b6c85455620b9425766165cab520f66cf61c84ba3015ccbe39b5fe22",
+      "native_source_predecessor": "99fb667bed97798a2676b6aa4ffc1b9b7a67e30b",
+      "native_source_dirty_patch_sha256": "fac423b96d3c81d11272278cbe9eb8857bdfc82d493887e9524ae8563326a93a",
+      "native_build_inputs_unchanged": true,
+      "diagnostic_toolchain_drift": true,
+      "release_qualified": false,
+      "fixture_sha256": "619d7a0088834ee2e2779443e40dc66e462a8b7a6518b89d11ff9fdd155780e8",
+      "qualification_source_commit": "c82d7050c4b36c6069f5e396db77eb97c19685a7",
+      "raw_sha256": "2adab4bc65e6b22f02dfcb83c39f286892d0658b29db12bf5071049550bc5720",
+      "terminal_records": 1,
+      "native_unchanged_after_run": true,
+      "diagnostics": []
+    },
+    "reduction": {
+      "acknowledged_retirements": 4,
+      "actual_source_quantity": 25704000,
+      "actual_wet_quantity": 204,
+      "adverse_controls_rejected": 20,
+      "engine_checks": 158,
+      "mechanical_cases": 3,
+      "mechanical_operations": 12,
+      "native_only_lease_cases": 1,
+      "ok": true,
+      "paired_continuation_ticks": 4,
+      "schema": "cybersand.mechanical-boat-boundaries.reduction.v1",
+      "scope": "shared mechanical resource isolation and paired native/reservoir custody; prescribed native boat, not free Rapier voyage or full M5 qualification"
+    },
+    "source_binding": {
+      "source_commit_matching_compiled_tree": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+      "source_tree": "27e52780b04dec78699a41c268cdf7c0a04f7433",
+      "original_build_producer": {
+        "predecessor": "99fb667bed97798a2676b6aa4ffc1b9b7a67e30b",
+        "dirty_patch_sha256": "fac423b96d3c81d11272278cbe9eb8857bdfc82d493887e9524ae8563326a93a"
+      },
+      "recorded_source_files": 1101,
+      "recorded_source_files_raw_before_after_match": true,
+      "recorded_source_files_match_commit": true,
+      "crlf_checkout_only_files": [
+        "tools/ci/actor_results_collector.ps1",
+        "tools/ci/check_windows_package_modules.ps1",
+        "tools/ci/stage_windows_vc_runtime.ps1",
+        "tools/ci/test_gen006_packaged_smoke.ps1",
+        "tools/ci/test_gen006_ramcache_packaged_smoke.ps1"
+      ],
+      "source_hash_manifest_sha256": "7e9eda059735322af0db42a7f83835ea7835f36be2e891da46d4366aab13e7ad",
+      "qualification_commit": "c82d7050c4b36c6069f5e396db77eb97c19685a7",
+      "qualification_predecessor": "acdb9ea09dc8196a875b8e7c899085e2886ba3c9",
+      "staged_fixture_and_recursive_named_sources": {
+        "tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json": {
+          "sha256": "7c7c13125fcbf4e6f07317efa2190656840417c8ce328820adb7dfea7ba9f78e",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "0cef1462fe35c58dc76a3e49b849624ba43d6672"
+        },
+        "tests/test_mechanical_boat_boundaries.gd": {
+          "sha256": "619d7a0088834ee2e2779443e40dc66e462a8b7a6518b89d11ff9fdd155780e8",
+          "source_commit": "c82d7050c4b36c6069f5e396db77eb97c19685a7",
+          "git_blob": "f852db92618f2155aa18985b60d4728be07a3e4d"
+        },
+        "scripts/microscenario_contract.gd": {
+          "sha256": "40117a44ad8b154d2cc29ea6df5230576a2559357f5b08d8a7fe76a35e7e60ca",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "d00559cd640fe8c6f4c214900c9f94537c66dbac"
+        },
+        "scripts/workbench_canvas_limits.gd": {
+          "sha256": "c165443fc83a37c1b87f5f5a2f3467ac365e6d09d8ad08404fae7fb102bc4de2",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "68c1c6560769bb93f03b83c6fb099f6d51f9a538"
+        },
+        "tests/test_mechanical_persistence_boundaries.gd": {
+          "sha256": "0eb805eb916b8aff695ec302e082b7fdeb420ae4380149decdc02710d1f6c5cd",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "20eeff06f6c4b12d2f88065ef4620a383f900605"
+        },
+        "tests/test_object_shard_m5_partial_native_credit.gd": {
+          "sha256": "02bdd307901aa861df2bdda9aea47c7918840d518fb700cea3f63dc2dc9dbbcd",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "7dcda5031e43042957d316c8082a51291c76fc0b"
+        },
+        "tests/test_object_shard_m5_micro_material.gd": {
+          "sha256": "ece9e6574b3a2f0525706079f487c935417a066293a86ef0588d97416ef227c3",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "80beedb1b4cb4731c8b3659c1de54e1fe87f8d44"
+        },
+        "tests/test_object_shard_m5_synthesis.gd": {
+          "sha256": "afd822f9a4734ba1c2a20d9b42741c4f02f5a1ef92c143ef2aaeb05a1998f0c2",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "e729358f75a655aa5933fb6a1a1b7036143a7e13"
+        },
+        "scripts/object_shard_owned_session.gd": {
+          "sha256": "2f6550d49c69e82f36537ca43b10d731fe13ba8a8684734e6a17f9007e227310",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "de02ac0e34aa6b4889c2d5fc687b34a8fdc24b00"
+        },
+        "scripts/object_shard_microfragment_destination.gd": {
+          "sha256": "4746d1680a2fdae53eccf9f12ad9c1372360d3da87570a95cd19421f9c4ffec7",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "323cf968441635fc0ba4fc00603cbc59201149a7"
+        },
+        "scripts/mechanical_interval_session.gd": {
+          "sha256": "99cdda83b2270bf6c4118ad624a406b81447e9644efab74a6229452417b67f6e",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "9574fb19f3ef0cdb760cac109cc6d53e224bc517"
+        },
+        "scripts/rapier_owned_session.gd": {
+          "sha256": "14dda9c9791d4e33ab0f2a649d4c485086f85c641f4bb8f09dee8ca97b31f020",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "b28a8be0a0554dc9f55f7f04bc464b8328440386"
+        },
+        "scripts/mechanical_member_roster.gd": {
+          "sha256": "ef0303ebf70377c826742f5129059ed65c8b0b3a302bb2ea6cea98eb9f867c5c",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "c1f9ea0599b70789c9006feb6e8dab17aa4c612a"
+        },
+        "scripts/rapier_physics_bridge.gd": {
+          "sha256": "3422f5bc3425fb22421af93b1e90bc18a93c6c63a7a246db56b6e0c2df575c47",
+          "source_commit": "9e6a969f568ae817c8c0abe12aafeb0f8680190f",
+          "git_blob": "2b8af238aa4e7338c8a4b26f1f1b2b48a301bd26"
+        },
+        "tools/objectshard_m5/synthesis_qualification/reduce_boat_boundaries.py": {
+          "sha256": "b0fdcba70aa33fc70d3ff4a7096ddd4037e5568b226c47928c6bf3b524eefd38",
+          "source_commit": "c82d7050c4b36c6069f5e396db77eb97c19685a7",
+          "git_blob": "ea4acb239d318493b4f9f9be3fa9078115bbd781"
+        },
+        "tools/objectshard_m5/synthesis_qualification/reduce_persistence_boundaries.py": {
+          "sha256": "faa071000dfb2c82ebb0871e8ae3ba9811da309bab7758e0b872ce85b2e72533",
+          "source_commit": "c82d7050c4b36c6069f5e396db77eb97c19685a7",
+          "git_blob": "e83f5d8100fbb56d77cd16d40bf5d622a0fb3192"
+        }
+      },
+      "native_build_receipt_sha256": "8cc51dd4b6c85455620b9425766165cab520f66cf61c84ba3015ccbe39b5fe22",
+      "verification_phase": "Immediately after execution; producer raw before/after manifest is preserved. All recorded files match the final committed tree, with only the five listed PowerShell CRLF checkout conversions. All C++/header inputs match raw bytes. The fixture hash was also checked before execution."
+    },
+    "terminal_sha256": "acca80471f191f18013eb700b8d1cbf4dd01b8c8ffb74c09a95ed2d626af8daa"
+  },
+  "retained_v2_baseline": {
+    "execution": {
+      "command": [
+        "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-boundaries-v2-app",
+        "--script",
+        "res://tests/test_mechanical_boat_boundaries.gd"
+      ],
+      "exit": 1,
+      "seconds": 3.1453152789999876,
+      "native_sha256": "68bc25552794717b522823d36a149cd973e18051fe01fcf84c3047781102175c",
+      "fixture_sha256": "eaaa683a53328032a47b3300f98eee50e2e5d2bfaedb82796e41ab8060f31951",
+      "raw_sha256": "2bded9e2a09cbeafc6dc2a7938c77d594bbf292909c5f4294c0c13d53baa0c6e",
+      "terminal_records": 1,
+      "diagnostic_toolchain_drift": true,
+      "release_qualified": false
+    },
+    "engine_checks": 174,
+    "failures": [
+      "pressure schema2 capsule relabelled as Wave schema1 refuses before adoption",
+      "schema refusal preserves hash, clock, generation, mask capacity and Water custody",
+      "refused schema change leaves the ordinary pressure World usable",
+      "pressure schema2 capsule relabelled as Wave schema1 refuses before adoption",
+      "schema refusal preserves hash, clock, generation, mask capacity and Water custody",
+      "refused schema change leaves the ordinary pressure World usable"
+    ],
+    "pressure_schema_controls": [
+      {
+        "advanced": true,
+        "after": {
+          "external_quantity": 25704000,
+          "flooding": {
+            "cell_count": 168,
+            "generation": 3,
+            "owners": [],
+            "quantity": 0,
+            "tick": 0,
+            "version": 1
+          },
+          "generation": 3,
+          "hash": "f71787ad6f51f159",
+          "mask_reserved": 0,
+          "tick": 0
+        },
+        "after_tick": {
+          "external_quantity": 25704000,
+          "flooding": {
+            "cell_count": 168,
+            "generation": 3,
+            "owners": [],
+            "quantity": 0,
+            "tick": 1,
+            "version": 1
+          },
+          "generation": 3,
+          "hash": "4ef57e391d75d5d8",
+          "mask_reserved": 0,
+          "tick": 1
+        },
+        "bad_token": 2,
+        "before": {
+          "external_quantity": 25704000,
+          "flooding": {
+            "cell_count": 168,
+            "generation": 2,
+            "owners": [],
+            "quantity": 0,
+            "tick": 0,
+            "version": 1
+          },
+          "generation": 2,
+          "hash": "f71787ad6f51f159",
+          "mask_reserved": 262144,
+          "tick": 0
+        },
+        "changed_schema": 1,
+        "committed": true,
+        "law": "pressure",
+        "occupied_entries": 0,
+        "refusal": "",
+        "source_format": 4,
+        "source_hash_version": 4,
+        "source_schema": 2,
+        "valid_restored": true
+      },
+      {
+        "advanced": true,
+        "after": {
+          "external_quantity": 25704000,
+          "flooding": {
+            "cell_count": 168,
+            "generation": 3,
+            "owners": [],
+            "quantity": 0,
+            "tick": 0,
+            "version": 1
+          },
+          "generation": 3,
+          "hash": "611cb72f5888efb8",
+          "mask_reserved": 0,
+          "tick": 0
+        },
+        "after_tick": {
+          "external_quantity": 25704000,
+          "flooding": {
+            "cell_count": 168,
+            "generation": 3,
+            "owners": [],
+            "quantity": 0,
+            "tick": 1,
+            "version": 1
+          },
+          "generation": 3,
+          "hash": "c2ea5736ed4946b9",
+          "mask_reserved": 0,
+          "tick": 1
+        },
+        "bad_token": 2,
+        "before": {
+          "external_quantity": 25704000,
+          "flooding": {
+            "cell_count": 168,
+            "generation": 2,
+            "owners": [],
+            "quantity": 0,
+            "tick": 0,
+            "version": 1
+          },
+          "generation": 2,
+          "hash": "611cb72f5888efb8",
+          "mask_reserved": 262144,
+          "tick": 0
+        },
+        "changed_schema": 1,
+        "committed": true,
+        "law": "bulk",
+        "occupied_entries": 0,
+        "refusal": "",
+        "source_format": 4,
+        "source_hash_version": 4,
+        "source_schema": 2,
+        "valid_restored": true
+      }
+    ],
+    "independent_negative_reduction": {
+      "original": {
+        "rejected": true,
+        "reason": "Actual engine reported failed boat boundaries"
+      },
+      "forged_engine_ok_only": {
+        "rejected": true,
+        "reason": "Relabelled pressure capsule changed live native authority or mask capacity"
+      },
+      "original_terminal_sha256": "8003787afb0babb070666ad8cfd2c7fd1f9a0d70bbbff1a6eb2645bf5460b20c"
+    },
+    "terminal_sha256": "8003787afb0babb070666ad8cfd2c7fd1f9a0d70bbbff1a6eb2645bf5460b20c"
+  },
+  "terminal_sha256": "b50ea63103137684be35f20aeca56dc3754135099c44a88c809c93b8beb9ec00",
+  "independent_contact_accounting_review": {
+    "engine_rerun_by_C": false,
+    "comparator_result_sha256": "d2bc461465008771011a48e230303cf3df879e02bce9250d9f18bf347bc867a3",
+    "baseline_terminal_sha256": "60ef49dc0fb1c9db13b7d0c652ddb9687e0da417d59d5fe54bce23435c8c6a87",
+    "candidate_terminal_sha256": "293ba6e0d57809c178c637e18e3e8dc6251b6ad8b6ed9a6ee4e980abba3630ae",
+    "original_reducer_unchanged": true,
+    "original_engine_specimen_unchanged": true,
+    "cases": 6,
+    "matched_snapshots": 900,
+    "active_payload_readbacks": 7866,
+    "original_adverse_controls": 21,
+    "additional_comparison_adverse_controls": 5
+  },
+  "limitations": [
+    "Local GCC14.2 diagnostic compiler drift; no pinned release compiler or Windows qualification.",
+    "Boat runtime precedes the optional M5 contact-accounting increment; no claim about an untested combined binary.",
+    "Prescribed native vessel custody and real coherent/compact Rapier resource isolation; no free-vessel Rapier voyage qualification.",
+    "The original CP13 pressure fixture retains its B2 format8 expectation failure; cumulative B2 retains format4.",
+    "Entirely unconfigured actuator generation/phase continuity remains a separate source-review concern; it was not an engine-reproduced failure in this campaign.",
+    "Complete raw logs and before/after traces remain at the recorded local evidence paths; this committed summary and their hashes do not reconstruct every raw trace. Original specimens and reducers remain in source."
+  ],
+  "published_adapter_checkpoint": "c8f5625833b0df2ec3aab7c8024552ab55313642",
+  "published_adapter_tree": "61fec0bfa3bde0f78a20b3dd135e4857a1c8bf93",
+  "published_adapter_requires_separate_native_prerequisites": true
+}

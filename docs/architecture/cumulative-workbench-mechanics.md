@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Experimental same-World coherent-material mode in ordinary Workbench; Draft/HOLD and source-specific qualification
 canonical-for: [cumulative-workbench-mechanics]
-last-reviewed: 2026-12-06
+last-reviewed: 2026-12-12
 related-documents: [mechanical-consumers.md, workbench-mechanical-material.md, ../operations/cumulative-mechanical-owner-evaluation.md]
 ---
 
@@ -101,6 +101,16 @@ Save start retains authored Setup-v2/generated/flattened-start semantics and
 explicitly excludes evolved chemistry, moving inventory and mechanical state.
 Saved starts reopen with Structures off. Current native-material capture and
 Flatten refuse; mechanical plausibility is not represented as semantic replay.
+
+The joined 010C consumer with the 010B native dependencies and companion adapter
+guards supplies a [paired boat checkpoint](../reference/level-saves-and-replay.md#bounded-native-boat-checkpoints)
+that preserves this custody boundary. Its native World and reservoir capsule does not
+serialize shared mechanical leases, coherent bodies, compact fragments or held
+material. Both capture and its capability flag refuse active ownership of those
+resources; a completed native tick alone is insufficient. Public reservoir
+restoration cannot introduce foreign nonzero Water outside the paired native
+checkpoint transaction. The existing acknowledged retirement and replacement
+sequence below remains authoritative, including when M5 is disabled.
 
 End mechanics provides a restore confirmation. Restore, new canvas and load
 replace the entire scene/native owner. Mechanical retirement precedes native

@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current Wave Flow law, player defaults, bulk strip-parallel execution, admission, state and memory
 canonical-for: [wave-flow-v1]
-last-reviewed: 2026-12-08
+last-reviewed: 2026-12-12
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md]
 ---
 
@@ -14,8 +14,10 @@ Wave Flow entered the shared Workbench through PR #631. New sandbox and Workbenc
 
 The additive C API and Godot evaluator expose the experimental law, worker and
 substep selection, representative scenarios and copied native diagnostics.
-Exact physical save/restore remains explicitly unsupported; authored scenarios
-can be reconstructed, but this is not continuation of a running Wave World.
+The cumulative 010B native candidate adds exact CYPS6 continuation for admitted
+Wave Worlds. Its 010C boat adapter uses a separately validated paired checkpoint;
+see [save boundaries](../reference/level-saves-and-replay.md#bounded-native-boat-checkpoints).
+These source-specific routes do not establish complete application or Rapier replay.
 The [completion evidence](../audits/2026-11-15-wave-mt-001-completion.md) owns
 historical implementation evidence; the [Astra takeover record](../audits/2026-11-15-wave-mt-001-astra-takeover.md)
 and PR #631 ledger own resulting-source qualification. The
@@ -420,8 +422,8 @@ and are not bound into identity.
 
 **Identity.** The spill configuration and the back-off flag are bound into
 `state_hash` and `physical_state_hash` only while spill is enabled. Parcels are
-bound by the existing ballistic block. `clear()` resets the flag. Exact physical
-save remains refused for every Wave World.
+bound by the existing ballistic block. `clear()` resets the flag. The cumulative
+CYPS6 candidate retains these fields in an admitted Wave checkpoint.
 
 **Limits.** Spill is an approximation: grid-only spill drops straight down, and
 only ballistic release throws Water outward. Parcels are one cell each, at most
@@ -452,8 +454,9 @@ timing, participant counts and allocation capacities are excluded. This Wave
 identity also excludes the redundant Empty/zero-derived cache: its certificate
 can only replace reads/writes of values already determined by hashed actual
 cells, head and meta. Original clean/dry/sleep/flux state remains hashed exactly.
-This does not add a physical-state serialization route. The Wave
-identity deliberately binds resident solver chunks; legacy complete hashes keep
+Hash version alone does not establish persistence support; the cumulative
+CYPS6 route below has its own validation. The Wave identity deliberately binds
+resident solver chunks; legacy complete hashes keep
 their existing empty-resident equivalence and byte stream. `state_hash` of a
 Wave World binds the same solver state (version, substeps, round, flux, weight
 and support metadata, sleep and skip state), so two Worlds with equal cells and
@@ -461,14 +464,21 @@ different retained momentum never share it; for every other World it keeps its
 historical definition and value. `content_hash` remains the documented
 cells-and-temperature projection and is not a continuation identity.
 
-**Not persisted:** physical format version **0** means unsupported.
-`save_physical_state` throws for a Wave World, and `restore_physical_state` rejects
-Wave-enabled execution even if handed a valid legacy CYPS save. This prevents
-both silently dropped flux and silently changing the selected law. CYSD1 demo
-level copying/export and reconstruction are also explicitly refused for Wave:
-that format has an 8-bit Water payload and cannot represent retained flux.
-Copying refuses before clearing a transient mask or changing any native state.
-Legacy save/restore semantics remain unchanged.
+**Cumulative candidate persistence:** admitted Wave Worlds report physical format
+**6** and hash version **6**. `save_physical_state` stores retained Wave solver
+state, ballistic state, the completed native frontier and the Wave transient
+mask state; `restore_physical_state` validates the stream before returning a
+private replacement World. The native codec preserves full botanical state and
+rebuilds derived wake summaries. Material primitives and behavior-changing
+material audition retain their earlier refusal precedence: format **0** still
+means unsupported. This is a source-scoped 010B/010C candidate, not general
+application replay or an automatic qualification of other platforms.
+
+CYSD1 demo level copying/export and reconstruction remain refused for Wave:
+that format cannot represent retained flux. Copying refuses before clearing a
+transient mask or changing native state. Legacy non-Wave save formats retain
+their existing bytes. Pressure voyage host-mask custody is a separate paired
+adjunct described by the [save contract](../reference/level-saves-and-replay.md#bounded-native-boat-checkpoints).
 
 **Mass access:** `World::liquid_mass` and the additive
 `cybersand_world_liquid_mass_v2` return uint16 without truncation. The existing
@@ -476,6 +486,34 @@ uint8 C accessor keeps its ABI and saturates at 255. Exact quantities use the
 wide accessor or native quantity ledger. Wave-only `set_cell_state` accepts the
 full uint16 mass carrier, which permits exact overfilled-cell edits and drains;
 ordinary FreeMass setters keep their prior bounds.
+
+## Shared boat consumer interfaces (010B/010C candidate)
+
+The cumulative native substrate exposes the following value interfaces in
+[`World`](../../native/include/cybersand/world.hpp). Calls belong to the exclusive
+native owner between completed ticks; native pool workers do not call Godot or
+Rapier. The existing generation, interval and completed-image authorities remain
+responsible for when consumers may publish or apply these values.
+
+| Interface | Admission and custody |
+|---|---|
+| `withdraw_water_quantity(x, y, budget)` | Returns exactly the integer quantity removed. A reservoir may accept only that returned amount. Foreign, masked, nonresident and out-of-region cells are refused. Pressure withdrawal includes admitted overfill. |
+| `deposit_water_quantity(x, y, budget, pressure_flow)` | Returns exactly the quantity accepted into visible capacity. A reservoir retains the remainder. Pressure inlet flow outside the admitted ordinary ±1024 or retained bulk ±6144 domain refuses before any mutation. Other solvers retain their existing external-write law. |
+| `impart_wave_flow(faces, delta_flux)` | Applies a bounded input to existing retained flux, without creating or moving Water directly. At most 4096 faces, delta magnitude 64×4096 and external flux bound 128×4096 are admitted. The unchanged next Wave round owns actual transfer. |
+| `WaveFlowImpulseResult` | Reports outcome, requested/changed and dry/blocked/nonresident/paused/saturated face counts, plus signed applied flux. A stopped input is a true no-op. |
+| `transient_water_contact_impulse_x/y(body_id)` | Reads the Water-only partition of the existing contact observation. These heuristic contact values do not replace the total contact or ballistic impulse interfaces and do not independently establish momentum closure. |
+| `capture_transient_obstacles_checkpoint` / `restore_transient_obstacles_checkpoint` | Supplies the bounded value adjunct for admitted pressure voyages. Restoration is restricted to a private completed C1024 pressure World with no existing mask domain; ordinary moving masks continue through set/clear. |
+
+The following Godot boundaries belong to the joined 010C consumer plus companion
+guards through `c8f5625833b0df2ec3aab7c8024552ab55313642`; the standalone 010B
+core donor's older GDExtension does not expose these boat adapter operations.
+Water-driver commands follow the consumer worker's exclusive,
+completed native boundary. Direct calls and availability readback refuse an
+active shared mechanical lease, coherent registry or M5 owner. None of these
+interfaces transfers Rapier ownership or enables unfinished M5 operations.
+The paired save and reservoir boundaries are defined by the
+[save contract](../reference/level-saves-and-replay.md#bounded-native-boat-checkpoints),
+with [source-bound corrective evidence](../audits/cumulative-development-baseline-010b/shared-boat-schema-consistency.json).
 
 ## Admission and refusal
 
@@ -558,8 +596,9 @@ Workbench can keep reading spray and stepping the World after this reaction.
   not initiate erosion, corrosion or dissolution of passive hard materials;
   the BareIron regression records this intentional limit. It must not be
   advertised as complete material-interaction parity.
-- **Exact running-state persistence and coherent emission are unavailable.**
-  Reconstructing an authored evaluation scenario does not restore its flux.
+- **General application replay and coherent emission remain unavailable.**
+  The admitted native CYPS6 checkpoint retains running Wave state; ordinary
+  authored reconstruction still starts fresh flux and is a different operation.
 - Real Rapier/Needle, source-built Godot, Windows package and sanitizer
   qualification are separate evidence levels in the completion record. Native
   mask tests alone do not establish a live Rapier result. Automated Godot
@@ -695,7 +734,7 @@ The shipping player profile sets `floor_gain` to 1024. In `World::wave_flux_task
 
 The adjusted head contribution is limited to one cell of Water. Retained flux, the two-face donor bound, uint16 receiver room and the existing apply pass still account for every moved unit. The solver reads existing settled metadata and allocates no new state. Zero disables this law and omits it from both state hashes. The [ramp evaluation](../audits/2026-11-19-wave-water-ramp-003.md) compares a single active floor row, three active rows and raising gain throughout the pool.
 
-Normal desktop sandbox, new Shared Workbench and ordinary curated Web demo constructors request the gameplay Water bundle. The Play Session course and authored policy comparisons use their explicit experiment constructors. Plain native construction retains the historical baseline law. V2 Workbench starts save material assignments and the authored canvas. The Web CYSD1 format supports FreeMass new demos and legacy slots. Full physical persistence for a running Wave World remains unavailable.
+Normal desktop sandbox, new Shared Workbench and ordinary curated Web demo constructors request the gameplay Water bundle. The Play Session course and authored policy comparisons use their explicit experiment constructors. Plain native construction retains the historical baseline law. V2 Workbench starts save material assignments and the authored canvas. The Web CYSD1 format supports FreeMass new demos and legacy slots. The cumulative native CYPS6 candidate adds a separate admitted Wave continuation route; authored starts and CYSD1 do not become physical checkpoints.
 
 ## Full-face Waterwall release
 
