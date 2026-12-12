@@ -3535,9 +3535,23 @@ void test_wet_sand_spreads_sideways_and_dries() {
 void test_absorption_profiles_are_general() {
     // The absorption table is not Sand/Water-specific: Sand under Brine soaks
     // into its own slot, and the visual byte carries the slot for the tint.
-    static_assert(cybersand::absorption_profile(Material::Sand, Material::Water) != nullptr);
-    static_assert(cybersand::absorption_profile(Material::Sand, Material::Brine) != nullptr);
-    static_assert(cybersand::absorption_profile(Material::Sand, Material::Oil) == nullptr);
+    // Sanitized GCC cannot constant-evaluate non-null comparisons against
+    // addresses in the instrumented global table. Preserve compile-time pair
+    // membership and independently execute the original lookup predicates.
+    constexpr auto has_pair = [](Material powder, Material liquid) {
+        for (const auto& row : cybersand::kAbsorptionProfiles)
+            if (row.powder == powder && row.liquid == liquid) return true;
+        return false;
+    };
+    static_assert(has_pair(Material::Sand, Material::Water));
+    static_assert(has_pair(Material::Sand, Material::Brine));
+    static_assert(!has_pair(Material::Sand, Material::Oil));
+    require(cybersand::absorption_profile(Material::Sand, Material::Water) != nullptr,
+            "Sand/Water absorption lookup missing");
+    require(cybersand::absorption_profile(Material::Sand, Material::Brine) != nullptr,
+            "Sand/Brine absorption lookup missing");
+    require(cybersand::absorption_profile(Material::Sand, Material::Oil) == nullptr,
+            "Unsupported Sand/Oil absorption lookup admitted");
     static_assert(cybersand::absorption_visual(cybersand::absorption_state(1U, 255U)) == ((1U << 6U) | 63U));
     static_assert(cybersand::absorption_visual(0U) == 0U);
     World world;

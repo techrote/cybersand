@@ -124,10 +124,15 @@ func exercise(index: int) -> bool:
 		var candidate = desktop._pending_physical_candidate
 		pending_graph = {"session":candidate.session, "bodies":candidate.session.bodies().duplicate(),
 			"bridge":candidate.session.bridge, "candidate":candidate, "viewport":candidate.viewport}
-		for _frame: int in range(4): await process_frame
 		expect(desktop.microscenario_mode == "Inspect" and accepted_mode == "Play"
 			and desktop.tower_context.microscenario.mode == accepted_mode,
 			str(rig) + ": unaccepted pending mode differs from completed worker context")
+		# The failed worker may reject the candidate on the next Main poll.
+		# Observe pending intent at admission; after polling, accepted context
+		# must still be unchanged even when rejection already restored the UI.
+		for _frame: int in range(4): await process_frame
+		expect(desktop.tower_context.microscenario.mode == accepted_mode,
+			str(rig) + ": failed-owner candidate never changes completed worker mode")
 	var panel = desktop.playable_session_panel
 	panel.show_selection()
 	panel.actor_choice.select((index + 1) % Course.MECHANICAL_PRESETS.size())

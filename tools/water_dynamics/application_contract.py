@@ -13,7 +13,9 @@ import struct
 SCENES = ("lip-006", "gorge-006", "reservoir-006", "spillway-006", "floodplain-006",
           "coast-006", "river-006", "cavern-006", "oil-006", "mountain-006", "canal-006")
 GRAPHICAL_SECONDS = 2400
-PROFILE_COUNT = 11
+# Original indices 0–10 are unchanged; the accepted raw-Wave reference is
+# appended at index 11. Qualify the complete current population.
+PROFILE_COUNT = 12
 RESULT_MARKER = "WATER_DYNAMICS_GRAPHICAL_RESULT "
 ROW_MARKER = "WATER_DYNAMICS_GRAPHICAL_ROW "
 

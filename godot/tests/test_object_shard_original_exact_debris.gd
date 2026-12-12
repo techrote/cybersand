@@ -108,7 +108,7 @@ func native_state(value: Dictionary,spec: Dictionary) -> Dictionary:
 		"native_parallel_phases":value.world.get_scheduler_parallel_phases_last_tick()}
 
 func run() -> void:
-	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://m5_original_population_input.json"))
+	var spec: Dictionary = original_input()
 	var result: Dictionary = original_debris_case(spec)
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"original native debris owner lease retired")
 	print("M5_ORIGINAL_DEBRIS_RESULT ",JSON.stringify({"record":result,"checks":checks,"failures":failures},"",true,true))

@@ -162,7 +162,7 @@ func original_compact_case(spec: Dictionary) -> Dictionary:
 
 
 func run() -> void:
-	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://m5_original_population_input.json"))
+	var spec: Dictionary = original_input()
 	var result: Dictionary = original_compact_case(spec)
 	var full: Dictionary = {}
 	if result.has("compact_initial") and spec.blocked_deposition_cell == null:

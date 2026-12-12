@@ -244,8 +244,8 @@ func play_cohort(bridge: Variant, variant: String) -> void:
 			and not desktop.latest_snapshot.simulation_failed and desktop._accepted_reference_candidate==graph
 			and receipt().canonical_bytes==retained.canonical_bytes and desktop.tower_context.liquid_host_observation==identity,
 			"initial default gas capacity refusal retains healthy World, graph, receipt and host identity")
-		expect(desktop.microscenario_error.contains("capacity")
-			and desktop.tower_context.get("liquid_construction_attempt",{}).get("kind","")=="construction_attempt",
+		expect(await wait_for(func() -> bool: return desktop.microscenario_error.contains("capacity") \
+			and desktop.tower_context.get("liquid_construction_attempt",{}).get("kind","")=="construction_attempt"),
 			"initial gas capacity refusal has actual native attempt readback and an explicit reason")
 		observer.stop_worker()
 		expect(not observer._world.has_failed() and observer._world.get_tick_index()==0,
@@ -253,7 +253,7 @@ func play_cohort(bridge: Variant, variant: String) -> void:
 		print("LIQUID_DESKTOP_DEFAULT_CAPACITY_REFUSAL: ",JSON.stringify({"variant":variant,
 			"healthy":not observer._world.has_failed(),"tick":observer._world.get_tick_index(),
 			"retained_receipt_hash":retained.receipt_hash,"actual_receipt_hash":receipt().receipt_hash,
-			"attempt_kind":desktop.tower_context.liquid_construction_attempt.kind,"error":desktop.microscenario_error}))
+			"attempt_kind":desktop.tower_context.get("liquid_construction_attempt",{}).get("kind",""),"error":desktop.microscenario_error}))
 		desktop.queue_free();desktop = null;await process_frame
 		return
 	expect(desktop.liquid_comparison_apply_active(request,false,true,"Inspect",2),"play %s native default request admits"%variant)

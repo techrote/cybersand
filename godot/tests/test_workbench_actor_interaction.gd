@@ -162,7 +162,43 @@ func authored_match(actual: Array, expected: Array) -> bool:
 	return true
 
 
+func initial_owner_capture_controls(label: String) -> void:
+	# A prepared sample carries the canonical rigid basis. The current owner
+	# publishes actual PhysicsServer poses, including rotated float32 bases.
+	# Exercise both an unchanged assembly and a real, synchronous server-pose
+	# perturbation; restore that same RID before the fixture advances a frame.
+	var bridge = host.rapier_bridge
+	var initial: Dictionary = host._accepted_physical_candidate.initial_workbench_sample()
+	var count: int = bridge._members.size()
+	host._capture_workbench_actor_frame(host.latest_snapshot,initial)
+	check(host._workbench_actor_frame.instances.size()==count,label+": every initial member has an owner receipt")
+	var exact := true
+	for index: int in count:
+		var member: Dictionary = bridge._members[index]
+		var raw: Transform2D = PhysicsServer2D.body_get_state(bridge._body_rids[index],PhysicsServer2D.BODY_STATE_TRANSFORM)
+		exact = exact and host._workbench_actor_frame.instances.get(member.instance_id,{}).get("pose") == raw
+	check(exact,label+": published initial poses remain exact PhysicsServer readbacks")
+	var slot: int = bridge.actor_body_index(host.physical_actor_session.slot_for_instance(2))
+	var rid: RID = bridge._body_rids[slot]
+	var member_id: int = bridge._members[slot].instance_id
+	var original: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var changed := original
+	changed.origin += Vector2(0.125,0.0)
+	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM,changed)
+	bridge.refresh_all_states()
+	host._capture_workbench_actor_frame(host.latest_snapshot,initial)
+	check(not host._workbench_actor_frame.instances.has(member_id) \
+		and host._workbench_actor_frame.instances.size()==count-1,label+": actually changed physical pose is refused exactly")
+	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM,original)
+	bridge.refresh_all_states()
+	host._capture_workbench_actor_frame(host.latest_snapshot,initial)
+	check(host._workbench_actor_frame.instances.size()==count and bridge.body_transform(slot)==original \
+		and host.physical_actor_session.tick==0 and bridge.manual_step_count()==0,
+		label+": exact restored owner is visible without a physical step")
+
+
 func paused_placement() -> void:
+	initial_owner_capture_controls("unrotated cast")
 	var interaction = ui.actor_interaction
 	interaction.set_mode("place")
 	var original: Dictionary = host.physical_actor_session.capture_workbench_assembly(2)
@@ -211,6 +247,7 @@ func paused_placement() -> void:
 		and is_equal_approx(float(ui.actor(ui.applied,2).spawn_rotation_degrees),float(proposed.rotation_degrees)),
 		"committed position and orientation become authored data")
 	check(ui.pilot_id()==pilot and host.paused,"placement retains pilot and Pause")
+	initial_owner_capture_controls("rotated cast")
 	placement_receipts.append({"elapsed_usec":Time.get_ticks_usec()-begin,"parts":moved.parts.size(),"joints":moved.joint_count,
 		"position":moved.position,"rotation":moved.rotation,"epoch":host._physical_epoch})
 	var retained: Dictionary = ui.applied.duplicate(true)

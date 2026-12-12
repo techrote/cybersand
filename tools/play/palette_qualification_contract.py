@@ -26,7 +26,7 @@ BOUNDED = b'#define CYBER_BOUNDED_CROSSFADE\n'
 VERSION = '4.7.stable.official.5b4e0cb0f'
 GODOT_HASH = '5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88'
 TOLERANCE = 2 / 255
-ORACLE_VERSION = 'palette-bounded-crossfade-v3'
+ORACLE_VERSION = 'palette-bounded-crossfade-v4-absorption'
 ORACLE_ASSERTIONS = 1274
 # Independently registered canonical 4x256 RGBAH bytes, unchanged by v3.
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
@@ -49,6 +49,11 @@ MAIN_DOMAIN_PRODUCERS = {
     'godot/scripts/palette_shader_selector.gd': '2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb',
 }
 MAIN_DOMAIN_PROGRAMS = {
+    '919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396': {
+        'variant_sha256': '0bff04c9526366ccb766aea540e8d0211837a0c8903a18a07c6f32a08fb09a3a',
+        'helper_sha256': '9acccabf7619e4583cb54b9211af3ba208d6b63953ef9cf97648d2c1cc9b56a6',
+        'selector_sha256': '22a6ef4312de2308ee5527729436a25d2f26e88d30188f55a8e30949d3d2a11b',
+    },
     '02351ec1b2cee3f21272c74f6f1952c0152cac1141ec780a00251c7c68fceecf': {
         'variant_sha256': '19ccc841f9798150e3ce194076126215a8047bb6867cd7005e57840425417489',
         'helper_sha256': 'ba05b037114247eac345783b46bf97c3b22db666825b37352707307d97817813',
@@ -124,7 +129,7 @@ def plan(platform_name: str, group: str) -> list[dict]:
     cases = [{'name': name, 'script': script, 'rendered': rendered, 'kind': kind, 'cache': 'visual-cohort',
               'timeout': math.ceil(policy.case_seconds(Path(script).stem, rendered))}
              for name, script, rendered, kind in VISUAL]
-    arms = ('baseline-full', 'candidate-full') if platform_name == 'linux' else ('candidate-bounded',)
+    arms = ('baseline-full', 'candidate-full', 'absorption-reference') if platform_name == 'linux' else ('candidate-bounded',)
     cases += [{'name': 'atlas-' + arm, 'script': 'play_palette_shader_atlas_probe.gd', 'rendered': True,
                'kind': 'atlas', 'arm': arm, 'cache': 'isolated-atlas',
                'timeout': math.ceil(policy.watchdog_seconds('graphical_case_seconds'))} for arm in arms]
@@ -135,8 +140,10 @@ def cohort_plan(platform_name: str, group: str, shard_index: int) -> list[dict]:
     count = 2 if group == 'visual' else 1
     require(type(shard_index) is int and 0 <= shard_index < count, 'Unregistered shader shard index')
     cases = plan(platform_name, group)
-    # Keep both native parity atlases together in the second Linux shard.
-    return cases[4 * shard_index:4 * (shard_index + 1)] if group == 'visual' else cases
+    # Retain both original atlases and the added independent semantic reference
+    # together. Every original process allowance remains; the Linux second
+    # shard's derived outer budget expands to cover its fifth process.
+    return (cases[:4] if shard_index == 0 else cases[4:]) if group == 'visual' else cases
 
 
 def observer_join_seconds() -> float:
@@ -285,6 +292,8 @@ def verify_main_shader(value: dict, report: dict) -> None:
     registration = MAIN_DOMAIN_PROGRAMS.get(report['shader_hashes']['full_crossfade'])
     require(registration is not None, 'Unregistered Main material-domain source')
     expected_sources = dict(MAIN_DOMAIN_PRODUCERS)
+    if 'selector_sha256' in registration:
+        expected_sources['godot/scripts/palette_shader_selector.gd'] = registration['selector_sha256']
     expected_sources['godot/scripts/palette_material_domain_variant.gd'] = registration['helper_sha256']
     source_inputs = report.get('source_inputs', {})
     require(isinstance(source_inputs, dict) and all(source_inputs.get(path) == digest
@@ -400,6 +409,12 @@ def reference_pixels(condition: int):
     rgb = colours[ids % 7] * (.25 + .5 * response)
     rgb = rgb * (1 - .5 * response) + np.array([0, 1, 0]) * (.5 * response)
     rgb += np.array([.5, 0, .25]) * (.125 * response)
+    # Source-backed absorbed amount/slot contract, independently expressed in
+    # the reader. Preserve the full original population and fixed tolerance.
+    amount = min((condition & 63) * 2 / 63, 1)
+    for material_id, tint in ((2, (.60, .57, .53) if condition >> 6 == 1 else (.46, .47, .54)),
+                              (14, (.55, .42, .34)), (26, (.62, .66, .78))):
+        rgb[ids == material_id] *= 1 + (np.array(tint) - 1) * amount
     return np.concatenate([rgb, np.ones((36, 64, 1))], axis=2)
 
 
@@ -693,8 +708,12 @@ def verify_case(case: dict, row: dict, directory: Path, report: dict) -> dict:
         require(_same(one(log, 'CYBERSAND_SHADER_ATLAS_RESULT '), {'frames': 16, 'failures': 0}),
                 'Original atlas completion footer differs from its complete frame inventory')
         value = atlas.load(captures)
-        expected_hash = (BASELINE_SHADER if case['arm'] == 'baseline-full' else
-                         report['shader_hashes']['angle_bounded_crossfade' if case['arm'] == 'candidate-bounded' else 'full_crossfade'])
+        if case['arm'] == 'absorption-reference':
+            from palette_absorption_reference import ABSORPTION_REFERENCE_SHA256
+            expected_hash = ABSORPTION_REFERENCE_SHA256
+        else:
+            expected_hash = (BASELINE_SHADER if case['arm'] == 'baseline-full' else
+                             report['shader_hashes']['angle_bounded_crossfade' if case['arm'] == 'candidate-bounded' else 'full_crossfade'])
         require(value['source_revision'] == report['source_commit'] and value['shader_sha256'] == expected_hash
                 and value['platform'] == context['platform'] and value['display_server'] == context['display_server']
                 and value['godot'] == context['godot'] and value['video_adapter'] == context['video_adapter'],

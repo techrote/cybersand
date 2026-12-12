@@ -101,6 +101,31 @@ func boat_native_roundtrip() -> void:
 		"paired checkpoint reopens the exact native frontier")
 	check(adopted.flooding.quantity==wet.quantity and adopted.flooding.owners[0].cells==wet.owners[0].cells,
 		"paired checkpoint restores exact nonzero compartment cells")
+	# Older voyages lack per-mechanism counters. Migration must occur only
+	# beside the matching native World, retaining known totals as legacy custody.
+	var migrated: Object = ClassDB.instantiate(&"CyberNativeCellWorld")
+	var legacy_capsule: Dictionary = capsule.duplicate(true)
+	for owner: Dictionary in legacy_capsule.flooding.owners:
+		owner.erase("transfer_ledger")
+		owner.erase("tank_credit")
+	var legacy_options: Dictionary = boat_options()
+	legacy_options.workbench_checkpoint = legacy_capsule
+	var legacy_token: int = boat_prepare(migrated,legacy_options)
+	var migrated_ok: bool = legacy_token>0 and persistence_bridge.commit_liquid_world(migrated,legacy_token)
+	check(migrated_ok,"paired legacy reservoir migration admits its matching actual native state")
+	if migrated_ok:
+		var legacy_observed: Dictionary = boat_native_observe(migrated)
+		var original_owner: Dictionary = wet.owners[0]
+		var legacy_owner: Dictionary = legacy_observed.flooding.owners[0]
+		check(legacy_observed.hash==source_wet.hash and legacy_observed.flooding.quantity==wet.quantity
+			and legacy_owner.cells==original_owner.cells,
+			"paired legacy migration preserves exact native and reservoir authority")
+		check(legacy_owner.transfer_ledger.legacy_ingress==original_owner.cumulative_ingress
+			and legacy_owner.transfer_ledger.legacy_discharge==original_owner.cumulative_discharge,
+			"legacy migration preserves known transfer totals without inventing mechanisms")
+		for mechanism: String in legacy_owner.transfer_ledger:
+			if mechanism in ["version","legacy_ingress","legacy_discharge"]: continue
+			check(legacy_owner.transfer_ledger[mechanism]==0,"legacy migration leaves unknown mechanism empty / "+mechanism)
 	var continuation: Array[Dictionary] = []
 	for serial: int in range(100,104):
 		var advanced: bool = boat_publish(source,serial) and boat_publish(target,serial) \
@@ -113,6 +138,13 @@ func boat_native_roundtrip() -> void:
 		check(a.external_quantity+a.flooding.quantity==initial.external_quantity
 			and b.external_quantity+b.flooding.quantity==initial.external_quantity,
 			"continued World and reservoir quantities conserve their common source")
+		if migrated_ok:
+			var legacy_advanced: bool = boat_publish(migrated,serial) and migrated.simulation_tick()
+			var legacy_observed: Dictionary = boat_native_observe(migrated)
+			check(legacy_advanced and legacy_observed.hash==a.hash
+				and legacy_observed.flooding.quantity==a.flooding.quantity
+				and legacy_observed.flooding.owners[0].cells==a.flooding.owners[0].cells,
+				"paired legacy native and reservoir trajectories continue exactly")
 		continuation.append({"advanced":advanced,"source":a,"restored":b})
 	boat_native_control = {"initial":initial,"dry_before":dry_before,"dry_result":dry_result,
 		"dry_after":dry_after,"source_wet":source_wet,"before":before,"refusal":refused,"after":after,

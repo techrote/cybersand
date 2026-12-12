@@ -16,8 +16,9 @@ class ControlledWorker extends "res://scripts/simulation_worker.gd":
 		return state.duplicate()
 	func has_failed() -> bool:
 		return failed
-	func queue_lab(command: Dictionary) -> void:
+	func queue_lab(command: Dictionary, _require_running: bool = false, _track_live_receipt: bool = true) -> bool:
 		commands.append(command.duplicate(true))
+		return true
 
 class Mechanics extends Node:
 	var calls: int = 0

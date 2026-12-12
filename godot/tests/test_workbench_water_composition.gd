@@ -11,6 +11,7 @@ var failures: Array[String] = []
 var coverage_checks_completed: bool = false
 
 class PilotChoice extends Control:
+	var applied: Dictionary = {"actors":[]}
 	func pilot_id() -> int: return 11
 
 func check(value: bool, message: String) -> void:

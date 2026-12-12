@@ -143,8 +143,15 @@ func original_full_case(spec: Dictionary) -> Dictionary:
 	view.free()
 	return record
 
+func original_input() -> Dictionary:
+	# Dedicated historical campaigns retain their project overlay. Broad suites
+	# supply an isolated immutable input file for each original population member.
+	var path := OS.get_environment("CYBERSAND_M5_ORIGINAL_INPUT")
+	if path.is_empty(): path = "res://m5_original_population_input.json"
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
+
 func run() -> void:
-	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://m5_original_population_input.json"))
+	var spec: Dictionary = original_input()
 	var result: Dictionary = original_full_case(spec)
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"direct original owner lease retired")
 	print("M5_ORIGINAL_POPULATION_RESULT ",JSON.stringify({"record":result,"checks":checks,"failures":failures},"",true,true))

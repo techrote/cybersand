@@ -175,6 +175,14 @@ func clear_native_wood(component: RefCounted, world: Object, id: int) -> Diction
 				continue
 			var edit: Dictionary = component.edit_cell(Vector2i(x,y),0)
 			if not edit.get("accepted",false):
+				# Current native edit protection includes the accepted physical
+				# projection, beyond the UI's rigid-ID brush preflight. Retain
+				# that protective refusal without pretending the cell was erased.
+				if edit.get("outcome","")=="DestinationUnavailable":
+					check(int(world.stored_material_at(x,y))==7 and str(component._shard(id).payload_digest)==payload,
+						"protected physical projection refuses native Wood edit without changing either inventory")
+					protected_cells.append({"position":Vector2i(x,y),"receipt":edit})
+					continue
 				return {"accepted":false,"erased":erased,"receipt":edit,"protected_cells":protected_cells}
 			erased += 1
 	check(str(component._shard(id).payload_digest) == payload,"surrounding native authoring preserves exact owned payload")

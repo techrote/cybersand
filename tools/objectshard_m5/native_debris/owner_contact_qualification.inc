@@ -98,9 +98,49 @@ void owner_contact_incompatible_tie(){
         world.set_transient_obstacle(10,11,101),"two owner tie fixture");
     OwnerContactControl c{&world};c.disposition=OwnerContactDisposition::resolve;
     check(lane.set_owner_contact_resolver(&c,OwnerContactControl::propose,OwnerContactControl::acknowledge),"tie resolver");
-    check(!lane.begin_interval()&&c.last.incompatible_tie&&lane.preparation_pending()&&lane.stats().updates==0&&
+    check(!lane.begin_interval()&&c.last.incompatible_tie&&!c.last.single_owner_raster&&
+        lane.preparation_pending()&&lane.stats().updates==0&&
         lane.stats().revoked==0&&c.commits==0&&world.stored_material(8,8)==Material::SteelPlate,
         "incompatible simultaneous contacts hold custody despite permissive callback");
+}
+void owner_contact_same_owner_raster_corner(){
+    World world;setup(world);world.set(8,8,Material::SteelPlate);os::Coordinator coordinator(world,configuration());
+    Lane lane(world,1006,64,64,1,Contact::finite,PeerSupport::provisional,
+        RestSupport::completed_hard_below,GravityLaw::original_60_ballistic);
+    check(lane.admit({8,8},{256,252})==Admission::accepted&&world.set_transient_obstacle(9,8,100)&&
+        world.set_transient_obstacle(9,9,100),"same-owner raster corner fixture");
+    const auto census=inventory(world);const auto tick=world.completed_tick_index();
+    OwnerContactControl c{&world};c.zero_velocity=true;
+    check(lane.set_owner_contact_resolver(&c,OwnerContactControl::propose,OwnerContactControl::acknowledge),"same-owner corner resolver");
+    check(!lane.begin_interval()&&c.last.incompatible_tie&&c.last.single_owner_raster&&
+        lane.preparation_pending()&&lane.stats().updates==0&&c.commits==0&&inventory(world)==census,
+        "same-owner raster ambiguity still requires an authenticated owner response");
+    c.disposition=OwnerContactDisposition::resolve;
+    check(lane.begin_interval()&&c.commits==1&&lane.stats().updates==1&&lane.stats().revoked==0&&
+        world.completed_tick_index()==tick&&inventory(world)==census,
+        "same-owner physical response commits one unchanged native interval");
+    (void)world.tick();check(lane.finish_interval(),"same-owner corner completes native frontier");
+    check(lane.completed(true).motion.size()==1&&world.completed_tick_index()==tick+1&&
+        lane.stats().contacts==1&&inventory(world)==census,"same-owner response preserves live material custody");
+}
+void owner_contact_static_owner_tie(){
+    for(bool static_first:{false,true}){
+        World world;setup(world);world.set(8,8,Material::SteelPlate);os::Coordinator coordinator(world,configuration());
+        const Pos fixed=static_first?Pos{11,10}:Pos{10,11},moving=static_first?Pos{10,11}:Pos{11,10};
+        world.set(fixed.x,fixed.y,Material::Stone);
+        Lane lane(world,1007,64,64,1,Contact::finite,PeerSupport::provisional,
+            RestSupport::completed_hard_below,GravityLaw::original_60_ballistic);
+        check(lane.admit({8,8},{768,764})==Admission::accepted&&
+            world.set_transient_obstacle(moving.x,moving.y,100),
+            "mixed static-owner corner fixture");
+        const auto census=inventory(world);const auto tick=world.completed_tick_index();
+        OwnerContactControl c{&world};c.disposition=OwnerContactDisposition::resolve;
+        check(lane.set_owner_contact_resolver(&c,OwnerContactControl::propose,OwnerContactControl::acknowledge),"mixed corner resolver");
+        check(!lane.begin_interval()&&c.last.incompatible_tie&&!c.last.single_owner_raster&&
+            lane.preparation_pending()&&lane.stats().updates==0&&lane.stats().revoked==0&&c.commits==0&&
+            world.completed_tick_index()==tick&&inventory(world)==census,
+            "mixed static-owner tie holds exact custody despite permissive owner callback");
+    }
 }
 void owner_contact_moving_support(){
     World world;setup(world);world.set(8,8,Material::Wood);os::Coordinator coordinator(world,configuration());
@@ -126,9 +166,11 @@ void owner_contact_protocol_contract(){
                 "axis-aligned fast contact agrees with independent bounded sweep");
         }
     owner_contact_forward_continuation();owner_contact_commit_acknowledgement();owner_contact_broad_phase_miss();
-    owner_contact_incompatible_tie();owner_contact_moving_support();
+    owner_contact_incompatible_tie();owner_contact_same_owner_raster_corner();
+    owner_contact_static_owner_tie();owner_contact_moving_support();
     std::cout<<"{\"case\":\"definitive004-native-owner-contact-protocol-v1\",\"status\":\"PASS\","
         <<"\"scope\":\"actual_native_world_controlled_owner_receipts_not_Rapier_qualification\","
         <<"\"forward_continuation\":true,\"partial_receipt_retry\":true,\"masked_final_hold\":true,"
-        <<"\"incompatible_owner_hold\":true,\"moving_support_claim_retained\":true}\n";
+        <<"\"incompatible_owner_hold\":true,\"single_owner_raster_resolution\":true,"
+        <<"\"mixed_static_owner_hold\":true,\"moving_support_claim_retained\":true}\n";
 }

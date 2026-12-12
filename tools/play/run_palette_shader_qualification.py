@@ -23,6 +23,7 @@ import zipfile
 
 import palette_qualification_contract as c
 import palette_native_candidate as candidate_runtime
+import palette_absorption_reference as absorption
 
 ROOT = c.ROOT
 SCOPES = ('.gitattributes', 'build_windows_msvc.bat', 'tools/launch_desktop.ps1',
@@ -42,6 +43,7 @@ REQUIRED_APPARATUS = {
     'godot/tests/palette_qualification_context.gd', 'godot/tests/support/ci_execution_policy.gd',
     'godot/tests/support/ci_execution_policy.json',
     'tools/play/palette_native_candidate.py', candidate_runtime.AUTHORITY,
+    'tools/play/palette_absorption_reference.py',
 }
 _METADATA_DEADLINE: float | None = None
 
@@ -221,6 +223,10 @@ def _verify_source(directory: Path, report: dict, expected_source: str, *,
         baseline = c.file(directory, 'source-inputs/baseline-full.gdshader')
         c.require(c.sha(baseline) == c.BASELINE_SHADER
                   and baseline.read_bytes() == git('show', c.BASELINE + ':' + c.PALETTE), 'Native parity baseline bytes differ from preserved accepted source')
+        reference = c.file(directory, 'source-inputs/absorption-reference.gdshader')
+        c.require(c.sha(reference) == absorption.ABSORPTION_REFERENCE_SHA256
+                  and reference.read_bytes() == absorption.reference_source(baseline.read_bytes()),
+                  'Independent admitted absorption reference differs from the preserved historical source and registered transform')
 
 
 def cache_inventory(directory: Path) -> dict:
@@ -403,9 +409,10 @@ def _verify_directory(directory: Path, source: str, *, sealed=True,
                   and warm['cache_after'] == cache_inventory(directory / 'main-cache'),
                   'Retained cold/warm cache bytes differ from their original inventories')
     elif report['platform'] == 'linux' and report['shard_index'] == 1:
-        import compare_pace003_palette_atlas as atlas
-        comparison = atlas.compare(directory / 'atlas-baseline-full/captures', directory / 'atlas-candidate-full/captures')
-        c.require(comparison['passed'] and comparison == report['native_parity'], 'Original native full-path byte parity failed')
+        comparison = absorption.compare(directory / 'atlas-baseline-full/captures',
+                                        directory / 'atlas-absorption-reference/captures',
+                                        directory / 'atlas-candidate-full/captures')
+        c.require(comparison['passed'] and comparison == report['native_parity'], 'Complete native absorption-reference byte parity failed')
     return {'schema': 'palette-shader-readback-v2', 'source_commit': source, 'platform': report['platform'],
             'group': report['group'], 'shard_index': report['shard_index'], 'cases': summaries, 'status': 'passed',
             'scope': 'registered actual shader/backend/managed-cache and Main controls; no physical device or universal performance claim'}
@@ -432,7 +439,7 @@ def verify_suite(directory: Path, source: str, *, native_candidates: Path | None
         left = originals[('linux', 'visual', 0)] / 'bounded-oracle/captures'
         right = originals[('win32', 'visual', 0)] / 'bounded-oracle/captures'
         comparison = c.compare_bounded_backends(left, right)
-    return {'schema': 'palette-shader-suite-v3', 'status': 'passed', 'source_commit': source,
+    return {'schema': 'palette-shader-suite-v4-absorption', 'status': 'passed', 'source_commit': source,
             'cohorts': 6, 'process_cases': sum(len(value['cases']) for value in observed.values()),
             'bounded_cross_backend': comparison, 'tolerance': c.TOLERANCE,
             'scope': 'versioned actual-input and bounded-semantic contract; separate exact native full parity and actual Main cache pairs; retained finished-image diagnostic is explicit'}
@@ -512,7 +519,12 @@ def execute(output: Path, source: str, archive: Path, group: str, shard_index: i
             (sources / 'candidate-full.gdshader').write_bytes(source_code)
             (sources / 'candidate-bounded.gdshader').write_bytes(c.BOUNDED + source_code)
             if sys.platform == 'linux' and group == 'visual':
-                (sources / 'baseline-full.gdshader').write_bytes(git('show', c.BASELINE + ':' + c.PALETTE))
+                original = git('show', c.BASELINE + ':' + c.PALETTE)
+                (sources / 'baseline-full.gdshader').write_bytes(original)
+                reference = absorption.reference_source(original)
+                c.require(hashlib.sha256(reference).hexdigest() == absorption.ABSORPTION_REFERENCE_SHA256,
+                          'Independent absorption source registration changed')
+                (sources / 'absorption-reference.gdshader').write_bytes(reference)
             report['source_archive_sha256'] = export_source(output / 'executed-source.tar', source)
             save(); verify_source(output, report, source, native_candidate=native_candidate, candidate_origin=candidate_origin)
             environment = os.environ | {'CYBERSAND_SOURCE_REVISION': source, 'GODOT_SILENCE_ROOT_WARNING': '1'}
@@ -587,9 +599,9 @@ def execute(output: Path, source: str, archive: Path, group: str, shard_index: i
     try:
         with metadata_budget('internal final readback', c.policy.watchdog_seconds('godot_metadata_seconds')):
             if group == 'visual' and sys.platform == 'linux' and shard_index == 1 and report['completed']:
-                import compare_pace003_palette_atlas as atlas
-                report['native_parity'] = atlas.compare(output / 'atlas-baseline-full/captures', output / 'atlas-candidate-full/captures')
-                c.require(report['native_parity']['passed'], 'Native full shader differs from original byte-exact atlas')
+                report['native_parity'] = absorption.compare(output / 'atlas-baseline-full/captures',
+                    output / 'atlas-absorption-reference/captures', output / 'atlas-candidate-full/captures')
+                c.require(report['native_parity']['passed'], 'Native full shader differs from independent byte-exact absorption reference')
             save()
             result = verify_directory(output, source, sealed=False, native_candidate=native_candidate,
                                       candidate_origin=candidate_origin)
@@ -682,7 +694,7 @@ def prepare_dependencies(output: Path, source: str, archive: Path | None, *, rea
                     '--max-time', str(seconds), '--output', str(archive), url],
                     seconds + c.policy.watchdog_seconds('terminate_grace_seconds'))
         command('pinned-pixel-reader-wheels', [sys.executable, '-m', 'pip', 'install', '--only-binary=:all:', *c.PYTHON_PACKAGES], seconds)
-        for script in ('test_palette_qualification.py', 'test_palette_windows_compiler.py',
+        for script in ('test_palette_qualification.py', 'test_palette_absorption_reference.py', 'test_palette_windows_compiler.py',
                        'test_palette_checkout_custody.py', 'test_palette_native_candidate.py'):
             for optimize in ([], ['-O']):
                 setup('portable-controls-' + script + ('-optimized' if optimize else ''),

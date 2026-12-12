@@ -35,6 +35,7 @@ GODOT_SHA512 = (
     "6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9"
 )
 INPUT_SCOPES = (
+    *runner.m5_original_context.INPUT_SCOPES,
     "godot", "native/include", "native/src", "tools/ci/run_godot_regressions.py",
     "tools/material_catalogue", "materials/catalogue",
     "tools/ci/run_windows_godot_regressions.py", "tools/ci/godot_timeout_diagnostics.py",
@@ -45,6 +46,7 @@ INPUT_SCOPES = (
     "tools/ci/windows_process_reader.py",
     "tools/ci/mainline_feature_context.py", "tools/mainline_feature", "tools/ci/strata_generated_imports.py",
     "tools/ci/water_dynamics_context.py", "tools/water_dynamics", "tools/ci/creative_gallery_context.py",
+    "tools/ci/pixelboats_historical_context.py",
     "tools/ci/native_candidate_identity.py", "tools/ci/materialize_lfs.py", "tools/ci/lfs_runtime_artifact.py",
     "tools/ci/godot_process_monitor.py", "tools/ci/physical_progress_watchdog.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",

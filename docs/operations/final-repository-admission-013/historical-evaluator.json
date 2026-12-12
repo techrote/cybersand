@@ -1,0 +1,17 @@
+{
+  "artifact_id": 16632147365,
+  "file_hash_mismatches": [],
+  "inner_bytes": 140537788,
+  "inner_sha256": "22ea713ed8000842b47f047a4e7fd4437b37c0f5c9413138371ab03e92840f04",
+  "manifest_file_count": 5146,
+  "manifest_sha256": "14e854242d9ad887b3b2fc90af45e9c49897dbfca6db274d0669a6ca442b98b2",
+  "outer_bytes": 140549814,
+  "outer_sha256": "8c138a9fe9dbf41625c1c5fda9833a62c702c5828646150ec8b9d6a05012466b",
+  "package_source": "d3ee83d67dea963e7e7baa3c3a804019feb2e05c",
+  "package_tree": "87e18de78f0c38f0132af54b4c2656ae608907fe",
+  "publication_role": "principal published candidate",
+  "run_id": 49007381752,
+  "schema": "cybersand.repository-admission-013.historical-evaluator.v1",
+  "scope": "Independently verified historical Q9 package; not relabelled as a successor runtime.",
+  "zip_crc_failure": null
+}

@@ -19,6 +19,10 @@ struct OwnerContactRequest {
     std::int8_t velocity_residual{};
     std::int16_t position_residual{};
     bool incompatible_tie{};
+    // Every earliest raster candidate belongs to this same nonzero owner.
+    // This permits its authenticated physical narrowphase, never an impulse
+    // inferred from the raster corner or a mixed static/owner boundary.
+    bool single_owner_raster{};
 };
 struct OwnerContactDecision {
     OwnerContactDisposition disposition{OwnerContactDisposition::hold};
@@ -48,6 +52,7 @@ struct MaskSweepContact {
     int normal_x{},normal_y{};
     Pos blocker{};
     std::uint16_t mask_id{};
+    bool single_owner_raster{};
 };
 // Exact slab comparisons for a moving unit square and one occupied unit cell.
 // Bounds are the lane's existing <=4096-cell coordinates and <=8-cell motion,
@@ -117,6 +122,7 @@ ObservedFiniteHit observed_finite_prefix(Pos from,Pos to,Blocked&& blocked,Mask&
                 if(blocked(next,end)){
                     auto contact=unit_square_contact(begin,end,next);
                     contact.mask_id=mask(next);
+                    contact.single_owner_raster=contact.mask_id!=0;
                     return {{last,true},contact,begin,end};
                 }
                 axis_clear=mask(next)==0&&invariant(next);
@@ -128,14 +134,18 @@ ObservedFiniteHit observed_finite_prefix(Pos from,Pos to,Blocked&& blocked,Mask&
                 if(!unit_square_intersects(begin,end,{x,y})||!blocked({x,y},end))continue;
                 auto contact=unit_square_contact(begin,end,{x,y});
                 contact.mask_id=mask({x,y});
+                contact.single_owner_raster=contact.mask_id!=0;
                 if(!found||contact.entry<first.entry){first=contact;found=true;}
                 else if(contact.entry==first.entry){
+                    const bool single_owner=first.single_owner_raster&&contact.single_owner_raster&&
+                        first.mask_id==contact.mask_id;
                     const bool incompatible=first.incompatible_tie||contact.incompatible_tie||
                         first.mask_id!=contact.mask_id||first.normal_x!=contact.normal_x||first.normal_y!=contact.normal_y;
                     // A tied moving/static boundary must reach the owner's HOLD
                     // path even if static terrain appears first in lattice order.
                     if(!first.mask_id&&contact.mask_id)first=contact;
                     first.incompatible_tie=incompatible;
+                    first.single_owner_raster=single_owner;
                 }
             }
         if(found)return {{last,true},first,begin,end};

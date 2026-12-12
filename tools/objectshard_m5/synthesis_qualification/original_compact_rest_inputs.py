@@ -13,11 +13,12 @@ from common_subset import canonical
 from original_native_inputs import inputs as native_inputs
 from original_motion_inputs import row_run_rectangles
 
-CONTRACT_SCHEMA="cybersand.m5.original-compact-rest-admission-contract.v2"
+HISTORICAL_CONTRACT_SCHEMA="cybersand.m5.original-compact-rest-admission-contract.v2"
+CONTRACT_SCHEMA="cybersand.m5.original-compact-rest-admission-contract.v3"
 ADDITIONAL_CASE="M5-v1-0336-32-irregular-43-rest"
 
 
-def admission_contract(cases):
+def historical_admission_contract(cases):
     """Version only the new cover's preflight result; keep all old input bytes."""
     selected=next(e for e in cases if e["input"]["case_id"]==ADDITIONAL_CASE)
     spec=selected["input"];fixture=json.loads(spec["original_fixture_json"])
@@ -31,13 +32,29 @@ def admission_contract(cases):
         sorted(covered)!=sorted(original) or len(set(covered))!=32):
         raise ValueError("Single declared rest-cover extension changed")
     paired=[e["input"]["case_id"] for e in cases if e["input"]["compact_expected_admitted"]]
-    return {"schema":CONTRACT_SCHEMA,"native_cover_source":"6b1da6b4509fdf771a71c4c4fa49af4393daa315",
+    return {"schema":HISTORICAL_CONTRACT_SCHEMA,"native_cover_source":"6b1da6b4509fdf771a71c4c4fa49af4393daa315",
         "scope":"One additional prepare/cancel preflight; no additional paired trajectory or exact original match",
         "fixed_paired_case_ids":paired,"legacy_preparations":15,"legacy_refusals":50,
         "candidate_preparations":16,"candidate_refusals":49,
         "additional_prepare_cancel_cases":[{"case_id":ADDITIONAL_CASE,"input_sha256":selected["input_sha256"],
             "original_fixture_sha256":spec["original_fixture_sha256"],"historical_expected_admitted":False,
             "candidate_expected_admitted":True,"original_row_run_rectangles":old,"alternate_rectangles":alternate}]}
+
+
+def admission_contract(cases):
+    """Canonical contact geometry retained since beb6a3639; no widened slot."""
+    historical=historical_admission_contract(cases)
+    alternate=dict(historical["additional_prepare_cancel_cases"][0])
+    alternate.update(candidate_expected_admitted=False,expected_reason="Capacity")
+    return {"schema":CONTRACT_SCHEMA,
+        "native_cover_source":"beb6a3639f52d62a3e0818c5b0500c659410a763",
+        "scope":"All65 original preflights and fixed15 pairs; alternate geometry is diagnostic only",
+        "geometry_policy":"canonical_row_runs_only",
+        "fixed_paired_case_ids":historical["fixed_paired_case_ids"],
+        "legacy_preparations":15,"legacy_refusals":50,
+        "candidate_preparations":15,"candidate_refusals":50,
+        "additional_prepare_cancel_cases":[],"unsupported_alternate_cases":[alternate],
+        "superseded_contract":historical}
 
 
 def inputs():

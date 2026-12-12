@@ -92,12 +92,36 @@ func mass_and_identity() -> void:
 	start = failures
 	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 	before = world.get_physical_state_hash()
-	expect(bridge.export_physical_state(world).is_empty() and "wave" in str(bridge.get_last_error()).to_lower(), "physical save explicitly refuses retained flux omission")
-	expect(world.get_physical_state_format_version() == 0 and world.get_physical_state_hash() == before, "save refusal is nondestructive and format is unsupported")
+	# CYPS6 now carries the retained Wave flux. Keep the registered section and
+	# its unsupported-case refusals, and require an actual nonempty continuation.
+	var checkpoint: PackedByteArray = bridge.export_physical_state(world)
+	expect(not checkpoint.is_empty() and world.get_physical_state_format_version() == 6
+		and world.get_physical_state_hash() == before, "CYPS6 capture retains the running Wave authority")
+	var resumed: Variant = native_world({"extent":Vector2i(256, 256), "workers":1, "wave_flow":true, "wave_substeps":1})
+	if resumed != null and expect(bridge.import_physical_state(resumed, checkpoint), "CYPS6 restores through the actual native bridge"):
+		expect(resumed.get_wave_flow_status().substeps == 3 and resumed.get_worker_threads() == 1
+			and resumed.get_physical_state_hash() == before and bridge.export_physical_state(resumed) == checkpoint,
+			"checkpoint retains saved law and exact bytes under a different worker count")
+		for tick: int in range(16):
+			if not expect(world.simulation_tick() and resumed.simulation_tick(), "both Wave continuations execute"): break
+			expect(world.get_physical_state_hash() == resumed.get_physical_state_hash()
+				and int(world.get_wave_flow_status().water_quantity) == quantity
+				and int(resumed.get_wave_flow_status().water_quantity) == quantity,
+				"resumed retained-flux trajectory and exact Water quantity agree")
+		expect(bridge.export_physical_state(world) == bridge.export_physical_state(resumed), "resumed physical bytes remain exact")
+	before = world.get_physical_state_hash()
+	var corrupt: PackedByteArray = checkpoint.duplicate()
+	if not corrupt.is_empty():
+		corrupt[corrupt.size() / 2] ^= 1
+		expect(not bridge.import_physical_state(world, corrupt) and world.get_physical_state_hash() == before,
+			"corrupt CYPS6 refuses without replacing the running owner")
 	expect(bridge.export_level(world).is_empty() and "wave" in str(bridge.get_last_error()).to_lower()
 		and world.get_physical_state_hash() == before, "legacy state export refuses before narrowing overfill or altering authority")
 	var legacy: Variant = native_world({"extent":Vector2i(128, 128)})
 	if legacy != null:
+		var legacy_before: String = legacy.get_physical_state_hash()
+		expect(not bridge.import_physical_state(legacy, checkpoint) and legacy.get_physical_state_hash() == legacy_before,
+			"Wave checkpoint refuses a legacy execution owner without mutation")
 		var saved: PackedByteArray = bridge.export_physical_state(legacy)
 		expect(not saved.is_empty(), "legacy physical save remains available")
 		expect(not bridge.import_physical_state(world, saved) and world.get_physical_state_hash() == before, "loading a legacy state into a Wave owner refuses instead of dropping flux")
