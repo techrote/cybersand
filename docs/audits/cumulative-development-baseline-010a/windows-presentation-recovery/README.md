@@ -39,3 +39,20 @@ explicitly scoped to that real first requested-world draw.
 Original failures are retained. Headless source/custody controls and the next
 actual Windows graphical executions must establish the corrected result;
 this source review alone makes no cold-start improvement or graphical pass claim.
+
+## Actual bounded source control
+
+Committed correction `2524ab8db92e4bc933f3e9940c38880645a44083`, tree
+`77d928a170754986694fc74ccc37c892ca670512`, ran with the authenticated corrected
+83608 Linux native module and retained Rapier backend. The unchanged original
+material-domain fixture passed **686 checks**, including actual native domain
+classification and all original ownership/mutation/refusal controls. The unchanged
+shader compile-bound fixture passed **34 assertions**. Both processes completed
+naturally with exit 0. The changed observing paint fixture separately passed
+Godot's parse-only check; that is not an application execution claim.
+
+`local-runtime-identity.json`, `commands.json`, the raw logs and
+`observer-review.json` bind those observations and the unchanged test functions.
+The existing graphical default and mask-batch-2 fixtures must still run on the
+actual delivery platforms. They cover both enabled measured masks 31 and 7;
+other unselected graphical mask batches remain outside this bounded rerun.

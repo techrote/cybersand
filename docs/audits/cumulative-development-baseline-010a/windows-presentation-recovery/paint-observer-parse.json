@@ -1,0 +1,18 @@
+{
+  "scope": "Original paint fixture parse only; no graphical execution claimed.",
+  "command": [
+    "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--check-only",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/fff78be83af3/a-evidence/palette-2524-stage/godot",
+    "--script",
+    "res://tests/test_paint_editor_workbench.gd"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_seconds": 4.443494187999022,
+  "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+}
