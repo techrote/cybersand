@@ -427,8 +427,14 @@ bool CyberNativeCellWorld::restore_pixelboat_flooding_value(Workbench& target,co
 }
 Dictionary CyberNativeCellWorld::restore_pixelboat_flooding_state(const Dictionary& saved) {
     Dictionary out;bool accepted=false;
-    if (world_ && !world_->has_failed() && workbench_)
+    // An isolated value cannot authorize foreign material inventory. Nonzero
+    // reservoirs restore only through the paired private World transaction.
+    // The public path retains exact dry initialization, with no ledger rewrite.
+    if (world_ && !world_->has_failed() && workbench_ && !mechanical_.bound &&
+        !shard_lab_.is_valid() && !object_shard_m5_ &&
+        world_->tick_index()==world_->completed_tick_index() &&
+        pixelboat_integer(saved,"quantity")==0 && saved==get_pixelboat_flooding_state())
         accepted=restore_pixelboat_flooding_value(*workbench_,saved,world_->config().water_experiment_policy.maximum());
-    out["accepted"]=accepted;out["refusal"]=accepted?"":"Fresh matched compartment owners and paired native checkpoint required.";
+    out["accepted"]=accepted;out["refusal"]=accepted?"":"Direct flooding restore requires an exact dry state; nonzero inventory requires its paired native checkpoint and exclusive owner.";
     out["generation"]=static_cast<std::int64_t>(liquid_policy_session_generation_);return out;
 }

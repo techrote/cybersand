@@ -24,13 +24,13 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
     try {
         // Match the shared native-only capture boundary. A boat capsule has
         // no coherent registry or M5 custody, even after that owner retires.
-        if (shard_lab_.is_valid() || object_shard_m5_)
-            throw std::invalid_argument("Pixelboats voyage cannot capture coherent structure custody; retire Structures and replace the native World before saving");
+        if (mechanical_.bound || shard_lab_.is_valid() || object_shard_m5_)
+            throw std::invalid_argument("Pixelboats voyage cannot capture an active mechanical lease or coherent structure custody; release the lease and replace a structural native World before saving");
         if (!world_ || has_failed() || !workbench_)
             throw std::invalid_argument("Pixelboats checkpoint requires a healthy native Workbench");
         const bool pressure=!world_->wave_flow_enabled() && workbench_->pressure_voyages &&
             world_->pressure_flow_enabled() && world_->config().pressure_gas_compartment_capacity==1024 &&
-            (world_->physical_state_format_version()==4U || world_->physical_state_format_version()==8U);
+            world_->physical_state_format_version()==4U;
         if (!world_->wave_flow_enabled() && !pressure)
             throw std::invalid_argument("Pixelboats checkpoint requires Wave or explicitly admitted versioned pressure voyages");
         if (world_->tick_index()!=world_->completed_tick_index())
@@ -92,7 +92,10 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
 }
 void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pending,const Dictionary& saved) {
     const bool pressure=saved.get("schema",Variant())==Variant(2);
-    const auto format=pressure && pending.world->config().pressure_bulk_transport ? 8 : pressure ? 4 : 6;
+    // Cumulative hash and format identities are independent. In particular,
+    // retained B2 uses CYPS4 while material primitives reserve hash version8.
+    const auto format=static_cast<std::int64_t>(pending.world->physical_state_format_version());
+    const auto hash_version=static_cast<std::int64_t>(pending.world->physical_state_hash_version());
     if ((!pressure && saved.get("schema",Variant())!=Variant(1)) || saved.get("extent",Variant())!=Variant(pending.extent) ||
         saved.get("bytes",Variant()).get_type()!=Variant::PACKED_BYTE_ARRAY ||
         saved.get("sha256",Variant()).get_type()!=Variant::STRING ||
@@ -102,7 +105,7 @@ void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pendi
         saved.get("flooding",Variant()).get_type()!=Variant::DICTIONARY ||
         saved.get("driver_last_tick",Variant()).get_type()!=Variant::INT ||
         saved.get("physical_format_version",Variant())!=Variant(format) ||
-        saved.get("physical_hash_version",Variant())!=Variant(format) || !pending.workbench)
+        saved.get("physical_hash_version",Variant())!=Variant(hash_version) || !pending.workbench)
         throw std::invalid_argument("Incomplete or incompatible Pixelboats checkpoint capsule");
     if (pressure && (!pending.workbench->pressure_voyages || !pending.world->pressure_flow_enabled() ||
         pending.world->wave_flow_enabled() || saved.get("pressure_gas_capacity",Variant())!=Variant(1024) ||
