@@ -244,6 +244,8 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                           "Supplemental case must name a committed Godot test within res://tests")
                 env = case_env(label)
                 env["CYBERSAND_COUPLED_VEHICLES_OUTPUT"] = str(output / label / "observations")
+                if script == "test_workbench_engine_lab.gd":
+                    env["CYBERSAND_ENGINE_LAB_SCREENSHOT"] = str(output / label / "engine-lab.png")
                 flags = ("--script", "res://tests/" + script)
                 if script in ORIGINAL_M5_REDUCERS:
                     flags += ("--", "--rapier-production-owned")
