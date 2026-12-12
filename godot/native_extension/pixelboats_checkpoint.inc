@@ -92,6 +92,8 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
 }
 void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pending,const Dictionary& saved) {
     const bool pressure=saved.get("schema",Variant())==Variant(2);
+    if (!pressure && !pending.world->wave_flow_enabled())
+        throw std::invalid_argument("Wave checkpoint schema requires the Wave native law");
     // Cumulative hash and format identities are independent. In particular,
     // retained B2 uses CYPS4 while material primitives reserve hash version8.
     const auto format=static_cast<std::int64_t>(pending.world->physical_state_format_version());
