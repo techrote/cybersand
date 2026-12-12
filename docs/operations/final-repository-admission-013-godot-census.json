@@ -1,0 +1,3859 @@
+{
+  "schema": "cybersand.final-repository-admission-013.godot-census.v1",
+  "workflow_run": 49026069822,
+  "pull_request": 976,
+  "published_head": "144405449fbf9c6d500a44c4413e7097238f512d",
+  "executed_merge_ref": "6453dcdd56a8f43171d5f1e9cffe6071cf594411",
+  "equal_source_tree": "f686b2f17869c970b5982651e07abfb6440c814f",
+  "jobs_pages": [
+    100,
+    19
+  ],
+  "artifacts_pages": [
+    100,
+    22
+  ],
+  "job_count": 119,
+  "linux_shards": 56,
+  "windows_shards": 54,
+  "failed_shards": 62,
+  "failed_case_reports": 61,
+  "failed_case_records": 83,
+  "pre_case_failures": 1,
+  "historical_status": "failed; never retroactively relabeled",
+  "qualification_note": "Local correction witnesses are provisional. Parent owns final-source hosted qualification and final admission register.",
+  "causes": {
+    "wave-save-format": {
+      "owner": "native_wave",
+      "cases": [
+        "test_wave_flow"
+      ],
+      "correction": "CYPS6 save now supported; preserve unsupported refusals and exact continuation witnesses.",
+      "historical_failed_records": 2
+    },
+    "b2-diagnostic-identities": {
+      "owner": "native_wave",
+      "cases": [
+        "test_pixelboats_breach_aperture",
+        "test_pixelboats_breach_head",
+        "test_pixelboats_pressure_bulk_flooding"
+      ],
+      "correction": "Native diagnostic setup uses actual format/hash2; B2 bulk/aperture semantics remain independently asserted.",
+      "historical_failed_records": 6
+    },
+    "pressure-cumulative-identities": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_pixelboats_pressure_checkpoint",
+        "test_pixelboats_pressure_voyage"
+      ],
+      "correction": "Route original identities through existing cumulative adapters, preserving inherited mechanical populations and adverse wrong-version checks (b5f40f2c3).",
+      "historical_failed_records": 4
+    },
+    "marine-legacy-direct-restore": {
+      "owner": "native_wave",
+      "cases": [
+        "test_pixelboats_marine_flooding"
+      ],
+      "correction": "Direct restore requires exact dry state; actual paired wet legacy migration remains a separate positive witness.",
+      "historical_failed_records": 2
+    },
+    "palette-vapour-source-contracts": {
+      "owner": "render_palette",
+      "cases": [
+        "test_palette_crossfade_render",
+        "test_palette_fragment_source_contract",
+        "test_selective_render_union_007",
+        "test_vapour_zero_source_render"
+      ],
+      "correction": "Accepted absorption tint and five exact source registrations; original rendered adverse controls remain.",
+      "historical_failed_records": 6
+    },
+    "water-current-complete-population": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_mainline_feature_water_native_burst",
+        "test_mainline_feature_water_native_single",
+        "test_mainline_feature_water_scalar",
+        "test_water_dynamics_graphical_canal_006",
+        "test_water_dynamics_graphical_cavern_006",
+        "test_water_dynamics_graphical_coast_006",
+        "test_water_dynamics_graphical_floodplain_006",
+        "test_water_dynamics_graphical_gorge_006",
+        "test_water_dynamics_graphical_lip_006",
+        "test_water_dynamics_graphical_mountain_006",
+        "test_water_dynamics_graphical_oil_006",
+        "test_water_dynamics_graphical_reservoir_006",
+        "test_water_dynamics_graphical_river_006",
+        "test_water_dynamics_graphical_spillway_006"
+      ],
+      "correction": "Gallery16 scenes (11 donor +4 legacy +1 owner),12 profiles. All22 original graphical footers already have correct scene/completed12/required12/failures[]; reader expected11 (f8998af37).",
+      "historical_failed_records": 28
+    },
+    "worker-queue-signature": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_workbench_paused_step_adoption"
+      ],
+      "correction": "Controlled worker implements current3-argument bool queue_lab contract; original157 checks pass (f8998af37).",
+      "historical_failed_records": 2
+    },
+    "water-pilot-choice-contract": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_workbench_water_composition"
+      ],
+      "correction": "PilotChoice fixture supplies current applied.actors property; unchanged full-refresh identity and all196 checks pass (2846ef580).",
+      "historical_failed_records": 2
+    },
+    "canonical-initial-physical-owner": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_workbench_actor_interaction",
+        "test_workbench_running_workshop"
+      ],
+      "correction": "Product correction caea60478 compares initial canonical sample against canonicalized actual pose exactly, publishes unchanged raw PhysicsServer pose. Actor100 checks including actual pose perturbation/refusal; unchanged Workshop full24-member phases and18 adverse controls pass.",
+      "historical_failed_records": 3
+    },
+    "q9-render-journal": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_pixelboats_render_pending"
+      ],
+      "correction": "Retired worker compactor fields replaced by actual finite journal/full recovery/ACK predicate; independent original compactor oracle remains.9353 checks pass (b5f40f2c3).",
+      "historical_failed_records": 2
+    },
+    "graphical-vehicle-routing": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_cumulative_vehicle_navigation",
+        "test_pixelboats_large_world_display",
+        "test_pixelboats_large_world_display_compact"
+      ],
+      "correction": "Actual display required on Linux/Windows. Compact suffix retains original graphical180ticks/10views with retired opt-in switch as explicit no-op adverse control; no compaction resurrected (f8998af37,b5f40f2c3).",
+      "historical_failed_records": 6
+    },
+    "detached-fixture-node-lifetime": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_workbench_edit_ordering"
+      ],
+      "correction": "Recursively retire unmounted controller-owned nodes with cycle protection; all144 native order checks retained and no teardown leaks (b5f40f2c3).",
+      "historical_failed_records": 2
+    },
+    "protected-native-edit-refusal": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_workbench_mechanical_biology_return"
+      ],
+      "correction": "Protected native occupancy can exceed UI rigid-mask preflight. Preserve DestinationUnavailable and exact material/digest no-mutation, then all original living/dead-Wood release/cut/combustion populations (b5f40f2c3).",
+      "historical_failed_records": 2
+    },
+    "failed-session-intent-timing": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_play_life007_failed_session_restart"
+      ],
+      "correction": "Observe pending Inspect intent synchronously at admission before worker may reject, then verify completed Play owner unchanged. All5 original failed-world recoveries154 checks pass (b5f40f2c3).",
+      "historical_failed_records": 2
+    },
+    "liquid-attempt-publication": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_liquid_desktop_default_host"
+      ],
+      "correction": "Wait for actual native capacity attempt readback; retain owner/receipt/health checks. All86 assertions pass; invalid missing-kind diagnostic access removed without inventing values (b5f40f2c3).",
+      "historical_failed_records": 1
+    },
+    "windows-gallery-engine-identity": {
+      "owner": "godot_regression",
+      "cases": [
+        "test_creative_procedural_gallery_author"
+      ],
+      "correction": "Original238 Godot checks succeeded; apparatus omitted existing strict Win32 engine-child observer. Activate same observer for Gallery; six independent parent/image/reuse controls pass (b5f40f2c3).",
+      "historical_failed_records": 1
+    },
+    "m5-original-input-context": {
+      "owner": "native_wave",
+      "cases": [
+        "test_object_shard_original_exact_compact",
+        "test_object_shard_original_exact_debris",
+        "test_object_shard_original_exact_full"
+      ],
+      "correction": "Absent required JSON input caused parse failure/null access/timeouts. Restore405 immutable generator cases per lane,1215 total, original scientific negatives and reducers retained (44a0df55d).",
+      "historical_failed_records": 6
+    },
+    "m5-original-rest-contract": {
+      "owner": "principal",
+      "cases": [
+        "test_object_shard_m5_original_compact_rest"
+      ],
+      "correction": "Historical full-rectangle fixture superseded by canonical contact cover. Full65 preflights/15 paired120tick runs and29 independent adverse controls pass;405 matrix provenance retained (569346189).",
+      "historical_failed_records": 2
+    },
+    "m5-reciprocal-protected-edit": {
+      "owner": "principal/native_wave",
+      "cases": [
+        "test_object_shard_m5_native_reciprocal"
+      ],
+      "correction": "Protected final-cell deletion refusal needs exact no-mutation witness; subsequent native continuation fault remains actively investigated. Historical failures retained.",
+      "historical_failed_records": 2
+    },
+    "cp05-historical-input-and-catalogue": {
+      "owner": "principal/render_palette",
+      "cases": [
+        "test_pixelboats_voyage_migration"
+      ],
+      "correction": "Recover authentic10,072,880-byte packet SHAcefb35d8...; bounded decoder hooks b5f40f2c3. Actual original catalogue mismatch refusal now observed; explicit current-catalogue legacy-envelope continuation contract under reconciliation.",
+      "historical_failed_records": 2
+    }
+  },
+  "jobs": [
+    {
+      "id": 150798751232,
+      "name": "windows x86_64",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150798751232",
+      "started_at": "2026-12-12T21:04:26Z",
+      "completed_at": "2026-12-12T21:11:57Z"
+    },
+    {
+      "id": 150798751474,
+      "name": "linux build x86_64",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150798751474",
+      "started_at": "2026-12-12T21:04:26Z",
+      "completed_at": "2026-12-12T21:10:10Z"
+    },
+    {
+      "id": 150798751477,
+      "name": "complete execution budgets",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150798751477",
+      "started_at": "2026-12-12T21:04:26Z",
+      "completed_at": "2026-12-12T21:05:46Z"
+    },
+    {
+      "id": 150798752314,
+      "name": "ready validation scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150798752314",
+      "started_at": "2026-12-12T21:04:23Z",
+      "completed_at": "2026-12-12T21:04:23Z"
+    },
+    {
+      "id": 150798752493,
+      "name": "physical-actor-stress",
+      "status": "completed",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150798752493",
+      "started_at": "2026-12-12T21:04:23Z",
+      "completed_at": "2026-12-12T21:04:23Z"
+    },
+    {
+      "id": 150800657837,
+      "name": "art workbench graphical smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800657837",
+      "started_at": "2026-12-12T21:10:13Z",
+      "completed_at": "2026-12-12T21:12:03Z"
+    },
+    {
+      "id": 150800658758,
+      "name": "linux regression shard 0",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658758",
+      "started_at": "2026-12-12T21:10:13Z",
+      "completed_at": "2026-12-12T21:14:18Z",
+      "artifact": {
+        "id": 16638843464,
+        "name": "linux-godot-shard-0-49026069822-1",
+        "digest": "sha256:44af24b11c378ba61506196e5f78dea3ace0f25216d87324bc374fb12c0e8ede",
+        "size_in_bytes": 3778117,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16638843464"
+      }
+    },
+    {
+      "id": 150800658767,
+      "name": "linux regression shard 3",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658767",
+      "started_at": "2026-12-12T21:10:14Z",
+      "completed_at": "2026-12-12T21:14:55Z",
+      "artifact": {
+        "id": 16639445940,
+        "name": "linux-godot-shard-3-49026069822-1",
+        "digest": "sha256:289d9594f93ef27be9303b544ea66a5f26976daae3ba6d8b7f0fcf62a3cbe122",
+        "size_in_bytes": 3457325,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639445940"
+      },
+      "case_report_sha256": "9b8ec6b1a2e9916114db97aae0e8ba1f4b12c0ffd691882ab00b57a6dcdbb620"
+    },
+    {
+      "id": 150800658769,
+      "name": "linux regression shard 1",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658769",
+      "started_at": "2026-12-12T21:10:13Z",
+      "completed_at": "2026-12-12T21:19:23Z",
+      "artifact": {
+        "id": 16638844316,
+        "name": "linux-godot-shard-1-49026069822-1",
+        "digest": "sha256:1dffc9bba1ee10cd27b6c8878be9de27d297064da8a07c88b1d7517df586de48",
+        "size_in_bytes": 15294718,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16638844316"
+      }
+    },
+    {
+      "id": 150800658784,
+      "name": "linux regression shard 7",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658784",
+      "started_at": "2026-12-12T21:10:14Z",
+      "completed_at": "2026-12-12T21:14:15Z",
+      "artifact": {
+        "id": 16638994187,
+        "name": "linux-godot-shard-7-49026069822-1",
+        "digest": "sha256:cbaaac6e8a1a5baa19feb0b7313b9652793d78f411a1f373e01fc7cb231b1d16",
+        "size_in_bytes": 319520,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16638994187"
+      }
+    },
+    {
+      "id": 150800658804,
+      "name": "linux regression shard 11",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658804",
+      "started_at": "2026-12-12T21:14:57Z",
+      "completed_at": "2026-12-12T21:20:02Z",
+      "artifact": {
+        "id": 16639172422,
+        "name": "linux-godot-shard-11-49026069822-1",
+        "digest": "sha256:9bb75bb90af98c0733cd459a66ecb1d98407c524b53c9e3fdc7d3968417ea530",
+        "size_in_bytes": 1448491,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639172422"
+      }
+    },
+    {
+      "id": 150800658815,
+      "name": "linux regression shard 5",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658815",
+      "started_at": "2026-12-12T21:10:14Z",
+      "completed_at": "2026-12-12T21:14:16Z",
+      "artifact": {
+        "id": 16639356705,
+        "name": "linux-godot-shard-5-49026069822-1",
+        "digest": "sha256:30a8dafebf324d17fc4c0ba3bebaca5a7704123e7c491598ae042b9cdc72689f",
+        "size_in_bytes": 2985831,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639356705"
+      },
+      "case_report_sha256": "e2d290d28b9081e4d5ebbce83cb3c5a35b91c67f837720775cb29269ff3ce222"
+    },
+    {
+      "id": 150800658820,
+      "name": "linux regression shard 4",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658820",
+      "started_at": "2026-12-12T21:10:14Z",
+      "completed_at": "2026-12-12T21:15:47Z",
+      "artifact": {
+        "id": 16639716260,
+        "name": "linux-godot-shard-4-49026069822-1",
+        "digest": "sha256:a0be237eed544d3b5ec7f797a2e37c6106ec652a9119eeb187b7f79151e68179",
+        "size_in_bytes": 4781510,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639716260"
+      },
+      "case_report_sha256": "cce7319cc8af071c58b073872fe4da32286f89641601165e3d10f1db2b7ff167"
+    },
+    {
+      "id": 150800658829,
+      "name": "linux regression shard 8",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658829",
+      "started_at": "2026-12-12T21:14:18Z",
+      "completed_at": "2026-12-12T21:18:11Z",
+      "artifact": {
+        "id": 16638544745,
+        "name": "linux-godot-shard-8-49026069822-1",
+        "digest": "sha256:9a707683da73969478cc55ed4d28ba36d90ec9e2425b84a74b4e55011c1dee5a",
+        "size_in_bytes": 133064,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16638544745"
+      },
+      "case_report_sha256": "3dffcac0eafa47ef9c81197e5959eab66a167bf10b4f05025df81a8c7fb6a796"
+    },
+    {
+      "id": 150800658838,
+      "name": "linux regression shard 17",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658838",
+      "started_at": "2026-12-12T21:18:47Z",
+      "completed_at": "2026-12-12T21:42:40Z",
+      "artifact": {
+        "id": 16640192859,
+        "name": "linux-godot-shard-17-49026069822-1",
+        "digest": "sha256:de968ea25d446ff77d6b702f5069ed827f3502b19af602e78afe2fe5ebee1930",
+        "size_in_bytes": 2977845,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640192859"
+      },
+      "case_report_sha256": "d0ffdf9feaf6dd91d99b186df7552ce0ba256da21e4c5db64336582a6d3d20d7"
+    },
+    {
+      "id": 150800658839,
+      "name": "linux regression shard 10",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658839",
+      "started_at": "2026-12-12T21:14:21Z",
+      "completed_at": "2026-12-12T21:18:44Z",
+      "artifact": {
+        "id": 16639601752,
+        "name": "linux-godot-shard-10-49026069822-1",
+        "digest": "sha256:fd069c47f44e84d352ebc7f6c5f5f00283b77194d0dcc4d5b44c201a96d13f7e",
+        "size_in_bytes": 212194,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639601752"
+      }
+    },
+    {
+      "id": 150800658840,
+      "name": "linux regression shard 12",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658840",
+      "started_at": "2026-12-12T21:15:49Z",
+      "completed_at": "2026-12-12T21:32:38Z",
+      "artifact": {
+        "id": 16639353662,
+        "name": "linux-godot-shard-12-49026069822-1",
+        "digest": "sha256:baa4cb56dfe796c9f8c5afcd64dfa74b575111ebb1b25e4752ce6831f071ee14",
+        "size_in_bytes": 750861,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639353662"
+      },
+      "case_report_sha256": "c96391e881f188a9f17dc30849418834e597acbf74984af509e9dfc22709749c"
+    },
+    {
+      "id": 150800658841,
+      "name": "linux regression shard 16",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658841",
+      "started_at": "2026-12-12T21:18:43Z",
+      "completed_at": "2026-12-12T21:43:09Z",
+      "artifact": {
+        "id": 16640606499,
+        "name": "linux-godot-shard-16-49026069822-1",
+        "digest": "sha256:63c6edc0bf97e3d2e3c07a6368449f13c272d443971cf21a53834ea91faa3f18",
+        "size_in_bytes": 3036708,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640606499"
+      },
+      "case_report_sha256": "d77ce6feb6e31f4204aaebe46e776bfb89124cd1fa2b15d5ed1e74cf8667f2aa"
+    },
+    {
+      "id": 150800658843,
+      "name": "linux regression shard 13",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658843",
+      "started_at": "2026-12-12T21:16:08Z",
+      "completed_at": "2026-12-12T21:22:12Z",
+      "artifact": {
+        "id": 16639432013,
+        "name": "linux-godot-shard-13-49026069822-1",
+        "digest": "sha256:a8353b2d732b5cc55eab8a8d57ac54cd7b500247ba5f3e53bed82f853bb1ce1b",
+        "size_in_bytes": 7062474,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639432013"
+      }
+    },
+    {
+      "id": 150800658845,
+      "name": "linux regression shard 15",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658845",
+      "started_at": "2026-12-12T21:18:14Z",
+      "completed_at": "2026-12-12T21:40:52Z",
+      "artifact": {
+        "id": 16640475962,
+        "name": "linux-godot-shard-15-49026069822-1",
+        "digest": "sha256:6de488878b58be0dc0c4fb460d69350fab273a38b67768dbdc7bc6db5b2edccf",
+        "size_in_bytes": 3843265,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640475962"
+      },
+      "case_report_sha256": "b80afbe9787a28b54e73393342ac6e6c51de2efce0cd48aa6b7f148f7c575b8f"
+    },
+    {
+      "id": 150800658847,
+      "name": "linux regression shard 2",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658847",
+      "started_at": "2026-12-12T21:10:13Z",
+      "completed_at": "2026-12-12T21:17:53Z",
+      "artifact": {
+        "id": 16639029805,
+        "name": "linux-godot-shard-2-49026069822-1",
+        "digest": "sha256:08f1111071d92a6ea5cd0acd46772b15bd5251d636a338ca0091bb327cc0f9ae",
+        "size_in_bytes": 7339768,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639029805"
+      },
+      "case_report_sha256": "a69c115ade409647220dea264b407bbd07289ff8de930af65fd27d00fa2d810d"
+    },
+    {
+      "id": 150800658858,
+      "name": "linux regression shard 9",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658858",
+      "started_at": "2026-12-12T21:14:18Z",
+      "completed_at": "2026-12-12T21:18:40Z",
+      "artifact": {
+        "id": 16639831271,
+        "name": "linux-godot-shard-9-49026069822-1",
+        "digest": "sha256:750d99aedea37a7eb0d8b5b4184dc796d2be7875311e697ee9f520540b66472d",
+        "size_in_bytes": 106131,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639831271"
+      }
+    },
+    {
+      "id": 150800658901,
+      "name": "linux regression shard 6",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658901",
+      "started_at": "2026-12-12T21:10:13Z",
+      "completed_at": "2026-12-12T21:16:05Z",
+      "artifact": {
+        "id": 16639710445,
+        "name": "linux-godot-shard-6-49026069822-1",
+        "digest": "sha256:dafb2c4bb4180aaf4fd524fdd3025ee80cff47ecc7d398b673db778e0f248e31",
+        "size_in_bytes": 531351,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639710445"
+      },
+      "case_report_sha256": "1fd0dc4be0aec6aeb215a52a59e09acaa9638f226098a5aea873f42fb8394a78"
+    },
+    {
+      "id": 150800658995,
+      "name": "linux regression shard 14",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800658995",
+      "started_at": "2026-12-12T21:17:56Z",
+      "completed_at": "2026-12-12T21:22:53Z",
+      "artifact": {
+        "id": 16640006002,
+        "name": "linux-godot-shard-14-49026069822-1",
+        "digest": "sha256:9fab58347cab26a1284ff15f4a8574ec9bafe10e87cdbc212df024266c6abc7a",
+        "size_in_bytes": 3932714,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640006002"
+      }
+    },
+    {
+      "id": 150800660078,
+      "name": "linux regression shard 20",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660078",
+      "started_at": "2026-12-12T21:21:55Z",
+      "completed_at": "2026-12-12T21:25:22Z",
+      "artifact": {
+        "id": 16640011585,
+        "name": "linux-godot-shard-20-49026069822-1",
+        "digest": "sha256:f29ba953cbecfe7309fd6f860dbbcc49d1daabf5c1bfe22c07306a94d9045092",
+        "size_in_bytes": 650324,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640011585"
+      },
+      "case_report_sha256": "0ad85931cc62d0c70943688ae55d8cd6a31141a457cdbf396de64081c7de53d7"
+    },
+    {
+      "id": 150800660111,
+      "name": "linux regression shard 21",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660111",
+      "started_at": "2026-12-12T21:22:15Z",
+      "completed_at": "2026-12-12T21:29:41Z",
+      "artifact": {
+        "id": 16639617636,
+        "name": "linux-godot-shard-21-49026069822-1",
+        "digest": "sha256:cbee79e0dc750337d8c2cc6371430bf54f359c788fd5c54e8d69e17684423334",
+        "size_in_bytes": 8697304,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639617636"
+      },
+      "case_report_sha256": "68c62d208efbd94a9e59eaca8de35b0da8f43052173be404630c04c4897d99e2"
+    },
+    {
+      "id": 150800660121,
+      "name": "linux regression shard 19",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660121",
+      "started_at": "2026-12-12T21:20:05Z",
+      "completed_at": "2026-12-12T21:22:51Z",
+      "artifact": {
+        "id": 16639986172,
+        "name": "linux-godot-shard-19-49026069822-1",
+        "digest": "sha256:de36cc5c213ddadab689d3fdc758060ad6e8d9d7a82083e6b6f950f276069341",
+        "size_in_bytes": 1064196,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639986172"
+      },
+      "case_report_sha256": "fe20a75a4bc370f28c8c25923f1bbc75ac7c92028325f29944293dc4ccef8fe9"
+    },
+    {
+      "id": 150800660190,
+      "name": "linux regression shard 18",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660190",
+      "started_at": "2026-12-12T21:19:25Z",
+      "completed_at": "2026-12-12T21:21:53Z",
+      "artifact": {
+        "id": 16639920763,
+        "name": "linux-godot-shard-18-49026069822-1",
+        "digest": "sha256:acce087be9591937c255358e83eb49bea1a2b5ea193c7e420404428e3c506568",
+        "size_in_bytes": 3318076,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639920763"
+      },
+      "case_report_sha256": "b51f41e6ee95bd02aebe58697a5b7a4371b18217f5e9679c397f72814765f61f"
+    },
+    {
+      "id": 150800660195,
+      "name": "linux regression shard 23",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660195",
+      "started_at": "2026-12-12T21:22:56Z",
+      "completed_at": "2026-12-12T21:26:18Z",
+      "artifact": {
+        "id": 16639532269,
+        "name": "linux-godot-shard-23-49026069822-1",
+        "digest": "sha256:f2d90cced08fab91209d218dc42d06569e4c05b7e0ed8462e94bc7b35605d13f",
+        "size_in_bytes": 7427991,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639532269"
+      },
+      "case_report_sha256": "5a5e52a1d2bbe0fa785b7a8b34e15b6baee79da6e8188236761a07931358f28f"
+    },
+    {
+      "id": 150800660223,
+      "name": "linux regression shard 22",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660223",
+      "started_at": "2026-12-12T21:22:53Z",
+      "completed_at": "2026-12-12T21:39:34Z",
+      "artifact": {
+        "id": 16640212542,
+        "name": "linux-godot-shard-22-49026069822-1",
+        "digest": "sha256:eccb97b11055bf5bf978c5161c16875a26e77161d816995c61d125c9076fbed0",
+        "size_in_bytes": 5721012,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640212542"
+      },
+      "case_report_sha256": "89642b1147425b2795a0b8a1c8a1c4cedbaebae7f5032425fe93f111a10c4578"
+    },
+    {
+      "id": 150800660226,
+      "name": "linux regression shard 24",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660226",
+      "started_at": "2026-12-12T21:25:24Z",
+      "completed_at": "2026-12-12T21:28:56Z",
+      "artifact": {
+        "id": 16640190764,
+        "name": "linux-godot-shard-24-49026069822-1",
+        "digest": "sha256:02becbd284ca7689b6dabfa454559ebe7dcfba4f60f160eea626920cc9d82fb5",
+        "size_in_bytes": 6034524,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640190764"
+      },
+      "case_report_sha256": "3d1c43f85592dfeac6d4fb5e7669a98e5d4d695a73796116ff117960c3206c45"
+    },
+    {
+      "id": 150800660401,
+      "name": "linux regression shard 26",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660401",
+      "started_at": "2026-12-12T21:28:59Z",
+      "completed_at": "2026-12-12T21:32:05Z",
+      "artifact": {
+        "id": 16640082520,
+        "name": "linux-godot-shard-26-49026069822-1",
+        "digest": "sha256:f7a164ffd40232caea347c8b17a81cd2ec17eea59523c4110878de2ace25e132",
+        "size_in_bytes": 6468886,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640082520"
+      },
+      "case_report_sha256": "83c054707bcc37a3ada3add5e948efba91b6abf935e6626e451ddeeed411d0b5"
+    },
+    {
+      "id": 150800660404,
+      "name": "linux regression shard 25",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660404",
+      "started_at": "2026-12-12T21:26:20Z",
+      "completed_at": "2026-12-12T21:30:19Z",
+      "artifact": {
+        "id": 16640166090,
+        "name": "linux-godot-shard-25-49026069822-1",
+        "digest": "sha256:17ae2bef48e5caef800c53e7d70a6dd4afeec10a5bccae983459027eca76aeda",
+        "size_in_bytes": 5956619,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640166090"
+      },
+      "case_report_sha256": "e28960c7dbc55a75276396eac980bac4df7a4416d3915b017e7149071e57f60e"
+    },
+    {
+      "id": 150800660596,
+      "name": "linux regression shard 27",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800660596",
+      "started_at": "2026-12-12T21:29:44Z",
+      "completed_at": "2026-12-12T21:33:34Z",
+      "artifact": {
+        "id": 16640181614,
+        "name": "linux-godot-shard-27-49026069822-1",
+        "digest": "sha256:41c1f7e3d0390466e8dcb4e9e96dfec7397fdc6855e73b3bbd097e2e67f456b7",
+        "size_in_bytes": 7686734,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640181614"
+      },
+      "case_report_sha256": "b2eae67fb3a3eca0e1c830ac4aee6a9c2a9e9c634110edac8ba71790df8bf83d"
+    },
+    {
+      "id": 150800661452,
+      "name": "linux regression shard 31",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661452",
+      "started_at": "2026-12-12T21:33:36Z",
+      "completed_at": "2026-12-12T21:37:38Z",
+      "artifact": {
+        "id": 16639239485,
+        "name": "linux-godot-shard-31-49026069822-1",
+        "digest": "sha256:06eda90c3a8e0d0d60b4909807b86545c1bfcf38818fa5cc44637c18674e2bfc",
+        "size_in_bytes": 4783944,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639239485"
+      },
+      "case_report_sha256": "6a81e0689c4b10db5c151e42b0eaa52d9e69457169184ebae8c0cee5e66ec8a6"
+    },
+    {
+      "id": 150800661468,
+      "name": "linux regression shard 28",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661468",
+      "started_at": "2026-12-12T21:30:22Z",
+      "completed_at": "2026-12-12T21:35:15Z",
+      "artifact": {
+        "id": 16640535589,
+        "name": "linux-godot-shard-28-49026069822-1",
+        "digest": "sha256:3f06c09eb5cd65381f9e9b0df04222f1bc08309d7736f0ec68c0122c2c288184",
+        "size_in_bytes": 97364640,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640535589"
+      },
+      "case_report_sha256": "6671e1155c7fe81a4291f8febb08a07899bbe7159b9b26dcac8897dda7f87498"
+    },
+    {
+      "id": 150800661474,
+      "name": "linux regression shard 30",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661474",
+      "started_at": "2026-12-12T21:32:41Z",
+      "completed_at": "2026-12-12T21:37:17Z",
+      "artifact": {
+        "id": 16640206932,
+        "name": "linux-godot-shard-30-49026069822-1",
+        "digest": "sha256:8370277db93b0f3102250a1d94624a051b70003366ab6b8d9085c25babf05ec8",
+        "size_in_bytes": 5289644,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640206932"
+      },
+      "case_report_sha256": "11418ca0f6389915464edf874c7aec9f004f6aaa27ead69d99b1200abac96cb8"
+    },
+    {
+      "id": 150800661477,
+      "name": "linux regression shard 29",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661477",
+      "started_at": "2026-12-12T21:32:08Z",
+      "completed_at": "2026-12-12T21:36:13Z",
+      "artifact": {
+        "id": 16640475350,
+        "name": "linux-godot-shard-29-49026069822-1",
+        "digest": "sha256:a559354dddd77be2fe932e08b097da1ff31ca02cf6b26bef69e65725dbd2a046",
+        "size_in_bytes": 7495283,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640475350"
+      },
+      "case_report_sha256": "e70580a916166941f9887f82c412e693861487524995acbe4a058bd01ad9742d"
+    },
+    {
+      "id": 150800661560,
+      "name": "linux regression shard 32",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661560",
+      "started_at": "2026-12-12T21:35:18Z",
+      "completed_at": "2026-12-12T21:40:02Z",
+      "artifact": {
+        "id": 16640611184,
+        "name": "linux-godot-shard-32-49026069822-1",
+        "digest": "sha256:241511b52b430ffbd5f29599bd2fcf5a82f608af0fc3a2efd04e443a0e4395d7",
+        "size_in_bytes": 5378009,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640611184"
+      }
+    },
+    {
+      "id": 150800661600,
+      "name": "linux regression shard 33",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661600",
+      "started_at": "2026-12-12T21:36:15Z",
+      "completed_at": "2026-12-12T21:39:25Z",
+      "artifact": {
+        "id": 16640500622,
+        "name": "linux-godot-shard-33-49026069822-1",
+        "digest": "sha256:1c4fbe350a36fd8ecde60a5d3aad0037df534afe41adaa40b730234e090d773e",
+        "size_in_bytes": 3494153,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640500622"
+      }
+    },
+    {
+      "id": 150800661695,
+      "name": "linux regression shard 35",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661695",
+      "started_at": "2026-12-12T21:37:40Z",
+      "completed_at": "2026-12-12T21:41:59Z",
+      "artifact": {
+        "id": 16640371480,
+        "name": "linux-godot-shard-35-49026069822-1",
+        "digest": "sha256:e04625dc5433382f158a1e578ef94047a61de6a0db19c8385248aeb52ac3f0b8",
+        "size_in_bytes": 793865,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640371480"
+      }
+    },
+    {
+      "id": 150800661704,
+      "name": "linux regression shard 36",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661704",
+      "started_at": "2026-12-12T21:39:28Z",
+      "completed_at": "2026-12-12T21:44:52Z",
+      "artifact": {
+        "id": 16640208077,
+        "name": "linux-godot-shard-36-49026069822-1",
+        "digest": "sha256:81ee913c1e0bc3ff80a3de5382bbd51bc62a4685490dc713c6d7e2228167f28b",
+        "size_in_bytes": 885573,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640208077"
+      }
+    },
+    {
+      "id": 150800661827,
+      "name": "linux regression shard 34",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661827",
+      "started_at": "2026-12-12T21:37:19Z",
+      "completed_at": "2026-12-12T21:48:14Z",
+      "artifact": {
+        "id": 16640637150,
+        "name": "linux-godot-shard-34-49026069822-1",
+        "digest": "sha256:23281fcbe93bf1f384fe24692b2e371934c3976cd27736cf6e65af2f659cb2d6",
+        "size_in_bytes": 7777888,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640637150"
+      },
+      "case_report_sha256": "3cbdb4e6c383a18602ad9d3f5ccf4f6c36cbb97e26605db1010319bd3736b038"
+    },
+    {
+      "id": 150800661912,
+      "name": "linux regression shard 37",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800661912",
+      "started_at": "2026-12-12T21:39:37Z",
+      "completed_at": "2026-12-12T21:51:21Z",
+      "artifact": {
+        "id": 16640592841,
+        "name": "linux-godot-shard-37-49026069822-1",
+        "digest": "sha256:b1498ec2b3a15f337d7ef3851d0f0dc20cd9ee50f67f1c272f75abb77d5225c1",
+        "size_in_bytes": 1047019,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640592841"
+      }
+    },
+    {
+      "id": 150800662739,
+      "name": "linux regression shard 38",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800662739",
+      "started_at": "2026-12-12T21:40:05Z",
+      "completed_at": "2026-12-12T21:42:48Z",
+      "artifact": {
+        "id": 16640516697,
+        "name": "linux-godot-shard-38-49026069822-1",
+        "digest": "sha256:b5dfe62cdb0537a76356ea9f6be974b1f46894e9903629b33cbd7fb050dadc89",
+        "size_in_bytes": 1344715,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640516697"
+      }
+    },
+    {
+      "id": 150800662750,
+      "name": "linux regression shard 39",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800662750",
+      "started_at": "2026-12-12T21:40:54Z",
+      "completed_at": "2026-12-12T21:57:55Z",
+      "artifact": {
+        "id": 16641590101,
+        "name": "linux-godot-shard-39-49026069822-1",
+        "digest": "sha256:b89506be3191d971659c8840759d14ab9b1b153315cf3189280fd76ddb12354b",
+        "size_in_bytes": 1640960,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641590101"
+      },
+      "case_report_sha256": "3cc46a589b06adf4d3c5d9d4fbc8b44aeec49d031280922df9f6130d83eefca2"
+    },
+    {
+      "id": 150800662785,
+      "name": "linux regression shard 41",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800662785",
+      "started_at": "2026-12-12T21:42:43Z",
+      "completed_at": "2026-12-12T21:46:09Z",
+      "artifact": {
+        "id": 16641115688,
+        "name": "linux-godot-shard-41-49026069822-1",
+        "digest": "sha256:60eb5d9ee80bbbecb8c16ff468670db6774531c2f3831e7c28bf831eec18b836",
+        "size_in_bytes": 729716,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641115688"
+      }
+    },
+    {
+      "id": 150800662793,
+      "name": "linux regression shard 42",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800662793",
+      "started_at": "2026-12-12T21:42:50Z",
+      "completed_at": "2026-12-12T21:46:02Z",
+      "artifact": {
+        "id": 16641215064,
+        "name": "linux-godot-shard-42-49026069822-1",
+        "digest": "sha256:a32975dfc963d9bf141d00669bf4fde8f78dacc8bbd7561884119dd6cd90c5f6",
+        "size_in_bytes": 228205,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641215064"
+      }
+    },
+    {
+      "id": 150800662802,
+      "name": "linux regression shard 43",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800662802",
+      "started_at": "2026-12-12T21:43:12Z",
+      "completed_at": "2026-12-12T21:45:41Z",
+      "artifact": {
+        "id": 16640990870,
+        "name": "linux-godot-shard-43-49026069822-1",
+        "digest": "sha256:82b45bce208be56fb8c23e3fbdad0f818cdedb738a557daa51005a0b7258e47c",
+        "size_in_bytes": 171190,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640990870"
+      }
+    },
+    {
+      "id": 150800662827,
+      "name": "linux regression shard 40",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800662827",
+      "started_at": "2026-12-12T21:42:01Z",
+      "completed_at": "2026-12-12T21:44:37Z",
+      "artifact": {
+        "id": 16640776524,
+        "name": "linux-godot-shard-40-49026069822-1",
+        "digest": "sha256:15e16c3a3ceb64159f9175631a8dae97f353afefaf41c3600db1241f00aa3399",
+        "size_in_bytes": 952174,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640776524"
+      }
+    },
+    {
+      "id": 150800662857,
+      "name": "linux regression shard 45",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800662857",
+      "started_at": "2026-12-12T21:44:54Z",
+      "completed_at": "2026-12-12T21:50:47Z",
+      "artifact": {
+        "id": 16641220565,
+        "name": "linux-godot-shard-45-49026069822-1",
+        "digest": "sha256:adc59634da7191d04574f36570b1f62801f2ee86f62dd4edbdb17d0dbbbe93b4",
+        "size_in_bytes": 9658705,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641220565"
+      }
+    },
+    {
+      "id": 150800662920,
+      "name": "linux regression shard 44",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800662920",
+      "started_at": "2026-12-12T21:44:39Z",
+      "completed_at": "2026-12-12T21:47:20Z",
+      "artifact": {
+        "id": 16641240471,
+        "name": "linux-godot-shard-44-49026069822-1",
+        "digest": "sha256:5f5b9e56f41aa2fd90cb215d4227f9497c3b136726b43402e1d7bd4024aca2d8",
+        "size_in_bytes": 3391951,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641240471"
+      }
+    },
+    {
+      "id": 150800663159,
+      "name": "linux regression shard 46",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800663159",
+      "started_at": "2026-12-12T21:45:44Z",
+      "completed_at": "2026-12-12T21:49:21Z",
+      "artifact": {
+        "id": 16640618010,
+        "name": "linux-godot-shard-46-49026069822-1",
+        "digest": "sha256:7b53603e0b4276a1a2efe46cc195894f5e49d07f13fc45f474ebf692eac93875",
+        "size_in_bytes": 8629744,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640618010"
+      }
+    },
+    {
+      "id": 150800663208,
+      "name": "linux regression shard 47",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800663208",
+      "started_at": "2026-12-12T21:46:05Z",
+      "completed_at": "2026-12-12T21:48:29Z",
+      "artifact": {
+        "id": 16640782206,
+        "name": "linux-godot-shard-47-49026069822-1",
+        "digest": "sha256:dbb5fb99778da9fa79ffb8ab3de2541a8ddcdee01b4c39e906bf8433aaf46fdc",
+        "size_in_bytes": 214618,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640782206"
+      }
+    },
+    {
+      "id": 150800663942,
+      "name": "linux regression shard 48",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800663942",
+      "started_at": "2026-12-12T21:46:11Z",
+      "completed_at": "2026-12-12T21:54:47Z",
+      "artifact": {
+        "id": 16641052049,
+        "name": "linux-godot-shard-48-49026069822-1",
+        "digest": "sha256:6d17be685e91f7cd8a7e7438dc747933e9f590632ec51963d46785321b57e5ed",
+        "size_in_bytes": 25827489,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641052049"
+      },
+      "case_report_sha256": "c5a1db357ec52770879e1f710339452b1bda941a3b0a315b361ceaf0f106d7bf"
+    },
+    {
+      "id": 150800663996,
+      "name": "linux regression shard 49",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800663996",
+      "started_at": "2026-12-12T21:47:23Z",
+      "completed_at": "2026-12-12T21:57:40Z",
+      "artifact": {
+        "id": 16641026802,
+        "name": "linux-godot-shard-49-49026069822-1",
+        "digest": "sha256:049c19ffb03abdbe1d41bfc5843a3ac3b7dcea7d643a269ca31929493c87f9e4",
+        "size_in_bytes": 42149954,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641026802"
+      },
+      "case_report_sha256": "c12a52bf97475b7fc8ecc3f9e8a62c9685d5b7991aa8a8495b9602f3f9659007"
+    },
+    {
+      "id": 150800664074,
+      "name": "linux regression shard 52",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800664074",
+      "started_at": "2026-12-12T21:49:24Z",
+      "completed_at": "2026-12-12T21:52:43Z",
+      "artifact": {
+        "id": 16641330539,
+        "name": "linux-godot-shard-52-49026069822-1",
+        "digest": "sha256:472dafcc2ce632fb0fcfe10e854762f7680aabc70a059c106f9c77f681f915a9",
+        "size_in_bytes": 8692610,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641330539"
+      }
+    },
+    {
+      "id": 150800664087,
+      "name": "linux regression shard 50",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800664087",
+      "started_at": "2026-12-12T21:48:18Z",
+      "completed_at": "2026-12-12T21:51:32Z",
+      "artifact": {
+        "id": 16641140822,
+        "name": "linux-godot-shard-50-49026069822-1",
+        "digest": "sha256:4cd378a4e23f1dae27adcce77f813fc413352462e644224734cb1a5c8c847376",
+        "size_in_bytes": 744462,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641140822"
+      },
+      "case_report_sha256": "1f8edfb60f8d3adcc9c89d92a4bbcaa235ead376445bf1d71bd72776b1946c22"
+    },
+    {
+      "id": 150800664096,
+      "name": "linux regression shard 53",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800664096",
+      "started_at": "2026-12-12T21:50:50Z",
+      "completed_at": "2026-12-12T21:54:58Z",
+      "artifact": {
+        "id": 16640144924,
+        "name": "linux-godot-shard-53-49026069822-1",
+        "digest": "sha256:6fa033bff1391955744af2b0a12d2bea11592b4caaf6d18f7d79117cf9f1bfd9",
+        "size_in_bytes": 11603443,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640144924"
+      }
+    },
+    {
+      "id": 150800664127,
+      "name": "linux regression shard 51",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800664127",
+      "started_at": "2026-12-12T21:48:32Z",
+      "completed_at": "2026-12-12T21:51:36Z",
+      "artifact": {
+        "id": 16641250557,
+        "name": "linux-godot-shard-51-49026069822-1",
+        "digest": "sha256:2fa2be6cf989ba6cb557fa4e6123568b6ca1f311dc119cad59fe156d66a78839",
+        "size_in_bytes": 670604,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641250557"
+      },
+      "case_report_sha256": "1c5a68fd6fc9232da2650cc8d0b0849933eba97efaace5d018c4e2dd32eb43a0"
+    },
+    {
+      "id": 150800664260,
+      "name": "linux regression shard 54",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800664260",
+      "started_at": "2026-12-12T21:51:25Z",
+      "completed_at": "2026-12-12T21:55:45Z",
+      "artifact": {
+        "id": 16641166338,
+        "name": "linux-godot-shard-54-49026069822-1",
+        "digest": "sha256:da8bdb5903f7ae232826651326e9e11c3e031713a1d10e0aefa12080436fed97",
+        "size_in_bytes": 3947502,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641166338"
+      },
+      "case_report_sha256": "a589726762181411139a5d63acfcd483f8496d8e44e3ba3fa581cbd82b0a5ba9"
+    },
+    {
+      "id": 150800664309,
+      "name": "linux regression shard 55",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150800664309",
+      "started_at": "2026-12-12T21:51:34Z",
+      "completed_at": "2026-12-12T21:55:06Z",
+      "artifact": {
+        "id": 16640971519,
+        "name": "linux-godot-shard-55-49026069822-1",
+        "digest": "sha256:496e8f3a5e166953ac990c528fbd96d160c9e05f102e818e8495d7638d86c921",
+        "size_in_bytes": 6109317,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640971519"
+      }
+    },
+    {
+      "id": 150801244114,
+      "name": "windows regression shard 8",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244114",
+      "started_at": "2026-12-12T21:13:30Z",
+      "completed_at": "2026-12-12T21:23:22Z",
+      "artifact": {
+        "id": 16639885802,
+        "name": "windows-godot-headless-8-49026069822-1",
+        "digest": "sha256:87d08b069d9e524f8900b0f110336efae93cb88d7a81cf755816b6ef6813eda4",
+        "size_in_bytes": 560500,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639885802"
+      }
+    },
+    {
+      "id": 150801244130,
+      "name": "windows regression shard 1",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244130",
+      "started_at": "2026-12-12T21:11:59Z",
+      "completed_at": "2026-12-12T21:22:12Z",
+      "artifact": {
+        "id": 16639074520,
+        "name": "windows-godot-headless-1-49026069822-1",
+        "digest": "sha256:129290370cf10d09f3ea6054ca2b953aed0f7baff881ef4a83b291bfe5afe189",
+        "size_in_bytes": 11676604,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639074520"
+      },
+      "case_report_sha256": "67a1a943de7da470ab8ecb25d1ecf82567c6421b2a6050f508b000157bb94e41"
+    },
+    {
+      "id": 150801244132,
+      "name": "windows regression shard 2",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244132",
+      "started_at": "2026-12-12T21:12:00Z",
+      "completed_at": "2026-12-12T21:36:15Z",
+      "artifact": {
+        "id": 16639789844,
+        "name": "windows-godot-headless-2-49026069822-1",
+        "digest": "sha256:00e45d0ee67286713872a61da05c360acf25b5f84f643c062a18704611d2d9f2",
+        "size_in_bytes": 776416,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639789844"
+      }
+    },
+    {
+      "id": 150801244139,
+      "name": "windows regression shard 5",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244139",
+      "started_at": "2026-12-12T21:11:59Z",
+      "completed_at": "2026-12-12T21:20:10Z",
+      "artifact": {
+        "id": 16638684661,
+        "name": "windows-godot-headless-5-49026069822-1",
+        "digest": "sha256:c1e02e79e684ab0d972a771ac4680a750ef788aabfe1a274e3fd08c2f64b943c",
+        "size_in_bytes": 3541881,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16638684661"
+      }
+    },
+    {
+      "id": 150801244163,
+      "name": "windows regression shard 10",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244163",
+      "started_at": "2026-12-12T21:19:53Z",
+      "completed_at": "2026-12-12T21:24:41Z",
+      "artifact": {
+        "id": 16639412377,
+        "name": "windows-godot-headless-10-49026069822-1",
+        "digest": "sha256:bf9faf8631bc573301b21c4cc5e2558532bbd339faa247b2d9f1d0a47cd5a3a7",
+        "size_in_bytes": 1393013,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639412377"
+      }
+    },
+    {
+      "id": 150801244164,
+      "name": "windows regression shard 9",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244164",
+      "started_at": "2026-12-12T21:17:01Z",
+      "completed_at": "2026-12-12T21:39:02Z",
+      "artifact": {
+        "id": 16639803418,
+        "name": "windows-godot-headless-9-49026069822-1",
+        "digest": "sha256:dba8721ff2c56c960d92dee964d3203bc710b76a8eae657c58d9dadcfe582f2d",
+        "size_in_bytes": 1673415,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639803418"
+      }
+    },
+    {
+      "id": 150801244165,
+      "name": "windows regression shard 11",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244165",
+      "started_at": "2026-12-12T21:20:12Z",
+      "completed_at": "2026-12-12T21:31:52Z",
+      "artifact": {
+        "id": 16640211276,
+        "name": "windows-godot-headless-11-49026069822-1",
+        "digest": "sha256:4134e866cbd5366f4ef12493e628c8473759103b16db1b672e807fda4006029b",
+        "size_in_bytes": 1776855,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640211276"
+      },
+      "case_report_sha256": "35a48089b0cd9ad6bc92f9f5feb8a37c224eef15f51fe8ed08bc3d2394b0cca0"
+    },
+    {
+      "id": 150801244190,
+      "name": "windows regression shard 4",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244190",
+      "started_at": "2026-12-12T21:11:59Z",
+      "completed_at": "2026-12-12T21:21:44Z",
+      "artifact": {
+        "id": 16639557897,
+        "name": "windows-godot-headless-4-49026069822-1",
+        "digest": "sha256:aa5fff14801b676bf66debf73da92c4059800eb24a7ed50d49774d1e6f60c95f",
+        "size_in_bytes": 3433961,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639557897"
+      },
+      "case_report_sha256": "34ccb8a1a8e0a2695eadc82ad92046100e268b3b52d4b59aad35da32b3f35845"
+    },
+    {
+      "id": 150801244202,
+      "name": "windows regression shard 3",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244202",
+      "started_at": "2026-12-12T21:12:00Z",
+      "completed_at": "2026-12-12T21:19:50Z",
+      "artifact": {
+        "id": 16639717051,
+        "name": "windows-godot-headless-3-49026069822-1",
+        "digest": "sha256:890072ba8213fd3cf673278c3cd6443a86ae1716ff0af8dae30292c799eee20a",
+        "size_in_bytes": 4412201,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639717051"
+      },
+      "case_report_sha256": "98c12f547ebe39283622c273adc533a8fa686cc1e424a7d0fd9ab56a7de85280"
+    },
+    {
+      "id": 150801244208,
+      "name": "windows regression shard 12",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244208",
+      "started_at": "2026-12-12T21:21:47Z",
+      "completed_at": "2026-12-12T21:33:15Z",
+      "artifact": {
+        "id": 16640187150,
+        "name": "windows-godot-headless-12-49026069822-1",
+        "digest": "sha256:48dfb3cc787d254fab79d8899e3b49c258b91f98a27870871f95dfe4fcc2e46b",
+        "size_in_bytes": 1941339,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640187150"
+      },
+      "case_report_sha256": "d12a50f3fdc74df8bf2a9d2b9c52d24586aac8a74147fff3cc4b1ec099af8196"
+    },
+    {
+      "id": 150801244231,
+      "name": "windows regression shard 6",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244231",
+      "started_at": "2026-12-12T21:12:00Z",
+      "completed_at": "2026-12-12T21:16:58Z",
+      "artifact": {
+        "id": 16638798328,
+        "name": "windows-godot-headless-6-49026069822-1",
+        "digest": "sha256:977a25c3b881ca729c522232f4c767ef2f7df79c1b9eda52bcc921659bd571d9",
+        "size_in_bytes": 826499,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16638798328"
+      }
+    },
+    {
+      "id": 150801244243,
+      "name": "windows regression shard 14",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244243",
+      "started_at": "2026-12-12T21:22:48Z",
+      "completed_at": "2026-12-12T21:26:51Z",
+      "artifact": {
+        "id": 16640280098,
+        "name": "windows-godot-headless-14-49026069822-1",
+        "digest": "sha256:958b3ea8ab55deb80ecddcd8834120d194fd4ad681289ccd4d5d9e91bc8f7a66",
+        "size_in_bytes": 302842,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640280098"
+      },
+      "case_report_sha256": "df57f55944733919ea479e98c2052698fff92b5bf26a02f273b8de2458d8c2f4"
+    },
+    {
+      "id": 150801244274,
+      "name": "windows regression shard 16",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244274",
+      "started_at": "2026-12-12T21:24:44Z",
+      "completed_at": "2026-12-12T21:32:20Z",
+      "artifact": {
+        "id": 16639298611,
+        "name": "windows-godot-headless-16-49026069822-1",
+        "digest": "sha256:e292da512ca1c3081fc058e4b04980b15ab3991123ed0912972c60bad3c9b3a4",
+        "size_in_bytes": 3514032,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639298611"
+      },
+      "case_report_sha256": "130cf2efe83106c3a0e5e33516c847ee717be2f4a1d5d6b85fcdb08460429c76"
+    },
+    {
+      "id": 150801244290,
+      "name": "windows regression shard 7",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244290",
+      "started_at": "2026-12-12T21:12:00Z",
+      "completed_at": "2026-12-12T21:22:45Z",
+      "artifact": {
+        "id": 16639736990,
+        "name": "windows-godot-headless-7-49026069822-1",
+        "digest": "sha256:b3e58bf2dda317e7cc05678bb24ada902355b6057f6c5d491316dd98307bd3ac",
+        "size_in_bytes": 443407,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639736990"
+      },
+      "case_report_sha256": "24afadab0efa3414828549237b22a60cbd93b120394bc817943d98d48eed2adb"
+    },
+    {
+      "id": 150801244325,
+      "name": "windows regression shard 13",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244325",
+      "started_at": "2026-12-12T21:22:15Z",
+      "completed_at": "2026-12-12T21:25:29Z",
+      "artifact": {
+        "id": 16639722192,
+        "name": "windows-godot-headless-13-49026069822-1",
+        "digest": "sha256:10ed557b6815cda28fd52e1a557887f935979acaaadb9b9af0c06095d5a4b447",
+        "size_in_bytes": 350115,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639722192"
+      }
+    },
+    {
+      "id": 150801244332,
+      "name": "windows regression shard 17",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244332",
+      "started_at": "2026-12-12T21:25:32Z",
+      "completed_at": "2026-12-12T21:32:54Z",
+      "artifact": {
+        "id": 16640370334,
+        "name": "windows-godot-headless-17-49026069822-1",
+        "digest": "sha256:9056705f57ffa6e7a84c9ec8f9ca99f5507461a605ec91e71990bde4f0f686fb",
+        "size_in_bytes": 3190972,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640370334"
+      },
+      "case_report_sha256": "618ebd8f9ecc20c6e1e9621ba010055c3a1f13f7e22f7ff2a7dafe9110ece35b"
+    },
+    {
+      "id": 150801244367,
+      "name": "windows regression shard 0",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244367",
+      "started_at": "2026-12-12T21:12:00Z",
+      "completed_at": "2026-12-12T21:13:28Z",
+      "artifact": {
+        "id": 16639136866,
+        "name": "windows-godot-headless-0-49026069822-1",
+        "digest": "sha256:e29ad69037abb5b440a2d6c26c616a3f04d85c17ab185511c95e18ebebfeeead",
+        "size_in_bytes": 1603,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639136866"
+      },
+      "pre_case_failure": {
+        "case": "test_explicit_component_profiles_share_data_config_and_cache_only_as_requested",
+        "suite": "tools/ci/test_godot_regression_sharding.py",
+        "assertions": 122,
+        "failed": 1,
+        "platform_skips": 1,
+        "cause": "Windows8.3 TEMP alias RUNNER~1 versus resolved runneradmin path; original child/profile sharing checks were intact.",
+        "correction": "b5f40f2c3 resolves expected profile paths identically;122 local tests pass (one Windows-only test skipped on Linux).",
+        "case_report_present": false
+      }
+    },
+    {
+      "id": 150801244471,
+      "name": "windows regression shard 15",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801244471",
+      "started_at": "2026-12-12T21:23:24Z",
+      "completed_at": "2026-12-12T21:30:24Z",
+      "artifact": {
+        "id": 16639673494,
+        "name": "windows-godot-headless-15-49026069822-1",
+        "digest": "sha256:a0dad9fb9fa57807370d8a9a7cab21935b9b00594fe0f1d41bb5f5cfeee57246",
+        "size_in_bytes": 6169595,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639673494"
+      },
+      "case_report_sha256": "28d22ee64a60a8a7843c83862cc658da9e8d1ae01ca0283e693a7dfac10d1e76"
+    },
+    {
+      "id": 150801245454,
+      "name": "windows regression shard 18",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801245454",
+      "started_at": "2026-12-12T21:26:54Z",
+      "completed_at": "2026-12-12T21:33:43Z",
+      "artifact": {
+        "id": 16640281213,
+        "name": "windows-godot-headless-18-49026069822-1",
+        "digest": "sha256:289e16944f4f3098bb7505d18648a2be1e3ea491d9279f46b866978c3d053d16",
+        "size_in_bytes": 10083223,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640281213"
+      },
+      "case_report_sha256": "e32ff7606c409f9d1c527c315b3ee40fc8d3b4524b0f232aa14c556ccf74b9f3"
+    },
+    {
+      "id": 150801245531,
+      "name": "windows regression shard 19",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801245531",
+      "started_at": "2026-12-12T21:30:26Z",
+      "completed_at": "2026-12-12T21:34:11Z",
+      "artifact": {
+        "id": 16639398609,
+        "name": "windows-godot-headless-19-49026069822-1",
+        "digest": "sha256:66e729c9eb36004765f764922e02666260b92a36e3729f0714429298fc5bc254",
+        "size_in_bytes": 1136227,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639398609"
+      }
+    },
+    {
+      "id": 150801245577,
+      "name": "windows regression shard 20",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801245577",
+      "started_at": "2026-12-12T21:31:55Z",
+      "completed_at": "2026-12-12T21:39:36Z",
+      "artifact": {
+        "id": 16640550548,
+        "name": "windows-godot-headless-20-49026069822-1",
+        "digest": "sha256:2ebaa7b0dc5d82fa834225289cad2cd77e8567b398c7708c391956b038650859",
+        "size_in_bytes": 661006,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640550548"
+      }
+    },
+    {
+      "id": 150801245587,
+      "name": "windows regression shard 21",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801245587",
+      "started_at": "2026-12-12T21:32:22Z",
+      "completed_at": "2026-12-12T21:37:10Z",
+      "artifact": {
+        "id": 16639974036,
+        "name": "windows-godot-headless-21-49026069822-1",
+        "digest": "sha256:b14eac8f6374398686770c892ab02783bffdf2daa3c6f2529ee72081dfbc8f84",
+        "size_in_bytes": 7498075,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639974036"
+      },
+      "case_report_sha256": "fba72bbd42ba6a84c7f84ce012702fd4df6ce8b5f1f354382f33c38c5437330f"
+    },
+    {
+      "id": 150801245853,
+      "name": "windows regression shard 25",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801245853",
+      "started_at": "2026-12-12T21:34:14Z",
+      "completed_at": "2026-12-12T21:38:47Z",
+      "artifact": {
+        "id": 16639658616,
+        "name": "windows-godot-headless-25-49026069822-1",
+        "digest": "sha256:d001b1ba30c7836027c4c116b520b20fee4fde4d4d52748f974f05b7ea4cb574",
+        "size_in_bytes": 3939481,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639658616"
+      },
+      "case_report_sha256": "3a3a5c9d5ea1523cf5f1d0a158c65b845f04fdd176dd4ec2afe4b32ef71c2149"
+    },
+    {
+      "id": 150801245879,
+      "name": "windows regression shard 22",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801245879",
+      "started_at": "2026-12-12T21:32:57Z",
+      "completed_at": "2026-12-12T21:59:02Z",
+      "artifact": {
+        "id": 16640564938,
+        "name": "windows-godot-headless-22-49026069822-1",
+        "digest": "sha256:1a45c51c044fa35351665457b7762b25bcfa591fd0e9b51af45aa8b787fa40c7",
+        "size_in_bytes": 3808480,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640564938"
+      },
+      "case_report_sha256": "285954a598a3384f609318282d2bd9737b4b6f4d03c911eb25dfb4b1cb0038a7"
+    },
+    {
+      "id": 150801245883,
+      "name": "windows regression shard 24",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801245883",
+      "started_at": "2026-12-12T21:33:46Z",
+      "completed_at": "2026-12-12T21:59:27Z",
+      "artifact": {
+        "id": 16641326256,
+        "name": "windows-godot-headless-24-49026069822-1",
+        "digest": "sha256:75dc4283f40131c0483f83ad9a09ea65d10ff87fb7188f97ba726ee24395fa92",
+        "size_in_bytes": 4782401,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641326256"
+      },
+      "case_report_sha256": "0236ae8fa6059cbddab2437a8f4e79146e3fff43a3d6e343d7b65960f11ca33b"
+    },
+    {
+      "id": 150801245949,
+      "name": "windows regression shard 26",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801245949",
+      "started_at": "2026-12-12T21:36:18Z",
+      "completed_at": "2026-12-12T21:40:53Z",
+      "artifact": {
+        "id": 16640212776,
+        "name": "windows-godot-headless-26-49026069822-1",
+        "digest": "sha256:b9c54b39994919d298a58dbf054c9593e8a9eb456c1a87f0c6ea073fe41385dc",
+        "size_in_bytes": 3923309,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640212776"
+      },
+      "case_report_sha256": "38b327b682aad8a85c52ee2930fd59b80add41319c85b2eafcce1533c202bc71"
+    },
+    {
+      "id": 150801246282,
+      "name": "windows regression shard 23",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801246282",
+      "started_at": "2026-12-12T21:33:17Z",
+      "completed_at": "2026-12-12T21:58:01Z",
+      "artifact": {
+        "id": 16640787359,
+        "name": "windows-godot-headless-23-49026069822-1",
+        "digest": "sha256:2cafbfcbc57426b89c9936193c2527bde5f57460d520b4670888aff22fa6bdd3",
+        "size_in_bytes": 5894441,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640787359"
+      },
+      "case_report_sha256": "1f457df83ab196535b9f3184fba4cf065d2cb605c7e7960750c09fb80e2774db"
+    },
+    {
+      "id": 150801247493,
+      "name": "windows regression shard 27",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247493",
+      "started_at": "2026-12-12T21:37:12Z",
+      "completed_at": "2026-12-12T21:44:59Z",
+      "artifact": {
+        "id": 16641210086,
+        "name": "windows-godot-headless-27-49026069822-1",
+        "digest": "sha256:9f4e4aeba759a6d50fb6d94f59a6a9772d81317c96d3939fc1ba35326790d8d3",
+        "size_in_bytes": 3375652,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641210086"
+      },
+      "case_report_sha256": "2e7318c840a5f3fea4a1bb08c2e99928a64793833fa71f3d383e6ecbf80ffd5e"
+    },
+    {
+      "id": 150801247518,
+      "name": "windows regression shard 29",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247518",
+      "started_at": "2026-12-12T21:39:04Z",
+      "completed_at": "2026-12-12T21:44:42Z",
+      "artifact": {
+        "id": 16639804132,
+        "name": "windows-godot-headless-29-49026069822-1",
+        "digest": "sha256:5955cf5369ffa5ddc997c436ebe7a477f696d2dce088030e11130fe2704db923",
+        "size_in_bytes": 5812320,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16639804132"
+      },
+      "case_report_sha256": "7105067bf791dbd04b72e431544b22e894bc554e735513ea77ddc3fd87950703"
+    },
+    {
+      "id": 150801247540,
+      "name": "windows regression shard 30",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247540",
+      "started_at": "2026-12-12T21:39:39Z",
+      "completed_at": "2026-12-12T21:44:50Z",
+      "artifact": {
+        "id": 16640582312,
+        "name": "windows-godot-headless-30-49026069822-1",
+        "digest": "sha256:0e7a5237c105360d0aa6282af121049893085d01c16f147abe0b080717268c8f",
+        "size_in_bytes": 4441623,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640582312"
+      },
+      "case_report_sha256": "04efdcfe2783a4e16672212f43cffbc10ffcd7f1556f6c48fa5aa5c45a376275"
+    },
+    {
+      "id": 150801247578,
+      "name": "windows regression shard 31",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247578",
+      "started_at": "2026-12-12T21:40:55Z",
+      "completed_at": "2026-12-12T21:45:09Z",
+      "artifact": {
+        "id": 16641060617,
+        "name": "windows-godot-headless-31-49026069822-1",
+        "digest": "sha256:fcd2925b9b7650201b35e8a606ca1a89ccf0d91469bdf48249cbce8f9f73d450",
+        "size_in_bytes": 3432815,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641060617"
+      },
+      "case_report_sha256": "cd8075194e7d7f7ca7fbd20498fe457dd21762d566a5fbbe6040e5e96ce93f55"
+    },
+    {
+      "id": 150801247675,
+      "name": "windows regression shard 32",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247675",
+      "started_at": "2026-12-12T21:44:45Z",
+      "completed_at": "2026-12-12T21:57:33Z",
+      "artifact": {
+        "id": 16640598822,
+        "name": "windows-godot-headless-32-49026069822-1",
+        "digest": "sha256:c125d60d7320e03128db319806f129fc321068393891210271897d8527ad5f51",
+        "size_in_bytes": 351416,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640598822"
+      },
+      "case_report_sha256": "38d01111cc8065030d26ceecc99724a4a5bd087950fbd1d4545e9bd40d955614"
+    },
+    {
+      "id": 150801247678,
+      "name": "windows regression shard 28",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247678",
+      "started_at": "2026-12-12T21:38:49Z",
+      "completed_at": "2026-12-12T21:58:47Z",
+      "artifact": {
+        "id": 16640288896,
+        "name": "windows-godot-headless-28-49026069822-1",
+        "digest": "sha256:eb83da60d3ffaa61ccf3734fd216c7cf8a8a2a929d922b84dc82f1e158170e88",
+        "size_in_bytes": 4570506,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640288896"
+      },
+      "case_report_sha256": "378d8f70201facc7ac27892e6e73778d7ae1c528e203364e4edbcca93a756ad7"
+    },
+    {
+      "id": 150801247720,
+      "name": "windows regression shard 34",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247720",
+      "started_at": "2026-12-12T21:45:01Z",
+      "completed_at": "2026-12-12T21:50:04Z",
+      "artifact": {
+        "id": 16641170557,
+        "name": "windows-godot-headless-34-49026069822-1",
+        "digest": "sha256:3ec2eaadfdd9a5a3f8288f5389ab124698939816a8cf11cf304ceef1967b8aed",
+        "size_in_bytes": 3382776,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641170557"
+      }
+    },
+    {
+      "id": 150801247723,
+      "name": "windows regression shard 35",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247723",
+      "started_at": "2026-12-12T21:45:12Z",
+      "completed_at": "2026-12-12T21:53:24Z",
+      "artifact": {
+        "id": 16640643631,
+        "name": "windows-godot-headless-35-49026069822-1",
+        "digest": "sha256:72570b6ea2e4a3ea3080851b9178613f1246b190e235bcee25df98553a1d415b",
+        "size_in_bytes": 1570139,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640643631"
+      }
+    },
+    {
+      "id": 150801247739,
+      "name": "windows regression shard 33",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247739",
+      "started_at": "2026-12-12T21:44:53Z",
+      "completed_at": "2026-12-12T21:56:48Z",
+      "artifact": {
+        "id": 16641475452,
+        "name": "windows-godot-headless-33-49026069822-1",
+        "digest": "sha256:96da73bd5d5135a7dee001cff241a5c12a805adc2853b84ec6d17e877497576a",
+        "size_in_bytes": 4418983,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641475452"
+      }
+    },
+    {
+      "id": 150801247815,
+      "name": "windows regression shard 36",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801247815",
+      "started_at": "2026-12-12T21:50:06Z",
+      "completed_at": "2026-12-12T21:57:06Z",
+      "artifact": {
+        "id": 16641136592,
+        "name": "windows-godot-headless-36-49026069822-1",
+        "digest": "sha256:ab3986aba682b068e1094e3019506e6bf7a44e2889ea6fc27062ac50fcba5a96",
+        "size_in_bytes": 5552207,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641136592"
+      },
+      "case_report_sha256": "c4cf53af75c97ab18b9c48cccdf9b306ae806c307c76185fd62f76535f12858e"
+    },
+    {
+      "id": 150801248661,
+      "name": "windows regression shard 37",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801248661",
+      "started_at": "2026-12-12T21:53:26Z",
+      "completed_at": "2026-12-12T22:14:10Z",
+      "artifact": {
+        "id": 16641238445,
+        "name": "windows-godot-headless-37-49026069822-1",
+        "digest": "sha256:e8036e19cc01f889037cb21043d979b04890b58e4a6a3dd3a063f0dda78432e2",
+        "size_in_bytes": 999783,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641238445"
+      }
+    },
+    {
+      "id": 150801248670,
+      "name": "windows regression shard 38",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801248670",
+      "started_at": "2026-12-12T21:56:51Z",
+      "completed_at": "2026-12-12T22:02:01Z",
+      "artifact": {
+        "id": 16641133708,
+        "name": "windows-godot-headless-38-49026069822-1",
+        "digest": "sha256:c1d41ef824844607a6d53b6a5773a1d86734e057f244828b51d0b34503214661",
+        "size_in_bytes": 1887969,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641133708"
+      }
+    },
+    {
+      "id": 150801248774,
+      "name": "windows regression shard 39",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801248774",
+      "started_at": "2026-12-12T21:57:09Z",
+      "completed_at": "2026-12-12T22:04:16Z",
+      "artifact": {
+        "id": 16641780064,
+        "name": "windows-godot-headless-39-49026069822-1",
+        "digest": "sha256:c4d91351a29e99db1868e4f69bf99ae02c75ba409cba0ad55ed91c073ba0be88",
+        "size_in_bytes": 435393,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641780064"
+      },
+      "case_report_sha256": "355d6aa0ac4100a4579677c1c264c44050f169170b0ad5c2233fb24507335416"
+    },
+    {
+      "id": 150801248790,
+      "name": "windows regression shard 40",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801248790",
+      "started_at": "2026-12-12T21:57:35Z",
+      "completed_at": "2026-12-12T22:04:20Z",
+      "artifact": {
+        "id": 16641306974,
+        "name": "windows-godot-headless-40-49026069822-1",
+        "digest": "sha256:06ad01fe3aa720d6f70db3cd29f9c9c28e123babc26a1862c82b71908302a963",
+        "size_in_bytes": 5475591,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641306974"
+      }
+    },
+    {
+      "id": 150801248898,
+      "name": "windows regression shard 41",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801248898",
+      "started_at": "2026-12-12T21:58:04Z",
+      "completed_at": "2026-12-12T22:01:47Z",
+      "artifact": {
+        "id": 16640344204,
+        "name": "windows-godot-headless-41-49026069822-1",
+        "digest": "sha256:aea0129ceda05050d0cc7d762e04e60ec01e2714413c09f102b29968c11e6969",
+        "size_in_bytes": 276984,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640344204"
+      },
+      "case_report_sha256": "f52b57fc27b5b4a881f87c14021e47cf52f81d4a82217ff708a97594fb0e1edb"
+    },
+    {
+      "id": 150801248957,
+      "name": "windows regression shard 45",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801248957",
+      "started_at": "2026-12-12T22:01:49Z",
+      "completed_at": "2026-12-12T22:07:19Z",
+      "artifact": {
+        "id": 16641307356,
+        "name": "windows-godot-headless-45-49026069822-1",
+        "digest": "sha256:04fff360c1a3444da6481de0914be927a62ec3cf0ccf7aa5b2b50148babe0c27",
+        "size_in_bytes": 1022449,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641307356"
+      },
+      "case_report_sha256": "fea4a45a0cb520a6c32cb27dd7c26b19276b8a904bebf84169a09a4b993a2aeb"
+    },
+    {
+      "id": 150801248960,
+      "name": "windows regression shard 44",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801248960",
+      "started_at": "2026-12-12T21:59:30Z",
+      "completed_at": "2026-12-12T22:10:35Z",
+      "artifact": {
+        "id": 16640768923,
+        "name": "windows-godot-headless-44-49026069822-1",
+        "digest": "sha256:eee22e2eb3e61f4085bbdf1a8a5961931fdd332e88bc99733640fb5103aad249",
+        "size_in_bytes": 4990714,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640768923"
+      }
+    },
+    {
+      "id": 150801248970,
+      "name": "windows regression shard 43",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801248970",
+      "started_at": "2026-12-12T21:59:05Z",
+      "completed_at": "2026-12-12T22:10:29Z",
+      "artifact": {
+        "id": 16641566961,
+        "name": "windows-godot-headless-43-49026069822-1",
+        "digest": "sha256:bbc8b7d8ab18bc3c8b30aeadcfe6301199c81d4f2cfc28a6a5d80e3b21d8205d",
+        "size_in_bytes": 1709333,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641566961"
+      }
+    },
+    {
+      "id": 150801249008,
+      "name": "windows regression shard 42",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801249008",
+      "started_at": "2026-12-12T21:58:50Z",
+      "completed_at": "2026-12-12T22:02:33Z",
+      "artifact": {
+        "id": 16641650691,
+        "name": "windows-godot-headless-42-49026069822-1",
+        "digest": "sha256:77ef56bc029aa9e454081ae2011c2718ddaf51f25126f125c901bcd8d8583a9d",
+        "size_in_bytes": 2662367,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641650691"
+      }
+    },
+    {
+      "id": 150801249043,
+      "name": "windows regression shard 46",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801249043",
+      "started_at": "2026-12-12T22:02:03Z",
+      "completed_at": "2026-12-12T22:08:27Z",
+      "artifact": {
+        "id": 16641267675,
+        "name": "windows-godot-headless-46-49026069822-1",
+        "digest": "sha256:107c01ba16b16964bc82463179ec37314b3a0c89332d15b9ece690c11c9557af",
+        "size_in_bytes": 6771952,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641267675"
+      }
+    },
+    {
+      "id": 150801250000,
+      "name": "windows regression shard 47",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801250000",
+      "started_at": "2026-12-12T22:02:36Z",
+      "completed_at": "2026-12-12T22:06:34Z",
+      "artifact": {
+        "id": 16641805515,
+        "name": "windows-godot-headless-47-49026069822-1",
+        "digest": "sha256:ab6a06843226a877dd0496ce480ee9ac5f098d3e9d67a36eec8836565acd705b",
+        "size_in_bytes": 568246,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641805515"
+      }
+    },
+    {
+      "id": 150801250052,
+      "name": "windows regression shard 48",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801250052",
+      "started_at": "2026-12-12T22:04:19Z",
+      "completed_at": "2026-12-12T22:20:44Z",
+      "artifact": {
+        "id": 16641803340,
+        "name": "windows-godot-headless-48-49026069822-1",
+        "digest": "sha256:18174ddfdbf3b739fb22ff72fa980b5319ad40a98a7447385fea82a365c4dc20",
+        "size_in_bytes": 40227115,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641803340"
+      }
+    },
+    {
+      "id": 150801250194,
+      "name": "windows regression shard 49",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801250194",
+      "started_at": "2026-12-12T22:04:22Z",
+      "completed_at": "2026-12-12T22:07:11Z",
+      "artifact": {
+        "id": 16640999941,
+        "name": "windows-godot-headless-49-49026069822-1",
+        "digest": "sha256:667e01d6fad7c931500cd4d87bc6d3034e1be72349c2d5e71a43a7d727642612",
+        "size_in_bytes": 583943,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16640999941"
+      }
+    },
+    {
+      "id": 150801250253,
+      "name": "windows regression shard 50",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801250253",
+      "started_at": "2026-12-12T22:06:36Z",
+      "completed_at": "2026-12-12T22:14:36Z",
+      "artifact": {
+        "id": 16641009852,
+        "name": "windows-godot-headless-50-49026069822-1",
+        "digest": "sha256:5164056bde2acbf274663dfd7797b93d4d819e47f2fc3a8cce90982fa47e2e49",
+        "size_in_bytes": 3445090,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641009852"
+      }
+    },
+    {
+      "id": 150801250326,
+      "name": "windows regression shard 51",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801250326",
+      "started_at": "2026-12-12T22:07:13Z",
+      "completed_at": "2026-12-12T22:13:46Z",
+      "artifact": {
+        "id": 16641976446,
+        "name": "windows-godot-headless-51-49026069822-1",
+        "digest": "sha256:9b3be6ca4dcfa93589f38c781512504fae633c6e8c8c56c7c898f088579c0fc3",
+        "size_in_bytes": 8014571,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641976446"
+      },
+      "case_report_sha256": "0d17f2f721c9f73056f8e905576120c45d9bb76eef6ff922aa38dfb760bd4c4d"
+    },
+    {
+      "id": 150801250458,
+      "name": "windows regression shard 53",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801250458",
+      "started_at": "2026-12-12T22:08:30Z",
+      "completed_at": "2026-12-12T22:12:27Z",
+      "artifact": {
+        "id": 16641742125,
+        "name": "windows-godot-headless-53-49026069822-1",
+        "digest": "sha256:9ec560d44120133ef57ae39c9e4ed609520f6ee3af320c00e1b6e339ebe90543",
+        "size_in_bytes": 7805154,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641742125"
+      },
+      "case_report_sha256": "6a9ede8f603e215c8d5981c3eefe2dbec9f7796c19ca26827eed4cb28cc5c1b1"
+    },
+    {
+      "id": 150801250541,
+      "name": "windows regression shard 52",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150801250541",
+      "started_at": "2026-12-12T22:07:21Z",
+      "completed_at": "2026-12-12T22:19:28Z",
+      "artifact": {
+        "id": 16641553592,
+        "name": "windows-godot-headless-52-49026069822-1",
+        "digest": "sha256:e428722aee80ab6cfa579343285ade35369700cc86204d995c92859816222ad4",
+        "size_in_bytes": 28220844,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16641553592"
+      },
+      "case_report_sha256": "23d95b74a322f160f66726a0616b669ff236ac612d214741e8ee7d9d1e8a9639"
+    },
+    {
+      "id": 150816101582,
+      "name": "linux x86_64",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150816101582",
+      "started_at": "2026-12-12T21:57:57Z",
+      "completed_at": "2026-12-12T21:58:29Z"
+    },
+    {
+      "id": 150823501059,
+      "name": "retained execution and physical timing history",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150823501059",
+      "started_at": "2026-12-12T22:20:47Z",
+      "completed_at": "2026-12-12T22:22:23Z"
+    },
+    {
+      "id": 150823501176,
+      "name": "windows sharded execution coverage",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49026069822/job/150823501176",
+      "started_at": "2026-12-12T22:20:47Z",
+      "completed_at": "2026-12-12T22:21:24Z"
+    }
+  ],
+  "failed_cases": [
+    {
+      "job_id": 150800658767,
+      "job_name": "linux regression shard 3",
+      "platform": "linux",
+      "artifact_id": 16639445940,
+      "case": "test_workbench_mechanical_biology_return",
+      "cause": "protected-native-edit-refusal",
+      "status": "failed",
+      "log": "test_workbench_mechanical_biology_return.log",
+      "log_sha256": "96d7e4c2c2f95fb4f0776a35d3ffb15a51857dc1ac79d4b6e44a5f306f9e9a45",
+      "recovered_log_sha256": "96d7e4c2c2f95fb4f0776a35d3ffb15a51857dc1ac79d4b6e44a5f306f9e9a45",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658815,
+      "job_name": "linux regression shard 5",
+      "platform": "linux",
+      "artifact_id": 16639356705,
+      "case": "test_pixelboats_breach_head",
+      "cause": "b2-diagnostic-identities",
+      "status": "failed",
+      "log": "test_pixelboats_breach_head.log",
+      "log_sha256": "b62550b2513fae8c25ba99310f58477e8c9aad6a74e5bdb4a95a897e3e1fa99a",
+      "recovered_log_sha256": "b62550b2513fae8c25ba99310f58477e8c9aad6a74e5bdb4a95a897e3e1fa99a",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658820,
+      "job_name": "linux regression shard 4",
+      "platform": "linux",
+      "artifact_id": 16639716260,
+      "case": "test_pixelboats_breach_aperture",
+      "cause": "b2-diagnostic-identities",
+      "status": "failed",
+      "log": "test_pixelboats_breach_aperture.log",
+      "log_sha256": "2a675b059a301ac6d314f8ddd1cc46f1b2ae9cc43a48fcab35bab897a94ec999",
+      "recovered_log_sha256": "2a675b059a301ac6d314f8ddd1cc46f1b2ae9cc43a48fcab35bab897a94ec999",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658829,
+      "job_name": "linux regression shard 8",
+      "platform": "linux",
+      "artifact_id": 16638544745,
+      "case": "test_workbench_paused_step_adoption",
+      "cause": "worker-queue-signature",
+      "status": "failed",
+      "log": "test_workbench_paused_step_adoption.log",
+      "log_sha256": "b49d118976807a02b7507022c5d5db0cb6c9d1ddc461efac9e333fb74cb6acdb",
+      "recovered_log_sha256": "b49d118976807a02b7507022c5d5db0cb6c9d1ddc461efac9e333fb74cb6acdb",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "SCRIPT ERROR: Parse Error: The function signature doesn't match the parent. Parent signature is \"queue_lab(Dictionary, bool = <default>, bool = <default>) -> bool\".",
+        "ERROR: Failed to load script \"res://tests/test_workbench_paused_step_adoption.gd\" with error \"Parse error\"."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658838,
+      "job_name": "linux regression shard 17",
+      "platform": "linux",
+      "artifact_id": 16640192859,
+      "case": "test_mainline_feature_water_native_single",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_mainline_feature_water_native_single.log",
+      "log_sha256": "f1c01638b7c548982917d1116c214b8af4b8884bb7dc73281c0c0c36498fb6d1",
+      "recovered_log_sha256": "f1c01638b7c548982917d1116c214b8af4b8884bb7dc73281c0c0c36498fb6d1",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+        "ERROR: WORKBENCH_WAVE_RENDER: eleven selected and four legacy Water starts",
+        "ERROR: WORKBENCH_WAVE_RENDER: all eleven explicit tuning profiles",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed E_confirmation",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed C"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658838,
+      "job_name": "linux regression shard 17",
+      "platform": "linux",
+      "artifact_id": 16640192859,
+      "case": "test_object_shard_original_exact_full",
+      "cause": "m5-original-input-context",
+      "status": "timeout",
+      "log": "test_object_shard_original_exact_full.log",
+      "log_sha256": "f3f1cf9046da52c1c0b6a419a0db885e3cd10366730b13fa4323b5f471b44378",
+      "recovered_log_sha256": "f3f1cf9046da52c1c0b6a419a0db885e3cd10366730b13fa4323b5f471b44378",
+      "returncode": null,
+      "natural_completion": false,
+      "errors": [
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+        "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Dictionary'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658840,
+      "job_name": "linux regression shard 12",
+      "platform": "linux",
+      "artifact_id": 16639353662,
+      "case": "test_pixelboats_render_pending",
+      "cause": "q9-render-journal",
+      "status": "failed",
+      "log": "test_pixelboats_render_pending.log",
+      "log_sha256": "4554169c86b26ba1bff747bb0961d2bd8128320ec62671bc08434a01146030a9",
+      "recovered_log_sha256": "4554169c86b26ba1bff747bb0961d2bd8128320ec62671bc08434a01146030a9",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "SCRIPT ERROR: Invalid assignment of property or key '_render_pending_compact' with value of type 'bool' on a base object of type 'RefCounted (CyberSimulationWorker)'.",
+        "SCRIPT ERROR: Invalid assignment of property or key '_render_pending_compact' with value of type 'bool' on a base object of type 'RefCounted (CyberSimulationWorker)'.",
+        "SCRIPT ERROR: Invalid assignment of property or key '_render_pending_compact' with value of type 'bool' on a base object of type 'RefCounted (CyberSimulationWorker)'.",
+        "SCRIPT ERROR: Invalid assignment of property or key '_render_pending_compact' with value of type 'bool' on a base object of type 'RefCounted (CyberSimulationWorker)'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658841,
+      "job_name": "linux regression shard 16",
+      "platform": "linux",
+      "artifact_id": 16640606499,
+      "case": "test_mainline_feature_water_native_burst",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_mainline_feature_water_native_burst.log",
+      "log_sha256": "f1c01638b7c548982917d1116c214b8af4b8884bb7dc73281c0c0c36498fb6d1",
+      "recovered_log_sha256": "f1c01638b7c548982917d1116c214b8af4b8884bb7dc73281c0c0c36498fb6d1",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+        "ERROR: WORKBENCH_WAVE_RENDER: eleven selected and four legacy Water starts",
+        "ERROR: WORKBENCH_WAVE_RENDER: all eleven explicit tuning profiles",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed E_confirmation",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed C"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658841,
+      "job_name": "linux regression shard 16",
+      "platform": "linux",
+      "artifact_id": 16640606499,
+      "case": "test_object_shard_original_exact_debris",
+      "cause": "m5-original-input-context",
+      "status": "timeout",
+      "log": "test_object_shard_original_exact_debris.log",
+      "log_sha256": "bba6f5c13f13e7445ace18d17a873a724e955bf1375b70e065a32f832b44e570",
+      "recovered_log_sha256": "bba6f5c13f13e7445ace18d17a873a724e955bf1375b70e065a32f832b44e570",
+      "returncode": null,
+      "natural_completion": false,
+      "errors": [
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+        "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Dictionary'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658845,
+      "job_name": "linux regression shard 15",
+      "platform": "linux",
+      "artifact_id": 16640475962,
+      "case": "test_object_shard_original_exact_compact",
+      "cause": "m5-original-input-context",
+      "status": "timeout",
+      "log": "test_object_shard_original_exact_compact.log",
+      "log_sha256": "597e9eeac605300240a5534661d178e2e75449ce8cb9614f694ca9d894f35139",
+      "recovered_log_sha256": "597e9eeac605300240a5534661d178e2e75449ce8cb9614f694ca9d894f35139",
+      "returncode": null,
+      "natural_completion": false,
+      "errors": [
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+        "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Dictionary'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658847,
+      "job_name": "linux regression shard 2",
+      "platform": "linux",
+      "artifact_id": 16639029805,
+      "case": "test_workbench_water_composition",
+      "cause": "water-pilot-choice-contract",
+      "status": "failed",
+      "log": "test_workbench_water_composition.log",
+      "log_sha256": "bc4a3ff8a7077d12ed8baddde4d91a7d9448d95716cbbd71b855ae54e65e9e74",
+      "recovered_log_sha256": "bc4a3ff8a7077d12ed8baddde4d91a7d9448d95716cbbd71b855ae54e65e9e74",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "SCRIPT ERROR: Invalid access to property or key 'applied' on a base object of type 'Control (PilotChoice)'.",
+        "SCRIPT ERROR: Invalid access to property or key 'applied' on a base object of type 'Control (PilotChoice)'.",
+        "ERROR: WATER_COMPOSITION: a byte-identical full refresh rebinds the exact two certified planes",
+        "SCRIPT ERROR: Invalid access to property or key 'applied' on a base object of type 'Control (PilotChoice)'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800658901,
+      "job_name": "linux regression shard 6",
+      "platform": "linux",
+      "artifact_id": 16639710445,
+      "case": "test_wave_flow",
+      "cause": "wave-save-format",
+      "status": "failed",
+      "log": "test_wave_flow.log",
+      "log_sha256": "308e9d07956677e25fa0df2d5ba23e6c0604d27506b22ede28089b448ba12aa9",
+      "recovered_log_sha256": "308e9d07956677e25fa0df2d5ba23e6c0604d27506b22ede28089b448ba12aa9",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: WAVE_FLOW: physical save explicitly refuses retained flux omission",
+        "ERROR: WAVE_FLOW: save refusal is nondestructive and format is unsupported"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660078,
+      "job_name": "linux regression shard 20",
+      "platform": "linux",
+      "artifact_id": 16640011585,
+      "case": "test_selective_render_union_007",
+      "cause": "palette-vapour-source-contracts",
+      "status": "failed",
+      "log": "test_selective_render_union_007.log",
+      "log_sha256": "02ffaec47b2a1566fc67587a350ee868001435f07baaee6dda8d791abe8ce428",
+      "recovered_log_sha256": "02ffaec47b2a1566fc67587a350ee868001435f07baaee6dda8d791abe8ce428",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660111,
+      "job_name": "linux regression shard 21",
+      "platform": "linux",
+      "artifact_id": 16639617636,
+      "case": "test_water_dynamics_graphical_canal_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_canal_006.log",
+      "log_sha256": "a6ca2a486ae3ae4362fa182a64229030a3c7b0da28f15ecea5678f9b06a91e45",
+      "recovered_log_sha256": "a6ca2a486ae3ae4362fa182a64229030a3c7b0da28f15ecea5678f9b06a91e45",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "canal-006"
+      }
+    },
+    {
+      "job_id": 150800660121,
+      "job_name": "linux regression shard 19",
+      "platform": "linux",
+      "artifact_id": 16639986172,
+      "case": "test_workbench_actor_interaction",
+      "cause": "canonical-initial-physical-owner",
+      "status": "failed",
+      "log": "test_workbench_actor_interaction.log",
+      "log_sha256": "73fcf182ab5f316e2bf90bfa395b78795b059fcca94826301811ba9b066768db",
+      "recovered_log_sha256": "73fcf182ab5f316e2bf90bfa395b78795b059fcca94826301811ba9b066768db",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: WB_ACTOR_COMPOSE: requested pointer point is visible"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660190,
+      "job_name": "linux regression shard 18",
+      "platform": "linux",
+      "artifact_id": 16639920763,
+      "case": "test_mainline_feature_water_scalar",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_mainline_feature_water_scalar.log",
+      "log_sha256": "66f8c6aaee6ba440665f795be1f60aa75fb822f344e6851d7864f5798d6f11c4",
+      "recovered_log_sha256": "66f8c6aaee6ba440665f795be1f60aa75fb822f344e6851d7864f5798d6f11c4",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+        "ERROR: WORKBENCH_WAVE_RENDER: eleven selected and four legacy Water starts",
+        "ERROR: WORKBENCH_WAVE_RENDER: all eleven explicit tuning profiles",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed E_confirmation",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed C"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660195,
+      "job_name": "linux regression shard 23",
+      "platform": "linux",
+      "artifact_id": 16639532269,
+      "case": "test_pixelboats_large_world_display",
+      "cause": "graphical-vehicle-routing",
+      "status": "failed",
+      "log": "test_pixelboats_large_world_display.log",
+      "log_sha256": "f20c9b6fecc775beb1ba327474a8774fdb5c8121185d4b56e52884262b1443a7",
+      "recovered_log_sha256": "f20c9b6fecc775beb1ba327474a8774fdb5c8121185d4b56e52884262b1443a7",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS LONG COAST: actual graphical renderer required",
+        "ERROR: PIXELBOATS LONG COAST: physical owners retired and native thread joined"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660195,
+      "job_name": "linux regression shard 23",
+      "platform": "linux",
+      "artifact_id": 16639532269,
+      "case": "test_water_dynamics_graphical_coast_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_coast_006.log",
+      "log_sha256": "6f55ef7709aaf09966140cc47576b39d82245ccbb715f4d1bce8a8c2d0040658",
+      "recovered_log_sha256": "6f55ef7709aaf09966140cc47576b39d82245ccbb715f4d1bce8a8c2d0040658",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "coast-006"
+      }
+    },
+    {
+      "job_id": 150800660223,
+      "job_name": "linux regression shard 22",
+      "platform": "linux",
+      "artifact_id": 16640212542,
+      "case": "test_cumulative_vehicle_navigation",
+      "cause": "graphical-vehicle-routing",
+      "status": "failed",
+      "log": "test_cumulative_vehicle_navigation.log",
+      "log_sha256": "c14295d0531d29d1aa545ab45f5526b3db2d77bb7107ee129c4910e416b5eedd",
+      "recovered_log_sha256": "c14295d0531d29d1aa545ab45f5526b3db2d77bb7107ee129c4910e416b5eedd",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: CUMULATIVE_VEHICLES: actual graphical application required for ordinary focus/input qualification"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660223,
+      "job_name": "linux regression shard 22",
+      "platform": "linux",
+      "artifact_id": 16640212542,
+      "case": "test_water_dynamics_graphical_cavern_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_cavern_006.log",
+      "log_sha256": "e8c7f6961c02c5277cd0c8ea3ed5c0de154624971950abb6d2d070089fedb63b",
+      "recovered_log_sha256": "e8c7f6961c02c5277cd0c8ea3ed5c0de154624971950abb6d2d070089fedb63b",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "cavern-006"
+      }
+    },
+    {
+      "job_id": 150800660226,
+      "job_name": "linux regression shard 24",
+      "platform": "linux",
+      "artifact_id": 16640190764,
+      "case": "test_pixelboats_large_world_display_compact",
+      "cause": "graphical-vehicle-routing",
+      "status": "failed",
+      "log": "test_pixelboats_large_world_display_compact.log",
+      "log_sha256": "f20c9b6fecc775beb1ba327474a8774fdb5c8121185d4b56e52884262b1443a7",
+      "recovered_log_sha256": "f20c9b6fecc775beb1ba327474a8774fdb5c8121185d4b56e52884262b1443a7",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS LONG COAST: actual graphical renderer required",
+        "ERROR: PIXELBOATS LONG COAST: physical owners retired and native thread joined"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660226,
+      "job_name": "linux regression shard 24",
+      "platform": "linux",
+      "artifact_id": 16640190764,
+      "case": "test_vapour_zero_source_render",
+      "cause": "palette-vapour-source-contracts",
+      "status": "failed",
+      "log": "test_vapour_zero_source_render.log",
+      "log_sha256": "1938dcf872ef81af93aa83595e76252e09bb62045cf771881ad2a9dc74086668",
+      "recovered_log_sha256": "1938dcf872ef81af93aa83595e76252e09bb62045cf771881ad2a9dc74086668",
+      "returncode": 16,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+        "ERROR: certified botanical plane seeded or scheduled history",
+        "ERROR: certified zero source still scheduled a framebuffer pass",
+        "ERROR: certified botanical plane seeded or scheduled history",
+        "ERROR: certified zero source still scheduled a framebuffer pass",
+        "ERROR: certified botanical plane seeded or scheduled history",
+        "ERROR: certified zero source still scheduled a framebuffer pass",
+        "ERROR: adverse control did not start with certified zero sources",
+        "ERROR: adverse control did not start with certified zero sources",
+        "ERROR: adverse control did not start with certified zero sources",
+        "ERROR: adverse control did not start with certified zero sources",
+        "ERROR: adverse control did not start with certified zero sources",
+        "ERROR: adverse control did not start with certified zero sources",
+        "ERROR: adverse control did not start with certified zero sources",
+        "ERROR: reset gas-free plane did not preserve invalid-history state",
+        "ERROR: zero-source resize fabricated a history generation",
+        "ERROR: quality-toggle reset revived old vapour"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660226,
+      "job_name": "linux regression shard 24",
+      "platform": "linux",
+      "artifact_id": 16640190764,
+      "case": "test_water_dynamics_graphical_floodplain_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_floodplain_006.log",
+      "log_sha256": "a2eb11b379d7ea1f9c4975b7286c234dc17f0f8454e65e4e6465679004797192",
+      "recovered_log_sha256": "a2eb11b379d7ea1f9c4975b7286c234dc17f0f8454e65e4e6465679004797192",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "floodplain-006"
+      }
+    },
+    {
+      "job_id": 150800660401,
+      "job_name": "linux regression shard 26",
+      "platform": "linux",
+      "artifact_id": 16640082520,
+      "case": "test_water_dynamics_graphical_lip_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_lip_006.log",
+      "log_sha256": "3aaed2526394fbd0f264dbac3b1ed7c15b5a1c7e2866a0e38f2da116187c13b2",
+      "recovered_log_sha256": "3aaed2526394fbd0f264dbac3b1ed7c15b5a1c7e2866a0e38f2da116187c13b2",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "lip-006"
+      }
+    },
+    {
+      "job_id": 150800660404,
+      "job_name": "linux regression shard 25",
+      "platform": "linux",
+      "artifact_id": 16640166090,
+      "case": "test_water_dynamics_graphical_gorge_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_gorge_006.log",
+      "log_sha256": "ef17e0c284b17f75c54b190d68af65ae91d652f338d9a42fa3d8202df03f30b3",
+      "recovered_log_sha256": "ef17e0c284b17f75c54b190d68af65ae91d652f338d9a42fa3d8202df03f30b3",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "gorge-006"
+      }
+    },
+    {
+      "job_id": 150800660596,
+      "job_name": "linux regression shard 27",
+      "platform": "linux",
+      "artifact_id": 16640181614,
+      "case": "test_pixelboats_marine_flooding",
+      "cause": "marine-legacy-direct-restore",
+      "status": "failed",
+      "log": "test_pixelboats_marine_flooding.log",
+      "log_sha256": "d85a1b30f40c52b853ffe0cc6d9450719722b007d65274350e2aca63eb1822c5",
+      "recovered_log_sha256": "d85a1b30f40c52b853ffe0cc6d9450719722b007d65274350e2aca63eb1822c5",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: legacy exact cells migrate without inventing mechanism history",
+        "ERROR: legacy exact cells migrate without inventing mechanism history"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800660596,
+      "job_name": "linux regression shard 27",
+      "platform": "linux",
+      "artifact_id": 16640181614,
+      "case": "test_water_dynamics_graphical_mountain_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_mountain_006.log",
+      "log_sha256": "ea9063ed48f0936225a2bc10988d0864782b7f8acd2e4a17e581166889467ee6",
+      "recovered_log_sha256": "ea9063ed48f0936225a2bc10988d0864782b7f8acd2e4a17e581166889467ee6",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "mountain-006"
+      }
+    },
+    {
+      "job_id": 150800661452,
+      "job_name": "linux regression shard 31",
+      "platform": "linux",
+      "artifact_id": 16639239485,
+      "case": "test_water_dynamics_graphical_spillway_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_spillway_006.log",
+      "log_sha256": "a7fa49456db798f519b8acd8c2577babc69beb3396827f352157f80c57bca556",
+      "recovered_log_sha256": "a7fa49456db798f519b8acd8c2577babc69beb3396827f352157f80c57bca556",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "spillway-006"
+      }
+    },
+    {
+      "job_id": 150800661468,
+      "job_name": "linux regression shard 28",
+      "platform": "linux",
+      "artifact_id": 16640535589,
+      "case": "test_object_shard_m5_native_reciprocal",
+      "cause": "m5-reciprocal-protected-edit",
+      "status": "failed",
+      "log": "test_object_shard_m5_native_reciprocal.log",
+      "log_sha256": "6a4f00b517ea165b89cabd0f05a02f5b2d1bc5a8d682d9fe5ff050eabdab0cea",
+      "recovered_log_sha256": "6a4f00b517ea165b89cabd0f05a02f5b2d1bc5a8d682d9fe5ff050eabdab0cea",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800661468,
+      "job_name": "linux regression shard 28",
+      "platform": "linux",
+      "artifact_id": 16640535589,
+      "case": "test_water_dynamics_graphical_oil_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_oil_006.log",
+      "log_sha256": "20948005e8f2bf776c144bbc24667a172ce3f67fd709728b60446bc56a5b830d",
+      "recovered_log_sha256": "20948005e8f2bf776c144bbc24667a172ce3f67fd709728b60446bc56a5b830d",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "oil-006"
+      }
+    },
+    {
+      "job_id": 150800661474,
+      "job_name": "linux regression shard 30",
+      "platform": "linux",
+      "artifact_id": 16640206932,
+      "case": "test_water_dynamics_graphical_river_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_river_006.log",
+      "log_sha256": "ca97bfdeeda4fe1633a1630b7b991db202f5992792e8a083e867c349382e9f1e",
+      "recovered_log_sha256": "ca97bfdeeda4fe1633a1630b7b991db202f5992792e8a083e867c349382e9f1e",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "river-006"
+      }
+    },
+    {
+      "job_id": 150800661477,
+      "job_name": "linux regression shard 29",
+      "platform": "linux",
+      "artifact_id": 16640475350,
+      "case": "test_water_dynamics_graphical_reservoir_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_reservoir_006.log",
+      "log_sha256": "8115e766b0db8f10798f4249872a811049f97676338f289ac31c0577b6e19ac8",
+      "recovered_log_sha256": "8115e766b0db8f10798f4249872a811049f97676338f289ac31c0577b6e19ac8",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+      ],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "reservoir-006"
+      }
+    },
+    {
+      "job_id": 150800661477,
+      "job_name": "linux regression shard 29",
+      "platform": "linux",
+      "artifact_id": 16640475350,
+      "case": "test_workbench_edit_ordering",
+      "cause": "detached-fixture-node-lifetime",
+      "status": "failed",
+      "log": "test_workbench_edit_ordering.log",
+      "log_sha256": "5000932b40bd307d10996da72ea9c471f04cdd69e897d7074bc261d6d150f1a7",
+      "recovered_log_sha256": "5000932b40bd307d10996da72ea9c471f04cdd69e897d7074bc261d6d150f1a7",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: 14 RIDs of type \"Canvas\" were leaked.",
+        "WARNING: 206 RIDs of type \"CanvasItem\" were leaked.",
+        "WARNING: 613 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 14 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.",
+        "ERROR: 15 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+        "ERROR: 66 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+        "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800661827,
+      "job_name": "linux regression shard 34",
+      "platform": "linux",
+      "artifact_id": 16640637150,
+      "case": "test_object_shard_m5_original_compact_rest",
+      "cause": "m5-original-rest-contract",
+      "status": "failed",
+      "log": "test_object_shard_m5_original_compact_rest.log",
+      "log_sha256": "0228ed6ce17bd4f43b9f7e8ee065b17583e047f5f1b2b2541268a8aa426f723f",
+      "recovered_log_sha256": "0228ed6ce17bd4f43b9f7e8ee065b17583e047f5f1b2b2541268a8aa426f723f",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800662750,
+      "job_name": "linux regression shard 39",
+      "platform": "linux",
+      "artifact_id": 16641590101,
+      "case": "test_pixelboats_voyage_migration",
+      "cause": "cp05-historical-input-and-catalogue",
+      "status": "failed",
+      "log": "test_pixelboats_voyage_migration.log",
+      "log_sha256": "06c837cc5ea13295494b1bb4b8102816125850e5b7e844b77d79f80f03f8124f",
+      "recovered_log_sha256": "06c837cc5ea13295494b1bb4b8102816125850e5b7e844b77d79f80f03f8124f",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS VOYAGE: authenticated CP05 voyage supplied"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800663942,
+      "job_name": "linux regression shard 48",
+      "platform": "linux",
+      "artifact_id": 16641052049,
+      "case": "test_palette_crossfade_render",
+      "cause": "palette-vapour-source-contracts",
+      "status": "failed",
+      "log": "test_palette_crossfade_render.log",
+      "log_sha256": "cdbf24c2bc77bd3125c48689a82549f79c4643c60c095abfd89c24cbb5f5d4e5",
+      "recovered_log_sha256": "cdbf24c2bc77bd3125c48689a82549f79c4643c60c095abfd89c24cbb5f5d4e5",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+        "ERROR: PALETTE_CROSSFADE_RENDER: ID 2 condition 255 blend 0.0 differs from the registered base/full mixture",
+        "ERROR: PALETTE_CROSSFADE_RENDER: ID 14 condition 255 blend 0.0 differs from the registered base/full mixture",
+        "ERROR: PALETTE_CROSSFADE_RENDER: ID 26 condition 255 blend 0.0 differs from the registered base/full mixture",
+        "ERROR: PALETTE_CROSSFADE_RENDER: ID 2 condition 255 blend 0.5 differs from the registered base/full mixture",
+        "ERROR: PALETTE_CROSSFADE_RENDER: ID 14 condition 255 blend 0.5 differs from the registered base/full mixture",
+        "ERROR: PALETTE_CROSSFADE_RENDER: ID 26 condition 255 blend 0.5 differs from the registered base/full mixture"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800663942,
+      "job_name": "linux regression shard 48",
+      "platform": "linux",
+      "artifact_id": 16641052049,
+      "case": "test_pixelboats_pressure_bulk_flooding",
+      "cause": "b2-diagnostic-identities",
+      "status": "failed",
+      "log": "test_pixelboats_pressure_bulk_flooding.log",
+      "log_sha256": "7877413c72ac85385996af588d1cca06e6666cf681ac01cd664fc5705afb99ba",
+      "recovered_log_sha256": "7877413c72ac85385996af588d1cca06e6666cf681ac01cd664fc5705afb99ba",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: legacy exact cells migrate without inventing mechanism history",
+        "ERROR: PF bulk has distinct native physical identity"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800663996,
+      "job_name": "linux regression shard 49",
+      "platform": "linux",
+      "artifact_id": 16641026802,
+      "case": "test_palette_fragment_source_contract",
+      "cause": "palette-vapour-source-contracts",
+      "status": "failed",
+      "log": "test_palette_fragment_source_contract.log",
+      "log_sha256": "61c241618dadcd2efc5d1632794c8ee4001d76351b43b4da46d60b0ec592914b",
+      "recovered_log_sha256": "61c241618dadcd2efc5d1632794c8ee4001d76351b43b4da46d60b0ec592914b",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800664087,
+      "job_name": "linux regression shard 50",
+      "platform": "linux",
+      "artifact_id": 16641140822,
+      "case": "test_pixelboats_pressure_checkpoint",
+      "cause": "pressure-cumulative-identities",
+      "status": "failed",
+      "log": "test_pixelboats_pressure_checkpoint.log",
+      "log_sha256": "a16a04cd58c4cc24ebc8a021049c055c906a9ee47fd61b87bc992a22b5f4b18c",
+      "recovered_log_sha256": "a16a04cd58c4cc24ebc8a021049c055c906a9ee47fd61b87bc992a22b5f4b18c",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS_CHECKPOINT: explicit capsule and native pressure law versions"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800664127,
+      "job_name": "linux regression shard 51",
+      "platform": "linux",
+      "artifact_id": 16641250557,
+      "case": "test_pixelboats_pressure_voyage",
+      "cause": "pressure-cumulative-identities",
+      "status": "failed",
+      "log": "test_pixelboats_pressure_voyage.log",
+      "log_sha256": "61a0e75a4b8a488451965b2b7f2c1345ca18e819460108967160c0fb923cf39c",
+      "recovered_log_sha256": "61a0e75a4b8a488451965b2b7f2c1345ca18e819460108967160c0fb923cf39c",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS VOYAGE: complete independent pressure voyage / pressure_bulk",
+        "ERROR: PIXELBOATS VOYAGE: selected law owns its native format and capsule"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150800664260,
+      "job_name": "linux regression shard 54",
+      "platform": "linux",
+      "artifact_id": 16641166338,
+      "case": "test_play_life007_failed_session_restart",
+      "cause": "failed-session-intent-timing",
+      "status": "failed",
+      "log": "test_play_life007_failed_session_restart.log",
+      "log_sha256": "b779fe312e8f5975f3736b789bd1100d5a933b66992d2939f208e7d637eaa53c",
+      "recovered_log_sha256": "b779fe312e8f5975f3736b789bd1100d5a933b66992d2939f208e7d637eaa53c",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PLAY_LIFE007: stuntbuggy: unaccepted pending mode differs from completed worker context",
+        "ERROR: PLAY_LIFE007: all five native-failed composed sessions recover through fresh Main"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244130,
+      "job_name": "windows regression shard 1",
+      "platform": "windows",
+      "artifact_id": 16639074520,
+      "case": "test_workbench_water_composition",
+      "cause": "water-pilot-choice-contract",
+      "status": "failed",
+      "log": "test_workbench_water_composition.log",
+      "log_sha256": "95367d5b272d85d20f7021dc345e54c6c8e579752848accce1021f90b0092f80",
+      "recovered_log_sha256": "95367d5b272d85d20f7021dc345e54c6c8e579752848accce1021f90b0092f80",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "SCRIPT ERROR: Invalid access to property or key 'applied' on a base object of type 'Control (PilotChoice)'.",
+        "SCRIPT ERROR: Invalid access to property or key 'applied' on a base object of type 'Control (PilotChoice)'.",
+        "ERROR: WATER_COMPOSITION: a byte-identical full refresh rebinds the exact two certified planes",
+        "SCRIPT ERROR: Invalid access to property or key 'applied' on a base object of type 'Control (PilotChoice)'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244165,
+      "job_name": "windows regression shard 11",
+      "platform": "windows",
+      "artifact_id": 16640211276,
+      "case": "test_workbench_mechanical_biology_return",
+      "cause": "protected-native-edit-refusal",
+      "status": "failed",
+      "log": "test_workbench_mechanical_biology_return.log",
+      "log_sha256": "73d93ae7045c0899450ec50e9d654d5389db9c8f9d05cea8d4276037b13afe37",
+      "recovered_log_sha256": "73d93ae7045c0899450ec50e9d654d5389db9c8f9d05cea8d4276037b13afe37",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244190,
+      "job_name": "windows regression shard 4",
+      "platform": "windows",
+      "artifact_id": 16639557897,
+      "case": "test_pixelboats_voyage_migration",
+      "cause": "cp05-historical-input-and-catalogue",
+      "status": "failed",
+      "log": "test_pixelboats_voyage_migration.log",
+      "log_sha256": "80c036909b8b3380a6c64b26ebee726f80147743be5d5998a638b90e7d7d0725",
+      "recovered_log_sha256": "80c036909b8b3380a6c64b26ebee726f80147743be5d5998a638b90e7d7d0725",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS VOYAGE: authenticated CP05 voyage supplied"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244190,
+      "job_name": "windows regression shard 4",
+      "platform": "windows",
+      "artifact_id": 16639557897,
+      "case": "test_workbench_running_workshop",
+      "cause": "canonical-initial-physical-owner",
+      "status": "failed",
+      "log": "test_workbench_running_workshop.log",
+      "log_sha256": "345686bcff620ae8ff74b6b9c3f4db833ba0517da127f89f45ff9aaef78f9d19",
+      "recovered_log_sha256": "345686bcff620ae8ff74b6b9c3f4db833ba0517da127f89f45ff9aaef78f9d19",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244202,
+      "job_name": "windows regression shard 3",
+      "platform": "windows",
+      "artifact_id": 16639717051,
+      "case": "test_workbench_paused_step_adoption",
+      "cause": "worker-queue-signature",
+      "status": "failed",
+      "log": "test_workbench_paused_step_adoption.log",
+      "log_sha256": "bcac89195db60a289681dfa03136b95b31583ee7a30e61d66719408a7e681337",
+      "recovered_log_sha256": "bcac89195db60a289681dfa03136b95b31583ee7a30e61d66719408a7e681337",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "SCRIPT ERROR: Parse Error: The function signature doesn't match the parent. Parent signature is \"queue_lab(Dictionary, bool = <default>, bool = <default>) -> bool\".",
+        "ERROR: Failed to load script \"res://tests/test_workbench_paused_step_adoption.gd\" with error \"Parse error\"."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244208,
+      "job_name": "windows regression shard 12",
+      "platform": "windows",
+      "artifact_id": 16640187150,
+      "case": "test_pixelboats_pressure_checkpoint",
+      "cause": "pressure-cumulative-identities",
+      "status": "failed",
+      "log": "test_pixelboats_pressure_checkpoint.log",
+      "log_sha256": "4d9c3099d61d03d7eda4f0171f2fc7a29d811cd4dcc329f122b7f72b3a5ad7b2",
+      "recovered_log_sha256": "4d9c3099d61d03d7eda4f0171f2fc7a29d811cd4dcc329f122b7f72b3a5ad7b2",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS_CHECKPOINT: explicit capsule and native pressure law versions"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244243,
+      "job_name": "windows regression shard 14",
+      "platform": "windows",
+      "artifact_id": 16640280098,
+      "case": "test_pixelboats_breach_aperture",
+      "cause": "b2-diagnostic-identities",
+      "status": "failed",
+      "log": "test_pixelboats_breach_aperture.log",
+      "log_sha256": "8fa9939dbaace51af66cd8349c302dcc4652934f6502d59ec84d7047e95e2323",
+      "recovered_log_sha256": "8fa9939dbaace51af66cd8349c302dcc4652934f6502d59ec84d7047e95e2323",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244274,
+      "job_name": "windows regression shard 16",
+      "platform": "windows",
+      "artifact_id": 16639298611,
+      "case": "test_mainline_feature_water_native_burst",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_mainline_feature_water_native_burst.log",
+      "log_sha256": "56e92a056f17b46cef2972cf2d6ef1f7b96f091fb790c1ff69529d7898061332",
+      "recovered_log_sha256": "56e92a056f17b46cef2972cf2d6ef1f7b96f091fb790c1ff69529d7898061332",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: WORKBENCH_WAVE_RENDER: eleven selected and four legacy Water starts",
+        "ERROR: WORKBENCH_WAVE_RENDER: all eleven explicit tuning profiles",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed E_confirmation",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed C"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244274,
+      "job_name": "windows regression shard 16",
+      "platform": "windows",
+      "artifact_id": 16639298611,
+      "case": "test_workbench_actor_interaction",
+      "cause": "canonical-initial-physical-owner",
+      "status": "failed",
+      "log": "test_workbench_actor_interaction.log",
+      "log_sha256": "09719a0e737def5a548c2ebfadaf28b586f58a9e8528dcec0e400750eec74fd2",
+      "recovered_log_sha256": "09719a0e737def5a548c2ebfadaf28b586f58a9e8528dcec0e400750eec74fd2",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: WB_ACTOR_COMPOSE: requested pointer point is visible"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244290,
+      "job_name": "windows regression shard 7",
+      "platform": "windows",
+      "artifact_id": 16639736990,
+      "case": "test_pixelboats_pressure_bulk_flooding",
+      "cause": "b2-diagnostic-identities",
+      "status": "failed",
+      "log": "test_pixelboats_pressure_bulk_flooding.log",
+      "log_sha256": "3b209ffe70c4289ea1f81f6425921ea8b585a0ca95a2582050849aee2d5398f0",
+      "recovered_log_sha256": "3b209ffe70c4289ea1f81f6425921ea8b585a0ca95a2582050849aee2d5398f0",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: legacy exact cells migrate without inventing mechanism history",
+        "ERROR: PF bulk has distinct native physical identity"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244332,
+      "job_name": "windows regression shard 17",
+      "platform": "windows",
+      "artifact_id": 16640370334,
+      "case": "test_mainline_feature_water_native_single",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_mainline_feature_water_native_single.log",
+      "log_sha256": "56e92a056f17b46cef2972cf2d6ef1f7b96f091fb790c1ff69529d7898061332",
+      "recovered_log_sha256": "56e92a056f17b46cef2972cf2d6ef1f7b96f091fb790c1ff69529d7898061332",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: WORKBENCH_WAVE_RENDER: eleven selected and four legacy Water starts",
+        "ERROR: WORKBENCH_WAVE_RENDER: all eleven explicit tuning profiles",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed E_confirmation",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed C"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801244471,
+      "job_name": "windows regression shard 15",
+      "platform": "windows",
+      "artifact_id": 16639673494,
+      "case": "test_pixelboats_breach_head",
+      "cause": "b2-diagnostic-identities",
+      "status": "failed",
+      "log": "test_pixelboats_breach_head.log",
+      "log_sha256": "92a92524d5fb5ee14b6667eb9f737a00c6e3a06b2eb12a98400ba1bfb6f2512a",
+      "recovered_log_sha256": "92a92524d5fb5ee14b6667eb9f737a00c6e3a06b2eb12a98400ba1bfb6f2512a",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity",
+        "ERROR: bulk aperture fixture retains exact B2 native identity"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801245454,
+      "job_name": "windows regression shard 18",
+      "platform": "windows",
+      "artifact_id": 16640281213,
+      "case": "test_mainline_feature_water_scalar",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_mainline_feature_water_scalar.log",
+      "log_sha256": "d93114e8aeaa03895fdd33a7d9fc2fe93132bfc2dfdec81601d304be63080c7f",
+      "recovered_log_sha256": "d93114e8aeaa03895fdd33a7d9fc2fe93132bfc2dfdec81601d304be63080c7f",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: WORKBENCH_WAVE_RENDER: eleven selected and four legacy Water starts",
+        "ERROR: WORKBENCH_WAVE_RENDER: all eleven explicit tuning profiles",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed E_confirmation",
+        "ERROR: WORKBENCH_WAVE_RENDER: required cumulative witness completed C"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801245587,
+      "job_name": "windows regression shard 21",
+      "platform": "windows",
+      "artifact_id": 16639974036,
+      "case": "test_water_dynamics_graphical_canal_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_canal_006.log",
+      "log_sha256": "03e3ee97754681117fe017c91e92a1582aaa45dce9a2d93498eddb2b211ce07d",
+      "recovered_log_sha256": "03e3ee97754681117fe017c91e92a1582aaa45dce9a2d93498eddb2b211ce07d",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "canal-006"
+      }
+    },
+    {
+      "job_id": 150801245853,
+      "job_name": "windows regression shard 25",
+      "platform": "windows",
+      "artifact_id": 16639658616,
+      "case": "test_water_dynamics_graphical_gorge_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_gorge_006.log",
+      "log_sha256": "590065776a4277f11fb666394d8ce8ab67638275d05105a16e59f46a5c32cbae",
+      "recovered_log_sha256": "590065776a4277f11fb666394d8ce8ab67638275d05105a16e59f46a5c32cbae",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "gorge-006"
+      }
+    },
+    {
+      "job_id": 150801245879,
+      "job_name": "windows regression shard 22",
+      "platform": "windows",
+      "artifact_id": 16640564938,
+      "case": "test_object_shard_original_exact_compact",
+      "cause": "m5-original-input-context",
+      "status": "timeout",
+      "log": "test_object_shard_original_exact_compact.log",
+      "log_sha256": "2c3ab68fd8706d7e0535635210c6908bcb9c2866e199bda6bcdcac623359eaa6",
+      "recovered_log_sha256": "2c3ab68fd8706d7e0535635210c6908bcb9c2866e199bda6bcdcac623359eaa6",
+      "returncode": null,
+      "natural_completion": false,
+      "errors": [
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+        "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Dictionary'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801245879,
+      "job_name": "windows regression shard 22",
+      "platform": "windows",
+      "artifact_id": 16640564938,
+      "case": "test_selective_render_union_007",
+      "cause": "palette-vapour-source-contracts",
+      "status": "failed",
+      "log": "test_selective_render_union_007.log",
+      "log_sha256": "872a59dad9be09a8877c3fae86b884e8e6d466fcd5bae79dbd6c6884d5017cdc",
+      "recovered_log_sha256": "872a59dad9be09a8877c3fae86b884e8e6d466fcd5bae79dbd6c6884d5017cdc",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801245879,
+      "job_name": "windows regression shard 22",
+      "platform": "windows",
+      "artifact_id": 16640564938,
+      "case": "test_water_dynamics_graphical_cavern_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_cavern_006.log",
+      "log_sha256": "685955a00b71b1bbd105aba05a717b62a40abc14282fa0407ef4410da107b1df",
+      "recovered_log_sha256": "685955a00b71b1bbd105aba05a717b62a40abc14282fa0407ef4410da107b1df",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "cavern-006"
+      }
+    },
+    {
+      "job_id": 150801245883,
+      "job_name": "windows regression shard 24",
+      "platform": "windows",
+      "artifact_id": 16641326256,
+      "case": "test_object_shard_original_exact_full",
+      "cause": "m5-original-input-context",
+      "status": "timeout",
+      "log": "test_object_shard_original_exact_full.log",
+      "log_sha256": "13c7387730b267de687ac6d52a20214843e9f98c7f3be9ac69171c885d522830",
+      "recovered_log_sha256": "13c7387730b267de687ac6d52a20214843e9f98c7f3be9ac69171c885d522830",
+      "returncode": null,
+      "natural_completion": false,
+      "errors": [
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+        "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Dictionary'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801245883,
+      "job_name": "windows regression shard 24",
+      "platform": "windows",
+      "artifact_id": 16641326256,
+      "case": "test_water_dynamics_graphical_floodplain_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_floodplain_006.log",
+      "log_sha256": "2ee4c0fcabe3aef3df443856a32737a1da53fcaa7f796ad00fcb48bb0c058fa5",
+      "recovered_log_sha256": "2ee4c0fcabe3aef3df443856a32737a1da53fcaa7f796ad00fcb48bb0c058fa5",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "floodplain-006"
+      }
+    },
+    {
+      "job_id": 150801245949,
+      "job_name": "windows regression shard 26",
+      "platform": "windows",
+      "artifact_id": 16640212776,
+      "case": "test_water_dynamics_graphical_lip_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_lip_006.log",
+      "log_sha256": "38d70adead9aede9f295e485ea0532994784db5c7fe75ed8d553727082a8569e",
+      "recovered_log_sha256": "38d70adead9aede9f295e485ea0532994784db5c7fe75ed8d553727082a8569e",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "lip-006"
+      }
+    },
+    {
+      "job_id": 150801245949,
+      "job_name": "windows regression shard 26",
+      "platform": "windows",
+      "artifact_id": 16640212776,
+      "case": "test_workbench_edit_ordering",
+      "cause": "detached-fixture-node-lifetime",
+      "status": "failed",
+      "log": "test_workbench_edit_ordering.log",
+      "log_sha256": "08d092a1695b5694ee2c9e4e145ead2a52d0c6c22dc7e800b8dc124ccc3605b4",
+      "recovered_log_sha256": "08d092a1695b5694ee2c9e4e145ead2a52d0c6c22dc7e800b8dc124ccc3605b4",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: 14 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.",
+        "ERROR: 15 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+        "ERROR: 66 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+        "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.",
+        "WARNING: 14 RIDs of type \"Canvas\" were leaked.",
+        "WARNING: 206 RIDs of type \"CanvasItem\" were leaked.",
+        "WARNING: 613 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801246282,
+      "job_name": "windows regression shard 23",
+      "platform": "windows",
+      "artifact_id": 16640787359,
+      "case": "test_object_shard_original_exact_debris",
+      "cause": "m5-original-input-context",
+      "status": "timeout",
+      "log": "test_object_shard_original_exact_debris.log",
+      "log_sha256": "e6ec0f5faa7f8156c97df677bea7f6e41591f10559f3f03f403f7a101c95edfa",
+      "recovered_log_sha256": "e6ec0f5faa7f8156c97df677bea7f6e41591f10559f3f03f403f7a101c95edfa",
+      "returncode": null,
+      "natural_completion": false,
+      "errors": [
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token",
+        "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Dictionary'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801246282,
+      "job_name": "windows regression shard 23",
+      "platform": "windows",
+      "artifact_id": 16640787359,
+      "case": "test_water_dynamics_graphical_coast_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_coast_006.log",
+      "log_sha256": "1d60a9725c5f84ce012fdc694419b75fa7d352d315ac2def206ae41e3ed9068e",
+      "recovered_log_sha256": "1d60a9725c5f84ce012fdc694419b75fa7d352d315ac2def206ae41e3ed9068e",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "coast-006"
+      }
+    },
+    {
+      "job_id": 150801247493,
+      "job_name": "windows regression shard 27",
+      "platform": "windows",
+      "artifact_id": 16641210086,
+      "case": "test_liquid_desktop_default_host",
+      "cause": "liquid-attempt-publication",
+      "status": "failed",
+      "log": "test_liquid_desktop_default_host.log",
+      "log_sha256": "1a65f4f490578e0a921f54d4127612217beba187318df1bc96246b3f028a2831",
+      "recovered_log_sha256": "1a65f4f490578e0a921f54d4127612217beba187318df1bc96246b3f028a2831",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: LIQUID_DESKTOP_DEFAULT_HOST: initial gas capacity refusal has actual native attempt readback and an explicit reason",
+        "SCRIPT ERROR: Invalid access to property or key 'kind' on a base object of type 'Dictionary'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801247493,
+      "job_name": "windows regression shard 27",
+      "platform": "windows",
+      "artifact_id": 16641210086,
+      "case": "test_water_dynamics_graphical_mountain_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_mountain_006.log",
+      "log_sha256": "f3d55b813d1ab588f18e0438ffac5d3b3657d32fee06138c33d820b6e12a53c8",
+      "recovered_log_sha256": "f3d55b813d1ab588f18e0438ffac5d3b3657d32fee06138c33d820b6e12a53c8",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "mountain-006"
+      }
+    },
+    {
+      "job_id": 150801247518,
+      "job_name": "windows regression shard 29",
+      "platform": "windows",
+      "artifact_id": 16639804132,
+      "case": "test_pixelboats_large_world_display",
+      "cause": "graphical-vehicle-routing",
+      "status": "failed",
+      "log": "test_pixelboats_large_world_display.log",
+      "log_sha256": "5b2d3f5cfd6e3b1ea416d34cfd0b041d6d2cb326f7bea400d2b7a7ba188a562d",
+      "recovered_log_sha256": "5b2d3f5cfd6e3b1ea416d34cfd0b041d6d2cb326f7bea400d2b7a7ba188a562d",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS LONG COAST: actual graphical renderer required",
+        "ERROR: PIXELBOATS LONG COAST: physical owners retired and native thread joined"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801247518,
+      "job_name": "windows regression shard 29",
+      "platform": "windows",
+      "artifact_id": 16639804132,
+      "case": "test_water_dynamics_graphical_reservoir_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_reservoir_006.log",
+      "log_sha256": "ef9a94f956a3d9d1d578c78549949ef5ed8599a0fca630759dd6c12ea83d998b",
+      "recovered_log_sha256": "ef9a94f956a3d9d1d578c78549949ef5ed8599a0fca630759dd6c12ea83d998b",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "reservoir-006"
+      }
+    },
+    {
+      "job_id": 150801247540,
+      "job_name": "windows regression shard 30",
+      "platform": "windows",
+      "artifact_id": 16640582312,
+      "case": "test_pixelboats_large_world_display_compact",
+      "cause": "graphical-vehicle-routing",
+      "status": "failed",
+      "log": "test_pixelboats_large_world_display_compact.log",
+      "log_sha256": "5b2d3f5cfd6e3b1ea416d34cfd0b041d6d2cb326f7bea400d2b7a7ba188a562d",
+      "recovered_log_sha256": "5b2d3f5cfd6e3b1ea416d34cfd0b041d6d2cb326f7bea400d2b7a7ba188a562d",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS LONG COAST: actual graphical renderer required",
+        "ERROR: PIXELBOATS LONG COAST: physical owners retired and native thread joined"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801247540,
+      "job_name": "windows regression shard 30",
+      "platform": "windows",
+      "artifact_id": 16640582312,
+      "case": "test_water_dynamics_graphical_river_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_river_006.log",
+      "log_sha256": "3ea35d144bfa882879f2c50e9b008f89d8cf4922d30c659acbc76d386d7373b3",
+      "recovered_log_sha256": "3ea35d144bfa882879f2c50e9b008f89d8cf4922d30c659acbc76d386d7373b3",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "river-006"
+      }
+    },
+    {
+      "job_id": 150801247578,
+      "job_name": "windows regression shard 31",
+      "platform": "windows",
+      "artifact_id": 16641060617,
+      "case": "test_water_dynamics_graphical_spillway_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_spillway_006.log",
+      "log_sha256": "333cb07d4e3085d86609bc1eeedbf0e7a368672e11ad497f8afbbd1ffbe97737",
+      "recovered_log_sha256": "333cb07d4e3085d86609bc1eeedbf0e7a368672e11ad497f8afbbd1ffbe97737",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "spillway-006"
+      }
+    },
+    {
+      "job_id": 150801247675,
+      "job_name": "windows regression shard 32",
+      "platform": "windows",
+      "artifact_id": 16640598822,
+      "case": "test_pixelboats_pressure_voyage",
+      "cause": "pressure-cumulative-identities",
+      "status": "failed",
+      "log": "test_pixelboats_pressure_voyage.log",
+      "log_sha256": "0f9589c5256e45415beb1b2d84618275b056742706ec0f3bb3306cd937ec2921",
+      "recovered_log_sha256": "0f9589c5256e45415beb1b2d84618275b056742706ec0f3bb3306cd937ec2921",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PIXELBOATS VOYAGE: complete independent pressure voyage / pressure_bulk",
+        "ERROR: PIXELBOATS VOYAGE: selected law owns its native format and capsule"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801247675,
+      "job_name": "windows regression shard 32",
+      "platform": "windows",
+      "artifact_id": 16640598822,
+      "case": "test_wave_flow",
+      "cause": "wave-save-format",
+      "status": "failed",
+      "log": "test_wave_flow.log",
+      "log_sha256": "bd682fd8db6f0e3805f2825bd420421fc44152c1f6b4f96826137a2a6f0dff1e",
+      "recovered_log_sha256": "bd682fd8db6f0e3805f2825bd420421fc44152c1f6b4f96826137a2a6f0dff1e",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: WAVE_FLOW: physical save explicitly refuses retained flux omission",
+        "ERROR: WAVE_FLOW: save refusal is nondestructive and format is unsupported"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801247678,
+      "job_name": "windows regression shard 28",
+      "platform": "windows",
+      "artifact_id": 16640288896,
+      "case": "test_water_dynamics_graphical_oil_006",
+      "cause": "water-current-complete-population",
+      "status": "failed",
+      "log": "test_water_dynamics_graphical_oil_006.log",
+      "log_sha256": "5b57fb82cd96cee4481f26e530100e9528d59aeb29509249632c54e6bb100b14",
+      "recovered_log_sha256": "5b57fb82cd96cee4481f26e530100e9528d59aeb29509249632c54e6bb100b14",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "water_dynamics_error": "ValueError: Incomplete or wrong-scene Water graphical footer"
+      },
+      "water_original_footer": {
+        "completed": 12,
+        "failures": [],
+        "required": 12,
+        "scene": "oil-006"
+      }
+    },
+    {
+      "job_id": 150801247815,
+      "job_name": "windows regression shard 36",
+      "platform": "windows",
+      "artifact_id": 16641136592,
+      "case": "test_play_life007_failed_session_restart",
+      "cause": "failed-session-intent-timing",
+      "status": "failed",
+      "log": "test_play_life007_failed_session_restart.log",
+      "log_sha256": "45df9b56919d8183eb80e26480efa5419f49eda6a13514957b8953b08154c98d",
+      "recovered_log_sha256": "45df9b56919d8183eb80e26480efa5419f49eda6a13514957b8953b08154c98d",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: PLAY_LIFE007: stuntbuggy: unaccepted pending mode differs from completed worker context",
+        "ERROR: PLAY_LIFE007: all five native-failed composed sessions recover through fresh Main"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801248774,
+      "job_name": "windows regression shard 39",
+      "platform": "windows",
+      "artifact_id": 16641780064,
+      "case": "test_pixelboats_render_pending",
+      "cause": "q9-render-journal",
+      "status": "failed",
+      "log": "test_pixelboats_render_pending.log",
+      "log_sha256": "1850264ab73fc485123a3a3329a85c3881faa7e2c8db24426761b540ba54d845",
+      "recovered_log_sha256": "1850264ab73fc485123a3a3329a85c3881faa7e2c8db24426761b540ba54d845",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [
+        "SCRIPT ERROR: Invalid assignment of property or key '_render_pending_compact' with value of type 'bool' on a base object of type 'RefCounted (CyberSimulationWorker)'.",
+        "SCRIPT ERROR: Invalid assignment of property or key '_render_pending_compact' with value of type 'bool' on a base object of type 'RefCounted (CyberSimulationWorker)'.",
+        "SCRIPT ERROR: Invalid assignment of property or key '_render_pending_compact' with value of type 'bool' on a base object of type 'RefCounted (CyberSimulationWorker)'.",
+        "SCRIPT ERROR: Invalid assignment of property or key '_render_pending_compact' with value of type 'bool' on a base object of type 'RefCounted (CyberSimulationWorker)'."
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801248898,
+      "job_name": "windows regression shard 41",
+      "platform": "windows",
+      "artifact_id": 16640344204,
+      "case": "test_object_shard_m5_native_reciprocal",
+      "cause": "m5-reciprocal-protected-edit",
+      "status": "failed",
+      "log": "test_object_shard_m5_native_reciprocal.log",
+      "log_sha256": "9de078fd6b48f1a3a6daffe6fb613876c5d36bc007b48e4404546ac24cce17b5",
+      "recovered_log_sha256": "9de078fd6b48f1a3a6daffe6fb613876c5d36bc007b48e4404546ac24cce17b5",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801248898,
+      "job_name": "windows regression shard 41",
+      "platform": "windows",
+      "artifact_id": 16640344204,
+      "case": "test_pixelboats_marine_flooding",
+      "cause": "marine-legacy-direct-restore",
+      "status": "failed",
+      "log": "test_pixelboats_marine_flooding.log",
+      "log_sha256": "030b3cab40dfced0b08c4e488d92f9816b29700081221a12717d177f2ba08c55",
+      "recovered_log_sha256": "030b3cab40dfced0b08c4e488d92f9816b29700081221a12717d177f2ba08c55",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: legacy exact cells migrate without inventing mechanism history",
+        "ERROR: legacy exact cells migrate without inventing mechanism history"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801248957,
+      "job_name": "windows regression shard 45",
+      "platform": "windows",
+      "artifact_id": 16641307356,
+      "case": "test_cumulative_vehicle_navigation",
+      "cause": "graphical-vehicle-routing",
+      "status": "failed",
+      "log": "test_cumulative_vehicle_navigation.log",
+      "log_sha256": "f2af8caacb988e8336da9fab2bc40211c929547feea6c34da36dfc0562a12f90",
+      "recovered_log_sha256": "f2af8caacb988e8336da9fab2bc40211c929547feea6c34da36dfc0562a12f90",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [
+        "ERROR: CUMULATIVE_VEHICLES: actual graphical application required for ordinary focus/input qualification"
+      ],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801250326,
+      "job_name": "windows regression shard 51",
+      "platform": "windows",
+      "artifact_id": 16641976446,
+      "case": "test_object_shard_m5_original_compact_rest",
+      "cause": "m5-original-rest-contract",
+      "status": "failed",
+      "log": "test_object_shard_m5_original_compact_rest.log",
+      "log_sha256": "ff526a086c2a5a777adf4fe985cc72056e62f50fe430945f03d9e15a4ff559f0",
+      "recovered_log_sha256": "ff526a086c2a5a777adf4fe985cc72056e62f50fe430945f03d9e15a4ff559f0",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    },
+    {
+      "job_id": 150801250458,
+      "job_name": "windows regression shard 53",
+      "platform": "windows",
+      "artifact_id": 16641742125,
+      "case": "test_creative_procedural_gallery_author",
+      "cause": "windows-gallery-engine-identity",
+      "status": "failed",
+      "log": "test_creative_procedural_gallery_author.log",
+      "log_sha256": "d6ef0f633adf7ee8f8620daca6702b933482991439d166199258c306e1e95b71",
+      "recovered_log_sha256": "d6ef0f633adf7ee8f8620daca6702b933482991439d166199258c306e1e95b71",
+      "returncode": 0,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {
+        "creative_gallery_error": "ValueError: Missing or invalid independently observed Windows engine identity"
+      }
+    },
+    {
+      "job_id": 150801250541,
+      "job_name": "windows regression shard 52",
+      "platform": "windows",
+      "artifact_id": 16641553592,
+      "case": "test_palette_fragment_source_contract",
+      "cause": "palette-vapour-source-contracts",
+      "status": "failed",
+      "log": "test_palette_fragment_source_contract.log",
+      "log_sha256": "3648fb6aa77ab6ef99badb2cbe7186457342bde9d0aa63d18b0347c525307e3e",
+      "recovered_log_sha256": "3648fb6aa77ab6ef99badb2cbe7186457342bde9d0aa63d18b0347c525307e3e",
+      "returncode": 1,
+      "natural_completion": true,
+      "errors": [],
+      "apparatus_errors": {}
+    }
+  ]
+}
