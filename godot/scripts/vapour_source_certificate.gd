@@ -12,6 +12,13 @@ const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # opt-in 006A Water-neighbour transport do not change this body.
 # Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
+	# Q9 adds absorption tint and retains the exact zero-strength early return
+	# in apply_vapour_trail. Registration changes no shader or sampling law.
+	"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396", # cumulative canonical
+	"d1f7f3d73424e6a34e99195c8bf5781ec49edf1b33b619bff887993a6369afb2", # cumulative angle_literal
+	"553bf191107e035886bbdf3db626e52127409d6040e39414f687e63623dfa8e3", # cumulative angle_full_history_literal
+	"4f28b787b8cc10c11769d0a6f76dcb9bc6ae51550242d9db67a76b1343b63380", # cumulative angle_006a
+	"0d74adc828094e150155de74ee135dbefa3a110059d942056d0148c75bb8e162", # cumulative angle_full_history_006a
 	"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840", # canonical
 	"f5af16183b1c8e3a7639534f52496440f2d80d447c4ea2ee49b04e4dd898816b", # angle_literal
 	"02605ed8c53e9cd38dabe9a11ae3f432d6b1ede45c4ee1e9877db45f450371ee", # angle_full_history_literal

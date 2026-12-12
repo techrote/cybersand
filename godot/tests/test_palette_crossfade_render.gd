@@ -10,7 +10,7 @@ const SIZE := Vector2i(64, 36)
 const TILE := 4
 const TOLERANCE := 2.0 / 255.0
 const MATERIALS := 132
-const FIXTURE_VERSION := "palette-bounded-crossfade-v3"
+const FIXTURE_VERSION := "palette-bounded-crossfade-v4-absorption"
 const PROGRAM_SHA256 := "6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d"
 const CUMULATIVE_PROGRAM_SHA256 := "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a"
 const LEGACY_PREFIX_SHA256 := "027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389"
@@ -70,6 +70,19 @@ func _base_colour(material_id: int, condition: int) -> Color:
 	var rgb: Color = COLOURS[material_id % COLOURS.size()] * lerpf(0.25, 0.75, response)
 	rgb = rgb.lerp(Color(0, 1, 0, rgb.a), response * 0.5)
 	rgb += Color(0.5, 0, 0.25, 0) * (response * 0.125)
+	# The admitted material-primitives source uses the low six condition bits
+	# as absorbed amount and the high two as liquid slot. This independent CPU
+	# oracle retains all 132 original IDs and the original three conditions.
+	# Do not sample/extract the production shader to construct expected pixels.
+	if material_id in [2, 14, 26] and condition > 0:
+		var tint := Color(0.46, 0.47, 0.54, 1.0)
+		if material_id == 2 and (condition >> 6) == 1:
+			tint = Color(0.60, 0.57, 0.53, 1.0)
+		elif material_id == 14:
+			tint = Color(0.55, 0.42, 0.34, 1.0)
+		elif material_id == 26:
+			tint = Color(0.62, 0.66, 0.78, 1.0)
+		rgb *= Color.WHITE.lerp(tint, minf(float(condition & 63) * 2.0 / 63.0, 1.0))
 	rgb.a = 1.0
 	return rgb
 

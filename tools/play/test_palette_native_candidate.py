@@ -220,7 +220,7 @@ class CandidateTests(unittest.TestCase):
     def test_candidate_plan_preserves_all_original_case_and_process_allowances(self):
         original = c.hosted_plan()['include']
         selected = c.hosted_plan(native_candidate=True)['include']
-        self.assertEqual(sum(row['cases'] for row in selected), 19)
+        self.assertEqual(sum(row['cases'] for row in selected), 20)
         self.assertEqual(len(selected), 6)
         for before, after in zip(original, selected):
             self.assertEqual(set(before), set(after))

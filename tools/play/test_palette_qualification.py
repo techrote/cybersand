@@ -148,17 +148,17 @@ def host_paths(platform):
 
 
 class InventoryAndIdentity(unittest.TestCase):
-    def test_exact_six_cohorts_and_nineteen_process_cases(self):
+    def test_exact_six_cohorts_retain_nineteen_cases_and_add_independent_absorption_reference(self):
         plan = c.hosted_plan()['include']
         self.assertEqual({(row['platform'], row['group'], row['shard_index']) for row in plan},
                          {(platform, group, index) for platform in ('linux', 'win32')
                           for group, count in (('visual', 2), ('main-cache', 1)) for index in range(count)})
-        self.assertEqual(sum(row['cases'] for row in plan), 19)
+        self.assertEqual(sum(row['cases'] for row in plan), 20)
         for platform in ('linux', 'win32'):
             combined = c.cohort_plan(platform, 'visual', 0) + c.cohort_plan(platform, 'visual', 1)
             self.assertEqual(combined, c.plan(platform, 'visual'))
-        self.assertEqual([row['name'] for row in c.plan('linux', 'visual')][-2:],
-                         ['atlas-baseline-full', 'atlas-candidate-full'])
+        self.assertEqual([row['name'] for row in c.plan('linux', 'visual')][-3:],
+                         ['atlas-baseline-full', 'atlas-candidate-full', 'atlas-absorption-reference'])
         self.assertEqual(c.plan('win32', 'visual')[-1]['name'], 'atlas-candidate-bounded')
 
     def test_parent_includes_readback_metadata_and_rounded_steps(self):
@@ -470,6 +470,18 @@ class PixelReadback(unittest.TestCase):
         np.testing.assert_array_equal(full[0, 0], [.4375, .5, .03125, 1])
         self.assertGreater(float(np.max(abs(c.reference_pixels(128) - zero))), .1)
 
+    def test_admitted_absorption_colours_are_independent_positive_expectations(self):
+        # Fully absorbed Sand/Dust/Gunpowder retain the ordinary colour program
+        # and add their registered tint. Unaffected Stone still uses the exact
+        # legacy pixel. These literal witnesses reject omitting tint altogether.
+        full = c.reference_pixels(255)
+        for material_id, expected in ((2, [.02875, .235, .219375, 1]),
+                                      (14, [.240625, .21, .010625, 1]),
+                                      (26, [.27125, .5775, .024375, 1])):
+            y, x = material_id // 16 * 4, material_id % 16 * 4
+            np.testing.assert_allclose(full[y, x], expected, atol=1e-12)
+        np.testing.assert_array_equal(full[0, 4], [.0625, .875, .03125, 1])
+
     def test_outgoing_full_finish_substitution_fails_positive_base_oracle(self):
         row = self.result['rows'][0]
         current = c.pixels(self.directory, self.result['oracle_inputs'][0]['current'])
@@ -652,6 +664,8 @@ class MainReadback(unittest.TestCase):
     def domain_report(self, canonical):
         registration = c.MAIN_DOMAIN_PROGRAMS[canonical]
         inputs = dict(c.MAIN_DOMAIN_PRODUCERS)
+        if 'selector_sha256' in registration:
+            inputs['godot/scripts/palette_shader_selector.gd'] = registration['selector_sha256']
         inputs['godot/scripts/palette_material_domain_variant.gd'] = registration['helper_sha256']
         report = {'platform': 'win32', 'source_inputs': inputs,
                   'shader_hashes': {'full_crossfade': canonical, 'angle_bounded_crossfade': 'b' * 64}}
