@@ -39,6 +39,7 @@ SOURCES = (
     "tools/development_baseline010", "tools/ci/check_windows_package_modules.ps1",
     "tools/pubpres_playability_build/process_owner.py", "tools/swarm45/runtime_custody.py",
     "tools/water_dynamics", "native/bench/data/pf_renaissance", "native/bench/data/water_dynamics",
+    "native/experiments/terramechanics", "tools/pixeltanks", "tools/machinery_lab",
     "native/bench/wave_waterwall.cpp", "docs/operations/workbench-water-lab.md",
     "docs/operations/water-dynamics-evaluation.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.md",

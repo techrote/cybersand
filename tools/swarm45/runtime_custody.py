@@ -34,7 +34,8 @@ EXTENSIONS = {
     "windows": "cybersand_native.windows.x86_64.dll",
 }
 NATIVE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl", ".tpp"}
-SOURCE_DIRECTORIES = ("native/include", "native/src", "godot/native_extension", "native/experiments/gentek_swarm")
+EXTENSION_SOURCE_DIRECTORIES = native.SOURCE_DIRS
+SOURCE_DIRECTORIES = (*EXTENSION_SOURCE_DIRECTORIES, "native/experiments/gentek_swarm")
 BUILD_DIRECTORIES = (*SOURCE_DIRECTORIES, "native/tests", "godot/scripts", "godot/tests", "godot/shaders",
                      "godot/authoring", "godot/examples", "examples/worldgen", "tools", ".github/workflows", "third_party")
 BUILD_EXACT = (".gitattributes", "Makefile", "godot/project.godot", "godot/main.tscn",
@@ -112,7 +113,7 @@ def source(root: Path = ROOT, require_clean: bool = True) -> dict:
     require(fixture in build_inputs and len(native_inputs) > 4, "Incomplete reciprocal/native build inventory")
     native_inputs[fixture] = build_inputs[fixture]
     extension_inputs = {name: digest for name, digest in native_inputs.items()
-                        if any(name.startswith(directory + "/") for directory in SOURCE_DIRECTORIES[:3])
+                        if any(name.startswith(directory + "/") for directory in EXTENSION_SOURCE_DIRECTORIES)
                         and Path(name).suffix in NATIVE_SUFFIXES}
     return {"source_commit": git(root, "rev-parse", "HEAD"), "source_tree": git(root, "rev-parse", "HEAD^{tree}"),
             "source_inputs_sha256": native_inputs, "extension_inputs_sha256": extension_inputs,

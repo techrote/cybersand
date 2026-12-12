@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = 'cybersand.cumulative-native-input-custody.v1'
 SCOPES = (
-    'native/include', 'native/src', 'godot/native_extension',
+    'native/include', 'native/src', 'godot/native_extension', 'native/experiments/terramechanics',
     'third_party/native-toolchain.lock.json', 'tools/build_pinned_godot_cpp.sh',
     'tools/build_native_extension.sh', 'tools/build_native_extension_windows.sh',
     'tools/requirements-build.txt', 'tools/toolchains',

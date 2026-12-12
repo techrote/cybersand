@@ -33,6 +33,10 @@ def main() -> int:
     output.mkdir(parents=True)
     sys.path.insert(0, str(c.ROOT / "tools/swarm45"))
     original = c.module("baseline010_native_markers", c.ROOT / "tools/swarm45/native_checks.py")
+    floor = None
+    if platform == "linux":
+        inspector = c.module("baseline010_original_linux_floor", c.ROOT / "tools/swarm45/linux_floor.py")
+        floor = inspector.inspect([runtime / receipt["native_file"], runtime / receipt["cli_file"]], output)
     results = []
 
     def run(label: str, command: list[str], logical: str = "", timeout: int = 180) -> None:
@@ -86,7 +90,8 @@ def main() -> int:
               "platform": platform, "producer_source": receipt["source_commit"], "consumer_source": c.source()["source_commit"],
               "build_context": receipt["build_context"], "native_sha256": receipt["native_sha256"],
               "cli_sha256": receipt["cli_sha256"], "runtime_manifest_sha256": c.sha(runtime / c.NAME),
-              "actual_target_os_execution": True, "sanitizers": [], "full_scientific_programme_qualification": False,
+              "actual_target_os_execution": True, "sanitizers": [], "linux_runtime_floor": floor,
+              "full_scientific_programme_qualification": False,
               "results": results}
     c.write(output / "NATIVE-CONTROLS.json", report)
     print(json.dumps({"status": report["status"], "platform": platform, "cases": len(results)}))
