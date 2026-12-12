@@ -1,0 +1,86 @@
+{
+  "actual_cli_replay": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/fff78be83af3/water/tools/water_dynamics/assess_cumulative_fidelity.py",
+      "/workspace/scratch/fff78be83af3/water",
+      "/workspace/scratch/fff78be83af3/water-evidence/q3-assessment-cli/reference",
+      "/workspace/scratch/fff78be83af3/water-evidence/q3-assessment-cli/comparison",
+      "/workspace/scratch/fff78be83af3/water-evidence/q3-assessment-cli/staging/reference-staging.json",
+      "/workspace/scratch/fff78be83af3/water-evidence/q3-assessment-cli/comparison/development-fidelity.json",
+      "--runtime-manifest",
+      "/workspace/scratch/fff78be83af3/runtime-evidence/producer-ae8-windows/DEVELOPMENT-RUNTIME.json"
+    ],
+    "external_harness_cleanup": {
+      "initial_nonforce_returncode": 128,
+      "owned_empty_reference_verified": true,
+      "reason": "A deliberately unpopulated --no-checkout reference has an unpopulated index; Git requires force to remove this newly created empty worktree.",
+      "retry_returncode": 0
+    },
+    "returncode": 0,
+    "stdout": "CUMULATIVE_DEVELOPMENT_WATER_FIDELITY {\"schema\": \"cumulative-010a-development-water-fidelity-v1\", \"status\": \"PASS\", \"errors\": [], \"strict_comparison_pass\": false}\n",
+    "stdout_sha256": "90fa108754062960d13d12fabfc367ed00c78939281307dfdfb9e82f07f496ce"
+  },
+  "actual_q3_replay": {
+    "source_commit": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+    "source_tree": "8968d9dc027db2986dc9f19c0989bffea101bfb8",
+    "status": "PASS",
+    "strict_comparison_pass": false
+  },
+  "compiled_input_count": 299,
+  "compiled_inputs_equal_S3": true,
+  "definition_input_count": 52,
+  "incorrect_original_test_invocation": {
+    "command": "python -m unittest tools.water_dynamics.test_cumulative_fidelity tools.water_dynamics.test_original_reference_staging -v",
+    "correction": "Run the existing test_cumulative_fidelity.py by unittest discovery, which passes7.",
+    "errors": [
+      "ModuleNotFoundError: No module named run_cumulative_fidelity",
+      "ModuleNotFoundError: No module named tools.water_dynamics.test_original_reference_staging"
+    ],
+    "exit_code": 1
+  },
+  "new_implementation_files": {
+    "tools/water_dynamics/assess_cumulative_fidelity.py": "339ce0482b97e9395a05d3d21be06f023f7d169cd77f6b5bad7532594641b49a",
+    "tools/water_dynamics/development_fidelity_review.json": "2cf6e54610b9440ee89b2a37d3aff912c273ed7a13692785ba17569522a9ea3d",
+    "tools/water_dynamics/development_fidelity_test_evidence.json": "786c65fd0bf51f7d9cc24a92dbc24006a6267557480cf9f98cf85da26e9d16e7",
+    "tools/water_dynamics/test_development_fidelity.py": "d5b13333db5a97a9f269195fb6dada7089198c1bfeb82d63502c03ba16167df6"
+  },
+  "original_helpers_unchanged": {
+    "tools/water_dynamics/claude_fidelity_probe.gd": "04b4cf48d45a23f1d58874a52a553296cc9b7824d6d5ba5977a52cdf4b319aa1",
+    "tools/water_dynamics/run_cumulative_fidelity.py": "d7d781f91e703ecc726581f91a98bb94555daa22b624ef03d6cca41069487c43",
+    "tools/water_dynamics/stage_original_reference.py": "0698da9daf17f5c9eaf39e46ebda76aee00156944c3d46170a874fa27e10dc2b",
+    "tools/water_dynamics/test_cumulative_fidelity.py": "4bc27fa168af59380df1be880fb5d4cf3a04d51e0815a28310017904976cd68d"
+  },
+  "results": {
+    "adverse-controls-final.log": {
+      "bytes": 2871,
+      "sha256": "47bc11107bcc520ddfbd3ac613a4247f2f19b066cbb475e1017bc3aaadd24bdc",
+      "utf8": "test_actual_eight_process_comparison_revalidates_without_relabelling_strict_failure (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_actual_eight_process_comparison_revalidates_without_relabelling_strict_failure) ... ok\ntest_all_eight_processes_are_required_and_natural (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_all_eight_processes_are_required_and_natural) ... ok\ntest_all_three_added_readbacks_require_exact_values_and_boolean_types (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_all_three_added_readbacks_require_exact_values_and_boolean_types) ... ok\ntest_every_policy_word_assignment_and_parameter_block_remains_significant (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_every_policy_word_assignment_and_parameter_block_remains_significant) ... ok\ntest_exact_original_trajectory_cannot_be_mutually_rewritten (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_exact_original_trajectory_cannot_be_mutually_rewritten) ... ok\ntest_final_consumer_recomputes_the_record_instead_of_trusting_pass (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_final_consumer_recomputes_the_record_instead_of_trusting_pass) ... ok\ntest_fixture_engine_probe_and_before_after_runtime_identity_cannot_drift (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_fixture_engine_probe_and_before_after_runtime_identity_cannot_drift) ... ok\ntest_launch_arguments_and_original_apply_control_cannot_be_replaced (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_launch_arguments_and_original_apply_control_cannot_be_replaced) ... ok\ntest_mutually_changed_missing_or_unknown_configuration_refuses (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_mutually_changed_missing_or_unknown_configuration_refuses) ... ok\ntest_original_and_frozen_runtime_source_inputs_cannot_be_relabeled (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_original_and_frozen_runtime_source_inputs_cannot_be_relabeled) ... ok\ntest_terminal_log_and_independent_receipt_custody_refuse_drift (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_terminal_log_and_independent_receipt_custody_refuse_drift) ... ok\ntest_unknown_missing_duplicate_json_and_raw_population_refuse (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_unknown_missing_duplicate_json_and_raw_population_refuse) ... ok\ntest_unpaired_current_pressure_default_is_fully_preserved (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_unpaired_current_pressure_default_is_fully_preserved) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 36.199s\n\nOK\n"
+    },
+    "adverse-controls-initial-identical-source-control.log": {
+      "bytes": 3577,
+      "sha256": "84327a4ebf8e81116d6f54424dc29864330519a80eac0431c40accf3fdb26556",
+      "utf8": "test_actual_eight_process_comparison_revalidates_without_relabelling_strict_failure (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_actual_eight_process_comparison_revalidates_without_relabelling_strict_failure) ... ok\ntest_all_eight_processes_are_required_and_natural (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_all_eight_processes_are_required_and_natural) ... ok\ntest_all_three_added_readbacks_require_exact_values_and_boolean_types (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_all_three_added_readbacks_require_exact_values_and_boolean_types) ... ok\ntest_every_policy_word_assignment_and_parameter_block_remains_significant (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_every_policy_word_assignment_and_parameter_block_remains_significant) ... ok\ntest_exact_original_trajectory_cannot_be_mutually_rewritten (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_exact_original_trajectory_cannot_be_mutually_rewritten) ... ok\ntest_final_consumer_recomputes_the_record_instead_of_trusting_pass (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_final_consumer_recomputes_the_record_instead_of_trusting_pass) ... ok\ntest_fixture_engine_probe_and_before_after_runtime_identity_cannot_drift (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_fixture_engine_probe_and_before_after_runtime_identity_cannot_drift) ... ok\ntest_launch_arguments_and_original_apply_control_cannot_be_replaced (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_launch_arguments_and_original_apply_control_cannot_be_replaced) ... ok\ntest_mutually_changed_missing_or_unknown_configuration_refuses (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_mutually_changed_missing_or_unknown_configuration_refuses) ... ok\ntest_original_and_frozen_runtime_source_inputs_cannot_be_relabeled (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_original_and_frozen_runtime_source_inputs_cannot_be_relabeled) ... FAIL\ntest_terminal_log_and_independent_receipt_custody_refuse_drift (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_terminal_log_and_independent_receipt_custody_refuse_drift) ... ok\ntest_unknown_missing_duplicate_json_and_raw_population_refuse (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_unknown_missing_duplicate_json_and_raw_population_refuse) ... ok\ntest_unpaired_current_pressure_default_is_fully_preserved (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_unpaired_current_pressure_default_is_fully_preserved) ... ok\n\n======================================================================\nFAIL: test_original_and_frozen_runtime_source_inputs_cannot_be_relabeled (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_original_and_frozen_runtime_source_inputs_cannot_be_relabeled)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/fff78be83af3/water/tools/water_dynamics/test_development_fidelity.py\", line 189, in test_original_and_frozen_runtime_source_inputs_cannot_be_relabeled\n    with self.assertRaises(ValueError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 13 tests in 29.303s\n\nFAILED (failures=1)\n"
+    },
+    "final-callable-controls.log": {
+      "bytes": 530,
+      "sha256": "19d3376fffd23f17e97f2de198c5ce557fd19350598e9893a1585cd96d564f0e",
+      "utf8": "test_launch_arguments_and_original_apply_control_cannot_be_replaced (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_launch_arguments_and_original_apply_control_cannot_be_replaced) ... ok\ntest_final_consumer_recomputes_the_record_instead_of_trusting_pass (tools.water_dynamics.test_development_fidelity.DevelopmentFidelityTests.test_final_consumer_recomputes_the_record_instead_of_trusting_pass) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 3.741s\n\nOK\n"
+    },
+    "original-comparator-controls.log": {
+      "bytes": 1218,
+      "sha256": "793f5eddd0587ac905b06723b84a28979dc5c602c1cf2f81e1a1d4682ed23d3a",
+      "utf8": "test_artifact_api_request_uses_github_redirect_media_type (test_cumulative_fidelity.EvidenceBoundaryTests.test_artifact_api_request_uses_github_redirect_media_type) ... ok\ntest_checkout_conversion_does_not_change_geometry (test_cumulative_fidelity.EvidenceBoundaryTests.test_checkout_conversion_does_not_change_geometry) ... ok\ntest_completed_run_rejects_real_source_or_runtime_drift (test_cumulative_fidelity.EvidenceBoundaryTests.test_completed_run_rejects_real_source_or_runtime_drift) ... ok\ntest_new_sparse_worktree_materializes_exact_selected_source (test_cumulative_fidelity.EvidenceBoundaryTests.test_new_sparse_worktree_materializes_exact_selected_source) ... ok\ntest_reference_requires_original_artifact_and_producer (test_cumulative_fidelity.EvidenceBoundaryTests.test_reference_requires_original_artifact_and_producer) ... ok\ntest_terminal_must_be_present_once (test_cumulative_fidelity.EvidenceBoundaryTests.test_terminal_must_be_present_once) ... ok\ntest_token_does_not_follow_artifact_host_redirect (test_cumulative_fidelity.EvidenceBoundaryTests.test_token_does_not_follow_artifact_host_redirect) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.096s\n\nOK\n"
+    }
+  },
+  "source_proof_and_replay": {
+    "development-fidelity-source.json": {
+      "bytes": 190988,
+      "sha256": "e924cb8bc6765117a96733437f6fc13a14b9b774440202fcf1b32b8b95f232e8"
+    },
+    "development-fidelity.json": {
+      "bytes": 6957,
+      "sha256": "b17b5d3cd096a82dd00c2206148bc48dcf577e2e54b5da164035586d5f101c23"
+    }
+  }
+}
