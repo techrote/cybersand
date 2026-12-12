@@ -22,7 +22,7 @@ on:
       - 'tools/ci/*.py'
       - '.github/workflows/palette-shader-qualification.yml'
   push:
-    branches: [main, qualification/ci-renaissance-palette-001, qualification/admission-001b-full]
+    branches: [main, qualification/ci-renaissance-palette-001, qualification/admission-001b-closure]
     paths:
       - 'godot/shaders/**'
       - 'godot/scripts/palette_shader_selector.gd'
