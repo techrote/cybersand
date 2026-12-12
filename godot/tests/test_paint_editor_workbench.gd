@@ -10,6 +10,12 @@ class FocusHost extends "res://scripts/main.gd":
 		if startup_observer.is_valid(): startup_observer.call("main_enter")
 		super._process(delta)
 		if startup_observer.is_valid(): startup_observer.call("main_exit")
+	func _initial_workbench_frame_submitted() -> void:
+		super._initial_workbench_frame_submitted()
+		if startup_observer.is_valid(): startup_observer.call("frame_pre_draw")
+	func _initial_workbench_frame_returned() -> void:
+		if startup_observer.is_valid(): startup_observer.call("frame_post_draw")
+		super._initial_workbench_frame_returned()
 var host: Control
 var bench: Control
 var editor: Control
@@ -132,8 +138,6 @@ func _startup_span(key: String, begin: Dictionary, end: Dictionary) -> void:
 				else ("pre/post-draw signal-delivery span; not GPU-exclusive" if key=="largest_draw_span" else "await wall span") }
 
 func _startup_process_frame() -> void: _startup_mark("process_frame")
-func _startup_pre_draw() -> void: _startup_mark("frame_pre_draw")
-func _startup_post_draw() -> void: _startup_mark("frame_post_draw")
 
 func _startup_ready_result(value: bool, observation: Dictionary) -> bool:
 	observation["ready"] = value
@@ -147,8 +151,6 @@ func _finish_startup(passed: bool) -> void:
 	startup_active = false
 	if is_instance_valid(host): host.startup_observer = Callable()
 	process_frame.disconnect(_startup_process_frame)
-	RenderingServer.frame_pre_draw.disconnect(_startup_pre_draw)
-	RenderingServer.frame_post_draw.disconnect(_startup_post_draw)
 	startup_events.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return int(a.sequence)<int(b.sequence))
 	startup.merge({"passed":passed,"finished_usec":Time.get_ticks_usec(),"events":startup_events,
 		"event_count":startup_event_count,"retained_event_count":startup_events.size(),
@@ -458,11 +460,13 @@ func reopen() -> void:
 func run() -> void:
 	startup = {"schema":"paint-startup-lifecycle-v1","source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"reopen":OS.get_environment("PAINT_REOPEN"),"started_usec":Time.get_ticks_usec(),
-		"default_limit_ms":30000,"timed_out":false,"terminal_ready":null,"first":{}}
+		"default_limit_ms":30000,"timed_out":false,"terminal_ready":null,"first":{},
+		"draw_observation":"existing Main-owned first requested-world submission/return callbacks"}
 	startup_active = true
 	process_frame.connect(_startup_process_frame)
-	RenderingServer.frame_pre_draw.connect(_startup_pre_draw)
-	RenderingServer.frame_post_draw.connect(_startup_post_draw)
+	# A separate frame_pre_draw subscriber correctly revokes Main's material
+	# domain certificate. Observe the existing owned requested-world callbacks
+	# instead; the production callback guard and readiness deadline stay intact.
 	_startup_mark("run_enter")
 	set_meta("cybersand_feature","shared_workbench")
 	_startup_mark("host_instantiate_begin")
