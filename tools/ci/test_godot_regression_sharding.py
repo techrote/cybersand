@@ -182,7 +182,9 @@ class EngineProfileIsolationTests(unittest.TestCase):
     def test_explicit_component_profiles_share_data_config_and_cache_only_as_requested(self):
         with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
             root = Path(directory)
-            shared = {key: str(root / "shared" / name) for key, name in subject.PROFILE_DIRECTORIES.items()}
+            # The runner publishes resolved profile identities. Windows may
+            # supply TEMP as an 8.3 alias; compare the same physical paths.
+            shared = {key: str((root / "shared" / name).resolve()) for key, name in subject.PROFILE_DIRECTORIES.items()}
             environment = {**os.environ, **shared}
             program = ("import os,json;from pathlib import Path;"
                 "p=Path(os.environ['XDG_DATA_HOME'])/'continuation';"

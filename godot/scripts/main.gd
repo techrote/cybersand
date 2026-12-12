@@ -5255,7 +5255,12 @@ func _capture_workbench_actor_frame(snapshot: CyberSimulationSnapshot, initial: 
 		var rid: RID = bridge._body_rids[slot]
 		var pose := bridge.body_transform(slot)
 		if not pose.is_finite() or not rid.is_valid(): continue
-		if initialized and (initial.display_poses[slot] != pose or initial.bodies[slot].instance_id != member.instance_id \
+		# pack_sample() records a canonical rigid basis reconstructed from the
+		# actual server angle. Compare that same representation exactly; raw
+		# PhysicsServer bases can differ by a float ULP after reconstruction.
+		# The published owner pose below remains the unmodified server readback.
+		if initialized and (initial.display_poses[slot] != Transform2D(pose.get_rotation(),pose.origin) \
+				or initial.bodies[slot].instance_id != member.instance_id \
 				or initial.bodies[slot].generation != member.generation):
 			continue
 		var row := {"instance_id":member.instance_id,"generation":member.generation,"slot":slot,

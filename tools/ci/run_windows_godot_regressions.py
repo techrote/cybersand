@@ -45,6 +45,7 @@ INPUT_SCOPES = (
     "tools/ci/windows_process_reader.py",
     "tools/ci/mainline_feature_context.py", "tools/mainline_feature", "tools/ci/strata_generated_imports.py",
     "tools/ci/water_dynamics_context.py", "tools/water_dynamics", "tools/ci/creative_gallery_context.py",
+    "tools/ci/pixelboats_historical_context.py",
     "tools/ci/native_candidate_identity.py", "tools/ci/materialize_lfs.py", "tools/ci/lfs_runtime_artifact.py",
     "tools/ci/godot_process_monitor.py", "tools/ci/physical_progress_watchdog.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",

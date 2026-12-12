@@ -12,7 +12,8 @@ import json
 import math
 from pathlib import Path
 from canonical import digest_value, require
-from original_compact_rest_inputs import inputs, CONTRACT_SCHEMA, ADDITIONAL_CASE
+from original_compact_rest_inputs import (inputs, CONTRACT_SCHEMA, HISTORICAL_CONTRACT_SCHEMA,
+                                         ADDITIONAL_CASE, historical_admission_contract)
 from reduce_common_subset import same_fixture
 from reduce_compact_recut import cells, geometry
 from reduce_engine import atoms
@@ -71,8 +72,8 @@ def admission(record,entry):
     if profile is None:
         require("candidate_expected_admitted" not in record,"Unversioned census expectation")
     else:
-        require(profile==CONTRACT_SCHEMA,"Unknown census admission contract")
-        additional=spec["case_id"]==ADDITIONAL_CASE
+        require(profile in (CONTRACT_SCHEMA,HISTORICAL_CONTRACT_SCHEMA),"Unknown census admission contract")
+        additional=profile==HISTORICAL_CONTRACT_SCHEMA and spec["case_id"]==ADDITIONAL_CASE
         supported=supported or additional
         require(record.get("candidate_expected_admitted") is supported,"Candidate admission expectation changed")
     require(attempt.get("accepted",False) is supported,"Compact domain silently widened/narrowed")
@@ -91,7 +92,7 @@ def admission(record,entry):
                 record["prepared_resource_absent"] and after["helper"]["pooled_shapes"]==
                 after["helper"]["pooled_shape_references"]==0,"Cancellation did not retire actual reservation")
         if additional:
-            declared=inputs()["admission_contract"]["additional_prepare_cancel_cases"][0]
+            declared=historical_admission_contract(inputs()["cases"])["additional_prepare_cancel_cases"][0]
             require(not spec["compact_expected_admitted"] and spec["material"]==43 and spec["terrain"]=="steps" and
                     entry["input_sha256"]==declared["input_sha256"] and
                     spec["original_fixture_sha256"]==declared["original_fixture_sha256"] and
@@ -183,11 +184,13 @@ def terminal(report,expected,admissions,pairs):
     if contract is None:
         require(all("admission_contract" not in row for row in admissions),"Versioned admissions hidden in legacy terminal")
     else:
-        same_fixture(contract,expected["admission_contract"])
-        require(all(row.get("admission_contract")==CONTRACT_SCHEMA for row in admissions) and
-                [row["case_id"] for row in admissions if row.get("additional_prepare_cancel_only")]==[ADDITIONAL_CASE] and
+        historical=contract.get("schema")==HISTORICAL_CONTRACT_SCHEMA
+        selected=historical_admission_contract(expected["cases"]) if historical else expected["admission_contract"]
+        same_fixture(contract,selected)
+        require(all(row.get("admission_contract")==contract["schema"] for row in admissions) and
+                [row["case_id"] for row in admissions if row.get("additional_prepare_cancel_only")]==([ADDITIONAL_CASE] if historical else []) and
                 [row["case_id"] for row in pairs]==contract["fixed_paired_case_ids"] and
-                sum(row["admission_disposition"]=="PREPARED_AND_CANCELLED_BEFORE_DEBIT" for row in admissions)==16,
+                sum(row["admission_disposition"]=="PREPARED_AND_CANCELLED_BEFORE_DEBIT" for row in admissions)==contract["candidate_preparations"],
                 "Versioned census population or fixed paired identities changed")
     failed=sum(p["physical_execution_disposition"]=="FAIL" for p in pairs)
     require(report["ok"] is (failed==0) and report["failures"]==[message for _ in range(failed) for message in (
@@ -205,7 +208,7 @@ def reduce_log(path,run_adverse=False):
             require(len(admissions)<65,"Extra admission")
             record=json.loads(line[len(ADMISSION):]);entry=expected["cases"][len(admissions)]
             admissions.append(admission(record,entry))
-            if record.get("admission_contract")==CONTRACT_SCHEMA and record["case_id"]==ADDITIONAL_CASE:additional_record=record
+            if record.get("admission_contract")==HISTORICAL_CONTRACT_SCHEMA and record["case_id"]==ADDITIONAL_CASE:additional_record=record
             if record["expected_admitted"] and first_prepared is None:first_prepared=record
             if not record["expected_admitted"] and first_refused is None:first_refused=record
         elif line.startswith(PAIR):
@@ -226,7 +229,7 @@ def reduce_log(path,run_adverse=False):
             "physical_equivalence":"INCONCLUSIVE_NO_TOLERANCE","incremental_original_matched_cases":0,
             "prior15_partial_refresh":True,"disposition":"EXPERIMENTAL_DRAFT_HOLD"}
     if "admission_contract" in reports[0]:
-        result.update(schema="cybersand.m5.original-compact-rest-reduction.v2",admission_contract=reports[0]["admission_contract"])
+        result.update(schema="cybersand.m5.original-compact-rest-reduction.v3" if reports[0]["admission_contract"]["schema"]==CONTRACT_SCHEMA else "cybersand.m5.original-compact-rest-reduction.v2",admission_contract=reports[0]["admission_contract"])
     result["adverse_rejections"]=adverse(first_refused,first_prepared,first_pair,entries,reports[0],admissions,pairs,additional_record) if run_adverse else []
     result["raw_log_sha256"]=hashlib.sha256(Path(path).read_bytes()).hexdigest()
     return result
@@ -295,6 +298,13 @@ def adverse(refused,prepared,first_pair,entries,report,summaries,pairs,additiona
             ("census_contract_omitted",lambda v:v.pop("admission_contract")),
             ("unrelated_census_admission_declared",lambda v:v["admission_contract"]["additional_prepare_cancel_cases"].append(copy.deepcopy(v["admission_contract"]["additional_prepare_cancel_cases"][0]))),
             ("additional_preflight_promoted_to_pair",lambda v:v["admission_contract"]["fixed_paired_case_ids"].append(ADDITIONAL_CASE)),
+        ]:control(name,report,lambda v:terminal(v,inputs(),summaries,pairs),change)
+    if report.get("admission_contract",{}).get("schema")==CONTRACT_SCHEMA:
+        for name,change in [
+            ("canonical_cover_policy_changed",lambda v:v["admission_contract"].update(geometry_policy="alternate")),
+            ("alternate_geometry_silently_admitted",lambda v:v["admission_contract"].update(candidate_preparations=16,candidate_refusals=49)),
+            ("alternate_adverse_case_omitted",lambda v:v["admission_contract"]["unsupported_alternate_cases"].clear()),
+            ("historical_extension_evidence_omitted",lambda v:v["admission_contract"].pop("superseded_contract")),
         ]:control(name,report,lambda v:terminal(v,inputs(),summaries,pairs),change)
     return rejected
 

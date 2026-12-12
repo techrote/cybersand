@@ -30,10 +30,18 @@ import workbench_restart_context as restart_context
 import mainline_feature_context
 import water_dynamics_context
 import creative_gallery_context
+import pixelboats_historical_context
 from ci_json import loads_json
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
+# Retain each original registry identity and full inherited population. The
+# already-published cumulative adapters replace only the retired donor CYPS8
+# identity predicates with actual CYPS4/hash4 and adverse wrong-version checks.
+CUMULATIVE_SCRIPT_ROUTES = {
+    "test_pixelboats_pressure_checkpoint": "test_pixelboats_cumulative_pressure_checkpoint",
+    "test_pixelboats_pressure_voyage": "test_pixelboats_cumulative_pressure_voyage",
+}
 # The Lab compiler and Art's local HTTP fixture run outside the Godot process.
 # Retain their exact inputs in addition to the existing Git/runtime identity.
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
@@ -43,6 +51,8 @@ INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run
                 "tools/ci/mainline_feature_context.py", "tools/mainline_feature",
                 "tools/ci/water_dynamics_context.py", "tools/water_dynamics",
                 "tools/ci/creative_gallery_context.py",
+                "tools/ci/pixelboats_historical_context.py",
+                "godot/tests/fixtures/pixelboats_cp05_voyage.json",
                 "tools/ci/strata_generated_imports.py",
                 "tools/ci/ci_json.py")
 
@@ -324,7 +334,7 @@ def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[C
     cases = [
         Case(
             p.stem,
-            ("--script", "res://tests/" + p.name),
+            ("--script", "res://tests/" + CUMULATIVE_SCRIPT_ROUTES.get(p.stem, p.stem) + ".gd"),
             execution_policy.case_seconds(p.stem, _case_requires_display(p.stem),
                 complex_fixture="support/ci_execution_policy.gd" in p.read_text(encoding="utf-8")),
             _weight(p.stem, profile=profile, root=root),
@@ -1037,6 +1047,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
+    historical_input = pixelboats_historical_context.prepare(case.name, process_env, output_dir, ROOT)
     mainline_before = None
     if mainline_feature_context.registered(case.name):
         observe_process_tree = True
@@ -1136,7 +1147,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                     tree_observer = tree_metrics.ProcessTree(pid, tree_started)
                 except (OSError, RuntimeError, ValueError, ImportError) as error:
                     tree_observer_error = type(error).__name__ + ": " + str(error)
-            if (sys.platform == "win32" and restart_context.registered(case.name)
+            if (sys.platform == "win32"
+                    and (restart_context.registered(case.name) or creative_gallery_context.registered(case.name))
                     and command[0].casefold().endswith("_console.exe")):
                 try:
                     engine_observer = restart_context.WindowsEngineObserver(command[0])
@@ -1255,6 +1267,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     }
     if observe_process_tree:
         record["process_tree_resources"] = tree_resources
+    if historical_input is not None:
+        record["historical_input"] = historical_input
     if failed_context_producers:
         record.update(process_status=process_status, failed_context_producers=list(failed_context_producers))
     if not failed and restart_context.registered(case.name):

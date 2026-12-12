@@ -20,7 +20,7 @@ func compact_rest_preflight(entry: Dictionary, contract: Dictionary) -> Dictiona
 	var candidate_expected: bool = bool(spec.compact_expected_admitted)
 	for additional: Dictionary in contract.additional_prepare_cancel_cases:
 		if additional.case_id==spec.case_id:
-			candidate_expected = true
+			candidate_expected = bool(additional.candidate_expected_admitted)
 	var value: Dictionary = paired_fixture(spec)
 	var owner: RefCounted = value.owner
 	var record: Dictionary = {"case_id":spec.case_id,"input_sha256":entry.input_sha256,"input":spec,
@@ -38,6 +38,13 @@ func compact_rest_preflight(entry: Dictionary, contract: Dictionary) -> Dictiona
 	record["attempt"] = attempt.duplicate(true)
 	var admitted: bool = attempt.get("accepted",false)
 	check(admitted==candidate_expected,str(spec.case_id)+": prescribed versioned compact admission/refusal")
+	for alternate: Dictionary in contract.unsupported_alternate_cases:
+		if alternate.case_id==spec.case_id:
+			check(not admitted and attempt.get("reason","")=="Capacity"
+				and alternate.input_sha256==entry.input_sha256
+				and alternate.original_row_run_rectangles.size()==17
+				and alternate.alternate_rectangles.size()==16,
+				"exact alternate union remains outside admitted canonical contact geometry")
 	if admitted:
 		var helper: RefCounted = owner._m5_micro_destination
 		var raw: RID = helper._slots[int(attempt.transaction)].rid
@@ -71,10 +78,13 @@ func run() -> void:
 		quit(1)
 		return
 	check(selected.cases.size()==65 and selected.original405_admission_matrix.size()==405,"complete original65 admission population")
-	check(selected.admission_contract.schema=="cybersand.m5.original-compact-rest-admission-contract.v2"
+	check(selected.admission_contract.schema=="cybersand.m5.original-compact-rest-admission-contract.v3"
 		and selected.admission_contract.fixed_paired_case_ids.size()==15
-		and selected.admission_contract.additional_prepare_cancel_cases.size()==1,
-		"single explicit cover-extension census contract; fixed15 unchanged")
+		and selected.admission_contract.additional_prepare_cancel_cases.is_empty()
+		and selected.admission_contract.unsupported_alternate_cases.size()==1
+		and selected.admission_contract.candidate_preparations==15
+		and selected.admission_contract.geometry_policy=="canonical_row_runs_only",
+		"canonical contact cover census; all65 attempts and fixed15 pairs unchanged")
 	var attempts: int = 0
 	var pairs: int = 0
 	var limit: int = 65
