@@ -49,8 +49,8 @@ does not repeat the 208-PR census or silently retire unfinished programmes.
 | #978 native foundation | The SHA-256 header is already identical, and the cumulative source already retains serial epoch certificates, bounded parallel clearing and sparse fallback. Add only the useful PF bulk/inertia fixture arms, retaining the original botanical populations. |
 | #979 Workbench | Preserve the richer cumulative workspace, Art, authoring, 198-slot catalogue and STRATA controls. Add the pause/resume tickrate sampling correction and original Taper/native/Undo/Redo/save-reopen checks. |
 | #977 Water | Recover the original initial-policy guard and original Fast Lip staging order without replacing the cumulative capacity parser or numerical implementation. Preserve all twelve Water profiles. |
-| 010B | Admit attributable support-wake, contact-roster and persistence-boundary corrections with their original evidence; keep experimental M5 operations explicit. |
-| 010C | Reconcile the selected tank and boat donors with the shared native contract and complete cumulative interface. Integration and resulting-source execution remain separately recorded. |
+| 010B | Admit attributable support-wake, contact-roster, live-custody/final-cut refusal, bounded contact accounting and paired boat-state/schema guards with original evidence; keep experimental M5 operations explicit. |
+| 010C | Integrate selected tank/boat donors and required application corrections through 544f9aa1: hydro roster declarations, accepted Water reset/restore, actual PF4 voyage contract and coupled native ownership. Resulting-source graphical/runtime execution remains separately recorded. |
 
 The [interface audit](../audits/cumulative-development-baseline-010a/interface-preservation.md)
 records actual source routes and historical donor comparisons. Equal source
@@ -120,17 +120,29 @@ only when the complete compiled/build input inventories match. The receipt keeps
 the original producer commit, run/attempt and hashes; it is never relabelled as a
 new build.
 
-Current gates must be rerun against the actual source. At the second source
-checkpoint, the original SWARM source-binding checker and Workbench definition
-matched, while both native compiled-source bindings differed. This narrower
-current result does not erase 009's historical five-hold receipt. Shared boat API
-changes can invalidate definition inputs again and require genuine rebuilds.
+Corrected native producer source `83608c95362ca6bd174b482b0ef62c6ccf25acbb`
+binds 299 source/build inputs, 228 canonical native inputs and all 52 SWARM
+definition inputs. The ordered SWARM definition remains
+`d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840`.
+The first producer's Windows strict-conversion and Linux ABI-floor failures are
+retained. The two bounded production corrections genuinely rebuild both native
+platforms; a previous library is never relabelled as their output. This current
+obligation map does not erase 009's historical five-hold receipt.
+
+The ten-pair original-source Water comparison passes its physical observations,
+including a genuine corrected-source benchmark rebuild. Its 75 actual compiler
+inputs match this freeze; the separate retirement implementation lies outside
+that benchmark's compile closure. Measured timing and owner acceptance remain
+distinct from physical equality on those fixtures.
 
 Canonical publication remains guarded by the unchanged original application
 registry, artifact custody and eight-path publication frontier. The candidate
 branch lease must still match. SWARM publication, if needed, is authenticated
 separately before that final frontier. The principal package records exact source,
 tree, native/backend hashes, artifact identities and extracted-launch evidence.
+The final package also generates a human-readable qualification summary from
+those actual receipts. Source documentation is frozen before qualification; the
+final publication changes only the original eight runtime/provenance paths.
 
 The committed [owner guide](../../tools/development_baseline010/README-OWNER.md)
 is copied into the evaluator as `README-OWNER.md`. `003VERIFY.bat` verifies the

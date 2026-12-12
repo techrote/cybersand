@@ -1,24 +1,49 @@
 # Development baseline 010A — remaining defects and admission boundaries
 
-This live register preserves the original failures. It is updated from actual
-source-bound execution; an unexecuted successor is not awarded a pass.
+This register preserves failed attempts, serious product defects and development
+limitations separately. The corrected native producer is
+`83608c95362ca6bd174b482b0ef62c6ccf25acbb`. Its later application qualification
+and final runtime publication have their own identities. The principal package's
+generated qualification summary and original execution receipts report the final
+results; this source-action checkpoint does not predict them.
 
-| Class | Condition | Required disposition |
-|---|---|---|
-| Mandatory source/runtime gate | Both native production bindings differ from the integrated extension inputs before fresh publication. | Genuine build, original producer/consumer qualification and guarded candidate publication. |
-| Mandatory product safety | Native-only persistence or World replacement can omit material held by a live full/compact mechanical owner. | The admitted boundary explicitly refuses before mutation; supported vehicle paths must retire the owner and retry. |
-| Mandatory coupled product operation | The selected vehicle donors need shared boat native APIs and reset/solver-application reconciliation. | Integrate and execute the joined source; donor success is not a cumulative pass. |
-| Retained experimental M5 limitations | Original contact-accounting and cut-boundary failures, full 405-trajectory equivalence and broader gallery/physical qualification. | Preserve original predicates and safe opt-in/refusal boundaries; do not make definitive M5 completion a vehicle prerequisite. |
-| Retained Water observations | Owner rejects reduced #977 Water feel; original angled/shallow maps are incomplete. Two inherited spill physical-pin failures remain in original evidence. | Restore authentic launch/configuration and execute exact original-source comparisons; retain owner physical acceptance separately. |
-| Owner-deferred physical limitations | PF spiking/oscillation, weak surface motion, connected-column behaviour, Fast PF gas and sealed/evacuated atmospheres. | Keep available settings and original failures. No numerical redevelopment or acceptance claim in 010A. |
-| Retained capacity control | C1024 Water compartment exhaustion and prior C2048 adverse observations. | Keep independent capacity controls and explicit construction settings. A supported C2048 case is not an unlimited-capacity claim. |
-| Retained vehicle limitations | Tank V4 held-load restart failure and boat extended Reef/refloat/voyage deadlines from selected donors. | Stable representations/defaults; optional mechanisms remain labelled and their original failed evidence remains available. |
-| Retained authoring scope | Previous native-burst and full ordinary STRATA campaigns ended without terminal receipts. | Explicit scalar/native alternatives; complete actual applicable tests and keep experimental burst qualification separate. |
-| Mainline admission | Original mandatory repository gates and any precise remaining policy exception. | Record actual results before an owner-authorized merge; no silent weakening, Ready promotion or merge. |
-| Owner acceptance | Physical behaviour/performance on the owner's Windows/TITAN RTX system. | Owner evaluation of the delivered source-matched product. Hosted execution does not substitute for that decision. |
+## Mandatory delivery and admission requirements
 
-The complete inherited source and obligation inventory remains in the
-[original 39-programme register](../cumulative-feature-reconciliation-009/feature-register.md).
-The [010A overlay](feature-register.md) records this mission's scoped changes.
-The final package manifest and source-bound execution receipts, rather than this
-preparation checkpoint alone, establish which delivery gates have completed.
+| Condition | Current source treatment and required evidence |
+|---|---|
+| Genuine source/runtime correspondence | Complete 299 compiled/build inputs, 228 canonical native inputs and 52 SWARM definition inputs are bound. Original producer run/attempt, payload hashes and loaded-module identities must match the delivered source; application-only reuse requires complete input equality. |
+| First producer failed strict Windows compilation and Linux ABI floor | Both failures remain recorded at c97. Corrected83608 explicitly promotes absorption packing without changing any of 65,536 states and uses the existing portable contact magnitude in retirement. Fresh strict build and actual ELF import checks must pass; Linux 2.34/GLIBCXX3.4.29/CXXABI1.3.9 ceilings are unchanged. |
+| Ordinary Workbench, authoring and save/reopen | Preserve original startup/simulation, scalar/native authoring, Taper/mask/history, configuration and fresh-process reopen controls. A source comparison or donor pass is insufficient. |
+| Water access fixture cleanup | Early source-matched diagnostic passed all sixteen original access/map/settings assertions, then crashed during direct main teardown before a terminal receipt. This is an actual retained failure under investigation, not an awarded pass or justification to omit cleanup. Final source-bound lifecycle execution must resolve it. |
+| Coupled tanks/boats and accessible settings | Shared native APIs and required 010C application corrections are integrated. Final actual navigation must exercise tank drive, safe return to the ordinary application, boat flotation/throttle and live Water/performance controls on one runtime. |
+| Independent portable Windows execution | The principal package must be built from the actual published candidate, independently extracted and run through ordinary, historical-Water, native-authoring and vehicle launchers, configuration and module verification. |
+| Mainline policy | PR976 remains Draft/HOLD. Repository policy requires owner-controlled Ready state and applicable exact-source Documentation/provenance, Native, GDExtension/Godot and scoped apparatus results before an authorized merge. Evaluator success does not silently waive a failed gate. |
+
+## Contained mechanical and persistence boundaries
+
+| Condition | Safe supported behaviour and remaining scope |
+|---|---|
+| Live material custody | Native-only capture or World replacement refuses before mutation when a full/compact owner retains material. Refused prepared tokens remain available. Supported resets retire acknowledged owners before replacement. |
+| Wet boat restoration | World and compartment adjuncts restore together. Solver/schema mismatches refuse before clearing pending state, including the previously missed empty-mask PF case. Wet profile Apply may refuse until conservative bilge recovery or a fresh whole scene is selected. |
+| M5 continuing destruction and final cut | Support-wake and final-cut custody corrections are integrated, as is bounded contact accounting. Original mixed/cut/contact predicates and adverse controls remain; earlier failures are preserved as history. Corrected-source local native contact 81,540/coordinator 562,843 passes do not replace platform engine evidence. |
+| Full M5 and CCD qualification | Full 405-trajectory equivalence, broader representations/gallery and historical CCD witnesses remain separate scientific obligations. They are not asserted complete. Keep original experimental opt-ins, rectangle cap 32,768 and compact-owner bounds. |
+| Tank live continuation | Supported non-Wave continuation retains declared native/cargo/soil/pose state. A live tow tether is released on reopen and Rapier solver caches are not serialized. Wave tank continuation explicitly refuses while preserving the previous save. |
+| Optional delayed Water-driver first enable | A never-configured driver's phase may diverge after reopening if first enabled without restart. Normal scene installation uses restart=true and is the supported control. Optional donor 548b1b37/9caf951d is preserved separately; it is not included in this native freeze. |
+
+## Retained development limitations and owner decisions
+
+| Condition | Evidence boundary and disposition |
+|---|---|
+| Water feel and original-map coverage | Owner rejected reduced #977 behaviour. Genuine original 922/native comparison passes ten bounded 600-tick physical pairs, with slower timing retained. Original1530-stamp owner canvas is recovered. Missing angled/shallow owner maps are not invented; final physical preference requires owner testing. |
+| Historical Water failures | Two original spill physical-pin failures remain. The exact-gas paired campaign failed at tick0 before timing, on its recorded baseline; it is not attributed to a new solver defect without evidence. Preserve controls and accessible settings; no PressureFlow redevelopment is claimed. |
+| Capacity | C1024 compartment exhaustion and prior C2048 adverse observations remain. Historical Fast Lip uses its actual C1024 launch; ordinary Workbench may select C2048. Confirm actual native capacity/settings. Neither case promises unlimited capacity. |
+| Tank pressure/traction | Original held-load/strict-bearing failures remain; V4 stays optional and stable defaults remain. Existing finite winch assistance is required for specified loaded grades. |
+| Boat performance and long journeys | Owner's earlier 5–12FPS ocean observation remains unresolved by hosted execution. Reef/refloat, extended voyage and full Long Coast journey obligations retain their recorded scope. Compact basin functionality does not prove ocean performance on TITAN RTX. |
+| Megaflora and other programmes | Original botanical/forest/performance and broader programme omissions remain under the same 39 IDs. No new full-portfolio completion or universal gate is invented. |
+| Authoring and STRATA scope | Original native-burst and full ordinary STRATA attempts without terminal receipts remain in history. Scalar and native alternatives stay accessible; burst is experimental. Selected seventeen environment definitions are retained. |
+| Physical acceptance | Owner decides Water behaviour, coupled vehicle usefulness and performance on Windows 11/TITAN RTX 1920x1080 Compatibility/ANGLE. Hosted platform success is separate evidence. |
+
+The [original 39-programme register](../cumulative-feature-reconciliation-009/feature-register.md)
+retains inherited source and obligations; the [010A overlay](feature-register.md)
+records scoped integration. Rollback and exact ordinary controls are in the
+[owner guide](../../../tools/development_baseline010/README-OWNER.md).

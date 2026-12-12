@@ -1,10 +1,11 @@
 {
   "schema": "cybersand-development-baseline-010a-register-v1",
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
-  "disposition": "Development candidate preparation; Draft/HOLD, no mainline merge",
+  "disposition": "Integrated development candidate; final runtime/application/publication receipts govern delivery; Draft/HOLD, no mainline merge",
   "source_checkpoint": {
-    "commit": "a19b66d0695bdc1419e3d098b4e27035e295cff5",
-    "tree": "cb29f894ba29e511ebe6946fd90159a975dad116"
+    "commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+    "tree": "4c2c7fcd2b499a35a5ac3a3e8052b5d0b9b63cde",
+    "role": "Corrected native producer source; application-only qualification and final eight-path runtime publication successors have separate identities in their actual receipts."
   },
   "inherited_register": {
     "path": "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
@@ -19,8 +20,8 @@
       "id": "foundation",
       "programme": "Cumulative native foundation",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Complete cumulative foundation retained; genuine resulting-source runtime qualification is in progress.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Complete #966/#974/#976 product retained. Existing SHA-256 acceleration and stronger serial epoch certificates retained; original epoch controls now include PF bulk/inertia without losing botanical populations. Two actual production compiler/ABI defects corrected without relaxing their gates.",
+      "resulting_source_qualification": "The original full Windows MSVC suite passed on c97, including strengthened Wave6 continuation and twelve repeated worker controls. Corrected producer83608 requires its own strict-Clang/ABI and loaded-runtime receipts; the earlier result is not relabelled.",
       "inherited_obligations_retained": true,
       "original_register_id": "foundation"
     },
@@ -28,8 +29,8 @@
       "id": "objectshard",
       "programme": "ObjectShard M5",
       "inherited_disposition": "Experimental, retained as opt-in",
-      "010a_source_action": "Qualified support-wake source and live-custody persistence boundary integrated; experimental M5 scope and original remaining failures retained.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Integrated support-wake, roster fencing, live-custody capture/replacement refusal, final coherent-cut refusal while debris remains, and bounded contact accounting. Original predicates and failed attempts retained. Experimental operations remain opt-in; full M5 completion is not claimed.",
+      "resulting_source_qualification": "Corrected-source local original contact 81,540 and coordinator 562,843 checks pass. Original mixed/cut/contact engine specimens and adverse reducers remain required in the resulting Linux/Windows application campaign; full 405-trajectory scientific qualification remains separate.",
       "inherited_obligations_retained": true,
       "original_register_id": "objectshard"
     },
@@ -38,7 +39,7 @@
       "programme": "Megaflora and botanical performance",
       "inherited_disposition": "Partially integrated, with named omissions",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "megaflora"
     },
@@ -46,8 +47,8 @@
       "id": "pixeltanks",
       "programme": "PixelTanks pressure support",
       "inherited_disposition": "Required outstanding integration",
-      "010a_source_action": "Selected donor 8928d12b9f106515f797bdd6bb443a140a67756b; 010C integration and coupled resulting-source evidence pending.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Integrated selected 8928d12b donor and 010C corrections through 544f9aa1: hydro declarations before sampling, all twelve Water profiles, accepted-settings reset/reopen, native inventory/work-cycle interfaces and a paused 512x512 amphibious launcher. Stable defaults retained; V4 remains optional.",
+      "resulting_source_qualification": "Early source-matched application diagnostic passed 428 twelve-profile/lifecycle checks; final corrected runtime, same-process graphical navigation and portable launcher results belong to their actual receipts. Original held-load failures are retained.",
       "inherited_obligations_retained": true,
       "original_register_id": "pixeltanks"
     },
@@ -55,8 +56,8 @@
       "id": "pixelboats",
       "programme": "PixelBoats maritime",
       "inherited_disposition": "Partially integrated, with named omissions",
-      "010a_source_action": "Selected CP13 donor 519482693611b1d5602218f5b77219cc10b12a69; shared native API and coupled application integration pending.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Integrated selected CP13 51948269 donor and 010C consumers through 544f9aa1 with shared conservative Water APIs, driver/mask ownership, paired wet-reservoir restore and schema fences. Sixteen environments/nine vessels remain accessible. Restore start preserves accepted Water; fresh maritime creation selects its defaults.",
+      "resulting_source_qualification": "Early source-matched native admission diagnostic passed 60 checks including custody/bilge. Final paired restoration, Water controls, graphical navigation and launcher execution require corrected-source receipts. Historical ocean-performance/refloat/long-route limitations remain.",
       "inherited_obligations_retained": true,
       "original_register_id": "pixelboats"
     },
@@ -65,7 +66,7 @@
       "programme": "PixelFlyers atmospheric",
       "inherited_disposition": "Required outstanding integration",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "pixelflyers"
     },
@@ -74,7 +75,7 @@
       "programme": "Rapier CCD corrections",
       "inherited_disposition": "Required outstanding integration",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "rapier_ccd"
     },
@@ -82,8 +83,8 @@
       "id": "rapier_ownership",
       "programme": "Mechanical ownership and Rapier research",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Selected backend retained; contact observations fenced by completed roster revision and material-custody replacement refusal integrated.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Selected Godot4.7/addon0.35.2/Rapier2D0.35.1 backend retained. Completed-frontier roster fencing, acknowledged retirement, paired reservoir restore and pre-mutation custody refusal protect ordinary ownership; rectangle/body/compact-slot bounds are unchanged.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "rapier_ownership"
     },
@@ -91,8 +92,8 @@
       "id": "waveflow",
       "programme": "Claude WaveFlow",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Original launch carrier/initial-policy guard and preset ordering recovered; 12 profiles retained; authentic original-source comparison prepared.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Recovered original initial-policy guard, C1024 historical launch and preset ordering without replacing current profiles. Appended authentic 1530-stamp #922 owner canvas as Water Lab scene 16, preserving the original fifteen scene IDs. Genuine original-source native comparison completed for five scenes under Gameplay/Fast Lip.",
+      "resulting_source_qualification": "Ten native physical comparison pairs pass 600 ticks with equal sampled frames, release counters and final state hashes. The corrected benchmark was genuinely rebuilt and all 75 actual compiler inputs plus its build files match83608. Timing and owner physical acceptance are separate; no universal solver equivalence claim.",
       "inherited_obligations_retained": true,
       "original_register_id": "waveflow"
     },
@@ -100,8 +101,8 @@
       "id": "pressureflow",
       "programme": "Accepted PressureFlow",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Accepted implementation/settings retained without numerical redevelopment; ordinary launch and explicit historical Wave launch remain distinct.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Accepted mainline PF/pour8/inertia retained without numerical redevelopment. Cumulative PF voyage uses the actual CYPS4/hash4 contract with paired mechanical adjuncts; the original unrelated exact-gas and spill failures remain visible.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "pressureflow"
     },
@@ -109,8 +110,8 @@
       "id": "water_dynamics",
       "programme": "Water Dynamics",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Selected 54f5c626 product and all cumulative profile indices retained, with corrected authentic Fast Lip staging.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Selected 54f5c626 product and all twelve profile indices retained. Explicit original and current choices, stage/apply readback, matched scene reload and accessible vehicle Water panels support owner comparison.",
+      "resulting_source_qualification": "Historical source contracts and selected product are authenticated. The bounded original comparison covers Gameplay/Fast Lip fixtures; Windows owner-canvas, raw-map loading and cumulative UI receipts remain separately identified.",
       "inherited_obligations_retained": true,
       "original_register_id": "water_dynamics"
     },
@@ -118,8 +119,8 @@
       "id": "native_authoring",
       "programme": "Native creative authoring",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Full cumulative implementation retained; native/scalar alternatives and added original Taper/native/save-reopen controls prepared for actual execution.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Complete cumulative authoring retained with scalar default and explicit native alternative. Integrated original Taper preview/application, mask/Undo/Redo/save-reopen checks; native burst remains experimental. Strict authoring compile preserved and the absorption conversion corrected byte-for-byte.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "native_authoring"
     },
@@ -127,8 +128,8 @@
       "id": "strata",
       "programme": "STRATA environments and district sampler",
       "inherited_disposition": "Partially integrated, with named omissions",
-      "010a_source_action": "All 17 selected definition paths retained and source-compared; broader district and original execution obligations remain scoped.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "All seventeen selected definition paths retained and source-compared, with ordinary navigation and parameter controls. Broader district programmes and historical campaign obligations retain their original scope.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "strata"
     },
@@ -137,7 +138,7 @@
       "programme": "World continuity and RAMCACHE",
       "inherited_disposition": "Partially integrated, with named omissions",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "world_continuity"
     },
@@ -146,7 +147,7 @@
       "programme": "Wet Sand",
       "inherited_disposition": "Experimental, retained as opt-in",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "wet_sand"
     },
@@ -155,7 +156,7 @@
       "programme": "Composable material behaviour primitives",
       "inherited_disposition": "Experimental, retained as opt-in",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "material_primitives"
     },
@@ -164,7 +165,7 @@
       "programme": "Material Renaissance original programmes",
       "inherited_disposition": "Partially integrated, with named omissions",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "material_renaissance"
     },
@@ -173,7 +174,7 @@
       "programme": "Salva hybrid liquids",
       "inherited_disposition": "Required outstanding integration",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "salva"
     },
@@ -182,7 +183,7 @@
       "programme": "Thermodynamics",
       "inherited_disposition": "Required outstanding integration",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "thermodynamics"
     },
@@ -191,7 +192,7 @@
       "programme": "Web/Desktop convergence",
       "inherited_disposition": "Partially integrated, with named omissions",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "web_desktop"
     },
@@ -199,8 +200,8 @@
       "id": "workbench_art",
       "programme": "Workbench and Art reliability",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Complete cumulative workspace and selected Art/authoring source retained; bounded tickrate reset and original mounted Taper tests integrated.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Richer cumulative Workbench, Art, 198-slot materials, configuration, lifecycle and scenario navigation retained rather than replaced by reduced evaluators. Integrated tickrate reset and original mounted authoring controls; permanent Water/mechanical/metrics access remains part of the actual application campaign.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "workbench_art"
     },
@@ -208,8 +209,8 @@
       "id": "ci_delivery",
       "programme": "CI and runtime delivery",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Actual source-bound build, independent Windows extraction, original application registry and guarded candidate publication infrastructure prepared.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Genuine Linux/Windows producer, complete compiled-input receipts, authenticated licensed dependencies, original canonical registries, source-matched application reuse and final eight-path runtime publication implemented. Principal Windows package is built from the published source and independently extracted/executed.",
+      "resulting_source_qualification": "First c97 producer failures are retained: strict unsigned-conversion error on Windows and hypot@GLIBC_2.35 exceeding unchanged Linux 2.34 floor. Corrected source 83608 genuinely rebuilds both platforms. Final package status comes only from authenticated publication/extraction evidence.",
       "inherited_obligations_retained": true,
       "original_register_id": "ci_delivery"
     },
@@ -217,8 +218,8 @@
       "id": "feature_consolidation",
       "programme": "Five-feature consolidation",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Complete selected consolidation ancestry and product tree retained; no reconstruction from reduced Sol evaluators.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Complete selected consolidation ancestry and product tree retained, then joined with attributable 010B/010C donors. No reconstruction from reduced Sol evaluators.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "feature_consolidation"
     },
@@ -226,8 +227,8 @@
       "id": "portfolio_consolidation",
       "programme": "Parallel portfolio consolidation",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Complete selected portfolio product retained, including opt-in materials and cumulative interface ownership.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "Complete selected portfolio product retained, including opt-in materials and cumulative interface ownership; all inherited omissions remain explicit.",
+      "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "portfolio_consolidation"
     },
@@ -236,7 +237,7 @@
       "programme": "Portfolio and map authoring documentation",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "portfolio_documentation"
     },
@@ -245,7 +246,7 @@
       "programme": "Rendering and observer performance",
       "inherited_disposition": "Partially integrated, with named omissions",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "rendering"
     },
@@ -254,7 +255,7 @@
       "programme": "Physical progression and presentation",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "pubpres"
     },
@@ -262,8 +263,8 @@
       "id": "swarm",
       "programme": "GENTEK reciprocal Swarm",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Current ordered definition and both historical CLI bindings match at checkpoint2; re-evaluate after final native APIs and execute actual consumers.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "010a_source_action": "All 52 definition inputs remain equal at the corrected native freeze; ordered definition SHA is retained. Fresh CLI consumers and actual bindings are checked with the producer/application receipts rather than relabelling the historical binaries.",
+      "resulting_source_qualification": "Definition equality closes input ambiguity, not execution. Genuine CLI/build receipts, loaded native identity and original consumer results supply the platform-specific qualification.",
       "inherited_obligations_retained": true,
       "original_register_id": "swarm"
     },
@@ -272,7 +273,7 @@
       "programme": "Actor Compose recovery",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "actor_compose"
     },
@@ -281,7 +282,7 @@
       "programme": "Live material audition",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "material_audition"
     },
@@ -290,7 +291,7 @@
       "programme": "2048 square architectural Workbench",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "architecture_square"
     },
@@ -299,7 +300,7 @@
       "programme": "Accepted Art model roster",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "art_roster"
     },
@@ -308,7 +309,7 @@
       "programme": "Accepted Art local failure/close handling",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "art_local_failure"
     },
@@ -317,7 +318,7 @@
       "programme": "Accepted final Art Workbench",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "art_workbench_final"
     },
@@ -326,7 +327,7 @@
       "programme": "Accepted Ambient inhabitants",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "ambient_living"
     },
@@ -335,7 +336,7 @@
       "programme": "Accepted collaborative Architecture M6\u2013M7",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "world_steer"
     },
@@ -344,7 +345,7 @@
       "programme": "Accepted combined Art/Architecture recovery",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "art_architecture_join"
     },
@@ -353,7 +354,7 @@
       "programme": "Accepted Goblin discovery and audit storage",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "goblin"
     },
@@ -362,9 +363,19 @@
       "programme": "Outstanding Ultima documentation and failure-safe tools",
       "inherited_disposition": "Required outstanding integration",
       "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
-      "resulting_source_qualification": "Pending final frozen-source receipts; source retention is not a functional pass.",
+      "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "ultima"
     }
-  ]
+  ],
+  "qualification_scope": {
+    "compiled_and_build_inputs": 299,
+    "canonical_native_inputs": 228,
+    "resolved_project_compiler_inputs": 203,
+    "production_translation_units": 20,
+    "swarm_definition_inputs": 52,
+    "swarm_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+    "final_receipt_authority": "The principal package manifest, generated qualification summary, original producer archives and independent extracted-launch receipt identify the actual qualified application and published source. This source-action register does not predict their results.",
+    "untouched_programmes": "Inherited source, omissions and obligations remain under their original IDs. No universal completion or new scientific qualification is claimed."
+  }
 }
