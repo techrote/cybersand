@@ -638,7 +638,42 @@
       "full_qualification_credit": false,
       "publication_authorized": false,
       "owner_performance_acceptance": false,
-      "scope": "Actual hosted Windows diagnostic results only. No claim about global driver-cache coldness, paired hardware speedup, owner frame rate or complete final application/portable admission. Earlier Q4/Q5/Q7 failures remain failed; the subsequent full campaign and independently extracted final package remain required."
+      "scope": "Actual hosted Windows diagnostic results only. No claim about global driver-cache coldness, paired hardware speedup, owner frame rate or complete final application/portable admission. Earlier Q4/Q5/Q7 failures remain failed; the subsequent full campaign and independently extracted final package remain required.",
+      "separate_auxiliary_world_art_capture": {
+        "run_id": 48955895036,
+        "platforms": [
+          {
+            "platform": "linux",
+            "job_id": 150573681306,
+            "artifact_id": 16609285486,
+            "archive_bytes": 409864,
+            "archive_sha256": "46e2b934fed8f55ab0485f664fcfd19da89443027ee8f4b673c8b42ae86ff0e3",
+            "archive_identity_scope": "GitHub API metadata; archive not re-downloaded for this local staging review",
+            "decoded_job_log_bytes": 99469,
+            "decoded_job_log_sha256": "da66f075bfd134a6452aa72d47f217d664a3d358a280f34fe92b7a6ab172fe13",
+            "executed_tests": 31,
+            "failures": 23,
+            "cause": "The actual standalone project omitted the compact helper preloaded by its current palette selector; dependent scripts refused and framebuffer capture could not complete.",
+            "outcome": "FAIL retained"
+          },
+          {
+            "platform": "windows",
+            "job_id": 150573681944,
+            "artifact_id": 16609290172,
+            "archive_bytes": 415044,
+            "archive_sha256": "6a75d441e2736b9753adb888e9f513a1ff4cd2b20e661c566da71d2b278f5886",
+            "archive_identity_scope": "GitHub API metadata; archive not re-downloaded for this local staging review",
+            "decoded_job_log_bytes": 106936,
+            "decoded_job_log_sha256": "5fbed2e3f2be003e071ca68cca76e41d66b1199cd771db913d0980df640b3460",
+            "executed_tests": 31,
+            "failures": 23,
+            "cause": "The actual standalone project omitted the compact helper preloaded by its current palette selector; dependent scripts refused and framebuffer capture could not complete.",
+            "outcome": "FAIL retained"
+          }
+        ],
+        "dependency_closure_record": "docs/audits/cumulative-development-baseline-010a/compact-program-recovery/capture-staging-closure.json",
+        "final_hosted_graphical_execution_required": true
+      }
     }
   },
   "historical_source_checkpoints": [

@@ -1,0 +1,113 @@
+{
+  "schema": "cybersand010a-compact-staging-closure-v1",
+  "failed_source": "00dd2449762603dbc5c547dc49d28c3c7274c52c",
+  "failed_run_id": 48955895036,
+  "original_failed_platforms": [
+    {
+      "platform": "linux",
+      "job_id": 150573681306,
+      "artifact_id": 16609285486,
+      "archive_bytes": 409864,
+      "archive_sha256": "46e2b934fed8f55ab0485f664fcfd19da89443027ee8f4b673c8b42ae86ff0e3",
+      "archive_identity_scope": "GitHub API metadata; archive not re-downloaded for this local staging review",
+      "decoded_job_log_bytes": 99469,
+      "decoded_job_log_sha256": "da66f075bfd134a6452aa72d47f217d664a3d358a280f34fe92b7a6ab172fe13",
+      "executed_tests": 31,
+      "failures": 23,
+      "cause": "The actual standalone project omitted the compact helper preloaded by its current palette selector; dependent scripts refused and framebuffer capture could not complete.",
+      "outcome": "FAIL retained"
+    },
+    {
+      "platform": "windows",
+      "job_id": 150573681944,
+      "artifact_id": 16609290172,
+      "archive_bytes": 415044,
+      "archive_sha256": "6a75d441e2736b9753adb888e9f513a1ff4cd2b20e661c566da71d2b278f5886",
+      "archive_identity_scope": "GitHub API metadata; archive not re-downloaded for this local staging review",
+      "decoded_job_log_bytes": 106936,
+      "decoded_job_log_sha256": "5fbed2e3f2be003e071ca68cca76e41d66b1199cd771db913d0980df640b3460",
+      "executed_tests": 31,
+      "failures": 23,
+      "cause": "The actual standalone project omitted the compact helper preloaded by its current palette selector; dependent scripts refused and framebuffer capture could not complete.",
+      "outcome": "FAIL retained"
+    }
+  ],
+  "production_change": "Add only the exact new helper to the two current-source partial inventories; the selectable-source specimen includes it only when its actual selected selector preloads it.",
+  "unchanged_historical_stager": "tools/admission_003/performance_purge_007/render/build_specimen.py still extracts pinned cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f.",
+  "full_source_stager": "tools/pubpres_final/run_renderer_comparison.py stages the complete committed godot tree and needed no inventory change.",
+  "helper_sha256": "2d5364f7f9e43c8a3ba0c4caad5ed265ee9af34253104bb09e88eab43198273a",
+  "changed_paths_sha256": {
+    "tools/world_art_preview_launcher.py": "c3131e599cea4de033591c65d4cb39479889cf3ce6db3528abbe13982b3925c5",
+    "tools/ci/probe_foundation_display_split.py": "8fe543e908817aa0a65a1f74a609e13239978afa5a92abcf6f62da6e3978efa5",
+    "tools/admission_003/performance_purge_007/render/stage_rgba_specimen.py": "3b65592008fe5f926c6267f27389229e6373178d588c24ba684e05d8de84b687",
+    "tools/test_world_art_capture.py": "7d1614599f6f47639614e3ad45d1909c5530a888804cae0de4332e364343796f"
+  },
+  "original_test_methods_ast_identical": 43,
+  "new_test": [
+    "UnitTests.test_staged_project_closes_and_hashes_transitive_preloads"
+  ],
+  "new_test_rejects_original_missing_helper": true,
+  "unit_tests": {
+    "checks": 18,
+    "result": "PASS",
+    "raw_log_sha256": "4f715f2ae82d66955ccaae767db13f8f8babcfebce519a7258d4dfa7a8134c09"
+  },
+  "actual_staging": {
+    "world_art_source_hashes": {
+      "tools/world_art_preview.tscn": "62baf6745e2299869ecbd1a61460c100136418fc5df57e33681c55cd4ae30b81",
+      "tools/world_art_preview.gd": "2fa9edc8f1438b274c6b74731ffd92273412d2405b066a547ff5054bea4f4c85",
+      "tools/world_art_render_rig.gd": "a1d07c0885eba11baefcb58da3497aa73cb802cc17db327ecea4fc7566475dc2",
+      "tools/world_art_grid.gd": "4d593ef0b749476a59c2e986e622be2593af467511828887fbbb40f54ab2f832",
+      "tools/world_art_minimap.gd": "a1fa87159ce72b32c303f002fc42f00c7cbf9d888e389f6f0eca2be4ab87889d",
+      "tools/world_art_full_export.gd": "8bdbcd95cf71f51b504eacaa4ff6b6ec20dd86a3c00e427f8b1563dee9a82258",
+      "tools/world_art_capture.gd": "ad33aec70532b1b86fef08d9fa2a473a07d286422daca758b0f22faefc47449a",
+      "tools/world_design_pack_adapter.gd": "69a909152586c4d6d62c40ba75e7c99ff48358081616feb1b1bf1a3be9a26188",
+      "scripts/palette_shader_selector.gd": "22a6ef4312de2308ee5527729436a25d2f26e88d30188f55a8e30949d3d2a11b",
+      "scripts/palette_material_domain_variant.gd": "9acccabf7619e4583cb54b9211af3ba208d6b63953ef9cf97648d2c1cc9b56a6",
+      "scripts/palette_compact_program.gd": "2d5364f7f9e43c8a3ba0c4caad5ed265ee9af34253104bb09e88eab43198273a",
+      "scripts/material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "shaders/material_palette.gdshader": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+      "shaders/material_emission.gdshader": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+      "shaders/glow_composite.gdshader": "3bf74ea8efbfa90469da2885f8953f3c33d4293e33ad1b8a1ac41b844821a208",
+      "tests/world_art_preview_smoke.gd": "bf7ada44a356c78f8dd0a546abbd820b1d3580e88d6a485d3547263ca85f10c5",
+      "tests/test_world_design_pack_adapter.gd": "e66df3940fee9e9996a07506e60e68b61ec3b669c490c27193ff7313f740d3e9"
+    },
+    "foundation_palette_modes": [
+      "default",
+      "cache",
+      "sampling",
+      "history"
+    ],
+    "emission_only_staging_unchanged": true,
+    "selected_source_guard": {
+      "historical": {
+        "revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "appended": []
+      },
+      "current": {
+        "revision": "00dd244",
+        "appended": [
+          "scripts/palette_compact_program.gd"
+        ]
+      }
+    }
+  },
+  "actual_pinned_engine_import": {
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "process": {
+      "returncode": 0,
+      "timed_out": false,
+      "natural_completion": true
+    },
+    "log_sha256": "34d5f067e4b1c5783f46b5fb40c3d3817737bb84bd8b473a16c5cd163c3f10d1",
+    "result": "PASS",
+    "scope": "Headless source import only; no graphical framebuffer claim"
+  },
+  "initial_local_helper_attempt": {
+    "outcome": "failed receipt assembly, not qualification",
+    "cause": "The external verification helper initially treated the owned-process tuple as a dictionary. Original failure is retained; corrected tuple handling produced the natural-zero receipt above.",
+    "failure_log_sha256": "f748a591ddb8d474968a96b3f93adc114d32247d40203d09a2f58866b2a005f8"
+  },
+  "shader_main_native_original_graphical_predicates_changed": false,
+  "hosted_graphical_closure": "PENDING on final full source; Q8 original23 graphical failures remain failed."
+}

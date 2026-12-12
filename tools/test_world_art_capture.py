@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
@@ -57,6 +58,20 @@ def make_png(width: int, height: int, pixel) -> bytes:
 
 class UnitTests(unittest.TestCase):
     """No Godot required."""
+
+    def test_staged_project_closes_and_hashes_transitive_preloads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            staged = Path(tmp)
+            hashes = launcher.make_project(staged)
+            self.assertIn("scripts/palette_compact_program.gd", hashes)
+            for name, expected in hashes.items():
+                source = staged / name
+                self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), expected, name)
+                if source.suffix != ".gd":
+                    continue
+                for dependency in re.findall(r'\bpreload\(\s*"res://([^"\n]+)"\s*\)', source.read_text(encoding="utf-8")):
+                    self.assertIn(dependency, hashes, (name, dependency))
+                    self.assertTrue((staged / dependency).is_file(), (name, dependency))
 
     def test_collection_order_matches_the_godot_viewer(self):
         source = (ROOT / "godot/tools/world_art_preview.gd").read_text(encoding="utf-8")

@@ -90,3 +90,21 @@ restores the previous conservative projection without the compact construction.
 Those alternatives retain their own known timing and qualification history.
 No owner-controlled default promotion, Ready transition or mainline merge is
 performed by selecting this development evaluator profile.
+
+## Standalone capture dependency closure
+
+The separate Q8 world-art capture workflow retained 23 failed controls on each
+platform: its copied project omitted the new helper preloaded by the current
+palette selector. Those are source-scoped failures even though all three bounded
+compact trials passed. The [dependency closure record](capture-staging-closure.json)
+binds the original run, artifacts and decoded job logs.
+
+The correction adds that exact helper to the two current-source partial staging
+inventories. The selectable-source specimen includes it only when the selected
+selector actually preloads it, preserving older sources. The fixed historical
+cb7 specimen and the full-source publication stager remain unchanged. All 43
+original test methods are AST-identical; one new preload/hash control rejects
+the original omission. All 18 unit controls pass, and the actual pinned engine
+imports the independently copied project naturally with no parse error. This
+local source-import result is not framebuffer qualification. The unchanged
+hosted graphical controls must close on the final complete source.
