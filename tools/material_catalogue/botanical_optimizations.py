@@ -31,6 +31,7 @@ ASTRA_PALETTE_BACKEND_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-0
 STABILITY_CLOSURE_MISSION = "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008"
 FEATURE_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009"
 OBJECTSHARD_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJECTSHARD-M5"
+DEVELOPMENT_BASELINE_MISSION = "CUMULATIVE-DEVELOPMENT-BASELINE-010A"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -120,6 +121,13 @@ MISSION_PATHS = {
     # and mutation-watch witnesses. It does not reopen rules or shader inputs.
     OBJECTSHARD_RECONCILIATION_MISSION: frozenset((
         "native/include/cybersand/world.hpp", "native/src/world.cpp")),
+    # Explicit 010A integration of bounded vehicle Water APIs and versioned
+    # continuation custody. No earlier mission gains another path. Ordinary
+    # botanical/liquid kernels, material identities and historical pins remain
+    # frozen; this route records exact source, never runtime/scientific closure.
+    DEVELOPMENT_BASELINE_MISSION: frozenset((
+        "native/include/cybersand/world.hpp", "native/src/world.cpp",
+        "native/src/world_wave.inc", "native/src/world_pressure.inc")),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -132,7 +140,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: 12,
                  STABILITY_CLOSURE_MISSION: 13,
                  FEATURE_RECONCILIATION_MISSION: 14,
-                 OBJECTSHARD_RECONCILIATION_MISSION: 15}
+                 OBJECTSHARD_RECONCILIATION_MISSION: 15,
+                 DEVELOPMENT_BASELINE_MISSION: 16}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -472,6 +481,30 @@ TRANSITIONS += (
      "to_lf_sha256": "3eec4000882a1a069b9452327e76d08ca64d3eda6b4490ed3a93ea299dd3ce74",
      "record": "docs/audits/cumulative-feature-reconciliation-009/objectshard-world-source-admission.md",
      "mission": OBJECTSHARD_RECONCILIATION_MISSION},
+    {"path": "native/include/cybersand/world.hpp",
+     "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+     "from_lf_sha256": "37e30b77c709e9e8cb6115a6857e997d5d314b3e24101b5b7a166e2169623546",
+     "to_lf_sha256": "0601dd4969181e73124f68f08631fc44aab54b57c3a665d574d668d30e694703",
+     "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-source-admission.md",
+     "mission": DEVELOPMENT_BASELINE_MISSION},
+    {"path": "native/src/world.cpp",
+     "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+     "from_lf_sha256": "3eec4000882a1a069b9452327e76d08ca64d3eda6b4490ed3a93ea299dd3ce74",
+     "to_lf_sha256": "0fc7f7d50468eb50f4c9142118897eea3ee6b9a5cf5f1c764304445f04d70572",
+     "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-source-admission.md",
+     "mission": DEVELOPMENT_BASELINE_MISSION},
+    {"path": "native/src/world_wave.inc",
+     "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+     "from_lf_sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1",
+     "to_lf_sha256": "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4",
+     "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-source-admission.md",
+     "mission": DEVELOPMENT_BASELINE_MISSION},
+    {"path": "native/src/world_pressure.inc",
+     "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+     "from_lf_sha256": "e2570fdb4e48b12e8c30bac625072b20dc13e042f72fde0271468ce0727e3379",
+     "to_lf_sha256": "3d39f927e183c73cde70e1f379cf99615015573c901ecc74c03cd55f3e1b87f5",
+     "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-source-admission.md",
+     "mission": DEVELOPMENT_BASELINE_MISSION},
 )
 
 

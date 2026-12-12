@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import copy
+import hashlib
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -617,6 +619,80 @@ class OptimizationCustody(unittest.TestCase):
         resumed = self.successor_entry(self.path, mission=optimization.FEATURE_RECONCILIATION_MISSION)
         with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
             self.check([*entries, resumed])
+
+    def test_development_baseline_retains_all_82_transitions_and_prior_scopes(self):
+        def digest(value):
+            return hashlib.sha256(json.dumps(value, sort_keys=True,
+                separators=(",", ":")).encode()).hexdigest()
+        mission = optimization.DEVELOPMENT_BASELINE_MISSION
+        self.assertEqual(digest(optimization.TRANSITIONS[:82]),
+                         "edcecba7218db98e7d450078c7124ec03d375c36d3906c16b9cccc57bef48a3a")
+        self.assertEqual(digest(sorted(optimization.ALLOWED_PATHS)),
+                         "f231331733a7dd0e0d4ca11fd2bf46bda8fdc091efd1c69d944b8cfad54d291c")
+        self.assertEqual(digest({k: sorted(v) for k, v in optimization.MISSION_PATHS.items()
+                                 if k != mission}),
+                         "cf61ae154c64b2ea61856feb1b9eed462cd94d1fce47c635211d1c23e2a0d12f")
+        self.assertEqual(digest({k: v for k, v in optimization.MISSION_ORDER.items()
+                                 if k != mission}),
+                         "ddc6cdc7def392ad93a82a851ff84132c051e33931769cecfb77f4bfb0d590af")
+        selected = optimization.TRANSITIONS[82:]
+        self.assertEqual(len(selected), 4)
+        self.assertEqual({row["mission"] for row in selected}, {mission})
+        self.assertEqual({row["source_commit"] for row in selected},
+                         {"83608c95362ca6bd174b482b0ef62c6ccf25acbb"})
+
+    def test_development_baseline_has_exact_four_path_scope_and_cannot_reopen_m5(self):
+        mission = optimization.DEVELOPMENT_BASELINE_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((
+            self.header, self.path, self.wave, "native/src/world_pressure.inc")))
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.OBJECTSHARD_RECONCILIATION_MISSION])
+        prior = self.successor_entry(self.header,
+            mission=optimization.OBJECTSHARD_RECONCILIATION_MISSION)
+        current = self.successor_entry(self.wave, mission=mission)
+        entries = [self.entry, prior, current]
+        result = self.check(entries)
+        self.assertEqual(result["transitions"], entries)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        for path in (self.shader, self.storage, self.catalogue,
+                     "native/src/world_quantity.inc", "native/src/world_base_kernels.inc",
+                     "native/src/world_megaflora.inc", "native/include/cybersand/megaflora.hpp"):
+            self.assertNotIn(path, optimization.MISSION_PATHS[mission])
+            self.refuse([self.entry, prior, {**current, "path": path}])
+        resumed = self.successor_entry(self.path,
+            mission=optimization.OBJECTSHARD_RECONCILIATION_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+            self.check([*entries, resumed])
+
+    def test_development_baseline_refuses_forged_hashes_record_and_later_drift(self):
+        mission = optimization.DEVELOPMENT_BASELINE_MISSION
+        current = self.successor_entry(self.wave, mission=mission)
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([self.entry, {**current, field: "0" * 64}])
+        self.refuse([self.entry, {**current, "source_commit": current["source_commit"][:12]}])
+        self.refuse([self.entry, {**current, "record": "docs/audits/not-committed.md"}])
+        self.write(self.wave, b"unreviewed later Wave source\n")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check([self.entry, current])
+        self.git("checkout", "--", self.wave)
+        record = self.root / current["record"]
+        self.write(current["record"], record.read_bytes().replace(mission.encode(), b"wrong mission"))
+        self.commit("mislabelled development source review")
+        with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
+            self.check([self.entry, current])
+
+    def test_development_baseline_refuses_identical_bytes_from_unrelated_history(self):
+        current = self.successor_entry(self.wave,
+            mission=optimization.DEVELOPMENT_BASELINE_MISSION)
+        target = (self.root / self.wave).read_bytes()
+        reviewed = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--quiet", "-b", "unrelated-development-source", self.base)
+        self.write(self.wave, target)
+        unrelated = self.commit("identical Wave bytes without retained integration ancestry")
+        self.git("checkout", "--quiet", reviewed)
+        with self.assertRaisesRegex(guard.CompatibilityError, "outside ordered retained ancestry"):
+            self.check([self.entry, {**current, "source_commit": unrelated}])
 
     def test_objectshard_reconciliation_preserves_hash_record_and_drift_refusals(self):
         mission = optimization.OBJECTSHARD_RECONCILIATION_MISSION

@@ -1,0 +1,454 @@
+{
+  "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+  "prior_complete_product": "0622eada8ac16ab5d67857ccc27a6a5e482a74b0",
+  "files": {
+    "native/include/cybersand/world.hpp": {
+      "from_sha256": "37e30b77c709e9e8cb6115a6857e997d5d314b3e24101b5b7a166e2169623546",
+      "to_sha256": "0601dd4969181e73124f68f08631fc44aab54b57c3a665d574d668d30e694703",
+      "changed_ranges": [
+        {
+          "kind": "insert",
+          "old_lines": [
+            432,
+            431
+          ],
+          "new_lines": [
+            432,
+            441
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            512,
+            511
+          ],
+          "new_lines": [
+            522,
+            533
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            528,
+            527
+          ],
+          "new_lines": [
+            550,
+            554
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            628,
+            627
+          ],
+          "new_lines": [
+            655,
+            656
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            656,
+            655
+          ],
+          "new_lines": [
+            685,
+            688
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            736,
+            736
+          ],
+          "new_lines": [
+            769,
+            770
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            742,
+            741
+          ],
+          "new_lines": [
+            776,
+            777
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            743,
+            743
+          ],
+          "new_lines": [
+            779,
+            780
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            1095,
+            1094
+          ],
+          "new_lines": [
+            1132,
+            1133
+          ]
+        }
+      ]
+    },
+    "native/src/world.cpp": {
+      "from_sha256": "3eec4000882a1a069b9452327e76d08ca64d3eda6b4490ed3a93ea299dd3ce74",
+      "to_sha256": "0fc7f7d50468eb50f4c9142118897eea3ee6b9a5cf5f1c764304445f04d70572",
+      "changed_ranges": [
+        {
+          "kind": "insert",
+          "old_lines": [
+            746,
+            745
+          ],
+          "new_lines": [
+            746,
+            746
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            759,
+            758
+          ],
+          "new_lines": [
+            760,
+            761
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2607,
+            2606
+          ],
+          "new_lines": [
+            2610,
+            2701
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2693,
+            2692
+          ],
+          "new_lines": [
+            2788,
+            2844
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            3137,
+            3136
+          ],
+          "new_lines": [
+            3289,
+            3296
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            3224,
+            3223
+          ],
+          "new_lines": [
+            3384,
+            3387
+          ]
+        }
+      ]
+    },
+    "native/src/world_wave.inc": {
+      "from_sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1",
+      "to_sha256": "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4",
+      "changed_ranges": [
+        {
+          "kind": "insert",
+          "old_lines": [
+            363,
+            362
+          ],
+          "new_lines": [
+            363,
+            432
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            1157,
+            1156
+          ],
+          "new_lines": [
+            1227,
+            1228
+          ]
+        }
+      ]
+    },
+    "native/src/world_pressure.inc": {
+      "from_sha256": "e2570fdb4e48b12e8c30bac625072b20dc13e042f72fde0271468ce0727e3379",
+      "to_sha256": "3d39f927e183c73cde70e1f379cf99615015573c901ecc74c03cd55f3e1b87f5",
+      "changed_ranges": [
+        {
+          "kind": "insert",
+          "old_lines": [
+            2614,
+            2613
+          ],
+          "new_lines": [
+            2614,
+            2652
+          ]
+        },
+        {
+          "kind": "delete",
+          "old_lines": [
+            2625,
+            2627
+          ],
+          "new_lines": [
+            2664,
+            2663
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            2667,
+            2667
+          ],
+          "new_lines": [
+            2703,
+            2706
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2673,
+            2672
+          ],
+          "new_lines": [
+            2712,
+            2712
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2714,
+            2713
+          ],
+          "new_lines": [
+            2754,
+            2767
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            2729,
+            2729
+          ],
+          "new_lines": [
+            2783,
+            2785
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2759,
+            2758
+          ],
+          "new_lines": [
+            2815,
+            2840
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            2814,
+            2814
+          ],
+          "new_lines": [
+            2896,
+            2896
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2826,
+            2825
+          ],
+          "new_lines": [
+            2908,
+            2910
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            2831,
+            2831
+          ],
+          "new_lines": [
+            2916,
+            2917
+          ]
+        },
+        {
+          "kind": "delete",
+          "old_lines": [
+            2835,
+            2836
+          ],
+          "new_lines": [
+            2921,
+            2920
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            2844,
+            2844
+          ],
+          "new_lines": [
+            2928,
+            2930
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2899,
+            2898
+          ],
+          "new_lines": [
+            2985,
+            2986
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2916,
+            2915
+          ],
+          "new_lines": [
+            3004,
+            3004
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2947,
+            2946
+          ],
+          "new_lines": [
+            3036,
+            3046
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            2985,
+            2984
+          ],
+          "new_lines": [
+            3085,
+            3110
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            3000,
+            3000
+          ],
+          "new_lines": [
+            3126,
+            3131
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            3026,
+            3026
+          ],
+          "new_lines": [
+            3157,
+            3158
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            3088,
+            3087
+          ],
+          "new_lines": [
+            3220,
+            3271
+          ]
+        },
+        {
+          "kind": "replace",
+          "old_lines": [
+            3210,
+            3210
+          ],
+          "new_lines": [
+            3394,
+            3397
+          ]
+        },
+        {
+          "kind": "insert",
+          "old_lines": [
+            3227,
+            3226
+          ],
+          "new_lines": [
+            3414,
+            3419
+          ]
+        }
+      ]
+    }
+  },
+  "pressure_solver_prefix": {
+    "through": "kPhysicalStateMagic declaration",
+    "bytes": 146929,
+    "sha256": "188fb65cbc0aa3baf22cf2a4991b3399412166472623c7dfc9952b4cfd8d9772",
+    "identical": true
+  }
+}
