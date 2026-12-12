@@ -1,0 +1,90 @@
+{
+  "schema": "cybersand-010a-material-tools-recovery-v1",
+  "failed_source_commit": "9676e70e6c35315555765a4ef255e77e1a41eb7a",
+  "failed_run": 48934619412,
+  "failed_job": 150504901722,
+  "implementation_sha256": {
+    "tools/material_catalogue/lab.py": "be53e6a4372ade2c7822c3595e3c31fbcd0f05f3fd05d635f8e2a2583dfd5068",
+    "tools/material_catalogue/reaction_effects.py": "c9119269cd42309b6198bb33c9ca33e676412d1a63f77115ee5e9793d5e7d2a3",
+    "tools/material_catalogue/test_retained_source_packets_010a.py": "8261fe7dc762cc224621f905a3ba7bea9f6dccbd00879689074b742dcb3112b3"
+  },
+  "unchanged_original_tests": {
+    "tools/material_catalogue/test_lab.py": {
+      "sha256": "d8ca8e1c8c96a6bfa04685c53ac75b15d79bbea7ac00ab4d4edc6a8cf6e01932",
+      "unchanged_from_q2": true
+    },
+    "tools/material_catalogue/test_reaction_effects.py": {
+      "sha256": "cd97a1845a5ee37d39490144801298682b55cd158728e1bfc6ffc716f8fb7ffc",
+      "unchanged_from_q2": true
+    },
+    "tools/material_catalogue/test_world_candidate.py": {
+      "sha256": "6309b8fd2f0234752bb26b86cc6ec9f17e643989446ce4a28f3fe95a272b126f",
+      "unchanged_from_q2": true
+    }
+  },
+  "historical_pair_source": "abdc119f935d2a0f36bbd5cb9b28710cada12366",
+  "absorption_donor_source": "a7de13f81f6663a246010b802200387a88931887",
+  "existing_absorption_admission_source": "58d5ef00c211ce5b9fc08747721571b8f65929cd",
+  "source_admission_record": "docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md",
+  "old_source_pin_dictionary_retained": true,
+  "new_source_pair_requires_exact_complete_match": true,
+  "copied_source_additions": [
+    "native/include/cybersand/material_mechanical_compat.hpp",
+    "native/tests/test_material_mechanical_descriptor.cpp"
+  ],
+  "native_files_changed": [],
+  "source_file_custody": {
+    "q2-docs-failure-triage.json": {
+      "source_sha256": "25e55b674e718f50128f21412b78614184262f5ab4058024eea76fd0c07fc7f2",
+      "committed_sha256": "25e55b674e718f50128f21412b78614184262f5ab4058024eea76fd0c07fc7f2",
+      "source_bytes": 6934,
+      "committed_bytes": 6934,
+      "normalization": "none"
+    },
+    "copied-root-diagnostic.json": {
+      "source_sha256": "bf0fa5726d5331e27606c05cb107106f855b0ce37cc25a185dc3f328840cda90",
+      "committed_sha256": "bf0fa5726d5331e27606c05cb107106f855b0ce37cc25a185dc3f328840cda90",
+      "source_bytes": 536,
+      "committed_bytes": 536,
+      "normalization": "none"
+    },
+    "copied-root-diagnostic.txt": {
+      "source_sha256": "f75bf462fc3e133f3fcb8b2ffec879bafab5d969c8a0b65b1fcb36096ee00a39",
+      "committed_sha256": "f75bf462fc3e133f3fcb8b2ffec879bafab5d969c8a0b65b1fcb36096ee00a39",
+      "source_bytes": 1094,
+      "committed_bytes": 1094,
+      "normalization": "none"
+    },
+    "targeted.json": {
+      "source_sha256": "23544509bffffee8e1754373517fbc3a24e29acea0dbee9d751e32121789b729",
+      "committed_sha256": "23544509bffffee8e1754373517fbc3a24e29acea0dbee9d751e32121789b729",
+      "source_bytes": 1370,
+      "committed_bytes": 1370,
+      "normalization": "none"
+    },
+    "targeted.txt": {
+      "source_sha256": "194d41494017b8690942d907d6c433267b16d3374803d9f01542edb1259c4968",
+      "committed_sha256": "194d41494017b8690942d907d6c433267b16d3374803d9f01542edb1259c4968",
+      "source_bytes": 2621,
+      "committed_bytes": 2621,
+      "normalization": "none"
+    },
+    "q2-docs-failed.json": {
+      "source_sha256": "d5ad10481cfe396f5b9f9e787e6bf4d260ecdad7243d99d896cb9cd60a416735",
+      "committed_sha256": "cde6f639b1f8bd10f85a053417c6e581ab3f73366f5600d3d03ef1da61cf8bac",
+      "source_bytes": 413683,
+      "committed_bytes": 422543,
+      "normalization": "Lossless UTF-8 JSON string envelope preserves every raw byte, including trailing spaces and line endings."
+    }
+  },
+  "targeted_test_count": 13,
+  "targeted_pass": true,
+  "native_compiled_reaction_or_world_test_claim": false,
+  "full_446_test_campaign_claim": false,
+  "native_build_input_intersection": [],
+  "swarm_definition_input_intersection": [],
+  "frozen_inventory_sizes": {
+    "native": 299,
+    "swarm": 52
+  }
+}

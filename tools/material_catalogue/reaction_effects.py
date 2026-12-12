@@ -23,6 +23,19 @@ SHARED_FRAGMENT_SHA256 = {
     SHARED_PRELUDE: "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478",
     SHARED_PAIR: "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5",
 }
+# Preserve the original extraction pair above. The complete 009 ENDAMPEN
+# fragments were reviewed in cumulative-feature-reconciliation-009/
+# material-source-admission.md; their quench predicate precedes the same single
+# quantity-accounted replacement block. Accept one complete reviewed pair,
+# never independent per-file choices or a partially mixed source layout.
+ABSORPTION_SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5",
+    SHARED_PAIR: "ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce",
+}
+REVIEWED_SHARED_FRAGMENT_PAIRS = (
+    SHARED_FRAGMENT_SHA256,
+    ABSORPTION_SHARED_FRAGMENT_SHA256,
+)
 _SHARED_CALLERS = (
     '''bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
                                     std::int64_t x, std::int64_t y,
@@ -270,11 +283,13 @@ def stage_world_sources(sources: dict[str, bytes]) -> dict[str, bytes]:
         return {WORLD_SOURCE: stage_world(sources[WORLD_SOURCE].decode("utf-8")).encode("utf-8")}
 
     fragments = {}
-    for name, expected in SHARED_FRAGMENT_SHA256.items():
+    observed = {}
+    for name in SHARED_FRAGMENT_SHA256:
         normalized, newline = decode(name)
-        if hashlib.sha256(normalized.encode("utf-8")).hexdigest() != expected:
-            fail(name)
+        observed[name] = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
         fragments[name] = (normalized, newline)
+    if not any(observed == reviewed for reviewed in REVIEWED_SHARED_FRAGMENT_PAIRS):
+        fail(SHARED_PRELUDE)
     include = '#include "cybersand/world.hpp"'
     if (world.count(include) != 1 or world.count("world_rule_prelude.inc") != 2 or
             "world_pair_reaction.inc" in world or LEGACY_APPLICATION in world or

@@ -61,6 +61,11 @@ SOURCE_FILES = tuple(dict.fromkeys((
     "native/include/cybersand/material.hpp",
     "native/include/cybersand/material_rules.hpp",
     "native/include/cybersand/material_capabilities.hpp",
+    # The exact M5 reader registration participates in copied validation as
+    # well as the before/after source packet; omitting these refuses too early
+    # to exercise the intended post-validation custody checks.
+    "native/include/cybersand/material_mechanical_compat.hpp",
+    "native/tests/test_material_mechanical_descriptor.cpp",
     "native/include/cybersand/interaction_rules.hpp",
     # These are independently admitted computation inputs beyond the original
     # frozen botanical catalogue inventory. Keep copied-source validation and

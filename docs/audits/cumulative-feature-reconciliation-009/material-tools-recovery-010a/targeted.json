@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_retained_source_packets_010a",
+    "test_reaction_effects.ReactionEffectsValidationTests.test_shared_world_adapter_changes_one_pair_block_for_both_dispatchers",
+    "test_reaction_effects.ReactionEffectsValidationTests.test_shared_world_adapter_refuses_missing_ambiguous_or_drifted_chain",
+    "test_reaction_effects.ReactionEffectsValidationTests.test_shared_world_adapter_cannot_fall_back_to_inline_on_partial_extraction",
+    "test_lab.LabTests.test_source_change_after_validation_before_toolchain_cannot_be_qualified",
+    "test_lab.LabTests.test_botanical_cache_change_after_validation_before_toolchain_cannot_be_qualified",
+    "test_lab.LabTests.test_dispatch_fragment_change_after_validation_before_toolchain_cannot_be_qualified",
+    "test_world_candidate.WorldCandidateAdmissionTests.test_extended_effect_staging_is_explicit_and_reference_stays_original"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_seconds": 147.81440399799976,
+  "log_sha256": "194d41494017b8690942d907d6c433267b16d3374803d9f01542edb1259c4968",
+  "original_test_files_edited": false,
+  "scope": "Six additive paired-source controls and unchanged original source-stage/race controls; no native compiled acceptance in this invocation."
+}

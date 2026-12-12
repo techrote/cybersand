@@ -1,0 +1,14 @@
+{
+  "source_commit": "413054e88fc20a7d0b8af214bc2b569bcddc42ce",
+  "diagnostic": "External compatibility.check wrapper records and rethrows the unchanged original exception; original test and source not edited.",
+  "elapsed_seconds": 11.127457967999362,
+  "success": false,
+  "tests": 1,
+  "observed_exceptions": [
+    {
+      "class": "CompatibilityError",
+      "error": "M5 capability readers: missing or unadmitted capability consumer"
+    }
+  ],
+  "log_sha256": "f75bf462fc3e133f3fcb8b2ffec879bafab5d969c8a0b65b1fcb36096ee00a39"
+}
