@@ -2665,6 +2665,12 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(shared_workbench):
+		# Close the visible embedded Lab before Node recursively frees its
+		# Window. Ordinary navigation already detaches the scene first; direct
+		# owner deletion must retire the same popup while its viewport is live.
+		var lab = shared_workbench.water_lab
+		if lab != null and is_instance_valid(lab.window): lab.window.hide()
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		# A loss/regain between physics callbacks must still retire old edges.
 		cancel_playable_course_input()

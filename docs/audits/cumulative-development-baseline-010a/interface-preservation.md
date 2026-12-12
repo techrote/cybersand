@@ -241,3 +241,30 @@ failure, cleanup and binary-execution assertion. All fourteen original tests
 passed locally. The first frozen `check_docs` itself already passed 274 documents,
 447 claims and 5,873 links; this fixture reconciliation does not relax the
 canonical documentation checks.
+
+
+## Open Water Lab retirement
+
+An actual staged Linux diagnostic used application source
+`59c2dc75c9e12a9dfe58cbf0d873c87083adf668` with its independently verified
+299-input match to the first frozen native runtime. Godot 4.7 and the exact
+retained Rapier module completed all sixteen original scene-picker, cancel,
+confirmation, original-stamp, Fast Lip, tick-zero and Water-inventory assertions.
+The process then crashed during direct Main deletion while Water Lab remained
+visible, before its terminal receipt. This is retained as a failed attempt.
+
+Clearing `SceneTree.current_scene` did not repair the failure. The supported
+ordinary F2 confirmation/retirement route completed eighteen checks and actual
+owner disposal. Independently hiding only the visible Water Lab immediately
+before the same direct deletion also completed all sixteen original checks.
+These controls isolate the open embedded popup's deletion, rather than a Water
+solver failure or an assumed display limitation.
+
+Main now hides its own valid Water Lab window on `NOTIFICATION_PREDELETE`, while
+the owning viewport is still live, before Node recursively destroys the popup.
+The exact unchanged access fixture, SHA-256
+`c10205a2b219b4ae4043a5e8d5e2f24f9609c6e0277383101bfc91965b02e267`,
+then passed all sixteen checks and completed naturally with actual cleanup.
+No numerical setting, test predicate, timeout, renderer selection or original
+external comparator changed. The diagnostic application overlay is explicitly
+separate from final corrected-runtime platform admission.
