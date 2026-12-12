@@ -1,0 +1,168 @@
+name: 001C bounded WaveFlow source qualification (Draft HOLD)
+on:
+  push:
+    branches: [admission/001c-waveflow]
+permissions:
+  contents: read
+concurrency:
+  group: admission-001c-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+jobs:
+  native-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [wave-flow-test, wave-spill-test]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Establish exact accepted native inputs
+        run: |
+          set -euo pipefail
+          mkdir -p build/wave-evidence
+          git rev-parse HEAD HEAD^{tree} | tee build/wave-evidence/source.txt
+          g++-13 --version > build/wave-evidence/compiler.txt
+          python3 tools/ci/check_ci_provider_policy.py
+          git diff --exit-code 05e8049054bc3b7ef8c87a809ffd1c57fcba972e HEAD -- native/src native/include native/tests Makefile
+      - name: Execute original unmodified native population
+        run: |
+          set -euo pipefail
+          timeout 35m make CXX=g++-13 ${{ matrix.target }} 2>&1 | tee build/wave-evidence/native.log
+      - name: Preserve positive or adverse results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-001c-${{ matrix.target }}-${{ github.run_id }}
+          path: build/wave-evidence/
+          if-no-files-found: error
+  benchmark-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Verify exact gallery planes and original owner canvas, then compile benchmark
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          python3 tools/water_dynamics/validate_gallery.py
+          echo "10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276  native/bench/data/pf_renaissance/water-silly-adv2-canvas.txt" | sha256sum --check --strict
+          g++-13 -std=c++20 -O2 -DNDEBUG -Wall -Wextra -pthread -I native/include -fsyntax-only native/bench/pf_renaissance_bench.cpp
+  linux-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Recover exact dependencies and record available resources
+        run: |
+          set -euo pipefail
+          python3 tools/ci/check_ci_provider_policy.py
+          bash tools/water_dynamics/prepare_dependencies.sh linux
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --exclude=""
+          echo "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+      - name: Build exact Linux extension
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          timeout 45m tools/build_pinned_godot_cpp.sh linux
+          timeout 30m tools/build_native_extension.sh
+          cp "$CYBERSAND_NATIVE_OUTPUT" build/water-runtime/
+          cp godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so build/water-runtime/
+          git rev-parse HEAD HEAD^{tree} > build/water-runtime/source.txt
+          (cd build/water-runtime; sha256sum *.so > runtime.sha256)
+      - name: Recover verified Godot archive or fetch exact official release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/godot-linux.zip"
+          if test ! -f "$archive"; then
+            timeout 10m curl -fL --retry 3 -o "$archive" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          fi
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $archive" | sha256sum --check --strict
+          unzip -tq "$archive"
+          cp "$archive" build/water-runtime/godot-linux.zip
+      - name: Retain exact built libraries and pinned engine for all graphical consumers
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: water-linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/water-runtime/
+          if-no-files-found: error
+  linux-execution:
+    needs: linux-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [regressions, lip-006]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: water-linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/water-runtime
+      - name: Verify and install exact candidate and engine
+        run: |
+          set -euo pipefail
+          test "$(sed -n '1p' build/water-runtime/source.txt)" = "$GITHUB_SHA"
+          test "$(sed -n '2p' build/water-runtime/source.txt)" = "$(git rev-parse HEAD^{tree})"
+          (cd build/water-runtime; sha256sum --check --strict runtime.sha256)
+          cp build/water-runtime/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/
+          cp build/water-runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so godot/addons/godot-rapier2d/bin/
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  build/water-runtime/godot-linux.zip" | sha256sum --check --strict
+          unzip -q build/water-runtime/godot-linux.zip -d "$RUNNER_TEMP/water-godot"
+          GODOT_BIN="$(find "$RUNNER_TEMP/water-godot" -maxdepth 1 -type f -name 'Godot*' -print -quit)"
+          chmod +x "$GODOT_BIN"
+          test "$("$GODOT_BIN" --version)" = "4.7.stable.official.5b4e0cb0f"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+      - name: Execute actual headless regression or graphical Workbench
+        env:
+          SCENE: ${{ matrix.scene }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          if test "$SCENE" = regressions; then
+            python3 tools/water_dynamics/run_application.py --godot "$GODOT_BIN" --output build/water-app --regressions
+          else
+            xvfb-run -a --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/water_dynamics/run_application.py \
+              --godot "$GODOT_BIN" --output build/water-app --scene "$SCENE"
+          fi
+      - name: Retain actual execution receipts, screenshots and original logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: water-application-linux-${{ matrix.scene }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/water-app/*.json
+            build/water-app/*.log
+            build/water-app/*.txt
+            build/water-app/frames/
+            build/water-runtime/source.txt
+            build/water-runtime/runtime.sha256
+          if-no-files-found: warn

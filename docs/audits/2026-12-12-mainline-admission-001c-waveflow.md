@@ -1,0 +1,17 @@
+---
+title: 001C bounded WaveFlow admission
+status: Current
+document-kind: audit
+scope: Source custody, independent Water recovery and qualification obligations
+last-reviewed: 2026-12-12
+---
+
+# MAINLINE-ADMISSION-001C — Draft/HOLD
+
+Accepted base: 05e8049054bc3b7ef8c87a809ffd1c57fcba972e. The selected #947 product 54f5c6262127045820db8b59e403685b62487d77 descends directly from this main. Start with its Water-specific gallery, profiles, fixtures, comparator and 32768 prepared-world capacity rule. Copy the identical mature 009 panel and native benchmark source from b9c2bce5da53e061b402cc9865c7cfef3d58e0b7 (Water checkpoint 85cd549d4b88556256d9e82c604bebc602ae46ed). Copy #929's original capacity/cancellation/conservation fixture and #922 owner canvas from 52e06d60946c938820e3a32f9a597193527d9338 (nine-file reconciliation 260e8242b4af6c49f5a678cc7d5f627e80bc4751; original 27d41d8b8512bab6220be3e6ae707499a44ba84c). Historical accepted #672, #676–679 and #920 remain intact. No main.gd/shared_workbench.gd or native core, goldens, tolerances, PF numerical law, global launch default, binaries or runtime publication changes. Main already exposes Water Lab in the permanent toolbar; later collapsed-shelf layout and performance instrumentation belong to 001D.
+
+The final 009 Fast Lip application fixture is adapted only to the accepted-main toolbar and to omit 001D presentation metrics. Retain six nonempty solver Apply transitions, native capacity, numeric PF pour, Raw Wave, positive quantity/clipping and evolved-overfill refusal; retain applied readback lifecycle checks. The original 12 headless profile transitions remain; graphical population extends from 11 to 12 to include Raw Wave. Gallery structural check retains all eleven additional starts. The diagnostic workflow is branch-only, read-only and does not publish a runtime or Windows package. Historical donor campaign docs are not evidence of resulting-source qualification.
+
+009 Water recovery: https://github.com/techrote/cybersand/blob/0622eada8ac16ab5d67857ccc27a6a5e482a74b0/docs/audits/cumulative-feature-reconciliation-009/water-recovery.md. It records 34/34 original native Wave, 45/47 spill and actual Workbench application checks, on distinct cumulative native inputs. Two retained failures were disabled spill reproduces the base law (physical pin 844fd61f59021a8a versus a5e14a56ac287996) and stream draw zero is the earlier spill World (pin 52e829f3cb1be141 versus da3e0ecfe8efbf99); do not treat these as already reproduced or resolved on 001C. The native branch lane executes the original unchanged main test files and checks exact core-input identity. No new physical oracle is synthesized.
+
+Local checkout failed DNS resolution; no local Godot executable. Qualification of the resulting commit depends on fresh hosted execution and log readback, not donor success. Original owner vertical, angled and shallow-angle Waterwall physical acceptance remains outstanding (vertical setup SHA-256 925096d1e9984b855b5465309ef12869a47e29052e0cabd5a25788a051b77107; do not substitute an approximate angle). Owner physical Windows evaluation: compare Gameplay, Fast Lip, Raw and PF bulk inertia at matched starts; verify Water Lab access, staging/readback, pour 0–32, 32768 high-rate pool, full-face and ledge release, slosh/downhill and Oil behavior. PF oscillation, spiking, gas instability, connected columns and C2048 allocator remain on owner HOLD. Do not merge or promote until actual evidence and owner authorization.
