@@ -1,0 +1,109 @@
+{
+  "schema": "cybersand.m5.remaining-failures-diagnosis.v1",
+  "disposition": "Draft/HOLD",
+  "qualified_predecessor": {
+    "source": "ab15e91bd65842052a395344793d02b358a8b433",
+    "tree": "dde5af9fbe94c2c1fca8c07e83da92a822ce7740",
+    "run": 48909697992,
+    "job": 150421638416,
+    "artifact": 16588023532,
+    "artifact_sha256": "c1f78255137eae512d7192b1c28a1a541f0fed9e8204bf7b7e89a917de6524b5",
+    "engine_campaign_sha256": "abfb5447cf37360d33485d67d951252042647141bed253a2561b9d110addace1",
+    "mixed_reduction_sha256": "42847d1e3de5561ad09402fe782959c96ca40f88f049b544358ad0ca631379ac",
+    "mixed_checks": 1651,
+    "mixed_adverse_rejections": 28,
+    "completed_intervals": 168,
+    "engine_suites_passed": 9,
+    "graph_checks": 13
+  },
+  "replay": {
+    "run": 48916578593,
+    "job": 150444957116,
+    "artifact": 16591735092,
+    "artifact_sha256": "cf95469b24ceebfdfdbbc0a6cd5fb7be7f42f06ff0fa3dfd21af38eed1854c",
+    "remaining_failures_receipt_sha256": "20265c99d8de6797cd4d2eb0fcb855646aa563b108c6b087ecd1ab38eed1854c",
+    "source": "ab15e91bd65842052a395344793d02b358a8b433",
+    "tree": "dde5af9fbe94c2c1fca8c07e83da92a822ce7740",
+    "native_runtime_sha256": "eddbcdaf7d3ab323aa4eddbeab08ed8a1cfc078245e4404efc5996f5674b505f",
+    "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "campaign_exit": 1,
+    "results": [
+      {
+        "test": "test_object_shard_m5_cut_geometry_boundaries.gd",
+        "checks": 410,
+        "engine_ok": false,
+        "failures": [
+          "M5-R8-actual-continuing-geometry-boundaries-001:unsupported final-body retirement refuses before debit",
+          "M5-R8-actual-continuing-geometry-boundaries-001:repeated edits and final refusal preserve exact paused frontier"
+        ],
+        "independent_reducer_exit": 1,
+        "reason": "Actual continuing-cut boundary campaign failed",
+        "log_sha256": "9e4dc5a028fe983a28440ab5fd4f5a922b8640421a7a60af2c74f20d61ee0ffc"
+      },
+      {
+        "test": "test_object_shard_m5_native_contact_support.gd",
+        "checks": 20542,
+        "engine_ok": true,
+        "failures": [],
+        "independent_reducer_exit": 1,
+        "reason": "Actual contact counter differs",
+        "log_sha256": "d0f78a65239273ec00e24885da79c235f16a546963d3be572374a7996baa6b8f"
+      }
+    ]
+  },
+  "last_cell_trace": {
+    "case_id": "M5-R8-actual-continuing-geometry-boundaries-001",
+    "source_id": 5,
+    "source_index": 34,
+    "native_tick": 3,
+    "physics_step": 8,
+    "live_native_claims": 9,
+    "compact_resources": 1,
+    "before": {
+      "structural": 1,
+      "geometry_revision": 19,
+      "material_revision": 38,
+      "topology_revision": 38,
+      "payload_digest": "12168742494317979746",
+      "lifecycle": "Active",
+      "geometry_pending": false,
+      "mass": 1
+    },
+    "after": {
+      "structural": 0,
+      "geometry_revision": 20,
+      "material_revision": 39,
+      "topology_revision": 39,
+      "payload_digest": "10436970636551700539",
+      "lifecycle": "Draining",
+      "geometry_pending": true,
+      "mass": 0
+    },
+    "actual_receipt": {
+      "accepted": true,
+      "removed_cells": 1,
+      "outcome": "Accepted"
+    },
+    "required_refusal": "m5_cut_retained_geometry_required"
+  },
+  "source_attribution": {
+    "r5": "26dc800174644d561a82a6406b2afe6d83bfba8b",
+    "r5_continuing_edit_blob": "0167391bd0a22f5be2ad9aca29a86151e684340e",
+    "r5_predicate": "if(shard->counts().structural<=1)return refuse(\"m5_cut_retained_geometry_required\");",
+    "selected_005_c": "35a741e8350422b44cffe6ac98311d69f7d6c5ac",
+    "selected_005_c_continuing_edit_blob": "96da93059a2862b73fa00ddd3cba0f36e8e9139a",
+    "diagnosis": "Final-body admission broadened for full/compact contact erasure and lifecycle; historical mixed continuing cut still requires pre-debit refusal with live native motion. No demonstrated material loss beyond the unauthorized authored sink; no new physical impossibility claim."
+  },
+  "correction": {
+    "source": "4126a4a5ec14196d57f2cbe1e06b27e5a4dbc253",
+    "tree": "36e41fabf4ed35918603f9aba712b4a51f029f42",
+    "parent": "ab15e91bd65842052a395344793d02b358a8b433",
+    "path": "godot/native_extension/object_shard_m5_continuing_edit.inc",
+    "design": "Preserve qualified compact-only final-body retirement and all nonfinal cuts. Refuse last structural-cell cut when both authoritative compact resources and live native motion claims exist, before occupancy refresh and debit. Other domains unchanged; no claim of qualification for expanded live-native roster retirement.",
+    "qualification_run": 48917156632,
+    "qualification_at_record": "pending",
+    "contact_counter_redevelopment": false,
+    "mainline_merge": false,
+    "production_promotion": false
+  }
+}
