@@ -32,6 +32,12 @@ normal Workbench entry keeps PF bulk, pour 8 and inertia. Both entries use the
 same cumulative product and retain the Water Lab, detailed numeric settings,
 performance instrumentation and available mechanical/vehicle environments.
 
+The historical entry omits an explicit gas-capacity argument, as the original
+launch did. Its native FreeMass/Wave construction reports capacity 1024. The
+ordinary delivery entry may select its qualified PF capacity 2048 explicitly;
+that is a distinct current profile. Record the applied capacity, gas on/off and
+other construction values before comparing a return to PressureFlow.
+
 Within Water Lab, **Gameplay Wave**, **Wave Fast Lip · reference**, **Wave
 balanced lip · exploratory**, **Raw Wave · reference (spill off)** and the PF
 profiles remain independently selectable. Stage, Apply, and confirm actual
@@ -44,11 +50,47 @@ one or treat a safely refused overfilled Wave-to-PF conversion as a reset.
 The exact original owner `water-silly-adv2-canvas.txt` recipe is retained under
 `native/bench/data/pf_renaissance/` with SHA-256
 `10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276`.
-Its 1,530 original stamps provide the named Workbench comparison start.
+Its 1,530 original stamps are now directly selectable as **Water Lab → Solvers
+& scenes → Claude #922 owner canvas · 1280×1024**. Stage the complete chosen
+profile, then **Load / reset scene** and confirm replacement. The ordinary
+Workbench opens a fresh paused canvas named `water-claude-922-original`.
+The app reads a byte-identical bundled copy from
+`godot/fixtures/water_fidelity/water-silly-adv2-canvas.txt` and refuses a changed
+hash. The fifteen previous scene IDs and definitions remain intact.
+At tick zero the ordered stamps contain 29,325,255 Water units. Changing a
+profile alone is not a matched reset: repeat the same Load confirmation before
+each fixed-tick comparison and verify the applied native readback.
 The original owner angled and shallow-angle map saves have not been recovered.
 Synthetic incline fixtures must retain that label. The owner rejection of the
 earlier #977 evaluator remains in force; neither this integration correction
 nor a passing automated comparison substitutes for renewed physical acceptance.
+
+### Comparison inside the vehicle environments
+
+For tanks, use **PixelTanks → Amphibious Transition Laboratory** with vehicle
+**amphibian** and the same canvas size, at least 512×512. Open **Water settings**,
+select the complete **Gameplay Wave**, **Wave Fast Lip · reference**, or desired
+PF profile, then **Apply / rebuild current environment**. Confirm replacement;
+the selected environment and vehicle definition remain, while terrain edits,
+cargo, fleet and poses reset to a fresh paused experiment. Inspect **Applied
+native settings** before pressing **P** or stepping with **Period**. The tank's
+PF gas/sealed-compartments option starts off; explicitly match gas policy and
+capacity for any PF comparison. These are vehicle experiments on the cumulative
+native runtime, separate from the untouched original-source witness below.
+
+For boats, use **Workbench → Boating… → World / vessel…**, choose **512 × 512**,
+**Mechanical Basin** and **Workboat / Inlet Runner**, then **Create selected
+world**. Keep it paused. Open the compact **Water Lab…** action, choose the full
+profile under **Solvers & scenes**, press **Stage Water profile**, then **Apply
+solver / tuning**. Confirm actual native settings before pressing **P**. For the
+next profile, use **Restore scene start**, remain paused, and repeat profile
+staging and Apply. Creating, restarting or restoring a maritime world applies
+the marine defaults first; the historical Workbench launcher by itself does
+not establish Fast Lip inside that subsequently created boat world. **R** only
+resets the vessel and leaves evolved Water, so it is not a matched Water reset.
+Keep forcing/driver settings, worker count, vessel and canvas identical; a
+safe refusal caused by owned compartment Water remains a refusal, not a passed
+conversion. The ordinary marine defaults are preserved.
 
 ### Independent original-source witness
 

@@ -73,7 +73,7 @@ Open it to access a resizable, scrollable, non-modal five-tab Water Lab:
 
 | Tab | Controls |
 |---|---|
-| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; fifteen authored comparison scenes, twelve staged profiles and pool workers |
+| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; sixteen authored comparison scenes, twelve staged profiles and pool workers |
 | Wave tuning | Bounded Wave controls, Body push (Water force on Rapier actors), presets, Reset, Revert and native values |
 | Transport & spray | Ballistic, IN signed, face release and tuning, PF gas/capacity, Fast PF gas, PF bulk/pour/inertia, fine cores, impact spray, jet tuning |
 | Equipment | Valves, drains, nozzles, aiming, pumps, supply, placement and built-in equipment starts |
@@ -192,6 +192,18 @@ High-rate Wave spill uses a bounded 32768-slot pool; ordinary gameplay Wave and
 ordinary launch defaults are unchanged; `--claude-fast-lip` is an explicit
 comparison entry. A profile does not modify worker count,
 other material assignments, or introduce a new simulation owner.
+
+An additional **Claude #922 owner canvas · 1280×1024** scene exposes the exact
+original 1,530-stamp owner input. It is appended after all fifteen existing
+scenes. Stage the desired complete profile, use **Load / reset scene**, confirm
+replacement, then inspect native readback before running. The resulting named
+canvas is `water-claude-922-original`, initially paused with 29,325,255 Water
+units. Its bundled recipe is authenticated against original source
+`27d41d8b8512bab6220be3e6ae707499a44ba84c` before use. The historical profile
+runs on the cumulative native implementation; the
+[independent original-source witness](water-dynamics-evaluation.md#independent-original-source-witness)
+uses the untouched original project and its separately identified runtime.
+The same guide gives reset/stage/Apply order for the tank and boat environments.
 
 Measured short-run comparison: [native campaign reduction](../audits/water-dynamics-006/campaign-47511385100.md). Balanced Lip increases drainage over Gameplay Wave with modest median cost in these fixtures; high-inertia PF has the fastest drawdown but is costly in dense canals. Neither is a new default.
 

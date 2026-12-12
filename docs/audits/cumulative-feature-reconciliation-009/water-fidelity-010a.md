@@ -133,6 +133,44 @@ files found the original vertical Waterwall save but not the original ramp or
 angled/shallow-angle saves. This is a bounded recovery result, not evidence that
 the owner never had those files.
 
+### Original owner canvas in the complete product
+
+The exact #922 Git canvas is also bundled under
+`godot/fixtures/water_fidelity/water-silly-adv2-canvas.txt`. Its hash is checked
+before parsing; explicit LF checkout attributes preserve the authenticated
+bytes on Windows. The appended scene ID `claude-922-original` is labelled
+**Claude #922 owner canvas · 1280×1024**. All fifteen previous scene definitions
+and all eleven Renaissance scene recipes remain unchanged. The loader creates
+an ordinary authored Workbench start with the requested material policy; it
+does not choose a solver, create another simulation owner, or bypass the
+existing confirmation, generation and prepared-owner retirement guards.
+
+The focused `test_water_original_fixture.gd` ran successfully with actual Godot
+4.7 in a minimal project containing only the original file and parser. It
+checks the 1,530 ordered stamps, 1280×1024 extent, Water inventory 29,325,255 and
+the independently reconstructed complete material-raster SHA-256
+`d67d9d716671f9ebaf3b5eb354caba4df226434915fabc6d6f66da91add5e1da`.
+This is input identity evidence. The new `test_water_original_access.gd` checks
+the real Water Lab selector, cancel/confirm behavior, native generation change,
+exact applied authored recipe, paused tick zero and native Fast Lip/spill/
+quantity readback. Its resulting-source application execution is a separate
+delivery obligation, not implied by the parser result.
+
+The complete original Workbench launch did not pass a gas-capacity flag. Its
+native FreeMass/Wave construction uses 1024; a principal ordinary PF launcher
+may explicitly use its qualified 2048 setting. The historical launch therefore
+omits that extra flag. Matching four Wave numbers cannot hide this or other
+construction-policy differences.
+
+In the recovered boat consumer, creating/restoring a maritime start explicitly
+stages its marine defaults. Owner comparisons must create/restore first, stay
+paused, then stage and apply the complete selected Water profile and inspect
+native readback. Resetting only the vessel leaves evolved Water. Tank profile
+rebuilds preserve the selected map/vehicle definition but reset the whole
+experiment; their gas-off default is preserved and must be matched explicitly
+for PF comparisons. These are concrete launch-order and comparison conditions,
+not numerical-law changes.
+
 ## Failed original comparison and corrected apparatus boundary
 
 The first paired Windows attempt, job `150455155512` in run `48919013368`,

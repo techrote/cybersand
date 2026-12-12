@@ -5,6 +5,7 @@ extends RefCounted
 # decorative Water, automatic solver selection or private simulation owner.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Renaissance = preload("res://scripts/workbench_water_renaissance_scenes.gd")
+const Original = preload("res://scripts/workbench_water_original_fixture.gd")
 const SCENES := [
 	{"id":"interference","label":"Two crests · 512²","help":"Watch the raised patches spread and meet. Paint Water or erase a patch to make new disturbances."},
 	{"id":"impacts","label":"Repeated impacts · 512²","help":"Four real barrels hit the pool at different times. Select a barrel and press R to drop it again into the evolving Water."},
@@ -21,6 +22,7 @@ const SCENES := [
 	{"id":"oil-006","label":"Floating Oil laboratory · 1024²","help":"Oil slick above Water with incoming raised crests, a divider and a Sand bank. Material semantics differ between laws."},
 	{"id":"mountain-006","label":"Stepped mountain stream · 2048×1024","help":"A long descending stone staircase and small plunge pools expose shallow spread, sheet breakup and momentum."},
 	{"id":"canal-006","label":"Interconnected canals · 2048×1024","help":"Four unequal water levels communicate through narrow bottom openings; compare redistribution and quiet-pool cost."},
+	{"id":"claude-922-original","label":"Claude #922 owner canvas · 1280×1024","help":"The exact 1,530 original Water and wall stamps. Stage a complete Water profile, then Load / reset scene and confirm native settings. The current cumulative runtime remains in use."},
 ]
 
 static func description(id: String) -> Dictionary:
@@ -31,6 +33,13 @@ static func description(id: String) -> Dictionary:
 static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	if description(id).is_empty(): return {}
 	if Renaissance.STARTS.has(id): return Renaissance.create(id,policy)
+	if id == Original.ID:
+		var start := Original.read_start()
+		if start.is_empty(): return {}
+		var original := Setup.fresh(policy,start.extent)
+		original.material = Setup.WATER
+		original.edits = start.edits
+		return original
 	var size := Vector2i(512,512)
 	if id == "sparse": size = Vector2i(1024,1024)
 	elif id == "cascade": size = Vector2i(2048,1024)
