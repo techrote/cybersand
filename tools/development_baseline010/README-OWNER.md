@@ -122,7 +122,7 @@ available to boats does not by itself qualify tank continuation.
 
 **011PIXELBOATS.bat** opens **Wavy Boats inlet** at its historical
 **512 high × 768 wide** dimensions. For a controlled compact comparison,
-open **Boating… → World / vessel…**, select **512 × 512**,
+open **Boating…** (or **World / vessel…** on the boating strip), select **512 × 512**,
 **Mechanical Basin** and **Workboat / Inlet Runner**, then
 **Create selected world**. Await the ready message and remain paused.
 
