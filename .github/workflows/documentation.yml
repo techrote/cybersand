@@ -68,6 +68,8 @@ jobs:
           retention-days: 90
       # CI-OPT-002: reject invalid docs or stale runtime identity before native
       # compilation, preserving the original materialization and Draft policy.
+      - name: Verify retained Windows dependency licence capture
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_retained_windows_licenses.py
       - name: Validate current documentation
         run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py
       - name: Validate dependency pins and published runtime provenance

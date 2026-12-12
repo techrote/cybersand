@@ -444,20 +444,10 @@ jobs:
         shell: pwsh
         working-directory: packaging-source
         run: |
-          $notices = Join-Path $env:RUNNER_TEMP 'art-godot-notices'
-          New-Item -ItemType Directory -Force $notices | Out-Null
-          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
-            curl.exe -fL --retry 3 -o (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
-            if ($LASTEXITCODE -ne 0) { throw 'Pinned Godot notices download failed' }
-          }
-          $runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
-          $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
-          curl.exe -fL --retry 3 -o $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
-          if ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime licence download failed' }
-          curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
-          if ($LASTEXITCODE -ne 0) { throw 'Microsoft VS redistribution licence download failed' }
-          $vcRuntime = Join-Path $env:RUNNER_TEMP 'art-vc-runtime'
-          ./tools/ci/stage_windows_vc_runtime.ps1 -Output $vcRuntime -License $runtimeLicense -DeveloperLicense $developerLicense
+          $dependencies = Join-Path $env:RUNNER_TEMP 'art-windows-dependencies'
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output $dependencies
+          $notices = Join-Path $dependencies 'notices'
+          $vcRuntime = Join-Path $dependencies 'vc'
           $engine = Join-Path (Split-Path $env:GODOT_EXE) 'Godot_v4.7-stable_win64.exe'
           $qualification = Join-Path $env:GITHUB_WORKSPACE 'evidence/qualification-scope/application-qualification-reuse.json'
           $headless = Join-Path $env:GITHUB_WORKSPACE 'evidence/art-collaborative-headless/summary.json'
