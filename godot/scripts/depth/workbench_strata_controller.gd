@@ -81,6 +81,12 @@ func has_document() -> bool:
 	return _layer_ready
 
 
+func borrows_play_palette() -> bool:
+	# A prepared or retained composition pins the ordinary play shader source,
+	# including while its layered display is temporarily switched off.
+	return _layer_ready or not _pending.is_empty()
+
+
 func active_layer() -> String:
 	return str(_document.get("presentation",{}).get("active","play")) if enabled() else "play"
 
@@ -202,6 +208,14 @@ func _prepare(doc: Dictionary) -> bool:
 			return _refuse("Candidate " + id + " publication was refused before changing the play World.")
 	_scene_admission_metrics.decorative_packet_publication_us = Time.get_ticks_usec()-started
 	started = Time.get_ticks_usec()
+	# End the ordinary material-domain binding before pinning the borrowed play
+	# resource. Play replacement retires its texture certificate synchronously;
+	# without this handoff that retirement changes the pinned shader underneath
+	# mount's strict identity check. _prepare is synchronous through _pending.
+	if not wb.host.has_method("prepare_strata_palette_owner") or not wb.host.prepare_strata_palette_owner(self):
+		layer_owner.cancel(token)
+		candidate.free()
+		return _refuse("The ordinary play palette owner did not admit the layered handoff.")
 	if not candidate.prepare_host(wb.host):
 		layer_owner.cancel(token)
 		candidate.free()

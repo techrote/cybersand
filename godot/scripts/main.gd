@@ -9104,11 +9104,29 @@ func set_material_publication_mode(mode: String) -> bool:
 	return mode != "blit" or texture is MaterialPublisher.MaterialPlane
 
 
+func prepare_strata_palette_owner(controller: Node) -> bool:
+	# Only this Workbench's actual layered controller may borrow the play
+	# material. Retire our generated subset before it prepares a private opacity
+	# adapter; its existing exact source/resource checks remain authoritative.
+	if not is_instance_valid(shared_workbench) or not is_instance_valid(controller) \
+			or shared_workbench.get("strata") != controller or controller.get("wb") != shared_workbench:
+		return false
+	_palette_domain_certificate.refuse("strata_presentation_handoff")
+	return world_shader != null and is_instance_valid(world_view) and world_view.material == world_shader \
+		and CyberPaletteShader.material_domain_identity(world_shader.shader).is_empty()
+
+
+func _strata_borrows_play_palette() -> bool:
+	if not is_instance_valid(shared_workbench): return false
+	var controller: Variant = shared_workbench.get("strata")
+	return is_instance_valid(controller) and controller.borrows_play_palette()
+
+
 func _palette_domain_owner_supported() -> bool:
 	# Default measured policy selects proved Workbench31 and botanical7 subsets.
 	# Explicit1 diagnoses other masks;0 restores the complete original path.
 	# Full-history and other publication contracts keep their original resources.
-	return _palette_domain_requested and not _workbench_submission_requested \
+	return _palette_domain_requested and not _workbench_submission_requested and not _strata_borrows_play_palette() \
 		and DisplayServer.get_name() != "headless" \
 		and RenderingServer.get_current_rendering_driver_name() == CyberPaletteShader.ANGLE_DRIVER_NAME \
 		and _material_publication_mode == "full" and _material_full_ring == null \
