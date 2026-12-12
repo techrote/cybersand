@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         target: [wave-flow-test, wave-spill-test]
     steps:
@@ -115,6 +116,7 @@ jobs:
     timeout-minutes: 65
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         scene: [regressions, lip-006]
     steps:
