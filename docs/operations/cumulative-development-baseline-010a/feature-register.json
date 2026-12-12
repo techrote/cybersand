@@ -57,7 +57,7 @@
       "programme": "PixelBoats maritime",
       "inherited_disposition": "Partially integrated, with named omissions",
       "010a_source_action": "Integrated selected CP13 51948269 donor and 010C consumers through 544f9aa1 with shared conservative Water APIs, driver/mask ownership, paired wet-reservoir restore and schema fences. Sixteen environments/nine vessels remain accessible. Restore start preserves accepted Water; fresh maritime creation selects its defaults.",
-      "resulting_source_qualification": "Early source-matched native admission diagnostic passed 60 checks including custody/bilge. Final paired restoration, Water controls, graphical navigation and launcher execution require corrected-source receipts. Historical ocean-performance/refloat/long-route limitations remain.",
+      "resulting_source_qualification": "Early source-matched native admission diagnostic passed 60 checks including custody/bilge. Final paired restoration, Water controls, graphical navigation and launcher execution require corrected-source receipts. Historical ocean-performance/refloat/long-route limitations remain. Serious unresolved donor-scoped Long Coast native throughput comparison: CP13 51948269 versus donor431c0d0e/native2ad7566c, original8192x1024 fixture,4 workers,64 warm-up+128 measured turns,active driver/no bodies. Both1135 checks/0 failures and20 matched workload fields;51.2484 to28.5067 Hz (-44.38%),median18.300 to29.668ms,p95 22.812 to64.336ms. Not owner-accepted or attributed to the distinct83608 build without isolation; graphical comparison pending. Source: https://github.com/techrote/cybersand/pull/976#issuecomment-7644415039",
       "inherited_obligations_retained": true,
       "original_register_id": "pixelboats"
     },

@@ -31,6 +31,27 @@ results; this source-action checkpoint does not predict them.
 | Tank live continuation | Supported non-Wave continuation retains declared native/cargo/soil/pose state. A live tow tether is released on reopen and Rapier solver caches are not serialized. Wave tank continuation explicitly refuses while preserving the previous save. |
 | Optional delayed Water-driver first enable | A never-configured driver's phase may diverge after reopening if first enabled without restart. Normal scene installation uses restart=true and is the supported control. Optional donor 548b1b37/9caf951d is preserved separately; it is not included in this native freeze. |
 
+## Serious unresolved product performance finding
+
+The 010C [reported comparison](https://github.com/techrote/cybersand/pull/976#issuecomment-7644415039)
+uses the original Long Coast native-only 8192×1024 fixture with four workers,
+active Water driver, no rigid bodies, 64 warm-up turns and 128 measured turns.
+Historical CP13 source `519482693611b1d5602218f5b77219cc10b12a69` is compared
+with donor source `431c0d0e7fe7ef28ec139e006e36e25464e055cb` and its reported
+native build `2ad7566c`. Both retain 1,135 checks, zero failures and equality of
+all twenty recorded workload fields. Throughput falls from 51.2484 to 28.5067 Hz
+(44.38% lower); median native tick rises from 18.300 to 29.668 ms and p95 from
+22.812 to 64.336 ms.
+
+This is a serious unresolved donor-scoped throughput regression, not an
+owner-accepted limitation. It does not yet isolate its cause or establish the
+same measurement for the independently built 010A `83608` runtime. Graphical
+comparison remains pending. Preserve the exact fixture and negative observation;
+no solver or native tuning is added across the delivery freeze to conceal it.
+Compact environments and functional controls do not close this Long Coast
+performance obligation. Owner review is required before treating the measured
+cost as acceptable for a development mainline.
+
 ## Retained development limitations and owner decisions
 
 | Condition | Evidence boundary and disposition |

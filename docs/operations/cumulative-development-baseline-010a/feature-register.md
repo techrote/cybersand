@@ -49,3 +49,10 @@ This is a source-integration register. Unchanged programmes retain their prior o
 | Outstanding Ultima documentation and failure-safe tools | Required outstanding integration | Unchanged from the original register; no new integration or qualification is claimed for this programme. |
 
 The [machine-readable overlay](feature-register.json) records evidence scope per programme. See the [remaining-defect register](remaining-defects.md), [mission guide](../cumulative-development-baseline-010a.md) and [owner guide](../../../tools/development_baseline010/README-OWNER.md). Every original obligation remains retrievable by the same programme ID.
+
+
+The [remaining-defect register](remaining-defects.md#serious-unresolved-product-performance-finding)
+records the new, donor-scoped native Long Coast throughput regression. Both
+functional runs pass their retained assertions, but the measured 44.38% throughput
+loss remains serious and unresolved; it is neither owner-accepted nor silently
+attributed to the distinct 010A runtime. Functional passage does not close it.
