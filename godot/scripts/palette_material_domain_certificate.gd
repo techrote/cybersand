@@ -28,6 +28,7 @@ var _notifying_region := false
 var _bound_material: WeakRef
 var _bound_drawable: WeakRef
 var _bound_policy := ""
+var _bound_exact_absent := 0
 var retained_publications := 0
 var _bound_variant: WeakRef
 var _bound_source: WeakRef
@@ -175,6 +176,7 @@ func _restore(why: String) -> void:
 	_bound_material = null
 	_bound_drawable = null
 	_bound_policy = ""
+	_bound_exact_absent = 0
 	_bound_variant = null
 	_bound_source = null
 	_bound_variant_code = ""
@@ -265,7 +267,8 @@ func _publication_callbacks_are_owned(value: ImageTexture, companion: RefCounted
 
 func _can_retain_publication(value: ImageTexture, domain: PackedByteArray, companion: RefCounted) -> bool:
 	# A changed texture need not retire an unchanged selected program. Both the
-	# old and replacement complete planes must prove the EXACT same family mask.
+	# old and replacement complete planes must authorize that same program under
+	# the explicit policy. Every removed family must be absent from both unions.
 	# Revalidate the live consumer before entering the transaction; the regular
 	# pre-draw guard still checks the actual post-swap Main sampler pair.
 	var material: ShaderMaterial = _bound_material.get_ref() as ShaderMaterial if _bound_material != null else null
@@ -287,7 +290,10 @@ func _can_retain_publication(value: ImageTexture, domain: PackedByteArray, compa
 	var next := VariantSource.union(domain if current == value else a.domain,
 		domain if previous == value else b.domain)
 	var identity := Selector.material_domain_identity(selected)
-	return not identity.is_empty() and VariantSource.absent_families(next) == identity.absent_families
+	var exact_absent := VariantSource.absent_families(next)
+	var program_absent := VariantSource.program_absent_families(_bound_policy, exact_absent)
+	return not identity.is_empty() and program_absent > 0 and (program_absent & exact_absent) == program_absent \
+		and program_absent == identity.absent_families
 
 
 func _publish(value: ImageTexture, source: Image, initializing: bool, companion: RefCounted) -> bool:
@@ -364,8 +370,8 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	_active_poisoned = false
 	record.valid = false
 	# Retire before enqueueing any bytes that could enter a removed family.
-	# Identical admitted family masks keep the SAME already observed program;
-	# no different mask, policy or source is admitted here. The transaction still
+	# Compatible exact domains keep the SAME already observed program; no
+	# different selected mask, policy or source is admitted here. The transaction still
 	# invalidates the record and blocks reentrant binding. Nested/foreign writes
 	# synchronously revoke through _changed, even when their bytes happen to match.
 	if not retain_binding: _restore("publication_changing")
@@ -598,8 +604,9 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 	if domain.is_empty():
 		_restore("current_or_previous_domain_unproved")
 		return false
-	var absent := VariantSource.absent_families(domain)
-	if not VariantSource.policy_allows(policy, absent):
+	var exact_absent := VariantSource.absent_families(domain)
+	var absent := VariantSource.program_absent_families(policy, exact_absent)
+	if absent <= 0 or (absent & exact_absent) != absent:
 		_restore("material_domain_policy_refused")
 		return false
 	var shader: Shader = material.shader
@@ -630,6 +637,7 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 		if _bound_drawable == null or _bound_drawable.get_ref() != drawable:
 			_bound_drawable = weakref(drawable)
 		_bound_policy = policy
+		_bound_exact_absent = exact_absent
 		reason = "exact_current_previous_domain"
 		return true
 	# Editing the selected resource transfers it out of our managed programme.
@@ -656,6 +664,7 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 	_bound_material = weakref(material)
 	_bound_drawable = weakref(drawable)
 	_bound_policy = policy
+	_bound_exact_absent = exact_absent
 	_bound_variant = weakref(selected)
 	_bound_source = weakref(source)
 	_bound_variant_code = selected.code
@@ -671,6 +680,7 @@ func status() -> Dictionary:
 	var identity := Selector.material_domain_identity(variant)
 	var result := {"reason":reason, "active":not identity.is_empty(),
 		"absent_families":identity.get("absent_families", 0), "publication_count":publication_count,
+		"exact_absent_families":_bound_exact_absent,
 		"retained_publications":retained_publications,
 		"classification_usec":classification_usec, "classified_bytes":classified_bytes,
 		"captured_region":_capture_region, "region_capture_usec":region_capture_usec, "region_revision":_region_revision,

@@ -27,15 +27,27 @@ static func selection_policy(environment: String) -> String:
 	# Explicit1 keeps the broader31-program diagnostic;0/other values refuse.
 	if environment.is_empty(): return "measured"
 	if environment == "baseline010": return "baseline010"
+	if environment == "baseline010-conservative": return "baseline010-conservative"
 	return "all" if environment == "1" else "off"
 
 
 static func policy_allows(policy: String, absent: int) -> bool:
 	if policy == "measured": return absent == 31 or absent == 7
 	if policy == "baseline010": return absent == 31 or absent == 30 or absent == 7
+	if policy == "baseline010-conservative": return absent == 31 or absent == 30 or absent == 7
 	# Retain a narrow explicit comparison policy for the regional diagnostic.
 	if policy == "startup": return absent == (1 << FAMILY_COUNT) - 1
 	return policy == "all" and absent > 0 and absent < (1 << FAMILY_COUNT)
+
+
+static func program_absent_families(policy: String, exact_absent: int) -> int:
+	if not policy_allows(policy, exact_absent): return 0
+	# This explicit evaluator keeps the existing building-capable program for
+	# ordinary and building-only worlds. It never removes an unproved family:
+	# selected bits are a subset of the exact complete current/previous mask.
+	# The shader text and all earlier policies remain unchanged.
+	if policy == "baseline010-conservative" and exact_absent == 31: return 30
+	return exact_absent
 
 
 static func union(current: PackedByteArray, previous: PackedByteArray) -> PackedByteArray:
