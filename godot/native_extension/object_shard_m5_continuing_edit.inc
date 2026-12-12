@@ -205,6 +205,15 @@ if(operation=="cut") {
             return refuse("m5_cut_compact_completed_frontier_changed");
         observations[count++]=prior;observed_resources.push_back(physical);
     }
+    // The full/compact support-withdrawal retirement path is admitted, but
+    // removing an entire full-body resource during continuing mixed native
+    // motion has no qualified roster-retirement boundary. Restore R8's exact
+    // pre-debit refusal in that domain only. Read authoritative live claims,
+    // not lifetime admissions or caller evidence; an empty lane must not
+    // permanently disable the supported full/compact BodyRetired path.
+    // Refuse before occupancy refresh, edit admission or any material debit.
+    if(shard->counts().structural<=1 && count && state.debris && state.debris->active())
+        return refuse("m5_cut_retained_geometry_required");
     ObjectShardM5State::ContinuingGeometry wake_witness;
     if(const auto* failure=capture_support_wake(c,state,identity,handle,wake_witness))return refuse(failure);
     // Republish the verified completed cohort after native tick expiration.
