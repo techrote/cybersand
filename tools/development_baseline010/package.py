@@ -37,6 +37,12 @@ SOURCES = (
     "third_party/rapier-bvh-build.lock.json", "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
     "docs/operations/workbench-water-lab.md",
     "docs/operations/water-dynamics-evaluation.md",
+    "docs/operations/cumulative-development-baseline-010a.md",
+    "docs/operations/cumulative-development-baseline-010a/feature-register.json",
+    "docs/operations/cumulative-development-baseline-010a/feature-register.md",
+    "docs/operations/cumulative-development-baseline-010a/remaining-defects.md",
+    "docs/audits/cumulative-development-baseline-010a/interface-preservation.md",
+    "docs/audits/cumulative-feature-reconciliation-009/water-fidelity-010a.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
 )
