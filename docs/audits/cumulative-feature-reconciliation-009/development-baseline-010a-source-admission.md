@@ -84,6 +84,25 @@ and targeted custody suite must execute on the committed review before this
 source-registration repair can be accepted; their receipts are separate from
 this record's source interpretation.
 
+The first complete local replay then exposed a second, retained consumer
+boundary: `botanical successor: unadmitted capability consumer`. The existing
+schema-5 dispatcher invoked the exact M5 reader verifier only when M5 was the
+latest World mission. Advancing to 010A therefore omitted the already admitted
+M5 reader check, even though both reader files and their registration remained
+byte-identical. This failure is retained separately from the earlier cold Git
+history timeout and the original hosted source-drift failure.
+
+The bounded dispatch join derives the actual M5 predecessor from the validated
+transition prefix, requires its exact two World records and source identity,
+enforces ordering and ancestry into the current 010A source, then invokes the
+unchanged `mechanical_consumers.admitted` verifier with that real historical
+mission/source/base. It does not relabel the current 010A source as M5. The
+reader report retains source `743d80e1392d35f6c55c4155daf37fc72afe3ce5`, the two
+original reader hashes, the closed three-consumer inventory and
+`runtime_execution: false`. The current four-file 010A source validation remains
+independently authoritative. New controls refuse missing, duplicated, corrupted,
+misordered and non-ancestral predecessors, and new or edited capability readers.
+
 The [corrected original-source native Water campaign](water-native-comparison-010a/corrected-3c976d5f/README.md)
 retains ten freshly executed current cases against independently executed exact
 original observations and reconciles all 75 actual compiler inputs to this
@@ -93,8 +112,8 @@ equivalence. The previous two spill physical-hash failures, the owner's reduced
 evaluator rejection and all unresolved experimental holds remain recorded.
 Actual vehicle, extension, Windows and owner-canvas evidence remains separate.
 
-This change touches only the source-registration table, additive custody tests
-and this audit. None is in the producer's 299 compiled/build-input map or its
+This change touches only source-registration/dispatch tooling, additive custody
+tests and audit evidence. None is in the producer's 299 compiled/build-input map or its
 52 SWARM definition inputs. The original definition identity is
 `d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840`.
 Exact before/after input-map equality must be recorded with the committed

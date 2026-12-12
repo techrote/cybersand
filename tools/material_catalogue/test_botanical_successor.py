@@ -175,4 +175,71 @@ class BotanicalSourceBoundary(unittest.TestCase):
         self.refuse()
 
 
+class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="development-retained-readers-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        for name in (*mechanical_consumers.PATHS, guard.NATIVE_CAPABILITY_CONSUMER):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((guard.ROOT / name).read_bytes())
+        self.optimization = {
+            "mission": botanical_optimizations.DEVELOPMENT_BASELINE_MISSION,
+            "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+            "base_source_commit": botanical_optimizations.BASE_SOURCE,
+            "transitions": copy.deepcopy(list(botanical_optimizations.TRANSITIONS)),
+        }
+
+    def check(self):
+        context = botanical.retained_mechanical_context(self.optimization, guard.ROOT, guard)
+        return mechanical_consumers.admitted(self.root, guard.ROOT, context, guard)
+
+    def test_real_m5_source_remains_distinct_from_current_010a_source(self):
+        original = copy.deepcopy(self.optimization)
+        result = self.check()
+        self.assertEqual(self.optimization, original)
+        self.assertEqual(result["source_commit"], "743d80e1392d35f6c55c4155daf37fc72afe3ce5")
+        self.assertEqual(result["mission"], mechanical_consumers.MISSION)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        self.assertEqual(result["consumers"], sorted([
+            guard.NATIVE_CAPABILITY_CONSUMER, *mechanical_consumers.PATHS]))
+
+    def test_missing_corrupt_and_reordered_predecessor_is_refused(self):
+        original = copy.deepcopy(self.optimization)
+        mission = mechanical_consumers.MISSION
+        for mutation in ("missing", "duplicate", "source", "order", "ancestry"):
+            with self.subTest(mutation=mutation):
+                self.optimization = copy.deepcopy(original)
+                chain = self.optimization["transitions"]
+                prior = [row for row in chain if row["mission"] == mission]
+                if mutation == "missing":
+                    self.optimization["transitions"] = [row for row in chain if row["mission"] != mission]
+                elif mutation == "duplicate":
+                    chain.append(copy.deepcopy(prior[0]))
+                elif mutation == "source":
+                    prior[0]["source_commit"] = botanical_optimizations.BASE_SOURCE
+                elif mutation == "order":
+                    self.optimization["transitions"] = [row for row in chain if row["mission"] != mission] + prior
+                else:
+                    self.optimization["source_commit"] = botanical_optimizations.BASE_SOURCE
+                    chain[-1]["source_commit"] = botanical_optimizations.BASE_SOURCE
+                with self.assertRaises(guard.CompatibilityError):
+                    self.check()
+
+    def test_new_or_edited_capability_reader_still_refuses_under_010a(self):
+        for name in mechanical_consumers.PATHS:
+            with self.subTest(path=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.write_bytes(original + b"\n// unreviewed capability reader\n")
+                with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed reader source-byte drift"):
+                    self.check()
+                path.write_bytes(original)
+        (self.root / "native/extra.cpp").write_text('#include "cybersand/material_capabilities.hpp"\n')
+        with self.assertRaisesRegex(guard.CompatibilityError, "missing or unadmitted capability consumer"):
+            self.check()
+
+
 if __name__ == "__main__": unittest.main()

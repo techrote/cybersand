@@ -110,6 +110,48 @@ def facts(before,current,g):
     return dict(from_schema=4,to_schema=5,retained_material_rows=186,appended_ids=list(range(186,198)),appended_kernels=[],invalid_id=10,existing_cell_bytes=8,additional_cell_bytes=0,development_bits=8,nutrient_bits=8,explicit_new_hard_surface_ids=sorted(HARD_IDS))
 
 
+def retained_mechanical_context(optimization, repository, g):
+    """Keep the exact M5 reader admission under its authenticated old World.
+
+    The caller has already validated the complete current optimisation chain.
+    A later 010A World is never relabelled as the historical M5 checkpoint.
+    """
+    import botanical_optimizations as reviewed
+    if optimization is None:
+        return None
+    if optimization['mission'] == reviewed.OBJECTSHARD_RECONCILIATION_MISSION:
+        return optimization
+    if optimization['mission'] != reviewed.DEVELOPMENT_BASELINE_MISSION:
+        return None
+    import mechanical_consumers
+    def require(ok, why):
+        if not ok:
+            raise g.CompatibilityError('botanical successor: retained M5 predecessor ' + why)
+    chain = optimization['transitions']
+    prior = [(index, row) for index, row in enumerate(chain)
+             if row['mission'] == reviewed.OBJECTSHARD_RECONCILIATION_MISSION]
+    current = [(index, row) for index, row in enumerate(chain)
+               if row['mission'] == reviewed.DEVELOPMENT_BASELINE_MISSION]
+    require(len(prior) == 2 and {row['path'] for _, row in prior} ==
+            reviewed.MISSION_PATHS[reviewed.OBJECTSHARD_RECONCILIATION_MISSION],
+            'requires its exact two World source records')
+    route = mechanical_consumers.REGISTRATION
+    source = route.get('source_commit') if isinstance(route, dict) else None
+    require(isinstance(source, str) and re.fullmatch('[0-9a-f]{40}', source),
+            'requires the complete retained reader source identity')
+    require({row['source_commit'] for _, row in prior} == {source},
+            'source does not match the retained reader registration')
+    require(current and max(index for index, _ in prior) < min(index for index, _ in current)
+            and chain[-1]['mission'] == reviewed.DEVELOPMENT_BASELINE_MISSION
+            and chain[-1]['source_commit'] == optimization['source_commit'],
+            'must precede the authenticated current source')
+    require(g._is_ancestor(repository, optimization['base_source_commit'], source)
+            and g._is_ancestor(repository, source, optimization['source_commit']),
+            'is outside the retained current-source ancestry')
+    return {'mission': reviewed.OBJECTSHARD_RECONCILIATION_MISSION,
+            'source_commit': source, 'base_source_commit': optimization['base_source_commit']}
+
+
 def check(root,lock,targets,repository,g):
     def require(ok,why):
         if not ok:raise g.CompatibilityError('botanical successor: '+why)
@@ -148,9 +190,10 @@ def check(root,lock,targets,repository,g):
     # liquid laws or these historical facts; their exact chain was checked above.
     identity=facts(before,frozen if optimization is not None else current,g)
     readers = None
-    if optimization is not None and optimization['mission'] == botanical_optimizations.OBJECTSHARD_RECONCILIATION_MISSION:
+    reader_context = retained_mechanical_context(optimization, repository, g)
+    if reader_context is not None:
         import mechanical_consumers
-        readers = mechanical_consumers.admitted(root, repository, optimization, g)
+        readers = mechanical_consumers.admitted(root, repository, reader_context, g)
     else:
         require(g.native_capability_consumers(root)==[g.NATIVE_CAPABILITY_CONSUMER],'unadmitted capability consumer')
     catalogue=g._catalogue_json(current['materials/catalogue/catalogue.json']);generated=g.lf(current[g.NATIVE_CAPABILITY_HEADER]).decode()
