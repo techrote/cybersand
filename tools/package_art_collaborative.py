@@ -333,6 +333,8 @@ def main() -> None:
     parser.add_argument("--displayed-receipt", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--launch-cwd", type=Path,
+                        help="Independent existing working directory for the actual CMD launcher")
     args = parser.parse_args()
     if args.command == "build":
         if not all((args.engine, args.engine_notices, args.vc_runtime, args.qualification_source,
