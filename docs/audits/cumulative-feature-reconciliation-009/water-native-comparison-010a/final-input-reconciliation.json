@@ -3,7 +3,7 @@
   "pass": true,
   "compiled_snapshot_commit": "6f79c3dceeccee856985f9b649c4064a7860e1bd",
   "compiled_snapshot_tree": "ffa4e5391b15bef26eed99c83510755bc25a9f14",
-  "frozen_commit": "f8742373c41f3648f9867e41f2ca60f5511b59cc",
+  "frozen_commit": "c97ba10d7621ddcd65f3cc085f2255fc451c9d9d",
   "frozen_tree": "df0a63f24a2fc77d304e3b055b9f3556bbf68580",
   "native_apparatus_binary_sha256": "f4e22897eecde5bf816cb7a574d18f3e30adab418f8b93ddfc2095e84b1e6649",
   "comparison_sha256": "3296fdfc9d9893b06c71d9347c5a8823a26b3207250b96e5371081b2e69c7770",
@@ -150,5 +150,8 @@
     "native/src/world_wave.inc": "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4",
     "native/tests/simulation_optimizations.mk": "fd18446d7abb4cff73abe8cd6f7c33f0662355f417756b8fae2c6f3a0fff9349"
   },
-  "scope": "All 136 materialized source/build files and all 75 compiler-emitted project inputs match the exact freeze. GDExtension and Windows qualification remain separate."
+  "scope": "All 136 materialized source/build files and all 75 compiler-emitted project inputs match the exact freeze. GDExtension and Windows qualification remain separate.",
+  "local_freeze_commit": "f8742373c41f3648f9867e41f2ca60f5511b59cc",
+  "published_tree_matches_local_freeze": true,
+  "published_freeze_url": "https://github.com/techrote/cybersand/commit/c97ba10d7621ddcd65f3cc085f2255fc451c9d9d"
 }

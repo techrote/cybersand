@@ -243,12 +243,13 @@ owner canvas or qualify Windows application behavior. Compiler input closures
 are retained for reconciliation against the final native freeze; any changed
 compiled input requires repeating the same bounded comparison.
 
-That reconciliation now passes at final native/build freeze
-`f8742373c41f3648f9867e41f2ca60f5511b59cc`, tree
+That reconciliation now passes at published native/build freeze
+`c97ba10d7621ddcd65f3cc085f2255fc451c9d9d`, tree
 `df0a63f24a2fc77d304e3b055b9f3556bbf68580`: all 136 materialized source/build
 files, including the 75 actual compiler project inputs, are byte-identical.
-The linked comparison record retains every frozen hash. Extension and Windows
-application runtime qualification remain separate.
+The published tree exactly matches the local `f8742373c41f3648f9867e41f2ca60f5511b59cc`
+freeze. The linked comparison record retains every frozen hash. Extension and
+Windows application runtime qualification remain separate.
 
 `stage_original_reference.py` stages the original source and runtime beside the
 cumulative source. It pins the hosted artifact API metadata, run, carrier,
