@@ -84,9 +84,11 @@ world**. Keep it paused. Open the compact **Water Lab…** action, choose the fu
 profile under **Solvers & scenes**, press **Stage Water profile**, then **Apply
 solver / tuning**. Confirm actual native settings before pressing **P**. For the
 next profile, use **Restore scene start**, remain paused, and repeat profile
-staging and Apply. Creating, restarting or restoring a maritime world applies
-the marine defaults first; the historical Workbench launcher by itself does
-not establish Fast Lip inside that subsequently created boat world. **R** only
+staging and Apply. **Restore scene start** preserves the accepted Water settings
+in the integrated product. **Create selected world** and **Restart same scene
+with selected law…** select the marine defaults first; the historical Workbench
+launcher by itself does not establish Fast Lip inside that subsequently created
+boat world. Verify the accepted values after every reset. **R** only
 resets the vessel and leaves evolved Water, so it is not a matched Water reset.
 Keep forcing/driver settings, worker count, vessel and canvas identical; a
 safe refusal caused by owned compartment Water remains a refusal, not a passed

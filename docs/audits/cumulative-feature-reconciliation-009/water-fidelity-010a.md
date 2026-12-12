@@ -188,10 +188,13 @@ may explicitly use its qualified 2048 setting. The historical launch therefore
 omits that extra flag. Matching four Wave numbers cannot hide this or other
 construction-policy differences.
 
-In the recovered boat consumer, creating/restoring a maritime start explicitly
-stages its marine defaults. Owner comparisons must create/restore first, stay
-paused, then stage and apply the complete selected Water profile and inspect
-native readback. Resetting only the vessel leaves evolved Water. Tank profile
+The historical CP13 boat consumer applied marine defaults to fresh maritime
+starts. The later integrated accepted-Water recovery now preserves acknowledged
+Water settings for **Restore scene start**; **Create selected world** and
+**Restart same scene with selected law…** still select the marine defaults.
+Owner comparisons create/restore first, stay paused, then explicitly stage and
+apply the complete target profile and inspect native readback. Resetting only
+the vessel leaves evolved Water. Tank profile
 rebuilds preserve the selected map/vehicle definition but reset the whole
 experiment; their gas-off default is preserved and must be matched explicitly
 for PF comparisons. These are concrete launch-order and comparison conditions,
