@@ -35,6 +35,7 @@ GODOT_SHA512 = (
     "6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9"
 )
 INPUT_SCOPES = (
+    *runner.m5_original_context.INPUT_SCOPES,
     "godot", "native/include", "native/src", "tools/ci/run_godot_regressions.py",
     "tools/material_catalogue", "materials/catalogue",
     "tools/ci/run_windows_godot_regressions.py", "tools/ci/godot_timeout_diagnostics.py",

@@ -30,6 +30,7 @@ import workbench_restart_context as restart_context
 import mainline_feature_context
 import water_dynamics_context
 import creative_gallery_context
+import m5_original_context
 from ci_json import loads_json
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -44,7 +45,7 @@ INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run
                 "tools/ci/water_dynamics_context.py", "tools/water_dynamics",
                 "tools/ci/creative_gallery_context.py",
                 "tools/ci/strata_generated_imports.py",
-                "tools/ci/ci_json.py")
+                "tools/ci/ci_json.py", *m5_original_context.INPUT_SCOPES)
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -337,6 +338,7 @@ def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[C
     cases = mainline_feature_context.expand_cases(cases)
     cases = water_dynamics_context.expand_cases(cases)
     cases = creative_gallery_context.expand_cases(cases)
+    cases = m5_original_context.expand_cases(cases, root)
     cases = platform_cases(cases, platform)
     cases += [
         Case(
@@ -1050,6 +1052,9 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         observe_process_tree = True
         creative_gallery_before = creative_gallery_context.begin(
             case.name, process_env, output_dir, ROOT, writer=creative_gallery_writer)
+    m5_original_before = None
+    if m5_original_context.registered(case.name):
+        m5_original_before = m5_original_context.begin(case.name, process_env, output_dir, ROOT)
     if case.name in {"test_megaflora_app", "test_megaflora002_app",
                      "test_megaflora_performance_app", "test_material_convergence_legacy_app"}:
         # Their source/native pins have already been admitted by the external
@@ -1274,6 +1279,15 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             status = record["status"] = "failed"
             record["mainline_feature_error"] = f"{type(error).__name__}: {error}"
             print(record["mainline_feature_error"], flush=True)
+    if not failed and m5_original_before is not None:
+        try:
+            record["m5_original"] = m5_original_context.capture(
+                case.name, record, output_dir, ROOT, m5_original_before)
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+            failed = True
+            status = record["status"] = "failed"
+            record["m5_original_error"] = f"{type(error).__name__}: {error}"
+            print(record["m5_original_error"], flush=True)
     for adapter, before, writer, key in (
             (water_dynamics_context, water_before, None, "water_dynamics"),
             (creative_gallery_context, creative_gallery_before, creative_gallery_writer, "creative_gallery")):

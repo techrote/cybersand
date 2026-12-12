@@ -27,6 +27,10 @@ class RegistrationTests(unittest.TestCase):
         # 008 adds source-bound probe aliases outside the test_*.gd filenames.
         # Preserve that complete registered palette population in the joined suite.
         expected.update(runner.architecture_context.PALETTE_GRAPHICAL_CASES)
+        expected.difference_update(runner.m5_original_context.STEMS.values())
+        expected.update(stem + f"_case{ordinal:04d}"
+                        for stem in runner.m5_original_context.STEMS.values()
+                        for ordinal in range(1, runner.m5_original_context.POPULATION + 1))
         actual = {case.name for case in runner.discover_cases()} - {"scene", "profile_native_world", "profile_scheduler"}
         self.assertEqual(expected, actual)
 
