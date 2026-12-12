@@ -28,6 +28,23 @@ var _metric_physical := -1
 var _metric_physical_time := 0
 var _metric_uploaded := -1
 
+func pending_compactor_status() -> Dictionary:
+	# The selected donor had an optional experimental publication compactor.
+	# Cumulative publication keeps its own acknowledged delta pipeline. Report
+	# capability absence explicitly; do not invent production worker members or
+	# let obsolete optional telemetry prevent the original physical/display run.
+	var fields := {
+		"_render_pending_compact":"enabled", "_render_pending_compactions":"compactions",
+		"_render_pending_removed_rectangles":"removed_rectangles",
+		"_render_pending_compaction_usec":"usec"}
+	var found := {}
+	for property: Dictionary in host.simulation_worker.get_property_list():
+		var name: String = str(property.name)
+		if fields.has(name): found[fields[name]]=host.simulation_worker.get(name)
+	if found.size()!=fields.size(): return {"available":false}
+	found["available"]=true
+	return found
+
 func distribution(values: Array[float]) -> Dictionary:
 	if values.is_empty(): return {"count":0}
 	var sorted := values.duplicate()
@@ -141,10 +158,7 @@ func traverse() -> void:
 		"startup_and_edit_usec":begun_usec-started_ms*1000,
 		"semantic_steps_per_second":float(measured_native_ticks)*1000000.0/play_elapsed_usec,
 		"physical_steps_per_second":float(measured_physical_ticks)*1000000.0/play_elapsed_usec,
-		"pending_compact_enabled":host.simulation_worker._render_pending_compact,
-		"pending_compactions":host.simulation_worker._render_pending_compactions,
-		"pending_removed_rectangles":host.simulation_worker._render_pending_removed_rectangles,
-		"pending_compaction_usec":host.simulation_worker._render_pending_compaction_usec,
+		"optional_pending_compactor":pending_compactor_status(),
 		"timing_scope":"observed production play; hosted renderer; no owner GPU inference"}
 	check(physical_tick()-start_physical>=DISPLAY_TICKS,"180 actual physical ticks during graphical piloting")
 	check(native_tick()-start_native>=DISPLAY_TICKS-1,"179 actual native ticks during graphical piloting")

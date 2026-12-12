@@ -381,7 +381,7 @@ func request_disable() -> void:
 
 func restore_start() -> bool:
 	if bench.applied.is_empty(): return false
-	return host.workbench_restart(bench.applied,bench._generated_active,bench._material_baseline)
+	return host.workbench_restart(bench.applied,bench._generated_active,bench._material_baseline,true)
 
 func apply_workers() -> bool:
 	if owns_world():

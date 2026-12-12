@@ -504,7 +504,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		get_tree().remove_meta("cybersand_pixelboats_start")
 		get_tree().remove_meta("cybersand_pixelboats_start_model")
 		apply.call_deferred(recovery,false,0,false,false,
-			recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false)
+			recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false,
+			{},{},false,{},{},bool(recovery_sources.get("restore_accepted_water",false)))
 
 
 func _ensure_art_batches() -> Window:
@@ -1142,12 +1143,13 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
-		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {}) -> bool:
+		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {},
+		restore_accepted_water: bool = false) -> bool:
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
 		if not checkpoint.is_empty() or not saved_bodies.is_empty():
 			return refuse("End mechanics / Restore start before opening a voyage. The saved Water and vessel state have not been replaced.")
-		return host.workbench_restart(candidate,generated_packet,material_baseline)
+		return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water)
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
 	if busy(): return refuse("Wait for the current owner transaction.")
 	var observed: bool = host._owner_gameplay != null
@@ -1254,7 +1256,11 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	# revision; the first rendered frame must not invalidate startup construction.
 	host.update_worker_frame_state()
 	var retained_selection := {}
-	if not apply_staged_water and _liquids != null:
+	# A deliberate marine scenario/voyage installs its own selected law. Do not
+	# restore another scene's staged solver over that accepted native policy.
+	# Retained edits and Restore keep the current owner's unsubmitted controls.
+	var fresh_marine := not preserve and not restore_accepted_water and candidate.get("pixelboats") is Dictionary
+	if not apply_staged_water and not applied.is_empty() and not fresh_marine and _liquids != null:
 		retained_selection = {"policy":_liquids.requested_policy.duplicate(),
 			"normalize":_liquids.normalize_water.button_pressed,"geometry":_liquids.geometry_picker.selected,
 			"dirty":_liquids._dirty}
@@ -1264,7 +1270,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			"authored_runs_memo_hit_flag":Setup.last_rectangles_memo_hit if not runs.is_empty() else -1},request_serial,host)
 	var ok: bool = host.workbench_apply(candidate,definitions,runs,Setup.extent_of(candidate),
 		PackedInt32Array(candidate.liquid_policy),candidate.normalize,int(candidate.rule_radius),
-		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch,{},checkpoint)
+		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch,{},checkpoint,restore_accepted_water)
 	if not ok: return refuse(host.microscenario_error)
 	_pending_staged_liquid_selection = retained_selection
 	_pending_generated = generated_packet.duplicate(true)
@@ -1813,19 +1819,19 @@ func reset_selected() -> bool:
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
-		return host.workbench_restart(applied)
+		return host.workbench_restart(applied,{},{},true)
 	if selected_id() == 0: return refuse("Choose a flyer under Pilot or select an instance to reset.")
 	return _change_actor(applied,selected_id(),"Reset")
 
 func restore_start() -> bool:
 	if applied.is_empty(): return refuse("No starting setup is installed.")
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
-		return host.workbench_restart(applied,_generated_active,_material_baseline)
+		return host.workbench_restart(applied,_generated_active,_material_baseline,true)
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
-		return host.workbench_restart(applied)
-	return apply(applied,false,0,false,false,_generated_active,_material_baseline,false,{},{},true)
+		return host.workbench_restart(applied,{},{},true)
+	return apply(applied,false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
 
 func apply_settings() -> bool:
 	if not _editable(): return false

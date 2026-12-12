@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-12
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -15,6 +15,14 @@ Current cumulative delivery: [development baseline 010A](operations/cumulative-d
 ## Cumulative feature reconciliation 009
 
 The [single cumulative source route](operations/cumulative-feature-reconciliation-009.md) owns the authenticated #974/#970/#971 join, restored Water controls, feature preservation, early opt-in M5 source admission and successive 010–014 qualification. The [39-programme feature register](operations/cumulative-feature-reconciliation-009/feature-register.md) records the remaining portfolio. Existing stability and donor evidence below retain their original source scope.
+
+## Cumulative vehicle recovery 010C
+
+The [vehicle integration guide](operations/cumulative-vehicle-integration-010c.md)
+records selected tank/boat donors, shared physical interfaces, actual qualification
+and remaining limits for donor PR #982. The [maritime control guide](operations/pixelboats-cumulative-010c.md)
+provides ordinary routes, original scenarios and live Water configuration. Mission
+010A / #976 remains the sole cumulative product and Windows delivery authority.
 
 ## Cumulative stability and delivery 008
 

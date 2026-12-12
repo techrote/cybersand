@@ -113,7 +113,18 @@ func _add_switch(parent: Control, spec: Array) -> void:
 	row.add_child(control)
 	_switches[spec[0]]=control
 	_actual[spec[0]]=_label(row,"native —",12)
-	control.toggled.connect(func(_enabled: bool) -> void: _update_enabled())
+	control.toggled.connect(func(enabled: bool) -> void: _switch_changed(str(spec[0]),enabled))
+
+func _switch_changed(key: String, enabled: bool) -> void:
+	# Keep the same dependent spill controls as the cumulative Water Lab.
+	# Disabling spill must not leave an invisible parcel request behind.
+	if key=="workbench_wave_spill" and not enabled:
+		for dependent: String in ["workbench_wave_spill_parcels","workbench_wave_spill_full_face"]:
+			_switches[dependent].set_pressed_no_signal(false)
+	if key=="workbench_wave_spill_parcels" and enabled:
+		_switches.workbench_wave_spill.set_pressed_no_signal(true)
+		_switches.workbench_ballistic.set_pressed_no_signal(true)
+	_update_enabled()
 
 func _add_field(parent: Control, spec: Array) -> void:
 	var row:=HBoxContainer.new()
@@ -134,6 +145,14 @@ func _add_field(parent: Control, spec: Array) -> void:
 func stage_profile(index: int) -> void:
 	var candidate: Dictionary=Settings.profile(index)
 	if candidate.is_empty(): return
+	if not _request.is_empty():
+		# Transport profiles do not erase the owner's independent gas and
+		# scheduling choices; worker count remains on the current scenario.
+		var previous: Dictionary=requested()
+		candidate.gas=bool(previous.get("gas",false))
+		for key: String in ["workbench_fine_cores","pressure_gas_compartment_capacity",
+			"pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells"]:
+			if previous.options.has(key): candidate.options[key]=previous.options[key]
 	_request=candidate
 	_profile.select(index)
 	_sync_requested()
@@ -187,6 +206,8 @@ func requested() -> Dictionary:
 		for spec: Array in Settings.PF_SPINS: options[spec[0]]=int(_fields[spec[0]].value)
 	if bool(options.get("workbench_ballistic",false)) and bool(options.get("workbench_face_release",false)):
 		for spec: Array in Settings.FACE_SPINS: options[spec[0]]=int(_fields[spec[0]].value)
+	else:
+		for spec: Array in Settings.FACE_SPINS: options.erase(spec[0])
 	if wave:
 		for spec: Array in Shared.WAVE_SPINS: options[spec[0]]=int(_fields[spec[0]].value)
 		for spec: Array in Shared.SPILL_SWITCHES: options[spec[0]]=bool(_switches[spec[0]].button_pressed)

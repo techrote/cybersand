@@ -69,6 +69,96 @@ func pulse(code: Key) -> void:
 	await until(func() -> bool: return physics_tick()>=tick+2,"keyboard edge consumed")
 	key(code,false)
 
+func paused_capsule(label: String) -> Dictionary:
+	# The live World stays on its worker. This is the same finite read-only
+	# capture token used by ordinary Save voyage, with no file or owner swap.
+	var worker: Variant = host.simulation_worker
+	var request: Dictionary = worker.pixelboats_checkpoint_request(int(host.last_uploaded_world_generation))
+	if not check(bool(request.get("ok",false)),label+" native capture admitted / "+str(request.get("reason",""))): return {}
+	var token := int(request.token)
+	var result := {"value":{}}
+	var ready := await until(func() -> bool:
+		result.value = worker.pixelboats_checkpoint_poll(token)
+		return not result.value.is_empty(),label+" native capture completes")
+	var finished: Dictionary = worker.pixelboats_checkpoint_finish(token)
+	check(bool(finished.get("ok",false)),label+" capture token retired")
+	if not ready or not check(bool(result.value.get("ok",false)),label+" native capture accepted / "+str(result.value.get("error",""))): return {}
+	return result.value.get("capsule",{})
+
+func wet_water_apply_refusal() -> bool:
+	if not check(ui.toggle_pause(),"pause before wet Water Apply"): return false
+	var pause_serial := int(host.simulation_worker.workbench_pause_request_serial())
+	if not await until(func() -> bool: return host.latest_snapshot.paused \
+			and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial",-1))>=pause_serial \
+			and host.physical_actor_session._suspended,"both owners acknowledge wet Apply pause"): return false
+	var before := await paused_capsule("before wet Apply")
+	if before.is_empty(): return false
+	var before_tick := native_tick()
+	var before_physics := physics_tick()
+	var generation := int(host.last_uploaded_world_generation)
+	var mass := float(ui.body_state(1).mass)
+	var owned := int(rig.pixelboat_state().get("flooding",{}).get("quantity",0))
+	var rounds := int(host.tower_context.get("wave_flow",{}).get("substeps",-1))
+	var field: SpinBox = ui.water_spray._wave_fields.workbench_wave_substeps
+	field.value = rounds+1 if rounds<8 else rounds-1
+	check(not ui.water_spray._apply_wave(),"ordinary Water Apply refuses owned compartment Water")
+	check(str(ui.message).contains("Bilge"),"wet Water Apply gives the actual custody recovery route")
+	for frame: int in 4: await process_frame
+	var after := await paused_capsule("after wet Apply")
+	if after.is_empty(): return false
+	check(after.physical_hash == before.physical_hash and after.flooding == before.flooding,
+		"refused Water Apply preserves exact native physical hash and compartment custody")
+	check(native_tick()==before_tick and physics_tick()==before_physics and int(host.last_uploaded_world_generation)==generation,
+		"refused Water Apply advances neither clock nor owner generation")
+	check(is_equal_approx(float(ui.body_state(1).mass),mass) \
+			and int(rig.pixelboat_state().get("flooding",{}).get("quantity",-1))==owned,
+		"refused Water Apply preserves actual inertial mass and owned Water")
+	check(int(host.tower_context.get("wave_flow",{}).get("substeps",-2))==rounds,
+		"staged tuning is not reported as applied native tuning after refusal")
+	phases.append({"label":"wet Water Apply custody refusal","physical_hash_before":before.physical_hash,
+		"physical_hash_after":after.physical_hash,"native_tick":before_tick,"physical_tick":before_physics,
+		"world_generation":generation,"owned_water":owned,"body_mass":mass})
+	field.value = rounds
+	return check(ui.toggle_pause(),"resume the same wet vessel after Water Apply refusal")
+
+func dry_water_apply() -> bool:
+	var generation := int(host.last_uploaded_world_generation)
+	var before: Dictionary = host.tower_context.get("wave_flow",{}).duplicate(true)
+	var dry_mass := float(ui.body_state(1).mass)
+	var target := int(before.get("substeps",2))+1
+	if target>8: target=1
+	ui.water_spray._wave_fields.workbench_wave_substeps.value = target
+	if not check(ui.water_spray._apply_wave(),"ordinary retained Water Apply admitted after real bilge discharge"): return false
+	if not await until(func() -> bool: return installed() and int(host.last_uploaded_world_generation)!=generation,
+			"dry retained Water tuning and vessel owners acknowledged"): return false
+	rig=ui.pixelboats.selected_rig()
+	var actual: Dictionary = host.tower_context.get("wave_flow",{})
+	check(int(actual.get("substeps",-1))==target and str(ui.applied.pixelboats.solver)=="wave",
+		"dry Water Apply publishes actual native tuning and coherent boat solver metadata")
+	check(int(actual.get("water_quantity",-1))==int(before.get("water_quantity",-2)),
+		"dry Water Apply retains the actual external Water quantity")
+	# Prepared replacement is deliberately paused. A new rig has not yet
+	# consumed a completed mechanical response, so its optional flooding
+	# observation may still be absent. Inspect actual worker-owned custody at
+	# this boundary; an absent presentation receipt is not a Water quantity.
+	var capsule := await paused_capsule("after dry Apply")
+	if capsule.is_empty(): return false
+	var flooding: Dictionary = capsule.get("flooding",{})
+	var owners: Array = flooding.get("owners",[])
+	check(int(flooding.get("quantity",-1))==0 and owners.size()==1 \
+			and int(owners[0].get("instance_id",-1))==1 and int(owners[0].get("quantity",-1))==0,
+		"dry Water Apply does not reintroduce compartment Water in authoritative native custody")
+	check(int(flooding.get("generation",-1))==int(actual.get("session_generation",-2)),
+		"dry compartment custody belongs to the newly accepted native owner")
+	check(rig!=null and is_equal_approx(float(ui.body_state(1).mass),dry_mass),
+		"dry Water Apply preserves the actual dry inertial mass")
+	phases.append({"label":"dry retained Water Apply","native_tick":native_tick(),
+		"physical_tick":physics_tick(),"world_generation":int(host.last_uploaded_world_generation),
+		"native_substeps":int(actual.get("substeps",-1)),"owned_water":flooding.get("quantity",-1),
+		"body_mass":ui.body_state(1).mass,"flooding":flooding,
+		"rig_observation_available":not rig.pixelboat_state().get("flooding",{}).is_empty()})
+	return true
+
 func run() -> void:
 	root.size=Vector2i(1920,1080)
 	set_meta("cybersand_feature","shared_workbench")
@@ -117,6 +207,9 @@ func run() -> void:
 	check(not ui.remove_selected(),"wet preserve-world deletion refused")
 	check(not ui.reset_selected(),"wet preserve-world reset refused")
 	check(ui.applied.actors.size()==1 and host.physical_actor_session.bodies().size()==original_count,"refusals retain actual owners")
+	if not await wet_water_apply_refusal():
+		finish()
+		return
 	key(KEY_SPACE,true)
 	await advance("flood mass under Unweight",60)
 	key(KEY_SPACE,false)
@@ -137,6 +230,10 @@ func run() -> void:
 	await until(func() -> bool: return ui._save_block_reason().is_empty(),"native pause and edit fence")
 	completed_native_ticks=native_tick()
 	completed_physical_ticks=physics_tick()
+	if not await dry_water_apply():
+		finish()
+		return
+	check(host.physical_actor_session.bodies().size()==original_count,"dry Water Apply preserves the original body roster")
 	if check(ui.reset_selected(),"dry preserve-world reset admitted"):
 		await until(installed,"replacement actor acknowledged")
 		check(host.physical_actor_session.bodies().size()==original_count,"reset does not duplicate body roster")
