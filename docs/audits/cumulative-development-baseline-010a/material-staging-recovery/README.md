@@ -9,3 +9,13 @@ The complete native World source snapshot already included both registered mecha
 All four original targeted methods and three additional adverse methods passed naturally in the recorded seven-method run. The original World candidate fixture file is byte-identical to Q3; all existing mechanical-reader test bodies except the setup source literal retain their exact ASTs. Native/build and ordered definition inputs remain unchanged. The next complete hosted Documentation campaign is still required; this bounded run is not relabelled as a complete gate pass.
 
 `FILES.json` binds the compact source review and actual result receipt. The original failed workflow and local raw process output remain separate evidence with their exact hashes; no generated `.log` file is added to the source checkout.
+
+## Reader-helper source custody
+
+The new direct dependency on `mechanical_consumers.py` is also included explicitly
+in the source packet. This adds one Python helper hash, with no additional staged
+native path. An isolated real source copy changes that helper after staging; the
+unchanged publication gate refuses it before export and removes the temporary
+publication. Three original staging/publication/custody tests and three focused
+reader controls pass in the follow-up receipt. Both genuine S3 runtime manifests
+still match all 299 compiled/build and 52 ordered definition inputs.

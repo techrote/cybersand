@@ -114,7 +114,8 @@ def admit(candidate: Any, scenario: Any = None) -> tuple[dict, dict, dict]:
 
 
 def _source_snapshot() -> tuple[dict, dict[str, bytes]]:
-    paths = set(lab.SOURCE_FILES) | {PROBE, THIS_SOURCE} | set(PROBE_SUPPORT) | set(FIXTURE_SOURCES)
+    paths = (set(lab.SOURCE_FILES) | {PROBE, THIS_SOURCE, "tools/material_catalogue/mechanical_consumers.py"}
+             | set(PROBE_SUPPORT) | set(FIXTURE_SOURCES))
     for directory in (ROOT / "native/include", ROOT / "native/src"):
         paths.update(path.relative_to(ROOT).as_posix() for path in directory.rglob("*")
                      if path.is_file() and path.suffix in (".hpp", ".h", ".cpp", ".inc"))
