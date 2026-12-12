@@ -8,6 +8,7 @@ import importlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 import common as c
@@ -84,6 +85,115 @@ def validate_render(raw: str, platform: str, shader_sha: str) -> dict:
                   "Conservative first-frame raw HDR equality or changed-player adverse failed")
     c.require(population == expected, "Conservative R8/RG8, current/previous or blend population differs")
     return {"summary": summary, "rows": rows, "original_hdr_readback_control_applied": True}
+
+
+def validate_archive(archive, *, source_root: Path, source: str, tree: str, platform: str,
+                     native_sha: str, manifest_sha: str, output: Path) -> dict:
+    """Independently replay exact archived rows and raw logs on the final source."""
+    member = archive.unique("CONSERVATIVE-PALETTE.json")
+    raw = archive.read(member)
+    report = loads_json(raw)
+    c.require(report.get("schema") == "cybersand-development-baseline010-conservative-palette-v1" and
+              report.get("status") == "PASS" and report.get("errors") == [] and
+              report.get("source_commit") == source and report.get("source_tree") == tree and
+              report.get("platform") == platform and report.get("native_sha256") == native_sha and
+              report.get("runtime_manifest_sha256") == manifest_sha and
+              report.get("immutable_inputs_unchanged") is True and
+              report.get("fresh_independent_user_data") is True and report.get("fresh_project_cache") is True and
+              report.get("paint_user_data_or_cache_reused") is False and
+              report.get("original_palette_populations_unchanged") is True and report.get("timing_acceptance") is False and
+              profile.same(report.get("rendering_profile"), profile.contract(profile.EVALUATOR_POLICY)),
+              "Conservative proof is unsuccessful, uses another source/runtime/profile or overclaims its scope")
+    prefix = member.rpartition("/")[0]
+    prefix = prefix + "/" if prefix else ""
+    files = {"CONSERVATIVE-PALETTE.json": raw}
+    join_raw = archive.read(prefix + "APPLICATION-RUNTIME-JOIN.json")
+    join = loads_json(join_raw)
+    c.require(join.get("application_source") == source and join.get("application_tree") == tree and
+              join.get("native_sha256") == native_sha and join.get("runtime_manifest_sha256") == manifest_sha and
+              join.get("compiled_inputs_equal") is True and join.get("definition_inputs_equal") is True,
+              "Conservative staged source/runtime join differs")
+    files["APPLICATION-RUNTIME-JOIN.json"] = join_raw
+    expected = {}
+    for path in ("godot/shaders/material_palette.gdshader", "godot/tests/" + CONTROL + ".gd",
+                 "godot/tests/" + RENDER + ".gd"):
+        blob = subprocess.check_output(["git", "-C", str(source_root), "show", source + ":" + path], timeout=180)
+        expected[path] = hashlib.sha256(blob).hexdigest()
+        c.require(join.get("source_files_sha256", {}).get(path) == expected[path],
+                  "Conservative staged fixture or shader is not the qualified Git source: " + path)
+    shader_sha = expected["godot/shaders/material_palette.gdshader"]
+    c.require(report.get("shader_sha256") == shader_sha, "Conservative shader source identity differs")
+    staged = str(report.get("staged_project", "")).replace("\\", "/").rstrip("/")
+    c.require(staged.endswith("/baseline010-conservative-source"), "Conservative proof reused another staged project")
+    cases = report.get("cases", [])
+    c.require([row.get("name") for row in cases] == ["project-import", CONTROL, RENDER],
+              "Conservative import/resource/render population is incomplete or reordered")
+    profiles = []
+    for row, ceiling in zip(cases, (600, 120, 1200)):
+        name, process = row["name"], row.get("process", {})
+        c.require(row.get("status") == "PASS" and type(row.get("deadline_seconds")) is int and
+                  row["deadline_seconds"] == ceiling and process.get("status") == "passed" and
+                  type(process.get("returncode")) is int and process["returncode"] == 0 and
+                  process.get("natural_completion") is True and process.get("skip_messages") == [] and
+                  process.get("timeout_seconds") == ceiling,
+                  "Conservative case did not pass its unchanged process ceiling naturally")
+        c.require(process.get("log") == name + ".log", "Conservative process-log path differs")
+        relative = name + "/" + process["log"]
+        log_bytes = archive.read(prefix + relative)
+        c.require(hashlib.sha256(log_bytes).hexdigest() == process.get("log_sha256"),
+                  "Conservative original process-log hash differs")
+        files[relative] = log_bytes
+        raw_log = log_bytes.decode("utf-8", errors="replace")
+        original_runner = importlib.import_module("run_godot_regressions")
+        c.require(not original_runner.case_diagnostic_error(name, raw_log, process["returncode"]),
+                  "Conservative raw process log contains an original diagnostic failure")
+        command = process.get("command", [])
+        c.require(type(command) is list and "--path" in command and
+                  str(command[command.index("--path") + 1]).replace("\\", "/") == staged + "/godot" and
+                  (name == "project-import" or ("--script" in command and
+                   command[command.index("--script") + 1] == "res://tests/" + name + ".gd")),
+                  "Conservative actual command used another project or fixture")
+        if name == RENDER:
+            c.require("--headless" not in command and "--rendering-driver" in command and
+                      command[command.index("--rendering-driver") + 1] ==
+                      ("opengl3_angle" if platform == "windows" else "opengl3"),
+                      "Conservative actual renderer command differs")
+        else:
+            c.require("--headless" in command, "Conservative import/resource control unexpectedly rendered")
+        actual_profile = process.get("application_profile", {})
+        required = {"APPDATA", "LOCALAPPDATA", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME"}
+        c.require(set(actual_profile) == required and all(type(value) is str and value for value in actual_profile.values()),
+                  "Conservative process data/cache isolation record is incomplete")
+        normalized = {key: value.replace("\\", "/").casefold() for key, value in actual_profile.items()}
+        native_profile_keys = required if platform == "windows" else {"XDG_CACHE_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME"}
+        c.require(all("/baseline010-conservative-palette/userdata/" + name.casefold() + "/" in normalized[key]
+                      for key in native_profile_keys), "Conservative process did not use its separate fresh profile")
+        c.require(all(not set(normalized.values()).intersection(previous) for previous in profiles),
+                  "Conservative independent cases reused data/cache paths")
+        profiles.append(set(normalized.values()))
+        if name == CONTROL:
+            c.require(profile.same(validate_control(raw_log, shader_sha), row.get("receipt")),
+                      "Conservative source controls differ from their raw terminal")
+        elif name == RENDER:
+            contexts = records(raw_log, "PALETTE_QUALIFICATION_CONTEXT ")
+            c.require(len(contexts) == 1 and profile.same(contexts[0], row.get("context")) and
+                      contexts[0].get("source_revision") == source and
+                      contexts[0].get("fixture") == "res://tests/" + RENDER + ".gd" and
+                      contexts[0].get("fixture_sha256") == expected["godot/tests/" + RENDER + ".gd"] and
+                      contexts[0].get("engine_sha256") in report.get("engine_sha256", []) and
+                      contexts[0].get("cache_state") == "fresh-isolated-profile",
+                      "Conservative actual renderer, fixture, engine or cold-cache context differs")
+            c.require(profile.same(validate_render(raw_log, platform, shader_sha), row.get("numerical")),
+                      "Conservative exact/adverse rows differ from their raw terminals")
+    c.require(not output.exists(), "Preserve previous conservative evidence replay")
+    for name, content in files.items():
+        destination = output / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(content)
+    return {"original_member": member, "sha256": hashlib.sha256(raw).hexdigest(), "source_checks": 338,
+            "rendered_rows": 18, "adverse_rows": 18, "raw_logs_replayed": True,
+            "source_sha256": expected, "retained_files_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in files.items()},
+            "selected_program": 30, "exact_domains_rendered": [31, 30], "timing_acceptance": False}
 
 
 def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:

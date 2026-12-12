@@ -436,7 +436,7 @@ jobs:
     needs: [request, runtime]
     if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 65
+    timeout-minutes: 100
     steps:
       - name: Preserve exact palette source bytes
         shell: bash
@@ -468,12 +468,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0
       - name: Stage unchanged cumulative application and genuine runtime inputs
+        id: palette_stage
         run: python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-palette-source
       - name: Execute original source guard, default59 and mask batch2 on Linux
         run: >-
           xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_palette.py
           --godot "$GODOT_BIN" --package build/baseline010-palette-source --runtime build/baseline010-runtime
           --output build/baseline010-palette-controls
+      - name: Execute independent conservative resource and exact18 rendered controls on Linux
+        if: always() && steps.palette_stage.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-conservative-source
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_conservative_palette.py --godot "$GODOT_BIN" --package build/baseline010-conservative-source --runtime build/baseline010-runtime --output build/baseline010-conservative-palette
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -481,6 +488,7 @@ jobs:
           path: |
             build/baseline010-palette-engine.json
             build/baseline010-palette-controls/
+            build/baseline010-conservative-palette/
           if-no-files-found: warn
           retention-days: 90
 
@@ -489,7 +497,7 @@ jobs:
     needs: [request, runtime]
     if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
     runs-on: windows-2022
-    timeout-minutes: 65
+    timeout-minutes: 100
     steps:
       - name: Preserve exact palette source bytes
         shell: bash
@@ -524,12 +532,21 @@ jobs:
           python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-palette-engine.json
           if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
       - name: Stage unchanged cumulative application and genuine runtime inputs
+        id: palette_stage
         run: python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-palette-source
       - name: Execute original source guard, default59 and mask batch2 on Windows
         shell: pwsh
         run: |
           python tools/development_baseline010/qualify_palette.py --godot $env:GODOT_BIN --package build/baseline010-palette-source --runtime build/baseline010-runtime --output build/baseline010-palette-controls
           if ($LASTEXITCODE -ne 0) { throw 'Original bounded palette controls failed' }
+      - name: Execute independent conservative resource and exact18 rendered controls on Windows
+        if: always() && steps.palette_stage.outcome == 'success'
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-conservative-source
+          if ($LASTEXITCODE -ne 0) { throw 'Independent conservative source staging failed' }
+          python tools/development_baseline010/qualify_conservative_palette.py --godot "$env:GODOT_BIN" --package build/baseline010-conservative-source --runtime build/baseline010-runtime --output build/baseline010-conservative-palette
+          if ($LASTEXITCODE -ne 0) { throw 'Conservative exact-domain/program rendering proof failed' }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -537,6 +554,7 @@ jobs:
           path: |
             build/baseline010-palette-engine.json
             build/baseline010-palette-controls/
+            build/baseline010-conservative-palette/
           if-no-files-found: warn
           retention-days: 90
 

@@ -240,7 +240,7 @@ def build_windows(args) -> dict:
          "gas_capacity": 1024, "omit_capacity_argument": True, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"},
          "arguments": ["--pixelboats"]},
     ]
-    profiles = rendering_profile.profiles(profiles)
+    profiles = rendering_profile.profiles(profiles, rendering_profile.EVALUATOR_POLICY)
     c.write(target / "profiles.json", profiles)
     launchers = {
         "000PLAY.bat": "", "001CONFIGURE.bat": "-SelectProfile", "002BENCHMARK.bat": "-Benchmark -Profile candidate",
@@ -286,7 +286,7 @@ def build_windows(args) -> dict:
         "schema": "cybersand-development-baseline010-portable-v1", "arm": "cumulative-baseline010",
         "source_commit": join["application_source"], "source_tree": join["application_tree"],
         "default_profile": "candidate", "disposition": "Draft/HOLD development baseline",
-        "rendering_profile": rendering_profile.contract(),
+        "rendering_profile": rendering_profile.contract(rendering_profile.EVALUATOR_POLICY),
         "runtime": {
             "native": {"source_commit": receipt["source_commit"], "sha256": receipt["native_sha256"],
                        "bytes": receipt["native_bytes"], "producer": receipt["build_context"]},

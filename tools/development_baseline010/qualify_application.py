@@ -137,7 +137,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
               **source, "platform": build["platform"], "native_sha256": build["native_sha256"], "cli_sha256": build["cli_sha256"],
               "runtime_build_source": build["source_commit"], "runtime_manifest_sha256": c.sha(runtime / c.NAME),
               "actual_application_execution": True, "full_ten_process_programme": False,
-              "physical_acceptance": False, "rendering_profile": rendering_profile.contract(), "cases": [], "errors": []}
+              "physical_acceptance": False, "rendering_profile": rendering_profile.contract(rendering_profile.EVALUATOR_POLICY), "cases": [], "errors": []}
 
     def save():
         c.write(output / "APPLICATION-CONTROLS.json", report)
@@ -188,7 +188,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
             if key.startswith(("CYBERSAND_", "FEATURE_AUTHORING_", "PAINT_", "STRATA_")) and key != policy.SCALE_ENV:
                 del env[key]
         env.update(CYBERSAND_SOURCE_REVISION=source["source_commit"], CYBERSAND_SOURCE_TREE=source["source_tree"])
-        env[rendering_profile.VARIABLE] = rendering_profile.POLICY
+        env[rendering_profile.VARIABLE] = rendering_profile.EVALUATOR_POLICY
         return env
 
     save()
@@ -244,7 +244,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 entry["receipt"] = receipt
                 startup_path = artifacts / "startup.json"
                 startup = original.read_json(startup_path)
-                observed = rendering_profile.observations(startup)
+                observed = rendering_profile.observations(startup, rendering_profile.EVALUATOR_POLICY)
                 c.require(bool(observed), "Original PAINT startup did not record the actual Main rendering policy")
                 entry["rendering_observation"] = {"file": startup_path.relative_to(output).as_posix(),
                                                    "sha256": c.sha(startup_path), "observations": observed}
@@ -346,7 +346,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
     try:
         c.verify_inventory(package, immutable)
         c.verify_runtime(runtime)
-        rendering_profile.validate_application(report)
+        rendering_profile.validate_application(report, rendering_profile.EVALUATOR_POLICY)
         report["immutable_inputs_unchanged"] = True
     except Exception as error:
         failure("final-immutable-inputs", error)

@@ -28,14 +28,14 @@ def main() -> int:
     caller = construction / "Unrelated launcher caller"
     caller.mkdir()
     manifest = pack.verify(package)
-    c.require(rendering_profile.same(manifest.get("rendering_profile"), rendering_profile.contract()), "Package rendering profile differs")
-    rendering_profile.validate_profiles(json.loads((package / "profiles.json").read_text(encoding="utf-8")))
+    c.require(rendering_profile.same(manifest.get("rendering_profile"), rendering_profile.contract(rendering_profile.EVALUATOR_POLICY)), "Package rendering profile differs")
+    rendering_profile.validate_profiles(json.loads((package / "profiles.json").read_text(encoding="utf-8")), rendering_profile.EVALUATOR_POLICY)
     report = {"schema": "cybersand-development-baseline010-windows-launcher-v1", "status": "RUNNING",
               "source_commit": manifest["source_commit"], "source_tree": manifest["source_tree"],
               "package_manifest_sha256": c.sha(package / "PACKAGE.json"), "processes": [], "errors": [],
               "actual_windows_execution": True, "physical_acceptance": False,
               "launcher_working_directory": str(caller), "package_directory": str(package),
-              "rendering_profile": rendering_profile.contract(), "rendering_observations": {}}
+              "rendering_profile": rendering_profile.contract(rendering_profile.EVALUATOR_POLICY), "rendering_observations": {}}
 
     def save():
         c.write(output / "WINDOWS-LAUNCHER.json", report)
@@ -107,7 +107,7 @@ def main() -> int:
                               "Tank map, physical extent, vehicle, pause or actual drawing differs from its documented launch")
                 else:
                     c.require(observed.get("workbench_installed") is True, "Ordinary Workbench was not installed")
-                    rendering = rendering_profile.observations(observed)
+                    rendering = rendering_profile.observations(observed, rendering_profile.EVALUATOR_POLICY)
                     c.require(bool(rendering), "Actual Workbench launcher did not report its rendering policy")
                     report["rendering_observations"][profile] = {
                         "file": "ordinary-" + profile + ".ready.json",
