@@ -536,6 +536,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             config->wave_flow.spill.*(knob.member) = static_cast<std::int32_t>(value);
         }
         if (config->wave_flow.spill.enabled && !spill_parcels) config->wave_flow.spill.launch_budget = 0;
+        // Explicit high-rate spill only: independently reproduce the #922 bounded pool rule.
+        if (config->wave_flow.spill.enabled && spill_parcels && config->wave_flow.spill.launch_budget > 256)
+            config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);
         // WCX-FR workbench tuning: explicit integers inside the native admission
         // bounds; absent keys keep the ballistic_water_v1 defaults.
         struct FaceKnob { const char* key; std::int64_t low, high; };

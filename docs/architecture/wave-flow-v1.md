@@ -632,3 +632,30 @@ A strip can retain up to 512 nominations. On overflow, full-face mode uses deter
 Adjacent horizontal faces can draw Water away from the same donor in opposite directions. With strong pool feed this can leave a narrow, almost empty column flanked by Water, making the upstream side of a moving crest unusually abrupt. The visible crest and the net quantity passing a point can travel in different directions. The [ramp replay](../audits/2026-11-19-wave-water-face-004.md) measures both independently.
 
 The staged **Deep pool feed** control (`spill.deep_draw`, 0–127) limits the extra wet-to-wet pool feed when either connected stack has five or more responding rows. A zero value inherits ordinary Pool feed at all depths. In the evaluation profile the deep limit is 64 and ordinary Pool feed is 127. A face whose responding stacks stay below five rows still receives the selected shallow feed. Floor gain retains its existing level-ground rule. The limit does not reduce the ordinary Coast allowance or increase a lower Pool feed. Wall discharge and parcel flight use their separate existing budgets.
+
+## Fast lip drain preset (2026-12-04)
+
+The Water panel's **Fast lip drain** button (Waterwall spill row) stages the gameplay Wave and spill bundle with four changes. Coast becomes 256, so bulk flow can carry the two-face donor bound (half a cell per face per round) on momentum. Rounds per tick become 3. Throw speed becomes 512/256 of √(2gh). Parcels per tick become 1024. With spill release and a launch budget above 256, the Workbench raises the Ballistic Water pool from 4096 to 32,768 slots, as it does for PF bulk inertia, to reduce refusals into the grid; the bounded pool may still saturate. The values are `FAST_LIP_DRAIN` in `godot/scripts/workbench_water_spray_panel.gd`. It is an explicit staged profile or Wave-tab button, not a new launch default. The accepted main `--workbench` PF launch, raw Wave and gameplay defaults are unchanged. Historical measurements below are from the donor, not qualification of 001C.
+
+Why these four, measured on the owner's water-silly-adv2 canvas with the bench scene `water-silly-adv2-canvas` and `variant=wavegame`, which mirrors `select_gameplay_water`:
+
+- The gameplay preset drains the upper tank at 46 cells per tick and leaves 63k of about 115k cells after 20 s. The brink depth ratio is 0.31 (ideal ≈ 0.48) and the body stands as a tall dome.
+- The launch budget alone (1024) gives 60 cells per tick and is saturated beyond that.
+- Coast stops helping at 256: 81 cells per tick, ratio 0.44. Above that the two-face donor bound (`flow_share_shift` ≥ 1) limits each face to half its donor per round, about one cell per tick at two rounds.
+- Throw speed 512 adds a little more: 90 cells per tick, 21.6k left at 20 s, ratio 0.48.
+- A third round gives 111 cells per tick and 8.2k left at 20 s (historical selected brink depth ratio 0.68 versus the approximate 0.48 reference; faster drainage does not establish closer agreement with every physical reference). A fourth round gives 129 cells per tick and 3.0k, against PF bulk's 137 and 1.6k.
+- Rejected: a higher `gain` (unstable: 33 slits), the level shift, the sheet rate, the floor gain, and the deep pool feed (no effect). `flow_share_shift` 0 is refused, because the bound stops one donor being drained through both faces in the same round.
+
+Cost (ABBA ×2, 6 workers, mean ms per tick):
+
+| Scene | Gameplay | Fast lip drain | Change |
+|---|---|---|---|
+| water-silly-adv2 | 8.9 | 15.4 | +73% |
+| deep | 7.1 | 11.6 | +62% |
+| vessels | 12.4 | 17.8 | +44% |
+
+On water-silly-adv2, PF bulk inertia costs 19.3 ms per tick, so the preset has about 20% lower mean tick cost in that historical comparison. The third round accounts for most of the increase.
+
+Making bulk Wave flow faster without more rounds would mean letting a donor send its whole cell through one face when its other face draws nothing. The flux pass updates faces in place across parallel half-chunk strips, so that change needs a start-of-round flux copy and is not made here.
+
+The 001C fidelity recovery keeps accepted main's ordinary PF launch; the dedicated `--workbench --claude-fast-lip` evaluator restores the original #922 Fast Lip/FreeMass startup and staging order. Exact-donor comparison and renewed physical acceptance remain mandatory.
