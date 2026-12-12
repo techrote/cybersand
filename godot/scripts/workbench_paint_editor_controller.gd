@@ -11,7 +11,7 @@ const History = preload("res://scripts/workbench_paint_editor_history.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
-const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Paste"]
+const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Paste","Taper Line"]
 const MAX_CELLS := 262144
 const MAX_HISTORY := 32
 const HISTORY_CELLS := 1048576
@@ -63,7 +63,7 @@ func mount(workbench: Control) -> void:
 	host.world_view.mouse_exited.connect(_clear_pointer)
 	add_theme_constant_override("h_separation",5)
 	for text: String in TOOLS: _tools.add_item(text)
-	_tools.tooltip_text = "Brush / Eraser also work while running. Pause for shapes, selection, Fill and Undo/Redo. B Brush · E Eraser · L Line · R Rectangle · O Outline · S Select · G Fill · V Paste"
+	_tools.tooltip_text = "Brush / Eraser also work while running. Pause for shapes, selection, Fill and Undo/Redo. B Brush · E Eraser · L Line · R Rectangle · O Outline · S Select · G Fill · V Paste · Taper Line: drag from full brush radius to a one-cell tip"
 	_tools.item_selected.connect(func(index: int) -> void: select_tool(TOOLS[index]))
 	add_child(_tools)
 	for entry: Array in [[_copy,"Copy",copy_selection],[_paste,"Paste",func() -> void: select_tool("Paste")],
@@ -639,7 +639,7 @@ func _plan(job: Dictionary) -> Dictionary:
 	var dimensions: Vector2i = job.extent
 	match str(job.tool):
 		"Cells": cells = job.cells
-		"Line": shape = Shapes.line(job.anchor,job.cursor,int(job.radius),dimensions,MAX_CELLS)
+		"Line","Taper Line": shape = Shapes.line(job.anchor,job.cursor,int(job.radius),dimensions,MAX_CELLS,job.tool == "Taper Line")
 		"Rectangle","Outline":
 			shape = Shapes.rectangle(job.anchor,job.cursor,job.tool == "Rectangle",dimensions,MAX_CELLS)
 		"Brush","Eraser":
