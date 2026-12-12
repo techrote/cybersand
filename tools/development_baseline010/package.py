@@ -224,7 +224,7 @@ def build_windows(args) -> dict:
          "gas_capacity": 1024, "omit_capacity_argument": False, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": []},
         {"name": "pixeltanks", "description": "PixelTanks: Amphibious Transition Laboratory with Amphibian; Water controls apply to its own native World",
          "gas_capacity": 1024, "omit_capacity_argument": True, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"},
-         "arguments": ["--pixeltanks-mechanogenesis", "--pixeltanks-world=amphibious", "--pixeltanks-vehicle=amphibian"]},
+         "arguments": ["--pixeltanks-mechanogenesis", "--pixeltanks-world=amphibious", "--pixeltanks-vehicle=amphibian", "--pixeltanks-canvas=512x512"]},
         {"name": "pixelboats", "description": "PixelBoats: Inlet Runner in Wavy Boats inlet; select Water profile after Create or Restart",
          "gas_capacity": 1024, "omit_capacity_argument": True, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"},
          "arguments": ["--pixelboats"]},

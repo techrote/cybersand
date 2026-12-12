@@ -70,20 +70,49 @@ def main() -> int:
         version = run("powershell-version", ["powershell.exe", "-NoLogo", "-NoProfile", "-Command", "$PSVersionTable.PSVersion.ToString()"], 60)
         c.require(version.strip().startswith("5.1."), "Ordinary batch launcher must execute under Windows PowerShell 5.1")
         run("initial-verify", ["cmd.exe", "/d", "/c", str(package / "003VERIFY.bat")], 120)
-        for profile, capacity in (("candidate", 2048), ("claude-fast-lip", 1024), ("native-slices", 2048)):
+        launches = (("candidate", 2048, "000PLAY.bat"), ("claude-fast-lip", 1024, "007CLAUDE-FAST-LIP.bat"),
+                    ("native-slices", 2048, "008NATIVE-PAINT.bat"), ("pixeltanks", 1024, "010PIXELTANKS.bat"),
+                    ("pixelboats", 1024, "011PIXELBOATS.bat"))
+        for profile, capacity, launcher in launches:
             ready = package / "logs/ordinary-play-ready.json"
             if ready.exists():
                 ready.unlink()
-            run("ordinary-" + profile, ["cmd.exe", "/d", "/c", str(package / "000PLAY.bat"), "-Profile", profile, "-Smoke"])
-            observed = json.loads(ready.read_text(encoding="utf-8-sig"))
-            c.write(output / ("ordinary-" + profile + ".ready.json"), observed)
-            c.require(observed.get("source") == manifest["source_commit"], "Ordinary source identity differs")
-            c.require(observed.get("workbench_installed") is True and observed.get("first_requested_world_drawn") is True,
-                      "Ordinary Workbench did not install and draw")
-            c.require(observed.get("native_water_options", {}).get("pressure_gas_compartment_capacity") == capacity,
-                      "Actual native capacity differs from explicitly selected profile")
-            c.require(observed.get("rendering_driver") == "opengl3_angle" and observed.get("video_adapter"),
-                      "Actual rendered Windows adapter missing")
+            try:
+                run("ordinary-" + profile, ["cmd.exe", "/d", "/c", str(package / launcher), "-Smoke"])
+                observed = json.loads(ready.read_text(encoding="utf-8-sig"))
+                c.write(output / ("ordinary-" + profile + ".ready.json"), observed)
+                c.require(observed.get("ok") is True and observed.get("source") == manifest["source_commit"],
+                          "Ordinary source/readiness identity differs")
+                c.require(observed.get("first_requested_world_drawn") is True and
+                          type(observed.get("process_id")) is int and observed["process_id"] > 0,
+                          "Ordinary source did not report the actual drawn process")
+                c.require(observed.get("native_water_options", {}).get("pressure_gas_compartment_capacity") == capacity,
+                          "Actual native capacity differs from explicitly selected profile")
+                c.require(observed.get("rendering_driver") == "opengl3_angle" and observed.get("video_adapter"),
+                          "Actual rendered Windows adapter missing")
+                if profile == "pixeltanks":
+                    c.require(observed.get("schema") == "cybersand-pixeltanks-launch-ready-v1" and
+                              observed.get("native_sha256") == manifest["runtime"]["native"]["sha256"] and
+                              observed.get("scene_path") == "res://pixeltanks.tscn" and observed.get("mechanogenesis") is True,
+                              "Actual tank launcher did not install the intended native Mechanogenesis scene")
+                    c.require(observed.get("environment") == "amphibious" and
+                              observed.get("environment_title") == "Amphibious Transition Laboratory" and
+                              observed.get("vehicle") == "amphibian" and observed.get("extent") == [512, 512] and
+                              observed.get("native_extent_verified") is True and observed.get("paused") is True and
+                              observed.get("completed_draws", 0) >= 2 and observed.get("rapier_initialized") is True,
+                              "Tank map, physical extent, vehicle, pause or actual drawing differs from its documented launch")
+                else:
+                    c.require(observed.get("workbench_installed") is True, "Ordinary Workbench was not installed")
+                if profile == "pixelboats":
+                    boat = observed.get("pixelboats", {})
+                    c.require(boat.get("scene") == "inlet" and boat.get("model") == "pixelboat_motor" and
+                              boat.get("paused") is True and boat.get("pending") is False and boat.get("native_solver") == "wave" and
+                              boat.get("applied", {}).get("solver") == "wave" and
+                              observed.get("native_water", {}).get("status", {}).get("enabled") is True,
+                              "Boat launcher did not install the paused Inlet Runner with acknowledged native Wave settings")
+            except Exception as error:
+                report["errors"].append("ordinary-" + profile + ": " + type(error).__name__ + ": " + str(error))
+                save()
         run("configure", ["powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
                            str(package / "Launch.ps1"), "-SelectProfile", "-Smoke"], input_text="1\n")
         selected = json.loads((package / "user-data/selection.json").read_text(encoding="utf-8-sig"))
