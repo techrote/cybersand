@@ -121,7 +121,7 @@ inline constexpr unsigned kAbsorptionSlotShift = 8U;
     const auto wetness = absorption_wetness(state_a);
     if (wetness == 0U) return 0U;
     const auto level = static_cast<std::uint8_t>(wetness >> 2U);
-    return static_cast<std::uint8_t>((absorption_slot(state_a) << 6U) |
+    return static_cast<std::uint8_t>((static_cast<std::uint32_t>(absorption_slot(state_a)) << 6U) |
                                      (level == 0U ? 1U : level));
 }
 
