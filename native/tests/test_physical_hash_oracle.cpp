@@ -473,8 +473,40 @@ void test_converged_wave_capture() {
         world.set(-64, -64, Material::Water);
         tick(world, 3);
         compare_stored_capture(world, observed, label + " reused");
-        require(world.physical_state_format_version() == 0U,
-                "Wave fixture must not imply supported live-state serialization");
+        // CYPS6 now admits exact Wave continuation. Keep all original stored
+        // and per-byte hash controls above, then require the advertised format
+        // to preserve this cleared/reused owner across a real worker transition.
+        require(world.physical_state_format_version() == 6U,
+                label + " Wave continuation must advertise CYPS6");
+        const auto physical = world.physical_state_hash();
+        const auto state = world.state_hash();
+        const auto quantity = world.quantity_ledger();
+        const auto completed = world.completed_tick_index();
+        const auto saved = world.save_physical_state();
+        require(world.physical_state_hash() == physical && world.state_hash() == state &&
+                world.quantity_ledger() == quantity && world.completed_tick_index() == completed,
+                label + " Wave capture mutated its source owner");
+        auto execution = std::make_unique<WorldConfig>(world.config());
+        execution->worker_threads = workers == 1U ? 4U : 1U;
+        auto restored = World::restore_physical_state(*execution, saved);
+        require(restored->physical_state_format_version() == 6U &&
+                restored->physical_state_hash() == physical && restored->state_hash() == state &&
+                restored->quantity_ledger() == quantity && restored->completed_tick_index() == completed &&
+                restored->save_physical_state() == saved,
+                label + " Wave exact roundtrip differs");
+        compare_stored_capture(*restored, observed, label + " restored reused owner");
+        for (unsigned resumed = 1; resumed <= 16U; ++resumed) {
+            tick(world, 1);
+            tick(*restored, 1);
+            require(world.physical_state_hash() == restored->physical_state_hash() &&
+                    world.state_hash() == restored->state_hash() &&
+                    world.quantity_ledger() == restored->quantity_ledger() &&
+                    world.completed_tick_index() == restored->completed_tick_index() &&
+                    world.save_physical_state() == restored->save_physical_state(),
+                    label + " Wave continuation diverged at resumed tick " + std::to_string(resumed));
+            compare(world, label + " resumed source " + std::to_string(resumed));
+            compare(*restored, label + " resumed restore " + std::to_string(resumed));
+        }
     }
 }
 

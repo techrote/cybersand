@@ -137,3 +137,36 @@ hash rewrite or mainline merge is part of this source preservation increment.
 Resulting-source process receipts, tested commit/tree and platform identities
 are recorded in the 010A delivery evidence. A source inventory alone establishes
 neither visible accessibility nor physical owner acceptance.
+
+## Wave6 admission test reconciliation
+
+The unchanged Windows native gate on published checkpoint
+`19d5f726e41fa713120451d047789fa64bba95cf` failed its old blanket requirement
+that a Wave World advertise physical-state format zero. The same run reported
+47,832 production physical hashes checked against the retained per-byte oracle,
+with zero differences. This failed attempt remains
+[run 48924878103, job 150472813371](https://github.com/techrote/cybersand/actions/runs/48924878103/job/150472813371).
+Its unchanged `pf-gas-windows-native-48924878103-1` artifact has ID
+`16595317885`, 1,265,516 bytes and GitHub archive SHA-256
+`5e8a655467a93862c6e2a2d8548e4acea1448a288015b75feb7628ff100aa199`.
+
+The recovered native Wave6 capability requires a positive continuation contract.
+The original oracle fixture retains every 520-tick mask, stored-cell capture,
+directory-reuse and hash assertion. Its final unsupported-format assertion is
+replaced by required format 6, nonmutating save, exact canonical bytes,
+physical/state/quantity/completed-tick roundtrip, and sixteen resumed ticks
+across 1→4 and 4/12→1 worker transitions. Both resumed owners still pass through
+the independent per-byte physical and liquid-projection oracles. This is an
+added admission requirement for the newly supported format; the failed old
+attempt and the other original Wave test populations remain retrievable.
+The exact replacement test SHA-256
+`e77424a06d40f0268d830f1990d4e2c75618fa13f36be067f3ce3ddf0496d948`
+was compiled and executed locally with GCC 14.2.0, C++20, `-O2`, `-DNDEBUG`,
+pthreads and both physical-hash oracle flags. The standalone run passed 723
+direct World comparisons and 4,110 production/per-byte oracle comparisons with
+zero differences. Its binary SHA-256 is
+`c7fc60f0c99bf7184e8cca677e78e08a347af4fe88d82444f352d64c130a9bfe`;
+the retained output SHA-256 is
+`365eec1159f1687479a9183f312f323f0a35951b5843172e6551be98834d6fee`.
+This diagnostic compiler result is separate from the pinned production runtime.
+Pinned platform execution must qualify the resulting complete native gate.
