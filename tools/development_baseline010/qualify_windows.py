@@ -12,6 +12,7 @@ import time
 
 import common as c
 import package as pack
+import rendering_profile
 
 
 def main() -> int:
@@ -27,11 +28,14 @@ def main() -> int:
     caller = construction / "Unrelated launcher caller"
     caller.mkdir()
     manifest = pack.verify(package)
+    c.require(rendering_profile.same(manifest.get("rendering_profile"), rendering_profile.contract()), "Package rendering profile differs")
+    rendering_profile.validate_profiles(json.loads((package / "profiles.json").read_text(encoding="utf-8")))
     report = {"schema": "cybersand-development-baseline010-windows-launcher-v1", "status": "RUNNING",
               "source_commit": manifest["source_commit"], "source_tree": manifest["source_tree"],
               "package_manifest_sha256": c.sha(package / "PACKAGE.json"), "processes": [], "errors": [],
               "actual_windows_execution": True, "physical_acceptance": False,
-              "launcher_working_directory": str(caller), "package_directory": str(package)}
+              "launcher_working_directory": str(caller), "package_directory": str(package),
+              "rendering_profile": rendering_profile.contract(), "rendering_observations": {}}
 
     def save():
         c.write(output / "WINDOWS-LAUNCHER.json", report)
@@ -103,6 +107,11 @@ def main() -> int:
                               "Tank map, physical extent, vehicle, pause or actual drawing differs from its documented launch")
                 else:
                     c.require(observed.get("workbench_installed") is True, "Ordinary Workbench was not installed")
+                    rendering = rendering_profile.observations(observed)
+                    c.require(bool(rendering), "Actual Workbench launcher did not report its rendering policy")
+                    report["rendering_observations"][profile] = {
+                        "file": "ordinary-" + profile + ".ready.json",
+                        "sha256": c.sha(output / ("ordinary-" + profile + ".ready.json")), "observations": rendering}
                 if profile == "pixelboats":
                     boat = observed.get("pixelboats", {})
                     c.require(boat.get("scene") == "inlet" and boat.get("model") == "pixelboat_motor" and

@@ -18,6 +18,7 @@ import re
 import common as c
 import publish_runtime as publisher
 import water_evidence
+import rendering_profile
 
 publication = publisher.publication
 fetch = publisher.fetch_builds
@@ -63,6 +64,7 @@ def validate_execution(report: dict, source: str, platform: str, native: dict, m
         c.require(report.get("actual_application_execution") is True and report.get("errors") == [] and
                   bool(report.get("cases")) and all(row.get("status") == "PASS" for row in report["cases"]),
                   "Original application execution has failed or missing cases")
+        rendering_profile.validate_application(report)
     else:
         c.require(report.get("actual_target_os_execution") is True and bool(report.get("results")) and
                   all(row.get("passed") is True for row in report["results"]),
@@ -171,6 +173,23 @@ def authenticate(args) -> dict:
                                request["producer"]["manifest_sha256"][platform], kind)
             records[filename]["case_count"] = len(report["cases" if kind == "application" else "results"])
             if kind == "application":
+                prefix = records[filename]["original_member"].rsplit("/", 1)[0]
+                records[filename]["rendering_profile"] = report["rendering_profile"]
+                records[filename]["rendering_observations"] = {}
+                for label in ("paint-author", "paint-reopen"):
+                    matches = [row for row in report["cases"] if row.get("label") == label]
+                    c.require(len(matches) == 1, "Missing or duplicate original PAINT rendering observation")
+                    observation = matches[0].get("rendering_observation", {})
+                    relative = label + "-captures/startup.json"
+                    c.require(observation.get("file") == relative, "Original PAINT rendering observation path differs")
+                    raw = original.read(prefix + "/" + relative)
+                    c.require(hashlib.sha256(raw).hexdigest() == observation.get("sha256") and
+                              rendering_profile.same(rendering_profile.observations(publication.payload(raw)), observation.get("observations")) and
+                              bool(observation.get("observations")), "Original PAINT rendering observation differs")
+                    target = payload / platform / "rendering" / (label + "-startup.json")
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(raw)
+                    records[filename]["rendering_observations"][label] = observation
                 saved_maps = [row.get("receipt", {}) for row in report["cases"] if row.get("label") == "water-original-saves"]
                 c.require(len(saved_maps) == 1 and len(saved_maps[0].get("cases", [])) == 2,
                           "Original saved-map compatibility observations are incomplete")
@@ -192,6 +211,21 @@ def authenticate(args) -> dict:
                       launcher.get("status") == "PASS" and launcher.get("errors") == [] and
                       launcher.get("source_commit") == args.qualified and launcher.get("actual_windows_execution") is True,
                       "Original extracted Windows launcher qualification did not pass")
+            c.require(rendering_profile.same(launcher.get("rendering_profile"), rendering_profile.contract()) and
+                      set(launcher.get("rendering_observations", {})) ==
+                      {"candidate", "claude-fast-lip", "native-slices", "pixelboats"},
+                      "Extracted launcher rendering profile or actual Main observations are incomplete")
+            for profile, observation in launcher["rendering_observations"].items():
+                name = "ordinary-" + profile + ".ready.json"
+                c.require(observation.get("file") == name, "Actual launcher rendering observation path differs")
+                raw = original.read(original.unique(name))
+                c.require(hashlib.sha256(raw).hexdigest() == observation.get("sha256") and
+                          rendering_profile.same(rendering_profile.observations(publication.payload(raw)), observation.get("observations")) and
+                          bool(observation.get("observations")), "Actual launcher rendering observation differs")
+                target = payload / platform / "rendering" / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+            records["WINDOWS-LAUNCHER.json"]["rendering_profile"] = launcher["rendering_profile"]
             benchmarks = retain("BENCHMARK-QUALIFICATION.json")
             c.require(benchmarks.get("status") == "PASS" and benchmarks.get("source_commit") == args.qualified and
                       benchmarks.get("errors") == [] and bool(benchmarks.get("campaigns")) and
@@ -247,7 +281,7 @@ def authenticate(args) -> dict:
         rows.append(f"| {platform.title()} | {record['canonical'][platform]['native']['original_process_count']} | "
                     f"{record['execution'][platform]['APPLICATION-CONTROLS.json']['case_count']} | "
                     f"{record['execution'][platform]['NATIVE-CONTROLS.json']['case_count']} |")
-    rows += ["", "Both platforms also passed the unchanged palette source/ownership fixture covering all 31 source transforms, the original 59-row rendering population, and original five-row mask batch 2. Raw HDR equality and adverse controls are preserved. This bounded rendered subset covers the two production-enabled measured masks (31 and 7); it is not admission of all 31 rendered variants.", "",
+    rows += ["", "Both platforms also passed the unchanged palette source/ownership fixture covering all 31 source transforms, the original 59-row rendering population, and original five-row mask batch 2. Raw HDR equality and adverse controls are preserved. This bounded rendered subset includes the explicitly selected evaluator masks 31, 30 and 7; it is not admission of all 31 rendered variants or proof of a performance improvement. The source default remains measured (31/7). The delivered candidate and ordinary application campaign explicitly select baseline010 (31/30/7), with actual Main policy and active-mask readbacks retained. Configure also exposes palette-measured and palette-full reversals; independent tank rendering is outside this Main certificate policy.", "",
              "The qualification source passed the actual extracted Windows batch launchers, configuration and loaded-module checks. The unchanged original Claude whole-record identity comparison remains **FAIL**, with its actual exit code 1 and complete raw evidence retained. The separately named bounded development-fidelity assessment is **PASS**: both original/cumulative owner-canvas trajectories match exactly, common configuration fields are preserved, and only the exhaustively checked source-derived catalogue extensions and explicit construction readbacks differ. The final consumer independently recomputed this assessment from the original logs, result files, source proof and genuine runtime receipt. This finite comparison is not owner physical acceptance or universal solver qualification. Exact independent records and API artifact identities are under `provenance/qualification/windows/water/`.", "",
              "Benchmark evidence preserves each campaign result, including expected adverse failures. An accepted evidence record does not turn a failed campaign into successful gameplay.", "", "| Benchmark campaign | Evidence qualified | Campaign passed |", "| --- | --- | --- |"]
     for row in record["execution"]["windows"]["BENCHMARK-QUALIFICATION.json"]["campaigns"]:

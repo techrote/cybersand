@@ -20,6 +20,7 @@ import tarfile
 import zipfile
 
 import common as c
+import rendering_profile
 
 sys.path.insert(0, str(c.ROOT / "tools"))
 import package_explore001_candidate as generic
@@ -44,6 +45,7 @@ SOURCES = (
     "docs/audits/cumulative-development-baseline-010a",
     "docs/audits/cumulative-feature-reconciliation-009/water-fidelity-010a.md",
     "docs/audits/cumulative-feature-reconciliation-009/water-native-comparison-010a",
+    "docs/audits/cumulative-feature-reconciliation-009/water-development-fidelity-010a",
     "docs/operations/pixelboats-cumulative-010c.md",
     "docs/checkpoints/cumulative-development-baseline-010c-pixeltanks.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.md",
@@ -238,6 +240,7 @@ def build_windows(args) -> dict:
          "gas_capacity": 1024, "omit_capacity_argument": True, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"},
          "arguments": ["--pixelboats"]},
     ]
+    profiles = rendering_profile.profiles(profiles)
     c.write(target / "profiles.json", profiles)
     launchers = {
         "000PLAY.bat": "", "001CONFIGURE.bat": "-SelectProfile", "002BENCHMARK.bat": "-Benchmark -Profile candidate",
@@ -283,6 +286,7 @@ def build_windows(args) -> dict:
         "schema": "cybersand-development-baseline010-portable-v1", "arm": "cumulative-baseline010",
         "source_commit": join["application_source"], "source_tree": join["application_tree"],
         "default_profile": "candidate", "disposition": "Draft/HOLD development baseline",
+        "rendering_profile": rendering_profile.contract(),
         "runtime": {
             "native": {"source_commit": receipt["source_commit"], "sha256": receipt["native_sha256"],
                        "bytes": receipt["native_bytes"], "producer": receipt["build_context"]},

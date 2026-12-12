@@ -67,7 +67,9 @@ class PublishedSourceControls(unittest.TestCase):
         report = {"schema": "cybersand-development-baseline010-application-controls-v1", "status": "PASS",
                   "platform": "windows", "native_sha256": native["sha256"], "runtime_manifest_sha256": manifest,
                   "source_commit": source, "actual_application_execution": True, "errors": [],
-                  "cases": [{"status": "PASS"}]}
+                  "rendering_profile": final.rendering_profile.contract(),
+                  "cases": [{"status": "PASS", "rendering_environment": {
+                      final.rendering_profile.VARIABLE: final.rendering_profile.POLICY}}]}
         final.validate_execution(report, source, "windows", native, manifest, "application")
         for field, value in (("source_commit", "d" * 40), ("native_sha256", "e" * 64),
                              ("runtime_manifest_sha256", "f" * 64), ("errors", ["ownership failure"]),

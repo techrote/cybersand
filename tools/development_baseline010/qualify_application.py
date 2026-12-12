@@ -17,6 +17,7 @@ import sys
 
 import common as c
 import package as pack
+import rendering_profile
 
 ORIGINAL_M5_REDUCERS = {
     "test_object_shard_m5_native_contact_support.gd":
@@ -32,6 +33,8 @@ VEHICLE_RECEIPTS = {
     "test_cumulative_vehicle_water_restore.gd": "cumulative-vehicle-water-controls.json",
     "test_cumulative_vehicle_native_admission.gd": "cumulative-vehicle-native-admission.json",
 }
+RENDERING_RESOURCE_CASES = {"test_strata_palette_handoff.gd": 27,
+                            "test_palette_baseline010_policy.gd": 106}
 
 
 def water_quantity(value: object) -> int:
@@ -134,7 +137,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
               **source, "platform": build["platform"], "native_sha256": build["native_sha256"], "cli_sha256": build["cli_sha256"],
               "runtime_build_source": build["source_commit"], "runtime_manifest_sha256": c.sha(runtime / c.NAME),
               "actual_application_execution": True, "full_ten_process_programme": False,
-              "physical_acceptance": False, "cases": [], "errors": []}
+              "physical_acceptance": False, "rendering_profile": rendering_profile.contract(), "cases": [], "errors": []}
 
     def save():
         c.write(output / "APPLICATION-CONTROLS.json", report)
@@ -154,7 +157,8 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
             "status": process.get("status"), "natural_completion": process.get("natural_completion"),
             "runner_failed": failed}), flush=True)
         c.write(location / "process.json", process)
-        entry = {"label": label, "process": process, "status": "FAIL" if failed else "PASS"}
+        entry = {"label": label, "process": process, "status": "FAIL" if failed else "PASS",
+                 "rendering_environment": {rendering_profile.VARIABLE: env.get(rendering_profile.VARIABLE)}}
         report["cases"].append(entry)
         save()
         if failed or process["status"] != "passed" or process["returncode"] != 0 or \
@@ -184,6 +188,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
             if key.startswith(("CYBERSAND_", "FEATURE_AUTHORING_", "PAINT_", "STRATA_")) and key != policy.SCALE_ENV:
                 del env[key]
         env.update(CYBERSAND_SOURCE_REVISION=source["source_commit"], CYBERSAND_SOURCE_TREE=source["source_tree"])
+        env[rendering_profile.VARIABLE] = rendering_profile.POLICY
         return env
 
     save()
@@ -237,6 +242,12 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 c.require(type(receipt.get("checks")) is int and receipt["checks"] > 0 and receipt.get("failures") == [] and
                           receipt.get("reopen") == ("1" if phase == "reopen" else ""), "Incomplete ordinary painting/reopen receipt")
                 entry["receipt"] = receipt
+                startup_path = artifacts / "startup.json"
+                startup = original.read_json(startup_path)
+                observed = rendering_profile.observations(startup)
+                c.require(bool(observed), "Original PAINT startup did not record the actual Main rendering policy")
+                entry["rendering_observation"] = {"file": startup_path.relative_to(output).as_posix(),
+                                                   "sha256": c.sha(startup_path), "observations": observed}
             except Exception as error:
                 failure(label, error)
             save()
@@ -272,10 +283,14 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 if script in ORIGINAL_M5_REDUCERS:
                     flags += ("--", "--rapier-production-owned")
                 entry, location, process = execute(label, flags, env,
-                    graphical=bool(case.get("graphical", False)), timeout=1200 if script in ORIGINAL_M5_REDUCERS else 600)
+                    graphical=bool(case.get("graphical", False)),
+                    timeout=120 if script in RENDERING_RESOURCE_CASES else (1200 if script in ORIGINAL_M5_REDUCERS else 600))
                 receipt = original.terminal_marker(location / process["log"], case["marker"])
                 successful_receipt(receipt)
                 entry["receipt"] = receipt
+                if script in RENDERING_RESOURCE_CASES:
+                    c.require(receipt.get("checks") == RENDERING_RESOURCE_CASES[script],
+                              "Focused rendering resource fixture did not execute its complete assertion population")
                 if script == "test_mechanical_persistence_boundaries.gd":
                     reducer_path = c.ROOT / "tools/objectshard_m5/synthesis_qualification/reduce_persistence_boundaries.py"
                     reducer = c.module("baseline010_original_persistence_reducer", reducer_path)
@@ -331,6 +346,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
     try:
         c.verify_inventory(package, immutable)
         c.verify_runtime(runtime)
+        rendering_profile.validate_application(report)
         report["immutable_inputs_unchanged"] = True
     except Exception as error:
         failure("final-immutable-inputs", error)
