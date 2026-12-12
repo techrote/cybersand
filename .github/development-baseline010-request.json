@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
-  "mode": "disabled",
+  "mode": "build",
   "deliver": false,
   "canonical_registry": false,
   "additional_application_cases": [
@@ -84,6 +84,6 @@
       "graphical": false
     }
   ],
-  "disposition": "Infrastructure prepared; root will explicitly freeze source and arm actual builds. No mainline merge.",
+  "disposition": "Produce genuine frozen-input Linux and Windows native/CLI artifacts. Application qualification and portable delivery will pin these original producer receipts after successful builds. Mainline merge remains unauthorized.",
   "publish_runtime": false
 }
