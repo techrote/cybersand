@@ -146,6 +146,19 @@ files found the original vertical Waterwall save but not the original ramp or
 angled/shallow-angle saves. This is a bounded recovery result, not evidence that
 the owner never had those files.
 
+The supplemental `test_water_original_saves.gd` uses the actual cumulative
+ordinary named `Load` route for the two recovered JSON files. It copies their
+exact bytes into isolated, uniquely named user saves, follows the existing
+generated-map preview and confirmation when applicable, and waits for the
+actual native owner outcome. Each result separately records `loaded` or
+`safe_refusal`, original file/policy/fingerprint, applied native values and
+read-only material capture. A refusal must retain generation, tick, material
+hash, Water quantity and authored ownership; a loaded result must retain the
+original ordered authored input and policy. Source and copied file hashes must
+remain unchanged. A passing compatibility/custody witness does not relabel a
+refused historical save as compatible. Its actual Windows execution is recorded
+separately; the untouched #922 comparison witness is not broadened.
+
 ### Original owner canvas in the complete product
 
 The exact #922 Git canvas is also bundled under

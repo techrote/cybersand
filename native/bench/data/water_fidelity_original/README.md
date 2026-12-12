@@ -19,5 +19,14 @@ recovered. Synthetic incline scenarios must retain their synthetic designation.
 Do not rewrite an old generator fingerprint or policy to make a purported
 original pass current validation.
 
+The supplemental actual-application witness
+`godot/tests/test_water_original_saves.gd` exercises these exact JSON files
+through the cumulative ordinary named Load path. It reports `loaded` versus
+`safe_refusal` separately and checks that any refusal preserves the existing
+native owner and captured material. A passing custody observation is not a
+claim that a refused file loaded or that original physical behavior was matched.
+Execution requires the resulting-source native runtime; packaging the fixture
+or adding the witness is not execution evidence.
+
 The source/artifact recovery and failures are recorded in
 `docs/audits/cumulative-feature-reconciliation-009/water-fidelity-010a.md`.
