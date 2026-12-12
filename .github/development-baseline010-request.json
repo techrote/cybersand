@@ -76,6 +76,12 @@
       "script": "test_object_shard_m5_continuing_mixed.gd",
       "marker": "M5_RENAISSANCE_MIXED_RESULT ",
       "graphical": false
+    },
+    {
+      "name": "water-original-saves",
+      "script": "test_water_original_saves.gd",
+      "marker": "WATER_ORIGINAL_SAVES_RESULT ",
+      "graphical": false
     }
   ],
   "disposition": "Infrastructure prepared; root will explicitly freeze source and arm actual builds. No mainline merge.",
