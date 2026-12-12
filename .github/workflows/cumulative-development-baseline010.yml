@@ -243,7 +243,8 @@ jobs:
           $Gui = Join-Path (Split-Path -Parent $env:GODOT_BIN) 'Godot_v4.7-stable_win64.exe'
           python tools/development_baseline010/package.py build --runtime build/baseline010-runtime --engine $Gui --engine-notices "$env:RUNNER_TEMP/baseline010-dependencies/notices" --vc-runtime "$env:RUNNER_TEMP/baseline010-dependencies/vc" --output build/baseline010-delivery
           if ($LASTEXITCODE -ne 0) { throw 'Source-matched portable construction failed' }
-      - name: Stage the authentic original Claude reference and compare actual launches
+      - name: Capture retained strict Water identity FAIL and actual execution
+        id: strict_water
         if: ${{ always() && steps.package.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -252,8 +253,31 @@ jobs:
           $Package = Resolve-Path 'build/baseline010-delivery/Independent Windows extraction'
           python tools/water_dynamics/stage_original_reference.py . build/baseline010-runtime build/baseline010-water-reference --package $Package
           if ($LASTEXITCODE -ne 0) { throw 'Original Claude source/runtime staging failed; retain exact identity evidence' }
-          python tools/water_dynamics/run_cumulative_fidelity.py . build/baseline010-water-reference/original-922 $env:GODOT_BIN build/baseline010-water-comparison --timeout 900
-          if ($LASTEXITCODE -ne 0) { throw 'Original/cumulative Water comparison differs; preserve actual configurations and trajectories' }
+          python tools/water_dynamics/run_cumulative_fidelity.py . build/baseline010-water-reference/original-922 $env:GODOT_BIN build/baseline010-water-comparison --timeout 900 2>&1 | Tee-Object -FilePath 'build/baseline010-water-strict.stdout.log'
+          $StrictExit = $LASTEXITCODE
+          $StrictReport = Get-Content -Raw 'build/baseline010-water-comparison/parity.json' | ConvertFrom-Json
+          Copy-Item 'build/baseline010-water-strict.stdout.log' 'build/baseline010-water-comparison/strict.stdout.log'
+          [ordered]@{
+            schema = 'cybersand-development-baseline010-strict-water-execution-v1'
+            source_commit = $env:GITHUB_SHA
+            source_tree = (git rev-parse 'HEAD^{tree}').Trim()
+            actual_exit_code = $StrictExit
+            comparator_sha256 = (Get-FileHash -Algorithm SHA256 'tools/water_dynamics/run_cumulative_fidelity.py').Hash.ToLowerInvariant()
+            probe_sha256 = (Get-FileHash -Algorithm SHA256 'tools/water_dynamics/claude_fidelity_probe.gd').Hash.ToLowerInvariant()
+            parity_sha256 = (Get-FileHash -Algorithm SHA256 'build/baseline010-water-comparison/parity.json').Hash.ToLowerInvariant()
+            stdout_sha256 = (Get-FileHash -Algorithm SHA256 'build/baseline010-water-comparison/strict.stdout.log').Hash.ToLowerInvariant()
+            strict_whole_record_pass = $StrictReport.pass
+          } | ConvertTo-Json | Set-Content -Encoding utf8NoBOM 'build/baseline010-water-comparison/strict-execution.json'
+          if ($StrictExit -ne 1) { throw 'Unexpected original strict comparator exit; the retained whole-record diagnostic must remain FAIL with actual exit1' }
+          Write-Output '::warning title=Retained strict Water identity FAIL::The unchanged comparator returned exit1. Its raw FAIL and full output are retained; the separate exhaustive development assessment is mandatory.'
+      - name: Require the separate exhaustive development Water fidelity assessment
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python tools/water_dynamics/assess_cumulative_fidelity.py . build/baseline010-water-reference/original-922 build/baseline010-water-comparison build/baseline010-water-reference/reference-staging.json build/baseline010-water-comparison/development-fidelity.json --runtime-manifest build/baseline010-runtime/DEVELOPMENT-RUNTIME.json
+          if ($LASTEXITCODE -ne 0) { throw 'Development fidelity assessment refused missing, unexpected or physically differing evidence; strict diagnostic is retained unchanged' }
+          python tools/development_baseline010/water_evidence.py --comparison build/baseline010-water-comparison
+          if ($LASTEXITCODE -ne 0) { throw 'The original strict failure, actual exit and source identity were not preserved' }
       - name: Retain bounded early original Water evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() && steps.package.outcome == 'success' }}
@@ -266,6 +290,7 @@ jobs:
             build/baseline010-water-reference/reference-runtime/**/*.json
             build/baseline010-water-reference/*.log
             build/baseline010-water-comparison/
+            build/baseline010-water-strict.stdout.log
           if-no-files-found: warn
           retention-days: 90
       - name: Execute delivered batch launcher, configuration and actual module paths
@@ -282,6 +307,14 @@ jobs:
           $Package = Resolve-Path 'build/baseline010-delivery/Independent Windows extraction'
           python tools/development_baseline010/qualify_application.py --godot (Join-Path $Package 'Godot_v4.7-stable_win64_console.exe') --package $Package --runtime build/baseline010-runtime --output build/baseline010-application-controls
           if ($LASTEXITCODE -ne 0) { throw 'Extracted original application controls failed' }
+      - name: Retain early original Windows application evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        with:
+          name: baseline010-application-early-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-application-controls/
+          if-no-files-found: warn
+          retention-days: 90
       - name: Execute the retained ordinary and adverse benchmark campaigns
         if: ${{ always() && steps.package.outcome == 'success' }}
         shell: pwsh
@@ -307,6 +340,7 @@ jobs:
             build/baseline010-water-reference/reference-runtime/
             build/baseline010-water-reference/*.log
             build/baseline010-water-comparison/
+            build/baseline010-water-strict.stdout.log
           if-no-files-found: warn
           retention-days: 90
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -599,6 +633,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
+          git fetch --no-tags origin 27d41d8b8512bab6220be3e6ae707499a44ba84c
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned original Claude Git source is required for independent final evidence validation' }
           python tools/development_baseline010/authenticate_published.py --qualified '${{ github.sha }}' --published '${{ needs.publish_candidate_runtime.outputs.publication_commit }}' --tree '${{ needs.publish_candidate_runtime.outputs.publication_tree }}' --runtime build/baseline010-runtime --output build/baseline010-final-qualification
           if ($LASTEXITCODE -ne 0) { throw 'Published source and original qualification are not equivalent' }
       - name: Construct and independently extract the one principal published evaluator

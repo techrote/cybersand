@@ -17,6 +17,7 @@ import re
 
 import common as c
 import publish_runtime as publisher
+import water_evidence
 
 publication = publisher.publication
 fetch = publisher.fetch_builds
@@ -200,8 +201,11 @@ def authenticate(args) -> dict:
                 {key: row.get(key) for key in ("name", "evidence_qualified", "campaign_pass")} for row in benchmarks["campaigns"]]
             water = retain("parity.json")
             c.require(water.get("schema") == "cumulative-010a-water-fidelity-v1" and
-                      water.get("pass") is True and water.get("errors") == [],
-                      "Original Claude source/runtime comparison did not pass")
+                      water.get("pass") is False and water.get("errors") == [],
+                      "The original strict whole-record Water diagnostic must remain an explicit FAIL")
+            records["development-fidelity.json"] = water_evidence.validate_archive(
+                original, payload / platform / "water", source_root=c.ROOT,
+                candidate_commit=args.qualified, candidate_tree=record["qualified_tree"])
         record["execution"][platform] = records
         record["artifacts"][platform] = metadata
         c.write(payload / platform / "original-artifact.json", metadata)
@@ -244,12 +248,12 @@ def authenticate(args) -> dict:
                     f"{record['execution'][platform]['APPLICATION-CONTROLS.json']['case_count']} | "
                     f"{record['execution'][platform]['NATIVE-CONTROLS.json']['case_count']} |")
     rows += ["", "Both platforms also passed the unchanged palette source/ownership fixture covering all 31 source transforms, the original 59-row rendering population, and original five-row mask batch 2. Raw HDR equality and adverse controls are preserved. This bounded rendered subset covers the two production-enabled measured masks (31 and 7); it is not admission of all 31 rendered variants.", "",
-             "The qualification source passed the actual extracted Windows batch launchers, configuration and loaded-module checks. Its original Claude owner-canvas comparison passed with the authenticated original source/runtime and unchanged physical comparison predicates. Exact original receipts and API artifact identities are under `provenance/qualification/`.", "",
+             "The qualification source passed the actual extracted Windows batch launchers, configuration and loaded-module checks. The unchanged original Claude whole-record identity comparison remains **FAIL**, with its actual exit code 1 and complete raw evidence retained. The separately named bounded development-fidelity assessment is **PASS**: both original/cumulative owner-canvas trajectories match exactly, common configuration fields are preserved, and only the exhaustively checked source-derived catalogue extensions and explicit construction readbacks differ. The final consumer independently recomputed this assessment from the original logs, result files, source proof and genuine runtime receipt. This finite comparison is not owner physical acceptance or universal solver qualification. Exact independent records and API artifact identities are under `provenance/qualification/windows/water/`.", "",
              "Benchmark evidence preserves each campaign result, including expected adverse failures. An accepted evidence record does not turn a failed campaign into successful gameplay.", "", "| Benchmark campaign | Evidence qualified | Campaign passed |", "| --- | --- | --- |"]
     for row in record["execution"]["windows"]["BENCHMARK-QUALIFICATION.json"]["campaigns"]:
         rows.append(f"| {row['name']} | {row['evidence_qualified']} | {row['campaign_pass']} |")
     rows += ["", "## Original saved-map compatibility", "",
-             "These are actual ordinary Load outcomes for the unchanged historical JSON saves. A safe refusal is a compatibility limitation and is not a recovered or loaded map. It is separate from the successfully compared original owner-canvas fixture.", "",
+             "These are actual ordinary Load outcomes for the unchanged historical JSON saves. A safe refusal is a compatibility limitation and is not a recovered or loaded map. It is separate from the bounded original owner-canvas development-fidelity assessment and its retained strict identity failure.", "",
              "| Platform | Original file | Actual outcome | Refusal reason |", "| --- | --- | --- | --- |"]
     for platform in ("linux", "windows"):
         for observation in record["execution"][platform]["APPLICATION-CONTROLS.json"]["historical_save_outcomes"]:

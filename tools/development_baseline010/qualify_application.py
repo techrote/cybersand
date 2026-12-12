@@ -146,7 +146,13 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
         if graphical and os.name == "nt":
             flags = ("--rendering-driver", "opengl3_angle", *flags)
         case = runner.Case(label, flags, timeout, 60.0, requires_display=graphical)
+        print("BASELINE010_CASE_START", json.dumps({"label": label, "timeout_seconds": timeout,
+                                                   "graphical": graphical}), flush=True)
         process, failed = runner.run_case(str(godot), case, location, "case", env=env, observe_process_tree=True)
+        print("BASELINE010_CASE_PROCESS_TERMINAL", json.dumps({
+            "label": label, "seconds": process.get("seconds"), "returncode": process.get("returncode"),
+            "status": process.get("status"), "natural_completion": process.get("natural_completion"),
+            "runner_failed": failed}), flush=True)
         c.write(location / "process.json", process)
         entry = {"label": label, "process": process, "status": "FAIL" if failed else "PASS"}
         report["cases"].append(entry)
@@ -159,6 +165,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
 
     def failure(label: str, error: Exception):
         detail = type(error).__name__ + ": " + str(error)
+        print("BASELINE010_CASE_VALIDATION_FAILURE", json.dumps({"label": label, "error": detail}), flush=True)
         report["errors"].append(label + ": " + detail)
         for entry in reversed(report["cases"]):
             if entry["label"] == label:
