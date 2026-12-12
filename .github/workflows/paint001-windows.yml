@@ -1,7 +1,7 @@
 name: PAINT-001 Windows source-built native and authored-start regression
 on:
   push:
-    branches: [feat/paint001-shape-planner-20261108]
+    branches: [feat/paint001-shape-planner-20261108, admission/001d-workbench-creative]
     paths:
       - '.github/workflows/paint001-windows.yml'
       - 'godot/native_extension/**'

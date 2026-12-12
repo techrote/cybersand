@@ -95,13 +95,16 @@ func _draw() -> void:
 		return
 	# Running edits publish actual disc samples; never preview an interpolated
 	# paused stroke across cells that were not admitted to the native queue.
-	if editor.dragging and not editor._live_stroke and tool in ["Brush", "Eraser"]:
+	if editor.dragging and not editor._live_stroke and (tool in ["Brush", "Eraser"] or (tool == "Taper Line" and erasing)):
 		_draw_stroke(editor.stroke, radius, tint, edge)
 	else:
 		_reset_stroke()
-	if tool in ["Brush", "Eraser", "Line"]:
-		var from_cell: Vector2i = editor.anchor if editor.dragging and tool == "Line" else cursor
-		_draw_line_preview(from_cell, cursor, radius, tint, edge)
+	if tool == "Taper Line" and erasing and editor.dragging:
+		# Right-button drag submits an ordinary eraser stroke, not a tapered line.
+		return
+	if tool in ["Brush", "Eraser", "Line", "Taper Line"]:
+		var from_cell: Vector2i = editor.anchor if editor.dragging and tool in ["Line", "Taper Line"] else cursor
+		_draw_line_preview(from_cell, cursor, radius, tint, edge, tool == "Taper Line" and not erasing)
 	elif tool == "Fill":
 		var centre: Vector2 = _point(Vector2(cursor) + Vector2(0.5, 0.5))
 		draw_line(centre - Vector2(6, 0), centre + Vector2(6, 0), edge, 1.0)
@@ -158,14 +161,14 @@ func _reasonable_preview(a: Vector2i, b: Vector2i, radius: int) -> bool:
 	return (absi(a.x - b.x) + absi(a.y - b.y) + diameter) * diameter <= MAX_PREVIEW_CELLS
 
 
-func _draw_line_preview(a: Vector2i, b: Vector2i, radius: int, tint: Color, edge: Color) -> void:
-	var key: Array = [a, b, radius, _extent]
+func _draw_line_preview(a: Vector2i, b: Vector2i, radius: int, tint: Color, edge: Color, taper: bool = false) -> void:
+	var key: Array = [a, b, radius, _extent, taper]
 	if key != _line_key:
 		_line_key = key
 		_line_spans.clear()
 		_line_bounds_only = not _reasonable_preview(a, b, radius)
 		if not _line_bounds_only:
-			var plan: Dictionary = Shapes.line(a, b, radius, _extent, MAX_PREVIEW_CELLS)
+			var plan: Dictionary = Shapes.line(a, b, radius, _extent, MAX_PREVIEW_CELLS, taper)
 			_line_bounds_only = not plan.get("accepted", false)
 			if not _line_bounds_only:
 				_line_spans = _cell_spans(plan.cells)
