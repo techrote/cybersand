@@ -2,8 +2,8 @@
   "schema": 1,
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
   "mode": "reuse",
-  "deliver": false,
-  "canonical_registry": false,
+  "deliver": true,
+  "canonical_registry": true,
   "additional_application_cases": [
     {
       "name": "mechanical-contact-roster-frontier",
@@ -114,8 +114,8 @@
       "graphical": false
     }
   ],
-  "disposition": "Bounded cold Windows PAINT trial of the separately named baseline010-conservative profile, followed by independent338 resource controls and18 exact/adverse rendered rows. Use different freshly staged projects and fresh isolated process data/cache directories; rendering cannot warm PAINT. Reuse genuine S3 ae8c4270/run48937988579/attempt1 only after full299 compiled/build and52 definition equality. Preserve original PAINT assertions,60s startup,30s operations and2400s outer deadline; preserve each actual outcome independently. No full application/canonical qualification, portable release, runtime publication, mainline merge or performance acceptance is authorized by this diagnostic.",
-  "publish_runtime": false,
+  "disposition": "Final cumulative development qualification after actual e792cb52 cold Windows PAINT85 and separate conservative338/18 exact/adverse trial. Reuse genuine S3 ae8c4270/run48937988579/attempt1 only after complete299 compiled/build and52 definition equality. Execute all25 original application cases, both full canonical registries,14 native/CLI controls per OS, unchanged palette686/default59/mask-batch2 populations plus independent fresh conservative338/18 controls, retained strict Water identity FAIL with exhaustive separate assessment, and actual extracted launchers/benchmarks. Preserve every original predicate/deadline and all prior failures. Publish only the original eight candidate runtime/provenance paths after every mandatory current gate succeeds and the expected-head lease holds; construct and independently execute one principal evaluator from that exact published child. No mainline merge, Ready/default promotion, owner physical acceptance or universal performance/scientific qualification.",
+  "publish_runtime": true,
   "producer": {
     "run_id": 48937988579,
     "run_attempt": 1,
@@ -125,5 +125,5 @@
       "windows": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad"
     }
   },
-  "paint_trace": true
+  "paint_trace": false
 }
