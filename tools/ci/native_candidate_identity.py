@@ -12,7 +12,7 @@ import subprocess
 NAME = "candidate-provenance.json"
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 SOURCE_DIRS = ("native/include", "native/src", "godot/native_extension",
-               "native/experiments/terramechanics")
+               "native/experiments/terramechanics", "tools/objectshard_m5/native_debris")
 
 
 def sha(path):

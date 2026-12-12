@@ -1,4 +1,4 @@
-"""Real Git controls for the newly compiled PixelTanks dependency population."""
+"""Real Git controls for the integrated vehicle/ObjectShard dependencies."""
 from pathlib import Path
 import subprocess
 import sys
@@ -23,7 +23,9 @@ class CompiledCoverage(unittest.TestCase):
         self.git("config", "user.email", "control@example.invalid")
         self.names = ("native/include/material.hpp", "native/src/world.cpp",
                       "godot/native_extension/bridge.cpp", "native/experiments/terramechanics/lab.cpp",
-                      "native/experiments/terramechanics/contact.hpp")
+                      "native/experiments/terramechanics/contact.hpp", "tools/objectshard_m5/native_debris/lab.hpp",
+                      "tools/objectshard_m5/native_debris/world_lane.hpp")
+        self.headers = ("native/experiments/terramechanics/contact.hpp", "tools/objectshard_m5/native_debris/world_lane.hpp")
         for name in self.names:
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -42,27 +44,42 @@ class CompiledCoverage(unittest.TestCase):
         self.assertEqual(set(native), set(self.names))
         self.assertEqual(built, native)
         self.assertIn("native/experiments/terramechanics", c.SOURCE_DIRS)
+        self.assertIn("tools/objectshard_m5/native_debris", c.SOURCE_DIRS)
 
     def test_dirty_vehicle_header_refuses_both_original_boundaries(self):
-        (self.root / self.names[-1]).write_bytes(b"// changed vehicle contact source\n")
-        with self.assertRaises(subprocess.CalledProcessError):
-            identity.source(self.root)
-        with self.assertRaisesRegex(ValueError, "Uncommitted native build input"):
-            producer.committed_inputs(self.root, self.commit)
+        for name in self.headers:
+            with self.subTest(header=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.write_bytes(b"// changed compiled dependency\n")
+                with self.assertRaises(subprocess.CalledProcessError):
+                    identity.source(self.root)
+                with self.assertRaisesRegex(ValueError, "Uncommitted native build input"):
+                    producer.committed_inputs(self.root, self.commit)
+                path.write_bytes(original)
 
     def test_untracked_vehicle_dependency_refuses_both_original_boundaries(self):
-        (self.root / "native/experiments/terramechanics/untracked.hpp").write_bytes(b"// untracked\n")
-        with self.assertRaisesRegex(ValueError, "Untracked native candidate source"):
-            identity.source(self.root)
-        with self.assertRaisesRegex(ValueError, "source set differs"):
-            producer.committed_inputs(self.root, self.commit)
+        for name in self.headers:
+            with self.subTest(header=name):
+                path = (self.root / name).with_name("untracked.hpp")
+                path.write_bytes(b"// untracked\n")
+                with self.assertRaisesRegex(ValueError, "Untracked native candidate source"):
+                    identity.source(self.root)
+                with self.assertRaisesRegex(ValueError, "source set differs"):
+                    producer.committed_inputs(self.root, self.commit)
+                path.unlink()
 
     def test_missing_vehicle_dependency_refuses_both_original_boundaries(self):
-        (self.root / self.names[-1]).unlink()
-        with self.assertRaises(subprocess.CalledProcessError):
-            identity.source(self.root)
-        with self.assertRaisesRegex(ValueError, "source set differs"):
-            producer.committed_inputs(self.root, self.commit)
+        for name in self.headers:
+            with self.subTest(header=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.unlink()
+                with self.assertRaises(subprocess.CalledProcessError):
+                    identity.source(self.root)
+                with self.assertRaisesRegex(ValueError, "source set differs"):
+                    producer.committed_inputs(self.root, self.commit)
+                path.write_bytes(original)
 
 
 if __name__ == "__main__":

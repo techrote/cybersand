@@ -20,7 +20,7 @@ from process_owner import bounded_process
 import dependency_custody
 
 SOURCE_DIRS = ("native/include", "native/src", "godot/native_extension",
-               "native/experiments/terramechanics")
+               "native/experiments/terramechanics", "tools/objectshard_m5/native_debris")
 SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl", ".tpp"}
 SCHEMA = "pubpres-playability-native-build-v1"
 

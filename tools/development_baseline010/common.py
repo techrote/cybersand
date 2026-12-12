@@ -24,7 +24,8 @@ BRANCH = "integration/cumulative-feature-reconciliation-009"
 WORKFLOW = ".github/workflows/cumulative-development-baseline010.yml"
 REQUEST = ".github/development-baseline010-request.json"
 SOURCE_DIRS = ("native/include", "native/src", "godot/native_extension",
-               "native/experiments/terramechanics", "native/experiments/gentek_swarm")
+               "native/experiments/terramechanics", "tools/objectshard_m5/native_debris",
+               "native/experiments/gentek_swarm")
 SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl", ".tpp"}
 BUILD_FILES = (
     "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",

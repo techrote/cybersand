@@ -12,12 +12,18 @@ ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = 'cybersand.cumulative-native-input-custody.v1'
 SCOPES = (
     'native/include', 'native/src', 'godot/native_extension', 'native/experiments/terramechanics',
+    'tools/objectshard_m5/native_debris',
     'third_party/native-toolchain.lock.json', 'tools/build_pinned_godot_cpp.sh',
     'tools/build_native_extension.sh', 'tools/build_native_extension_windows.sh',
     'tools/requirements-build.txt', 'tools/toolchains',
     'tools/verify_pinned_source_tree.py', 'tools/check_linux_runtime_floor.sh',
     'tools/prepare_native_build_env.sh',
 )
+# These integrated source directories also carry Python apparatus and fixtures.
+# Bind every native dependency; application-only reader changes do not alter
+# compiled inputs. Existing build-tool scopes retain their complete coverage.
+COMPILED_ONLY_SCOPES = ('native/experiments/terramechanics', 'tools/objectshard_m5/native_debris')
+COMPILED_SUFFIXES = {'.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx', '.inc', '.inl', '.tpp'}
 sys.path.insert(0, str(ROOT / 'tools/rapier_production'))
 import native_runtime
 import run_candidate_adversarial as admission
@@ -39,6 +45,8 @@ def entries(root, source):
         meta, path = row.split(b'\t', 1)
         mode, kind, oid = meta.decode('ascii').split()
         path = path.decode('utf-8')
+        if any(path.startswith(scope + '/') for scope in COMPILED_ONLY_SCOPES) and Path(path).suffix not in COMPILED_SUFFIXES:
+            continue
         require(kind == 'blob' and mode in ('100644', '100755'), 'Unsupported native input: ' + path)
         require(path not in result, 'Duplicate input: ' + path)
         result[path] = {'mode': mode, 'git_blob': oid}

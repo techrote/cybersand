@@ -18,7 +18,8 @@ class NativeAdmission(unittest.TestCase):
         self.git("config", "user.email", "qualification@example.invalid")
         self.git("config", "user.name", "Native admission control")
         for name in native.INPUTS + ["native/src/witness.cpp", "native/include/witness.hpp", "godot/native_extension/witness.cpp",
-                                    "native/experiments/terramechanics/lab.cpp", "native/experiments/terramechanics/contact.hpp"]:
+                                    "native/experiments/terramechanics/lab.cpp", "native/experiments/terramechanics/contact.hpp",
+                                    "tools/objectshard_m5/native_debris/world_lane.hpp"]:
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("// synthetic admission source\n")
@@ -63,6 +64,15 @@ class NativeAdmission(unittest.TestCase):
         (self.root / name).write_text("// changed compiled vehicle dependency\n")
         self.git("add", name)
         self.git("commit", "-qm", "changed terramechanics input")
+        with self.assertRaisesRegex(ValueError, "source input mismatch"):
+            native.verify(self.root, self.manifest, "linux")
+
+    def test_objectshard_dependency_change_requires_genuine_rebuild(self):
+        name = "tools/objectshard_m5/native_debris/world_lane.hpp"
+        self.assertIn(name, self.record["source_inputs"])
+        (self.root / name).write_text("// changed compiled ObjectShard dependency\n")
+        self.git("add", name)
+        self.git("commit", "-qm", "changed ObjectShard input")
         with self.assertRaisesRegex(ValueError, "source input mismatch"):
             native.verify(self.root, self.manifest, "linux")
 
