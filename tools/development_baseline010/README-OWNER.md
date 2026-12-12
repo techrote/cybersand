@@ -81,10 +81,16 @@ vertical water-wall and Oil-impinge fixtures are also retained under
 
 Historical profiles in this product execute its cumulative native runtime.
 The original-source witness uses a separate, untouched #922 project and
-authenticated runtime. Its records under the Water fidelity audit distinguish
-that comparison from a present-day profile selection and preserve all failed
-attempts. No angled or ramp owner map is claimed authentic where it could not
-be recovered.
+authenticated runtime. Its strict whole-record identity result remains **FAIL**
+when the cumulative catalogue and additional construction readbacks differ.
+The separate development assessment checks every common setting, the complete
+source-derived liquid policy, the exact reviewed additions, all eight original
+processes and the observed trajectories at ticks 0, 60, 120 and 300. Read both
+results in **QUALIFICATION-SUMMARY.md** and their retained raw records. A passing
+bounded assessment does not establish every hidden state, other map, performance
+claim or owner physical acceptance. The original strict failure and earlier
+failed attempts remain visible. No angled or ramp owner map is claimed authentic
+where it could not be recovered.
 
 ## Tanks: a compact wet-ground experiment
 
