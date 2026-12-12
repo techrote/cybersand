@@ -132,6 +132,7 @@ jobs:
             --test test_object_shard_m5_disabled.gd=M5_SYNTHESIS_DISABLED \
             --test test_object_shard_m5_continuing_mixed.gd=M5_RENAISSANCE_MIXED_RESULT \
             --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
+            --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
             --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
             --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
             --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
@@ -199,6 +200,7 @@ jobs:
             --test test_object_shard_m5_disabled.gd=M5_SYNTHESIS_DISABLED \
             --test test_object_shard_m5_continuing_mixed.gd=M5_RENAISSANCE_MIXED_RESULT \
             --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
+            --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
             --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
             --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
             --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
