@@ -7,11 +7,13 @@ const Gallery = preload("res://scripts/workbench_water_comparison_scenes.gd")
 var main: Control
 var bench
 var failures: Array[String] = []
+var checks := 0
 
 func _initialize() -> void:
 	_run.call_deferred()
 
 func require(ok: bool, reason: String) -> bool:
+	checks += 1
 	if not ok:
 		failures.append(reason)
 		push_error("WATER_ORIGINAL_ACCESS: "+reason)
@@ -79,5 +81,5 @@ func finish() -> void:
 		main.queue_free()
 		await process_frame
 		await process_frame
-	print("WATER_ORIGINAL_ACCESS "+JSON.stringify({"failures":failures,"source":Original.SOURCE,"source_sha256":Original.SHA256}))
+	print("WATER_ORIGINAL_ACCESS "+JSON.stringify({"checks":checks,"failures":failures,"source":Original.SOURCE,"source_sha256":Original.SHA256}))
 	quit(0 if failures.is_empty() else 1)
