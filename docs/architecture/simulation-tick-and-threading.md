@@ -11,6 +11,42 @@ last-reviewed: 2026-11-18
 
 # Simulation tick and threading
 
+## Admission 001A: serial epoch-clear certificate (Draft/HOLD)
+
+This bounded extraction from #912/#925 and the retained #974/#976 foundation
+keeps the compact nonzero update epoch and literal zero-at-wrap invariant.
+A private Chunk flag begins true for every fresh/restored chunk. At each
+non-wrap tick the World owner latches the existing `changed_this_tick` witness
+before resetting it. At wrap, the owner clears every cell in a chunk if either
+the latched flag or the pending witness is true, then clears the flag. This is
+independent of region inclusion, occupancy, activity, or render-dirty state.
+Workers publish their existing disjoint effects and join before the owner
+harvests them; scalar edits, Wave and accepted PressureFlow B2 publish the same
+existing witness. Neither the flag nor its derived proof is serialized.
+World replacement/clear retires the flag with its Chunk, and restore starts
+conservatively uncertified. No worker writes the new shared Chunk flag.
+
+The prior SHA-256 extraction remains in the same Draft admission PR. No liquid
+kernel, policy, 8-byte Cell, rectangle cap, generation, save schema or default
+is changed. The owner-side serial reset is retained; parallel directory fan-out,
+resident traversal, activity deadlines and resting-metadata optimisation remain
+separate. `CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE` checks every resident cell
+against literal zero at each wrap and reports cleared/skipped chunks.
+
+The source-built candidate and unchanged pre-increment literal-clear source
+are compared using the [adapted original certificate fixture](../../native/tests/test_epoch_clear_certificate.cpp)
+and [unaltered original directory/coordinate fixture](../../native/tests/test_epoch_wrap.cpp).
+Original Megaflora IDs are absent from accepted main; only the flora/serial
+material choices are adapted to existing IDs, with original timing, geometry,
+checkpoints and restore predicates retained. Original #974 donor certificate
+blob `a8fe0a167154057e436ce068215d0d0c3631dab2`; original wrap blob
+`efea6193e640ec13f85432a25fc9afac77386bda`. Additional PF bulk and inertia/pour
+arms extend the population to the accepted #920 paths. Exact trace comparison,
+verification-only all-cell checks and a rejected missing-harvest control are
+required. Qualification results must be bound to the actual candidate, not the
+older donor. Application/native-runtime publication and physical owner
+acceptance remain independent HOLD gates.
+
 ## PLAY native worker observation and reference measurements
 
 **Accepted PLAY-AUTO-002 / PR #285:** merge `1a7f9dd5` has tree
@@ -240,7 +276,7 @@ not an equivalence guarantee; a common production order remains undecided.
 
 Source: [World `begin_tick`, `tick_phased`, `finish_tick`, `tick`](../../native/src/world.cpp).
 
-1. Increment tick and compact update epoch; clear all cell epochs at wrap.
+1. Increment tick and compact update epoch; all stored cell epochs are zeroed at wrap. Admission 001A derives an owner-only per-chunk certificate to skip already-zero chunks, subject to the qualification boundary below.
    Reset change observations and apply phased interest transitions in the same
    metadata pass, then apply queued external explosions in enqueue
    order before gathering active work. Event-written cells carry this epoch

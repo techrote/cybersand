@@ -1,0 +1,110 @@
+name: 001A serial epoch source qualification
+on:
+  push:
+    branches: [admission/001a-native-foundation]
+permissions:
+  contents: read
+jobs:
+  linux-quick:
+    name: Linux exact quiet wrap and adverse witness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout: |
+            native
+            tools/ci
+      - name: Source-built literal, certificate and deliberately missing-harvest arms
+        run: CXX=g++-13 python3 tools/ci/qualify_epoch_001a.py --suite quick
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: epoch-001a-quick-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/epoch-001a-quick/evidence/
+          if-no-files-found: error
+          retention-days: 90
+  linux:
+    name: Linux exact remaining epoch families and original controls (${{ matrix.suite }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        suite: [remaining, wrap, water]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout: |
+            native
+            tools/ci
+      - name: Run exact-source native qualification
+        run: CXX=g++-13 python3 tools/ci/qualify_epoch_001a.py --suite ${{ matrix.suite }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: epoch-001a-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/epoch-001a-${{ matrix.suite }}/evidence/
+          if-no-files-found: error
+          retention-days: 90
+  sanitizer:
+    name: Linux ASan+UBSan original/adapted certificate population
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout: |
+            native
+            tools/ci
+      - name: Run sanitizer differential with literal all-cell oracle
+        run: CXX=g++-13 python3 tools/ci/qualify_epoch_001a.py --suite certificate --sanitize
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: epoch-001a-asan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/epoch-001a-certificate-asan/evidence/
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    name: Windows MSVC original/adapted certificate population
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout: |
+            native
+            tools/ci
+      - name: Run native exact-source differential under MSVC
+        shell: cmd
+        run: |
+          @echo on
+          for /f "tokens=*" %%I in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%%I"
+          if not defined VS_ROOT exit /b 1
+          call "%VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          where cl
+          if errorlevel 1 exit /b 1
+          python tools\ci\qualify_epoch_001a.py --suite certificate
+          if errorlevel 1 exit /b 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: epoch-001a-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/epoch-001a-certificate/evidence/
+          if-no-files-found: error
+          retention-days: 90
