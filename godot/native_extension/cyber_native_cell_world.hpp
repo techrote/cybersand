@@ -3,6 +3,9 @@
 #include "cybersand/render_snapshot.hpp"
 #include "cyber_object_shard_lab.hpp"
 #include "cybersand/world.hpp"
+#include "cybersand/mechanical_terrain.hpp"
+#include "../../native/experiments/terramechanics/lab.hpp"
+#include "cybersand/hydromechanics.hpp"
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
 #include <godot_cpp/variant/packed_float64_array.hpp>
@@ -235,6 +238,26 @@ public:
     [[nodiscard]] Dictionary get_liquid_construction_attempt() const;
     // Isolated fresh-world experiment API. Called only by the exclusive owner.
     bool diagnostic_reset(const Dictionary& options);
+    [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
+    [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
+    [[nodiscard]] bool mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear);
+    [[nodiscard]] bool mechanical_terramechanics_configure_experiment(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation);
+    [[nodiscard]] bool mechanical_terramechanics_configure_pressure_profiles(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms);
+    [[nodiscard]] bool mechanical_terramechanics_configure_bearing_profile(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms, bool bearing_redistribution);
+    [[nodiscard]] Dictionary mechanical_terramechanics_step(const PackedFloat64Array& rows,
+                                                          std::int64_t expected_tick, bool unloaded);
+    [[nodiscard]] Dictionary mechanical_terramechanics_fleet_step(const PackedFloat64Array& rows,
+        std::int64_t expected_tick, bool tools_idle);
+    [[nodiscard]] PackedByteArray mechanical_terramechanics_save() const;
+    [[nodiscard]] bool mechanical_terramechanics_restore(const PackedByteArray& bytes);
+    [[nodiscard]] Dictionary mechanical_terrain_snapshot(Vector2i origin, Vector2i size) const;
+    [[nodiscard]] Dictionary mechanical_terrain_probe(Vector2 from, Vector2 to) const;
+    [[nodiscard]] Dictionary mechanical_cargo_state() const;
+    [[nodiscard]] bool mechanical_restore_cargo(const Dictionary& state);
+    [[nodiscard]] bool mechanical_refresh_coupling();
+    [[nodiscard]] bool mechanical_prepare_occupancy(const PackedFloat64Array& states,
+        const PackedFloat64Array& geometry, const Array& owners, std::int64_t session,
+        std::int64_t epoch);
     bool diagnostic_fill_rect(Vector2i origin, Vector2i size, std::int64_t material,
                               std::int64_t state_b = 0);
     // Serialized diagnostic-only relocation through World::relocate_stored_cell.
@@ -350,6 +373,13 @@ private:
     [[nodiscard]] double water_push_scale(cybersand::Material material, std::int32_t x, std::int32_t y) const;
 
     std::unique_ptr<cybersand::World> world_;
+    std::unique_ptr<cybersand::MechanicalTerrain> mechanical_terrain_;
+    std::unique_ptr<cybersand::terramechanics::TerrainLab> terramechanics_;
+    std::uint64_t terramechanics_world_id_ = 0;
+    std::int64_t terramechanics_last_tick_ = -1;
+    [[nodiscard]] bool terramechanics_ready() const noexcept;
+    std::int64_t mechanical_last_request_ = 0;
+    bool mechanical_cargo_import_allowed_ = false;
     // Destroy before any World replacement. Never owns or ticks another World.
     Ref<CyberObjectShardLab> shard_lab_;
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
@@ -443,6 +473,8 @@ private:
         double budget = 20, gravity = 0;
         bool external_drive = false;
         Vector2 local_com{};
+        cybersand::hydro::Config hydro{};
+        Vector2 hydro_probe{}, hydro_com_offset{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -521,12 +553,13 @@ private:
     [[nodiscard]] Vector2 spray_droplet_impulse(std::uint16_t body_id) const;
     static bool parse_workbench_sample(WorkbenchSample& out, const Workbench& retained,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& owners,
-        std::int64_t session, std::int64_t epoch);
+        std::int64_t session, std::int64_t epoch, bool mechanical_mass_updates = false);
     void prepare_body_coupling(bool resolve_overlaps);
     void accumulate_workbench_contacts();
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
         Vector2& outward, double& penetration) const;
     Dictionary workbench_body_result(std::size_t id) const;
+    Dictionary workbench_hydromechanics(std::size_t id) const;
     struct PendingLiquidWorld {
         std::unique_ptr<Workbench> workbench;
         Vector2i extent{kWorldWidth,kWorldHeight};

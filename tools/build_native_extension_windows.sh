@@ -111,6 +111,7 @@ command=(
     "$project_root/godot/native_extension/material_baseline_file.cpp"
     "$project_root/godot/native_extension/persistent_area_storage.cpp"
     "$project_root/godot/native_extension/register_types.cpp"
+    "$project_root/native/experiments/terramechanics/lab.cpp"
     "$project_root/native/src/world.cpp"
     "$project_root/native/src/world_generation.cpp"
     "$project_root/native/src/generation_fields.cpp"

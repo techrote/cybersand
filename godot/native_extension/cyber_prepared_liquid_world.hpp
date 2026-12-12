@@ -1313,6 +1313,7 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     // still alive. Refused preparation/commit above leaves it untouched.
     adapter->retire_shard_for_world_replacement();
     resident_take_active(*adapter.ptr(),std::move(resident_departure));
+    adapter->terramechanics_.reset(); // Retire the borrowed terrain World before replacement.
     adapter->world_.swap(pending->world);
     adapter->worker_threads_ = adapter->world_->config().worker_threads;
     adapter->workbench_.swap(pending->workbench);
