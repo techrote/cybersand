@@ -3837,10 +3837,12 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
         !config.settled_discovery_enabled;
     out["legacy_owner_save_supported"] = !world_->wave_flow_enabled();
     out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && !world_->has_failed() &&
+        !mechanical_.bound && !shard_lab_.is_valid() && !object_shard_m5_ &&
+        world_->tick_index()==world_->completed_tick_index() &&
         ((world_->wave_flow_enabled() && world_->physical_state_format_version()==6U) ||
          (workbench_->pressure_voyages && world_->pressure_flow_enabled() && !world_->wave_flow_enabled() &&
           config.pressure_gas_compartment_capacity==1024 &&
-          (world_->physical_state_format_version()==4U || world_->physical_state_format_version()==8U)));
+          world_->physical_state_format_version()==4U));
     out["extent"] = extent_;
     return out;
 } catch (const std::exception& error) {
