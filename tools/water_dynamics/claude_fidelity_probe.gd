@@ -105,13 +105,21 @@ func sample() -> Dictionary:
 
 func run() -> void:
 	root.size = Vector2i(1280,720)
+	# --workbench launches the real feature through its deferred startup.
+	# Do not manually launch it a second time.
 	change_scene_to_file("res://feature_launcher.tscn")
-	await scene_changed
-	current_scene.launch("shared_workbench")
-	await scene_changed
+	var deadline := Time.get_ticks_msec()+120000
+	while Time.get_ticks_msec() < deadline:
+		if current_scene != null and current_scene.scene_file_path == "res://main.tscn": break
+		await process_frame
+	if not require(current_scene != null and current_scene.scene_file_path == "res://main.tscn","ordinary --workbench auto-launch"):
+		await finish()
+		return
 	host = current_scene
 	bench = host.shared_workbench
-	if not await until(ready_world,"initial Workbench"): await finish(); return
+	if not await until(ready_world,"initial Workbench"):
+		await finish()
+		return
 	host.paused = true
 	var mode := OS.get_environment("CLAUDE_PARITY_MODE")
 	if mode == "pf-default":
@@ -119,44 +127,72 @@ func run() -> void:
 			print("CLAUDE_FIDELITY_PF_DEFAULT "+JSON.stringify(config()))
 		await finish()
 		return
-	if not await until(is_fast,"exact Fast Lip initial Workbench launch"): await finish(); return
+	if not await until(is_fast,"exact Fast Lip initial Workbench launch"):
+		await finish()
+		return
 	var initial := config()
 	print("CLAUDE_FIDELITY_LAUNCH "+JSON.stringify(initial))
 	# Set six workers through the same UI control for both frozen sources.
 	bench.water_spray._worker_threads.value = 6
 	var setup := canvas(OS.get_environment("CLAUDE_PARITY_FIXTURE"))
-	if setup.is_empty(): await finish(); return
+	if setup.is_empty():
+		await finish()
+		return
 	var before := generation()
-	if not require(bench.apply(setup),"load original exact owner canvas"): await finish(); return
-	if not await until(func() -> bool: return is_fast() and generation() > before and int(wave().get("workers_requested",0)) == 6,"owner canvas and six native workers"): await finish(); return
+	if not require(bench.apply(setup),"load original exact owner canvas"):
+		await finish()
+		return
+	if not await until(func() -> bool: return is_fast() and generation() > before and int(wave().get("workers_requested",0)) == 6,"owner canvas and six native workers"):
+		await finish()
+		return
 	host.paused = true
 	if mode == "pf-return":
 		# Nonempty, still representable state; the original direct button
 		# must stage before enabling Wave in both reference and correction.
-		if not require(bench.water_spray._stage_solver("pressure_flow_v1","cached_dormant"),"stage PF carrier"): await finish(); return
+		if not require(bench.water_spray._stage_solver("pressure_flow_v1","cached_dormant"),"stage PF carrier"):
+			await finish()
+			return
 		host.workbench_water_options["pressure_bulk_transport"] = true
 		host.workbench_water_options["pressure_bulk_ballistic_pour"] = 8
 		host.workbench_water_options["pressure_bulk_inertia"] = true
 		before = generation()
-		if not require(bench.water_spray._apply_wave(),"apply PF"): await finish(); return
-		if not await until(func() -> bool: return is_pf() and generation() > before,"applied PF reference"): await finish(); return
+		if not require(bench.water_spray._apply_wave(),"apply PF"):
+			await finish()
+			return
+		if not await until(func() -> bool: return is_pf() and generation() > before,"applied PF reference"):
+			await finish()
+			return
 		bench.water_spray.stage_fast_lip_drain()
 		before = generation()
-		if not require(bench.water_spray._apply_wave(),"apply original Fast Lip direct button"): await finish(); return
-		if not await until(func() -> bool: return is_fast() and generation() > before,"returned to exact Fast Lip"): await finish(); return
+		if not require(bench.water_spray._apply_wave(),"apply original Fast Lip direct button"):
+			await finish()
+			return
+		if not await until(func() -> bool: return is_fast() and generation() > before,"returned to exact Fast Lip"):
+			await finish()
+			return
 	print("CLAUDE_FIDELITY_CANVAS_CONFIG "+JSON.stringify(config()))
 	var base := tick()
 	var first: Dictionary = await sample()
-	if not require(not first.is_empty() and int(first.quantity) == 29325255,"authentic owner Water quantity"): await finish(); return
+	if not require(not first.is_empty() and int(first.quantity) == 29325255,"authentic owner Water quantity"):
+		await finish()
+		return
 	var records := [first]
 	for offset: int in [60,120,300]:
 		while tick() < base+offset:
 			var previous := tick()
-			if not require(bench.step_once(),"one exact Workbench step"): await finish(); return
-			if not await until(func() -> bool: return ready_world() and tick() >= previous+1,"exact step acknowledgement",60): await finish(); return
-			if not require(tick() == previous+1,"no skipped native tick"): await finish(); return
+			if not require(bench.step_once(),"one exact Workbench step"):
+				await finish()
+				return
+			if not await until(func() -> bool: return ready_world() and tick() >= previous+1,"exact step acknowledgement",60):
+				await finish()
+				return
+			if not require(tick() == previous+1,"no skipped native tick"):
+				await finish()
+				return
 		var receipt: Dictionary = await sample()
-		if not require(not receipt.is_empty() and receipt.quantity == first.quantity,"exact owner canvas quantity conserved"): await finish(); return
+		if not require(not receipt.is_empty() and receipt.quantity == first.quantity,"exact owner canvas quantity conserved"):
+			await finish()
+			return
 		records.append(receipt)
 	for row: Dictionary in records:
 		row.tick = int(row.tick)-base
