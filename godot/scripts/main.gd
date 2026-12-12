@@ -2980,6 +2980,23 @@ func _write_launcher_ready_receipt() -> void:
 		or _actor_reset_receipt != 0 or not _physical_terrain_ready):
 		_launcher_ready_frames = 0
 		return
+	var boat_receipt: Dictionary = {}
+	if shared_workbench.applied.get("pixelboats") is Dictionary:
+		var boat_id: int = shared_workbench.pixelboats._first_boat()
+		var boat: Dictionary = shared_workbench.actor(shared_workbench.applied,boat_id)
+		boat_receipt = {"scene":str(shared_workbench.applied.pixelboats.scene),
+			"model":str(boat.get("model","")),"paused":paused,"pending":shared_workbench.pixelboats.pending(),
+			"applied":shared_workbench.applied.pixelboats.duplicate(true),
+			"native_solver":shared_workbench.pixelboats._accepted_solver(tower_context)}
+	if "--pixelboats" in OS.get_cmdline_user_args():
+		var expected_scene := "inlet"
+		var arguments := OS.get_cmdline_user_args()
+		var expedition := arguments.find("--pixelboats-expedition")
+		if expedition >= 0 and expedition+1 < arguments.size(): expected_scene = arguments[expedition+1]
+		if boat_receipt.is_empty() or boat_receipt.scene != expected_scene or boat_receipt.pending \
+			or str(boat_receipt.model).is_empty() or str(boat_receipt.native_solver).is_empty():
+			_launcher_ready_frames = 0
+			return
 	_launcher_ready_frames += 1
 	if _launcher_ready_frames < 2: return
 	var receipt := {"ok":true,"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
@@ -2993,6 +3010,7 @@ func _write_launcher_ready_receipt() -> void:
 		"scene_path":scene_file_path,
 		"launch_arguments":Array(OS.get_cmdline_user_args()),
 		"native_water":_launcher_native_water_observation(),
+		"pixelboats":boat_receipt,
 		"production_owned_requested":OS.get_cmdline_user_args().has("--rapier-production-owned"),
 		"first_requested_world_drawn":_initial_workbench_world_drawn,
 		"first_requested_world_draw_generation":_initial_workbench_draw_generation,

@@ -67,6 +67,10 @@ var _definition_status: Label
 var _definition_file: FileDialog
 var _pointer_viewport_position := Vector2.ZERO
 var _pointer_observed: bool = false
+var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY_RECEIPT")
+var _launcher_expected_world: String = ""
+var _launcher_submitted_world: String = ""
+var _launcher_completed_draws: int = 0
 
 func _ready() -> void:
 	_mechanogenesis = "--pixeltanks-mechanogenesis" in OS.get_cmdline_user_args() \
@@ -100,6 +104,10 @@ func _ready() -> void:
 		return
 	print("PIXELTANKS_WORKSHOP_READY")
 	print("PIXELTANKS_USER_DATA_DIR: "+OS.get_user_data_dir())
+	if not _launcher_ready_receipt.is_empty():
+		_launcher_expected_world = str(runtime.world.get_instance_id())
+		RenderingServer.frame_pre_draw.connect(_launcher_frame_submitted)
+		RenderingServer.frame_post_draw.connect(_launcher_frame_returned)
 	if "--pixeltanks-smoke" in OS.get_cmdline_user_args():
 		if "--pixeltanks-save-on-smoke" in OS.get_cmdline_user_args(): _smoke_persistence = "create"
 		elif "--pixeltanks-reopen-on-smoke" in OS.get_cmdline_user_args(): _smoke_persistence = "reopen"
@@ -108,6 +116,77 @@ func _ready() -> void:
 			return
 		_smoke_frames = 120
 		runtime.set_paused(false)
+
+# The installed launcher opts into this observation with the same environment
+# as Main. It cannot be satisfied by script loading, a headless frame, a hidden
+# canvas, or a different native World created after the requested initial one.
+func _launcher_world_ready() -> bool:
+	return not _launcher_ready_receipt.is_empty() and not _closed and is_inside_tree() \
+		and DisplayServer.get_name() != "headless" and runtime != null and runtime.active() \
+		and not runtime.failed and not runtime.world.has_failed() and runtime.last_error.is_empty() \
+		and str(runtime.world.get_instance_id()) == _launcher_expected_world \
+		and runtime.bridge.is_initialized() and runtime.bridge.pending_hard_surface_chunks() == 0 \
+		and is_instance_valid(_canvas) and _canvas.is_visible_in_tree() \
+		and _canvas.size.x > 0.0 and _canvas.size.y > 0.0 \
+		and _canvas.texture == runtime.viewport.get_texture()
+
+func _launcher_frame_submitted() -> void:
+	_launcher_submitted_world = ""
+	if _launcher_world_ready(): _launcher_submitted_world = _launcher_expected_world
+
+func _launcher_frame_returned() -> void:
+	if _launcher_submitted_world != _launcher_expected_world or not _launcher_world_ready():
+		_launcher_completed_draws = 0
+		return
+	_launcher_completed_draws += 1
+	if _launcher_completed_draws < 2: return
+	var canvas_image: Image = runtime.viewport.get_texture().get_image()
+	var window_image: Image = get_viewport().get_texture().get_image()
+	if canvas_image.is_empty() or window_image.is_empty(): return
+	var extent: Vector2i = runtime.config.extent
+	# Probe only the boundary cells. The native adapter validates the actual
+	# installed extent; a requested UI size alone cannot satisfy this receipt.
+	var boundary: bool = bool(runtime.world.mechanical_terrain_snapshot(extent-Vector2i.ONE,Vector2i.ONE).get("ok",false)) \
+		and not bool(runtime.world.mechanical_terrain_snapshot(Vector2i(extent.x,0),Vector2i.ONE).get("ok",false)) \
+		and not bool(runtime.world.mechanical_terrain_snapshot(Vector2i(0,extent.y),Vector2i.ONE).get("ok",false))
+	if not boundary: return
+	var water: Dictionary = Runtime.WaterSettings.applied(runtime.world)
+	var native_name := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
+	var receipt := {"schema":"cybersand-pixeltanks-launch-ready-v1","ok":true,
+		"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"process_id":OS.get_process_id(),"executable_path":OS.get_executable_path(),
+		"project_path":ProjectSettings.globalize_path("res://"),"scene_path":scene_file_path,
+		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
+		"video_adapter":RenderingServer.get_video_adapter_name(),"launch_arguments":Array(OS.get_cmdline_user_args()),
+		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+native_name),
+		"native_world_id":_launcher_expected_world,"first_requested_world_drawn":true,
+		"completed_draws":_launcher_completed_draws,"native_extent_verified":boundary,
+		"canvas_framebuffer":[canvas_image.get_width(),canvas_image.get_height()],
+		"window_framebuffer":[window_image.get_width(),window_image.get_height()],
+		"mechanogenesis":_mechanogenesis,"environment":str(runtime.environment.id),
+		"environment_title":str(runtime.environment.title),"vehicle":str(runtime.config.definition.id),
+		"extent":[extent.x,extent.y],"paused":runtime.paused,"native_tick":int(runtime.world.get_tick_index()),
+		"native_water":water,"native_water_options":water.get("wave",{}).get("construction_options",{}),
+		"native_water_solver":water.get("policy",{}),"native_workers_effective":int(runtime.world.get_worker_threads()),
+		"rapier_initialized":runtime.bridge.is_initialized(),"pending_hard_chunks":0}
+	var output := FileAccess.open(_launcher_ready_receipt,FileAccess.WRITE)
+	_launcher_disconnect()
+	_launcher_ready_receipt = ""
+	if output == null:
+		push_error("PixelTanks launcher could not write its readiness receipt")
+		get_tree().call_deferred("quit",1)
+		return
+	output.store_string(JSON.stringify(receipt)+"\n")
+	output.close()
+	print("PIXELTANKS_LAUNCH_READY ",JSON.stringify(receipt))
+	if OS.get_environment("CYBERSAND_LAUNCH_QUIT_AFTER_READY") == "1": get_tree().call_deferred("quit",0)
+
+func _launcher_disconnect() -> void:
+	if RenderingServer.frame_pre_draw.is_connected(_launcher_frame_submitted):
+		RenderingServer.frame_pre_draw.disconnect(_launcher_frame_submitted)
+	if RenderingServer.frame_post_draw.is_connected(_launcher_frame_returned):
+		RenderingServer.frame_post_draw.disconnect(_launcher_frame_returned)
 
 func _button(parent: Node, caption: String, action: Callable) -> Button:
 	var b := Button.new()
@@ -827,6 +906,7 @@ func _experiment_action() -> Dictionary:
 func prepare_feature_navigation_exit() -> bool:
 	if _closed: return true
 	_closed = true
+	_launcher_disconnect()
 	set_process(false)
 	set_physics_process(false)
 	if is_instance_valid(_canvas): _canvas.texture=null
