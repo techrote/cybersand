@@ -54,7 +54,9 @@ def validate_strict_execution(record: dict, raw: bytes, stdout: bytes, *, source
     marker = "CUMULATIVE_WATER_FIDELITY "
     terminals = [payload(line[len(marker):]) for line in stdout.decode("utf-8").splitlines()
                  if line.startswith(marker)]
-    c.require(terminals == [{key: report[key] for key in ("pass", "modes", "errors")}],
+    expected = [{key: report[key] for key in ("pass", "modes", "errors")}]
+    c.require(json.dumps(terminals, sort_keys=True, allow_nan=False) ==
+              json.dumps(expected, sort_keys=True, allow_nan=False),
               "Strict Water output lacks its unique original failed terminal")
     for name, field in ((COMPARATOR, "comparator_sha256"), (PROBE, "probe_sha256")):
         committed = subprocess.check_output(

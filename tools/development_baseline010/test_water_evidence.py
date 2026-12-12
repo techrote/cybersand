@@ -72,6 +72,17 @@ class StrictWaterEvidenceControls(unittest.TestCase):
                                                    '"actual_exit_code": 0, "actual_exit_code": 1').encode()
             with self.assertRaisesRegex(ValueError, "Duplicate"):
                 validate(evidence.payload(duplicate))
+            for field in ("pass", "trajectory"):
+                terminal = {key: copy.deepcopy(strict[key]) for key in ("pass", "modes", "errors")}
+                if field == "pass":
+                    terminal["pass"] = 0
+                else:
+                    terminal["modes"]["launch"]["equality"]["trajectory"] = 1
+                changed_stdout = ("CUMULATIVE_WATER_FIDELITY " + json.dumps(terminal) + "\n").encode()
+                changed = dict(report, stdout_sha256=hashlib.sha256(changed_stdout).hexdigest())
+                with self.subTest(coherent_numeric_boolean=field), self.assertRaisesRegex(ValueError, "terminal"):
+                    evidence.validate_strict_execution(changed, raw, changed_stdout, source_root=root,
+                                                       candidate_commit=source, candidate_tree=tree)
             for raw_report in ({"schema": "cumulative-010a-water-fidelity-v1", "pass": True, "errors": []},
                                {"schema": "cumulative-010a-water-fidelity-v1", "pass": False,
                                 "errors": ["source drift"]}):
