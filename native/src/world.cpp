@@ -743,6 +743,7 @@ struct World::TransientObstacleState {
     std::array<std::atomic<std::uint64_t>, kMaximumTransientBodies + 1U> contacts{};
     std::array<std::atomic<std::int64_t>, kMaximumTransientBodies + 1U> impulse_x{};
     std::array<std::atomic<std::int64_t>, kMaximumTransientBodies + 1U> impulse_y{};
+    std::array<std::atomic<std::int64_t>, kMaximumTransientBodies + 1U> water_impulse_x{}, water_impulse_y{};
 
     bool granular_wrenches = false;
     std::array<std::atomic<std::int64_t>, kMaximumTransientBodies + 1U> granular_x{}, granular_y{}, granular_moment2{};
@@ -756,6 +757,8 @@ struct World::TransientObstacleState {
             contacts[index].store(0, std::memory_order_relaxed);
             impulse_x[index].store(0, std::memory_order_relaxed);
             impulse_y[index].store(0, std::memory_order_relaxed);
+            water_impulse_x[index].store(0, std::memory_order_relaxed);
+            water_impulse_y[index].store(0, std::memory_order_relaxed);
             if (!granular_wrenches) continue;
             granular_x[index].store(0, std::memory_order_relaxed);
             granular_y[index].store(0, std::memory_order_relaxed);
@@ -2604,6 +2607,98 @@ bool World::set_cell_state(std::int64_t x, std::int64_t y, Material material,
     return write_cell(x, y, material, state_a_value, state_b_value, nullptr, true);
 }
 
+std::uint32_t World::withdraw_water_quantity(std::int64_t x, std::int64_t y,
+                                             std::uint32_t budget) {
+    return exchange_water_quantity(x,y,budget,false,0);
+}
+
+std::uint32_t World::deposit_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, std::int16_t pressure_flow) {
+    return exchange_water_quantity(x,y,budget,true,pressure_flow);
+}
+
+std::uint32_t World::exchange_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, bool deposit, std::int16_t incoming_flow) {
+    require_healthy();
+    if (tick_in_progress_) throw std::logic_error("Water reservoir exchange during native tick");
+    // Preserve the cumulative carrier's existing saved-flow domain. Refuse an
+    // incompatible inlet before moving any quantity or recording an exchange.
+    if (deposit && pressure_) {
+        const auto limit = PressureFlowParameters::kFlowScale *
+            (config_.pressure_bulk_transport ? PressureFlowParameters::kBulkFlowCells : 1);
+        if (incoming_flow < -limit || incoming_flow > limit) return 0;
+    }
+    if (!budget || transient_obstacle_at(x,y)) return 0;
+    if (simulation_region_ && (x < simulation_region_->x || y < simulation_region_->y ||
+        x > simulation_region_->x + (simulation_region_->width-1) ||
+        y > simulation_region_->y + (simulation_region_->height-1))) return 0;
+    const auto target = address(x,y);
+    auto* chunk = find_chunk(target.chunk);
+    // All finite vessel worlds reserve their domain before admission. External
+    // machinery never grows native storage or treats an unreserved hole as tank.
+    if (!chunk) return 0;
+    auto& cell = chunk->cells[target.index];
+    const auto before = cell.material_value();
+    if (before != Material::Water && (!deposit || before != Material::Empty)) return 0;
+    const auto quantum = config_.water_experiment_policy.maximum();
+    const auto visible = before == Material::Water ? cell.state_a_value() : std::uint16_t{0};
+    const auto overfill = pressure_ && chunk->pressure && before == Material::Water
+        ? chunk->pressure->cells[target.index].overfill : std::uint16_t{0};
+    const std::uint32_t old_quantity = static_cast<std::uint32_t>(visible) + overfill;
+    const std::uint32_t limit = wave_ ? config_.wave_flow.maximum_mass : quantum;
+    std::uint32_t amount = deposit ? std::min(budget,old_quantity >= limit ? 0U : limit-old_quantity)
+                                  : std::min(budget,old_quantity);
+    if (whole_cell_water_enabled())
+        amount = deposit ? (old_quantity == 0 && amount >= quantum ? quantum : 0U)
+                         : (amount == old_quantity ? amount : 0U);
+    if (!amount) return 0;
+    const std::uint32_t next_quantity = deposit ? old_quantity+amount : old_quantity-amount;
+    const auto after = next_quantity ? Material::Water : Material::Empty;
+    const auto coherence = next_quantity && before == Material::Water ? cell.state_b_value() : std::uint8_t{0};
+    if (!pressure_) {
+        // Retain the admitted Wave/Current/IN external-write law exactly.
+        return set_cell_state(x,y,after,static_cast<std::uint16_t>(next_quantity),coherence) ? amount : 0U;
+    }
+    const auto next_visible = static_cast<std::uint16_t>(std::min<std::uint32_t>(next_quantity,quantum));
+    const auto next_overfill = static_cast<std::uint16_t>(next_quantity-next_visible);
+    auto& carrier = chunk->pressure->cells[target.index];
+    const auto old_flow = before == Material::Water ? carrier.flow : std::int16_t{0};
+    const std::int64_t momentum = static_cast<std::int64_t>(old_quantity)*old_flow +
+        (deposit ? static_cast<std::int64_t>(amount)*incoming_flow : 0);
+    const auto next_flow = next_quantity ? (deposit
+        ? static_cast<std::int16_t>(momentum/next_quantity) : old_flow) : std::int16_t{0};
+    // Book the complete visible+overfill transition once before mutation. The
+    // existing external ledger is the World side of the vessel custody ledger.
+    record_quantity_transition(before,visible,overfill,after,next_visible,next_overfill,
+        nullptr,{QuantityKind::ExternalEdit,kQuantityNoRule});
+    pressure_->flow.overfill_external += static_cast<std::uint64_t>(overfill-next_overfill);
+    if (deposit) pressure_->flow.flow_remainder += momentum-
+        static_cast<std::int64_t>(next_quantity)*next_flow;
+    carrier.overfill = next_overfill;
+    carrier.flow = next_flow;
+    carrier.gas = 0;
+    if (!chunk->pressure->fall.empty()) {
+        auto& fall=chunk->pressure->fall[target.index];
+        // Pump inflow has zero vertical carrier velocity. Quantity-weighted
+        // mixing rounds down, a bounded sub-quantum damping loss.
+        fall=next_quantity ? (deposit ? static_cast<std::uint8_t>(
+            static_cast<std::uint64_t>(fall)*old_quantity/next_quantity) : fall) : 0;
+    }
+    if (chunk->granular_arrivals) (*chunk->granular_arrivals)[target.index] = 0;
+    cell = Chunk::Cell::for_material(after);
+    cell.set_state_a(next_visible);
+    cell.set_state_b(coherence);
+    cell.set_epoch(update_epoch_);
+    if (before == Material::Empty && after == Material::Water) ++chunk->non_empty_cell_count;
+    if (before == Material::Water && after == Material::Empty) --chunk->non_empty_cell_count;
+    chunk->changed_this_tick = true;
+    invalidate_pressure_input(target.chunk,target.local_x,target.local_y,target.local_x,target.local_y,before!=after);
+    mark_cell_dirty(*chunk,target.local_x,target.local_y);
+    wake_cell_neighborhood(x,y);
+    dirty_discovery_cell(x,y,soliding::ProducerReason::DirectMutation);
+    return amount;
+}
+
 void World::set_simulation_region(std::optional<RectI64> region) {
     if (region.has_value() && (region->width <= 0 || region->height <= 0)) {
         throw std::invalid_argument("simulation region dimensions must be positive");
@@ -2690,6 +2785,63 @@ std::uint8_t World::render_visual_state(Material material, std::uint16_t a, std:
 
 std::size_t World::transient_occupancy_capacity() const noexcept {
     return transient_obstacles_->occupied_indices.capacity();
+}
+
+World::TransientObstacleCheckpoint World::capture_transient_obstacles_checkpoint() const {
+    require_healthy();
+    if (tick_in_progress_ || tick_index_!=completed_tick_index_)
+        throw std::invalid_argument("Mask checkpoint requires a completed native tick");
+    const auto& masks=*transient_obstacles_;
+    TransientObstacleCheckpoint result{masks.region,masks.granular_wrenches,{}};
+    result.occupied.reserve(masks.occupied_indices.size());
+    for (const auto index : masks.occupied_indices) {
+        if (index>=masks.body_ids.size() || masks.body_ids[index]==0)
+            throw std::logic_error("Mask checkpoint has inconsistent occupied custody");
+        result.occupied.emplace_back(index,masks.body_ids[index]);
+    }
+    std::sort(result.occupied.begin(),result.occupied.end());
+    if (std::adjacent_find(result.occupied.begin(),result.occupied.end())!=result.occupied.end())
+        throw std::logic_error("Mask checkpoint has duplicated occupied custody");
+    return result;
+}
+
+void World::restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint& saved) {
+    require_healthy();
+    auto& masks=*transient_obstacles_;
+    if (tick_in_progress_ || tick_index_!=completed_tick_index_ || !pressure_flow_enabled() || wave_ ||
+        config_.pressure_gas_compartment_capacity!=1024 || !masks.body_ids.empty() ||
+        !masks.occupied_indices.empty() || masks.region.width!=0 || masks.region.height!=0)
+        throw std::invalid_argument("Mask restore requires a private restored C1024 PressureFlow World");
+    const auto& r=saved.region;
+    if (r.width<=0 || r.height<=0 || r.width>8192 || r.height>8192 || r.height>8388608/r.width ||
+        r.x>std::numeric_limits<std::int64_t>::max()-(r.width-1) ||
+        r.y>std::numeric_limits<std::int64_t>::max()-(r.height-1))
+        throw std::invalid_argument("Mask checkpoint extent exceeds bounded custody");
+    const auto area=static_cast<std::size_t>(r.width*r.height);
+    if (saved.occupied.size()>area) throw std::invalid_argument("Mask checkpoint occupancy exceeds area");
+    std::uint64_t previous=0;
+    for (std::size_t i=0;i<saved.occupied.size();++i) {
+        const auto [index,id]=saved.occupied[i];
+        if (index>=area || id==0 || id>kMaximumTransientBodies || (i!=0 && index<=previous))
+            throw std::invalid_argument("Mask checkpoint identity or canonical ordering is invalid");
+        previous=index;
+    }
+    // Allocate and validate before touching even the private destination.
+    std::vector<std::uint16_t> body_ids(area,0);
+    std::vector<std::size_t> occupied;
+    occupied.reserve(area);
+    for (const auto [index,id] : saved.occupied) {
+        body_ids[static_cast<std::size_t>(index)]=id;
+        occupied.push_back(static_cast<std::size_t>(index));
+    }
+    masks.region=r;
+    masks.body_ids=std::move(body_ids);
+    masks.occupied_indices=std::move(occupied);
+    masks.granular_wrenches=saved.granular_wrenches;
+    for (const auto [index,id] : saved.occupied) {
+        (void)index;
+        masks.body_high_water=std::max(masks.body_high_water,id);
+    }
 }
 
 void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy) {
@@ -3134,6 +3286,14 @@ std::int64_t World::transient_contact_impulse_y(std::uint16_t body_id) const noe
     return transient_obstacles_->impulse_y[body_id].load(std::memory_order_relaxed);
 }
 
+std::int64_t World::transient_water_contact_impulse_x(std::uint16_t body_id) const noexcept {
+    return body_id <= kMaximumTransientBodies ? transient_obstacles_->water_impulse_x[body_id].load(std::memory_order_relaxed) : 0;
+}
+
+std::int64_t World::transient_water_contact_impulse_y(std::uint16_t body_id) const noexcept {
+    return body_id <= kMaximumTransientBodies ? transient_obstacles_->water_impulse_y[body_id].load(std::memory_order_relaxed) : 0;
+}
+
 void World::clear_transient_contact_observations() noexcept {
     if (has_failed()) return;
     transient_obstacles_->reset_contacts();
@@ -3221,6 +3381,10 @@ void World::record_transient_contact(std::uint16_t body_id, Material material,
                                                         std::memory_order_relaxed);
     transient_obstacles_->impulse_y[body_id].fetch_add(direction_y * density,
                                                         std::memory_order_relaxed);
+    if (material == Material::Water) {
+        transient_obstacles_->water_impulse_x[body_id].fetch_add(direction_x * density, std::memory_order_relaxed);
+        transient_obstacles_->water_impulse_y[body_id].fetch_add(direction_y * density, std::memory_order_relaxed);
+    }
     if (transient_obstacles_->granular_wrenches && MaterialRules::supports_granular_load(material)) {
         const auto events=transient_obstacles_->granular_events[body_id].fetch_add(1U,std::memory_order_relaxed);
         // 1e8 * (2 * 2^20 + 1) * 3200 stays below int64. An unsupported

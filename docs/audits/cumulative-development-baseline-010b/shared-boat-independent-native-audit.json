@@ -1,0 +1,194 @@
+{
+  "schema": "010b-c-cp13-focused-native-audit-v1",
+  "donor_commit": "519482693611b1d5602218f5b77219cc10b12a69",
+  "predecessor_commit": "ebfcd94b10e35f7300e9dd22b0157e835385a5e5",
+  "candidate_commit_at_manifest": "ebfcd94b10e35f7300e9dd22b0157e835385a5e5",
+  "candidate_source_state": "A native extraction was uncommitted at the recorded compilations. Object SHA-256 and complete build/run command identify each diagnostic specimen; use A final commit and its own build record for reproducible source qualification.",
+  "toolchain": {
+    "compiler": "g++-14 (Debian 14.2.0-19) 14.2.0",
+    "toolchain_drift": true,
+    "release_qualified": false
+  },
+  "supplemental_tests": [
+    {
+      "path": "native/tests/test_wave_cumulative_material_checkpoint.cpp",
+      "source_sha256": "734ca3627814a34815c2e25156bcfe2e6fdee735c6619b95f2afd5ffc83e0588",
+      "original_cp13_specimen": false,
+      "scope": [
+        "198 material slots and 8-byte Cell",
+        "All 31 flora IDs 167..197 with high-byte stateA retained in ordinary CYPS2 and Wave CYPS6",
+        "Exact physical hash, serialized bytes, and material payload after restore",
+        "Eight resumed ticks of exact hash and quantity parity in each arm",
+        "Actual body17 transient granular arrival after Wave reopen and explicit observation reset"
+      ]
+    },
+    {
+      "path": "native/tests/test_marine_inlet_boundary.cpp",
+      "source_sha256": "bc17ecebc49bcfb6b593e90cd311b471f7e800f4b99ba52cf958041f11552f58",
+      "original_cp13_specimen": false,
+      "scope": [
+        "Pre-mutation refusal of four out-of-domain pressure inlet velocities in ordinary and existing B2 arms",
+        "Exact physical hash and Water quantity retained after all eight refusals",
+        "Admitted positive/negative limit inlet and exact withdrawal",
+        "Exact native physical-state reopen after admitted exchanges"
+      ],
+      "admitted_velocity_ranges": {
+        "ordinary_pressure_flow": [
+          -1024,
+          1024
+        ],
+        "existing_b2": [
+          -6144,
+          6144
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "test": "test_wave_cumulative_material_checkpoint",
+      "build_command": [
+        "/usr/bin/g++-14",
+        "-std=c++20",
+        "-O1",
+        "-g0",
+        "-pthread",
+        "-I",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/include",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_wave_cumulative_material_checkpoint.cpp",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/pre-inlet-guard-objects/world.o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/pre-inlet-guard-objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/pre-inlet-guard-objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/pre-inlet-guard-objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_wave_cumulative_material_checkpoint-pre-inlet"
+      ],
+      "build_exit": 0,
+      "exit": 0,
+      "seconds": 0.11578488349914551,
+      "raw_sha256": "34c305a77f713bde3331abe0f7227ec8e0cc86445dda1f63be9023a2269d2909",
+      "source_sha256": "734ca3627814a34815c2e25156bcfe2e6fdee735c6619b95f2afd5ffc83e0588",
+      "native_objects": {
+        "world.o": "2f12a937a3361e1c801cf3ac2a7c978dab47dbef60622999e31d079ebb6b944f",
+        "world-before-flow-guard.o": "2f12a937a3361e1c801cf3ac2a7c978dab47dbef60622999e31d079ebb6b944f",
+        "material_rules.o": "09279bc00d3e8aaf050f7d8d883c1469ba339b0af1a753eda950df2c88ffcfd7",
+        "settled_world_discovery.o": "94c113ac154db404ac4bbac89ff161a2e39916afabcaa5cc7504b3a6e2e44a32",
+        "scheduler_geometry.o": "0c1b3c5916c55b15f3b2a5e24e539cf9af4eea7a44c143dc5484b6fef45f3559"
+      },
+      "toolchain_drift": true,
+      "release_qualified": false,
+      "receipt_path": "test_wave_cumulative_material_checkpoint-pre-inlet.json",
+      "raw_path": "test_wave_cumulative_material_checkpoint-pre-inlet.log",
+      "run_command": [
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_wave_cumulative_material_checkpoint-pre-inlet"
+      ],
+      "outcome": "pass",
+      "checks": 234
+    },
+    {
+      "test": "test_marine_inlet_boundary",
+      "build_command": [
+        "/usr/bin/g++-14",
+        "-std=c++20",
+        "-O1",
+        "-g0",
+        "-pthread",
+        "-I",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/include",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_marine_inlet_boundary.cpp",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/pre-inlet-guard-objects/world.o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/pre-inlet-guard-objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/pre-inlet-guard-objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/pre-inlet-guard-objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_marine_inlet_boundary-pre-inlet"
+      ],
+      "build_exit": 0,
+      "exit": 1,
+      "seconds": 0.026139020919799805,
+      "raw_sha256": "46095fcc927f5b0ec988da2a6b1cb7a3f64890e2a9dc2c902237d840942dc957",
+      "source_sha256": "bc17ecebc49bcfb6b593e90cd311b471f7e800f4b99ba52cf958041f11552f58",
+      "native_objects": {
+        "world.o": "2f12a937a3361e1c801cf3ac2a7c978dab47dbef60622999e31d079ebb6b944f",
+        "world-before-flow-guard.o": "2f12a937a3361e1c801cf3ac2a7c978dab47dbef60622999e31d079ebb6b944f",
+        "material_rules.o": "09279bc00d3e8aaf050f7d8d883c1469ba339b0af1a753eda950df2c88ffcfd7",
+        "settled_world_discovery.o": "94c113ac154db404ac4bbac89ff161a2e39916afabcaa5cc7504b3a6e2e44a32",
+        "scheduler_geometry.o": "0c1b3c5916c55b15f3b2a5e24e539cf9af4eea7a44c143dc5484b6fef45f3559"
+      },
+      "toolchain_drift": true,
+      "release_qualified": false,
+      "receipt_path": "test_marine_inlet_boundary-pre-inlet.json",
+      "raw_path": "test_marine_inlet_boundary-pre-inlet.log",
+      "run_command": [
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_marine_inlet_boundary-pre-inlet"
+      ],
+      "outcome": "retained_negative",
+      "checks": 2
+    },
+    {
+      "test": "test_marine_inlet_boundary",
+      "build_command": [
+        "/usr/bin/g++-14",
+        "-std=c++20",
+        "-O1",
+        "-g0",
+        "-pthread",
+        "-I",
+        "/workspace/scratch/081358d8b52c/mechanical-a-boat/native/include",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_marine_inlet_boundary.cpp",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/world.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/material_rules.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/scheduler_geometry.o",
+        "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-native/objects/settled_world_discovery.o",
+        "-o",
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_marine_inlet_boundary-guarded"
+      ],
+      "exit": 0,
+      "seconds": 0.10692286491394043,
+      "native_objects": {
+        "world.o": "e84cb350a0f7039ab0fbb5a6da4d81a9758d268e701dd2e8be6478cbbdf7d309",
+        "material_rules.o": "09279bc00d3e8aaf050f7d8d883c1469ba339b0af1a753eda950df2c88ffcfd7",
+        "scheduler_geometry.o": "0c1b3c5916c55b15f3b2a5e24e539cf9af4eea7a44c143dc5484b6fef45f3559",
+        "settled_world_discovery.o": "94c113ac154db404ac4bbac89ff161a2e39916afabcaa5cc7504b3a6e2e44a32"
+      },
+      "raw_sha256": "43b2030a09570d1df8d7650d53f14a9cef63be657f093090456a4135d7a4f6e9",
+      "source_sha256": "bc17ecebc49bcfb6b593e90cd311b471f7e800f4b99ba52cf958041f11552f58",
+      "toolchain_drift": true,
+      "release_qualified": false,
+      "receipt_path": "test_marine_inlet_boundary-guarded.json",
+      "raw_path": "test_marine_inlet_boundary-guarded.log",
+      "run_command": [
+        "/workspace/scratch/081358d8b52c/evidence-c/boat-audit/test_marine_inlet_boundary-guarded"
+      ],
+      "outcome": "pass",
+      "checks": 30
+    }
+  ],
+  "selective_serialization_patch": {
+    "path": "wave6-serialization.patch",
+    "sha256": "42b4eeb6b61890ab8f58736d4772574c3495b2eb2ea33f898fb9720bd0f47e58",
+    "candidate_pressure_file_sha256": "a97810f4d9e12a7180d1247446e9ddfc03c1eae3e0cb0902b5e6f1aa947980f2",
+    "applied_by": "specialist A",
+    "preserved": [
+      "Cumulative physical hash implementation and version precedence",
+      "Existing PF/B2 physical byte paths",
+      "All botanical high-byte states",
+      "Existing material primitive and audition continuation refusal",
+      "Derived earliest_interaction_tick cache reconstruction"
+    ],
+    "additional_fix": "Reconstruct transient body_high_water from canonical restored Wave mask pairs so explicit contact observation reset visits actual body IDs."
+  },
+  "negative_evidence": [
+    {
+      "run": "test_marine_inlet_boundary-pre-inlet",
+      "finding": "The unguarded CP13 exchange admitted quantity100 with incoming flow1025 into ordinary PF, outside the existing physical continuation domain. The exact supplemental fixture failed after2 checks.",
+      "retained": true
+    }
+  ],
+  "scope_limits": [
+    "No pinned release compiler or Windows claim from these local objects.",
+    "No full CP13/GDExtension consumer qualification is supplied by native probes.",
+    "Original CP13 Marine full programme failure at global PF repair budget changed remains retained by A; the separate shared-substrate wrapper is not a pass of that full programme.",
+    "These native probes do not qualify direct GDExtension checkpoint, flooding restore, or mechanical owner guards; those receive separate source review and source-matched engine execution."
+  ]
+}
