@@ -1,8 +1,10 @@
 # Development baseline 010A — remaining defects and admission boundaries
 
 This register preserves failed attempts, serious product defects and development
-limitations separately. The corrected native producer is
-`83608c95362ca6bd174b482b0ef62c6ccf25acbb`. Its later application qualification
+limitations separately. The current native producer S3 is
+`ae8c4270592be3157af1d0d78b543e71eb26a4e8`, tree `7343ba1e1027177df7108e6e97ab5167af089d73`,
+from actual run [48937988579](https://github.com/techrote/cybersand/actions/runs/48937988579), attempt 1.
+Earlier `83608` results retain their exact historical source scope. Later application qualification
 and final runtime publication have their own identities. The principal package's
 generated qualification summary and original execution receipts report the final
 results; this source-action checkpoint does not predict them.
@@ -14,7 +16,9 @@ results; this source-action checkpoint does not predict them.
 | Genuine source/runtime correspondence | Complete 299 compiled/build inputs, 228 canonical native inputs and 52 SWARM definition inputs are bound. Original producer run/attempt, payload hashes and loaded-module identities must match the delivered source; application-only reuse requires complete input equality. |
 | First producer failed strict Windows compilation and Linux ABI floor | Both failures remain recorded at c97. Corrected83608 explicitly promotes absorption packing without changing any of 65,536 states and uses the existing portable contact magnitude in retirement. Fresh strict build and actual ELF import checks must pass; Linux 2.34/GLIBCXX3.4.30/CXXABI1.3.9 ceilings are unchanged. |
 | Corrected-source full Windows native gate | Exact 83608 run 48929671280 passed 215 tests, 723 direct comparisons, 51,299 production/per-byte hash checks with zero differences and 12/12 repeated worker controls. This closes that source-built native gate; strict extension production, actual loaded runtime and application obligations remain separate. |
+| Second strict compiler correction and genuine S3 production | Two checkpoint-restore loops in World used copied structured bindings; the original GCC `-Werror=range-loop-construct` controls refused them. S3 changes only those bindings to `const auto&`, preserves the original controls and rebuilds both platforms genuinely. All 299 compiled/build and 52 definition inputs are bound by the S3 producer; no S2 bytes were relabelled. |
 | Ordinary Workbench, authoring and save/reopen | Preserve original startup/simulation, scalar/native authoring, Taper/mask/history, configuration and fresh-process reopen controls. A source comparison or donor pass is insufficient. |
+| Exact Q4 Windows ordinary failures | Q4 source `ee8ff05c` / run [48944904811](https://github.com/techrote/cybersand/actions/runs/48944904811) passed 22/25 Windows application cases. Scalar authoring failed at check 559 because the material popup closed on release; its reopen lacked the prior witness. PAINT retained 86 checks with one Outline completion deadline failure and a 54,620,733-microsecond maximum frame gap, even though the native edit completed 40 cells and PAINT reopen passed. All failed receipts remain. Later input-adapter or rendering repairs require fresh actual Windows execution; no deadline extension, late-predicate acceptance or prior-Linux substitution is allowed. |
 | Water access fixture cleanup | The initial direct-deletion crash after all sixteen access assertions remains retained. An independent hide-only control isolated the visible embedded Water Lab. Main now hides its owned Lab during pre-deletion, before Node frees that Window; the exact unchanged sixteen-assertion fixture then completed naturally in the same staged diagnostic, including actual owner cleanup. Ordinary confirmed F2 retirement also passed its eighteen assertions. The unchanged control subsequently passed all sixteen checks and natural cleanup on exact application9fb with the authentic corrected83608 Linux runtime (299+52 input equality, no editor import). Windows and complete package lifecycle execution remain required; no headless exclusion or skipped cleanup was introduced. |
 | Coupled tanks/boats and accessible settings | Shared native APIs and required 010C application corrections are integrated. Final actual navigation must exercise tank drive, safe return to the ordinary application, boat flotation/throttle and live Water/performance controls on one runtime. |
 | Independent portable Windows execution | The principal package must be built from the actual published candidate, independently extracted and run through ordinary, historical-Water, native-authoring and vehicle launchers, configuration and module verification. |
@@ -45,7 +49,7 @@ all twenty recorded workload fields. Throughput falls from 51.2484 to 28.5067 Hz
 
 This is a serious unresolved donor-scoped throughput regression, not an
 owner-accepted limitation. It does not yet isolate its cause or establish the
-same measurement for the independently built 010A `83608` runtime. Graphical
+same measurement for the independently built 010A `83608` or S3 `ae8c4270` runtime. Graphical
 comparison remains pending. Preserve the exact fixture and negative observation;
 no solver or native tuning is added across the delivery freeze to conceal it.
 Compact environments and functional controls do not close this Long Coast

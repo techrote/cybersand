@@ -3,9 +3,13 @@
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
   "disposition": "Integrated development candidate; final runtime/application/publication receipts govern delivery; Draft/HOLD, no mainline merge",
   "source_checkpoint": {
-    "commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
-    "tree": "4c2c7fcd2b499a35a5ac3a3e8052b5d0b9b63cde",
-    "role": "Corrected native producer source; application-only qualification and final eight-path runtime publication successors have separate identities in their actual receipts."
+    "commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+    "tree": "7343ba1e1027177df7108e6e97ab5167af089d73",
+    "role": "Current genuinely rebuilt S3 native producer after the two const-reference checkpoint-restore compiler corrections. Application-only qualification and final eight-path publication remain separately identified.",
+    "producer_run_id": 48937988579,
+    "producer_run_attempt": 1,
+    "compiled_build_input_count": 299,
+    "swarm_definition_input_count": 52
   },
   "inherited_register": {
     "path": "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
@@ -20,7 +24,7 @@
       "id": "foundation",
       "programme": "Cumulative native foundation",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Complete #966/#974/#976 product retained. Existing SHA-256 acceleration and stronger serial epoch certificates retained; original epoch controls now include PF bulk/inertia without losing botanical populations. Two actual production compiler/ABI defects corrected without relaxing their gates.",
+      "010a_source_action": "Complete #966/#974/#976 product retained. Existing SHA-256 acceleration and stronger serial epoch certificates retained; original epoch controls now include PF bulk/inertia without losing botanical populations. Actual unsigned-conversion, Linux ABI-floor and two structured-binding compiler defects corrected without relaxing their gates.",
       "resulting_source_qualification": "The original complete Windows MSVC gate passed on exact 83608 (run 48929671280, attempt 1): 215 tests, 723 direct comparisons, 51,299 production/per-byte checks with zero differences, and 12 strict worker repetitions of 80 hashes each with zero differences. Artifact 16597840867 ZIP SHA256 40a88b9f336b1975d783eafa0ac73d43a416551bcbb1bf941c0d608d093474fb. Earlier c97 history remains; strict Clang/ELF and loaded-runtime receipts are separate obligations.",
       "inherited_obligations_retained": true,
       "original_register_id": "foundation"
@@ -376,6 +380,47 @@
     "swarm_definition_inputs": 52,
     "swarm_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
     "final_receipt_authority": "The principal package manifest, generated qualification summary, original producer archives and independent extracted-launch receipt identify the actual qualified application and published source. This source-action register does not predict their results.",
-    "untouched_programmes": "Inherited source, omissions and obligations remain under their original IDs. No universal completion or new scientific qualification is claimed."
-  }
+    "untouched_programmes": "Inherited source, omissions and obligations remain under their original IDs. No universal completion or new scientific qualification is claimed.",
+    "observed_q4": {
+      "source": "ee8ff05cd2a15a092c6a4528f2b5bd98a82f066b",
+      "tree": "cebb86c053ff9cccec94a423c95d0374aa61af1a",
+      "run_id": 48944904811,
+      "linux_application": {
+        "passed": 25,
+        "total": 25
+      },
+      "windows_application": {
+        "passed": 22,
+        "total": 25,
+        "failed": [
+          "cumulative-scalar-author",
+          "cumulative-scalar-reopen",
+          "paint-author"
+        ],
+        "ordinary_failures_remain_delivery_blockers": true
+      },
+      "native_controls_each_platform": {
+        "passed": 14,
+        "total": 14
+      },
+      "canonical_registry_each_platform": {
+        "passed": 100,
+        "total": 100
+      },
+      "palette_each_platform": {
+        "source_checks": 686,
+        "default_rows": 59,
+        "mask_batch_2_rows": 5
+      },
+      "final_windows_product_delivered": false,
+      "scope": "Exact Q4 receipts retain their source. No result is transferred to a later application without the required fresh execution."
+    }
+  },
+  "historical_source_checkpoints": [
+    {
+      "commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+      "tree": "4c2c7fcd2b499a35a5ac3a3e8052b5d0b9b63cde",
+      "role": "Corrected native producer source; application-only qualification and final eight-path runtime publication successors have separate identities in their actual receipts."
+    }
+  ]
 }
