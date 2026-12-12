@@ -185,26 +185,6 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
     except Exception as error:
         failure("project-import", error)
     if not report["errors"]:
-        # The concise Workbench pair and its real source assertions run first.
-        # An individual failure is preserved without suppressing the independent
-        # Water and cumulative scalar processes.
-        for phase in ("author", "reopen"):
-            label = "paint-" + phase
-            try:
-                env = case_env("paint-pair")
-                artifacts = output / (label + "-captures")
-                artifacts.mkdir()
-                env.update(PAINT_REOPEN="1" if phase == "reopen" else "", PAINT_CAPTURE_DIR=str(artifacts),
-                           PAINT_STARTUP_OUTPUT=str(artifacts / "startup.json"))
-                entry, location, process = execute(label, ("--script", "res://tests/test_paint_editor_workbench.gd"),
-                    env, graphical=True, timeout=2400)
-                receipt = original.terminal_marker(location / process["log"], "PAINT_EDITOR_WORKBENCH ")
-                c.require(type(receipt.get("checks")) is int and receipt["checks"] > 0 and receipt.get("failures") == [] and
-                          receipt.get("reopen") == ("1" if phase == "reopen" else ""), "Incomplete ordinary painting/reopen receipt")
-                entry["receipt"] = receipt
-            except Exception as error:
-                failure(label, error)
-            save()
         prior = None
         for phase in ("author", "reopen"):
             label = "cumulative-scalar-" + phase
@@ -230,6 +210,26 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 entry.update(receipt_sha256=c.sha(receipt_file), captures=captures, checks=receipt["checks"])
                 if phase == "author":
                     prior = receipt
+            except Exception as error:
+                failure(label, error)
+            save()
+        # The independent cumulative scalar pair runs first for the earliest
+        # native-popup diagnostic. Its prerequisites and both pairs' original
+        # deadlines, user-data isolation and numerical predicates are unchanged.
+        for phase in ("author", "reopen"):
+            label = "paint-" + phase
+            try:
+                env = case_env("paint-pair")
+                artifacts = output / (label + "-captures")
+                artifacts.mkdir()
+                env.update(PAINT_REOPEN="1" if phase == "reopen" else "", PAINT_CAPTURE_DIR=str(artifacts),
+                           PAINT_STARTUP_OUTPUT=str(artifacts / "startup.json"))
+                entry, location, process = execute(label, ("--script", "res://tests/test_paint_editor_workbench.gd"),
+                    env, graphical=True, timeout=2400)
+                receipt = original.terminal_marker(location / process["log"], "PAINT_EDITOR_WORKBENCH ")
+                c.require(type(receipt.get("checks")) is int and receipt["checks"] > 0 and receipt.get("failures") == [] and
+                          receipt.get("reopen") == ("1" if phase == "reopen" else ""), "Incomplete ordinary painting/reopen receipt")
+                entry["receipt"] = receipt
             except Exception as error:
                 failure(label, error)
             save()
