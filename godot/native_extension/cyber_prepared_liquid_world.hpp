@@ -1243,9 +1243,11 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         return false;
     }
     // Refuse before consuming the prepared token or retiring the current
-    // Registry. Non-retaining candidates cannot discard committed M5 custody.
-    if (adapter->object_shard_m5_ && adapter->object_shard_m5_->pending()) {
-        error_ = "M5 pending transfer requires forward completion before World replacement";
+    // Registry. Non-retaining candidates must also preserve completed compact
+    // resources and ordinary coherent bodies until their owner acknowledges
+    // retirement. A later explicit retry may consume this same private token.
+    if (const auto* refusal = adapter->mechanical_world_replacement_refusal()) {
+        error_ = refusal;
         return false;
     }
     if (adapter->pending_liquid_world_->continuation) {

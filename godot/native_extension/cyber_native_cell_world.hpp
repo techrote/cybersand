@@ -380,6 +380,7 @@ private:
         return shard_lab_.is_valid() && shard_lab_->coordinator_ &&
             !shard_lab_->coordinator_->can_detach();
     }
+    [[nodiscard]] const char* mechanical_world_replacement_refusal() const noexcept;
     void retire_shard_for_world_replacement() noexcept;
     [[nodiscard]] bool compose_shard_with_workbench_occupancy();
     std::unique_ptr<cybersand::RenderSnapshotExchange> render_exchange_;

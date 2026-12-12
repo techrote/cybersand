@@ -582,13 +582,8 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
     if ((mechanical_.bound && !mechanical_owner()) ||
         (shard_lab_.is_valid() && shard_owner_thread_!=std::thread::id{} &&
          shard_owner_thread_!=std::this_thread::get_id())) return false;
-    if (object_shard_m5_ && object_shard_m5_->pending()) {
-        last_tick_error_="M5 pending transfer requires forward completion before World replacement";
-        return false;
-    }
-    if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
-        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired())) {
-        last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
+    if (const auto* refusal = mechanical_world_replacement_refusal()) {
+        last_tick_error_ = refusal;
         return false;
     }
     if (active_resident_handle_!=0) {
@@ -676,6 +671,27 @@ void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
     contact_gain_ = kBodyPixelContactImpulse;
     impulse_cap_ = kMaximumBodyImpulsePerTick;
     density_limit_ = 1.6;
+}
+
+const char* CyberNativeCellWorld::mechanical_world_replacement_refusal() const noexcept {
+    if ((mechanical_.bound && !mechanical_owner()) ||
+        (shard_lab_.is_valid() && shard_owner_thread_ != std::thread::id{} &&
+         shard_owner_thread_ != std::this_thread::get_id()))
+        return "World replacement requires its exclusive native owner";
+    if (object_shard_m5_ && object_shard_m5_->pending())
+        return "M5 pending transfer requires forward completion before World replacement";
+    if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
+        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired()))
+        return "M5 active microfragment requires acknowledged owner disposal before World replacement";
+    // Full coherent bodies also have live scene resources. The native owner
+    // deliberately remains bound after acknowledgement so its material ledger
+    // stays diagnosable until explicit replacement. A bound flag alone cannot
+    // distinguish that supported retirement path from an unsafe live reset.
+    if (shard_lab_.is_valid() && mechanical_.bound &&
+        !(mechanical_.phase == MechanicalPhase::Held &&
+          mechanical_.fault == "native_owner_retired_requires_world_replacement"))
+        return "Structural body World replacement requires acknowledged mechanical owner retirement";
+    return nullptr;
 }
 
 void CyberNativeCellWorld::retire_shard_for_world_replacement() noexcept {
@@ -2853,13 +2869,8 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
     if ((mechanical_.bound && !mechanical_owner()) ||
         (shard_lab_.is_valid() && shard_owner_thread_!=std::thread::id{} &&
          shard_owner_thread_!=std::this_thread::get_id())) return false;
-    if (object_shard_m5_ && object_shard_m5_->pending()) {
-        last_tick_error_="M5 pending transfer requires forward completion before World replacement";
-        return false;
-    }
-    if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
-        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired())) {
-        last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
+    if (const auto* refusal = mechanical_world_replacement_refusal()) {
+        last_tick_error_ = refusal;
         return false;
     }
     if (active_resident_handle_!=0) {
