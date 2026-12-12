@@ -104,7 +104,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                     env, graphical=True, timeout=2400)
                 receipt = original.terminal_marker(location / process["log"], "PAINT_EDITOR_WORKBENCH ")
                 c.require(type(receipt.get("checks")) is int and receipt["checks"] > 0 and receipt.get("failures") == [] and
-                          receipt.get("reopen") == (phase == "reopen"), "Incomplete ordinary painting/reopen receipt")
+                          receipt.get("reopen") == ("1" if phase == "reopen" else ""), "Incomplete ordinary painting/reopen receipt")
                 entry["receipt"] = receipt
             except Exception as error:
                 failure(label, error)
