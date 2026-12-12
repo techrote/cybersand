@@ -58,7 +58,7 @@ Outcome Coordinator::prepare_microfragment_retirement(std::uint32_t slot,
         const auto lx=static_cast<double>(atom.local_index%micro.capture.bounds.width);
         const auto ly=static_cast<double>(atom.local_index/micro.capture.bounds.width);
         for (const auto dx:{0.,1.}) for (const auto dy:{0.,1.})
-            maximum_residual=std::max(maximum_residual,std::hypot(
+            maximum_residual=std::max(maximum_residual,contact::magnitude(
                 observation.x+cs*(lx+dx)-sn*(ly+dy)-(px+lx+dx),
                 observation.y+sn*(lx+dx)+cs*(ly+dy)-(py+ly+dy)));
     }
