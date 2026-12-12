@@ -1,0 +1,175 @@
+name: 001C exact original owner Waterwall and drainage canvas replay
+on:
+  push:
+    branches: [qualification/001c-waveflow-owner-windows]
+    paths: ['.github/workflows/admission-001c-owner-replay.yml','tools/001c_replay/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: 001c-replay-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  SOURCE_SHA: 6050d0bf8934ff462f5bd3f388d005b3a174b8a2
+  SOURCE_TREE: 05d702db76d0155ebc862b2b0f9d8e18b92efe1c
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  owner-wall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [raw, gameplay, fast-lip]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          lfs: false
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: replay
+          sparse-checkout: tools/001c_replay
+          lfs: false
+          persist-credentials: false
+      - name: Authenticate exact original Linux artifact, not a rebuild or donor runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          mkdir -p build/water-runtime
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16585073824" --jq '.workflow_run.head_sha' | grep -Fx "$SOURCE_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16585073824/zip" > "$RUNNER_TEMP/linux-candidate.zip"
+          echo "edab5e42d69fced3c00728235e602bee818a4380a20cfc22c6d711488bcccbcf  $RUNNER_TEMP/linux-candidate.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/linux-candidate.zip" -d build/water-runtime
+          test "$(sed -n '1p' build/water-runtime/source.txt)" = "$SOURCE_SHA"
+          test "$(sed -n '2p' build/water-runtime/source.txt)" = "$SOURCE_TREE"
+          (cd build/water-runtime; sha256sum --check --strict runtime.sha256)
+          cp build/water-runtime/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/
+          cp build/water-runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so godot/addons/godot-rapier2d/bin/
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  build/water-runtime/godot-linux.zip" | sha256sum --check --strict
+          unzip -q build/water-runtime/godot-linux.zip -d "$RUNNER_TEMP/water-godot"
+          GODOT_BIN="$(find "$RUNNER_TEMP/water-godot" -maxdepth 1 -type f -name 'Godot*' -print -quit)"
+          chmod +x "$GODOT_BIN"
+          test "$("$GODOT_BIN" --version)" = "4.7.stable.official.5b4e0cb0f"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+      - name: Verify exact original owner map and restore retained generator
+        run: |
+          set -euo pipefail
+          echo "925096d1e9984b855b5465309ef12869a47e29052e0cabd5a25788a051b77107  replay/tools/001c_replay/setup-water-wall.json" | sha256sum --check --strict
+          git lfs install --local
+          git lfs pull --include="godot/tools/gentek_reciprocal" --exclude=""
+          chmod +x godot/tools/gentek_reciprocal
+          mkdir -p build/owner-wall
+          export XDG_DATA_HOME="$RUNNER_TEMP/owner-wall-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/owner-wall-config"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/owner-wall-cache"
+          "$GODOT_BIN" --headless --path godot --editor --quit > build/owner-wall/import.log 2>&1
+      - name: Original graphical Workbench map regeneration and single-step replay
+        env:
+          PROFILE: ${{ matrix.profile }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/owner-wall-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/owner-wall-config"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/owner-wall-cache"
+          mode=gameplay
+          extra=()
+          case "$PROFILE" in
+            raw) mode=orig;;
+            gameplay) ;;
+            fast-lip) extra=(wave:substeps=3 wave:coast=256 spill:launch_speed=512 spill:launch_budget=1024);;
+            *) exit 1;;
+          esac
+          timeout 30m xvfb-run -a --server-args="-screen 0 1920x1080x24 -nolisten tcp" "$GODOT_BIN" --path godot --script res://tests/workbench_waterwall_capture.gd -- "$(realpath replay/tools/001c_replay/setup-water-wall.json)" "$(realpath build/owner-wall)" "$mode" 0,60,120,300 6 0,0,1024,1024 416,510,260,180 "${extra[@]}" 2>&1 | tee build/owner-wall/capture.log
+          python3 replay/tools/001c_replay/validate_wall.py build/owner-wall "$PROFILE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 001c-owner-wall-${{ matrix.profile }}-${{ github.run_id }}
+          path: |
+            build/owner-wall/
+            build/water-runtime/source.txt
+            build/water-runtime/runtime.sha256
+          if-no-files-found: warn
+  owner-drainage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          lfs: false
+          persist-credentials: false
+      - name: Compile unchanged benchmark and verify original owner canvas
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          mkdir -p build/owner-drainage
+          git rev-parse HEAD HEAD^{tree} > build/owner-drainage/source.txt
+          g++-13 --version > build/owner-drainage/compiler.txt
+          echo "10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276  native/bench/data/pf_renaissance/water-silly-adv2-canvas.txt" | sha256sum --check --strict
+          g++-13 -std=c++20 -O2 -DNDEBUG -Wall -Wextra -pthread -I native/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/bench/pf_renaissance_bench.cpp -o build/owner-drainage/bench
+          sha256sum build/owner-drainage/bench > build/owner-drainage/bench.sha256
+      - name: Counterbalanced Gameplay and Fast Lip comparison without retuning
+        run: |
+          set -euo pipefail
+          n=0
+          for profile in wavegame wavefast wavefast wavegame; do
+            n=$((n+1))
+            key="build/owner-drainage/$n-$profile"
+            timeout 180s build/owner-drainage/bench water-silly-adv2-canvas "variant=$profile" workers=6 fine=0 ticks=600 warmup=0 gas=0 ledger=1 campaign=1 "csv=$key.csv" > "$key.log" 2>&1
+            grep '^RESULT ' "$key.log"
+            grep '^CONFIG ' "$key.log"
+          done
+          for profile in wavegame wavefast; do
+            key="build/owner-drainage/behavior-$profile"
+            timeout 180s build/owner-drainage/bench water-silly-adv2-canvas "variant=$profile" workers=6 fine=0 ticks=600 warmup=0 gas=0 ledger=1 campaign=1 hydro=60 verify=60 "csv=$key.csv" > "$key.log" 2>&1
+            grep '^RESULT ' "$key.log"
+          done
+      - name: Strict original data reduction
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import csv,json,math
+          p=Path('build/owner-drainage')
+          out=[]
+          for file in sorted(p.glob('*.log')):
+              if not (file.name.startswith(('1-','2-','3-','4-','behavior-'))):continue
+              def rows(kind):
+                  return [dict(i.split('=',1) for i in line.split()[1:]) for line in file.read_text().splitlines() if line.startswith(kind+' ')]
+              c,r,h=rows('CONFIG'),rows('RESULT'),rows('HYDRO')
+              assert len(c)==len(r)==1 and r[0]['scene']=='water-silly-adv2-canvas'
+              c,r=c[0],r[0];fast='wavefast' in file.name
+              assert tuple(int(c[k]) for k in ('wave','rounds','coast','spill','speed','budget','capacity'))==(1,3,256,1,512,1024,32768) if fast else tuple(int(c[k]) for k in ('wave','rounds','coast','spill','speed','budget','capacity'))==(1,2,32,1,256,128,4096)
+              assert int(r['ticks'])==600 and int(r['workers'])==6 and int(r['fine'])==0
+              ticks=list(csv.DictReader(file.with_suffix('.csv').open()))
+              assert [int(x['tick']) for x in ticks]==list(range(1,601))
+              assert all(math.isfinite(float(x['ns'])) and float(x['ns'])>0 for x in ticks)
+              assert [int(x['tick']) for x in h]==(list(range(0,601,60)) if file.name.startswith('behavior-') else [])
+              assert all(int(x['visible'])+int(x['overfill'])+int(x['ballistic'])==int(x['produced'])-int(x['consumed']) for x in h)
+              out.append({'case':file.stem,'config':c,'result':r,'hydro':h})
+          assert len(out)==6
+          for variant in ('wavegame','wavefast'):
+              assert len({x['result']['final_hash'] for x in out if variant in x['case']})==1
+          (p/'register.json').write_text(json.dumps(out,indent=2)+'\n')
+          print('OWNER_DRAINAGE_REPLAY 6/6 processes, 3600 ticks, 22 closed ledgers')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 001c-owner-drainage-${{ github.run_id }}
+          path: |
+            build/owner-drainage/*.txt
+            build/owner-drainage/*.sha256
+            build/owner-drainage/*.log
+            build/owner-drainage/*.csv
+            build/owner-drainage/*.json
+          if-no-files-found: warn
