@@ -1,0 +1,4135 @@
+[
+  {
+    "checks": 447,
+    "counts_stable": true,
+    "distinct_view_hashes": 10,
+    "extent": [
+      8192,
+      1024
+    ],
+    "failures": [],
+    "far_edge_paint_acknowledged": true,
+    "final_counts": {
+      "actors": 1,
+      "bodies": 5,
+      "joints": 8
+    },
+    "final_memory": {
+      "godot_static_bytes": 324473771
+    },
+    "first_x": 168.000549316406,
+    "full_route_qualified_by_this_fixture": false,
+    "furthest_x": 228.360595703125,
+    "headless": false,
+    "initial_counts": {
+      "actors": 1,
+      "bodies": 5,
+      "joints": 8
+    },
+    "initial_memory": {
+      "godot_static_bytes": 305401691
+    },
+    "measured_play_render_fps": 4.53979769109912,
+    "motion_samples": [
+      {
+        "frame_ms": 133.333333333333,
+        "native_ms": 0.0,
+        "native_tick": 0,
+        "physical_tick": 1,
+        "position": [
+          168.000549316406,
+          584.022277832031
+        ],
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 2463,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2582,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 10050,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "throttle": 0.0,
+        "upload_ms": 15.198,
+        "velocity": [
+          0.0329343006014824,
+          2.31088900566101
+        ],
+        "wetness": 0.0
+      },
+      {
+        "frame_ms": 132.569333333333,
+        "native_ms": 145.416168,
+        "native_tick": 30,
+        "physical_tick": 31,
+        "position": [
+          169.833587646484,
+          594.059387207031
+        ],
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 3116,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 20,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 3424,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "throttle": 1.0,
+        "upload_ms": 6.652,
+        "velocity": [
+          11.0012464523315,
+          17.5035858154297
+        ],
+        "wetness": 0.986056644880174
+      },
+      {
+        "frame_ms": 133.333333333333,
+        "native_ms": 89.371399,
+        "native_tick": 60,
+        "physical_tick": 61,
+        "position": [
+          178.389694213867,
+          600.296630859375
+        ],
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 2970,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 19,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 3782,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "throttle": 1.0,
+        "upload_ms": 6.92,
+        "velocity": [
+          20.0767097473145,
+          4.56305456161499
+        ],
+        "wetness": 0.990849673202614
+      },
+      {
+        "frame_ms": 126.214,
+        "native_ms": 105.914393,
+        "native_tick": 90,
+        "physical_tick": 91,
+        "position": [
+          189.114135742188,
+          595.167785644531
+        ],
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 3776,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 18,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 4388,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "throttle": 1.0,
+        "upload_ms": 8.359,
+        "velocity": [
+          22.6718444824219,
+          -9.52092742919922
+        ],
+        "wetness": 0.98082788671024
+      },
+      {
+        "frame_ms": 142.253333333335,
+        "native_ms": 39.846696,
+        "native_tick": 120,
+        "physical_tick": 121,
+        "position": [
+          201.71208190918,
+          594.405639648438
+        ],
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5894,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 15,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 3356,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "throttle": 1.0,
+        "upload_ms": 9.336,
+        "velocity": [
+          27.2869262695312,
+          -3.11042618751526
+        ],
+        "wetness": 0.999128540305011
+      },
+      {
+        "frame_ms": 144.013666666667,
+        "native_ms": 26.695096,
+        "native_tick": 149,
+        "physical_tick": 151,
+        "position": [
+          215.275909423828,
+          593.345153808594
+        ],
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 15515,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 54,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 66994,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "throttle": 1.0,
+        "upload_ms": 82.672,
+        "velocity": [
+          27.0400161743164,
+          8.85472679138184
+        ],
+        "wetness": 0.991721132897603
+      }
+    ],
+    "neutral_input_rearmed": true,
+    "offscreen_native_ticks": 12,
+    "offscreen_physical_ticks": 13,
+    "owners_retired": true,
+    "paint_evidence": {
+      "completed_actions_after": 1,
+      "completed_actions_before": 0,
+      "editor_busy": false,
+      "exact_target_cell_confirmed": true,
+      "native_applied": 113,
+      "native_generation": 3,
+      "native_requested": 113,
+      "native_status": "completed",
+      "recipe_changed": true,
+      "recipe_rectangles_after": 460,
+      "recipe_rectangles_before": 544,
+      "recovery_required": false,
+      "save_block_reason": ""
+    },
+    "passed": true,
+    "performance": {
+      "coupled_step_ms": {
+        "count": 150,
+        "maximum": 677.172,
+        "mean": 202.791858333333,
+        "p50": 180.025,
+        "p95": 384.288,
+        "p99": 525.191
+      },
+      "frame_wall_ms": {
+        "count": 157,
+        "maximum": 617.486,
+        "mean": 220.843095541401,
+        "p50": 185.953,
+        "p95": 396.7,
+        "p99": 553.595
+      },
+      "native_step_ms": {
+        "count": 148,
+        "maximum": 492.674262,
+        "mean": 93.5037550135135,
+        "p50": 92.746956,
+        "p95": 209.888487,
+        "p99": 381.138699
+      },
+      "optional_pending_compactor": {
+        "available": false
+      },
+      "physical_steps_per_second": 5.1719214202395,
+      "play_native_ticks": 180,
+      "play_physical_ticks": 180,
+      "semantic_steps_per_second": 5.1719214202395,
+      "startup_and_edit_usec": 75676096,
+      "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+      "upload_ms": {
+        "count": 148,
+        "maximum": 82.672,
+        "mean": 16.3687162162162,
+        "p50": 8.501,
+        "p95": 49.671,
+        "p99": 80.375
+      },
+      "workers_observed": 4,
+      "workers_requested": 4
+    },
+    "physical_ticks": 193,
+    "physical_windows_qualification": "pending",
+    "pilot_control_acknowledged": true,
+    "platform": "Linux",
+    "play_elapsed_usec": 34803313,
+    "play_rendered_frames": 158,
+    "publication_trace": [
+      {
+        "acknowledged_serial": 4,
+        "body": {
+          "angular_velocity": 0.0027559504378587,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 595.834289550781,
+          "instance_id": 1,
+          "linear_velocity": [
+            0.0329343006014824,
+            2.31088900566101
+          ],
+          "mass": 3.5,
+          "model": "pixelboat_motor",
+          "position": [
+            168.000549316406,
+            584.022277832031
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": 0.0027559504378587,
+              "linear_velocity": [
+                0.0329343006014824,
+                2.31088900566101
+              ],
+              "position": [
+                168.000549316406,
+                584.022277832031
+              ],
+              "rotation": 4.69937367597595e-05
+            },
+            {
+              "angular_velocity": 0.00231563323177397,
+              "linear_velocity": [
+                0.00263537792488933,
+                2.28948497772217
+              ],
+              "position": [
+                160.124298095703,
+                594.449157714844
+              ],
+              "rotation": 1.89898346434347e-05
+            },
+            {
+              "angular_velocity": 0.000572278280742466,
+              "linear_velocity": [
+                0.00442808913066983,
+                2.33453893661499
+              ],
+              "position": [
+                176.124298095703,
+                594.449890136719
+              ],
+              "rotation": 4.906257163384e-05
+            },
+            {
+              "angular_velocity": 0.0028984840027988,
+              "linear_velocity": [
+                0.0260199718177319,
+                2.39639449119568
+              ],
+              "position": [
+                198.12467956543,
+                586.450927734375
+              ],
+              "rotation": 3.91658322769217e-05
+            },
+            {
+              "angular_velocity": 0.00663245003670454,
+              "linear_velocity": [
+                0.026244668290019,
+                2.22937870025635
+              ],
+              "position": [
+                140.12467956543,
+                586.4482421875
+              ],
+              "rotation": 6.68359789415263e-05
+            }
+          ],
+          "rotation": 4.69937367597595e-05,
+          "torque_limit": 0.0
+        },
+        "bytes": 0,
+        "camera_origin": [
+          0.0,
+          449.0
+        ],
+        "frame": 54,
+        "full_refresh": false,
+        "native_tick": 0,
+        "pending_bytes": 0,
+        "pending_rectangles": 0,
+        "physical_tick": 1,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 2463,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2582,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 10050,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "rectangles": 0,
+        "render_serial": 4,
+        "render_tick": 0,
+        "snapshot_serial": 4098,
+        "water": {
+          "active_chunks": 261,
+          "capacity_refusals": 0,
+          "chunks": 660,
+          "completed_tick": 0,
+          "construction_options": {
+            "pressure_bulk_ballistic_pour": 0,
+            "pressure_bulk_inertia": false,
+            "pressure_bulk_transport": false,
+            "pressure_gas_atmosphere_cells": 16384,
+            "pressure_gas_atmosphere_recheck": 0,
+            "pressure_gas_cadence": 1,
+            "pressure_gas_compartment_capacity": 1024,
+            "workbench_ballistic": true,
+            "workbench_face_budget": 48,
+            "workbench_face_min_height": 6,
+            "workbench_face_period": 3,
+            "workbench_face_release": false,
+            "workbench_face_speed": 192,
+            "workbench_fine_cores": false,
+            "workbench_inertial_signed": false,
+            "workbench_pressure_bulk": false,
+            "workbench_pressure_large_repair": true,
+            "workbench_pressure_voyages": false
+          },
+          "enabled": true,
+          "extent": [
+            8192,
+            1024
+          ],
+          "healthy": true,
+          "last_solved_chunks": 0,
+          "last_tasks": 0,
+          "legacy_owner_save_supported": false,
+          "maximum_participants": 0,
+          "native_tick_ms": 0.0,
+          "parameters": {
+            "active_rows": 32,
+            "adhesion_shift": 1,
+            "body_push": 256,
+            "body_push_by_mass": 1,
+            "calm": 128,
+            "calm_damp_shift": 8,
+            "coast": 32,
+            "damp_shift": 16,
+            "deep_gain": 32,
+            "empty_pour_shift": 2,
+            "floor_gain": 1024,
+            "flow_share_shift": 1,
+            "flux_smoothing": 16,
+            "gain": 32,
+            "gain_confined": 4,
+            "level_shift": 3,
+            "maximum_mass": 32000,
+            "rest_head": 1,
+            "sleep_after": 90,
+            "stick": 128,
+            "stiffness": 256,
+            "wake_peak": 1
+          },
+          "physical_save_supported": true,
+          "pixelboats_checkpoint_supported": true,
+          "pressure_gas_compartment_capacity": 1024,
+          "resident_cell_bytes": 108303360,
+          "rounds": 0,
+          "scheduling_core_size": 64,
+          "session_generation": 3,
+          "spill": {
+            "blobs": 1,
+            "coyote_ticks": 4,
+            "deep_draw": 64,
+            "deferred_deposits": 0,
+            "deposited_units": 0,
+            "draw": 127,
+            "draw_head": 255,
+            "enabled": true,
+            "fall": 3,
+            "falling_cells": 0,
+            "falling_units": 0,
+            "full_face": true,
+            "in_flight_units": 0,
+            "launch_budget": 128,
+            "launch_capacity_skips": 0,
+            "launch_deferrals": 0,
+            "launch_min": 16,
+            "launch_ms_per_tick": 0.0,
+            "launch_refusals": 0,
+            "launch_speed": 256,
+            "launched_parcels": 0,
+            "launched_units": 0,
+            "parcel_advance_ms": 0.0,
+            "parcels": true,
+            "parcels_capacity": 4096,
+            "parcels_live": 0,
+            "parcels_peak": 0,
+            "relief_units": 0,
+            "share_shift": 1,
+            "sheet_rate": 64,
+            "spill_faces": 0,
+            "spill_units": 0,
+            "stream": 128,
+            "stream_draw": 0,
+            "stream_share": 0
+          },
+          "storage_bytes": 141461192,
+          "substeps": 2,
+          "task_completion": {
+            "completed_dispatches": 0,
+            "completed_tasks": 0,
+            "mode": "all_workers",
+            "schema": "PUBPRES-TASK-COMPLETION-V1"
+          },
+          "ticks": 0,
+          "transport_configured": false,
+          "version": 2,
+          "water_cells": 883445,
+          "water_quantity": "225278475",
+          "workers_observed": 0,
+          "workers_requested": 4
+        },
+        "world_generation": 3,
+        "world_revision": 116
+      },
+      {
+        "acknowledged_serial": 33,
+        "body": {
+          "angular_velocity": 0.0177026856690645,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 595.834289550781,
+          "instance_id": 1,
+          "linear_velocity": [
+            11.0012464523315,
+            17.5035858154297
+          ],
+          "mass": 3.5,
+          "model": "pixelboat_motor",
+          "position": [
+            169.833587646484,
+            594.059387207031
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": 0.0177026856690645,
+              "linear_velocity": [
+                11.0012464523315,
+                17.5035858154297
+              ],
+              "position": [
+                169.833587646484,
+                594.059387207031
+              ],
+              "rotation": 0.0428217463195324
+            },
+            {
+              "angular_velocity": 0.0194907542318106,
+              "linear_velocity": [
+                10.8242673873901,
+                17.3582916259766
+              ],
+              "position": [
+                161.519287109375,
+                604.14013671875
+              ],
+              "rotation": 0.042789276689291
+            },
+            {
+              "angular_velocity": 0.0127030732110143,
+              "linear_velocity": [
+                10.816855430603,
+                17.6382675170898
+              ],
+              "position": [
+                177.504425048828,
+                604.824584960938
+              ],
+              "rotation": 0.0428412482142448
+            },
+            {
+              "angular_velocity": 0.0142327547073364,
+              "linear_velocity": [
+                10.9357242584229,
+                18.0367012023926
+              ],
+              "position": [
+                199.826354980469,
+                597.773803710938
+              ],
+              "rotation": 0.0429511889815331
+            },
+            {
+              "angular_velocity": 0.0163442008197308,
+              "linear_velocity": [
+                10.9793262481689,
+                17.0101490020752
+              ],
+              "position": [
+                141.879470825195,
+                595.291137695312
+              ],
+              "rotation": 0.0427533984184265
+            }
+          ],
+          "rotation": 0.0428217463195324,
+          "torque_limit": 0.0
+        },
+        "bytes": 63580,
+        "camera_origin": [
+          0.0,
+          458.947143554688
+        ],
+        "frame": 85,
+        "full_refresh": false,
+        "native_tick": 30,
+        "pending_bytes": 63580,
+        "pending_rectangles": 12,
+        "physical_tick": 31,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 3116,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 20,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 3424,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "rectangles": 12,
+        "render_serial": 34,
+        "render_tick": 30,
+        "snapshot_serial": 4280,
+        "water": {
+          "active_chunks": 15,
+          "capacity_refusals": 0,
+          "chunks": 660,
+          "completed_tick": 30,
+          "construction_options": {
+            "pressure_bulk_ballistic_pour": 0,
+            "pressure_bulk_inertia": false,
+            "pressure_bulk_transport": false,
+            "pressure_gas_atmosphere_cells": 16384,
+            "pressure_gas_atmosphere_recheck": 0,
+            "pressure_gas_cadence": 1,
+            "pressure_gas_compartment_capacity": 1024,
+            "workbench_ballistic": true,
+            "workbench_face_budget": 48,
+            "workbench_face_min_height": 6,
+            "workbench_face_period": 3,
+            "workbench_face_release": false,
+            "workbench_face_speed": 192,
+            "workbench_fine_cores": false,
+            "workbench_inertial_signed": false,
+            "workbench_pressure_bulk": false,
+            "workbench_pressure_large_repair": true,
+            "workbench_pressure_voyages": false
+          },
+          "enabled": true,
+          "extent": [
+            8192,
+            1024
+          ],
+          "healthy": true,
+          "last_solved_chunks": 512,
+          "last_tasks": 128,
+          "legacy_owner_save_supported": false,
+          "maximum_participants": 4,
+          "native_tick_ms": 145.416168,
+          "parameters": {
+            "active_rows": 32,
+            "adhesion_shift": 1,
+            "body_push": 256,
+            "body_push_by_mass": 1,
+            "calm": 128,
+            "calm_damp_shift": 8,
+            "coast": 32,
+            "damp_shift": 16,
+            "deep_gain": 32,
+            "empty_pour_shift": 2,
+            "floor_gain": 1024,
+            "flow_share_shift": 1,
+            "flux_smoothing": 16,
+            "gain": 32,
+            "gain_confined": 4,
+            "level_shift": 3,
+            "maximum_mass": 32000,
+            "rest_head": 1,
+            "sleep_after": 90,
+            "stick": 128,
+            "stiffness": 256,
+            "wake_peak": 1
+          },
+          "physical_save_supported": true,
+          "pixelboats_checkpoint_supported": true,
+          "pressure_gas_compartment_capacity": 1024,
+          "resident_cell_bytes": 108303360,
+          "rounds": 60,
+          "scheduling_core_size": 64,
+          "session_generation": 3,
+          "spill": {
+            "blobs": 1,
+            "coyote_ticks": 4,
+            "deep_draw": 64,
+            "deferred_deposits": 116,
+            "deposited_units": 129868,
+            "draw": 127,
+            "draw_head": 255,
+            "enabled": true,
+            "fall": 3,
+            "falling_cells": 135,
+            "falling_units": 6152,
+            "full_face": true,
+            "in_flight_units": 65857,
+            "launch_budget": 128,
+            "launch_capacity_skips": 0,
+            "launch_deferrals": 0,
+            "launch_min": 16,
+            "launch_ms_per_tick": 0.102653233333333,
+            "launch_refusals": 0,
+            "launch_speed": 256,
+            "launched_parcels": 2171,
+            "launched_units": 141033,
+            "parcel_advance_ms": 0.122484,
+            "parcels": true,
+            "parcels_capacity": 4096,
+            "parcels_live": 662,
+            "parcels_peak": 663,
+            "relief_units": 117,
+            "share_shift": 1,
+            "sheet_rate": 64,
+            "spill_faces": 5263,
+            "spill_units": 98187,
+            "stream": 128,
+            "stream_draw": 0,
+            "stream_share": 0
+          },
+          "storage_bytes": 144737992,
+          "substeps": 2,
+          "task_completion": {
+            "completed_dispatches": 300,
+            "completed_tasks": 26320,
+            "mode": "all_workers",
+            "schema": "PUBPRES-TASK-COMPLETION-V1"
+          },
+          "ticks": 30,
+          "transport_configured": false,
+          "version": 2,
+          "water_cells": 883398,
+          "water_quantity": "225278475",
+          "workers_observed": 4,
+          "workers_requested": 4
+        },
+        "world_generation": 3,
+        "world_revision": 557
+      },
+      {
+        "acknowledged_serial": 63,
+        "body": {
+          "angular_velocity": -0.0100768581032753,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 595.834289550781,
+          "instance_id": 1,
+          "linear_velocity": [
+            20.0767097473145,
+            4.56305456161499
+          ],
+          "mass": 3.5,
+          "model": "pixelboat_motor",
+          "position": [
+            178.389694213867,
+            600.296630859375
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": -0.0100768581032753,
+              "linear_velocity": [
+                20.0767097473145,
+                4.56305456161499
+              ],
+              "position": [
+                178.389694213867,
+                600.296630859375
+              ],
+              "rotation": 0.0579187087714672
+            },
+            {
+              "angular_velocity": -0.0126068908721209,
+              "linear_velocity": [
+                20.1806774139404,
+                4.65676593780518
+              ],
+              "position": [
+                169.924713134766,
+                610.2509765625
+              ],
+              "rotation": 0.0577515177428722
+            },
+            {
+              "angular_velocity": -0.016747523099184,
+              "linear_velocity": [
+                20.2007904052734,
+                4.47842788696289
+              ],
+              "position": [
+                185.897644042969,
+                611.17578125
+              ],
+              "rotation": 0.0579290315508842
+            },
+            {
+              "angular_velocity": -0.0175984930247068,
+              "linear_velocity": [
+                20.1184272766113,
+                4.26936149597168
+              ],
+              "position": [
+                208.323013305664,
+                604.462768554688
+              ],
+              "rotation": 0.0583894401788712
+            },
+            {
+              "angular_velocity": -0.0079237949103117,
+              "linear_velocity": [
+                20.0850105285645,
+                4.84243679046631
+              ],
+              "position": [
+                150.420150756836,
+                601.106384277344
+              ],
+              "rotation": 0.0577396564185619
+            }
+          ],
+          "rotation": 0.0579187087714672,
+          "torque_limit": 0.0
+        },
+        "bytes": 100328,
+        "camera_origin": [
+          0.0,
+          465.293548583984
+        ],
+        "frame": 113,
+        "full_refresh": false,
+        "native_tick": 60,
+        "pending_bytes": 100328,
+        "pending_rectangles": 14,
+        "physical_tick": 61,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 2970,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 19,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 3782,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "rectangles": 14,
+        "render_serial": 64,
+        "render_tick": 60,
+        "snapshot_serial": 4488,
+        "water": {
+          "active_chunks": 15,
+          "capacity_refusals": 0,
+          "chunks": 660,
+          "completed_tick": 60,
+          "construction_options": {
+            "pressure_bulk_ballistic_pour": 0,
+            "pressure_bulk_inertia": false,
+            "pressure_bulk_transport": false,
+            "pressure_gas_atmosphere_cells": 16384,
+            "pressure_gas_atmosphere_recheck": 0,
+            "pressure_gas_cadence": 1,
+            "pressure_gas_compartment_capacity": 1024,
+            "workbench_ballistic": true,
+            "workbench_face_budget": 48,
+            "workbench_face_min_height": 6,
+            "workbench_face_period": 3,
+            "workbench_face_release": false,
+            "workbench_face_speed": 192,
+            "workbench_fine_cores": false,
+            "workbench_inertial_signed": false,
+            "workbench_pressure_bulk": false,
+            "workbench_pressure_large_repair": true,
+            "workbench_pressure_voyages": false
+          },
+          "enabled": true,
+          "extent": [
+            8192,
+            1024
+          ],
+          "healthy": true,
+          "last_solved_chunks": 512,
+          "last_tasks": 128,
+          "legacy_owner_save_supported": false,
+          "maximum_participants": 4,
+          "native_tick_ms": 89.371399,
+          "parameters": {
+            "active_rows": 32,
+            "adhesion_shift": 1,
+            "body_push": 256,
+            "body_push_by_mass": 1,
+            "calm": 128,
+            "calm_damp_shift": 8,
+            "coast": 32,
+            "damp_shift": 16,
+            "deep_gain": 32,
+            "empty_pour_shift": 2,
+            "floor_gain": 1024,
+            "flow_share_shift": 1,
+            "flux_smoothing": 16,
+            "gain": 32,
+            "gain_confined": 4,
+            "level_shift": 3,
+            "maximum_mass": 32000,
+            "rest_head": 1,
+            "sleep_after": 90,
+            "stick": 128,
+            "stiffness": 256,
+            "wake_peak": 1
+          },
+          "physical_save_supported": true,
+          "pixelboats_checkpoint_supported": true,
+          "pressure_gas_compartment_capacity": 1024,
+          "resident_cell_bytes": 108303360,
+          "rounds": 120,
+          "scheduling_core_size": 64,
+          "session_generation": 3,
+          "spill": {
+            "blobs": 1,
+            "coyote_ticks": 4,
+            "deep_draw": 64,
+            "deferred_deposits": 1188,
+            "deposited_units": 338275,
+            "draw": 127,
+            "draw_head": 255,
+            "enabled": true,
+            "fall": 3,
+            "falling_cells": 142,
+            "falling_units": 11606,
+            "full_face": true,
+            "in_flight_units": 106226,
+            "launch_budget": 128,
+            "launch_capacity_skips": 0,
+            "launch_deferrals": 0,
+            "launch_min": 16,
+            "launch_ms_per_tick": 0.0794555333333333,
+            "launch_refusals": 0,
+            "launch_speed": 256,
+            "launched_parcels": 3615,
+            "launched_units": 247725,
+            "parcel_advance_ms": 0.193336,
+            "parcels": true,
+            "parcels_capacity": 4096,
+            "parcels_live": 1091,
+            "parcels_peak": 1129,
+            "relief_units": 219,
+            "share_shift": 1,
+            "sheet_rate": 64,
+            "spill_faces": 8742,
+            "spill_units": 171996,
+            "stream": 128,
+            "stream_draw": 0,
+            "stream_share": 0
+          },
+          "storage_bytes": 144737992,
+          "substeps": 2,
+          "task_completion": {
+            "completed_dispatches": 600,
+            "completed_tasks": 50174,
+            "mode": "all_workers",
+            "schema": "PUBPRES-TASK-COMPLETION-V1"
+          },
+          "ticks": 60,
+          "transport_configured": false,
+          "version": 2,
+          "water_cells": 883238,
+          "water_quantity": "225278475",
+          "workers_observed": 4,
+          "workers_requested": 4
+        },
+        "world_generation": 3,
+        "world_revision": 1407
+      },
+      {
+        "acknowledged_serial": 93,
+        "body": {
+          "angular_velocity": -0.11130753159523,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 595.834289550781,
+          "instance_id": 1,
+          "linear_velocity": [
+            22.6718444824219,
+            -9.52092742919922
+          ],
+          "mass": 3.5,
+          "model": "pixelboat_motor",
+          "position": [
+            189.114135742188,
+            595.167785644531
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": -0.11130753159523,
+              "linear_velocity": [
+                22.6718444824219,
+                -9.52092742919922
+              ],
+              "position": [
+                189.114135742188,
+                595.167785644531
+              ],
+              "rotation": 0.0590829439461231
+            },
+            {
+              "angular_velocity": -0.113024272024632,
+              "linear_velocity": [
+                23.7856369018555,
+                -8.57329082489014
+              ],
+              "position": [
+                180.636917114258,
+                605.111938476562
+              ],
+              "rotation": 0.0590217635035515
+            },
+            {
+              "angular_velocity": -0.112349137663841,
+              "linear_velocity": [
+                23.892707824707,
+                -10.3629674911499
+              ],
+              "position": [
+                196.608825683594,
+                606.056335449219
+              ],
+              "rotation": 0.0590609721839428
+            },
+            {
+              "angular_velocity": -0.116588346660137,
+              "linear_velocity": [
+                23.1408786773682,
+                -12.8465814590454
+              ],
+              "position": [
+                219.042510986328,
+                599.369384765625
+              ],
+              "rotation": 0.0591579973697662
+            },
+            {
+              "angular_velocity": -0.109669640660286,
+              "linear_velocity": [
+                22.7570381164551,
+                -6.40823173522949
+              ],
+              "position": [
+                161.143676757812,
+                595.94482421875
+              ],
+              "rotation": 0.0590495355427265
+            }
+          ],
+          "rotation": 0.0590829439461231,
+          "torque_limit": 0.0
+        },
+        "bytes": 119664,
+        "camera_origin": [
+          0.0,
+          460.312408447266
+        ],
+        "frame": 144,
+        "full_refresh": false,
+        "native_tick": 90,
+        "pending_bytes": 119664,
+        "pending_rectangles": 17,
+        "physical_tick": 91,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 3776,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 18,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 4388,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "rectangles": 17,
+        "render_serial": 94,
+        "render_tick": 90,
+        "snapshot_serial": 4621,
+        "water": {
+          "active_chunks": 19,
+          "capacity_refusals": 0,
+          "chunks": 660,
+          "completed_tick": 90,
+          "construction_options": {
+            "pressure_bulk_ballistic_pour": 0,
+            "pressure_bulk_inertia": false,
+            "pressure_bulk_transport": false,
+            "pressure_gas_atmosphere_cells": 16384,
+            "pressure_gas_atmosphere_recheck": 0,
+            "pressure_gas_cadence": 1,
+            "pressure_gas_compartment_capacity": 1024,
+            "workbench_ballistic": true,
+            "workbench_face_budget": 48,
+            "workbench_face_min_height": 6,
+            "workbench_face_period": 3,
+            "workbench_face_release": false,
+            "workbench_face_speed": 192,
+            "workbench_fine_cores": false,
+            "workbench_inertial_signed": false,
+            "workbench_pressure_bulk": false,
+            "workbench_pressure_large_repair": true,
+            "workbench_pressure_voyages": false
+          },
+          "enabled": true,
+          "extent": [
+            8192,
+            1024
+          ],
+          "healthy": true,
+          "last_solved_chunks": 512,
+          "last_tasks": 128,
+          "legacy_owner_save_supported": false,
+          "maximum_participants": 4,
+          "native_tick_ms": 105.914393,
+          "parameters": {
+            "active_rows": 32,
+            "adhesion_shift": 1,
+            "body_push": 256,
+            "body_push_by_mass": 1,
+            "calm": 128,
+            "calm_damp_shift": 8,
+            "coast": 32,
+            "damp_shift": 16,
+            "deep_gain": 32,
+            "empty_pour_shift": 2,
+            "floor_gain": 1024,
+            "flow_share_shift": 1,
+            "flux_smoothing": 16,
+            "gain": 32,
+            "gain_confined": 4,
+            "level_shift": 3,
+            "maximum_mass": 32000,
+            "rest_head": 1,
+            "sleep_after": 90,
+            "stick": 128,
+            "stiffness": 256,
+            "wake_peak": 1
+          },
+          "physical_save_supported": true,
+          "pixelboats_checkpoint_supported": true,
+          "pressure_gas_compartment_capacity": 1024,
+          "resident_cell_bytes": 108303360,
+          "rounds": 180,
+          "scheduling_core_size": 64,
+          "session_generation": 3,
+          "spill": {
+            "blobs": 1,
+            "coyote_ticks": 4,
+            "deep_draw": 64,
+            "deferred_deposits": 2870,
+            "deposited_units": 518699,
+            "draw": 127,
+            "draw_head": 255,
+            "enabled": true,
+            "fall": 3,
+            "falling_cells": 146,
+            "falling_units": 12330,
+            "full_face": true,
+            "in_flight_units": 122182,
+            "launch_budget": 128,
+            "launch_capacity_skips": 0,
+            "launch_deferrals": 0,
+            "launch_min": 16,
+            "launch_ms_per_tick": 0.0774794666666667,
+            "launch_refusals": 0,
+            "launch_speed": 256,
+            "launched_parcels": 4795,
+            "launched_units": 339513,
+            "parcel_advance_ms": 0.197888,
+            "parcels": true,
+            "parcels_capacity": 4096,
+            "parcels_live": 1262,
+            "parcels_peak": 1278,
+            "relief_units": 261,
+            "share_shift": 1,
+            "sheet_rate": 64,
+            "spill_faces": 11439,
+            "spill_units": 233816,
+            "stream": 128,
+            "stream_draw": 0,
+            "stream_share": 0
+          },
+          "storage_bytes": 144737992,
+          "substeps": 2,
+          "task_completion": {
+            "completed_dispatches": 900,
+            "completed_tasks": 74262,
+            "mode": "all_workers",
+            "schema": "PUBPRES-TASK-COMPLETION-V1"
+          },
+          "ticks": 90,
+          "transport_configured": false,
+          "version": 2,
+          "water_cells": 883284,
+          "water_quantity": "225278475",
+          "workers_observed": 4,
+          "workers_requested": 4
+        },
+        "world_generation": 3,
+        "world_revision": 2232
+      },
+      {
+        "acknowledged_serial": 123,
+        "body": {
+          "angular_velocity": 0.17133441567421,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 595.834289550781,
+          "instance_id": 1,
+          "linear_velocity": [
+            27.2869262695312,
+            -3.11042618751526
+          ],
+          "mass": 3.5,
+          "model": "pixelboat_motor",
+          "position": [
+            201.71208190918,
+            594.405639648438
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": 0.17133441567421,
+              "linear_velocity": [
+                27.2869262695312,
+                -3.11042618751526
+              ],
+              "position": [
+                201.71208190918,
+                594.405639648438
+              ],
+              "rotation": 0.0710786879062653
+            },
+            {
+              "angular_velocity": 0.170986831188202,
+              "linear_velocity": [
+                25.6029853820801,
+                -4.57794427871704
+              ],
+              "position": [
+                193.116882324219,
+                604.247741699219
+              ],
+              "rotation": 0.0708941072225571
+            },
+            {
+              "angular_velocity": 0.166866540908813,
+              "linear_velocity": [
+                25.4150466918945,
+                -1.85147380828857
+              ],
+              "position": [
+                209.076278686523,
+                605.382568359375
+              ],
+              "rotation": 0.0710879191756248
+            },
+            {
+              "angular_velocity": 0.169148594141006,
+              "linear_velocity": [
+                26.5089702606201,
+                2.01311135292053
+              ],
+              "position": [
+                231.587997436523,
+                598.965209960938
+              ],
+              "rotation": 0.0716155394911766
+            },
+            {
+              "angular_velocity": 0.169788867235184,
+              "linear_velocity": [
+                27.2076740264893,
+                -7.90407371520996
+              ],
+              "position": [
+                173.734283447266,
+                594.847290039062
+              ],
+              "rotation": 0.0708368197083473
+            }
+          ],
+          "rotation": 0.0710786879062653,
+          "torque_limit": 0.0
+        },
+        "bytes": 131108,
+        "camera_origin": [
+          0.0,
+          459.52001953125
+        ],
+        "frame": 172,
+        "full_refresh": false,
+        "native_tick": 120,
+        "pending_bytes": 131108,
+        "pending_rectangles": 16,
+        "physical_tick": 121,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5894,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 15,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 3356,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "rectangles": 16,
+        "render_serial": 124,
+        "render_tick": 120,
+        "snapshot_serial": 4812,
+        "water": {
+          "active_chunks": 19,
+          "capacity_refusals": 0,
+          "chunks": 660,
+          "completed_tick": 120,
+          "construction_options": {
+            "pressure_bulk_ballistic_pour": 0,
+            "pressure_bulk_inertia": false,
+            "pressure_bulk_transport": false,
+            "pressure_gas_atmosphere_cells": 16384,
+            "pressure_gas_atmosphere_recheck": 0,
+            "pressure_gas_cadence": 1,
+            "pressure_gas_compartment_capacity": 1024,
+            "workbench_ballistic": true,
+            "workbench_face_budget": 48,
+            "workbench_face_min_height": 6,
+            "workbench_face_period": 3,
+            "workbench_face_release": false,
+            "workbench_face_speed": 192,
+            "workbench_fine_cores": false,
+            "workbench_inertial_signed": false,
+            "workbench_pressure_bulk": false,
+            "workbench_pressure_large_repair": true,
+            "workbench_pressure_voyages": false
+          },
+          "enabled": true,
+          "extent": [
+            8192,
+            1024
+          ],
+          "healthy": true,
+          "last_solved_chunks": 60,
+          "last_tasks": 32,
+          "legacy_owner_save_supported": false,
+          "maximum_participants": 4,
+          "native_tick_ms": 39.846696,
+          "parameters": {
+            "active_rows": 32,
+            "adhesion_shift": 1,
+            "body_push": 256,
+            "body_push_by_mass": 1,
+            "calm": 128,
+            "calm_damp_shift": 8,
+            "coast": 32,
+            "damp_shift": 16,
+            "deep_gain": 32,
+            "empty_pour_shift": 2,
+            "floor_gain": 1024,
+            "flow_share_shift": 1,
+            "flux_smoothing": 16,
+            "gain": 32,
+            "gain_confined": 4,
+            "level_shift": 3,
+            "maximum_mass": 32000,
+            "rest_head": 1,
+            "sleep_after": 90,
+            "stick": 128,
+            "stiffness": 256,
+            "wake_peak": 1
+          },
+          "physical_save_supported": true,
+          "pixelboats_checkpoint_supported": true,
+          "pressure_gas_compartment_capacity": 1024,
+          "resident_cell_bytes": 108303360,
+          "rounds": 240,
+          "scheduling_core_size": 64,
+          "session_generation": 3,
+          "spill": {
+            "blobs": 1,
+            "coyote_ticks": 4,
+            "deep_draw": 64,
+            "deferred_deposits": 4094,
+            "deposited_units": 653423,
+            "draw": 127,
+            "draw_head": 255,
+            "enabled": true,
+            "fall": 3,
+            "falling_cells": 134,
+            "falling_units": 11609,
+            "full_face": true,
+            "in_flight_units": 124334,
+            "launch_budget": 128,
+            "launch_capacity_skips": 0,
+            "launch_deferrals": 0,
+            "launch_min": 16,
+            "launch_ms_per_tick": 0.06610225,
+            "launch_refusals": 0,
+            "launch_speed": 256,
+            "launched_parcels": 5712,
+            "launched_units": 412157,
+            "parcel_advance_ms": 3.01582,
+            "parcels": true,
+            "parcels_capacity": 4096,
+            "parcels_live": 1269,
+            "parcels_peak": 1286,
+            "relief_units": 298,
+            "share_shift": 1,
+            "sheet_rate": 64,
+            "spill_faces": 13618,
+            "spill_units": 284204,
+            "stream": 128,
+            "stream_draw": 0,
+            "stream_share": 0
+          },
+          "storage_bytes": 144737992,
+          "substeps": 2,
+          "task_completion": {
+            "completed_dispatches": 1200,
+            "completed_tasks": 81210,
+            "mode": "all_workers",
+            "schema": "PUBPRES-TASK-COMPLETION-V1"
+          },
+          "ticks": 120,
+          "transport_configured": false,
+          "version": 2,
+          "water_cells": 883312,
+          "water_quantity": "225278475",
+          "workers_observed": 4,
+          "workers_requested": 4
+        },
+        "world_generation": 3,
+        "world_revision": 2728
+      },
+      {
+        "acknowledged_serial": 149,
+        "body": {
+          "angular_velocity": -0.225533321499825,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 595.834289550781,
+          "instance_id": 1,
+          "linear_velocity": [
+            27.0400161743164,
+            8.85472679138184
+          ],
+          "mass": 3.5,
+          "model": "pixelboat_motor",
+          "position": [
+            215.275909423828,
+            593.345153808594
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": -0.225533321499825,
+              "linear_velocity": [
+                27.0400161743164,
+                8.85472679138184
+              ],
+              "position": [
+                215.275909423828,
+                593.345153808594
+              ],
+              "rotation": 0.0742490738630295
+            },
+            {
+              "angular_velocity": -0.224358752369881,
+              "linear_velocity": [
+                29.2548828125,
+                10.8039665222168
+              ],
+              "position": [
+                206.648849487305,
+                603.159606933594
+              ],
+              "rotation": 0.0742267966270447
+            },
+            {
+              "angular_velocity": -0.228227630257607,
+              "linear_velocity": [
+                29.5297241210938,
+                7.19940423965454
+              ],
+              "position": [
+                222.604598999023,
+                604.346130371094
+              ],
+              "rotation": 0.074256531894207
+            },
+            {
+              "angular_velocity": -0.228365004062653,
+              "linear_velocity": [
+                28.0959892272949,
+                2.12347006797791
+              ],
+              "position": [
+                245.137145996094,
+                598.000183105469
+              ],
+              "rotation": 0.0743280574679375
+            },
+            {
+              "angular_velocity": -0.223868161439896,
+              "linear_velocity": [
+                27.113826751709,
+                15.1656360626221
+              ],
+              "position": [
+                187.296875,
+                593.697875976562
+              ],
+              "rotation": 0.0742036029696465
+            }
+          ],
+          "rotation": 0.0742490738630295,
+          "torque_limit": 0.0
+        },
+        "bytes": 2794802,
+        "camera_origin": [
+          0.0,
+          457.800354003906
+        ],
+        "frame": 190,
+        "full_refresh": false,
+        "native_tick": 149,
+        "pending_bytes": 2794802,
+        "pending_rectangles": 344,
+        "physical_tick": 151,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 15515,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 54,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 66994,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "rectangles": 344,
+        "render_serial": 153,
+        "render_tick": 149,
+        "snapshot_serial": 5004,
+        "water": {
+          "active_chunks": 20,
+          "capacity_refusals": 0,
+          "chunks": 660,
+          "completed_tick": 149,
+          "construction_options": {
+            "pressure_bulk_ballistic_pour": 0,
+            "pressure_bulk_inertia": false,
+            "pressure_bulk_transport": false,
+            "pressure_gas_atmosphere_cells": 16384,
+            "pressure_gas_atmosphere_recheck": 0,
+            "pressure_gas_cadence": 1,
+            "pressure_gas_compartment_capacity": 1024,
+            "workbench_ballistic": true,
+            "workbench_face_budget": 48,
+            "workbench_face_min_height": 6,
+            "workbench_face_period": 3,
+            "workbench_face_release": false,
+            "workbench_face_speed": 192,
+            "workbench_fine_cores": false,
+            "workbench_inertial_signed": false,
+            "workbench_pressure_bulk": false,
+            "workbench_pressure_large_repair": true,
+            "workbench_pressure_voyages": false
+          },
+          "enabled": true,
+          "extent": [
+            8192,
+            1024
+          ],
+          "healthy": true,
+          "last_solved_chunks": 66,
+          "last_tasks": 36,
+          "legacy_owner_save_supported": false,
+          "maximum_participants": 4,
+          "native_tick_ms": 26.695096,
+          "parameters": {
+            "active_rows": 32,
+            "adhesion_shift": 1,
+            "body_push": 256,
+            "body_push_by_mass": 1,
+            "calm": 128,
+            "calm_damp_shift": 8,
+            "coast": 32,
+            "damp_shift": 16,
+            "deep_gain": 32,
+            "empty_pour_shift": 2,
+            "floor_gain": 1024,
+            "flow_share_shift": 1,
+            "flux_smoothing": 16,
+            "gain": 32,
+            "gain_confined": 4,
+            "level_shift": 3,
+            "maximum_mass": 32000,
+            "rest_head": 1,
+            "sleep_after": 90,
+            "stick": 128,
+            "stiffness": 256,
+            "wake_peak": 1
+          },
+          "physical_save_supported": true,
+          "pixelboats_checkpoint_supported": true,
+          "pressure_gas_compartment_capacity": 1024,
+          "resident_cell_bytes": 108303360,
+          "rounds": 298,
+          "scheduling_core_size": 64,
+          "session_generation": 3,
+          "spill": {
+            "blobs": 1,
+            "coyote_ticks": 4,
+            "deep_draw": 64,
+            "deferred_deposits": 4762,
+            "deposited_units": 794658,
+            "draw": 127,
+            "draw_head": 255,
+            "enabled": true,
+            "fall": 3,
+            "falling_cells": 141,
+            "falling_units": 11693,
+            "full_face": true,
+            "in_flight_units": 114514,
+            "launch_budget": 128,
+            "launch_capacity_skips": 0,
+            "launch_deferrals": 0,
+            "launch_min": 16,
+            "launch_ms_per_tick": 0.0606561744966443,
+            "launch_refusals": 0,
+            "launch_speed": 256,
+            "launched_parcels": 6610,
+            "launched_units": 483388,
+            "parcel_advance_ms": 0.548755,
+            "parcels": true,
+            "parcels_capacity": 4096,
+            "parcels_live": 1235,
+            "parcels_peak": 1301,
+            "relief_units": 343,
+            "share_shift": 1,
+            "sheet_rate": 64,
+            "spill_faces": 15675,
+            "spill_units": 332584,
+            "stream": 128,
+            "stream_draw": 0,
+            "stream_share": 0
+          },
+          "storage_bytes": 144737992,
+          "substeps": 2,
+          "task_completion": {
+            "completed_dispatches": 1490,
+            "completed_tasks": 88215,
+            "mode": "all_workers",
+            "schema": "PUBPRES-TASK-COMPLETION-V1"
+          },
+          "ticks": 149,
+          "transport_configured": false,
+          "version": 2,
+          "water_cells": 883453,
+          "water_quantity": "225278475",
+          "workers_observed": 4,
+          "workers_requested": 4
+        },
+        "world_generation": 3,
+        "world_revision": 3303
+      }
+    ],
+    "rendering_driver": "opengl3",
+    "semantic_ticks": 194,
+    "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+    "suite": "pixelboats_principal_graphical_display",
+    "views": [
+      {
+        "camera_origin": [
+          87.6800003051758,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_0",
+        "label": "Start Harbour",
+        "native_material": 58,
+        "native_probe": [
+          327,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 94,
+        "screenshot": "principal-view-00.png",
+        "screenshot_sha256": "3f7e3938ad347348332762f03f839cc07f2d79a9d31f5a5ec7141ad1ae080282",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          925.08447265625,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_1",
+        "label": "Calm Reach",
+        "native_material": 58,
+        "native_probe": [
+          1165,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 112,
+        "screenshot": "principal-view-01.png",
+        "screenshot_sha256": "06c95f690066746e1af4765ce5b7667fede7d3ae2dd14ad142ec5381bc24eecc",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          1762.48889160156,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_2",
+        "label": "Needle Channel",
+        "native_material": 58,
+        "native_probe": [
+          2002,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 115,
+        "screenshot": "principal-view-02.png",
+        "screenshot_sha256": "2beed15e7017c2bbe28992069ad86b69798b07295e0d010dc96bf0cc02a2b51b",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          2599.89331054688,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_3",
+        "label": "Shoal Bank",
+        "native_material": 58,
+        "native_probe": [
+          2839,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 82,
+        "screenshot": "principal-view-03.png",
+        "screenshot_sha256": "30f599318906d07c09e5ae73fc9b2d0530753e99fd0524134980a37bebd795e5",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          3437.2978515625,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_4",
+        "label": "Outer Sound",
+        "native_material": 58,
+        "native_probe": [
+          3677,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 183,
+        "screenshot": "principal-view-04.png",
+        "screenshot_sha256": "7a39966a7edd300d470c36fb632ff30d4fac4df0c9335788a6118ed4eb058194",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          4274.7021484375,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_5",
+        "label": "Skerry Passage",
+        "native_material": 58,
+        "native_probe": [
+          4514,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 121,
+        "screenshot": "principal-view-05.png",
+        "screenshot_sha256": "f139d2de6b9e49e47345c31351d6b036386fa0450f685287684df72b563afffe",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          5112.1064453125,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_6",
+        "label": "Rough Reach",
+        "native_material": 58,
+        "native_probe": [
+          5352,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 121,
+        "screenshot": "principal-view-06.png",
+        "screenshot_sha256": "0e85c7da49e6cdd01ec1977749f17b33910ce2cf85958b8c3a24cbf27b104857",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          5949.51123046875,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_7",
+        "label": "Old Waterworks",
+        "native_material": 58,
+        "native_probe": [
+          6189,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 114,
+        "screenshot": "principal-view-07.png",
+        "screenshot_sha256": "327c3e249d4c0bef011574b72b0f9cb85e63044a59a98ea4c6d9652489ff1fef",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          6786.91552734375,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_8",
+        "label": "Stone Narrows",
+        "native_material": 58,
+        "native_probe": [
+          7026,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 104,
+        "screenshot": "principal-view-08.png",
+        "screenshot_sha256": "00ab8f73a3cf97458261c50d78df7f8c5c07dc79b3ee951714d7a0ca31bc8b12",
+        "view_size": [
+          480,
+          270
+        ]
+      },
+      {
+        "camera_origin": [
+          7624.31982421875,
+          754.0
+        ],
+        "framebuffer_size": [
+          1409,
+          793
+        ],
+        "id": "landmark_9",
+        "label": "Far Harbour",
+        "native_material": 58,
+        "native_probe": [
+          7864,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 182,
+        "physical_tick": 181,
+        "probe_in_view": true,
+        "publication": {
+          "backend": "full",
+          "backend_submit_usec": 5189,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 2654,
+          "driver": "opengl3",
+          "emission_proof_requested": false,
+          "emission_proof_supported": false,
+          "emission_reuse": {
+            "active": false,
+            "content_strategy": "publication_identity",
+            "default_enabled": false,
+            "exact_content_reuses": 0,
+            "fills": 0,
+            "guarded_reuses": 0,
+            "invalidations": 0,
+            "pending_draw": false,
+            "program_valid": false,
+            "reason": "disabled",
+            "retired": false,
+            "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+            "world_generation": -1,
+            "zero_emission_reuses": 0
+          },
+          "exact_material_upload": {
+            "avoided_bytes": 0,
+            "enabled": false,
+            "engine_supported": false,
+            "literal_uploads": 0,
+            "publications": 0,
+            "retained_bytes": 0,
+            "reused_uploads": 0,
+            "scope": "identical full input transfer only; all rendering and completion authority retained",
+            "textures": 0
+          },
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 33085,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "exact_upload_avoided_bytes": 0,
+            "exact_upload_comparison_usec": 0,
+            "exact_upload_enabled": false,
+            "exact_upload_engine_supported": false,
+            "exact_upload_reuses": 0,
+            "last_exact_upload_reused": false,
+            "proved_prefix_region": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "publication_count": 0,
+            "reason": "owner_or_publication_contract_refused",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "measured",
+          "palette_material_domain_requested": true,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": [
+              0,
+              0
+            ],
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "pre_draw_owner_refused",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 16777216,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "sampled_colours": 47,
+        "screenshot": "principal-view-09.png",
+        "screenshot_sha256": "19fedde8e89599d73cc08f4c6936b29413acd4f62fd3e354748027f242bf593c",
+        "view_size": [
+          480,
+          270
+        ]
+      }
+    ]
+  }
+]

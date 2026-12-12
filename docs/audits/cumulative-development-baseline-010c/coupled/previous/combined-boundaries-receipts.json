@@ -1,0 +1,53 @@
+{
+  "scope": "C independent combined runtime boundary cases; originals and corrected runs retained separately",
+  "owner_hardware_performance_qualified": false,
+  "cases": [
+    {
+      "case": "native-admission-c37afac8",
+      "source_revision": "c37afac8b782e0967b30c744173b4d2a140189d2",
+      "native_sha256": "d974974315b27dc275e47dd81ecd3da100cea1241a6f2db2805961bb45dfd0d0",
+      "checks": 53,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "5f05faa2fe7e0d3ce3677c7621ff5b58aed5d76b25a8ce819d510fb899e3f539",
+      "log": "/workspace/scratch/0765483ff21b/coupled-evidence/native-admission-c37afac8.log"
+    },
+    {
+      "case": "water-restore-before-c37afac8",
+      "source_revision": "c37afac8b782e0967b30c744173b4d2a140189d2",
+      "native_sha256": "d974974315b27dc275e47dd81ecd3da100cea1241a6f2db2805961bb45dfd0d0",
+      "checks": 23,
+      "ok": false,
+      "failures": [
+        "boat Restore start preserves Fast Lip3 rather than maritime2 or unsubmitted4",
+        "Restore leaves unapplied Water controls staged while native readback stays accepted",
+        "actual cumulative B2, approximate gas and worker choices are applied in the boat environment"
+      ],
+      "log_sha256": "9e4aa205e47c8bdccf81e07e34c18edbe275210b471ba031b0314b76baf69d60",
+      "log": "/workspace/scratch/0765483ff21b/coupled-evidence/water-restore-before-c37afac8.log"
+    },
+    {
+      "case": "water-restore-fixed-f991aaad",
+      "source_revision": "f991aaad27a8622d198a10e68f8e905222fe265d",
+      "native_sha256": "d974974315b27dc275e47dd81ecd3da100cea1241a6f2db2805961bb45dfd0d0",
+      "checks": 23,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "9d8428e3269616965de1d395cb1420ad933aab67d5f69c01c506392205232fcd",
+      "log": "/workspace/scratch/0765483ff21b/coupled-evidence/water-restore-fixed-f991aaad.log"
+    },
+    {
+      "case": "water-controls-f991aaad",
+      "source_revision": "f991aaad27a8622d198a10e68f8e905222fe265d",
+      "native_sha256": "d974974315b27dc275e47dd81ecd3da100cea1241a6f2db2805961bb45dfd0d0",
+      "checks": 52,
+      "ok": false,
+      "failures": [
+        "fresh marine owner has one worker and one physical vessel",
+        "dry vessel reset retires old physical owner without duplicate bodies"
+      ],
+      "log_sha256": "35387e5c018c5698a1cda9c70419afe5ded2200e2d5966ec334a842d1ceb47d5",
+      "log": "/workspace/scratch/0765483ff21b/coupled-evidence/water-controls-f991aaad.log"
+    }
+  ]
+}

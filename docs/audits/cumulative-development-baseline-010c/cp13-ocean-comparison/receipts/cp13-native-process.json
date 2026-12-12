@@ -1,0 +1,46 @@
+{
+  "source_revision": "519482693611b1d5602218f5b77219cc10b12a69",
+  "source_tree": "815da50a7ebb35fc4dc0e9cbd4cd705fe7ca9631",
+  "native_sha256": "41043cc15dc48591efa0f0da4be9270a8411b6c6ddb6623302127c06eacb05d2",
+  "product_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "product_patch_bytes": 0,
+  "case": "large_native_principal",
+  "fixture": "test_pixelboats_large_world_native.gd",
+  "fixture_sha256": "cbd2f6abdf4eb87a3dcc4cc4070dfe1c8b43f90b79ddac3f6aa28c63495b0ff5",
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/workspace/scratch/0765483ff21b/pixelboats-cp13-diagnostic/godot",
+    "--script",
+    "res://tests/test_pixelboats_large_world_native.gd",
+    "--",
+    "--canvas=long_coast"
+  ],
+  "environment": {
+    "DISPLAY": null,
+    "LIBGL_ALWAYS_SOFTWARE": null,
+    "GODOT_SILENCE_ROOT_WARNING": "1",
+    "XDG_DATA_HOME": "/workspace/scratch/0765483ff21b/boat-cp13-performance/large_native_principal/user-data",
+    "XDG_CONFIG_HOME": "/workspace/scratch/0765483ff21b/boat-cp13-performance/large_native_principal/user-config",
+    "XDG_CACHE_HOME": "/workspace/scratch/0765483ff21b/boat-cp13-performance/large_native_principal/user-cache",
+    "CYBERSAND_PIXELBOATS_OUTPUT": "/workspace/scratch/0765483ff21b/boat-cp13-performance/large_native_principal",
+    "CYBERSAND_SOURCE_REVISION": "519482693611b1d5602218f5b77219cc10b12a69",
+    "CYBERSAND_RENDER_PENDING_COMPACT": null,
+    "CYBERSAND_PIXELBOATS_QUALIFICATION_WORKERS": null
+  },
+  "wall_limit_seconds": 720,
+  "cleared_diagnostic_environment_keys": [],
+  "original_fixture_unchanged": true,
+  "owner_hardware_performance_qualified": false,
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 35.84893414900034,
+  "errors": [],
+  "summaries": [
+    "PIXELBOATS_LARGE_WORLD_NATIVE PASS checks=1135 canvases=1 warmup_per_canvas=64 measured_per_canvas=128 no_gpu_fps_claim=true"
+  ],
+  "structured_result_count": 1,
+  "source_and_native_unchanged_at_end": true,
+  "console_sha256": "afb0174adbb5368649f4ccfeaf99f4d8abaaebcafcc5816e4c003765c792ecf6"
+}

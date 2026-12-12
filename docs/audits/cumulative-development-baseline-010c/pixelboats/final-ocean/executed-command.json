@@ -1,0 +1,24 @@
+{
+  "record_kind": "actual command transcribed from executed runner start line",
+  "scope": "first-invocation-audio-fallback",
+  "command": [
+    "/usr/local/bin/godot",
+    "--rendering-method",
+    "gl_compatibility",
+    "--path",
+    "/workspace/scratch/0765483ff21b/cybersand/godot",
+    "--script",
+    "res://tests/test_pixelboats_large_world_display.gd"
+  ],
+  "display": "127.0.0.1:197",
+  "libgl_always_software": "1",
+  "other_mission_lanes": "Root, A and C reported idle throughout both ocean measurements; root source/runtime held frozen",
+  "renderer_from_console": "OpenGL4.5 Compatibility, Mesa25.0.7-2+deb13u1, llvmpipe LLVM19.1.7 256bits",
+  "fixture_sha256": "82872483bc55a1af564befd45904e5fab1316b9d8a6ec936ab1ad9d4b3b5ee37",
+  "process_exit": 0,
+  "runner_exit": 1,
+  "retained_diagnostics": [
+    "ERROR: Condition \"status < 0\" is true. Returning: ERR_CANT_OPEN"
+  ],
+  "audio_difference": "default ALSA unavailable, automatic Dummy fallback"
+}

@@ -1,0 +1,8 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+PIXELTANKS_WORKSHOP_READY
+PIXELTANKS_USER_DATA_DIR: /home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox
+CYBERSAND_WINDOW_PLACEMENT {"client_size":[64,64],"display":"headless","disposition":"host_preserved","moved":false,"physical_display_qualified":false,"viewport_size":[1920.0,1080.0]}
+TANK_F2_RETIRE {"active_objects":0,"before_tick":12,"failures":[],"scene":"res://feature_launcher.tscn"}

@@ -1,0 +1,226 @@
+{
+  "schema": "cumulative-development-baseline-010c-cp13-ocean-audit-v1",
+  "scope": "Bounded complete-checkpoint performance comparison; exact donor source unchanged; no runtime promotion, optimization or numerical edits.",
+  "donor": {
+    "source": "519482693611b1d5602218f5b77219cc10b12a69",
+    "tree": "815da50a7ebb35fc4dc0e9cbd4cd705fe7ca9631",
+    "native_sha256": "41043cc15dc48591efa0f0da4be9270a8411b6c6ddb6623302127c06eacb05d2",
+    "native_bytes": 5880032
+  },
+  "cumulative": {
+    "application_source": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+    "application_tree": "5aa5b592751945f944e4b65aab0417165069de1e",
+    "native_source": "cb00a33e008fc418bbbf1ccf28edb7c203925adb",
+    "native_source_tree": "db0b0c0d320190829f09a2ed63ca705cda24f415",
+    "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+    "native_bytes": 9070960
+  },
+  "same_toolchain": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "linker": "GNU ld (GNU Binutils for Debian) 2.44",
+    "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "godot_cpp_archive_sha256": "cb862846acae28ffab8166b74a12bacf3cb3e21acbad0eb5e316f779b6e6fcd6",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "diagnostic_drift_explicit": true
+  },
+  "dependency_substitution": {
+    "original_donor_rapier_lfs_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "comparison_rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "reason": "Match final cumulative Godot4.7.2/GCC14/platform dependency by parent instruction; not an exact original owner-machine release reproduction"
+  },
+  "fixture_comparisons": [
+    {
+      "path": "godot/tests/test_pixelboats_large_world.gd",
+      "donor_sha256": "95c38ef4d336685cbee6347766c3aef8fd7a9bcd6eb7e362f70ed5c308a12f79",
+      "cumulative_sha256": "95c38ef4d336685cbee6347766c3aef8fd7a9bcd6eb7e362f70ed5c308a12f79",
+      "equal": true
+    },
+    {
+      "path": "godot/tests/test_pixelboats_large_world_display.gd",
+      "donor_sha256": "f07f1e2342d53481c75cd225d2d0ad5df6d0671acffeca769f5a860afacff2cd",
+      "cumulative_sha256": "82872483bc55a1af564befd45904e5fab1316b9d8a6ec936ab1ad9d4b3b5ee37",
+      "equal": false
+    },
+    {
+      "path": "godot/tests/test_pixelboats_large_world_native.gd",
+      "donor_sha256": "cbd2f6abdf4eb87a3dcc4cc4070dfe1c8b43f90b79ddac3f6aa28c63495b0ff5",
+      "cumulative_sha256": "cbd2f6abdf4eb87a3dcc4cc4070dfe1c8b43f90b79ddac3f6aa28c63495b0ff5",
+      "equal": true
+    },
+    {
+      "path": "godot/scripts/pixelboats_scenes.gd",
+      "donor_sha256": "7ce07d2fc9dc34059d78ecaaba2743762abba18dd8d0335e80f82e6737e05640",
+      "cumulative_sha256": "7ce07d2fc9dc34059d78ecaaba2743762abba18dd8d0335e80f82e6737e05640",
+      "equal": true
+    },
+    {
+      "path": "godot/scripts/pixelboats_canvas.gd",
+      "donor_sha256": "4242f9048b8eed62abf97bb4347932b949276ea7318a5c18111b144aa8564d4f",
+      "cumulative_sha256": "4242f9048b8eed62abf97bb4347932b949276ea7318a5c18111b144aa8564d4f",
+      "equal": true
+    },
+    {
+      "path": "native/include/cybersand/wave_flow.hpp",
+      "donor_sha256": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+      "cumulative_sha256": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+      "equal": true
+    },
+    {
+      "path": "native/include/cybersand/liquid_solver_policy.hpp",
+      "donor_sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "cumulative_sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "equal": true
+    }
+  ],
+  "baseline_native_row_extraction": "receipts/cumulative-native-result.json is parsed directly from the attached cumulative-native.log PIXELBOATS_LARGE_WORLD_NATIVE_ROW line. The unmodified original runner did not treat _ROW as a _RESULT marker.",
+  "graphics_limit": "UNMATCHED actual camera/crop dimensions; observations retained without percent rendering comparison.",
+  "attribution_limit": "Complete CP13 donor checkpoint versus complete cumulative checkpoint on the same hosted platform; not causal attribution to Mission010C alone.",
+  "native_scope_limit": "Steady128-tick native simulation/publication interval; not uniform slowdown of initialization, persistence or complete fixture wall.",
+  "processes_retired": true,
+  "product_sources_changed": false,
+  "screenshots_in_source_process_directories": "The two original graphical result receipts retain all10 screenshot filenames, SHA256 values, actual crop/view dimensions and native-material witnesses. PNGs are not duplicated into this text audit.",
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "bytes": 17,
+      "sha256": "e34dfc770c4134767b196cb2b64de704c438d4edd8ce88d8d7c0bc88dcb6e2bd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11526,
+      "sha256": "9070ec5a46b53f02e579e0b17f582f4d97e3420fa944595caac024391da50828"
+    },
+    {
+      "path": "comparison.json",
+      "bytes": 9497,
+      "sha256": "f19b521f1b4caaa5c5cd1d53f354950c51a76b921cbcc222f9f4dd38e821040e"
+    },
+    {
+      "path": "default-and-construction-source.diff",
+      "bytes": 69988,
+      "sha256": "a6ca8d8833c49a02bb4272320bfd7a9b12c1218ad46d42a6d79cbc66fd946c54"
+    },
+    {
+      "path": "display-fixture.diff",
+      "bytes": 2536,
+      "sha256": "c6f9e7397b063763c2310099212f668570009cddf8b364554accddebe1d7152a"
+    },
+    {
+      "path": "logs/cp13-build-command.log",
+      "bytes": 2287,
+      "sha256": "3050ac5017a8a501c8e4cd7fa129a36384c1b05f3014c150fe6c8bbd9c598ee6"
+    },
+    {
+      "path": "logs/cp13-build.log",
+      "bytes": 21954,
+      "sha256": "c682010ad0052a456c53749747b3e448749e733d3ca627a35abfe83574e1bfef"
+    },
+    {
+      "path": "logs/cp13-editor-import.log",
+      "bytes": 74820,
+      "sha256": "8502ae6e180ee45b787f2c4b50fb88ec438823b17a3b3382a88d856587756cb6"
+    },
+    {
+      "path": "logs/cp13-graphical.log",
+      "bytes": 48021,
+      "sha256": "70dc9e201d59b7f355c84dd3b42dc80b14571b5812c44c35f20b7ef94b841d54"
+    },
+    {
+      "path": "logs/cp13-native.log",
+      "bytes": 1895,
+      "sha256": "afb0174adbb5368649f4ccfeaf99f4d8abaaebcafcc5816e4c003765c792ecf6"
+    },
+    {
+      "path": "logs/cumulative-graphical.log",
+      "bytes": 91031,
+      "sha256": "f9e4ed9731fff1c353ab13b3bdd4c395816f2e3a3029fd1c7df906baa0306a4c"
+    },
+    {
+      "path": "logs/cumulative-native.log",
+      "bytes": 1897,
+      "sha256": "0f6208cefb633c0e6deffff9a28346b46af8968c67bde95d56c97f13462c4faf"
+    },
+    {
+      "path": "receipts/cp13-compilation.json",
+      "bytes": 27552,
+      "sha256": "52ca724a6b29d3c72cc4e32cc79fc940c5dcd6d8ed9b721414816e9dfe134a61"
+    },
+    {
+      "path": "receipts/cp13-editor-import.json",
+      "bytes": 267,
+      "sha256": "21af1e3927c23a2ebc3335ea1a28eb448d159b1d5340fa8731b9761b2bf97222"
+    },
+    {
+      "path": "receipts/cp13-graphical-display.txt",
+      "bytes": 26139,
+      "sha256": "8c199cb663676d9b3b1a4c686771c390a4203e9cac0b317616f1a034b3d2d425"
+    },
+    {
+      "path": "receipts/cp13-graphical-process.json",
+      "bytes": 1965,
+      "sha256": "074bbf3cfdcc0a723704c9b576217e24cb5db2e30fb028308bb7020bfe132b48"
+    },
+    {
+      "path": "receipts/cp13-graphical-result.json",
+      "bytes": 75374,
+      "sha256": "5dedd55262db5bf609bff5c0a8fb941237463383d67d9a54d5323005d7fc19d5"
+    },
+    {
+      "path": "receipts/cp13-native-process.json",
+      "bytes": 2101,
+      "sha256": "ae89af8389f96eb1b743259450e81a7865cc7b03c293661b036970057de896a2"
+    },
+    {
+      "path": "receipts/cp13-native-result.json",
+      "bytes": 1784,
+      "sha256": "f4e8bad30f84d30ac159c363f77c534a8bcb7f25ceec8f2d812dcad7f6d3590d"
+    },
+    {
+      "path": "receipts/cp13-plan.json",
+      "bytes": 5670,
+      "sha256": "0056a4f82ccc1073314ee7db70b4992980fa527c44f1f834d5fb3b6f0485ff7b"
+    },
+    {
+      "path": "receipts/cp13-runtime.json",
+      "bytes": 3616,
+      "sha256": "dfb08fb7fe54b0b194a1b9450ae4a5bdc49fc57682e3d1956d86b5f088bc2d94"
+    },
+    {
+      "path": "receipts/cumulative-graphical-process.json",
+      "bytes": 1194,
+      "sha256": "d069a0405b1a8b0ff8cb2dcccb53abe4371efce829597fce257415a411e040e7"
+    },
+    {
+      "path": "receipts/cumulative-graphical-result.json",
+      "bytes": 143323,
+      "sha256": "be6a014f8fc7647322bab9bf900f6d2c57ad699c720a2ddb358c2af3339bcd39"
+    },
+    {
+      "path": "receipts/cumulative-native-process.json",
+      "bytes": 1050,
+      "sha256": "0a2e732e2704f18517e9101e76ce75f4373d99567d2c9d8d2fa9e0d262697574"
+    },
+    {
+      "path": "receipts/cumulative-native-result.json",
+      "bytes": 1786,
+      "sha256": "9c5a22febf524ed859eb8f836dbdd9e2cd6051da68a32ab84c08e87b7b56658d"
+    },
+    {
+      "path": "receipts/cumulative-runtime.json",
+      "bytes": 1702,
+      "sha256": "d46c96f30a08bf488af8004815ee38c0a4c8a0201f4fd9208bbabf39e0c29e7f"
+    },
+    {
+      "path": "receipts/xorg.conf",
+      "bytes": 709,
+      "sha256": "be4876480c6151b4eacbc1a4b4fd54e94588b7eeaeecb92c8ac20433cd581766"
+    }
+  ],
+  "inactive_pressure_budget_difference": {
+    "cp13_head_repair_cell_budget": 4194304,
+    "cumulative_head_repair_cell_budget": 268435456,
+    "derived_large_repair_readback": "false to true",
+    "scope": "PF-only metadata; no enabled PressureFlow transport or head repair in either original Wave workload"
+  }
+}

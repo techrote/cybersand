@@ -1,0 +1,138 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ERROR: legacy exact cells migrate without inventing mechanism history
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] law_witness (res://tests/test_pixelboats_marine_flooding.gd:57)
+       [2] _initialize (res://tests/test_pixelboats_pressure_bulk_flooding.gd:36)
+ERROR: PF bulk has distinct native physical identity
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] _initialize (res://tests/test_pixelboats_pressure_bulk_flooding.gd:37)
+PIXELBOATS_PRESSURE_BULK_FLOODING_METRICS Array[Dictionary]([{
+"breached": {
+"added_mass": 0.004941176470588235,
+"bilge": false,
+"bilge_per_second": 64.0,
+"blocked_outlets": 3,
+"breach_a": 0.8,
+"breach_b": 0.0,
+"capacity": 42840,
+"center_of_mass_local": Vector2(-7.115927, 0.5467836),
+"compartment_columns": 14,
+"compartment_quantities": PackedInt32Array(17442, 0),
+"compartment_rows": 6,
+"cumulative_discharge": 21761,
+"cumulative_ingress": 39203,
+"discharge_total": 21761,
+"dry_intakes": 0,
+"emergency_blow": false,
+"generation": 2,
+"grid_origin": Vector2(-14, -3),
+"incoming_velocity": Vector2(1.1132813, 0),
+"incoming_velocity_estimated": true,
+"inertia": 24.791287844756067,
+"ingress_per_second": 32.0,
+"ingress_total": 39203,
+"instance_id": 101,
+"last_discharge": 0,
+"last_ingress": 63,
+"marine": true,
+"mass": 1.368000000000001,
+"occupancy": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 254, 223, 187, 162, 148, 148, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"quantity": 17442,
+"quantity_per_cell": 255,
+"removed_mass": 0.0,
+"revision": 1081,
+"tank_actual_fill": 0.40714285714285714,
+"tank_credit": 0.0,
+"tank_fill": -1.0,
+"tank_rate": 64.0,
+"tank_trim": 1.0,
+"transfer_cells_per_second": 14.823529411764707,
+"transfer_ledger": {
+"ballast_discharge": 0,
+"ballast_ingress": 21420,
+"bilge_discharge": 0,
+"breach_discharge": 341,
+"breach_ingress": 17783,
+"emergency_discharge": 21420,
+"legacy_discharge": 0,
+"legacy_ingress": 0,
+"manifold_transfer": 0,
+"trim_transfer": 10710,
+"valve_ingress": 0,
+"version": 1
+},
+"valve_mask": 0,
+"version": 1,
+"water_density": 0.02
+},
+"external": 5116830,
+"filled": {
+"added_mass": 0.0,
+"bilge": false,
+"bilge_per_second": 64.0,
+"blocked_outlets": 0,
+"breach_a": 0.0,
+"breach_b": 0.0,
+"capacity": 42840,
+"center_of_mass_local": Vector2(0, 1.5),
+"compartment_columns": 14,
+"compartment_quantities": PackedInt32Array(10710, 10710),
+"compartment_rows": 6,
+"cumulative_discharge": 0,
+"cumulative_ingress": 21420,
+"discharge_total": 0,
+"dry_intakes": 0,
+"emergency_blow": false,
+"generation": 2,
+"grid_origin": Vector2(-14, -3),
+"incoming_velocity": Vector2(0, 0),
+"incoming_velocity_estimated": true,
+"inertia": 111.01999999999994,
+"ingress_per_second": 32.0,
+"ingress_total": 21420,
+"instance_id": 101,
+"last_discharge": 0,
+"last_ingress": 0,
+"marine": true,
+"mass": 1.680000000000001,
+"occupancy": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255),
+"quantity": 21420,
+"quantity_per_cell": 255,
+"removed_mass": 0.0,
+"revision": 241,
+"tank_actual_fill": 0.5,
+"tank_credit": 0.0,
+"tank_fill": 0.5,
+"tank_rate": 64.0,
+"tank_trim": 0.0,
+"transfer_cells_per_second": 0.0,
+"transfer_ledger": {
+"ballast_discharge": 0,
+"ballast_ingress": 21420,
+"bilge_discharge": 0,
+"breach_discharge": 0,
+"breach_ingress": 0,
+"emergency_discharge": 0,
+"legacy_discharge": 0,
+"legacy_ingress": 0,
+"manifold_transfer": 0,
+"trim_transfer": 0,
+"valve_ingress": 0,
+"version": 1
+},
+"valve_mask": 0,
+"version": 1,
+"water_density": 0.02
+},
+"final_quantity": 0,
+"solver": "pressure_bulk_b2_maritime_v1",
+"ticks": 1381
+}])
+PIXELBOATS_PRESSURE_BULK_FLOODING: 12451 checks, 2 failures

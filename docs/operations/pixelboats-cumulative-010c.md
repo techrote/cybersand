@@ -17,10 +17,17 @@ owns shared mechanical admission. The boat source uses the ordinary Workbench,
 one native World and its generation-fenced physical actor session. It does not
 depend on compact ObjectShard destruction transitions.
 
-**Draft/HOLD.** Recovering consumer source is separate from qualifying the
-resulting cumulative native runtime and application. Historical Windows source
-and extraction successes below belong to their original source. There is no
-new standalone vehicle evaluator or production runtime promotion in this lane.
+**Recovered core with scoped cumulative qualification.** The final hosted
+application campaign uses source `0be0eaf1a7a30e714e8d55819696434d829f5d13`
+and native SHA256
+`2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8`.
+A bounded matched native cohort measures 44.38% lower throughput than the
+selected CP13 checkpoint; its introduction point within cumulative development
+is not isolated. Source-bound results, original failures and exact evidence are in
+[the PixelBoats 010C audit](../audits/cumulative-development-baseline-010c/pixelboats/README.md).
+Historical Windows source and extraction successes below belong to their
+original source. This hosted campaign does not constitute owner-hardware
+acceptance, a new standalone evaluator or production runtime promotion.
 
 ## Selected source and design choice
 
@@ -54,8 +61,10 @@ outcomes and thresholds are retained.
 
 ### Cumulative implementation checkpoints
 
-These are actual commits in the integration director's cumulative checkout,
-not a claim that the resulting executable has finished qualification:
+These are actual local integration commits in the director's cumulative
+checkout. The published recovery checkpoint is
+`544f9aa195d28358c225623be6dbe22d734a9eb7`; local commit identities are kept
+separate from the final source/runtime qualification below:
 
 | Cumulative commit | Contribution |
 | --- | --- |
@@ -67,6 +76,8 @@ not a claim that the resulting executable has finished qualification:
 | `360b61b97` | Qualified tank-v1 Water sampler under its existing mechanical owner |
 | `1868fa2d8` | Native voyage capture refusal across coherent mechanical custody |
 | `deff3b622` | Shared native maritime adapter reconciled with cumulative ownership and Water contracts |
+| `9d4013257` | Post-dry-Apply qualification reads the actual paused native capsule before a mechanical observation exists |
+| `b1fb8915c` | Current cumulative pressure-voyage validation and explicitly named CYPS4/hash4 adaptation fixtures |
 
 The final admitted head, source-built runtime identity, 010B World interfaces
 and resulting application receipts are recorded by the integration director.
@@ -228,6 +239,22 @@ continuation contract. Coherent Structures/M5 custody is not contained in a
 boat voyage; capture explicitly refuses active or retired coherent registries
 until the native World is replaced.
 
+The cumulative C1024 maritime PressureFlow and B2 continuation domain uses
+**CYPS4 / physical hash version 4**. B2 is bound by the actual law, construction
+options and physical bytes; its presence does not assign a different format
+number in the cumulative World. This is the **historical maritime C1024**
+domain: ballistic construction enabled, B2 pour rate zero, B2 inertia disabled,
+gas cadence one, atmosphere recheck zero and atmosphere threshold 16,384.
+Applying a later cumulative pour, inertia or gas configuration clears voyage
+admission while retaining the requested live physics. Support does not extend
+to continuation of every Water Lab reference profile. A historical donor
+**CYPS8 / hash8** B2 voyage
+is refused explicitly and cannot be relabelled as this domain. Current Wave
+voyages retain their supported Wave continuation identity. Driver settings,
+owned compartment Water and physical body state are captured with the native
+World. Other Water configurations can remain usable for live experiments while
+the dedicated voyage action refuses unsupported continuation domains.
+
 ### Physics Lab experiments and measurements
 
 The six ordinary Physics Lab tabs are **Vessel**, **Anchor and drogue**,
@@ -277,6 +304,19 @@ requested from mechanical authority cover conservative `withdraw_water_quantity`
 and `deposit_water_quantity`, bounded `impart_wave_flow`, read-only B2 carrier
 velocity, Water-only contact partitioning and exact host-mask checkpoint custody.
 They preserve the cumulative World and admitted transport laws.
+The admitted 010B source sequence is `2146dce5939647a7a32f1bc9936b579226d142fa`
+(core APIs), `d4401d863d6015855b6a4d98a51bf798cdd268ea` (observer restore),
+`bd90d8523ab28185baec319c15c78675080cf724` (paired custody and driver guards),
+and `c8f5625833b0df2ec3aab7c8024552ab55313642` (legacy Wave schema admission).
+The final runtime receipt records the director's actual integration identities.
+
+Nonzero owned Water is restored only through the paired private native World
+checkpoint. Public `restore_pixelboat_flooding_state` accepts the exact current
+dry dictionary at a completed tick; it cannot rewrite transfer history or
+reintroduce an incomplete legacy ledger. Direct old fixture migration calls
+that omit `transfer_ledger` and `tank_credit` are therefore deliberately refused.
+The old tests remain unchanged and their failures are separated from the
+current paired save/reopen qualification.
 
 The existing dedicated `MechanicalTerrain` owner dispatches the qualified tank
 v1 Water sampler from `771226f295f8da89fc684d952dd79e2947ed6698` through the same
@@ -306,8 +346,8 @@ is retained; leak validation is not claimed. These checks cover the recovered
 header algorithms, not the resulting GDExtension or coupled application.
 The original tank-v1 pure hydromechanics fixture also passes its **117 checks**
 against the unified CP13 header. The restored tank sampler body matches its
-selected donor exactly after indentation. Actual amphibian operation still
-requires the integrated native adapter and its original application fixture.
+selected donor exactly after indentation. The final shared-runtime tank campaign separately confirms the original
+33-check amphibian fixture; see the tank lane audit for its physical receipts.
 The integration director's combined native hydromechanics fixture at
 `deff3b622` passes **3,007 checks** with the retained tank-v1 assertions and
 maritime population together.
@@ -319,22 +359,108 @@ voyage persistence, tow/rescue/cargo, submerged navigation, large-world display
 and the retained Reef failure. The Workbench fixture gains cumulative shelf and
 persistent-control assertions. A focused applied-Water receipt fixture passes
 25 checks under Godot 4.7.2; this is a value-only metadata test and does not require
-or qualify the still-pending native integration. The recovered original
+or by itself qualify the native integration. The recovered original
 renaissance contracts pass **199,384 checks**, covering all **112 scene/canvas
 pairs** and **11 experiment presets**. The original rectangle construction
 fixture passes **253 checks**, including exact equivalence to its independent
 cell-raster oracle at all seven original canvas sizes. These are authored-source
 and construction checks; no physical traversal or simulation performance is
 inferred from them. The dormant original render
-compaction helper is preserved for fixture loading, but the worker-compaction
-fixture is not admitted while that optional optimization is omitted.
-Resulting-source application receipts belong in
-the cumulative 010C qualification record.
-The original flooding Workbench fixture now additionally stages real Water
-tuning while wet, compares before/after paused native capsule hashes and
-custody on refusal, then requires successful retained Apply after real bilge
-discharge. It parses successfully; its runtime outcome is still pending the
-full native build at this handover checkpoint.
+compaction helper is preserved for fixture loading. Its production opt-in
+integration was not admitted because the cumulative ACK, recovery and immutable
+publication protocol has not been qualified with that journal rewrite. No
+algorithm incompatibility was demonstrated. CP13 enabled it only when
+`CYBERSAND_RENDER_PENDING_COMPACT=1`; its default was **off**. Both the donor
+default and the cumulative worker take full-refresh recovery on journal
+pressure, while the donor's finite tile-grid metadata budget is retained.
+The optional compactor variant is unavailable; its omission alone does not
+establish a regression from donor-default performance.
+
+The final ordinary Workbench fixture passes **276 checks** across 22 measured
+physical phases. Native flooding passes **12,653 checks / 1,801 native ticks**.
+The extended flooding Workbench fixture passes **71 checks**: it stages real
+Water tuning while wet, proves the refusal preserves exact paused physical hash,
+quantity, clocks and owner generation, then completes real bilge discharge and
+successfully applies the retained setting. The post-Apply dry state is checked
+through the actual native capsule; a fresh paused rig has not yet received a
+completed mechanical observation. The earlier added-test observation mistake
+and its failed log remain in the audit.
+
+The final original physical cases additionally pass Water driver/wake (269),
+B2 mechanics (481), towing (44), tank-controlled depth changes and recovery
+(5,355), damaged-vessel bilge recovery under real rough-water forcing (3,313),
+and collision-triggered persistent breach damage (101). These counts include
+repeated per-tick conservation predicates and are not distinct scenario counts.
+The original maritime equipment case passes **33 checks**, including an actual
+2.6-mass submerged cargo lift, over 426 cells of transport and delivery into
+the receiving cradle with the original body identity and roster retained.
+Its 2,715 native / 2,716 physical completions are recorded separately from
+presentation FPS. The original continuous harbour rescue passes **6,743
+checks** over **2,424 native and physical completions**: the original damaged,
+unpowered casualty is towed into shelter, repaired through F9 and emptied by
+the actual bilge. All eleven body identities and the exact 25,348,530-quanta
+external-plus-owned Water inventory are retained. The default supported
+Survey submerged-navigation case passes **6,506 checks**, including powered
+travel below the surface, real shared pump-budget limits, a second depth and
+emergency emptying. The optional Tug variant and full deep expeditions were
+not qualified by this bounded case.
+
+The named cumulative pressure-checkpoint fixture passes **663 checks** with
+standard PF and B2 at the actual CYPS4/hash4 identity, including paused exact
+bytes, unchanged host masks and 64-step deterministic continuation. The original
+B2 format8 expectation is explicitly recorded as false and the original donor
+fixture is preserved unchanged. The audit distinguishes that contract change
+from physical failures. The original Wave voyage creator passes **33 checks**
+and its separate-process reopener **76**. The cumulative B2 creator passes
+**41 checks** and its unchanged original separate-process reopener **60**.
+Both verify exact paused native continuation before actual resumed simulation;
+B2 also preserves host masks, internal cells, Water options and a live tow.
+
+The clean final original Long Coast graphical fixture passes **447 checks**
+at 8192 × 1024, including native far-edge authoring, real piloting, ten bed-material
+views, offscreen simulation and owner retirement. In its 34.803-second live-play
+interval this hosted llvmpipe renderer produces **4.540 rendered FPS** while
+native and physical owners each complete **180 ticks / 5.172 steps per second**.
+Frame p50/p95/p99 is 185.953/396.700/553.595 ms; native step cost is
+92.747/209.888/381.139 ms. Four native workers are requested and observed.
+These measurements are separate from startup, paused display and headless
+fixture rates. The first invocation's ALSA-device failure and automatic Dummy
+fallback remain in the audit; the clean rerun adds explicit Dummy audio and
+changes no source or physical predicate. The result demonstrates low hosted
+interactive throughput and does not close ocean-performance acceptance.
+
+The subsequent [bounded source-matched donor comparison](../audits/cumulative-development-baseline-010c/cp13-ocean-comparison/README.md)
+uses the unchanged original Long Coast native cohort on both complete sources.
+Its twenty workload/frontier values match: the selected CP13 source completes
+51.248 native steps/s, while the cumulative checkpoint completes 28.507,
+**44.38% lower throughput**. Native p50 cost rises from 18.300 to 29.668 ms,
+and p95 from 22.812 to 64.336 ms. This substantial complete-checkpoint difference
+is retained as an open performance finding; the diagnostic does not isolate
+which prior cumulative or integration change introduced it. Common Wave
+parameters match, while the disclosed derived PressureFlow repair-budget
+readback differs. The two graphical runs have different material-view/camera
+sizes, so their FPS values do not establish a matched rendering regression.
+The comparison uses a common hosted toolchain and authenticated Rapier
+substitution, with no owner-hardware equivalence claim.
+
+The original principal pressure consumer passes **1,834 checks** on the same
+8192 × 1024 Archipelago with eleven physical bodies, actual solver readback,
+offscreen motion and exact 208,066,740-quanta Water custody. Its headless
+standard PF window completes 179 native / 180 physical ticks in 36.454 seconds;
+B2 completes 181 / 180 in 31.940 seconds. The reported physical rates are
+4.938 and 5.636 steps/s; rendered FPS is explicitly absent. This is a different
+workload from the graphical Long Coast, so the numbers do not rank Wave
+against PF. The unchanged native Long Coast cohort separately passes 1,135
+checks, including 64 warmup / 128 measured native ticks, 127 local seam edits
+and exact large native World/driver checkpoint continuity. It does not qualify
+a principal vessel/UI voyage roundtrip.
+
+The unchanged original pressure checkpoint, marine flooding, B2 flooding and
+pressure-voyage fixtures retain their failed donor-format or incomplete-legacy
+restore expectations. Their exact results and raw failed logs are in the audit;
+they are not silently counted as passing. Standard PF creator/reopener passes
+40/60 checks under the original fixture, while the new named cumulative B2
+adapter explicitly qualifies the current save domain.
 
 The [owner's ocean navigation report](https://github.com/techrote/cybersand/pull/968#issuecomment-7459026511)
 recorded **5–12 FPS** and failed interactive acceptance. CP13 restored missing Water controls; that restoration did not close

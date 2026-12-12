@@ -1,0 +1,133 @@
+{
+  "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "rows": [
+    {
+      "name": "native-previous-contract",
+      "fixture": "/workspace/scratch/0765483ff21b/coupled-evidence/native_admission_previous_contract.gd",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "/workspace/scratch/0765483ff21b/coupled-evidence/native_admission_previous_contract.gd"
+      ],
+      "returncode": 1,
+      "expected_exit": 1,
+      "seconds": 5.356,
+      "marker_count": 1,
+      "checks": 32,
+      "failures": [
+        "matched fresh compartment adjunct can arrive after preparation"
+      ],
+      "log_sha256": "d5dbbf08026cbe7979ca1a2732f09c1136d0d139509a3a4e9955174f7d8c23fb",
+      "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+      "head_unchanged": true,
+      "expected_superseded_contract_refusal": true
+    },
+    {
+      "name": "native-admission",
+      "fixture": "res://tests/test_cumulative_vehicle_native_admission.gd",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_cumulative_vehicle_native_admission.gd"
+      ],
+      "returncode": 0,
+      "expected_exit": 0,
+      "seconds": 3.495,
+      "marker_count": 1,
+      "checks": 60,
+      "failures": [],
+      "log_sha256": "8409d3fb0528030aeefef270f8c6a92bcbaf5e7979a054c12252b4b84f8a0480",
+      "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+      "head_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "water-controls",
+      "fixture": "res://tests/test_cumulative_vehicle_water_controls.gd",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_cumulative_vehicle_water_controls.gd"
+      ],
+      "returncode": 0,
+      "expected_exit": 0,
+      "seconds": 26.093,
+      "marker_count": 1,
+      "checks": 58,
+      "failures": [],
+      "log_sha256": "7dc320153b256217d58bd6b14065919f9147cd974b57f4c4db9f5de0c6ca332c",
+      "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+      "head_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "water-restore",
+      "fixture": "res://tests/test_cumulative_vehicle_water_restore.gd",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_cumulative_vehicle_water_restore.gd"
+      ],
+      "returncode": 0,
+      "expected_exit": 0,
+      "seconds": 46.344,
+      "marker_count": 1,
+      "checks": 23,
+      "failures": [],
+      "log_sha256": "d46e9c11fe1b8b51d0ae74d7e87e6076ac2faef4c225627edea315856b68ef3e",
+      "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+      "head_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "mechanical-boat-boundaries",
+      "fixture": "res://tests/test_mechanical_boat_boundaries.gd",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_mechanical_boat_boundaries.gd"
+      ],
+      "returncode": 0,
+      "expected_exit": 0,
+      "seconds": 4.64,
+      "marker_count": 1,
+      "checks": 174,
+      "failures": [],
+      "log_sha256": "e925f9b0120588df043de3fb4182594b25d5c7f799cdacb6ac283edf8b5aa882",
+      "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+      "head_unchanged": true,
+      "passed": true
+    }
+  ]
+}

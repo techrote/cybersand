@@ -1,0 +1,425 @@
+{
+  "schema": "cybersand-010c-pixelboats-audit-manifest-v1",
+  "recorded_utc": "2026-12-12T04:35:08.423711+00:00",
+  "executed_source": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "executed_tree": "5aa5b592751945f944e4b65aab0417165069de1e",
+  "executed_native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "note": "No runtime binaries, voyage blobs, user data, generated UIDs or screenshots. Raw console/terminal JSON unchanged; summary paths relocated with original run receipts retained. Independent paired donor evidence belongs to sibling cp13-ocean-comparison audit.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 27567,
+      "sha256": "7c09a73db6586e046feaabf05e8be35cb124c21fbef2da6beb530c8d38fab274"
+    },
+    {
+      "path": "early-combined-core/cavities/console.log",
+      "bytes": 41712,
+      "sha256": "c215c210b3ae47720e95dc223cdb266e246bc45241a4b56fdc0f4fa22f239a63"
+    },
+    {
+      "path": "early-combined-core/flooding_workbench/console.log",
+      "bytes": 35360,
+      "sha256": "eb667fd73578c9fef7cd73e2af87e6c62dbdc41d67c0a724b896952e6990fb51"
+    },
+    {
+      "path": "early-combined-core/geometry/console.log",
+      "bytes": 5678,
+      "sha256": "2cc248b8a41f778e12332e741aa3e45b8f47d44e8a7dedbf5d2691c8ee9a9b03"
+    },
+    {
+      "path": "early-combined-core/hydromechanics/console.log",
+      "bytes": 21875,
+      "sha256": "110116b7df8f978741e209dcfcbb434833728390f311e0cdfdff2a64126394a2"
+    },
+    {
+      "path": "early-combined-core/summary.json",
+      "bytes": 4798,
+      "sha256": "341561ed14af63dd8720a5a84b2efd1bf97a8d210f9094845830c5a2ad6a2fda"
+    },
+    {
+      "path": "early-combined-core/worker/console.log",
+      "bytes": 266,
+      "sha256": "30628f47f4b3861ce64611f2d2150bc69c340651c6423f22ea7ec5e5890fd8f1"
+    },
+    {
+      "path": "final-functional/cumulative_pressure_checkpoint/console.log",
+      "bytes": 727,
+      "sha256": "5014ac994b476d088a1dc560aae29e54309ddc5f505a8cb037539a56ffc967c4"
+    },
+    {
+      "path": "final-functional/cumulative_pressure_checkpoint/results-from-console.json",
+      "bytes": 651,
+      "sha256": "835281dbc66268898e4e8f5954d2ee9aae5f46179e3d2483e6ee4dba5920dc30"
+    },
+    {
+      "path": "final-functional/cumulative_pressure_voyage/console.log",
+      "bytes": 41195,
+      "sha256": "a60ae8c8396f2bf1f264e9d558c535e8d8b43672f09eb36518fd4c6ed8dc1d8b"
+    },
+    {
+      "path": "final-functional/cumulative_pressure_voyage/results-from-console.json",
+      "bytes": 69647,
+      "sha256": "76e70f7fd7743815164334049383f9031bc5f2279fe35f4d2b8acd26f990454f"
+    },
+    {
+      "path": "final-functional/driver/console.log",
+      "bytes": 1263,
+      "sha256": "683cb1d9c6790c4e84a758dd42aaa3fc7ffd2d495279c6c0512eb62e7e317b3c"
+    },
+    {
+      "path": "final-functional/flooding/console.log",
+      "bytes": 510,
+      "sha256": "5e1893042de7291cb4801f51d7e2302ea50dd581ce649530ad90d242aeaa8ebc"
+    },
+    {
+      "path": "final-functional/flooding_workbench/console.log",
+      "bytes": 37180,
+      "sha256": "e3baf5f90324a2056a27ef107b7eb4bfa713c6ec7255c08d453de7a7fa83ce0e"
+    },
+    {
+      "path": "final-functional/flooding_workbench/results-from-console.json",
+      "bytes": 66144,
+      "sha256": "4c11bde70acdf58b8975cfbab4bef65ad42959e57a4097df09bacbebf49d8912"
+    },
+    {
+      "path": "final-functional/marine_depth/console.log",
+      "bytes": 52917,
+      "sha256": "c20d53054a74379385e2875d3d3ffee5b1e8a38f20185f4444df8262a00fd4d3"
+    },
+    {
+      "path": "final-functional/marine_impact/console.log",
+      "bytes": 10423,
+      "sha256": "664a03ae3e6b96b62adfc95382723db05d583d187eee656c58e3490f35e01f84"
+    },
+    {
+      "path": "final-functional/marine_rough/console.log",
+      "bytes": 36333,
+      "sha256": "240918ae400d21419d7990cb8698cb15c81a2647fa98c390f5ad759d9d4179ee"
+    },
+    {
+      "path": "final-functional/maritime_equipment/console.log",
+      "bytes": 5867,
+      "sha256": "04132dd298c156a474845e70cbd0224f0fdddd95e7d27eadef32c2336fbc7ad7"
+    },
+    {
+      "path": "final-functional/maritime_equipment/results-from-console.json",
+      "bytes": 2257,
+      "sha256": "1b7d47fe1f858ca196682eb107be0b8b650d20ffd9efd3b9ee5a0e8ea729959b"
+    },
+    {
+      "path": "final-functional/original-run-receipt.json",
+      "bytes": 8295,
+      "sha256": "c83178ef88efcbf2412fce67a70efe0a797c31ffd2c6416251a3a68a5bab8dfe"
+    },
+    {
+      "path": "final-functional/pressure_mechanics/console.log",
+      "bytes": 1441,
+      "sha256": "e447a42388e2d5b2e58cb2f8592d828f3d1b126f0a9748b6cbd88326aae84784"
+    },
+    {
+      "path": "final-functional/summary.json",
+      "bytes": 6680,
+      "sha256": "08ba86dde2467c7b7a6659e523038650b0a745a8560cb1b669935c9b35f101f0"
+    },
+    {
+      "path": "final-functional/towing/console.log",
+      "bytes": 1883,
+      "sha256": "0b9fa77a654b789ecb1e6177012f61a539341855e420a3c74af02887885f13ed"
+    },
+    {
+      "path": "final-functional/voyage/console.log",
+      "bytes": 32445,
+      "sha256": "d7f92cd485cd7d601fb5fdf6f2a17181a54d29a1d3113239328d7e6c79d43f52"
+    },
+    {
+      "path": "final-functional/voyage/results-from-console.json",
+      "bytes": 54383,
+      "sha256": "59ba7c6029cc9604484c80dea27557a648ea17f0d00c01b645340a97c0bc91d2"
+    },
+    {
+      "path": "final-functional/workbench/console.log",
+      "bytes": 329482,
+      "sha256": "b28e12bfe2dbfd9414e96764132ed65d8330b8ae5f4990600250eda557facc26"
+    },
+    {
+      "path": "final-functional/workbench/results-from-console.json",
+      "bytes": 639699,
+      "sha256": "aa1ffa90dc4f880039d70bafbafdfc4bee038694677b7472d688626b1087d62b"
+    },
+    {
+      "path": "final-native-principal/large_native_principal/console.log",
+      "bytes": 1897,
+      "sha256": "0f6208cefb633c0e6deffff9a28346b46af8968c67bde95d56c97f13462c4faf"
+    },
+    {
+      "path": "final-native-principal/large_native_principal/rows-from-console.json",
+      "bytes": 1786,
+      "sha256": "9c5a22febf524ed859eb8f836dbdd9e2cd6051da68a32ab84c08e87b7b56658d"
+    },
+    {
+      "path": "final-native-principal/original-run-receipt.json",
+      "bytes": 1050,
+      "sha256": "0a2e732e2704f18517e9101e76ce75f4373d99567d2c9d8d2fa9e0d262697574"
+    },
+    {
+      "path": "final-native-principal/summary.json",
+      "bytes": 962,
+      "sha256": "4548f984516d4b9c83acce92d91c4fff8c15c2bba949aa517d4da33b102e0dd0"
+    },
+    {
+      "path": "final-ocean/b-final-ocean-display.txt",
+      "bytes": 26139,
+      "sha256": "8ae16d0a41825c0797bb48832d6e5e7e15efb8d5898bbc1e5f466f56054eca29"
+    },
+    {
+      "path": "final-ocean/b-final-ocean-xorg-console.log",
+      "bytes": 2043,
+      "sha256": "2458b33c0a8f5111ecc9f261996eb64d67e2e5bb78a3a0974a5ff833fb476e1d"
+    },
+    {
+      "path": "final-ocean/b-final-ocean-xorg.log",
+      "bytes": 55786,
+      "sha256": "3cd18d2ae99e01ca14b1baa3e068d181a7fab0e6f11be98e17eab50cfad435ea"
+    },
+    {
+      "path": "final-ocean/executed-command.json",
+      "bytes": 969,
+      "sha256": "4d3960c133ffe93d6617f6233838d42202e1df267196f646fa05644226db62a9"
+    },
+    {
+      "path": "final-ocean/large_display/console.log",
+      "bytes": 92142,
+      "sha256": "1cb2964d887eb7301f97b6a3513e130ae56c08e58360547770548aa880d05ba4"
+    },
+    {
+      "path": "final-ocean/large_display/results-from-console.json",
+      "bytes": 143371,
+      "sha256": "6ca26aaf6c9679fb565142df8a597f89368e22547d154e0ce0127d2190664d21"
+    },
+    {
+      "path": "final-ocean/original-run-receipt.json",
+      "bytes": 1264,
+      "sha256": "34ff199380cc63d4ced83e527a2152164c899b26b51f0dc4ee134a0445e04927"
+    },
+    {
+      "path": "final-ocean/summary.json",
+      "bytes": 1110,
+      "sha256": "8eca173ee2d42d8f9fa5c1515bb3650c7e0d7e1e821bd0b30f25a4aab67efd1b"
+    },
+    {
+      "path": "final-ocean-dummy/b-final-ocean-dummy-display.txt",
+      "bytes": 26139,
+      "sha256": "8ae16d0a41825c0797bb48832d6e5e7e15efb8d5898bbc1e5f466f56054eca29"
+    },
+    {
+      "path": "final-ocean-dummy/b-final-ocean-dummy-xorg-console.log",
+      "bytes": 2049,
+      "sha256": "d92b4fbdf0f05a22e6abae79492fc5461099acad5cf93d3094ed2a1d9e7473c1"
+    },
+    {
+      "path": "final-ocean-dummy/b-final-ocean-dummy-xorg.log",
+      "bytes": 56092,
+      "sha256": "ccbb07c562ce3659916abce5b81827c797be35fb5cbc008afde9199896d38208"
+    },
+    {
+      "path": "final-ocean-dummy/executed-command.json",
+      "bytes": 879,
+      "sha256": "e2dca72e7783065100a99d667550a3f3f4d5346edbd55ecbb41e9c98a5bc759b"
+    },
+    {
+      "path": "final-ocean-dummy/large_display/console.log",
+      "bytes": 91031,
+      "sha256": "f9e4ed9731fff1c353ab13b3bdd4c395816f2e3a3029fd1c7df906baa0306a4c"
+    },
+    {
+      "path": "final-ocean-dummy/large_display/results-from-console.json",
+      "bytes": 143323,
+      "sha256": "be6a014f8fc7647322bab9bf900f6d2c57ad699c720a2ddb358c2af3339bcd39"
+    },
+    {
+      "path": "final-ocean-dummy/original-run-receipt.json",
+      "bytes": 1194,
+      "sha256": "d069a0405b1a8b0ff8cb2dcccb53abe4371efce829597fce257415a411e040e7"
+    },
+    {
+      "path": "final-ocean-dummy/summary.json",
+      "bytes": 1028,
+      "sha256": "f9eaaf2d5eb185aed50b3ec5431117087f7a536c4a4731921551e33582d3360d"
+    },
+    {
+      "path": "final-operations/harbour_rescue/console.log",
+      "bytes": 16955,
+      "sha256": "e7cd3362b81661f381b273e833389c0128d8a23eee0d33c3e061cec0da33e29c"
+    },
+    {
+      "path": "final-operations/harbour_rescue/results-from-console.json",
+      "bytes": 9371,
+      "sha256": "b7a252759bd94b65d1f5e54c4a9f52c99d93081371aa8e340895a7feef3ef396"
+    },
+    {
+      "path": "final-operations/original-run-receipt.json",
+      "bytes": 1711,
+      "sha256": "8cf03e4720d62401587a60f4512d5b48635ca4c56faac7a65973f505dc00f31a"
+    },
+    {
+      "path": "final-operations/submerged_navigation/console.log",
+      "bytes": 95261,
+      "sha256": "9b5c82a01ddc85c1a71a75e171a034e05a18939515ee27ac474916b4294d3541"
+    },
+    {
+      "path": "final-operations/summary.json",
+      "bytes": 1456,
+      "sha256": "8d05e6a2631d130ce2d40b5eddc0b760d888e208d85ec4b017f4d5513b10b5b6"
+    },
+    {
+      "path": "final-original-contracts/marine_flooding/console.log",
+      "bytes": 9414,
+      "sha256": "aa640891cce5559ae2b0f48641e6d89f4838d992f758d45682747ba29148ec07"
+    },
+    {
+      "path": "final-original-contracts/original-run-receipt.json",
+      "bytes": 3838,
+      "sha256": "268be3dd1f2c32eca919c6c66abbec28772398d8086353535a2781e10217682c"
+    },
+    {
+      "path": "final-original-contracts/pressure_checkpoint_original/console.log",
+      "bytes": 682,
+      "sha256": "f044e60a7241eefb318fe9646dd2083d4f409490471386f64abdf15d4f6a16af"
+    },
+    {
+      "path": "final-original-contracts/pressure_flooding/console.log",
+      "bytes": 5195,
+      "sha256": "e12eceb957899b16cb07e4e5c34e5740341e59981838da92c5c4d9e6a3c799c4"
+    },
+    {
+      "path": "final-original-contracts/pressure_voyage/console.log",
+      "bytes": 132503,
+      "sha256": "47a6e31fbc980fb7094ac299b30afba60e9be711bbdfc0e6a2ec74a4ef123741"
+    },
+    {
+      "path": "final-original-contracts/pressure_voyage/results-from-console.json",
+      "bytes": 157260,
+      "sha256": "4e5986b15943cd96440007a48885079195b4a8f129d83c1ec80e9c5962c4faab"
+    },
+    {
+      "path": "final-original-contracts/pressure_voyage_standard/console.log",
+      "bytes": 40945,
+      "sha256": "835c888f66f9aee3d8ced7c118dea0c0ce5e3e71215f73f9852d1798b2ae259c"
+    },
+    {
+      "path": "final-original-contracts/pressure_voyage_standard/profiles-from-console.json",
+      "bytes": 69381,
+      "sha256": "6434294bfea6dad1634fa7d9a037d03ea45f8e3da8def5a37c79e11c1cb54ebc"
+    },
+    {
+      "path": "final-original-contracts/summary.json",
+      "bytes": 3298,
+      "sha256": "12b141429560e018060a99e8f9b1eb09d7d085ca45464c012a9652b318922d6b"
+    },
+    {
+      "path": "final-pressure-ocean/original-run-receipt.json",
+      "bytes": 1203,
+      "sha256": "ed8fe5b636a15fab2f0deeca4bfcaf01b0ab8fbd3888cb596bda4be609719c7c"
+    },
+    {
+      "path": "final-pressure-ocean/pressure_workbench/console.log",
+      "bytes": 5573,
+      "sha256": "8284c07ce2a5aa0448c8b4eda78201005a6e13c6cea9dc8e697ea4c86448bf0e"
+    },
+    {
+      "path": "final-pressure-ocean/pressure_workbench/results-from-console.json",
+      "bytes": 9483,
+      "sha256": "50d764fb2d8f4e83e8fa1fe29a143435eecf85ba0a0e5f10ae1c95baaf8b1726"
+    },
+    {
+      "path": "final-pressure-ocean/summary.json",
+      "bytes": 1031,
+      "sha256": "38e95afbc5a07216588a7c02eebc22821c9c5360648bed326592ddc68c2a0809"
+    },
+    {
+      "path": "native-headers/asan-ubsan-receipt.json",
+      "bytes": 1624,
+      "sha256": "976a8d9d01d7d90d791b4479576b49e72c4a5fdd35bafaf907b427a7fcc04d59"
+    },
+    {
+      "path": "native-headers/hydromechanics-asan-ubsan.log",
+      "bytes": 929,
+      "sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d"
+    },
+    {
+      "path": "native-headers/hydromechanics-sanitized.log",
+      "bytes": 222,
+      "sha256": "999611800209acf30cece6aeb91a733e6cf9edae7fbfffb0d059915d59f2c185"
+    },
+    {
+      "path": "native-headers/hydromechanics.log",
+      "bytes": 929,
+      "sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d"
+    },
+    {
+      "path": "native-headers/pixelboat_compartments-asan-ubsan.log",
+      "bytes": 113,
+      "sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a"
+    },
+    {
+      "path": "native-headers/pixelboat_compartments-sanitized.log",
+      "bytes": 222,
+      "sha256": "85207a6dc842a5b8bf2c98bd8923aa7c688bd07a6a190ebf99ec07dabf6ba744"
+    },
+    {
+      "path": "native-headers/pixelboat_compartments.log",
+      "bytes": 113,
+      "sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a"
+    },
+    {
+      "path": "native-headers/receipt.json",
+      "bytes": 2665,
+      "sha256": "06470a0df2f9cba54333fb1aa3ab699e52db70c1bf88f8fa409d8f5e1243f32d"
+    },
+    {
+      "path": "native-headers/sanitizer-receipt.json",
+      "bytes": 1816,
+      "sha256": "5fac7e12d48baa7192603cee4aaaad88e7e5184ad6ab3eacfb20c6f16a51a9e2"
+    },
+    {
+      "path": "provenance/donor-authentication.json",
+      "bytes": 5941,
+      "sha256": "6f448affe7e865e2f9872d5f64346f24023ec1a1d7ca930d1e071597d5bfddbf"
+    },
+    {
+      "path": "provenance/executed-source.json",
+      "bytes": 23482,
+      "sha256": "017feb41fda5573281dd12904c67b30e13823a1b9b58d2f95982881e4219389e"
+    },
+    {
+      "path": "provenance/final-fixture-source-custody.json",
+      "bytes": 14425,
+      "sha256": "8a77c1a0ef33f3842f40f0518063f4bcf331546a20ec6d2bc24309d1ff91ddd2"
+    },
+    {
+      "path": "provenance/final-native-compilation.json",
+      "bytes": 31622,
+      "sha256": "15a0db1d9bd6ab9bf6d4619c6f742e88770ecd0a2d290f4e6eed6539f870aa9d"
+    },
+    {
+      "path": "provenance/final-runtime-receipt.json",
+      "bytes": 1702,
+      "sha256": "d46c96f30a08bf488af8004815ee38c0a4c8a0201f4fd9208bbabf39e0c29e7f"
+    },
+    {
+      "path": "provenance/native-header-final-equivalence.json",
+      "bytes": 2467,
+      "sha256": "a7657eb4e3a8c8437357cef9f50e44cbd193465e05dd62f326c14ab14f931059"
+    },
+    {
+      "path": "provenance/successor-refresh.json",
+      "bytes": 11140,
+      "sha256": "6a0e443c741c72d601504c2cdcab48b35d83ba4ef9a202f2ea0ca6d384f2d64a"
+    },
+    {
+      "path": "provenance/tank-v1-adapter-source-receipt.json",
+      "bytes": 450,
+      "sha256": "edf4d4621f3be0ed08e831bc0c1a75b2852360f9bbfbefbafd3ca6b37337e1cc"
+    }
+  ]
+}

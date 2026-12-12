@@ -1,0 +1,524 @@
+{
+  "reviewed_utc": "2026-12-12T02:39:00Z",
+  "run": 47603515402,
+  "artifact": 15971330825,
+  "archive_sha256": "5641b8fca5ec195770355f43d7594c9bac886222d7d5d89967be518890411b11",
+  "source_commit": "8928d12b9f106515f797bdd6bb443a140a67756b",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "native_sha256": "ed7bd885cc9ea4bbc79470cfb1b7c37d62bd1091257cf5468f1a97abeaceba96",
+  "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "completed": true,
+  "status": "failed",
+  "counts": {
+    "passed": 54,
+    "failed": 1
+  },
+  "cases": [
+    {
+      "name": "import",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.748,
+      "log_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+    },
+    {
+      "name": "pixeltanks_tracks",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 21.95,
+      "log_sha256": "c8122ec8ff1c603d371c05649610e2e6445f95b09988069eefce450692a20d7c"
+    },
+    {
+      "name": "pixeltanks_equipment",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.503,
+      "log_sha256": "46747cfc2b4d54dd8201ef3b6a3a451aa4ae59706c4ec28e95084e61924bdb91"
+    },
+    {
+      "name": "pixeltanks_terrain",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.757,
+      "log_sha256": "c91500eb037548d1f988ae3dc0da0dfffc1edbf66ffda9c525de414f9b43801a"
+    },
+    {
+      "name": "pixeltanks_runtime",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 139.062,
+      "log_sha256": "3b8dcb7b0609b554baa8cd16412c22010d3a49b7be858529b927a5db15f66d17"
+    },
+    {
+      "name": "pixeltanks_workshop",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 10.58,
+      "log_sha256": "d44e8d036bbe4f977585a6c556546493870c297a22d6ae16b8bb3ac75714dca6"
+    },
+    {
+      "name": "pixeltanks_equipment_native",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.685,
+      "log_sha256": "43a221b66d93867a0c702ee5d6638a20b3fb85e203cad4620fd9e7dcdeb182b0"
+    },
+    {
+      "name": "pixeltanks_equipment_loaded",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.593,
+      "log_sha256": "bf738b7bf5dfde9ff37216c85e44393e17c248ed739f61db7ac794f01162b053"
+    },
+    {
+      "name": "pixeltanks_recovery",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.573,
+      "log_sha256": "4cff1a7f79bc55952add51dfdb1f763a549875ac88be8a28671bf19fde13c2c6"
+    },
+    {
+      "name": "pixeltanks_population",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.511,
+      "log_sha256": "a701ff7f78afd4e759460961a6fc7b56dd32bd484be5ac086300bc9733a14631"
+    },
+    {
+      "name": "pixeltanks_outriggers",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.337,
+      "log_sha256": "416b1e4e9711feeabf9fc9061ebc52d5113b4b0e59abe24cf0fe3bfba7156467"
+    },
+    {
+      "name": "pixeltanks_excavation",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.336,
+      "log_sha256": "8f5c77e8d7e11bfecc3048a622234d03dbd2d5a79dc501337e567d9552263461"
+    },
+    {
+      "name": "pixeltanks_fleet",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.052,
+      "log_sha256": "2d1d121db5481b6f0849d194e0e11d846660c3b899fdd83c92b869df54ee968e"
+    },
+    {
+      "name": "pixeltanks_experiments",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 39.592,
+      "log_sha256": "4e61826dd7ef043e317958943c07c4522facd4861dee99e5d8da57a14d3ab5aa"
+    },
+    {
+      "name": "pixeltanks_amphibian",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 13.578,
+      "log_sha256": "744f046d36a5c42d722cefcb836f6bbb82402b46fca25d9baca26123be4f2cc3"
+    },
+    {
+      "name": "pixeltanks_crane",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.098,
+      "log_sha256": "eabbfae049b78dded95670700eff99310c1a7c91a93a9131bb27dade2d76c8c9"
+    },
+    {
+      "name": "pixeltanks_fleet_cargo",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.912,
+      "log_sha256": "2a8952ddf60fa5170d594d11ce792868a396abe7b69d0de57e5fbe23389cbd2f"
+    },
+    {
+      "name": "pixeltanks_terramechanics",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.96,
+      "log_sha256": "c2ba7cbfa98612c66b25896a33b8ceb6a59c701615c06d0d926317494810a806"
+    },
+    {
+      "name": "pixeltanks_presentation",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 31.168,
+      "log_sha256": "bb30b06ade9c82618c7b10fd751f24646287c5cc618410d7db275624f1e2eb13"
+    },
+    {
+      "name": "pixeltanks_longrun",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 89.161,
+      "log_sha256": "8c30bea3f99cffce238723366cd2698947829efafff07659010654fd63149b0a"
+    },
+    {
+      "name": "pixeltanks_workers",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 20.271,
+      "log_sha256": "5c4b6a91068ad1488af87a2f15c61ed27c99c9b1cb72d6474666279a8e4670e1"
+    },
+    {
+      "name": "mechanogenesis_observation",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.666,
+      "log_sha256": "15b03a7d8f72c6e96a7f460265082163086ce0a9bf08db5936d804def0f1bcc4"
+    },
+    {
+      "name": "mechanogenesis_implements",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 13.947,
+      "log_sha256": "6fa7b98a28ac9b4807f60d816cd441c9c82121649063d11bc8a1b5e7648fdc63"
+    },
+    {
+      "name": "mechanogenesis_journey",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 38.0,
+      "log_sha256": "17f2fff723f3feef1a6867532c35773f9f48dfcfd88f3b224f98c6dc2df5813c"
+    },
+    {
+      "name": "mechanogenesis_frame_restore",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.591,
+      "log_sha256": "59e05a6396130e0f1b283d4bd158abc1fe5fc7b4a0514be72234d267668399ef"
+    },
+    {
+      "name": "mechanogenesis_catalogue",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 26.207,
+      "log_sha256": "35c81c2d983dc2cce57e343bceb049f6b154dc4867134361308e75c9dac8eae4"
+    },
+    {
+      "name": "mechanogenesis_quarry_recovery",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 18.319,
+      "log_sha256": "9ea9bffeb8e9496ae83f89f7bdfb8542156890db7495be5b3eed9e8201bcc7f7"
+    },
+    {
+      "name": "mechanogenesis_quarry",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 19.536,
+      "log_sha256": "18b97e2856bf3d3b95f21db299e4eb54a445a39d36088ffa993092526fc21f52"
+    },
+    {
+      "name": "mechanogenesis_workshop_job",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 38.663,
+      "log_sha256": "3048ffe8a5f8988c29fae3b363f72b16573228ef325add46a6c98a94e58f2d97"
+    },
+    {
+      "name": "mechanogenesis_workshop_atlas",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 10.154,
+      "log_sha256": "aa60e798af2dfdfab4b341fc43388079464c257ef682f661625258b6770bd07b"
+    },
+    {
+      "name": "mechanogenesis_ballast",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.565,
+      "log_sha256": "113f1476a738bd0f8a372d313243f820a342fe037bb51fb1944446d40c5b3f45"
+    },
+    {
+      "name": "mechanogenesis_fleet",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 11.811,
+      "log_sha256": "766bd15710134e928bdfef7cf1b4f9ca06772cd7764b60c82ddc45489a265272"
+    },
+    {
+      "name": "mechanogenesis_combined",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.913,
+      "log_sha256": "3bdee99d9b5282d6addb05390ab335168ee0a1992546531770597381bd31407e"
+    },
+    {
+      "name": "mechanogenesis_soil_mobility",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 15.247,
+      "log_sha256": "d1c311bbddd4779988c1ce943ea634ca4d7549e4f722210331f25ddebae38d3a"
+    },
+    {
+      "name": "mechanogenesis_surface_frames",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 19.328,
+      "log_sha256": "c6c04e9844446dde0f3500c5ead602a7456e11e2297f784944f059aa0bf45038"
+    },
+    {
+      "name": "mechanogenesis_traversal",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.207,
+      "log_sha256": "69d87252c5f1d9960b34c8b7e4006022c36e1f829e64fa4864544e19c29ae41b"
+    },
+    {
+      "name": "mechanogenesis_locomotion",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.332,
+      "log_sha256": "3dd6fcd5ada7873b50c8b03ac070b511be253d1576b5927ef115f80df7ca25e0"
+    },
+    {
+      "name": "mechanogenesis_terrain_fleet",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.597,
+      "log_sha256": "3621ecd3ff51e59351d525df04fc4be100dff3304a917be8e71f5cbe419a9c88"
+    },
+    {
+      "name": "mechanogenesis_equipment",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.313,
+      "log_sha256": "2bde5a505d516a5b79044695e449ab8f6320b9987b572ac26ad51a8a2a2b4a64"
+    },
+    {
+      "name": "mechanogenesis_supports",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.616,
+      "log_sha256": "fd80f2117bf4b4941037b07a5e5adfc669e5a1b6e78ef27cba20cc65802c55f9"
+    },
+    {
+      "name": "mechanogenesis_landscapes",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 19.155,
+      "log_sha256": "6a8ecaaac4b7a298b075a2291e5901a796e8daa708363f417b03e7f68ce6bc98"
+    },
+    {
+      "name": "mechanical_renaissance",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 7.546,
+      "log_sha256": "ae863736ea708daf47ecc901479d09705f9da61ed08a170053067eec894c4bd9"
+    },
+    {
+      "name": "engineering_implements",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.804,
+      "log_sha256": "eb1c12165bca09ee699d1cdd9636bcda389a27a1c2ac1370899817e549435173"
+    },
+    {
+      "name": "engineering_work_cycles",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 27.046,
+      "log_sha256": "5e35a2c0783adbc3699b7cfc35f38cb5c2e7a6b203ca09c22611b3b5bba2b7c3"
+    },
+    {
+      "name": "mechanogenesis_expedition",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.861,
+      "log_sha256": "515e2209a9a84f9782211bb085708132789167da65caa016ffd5d5d51779aee0"
+    },
+    {
+      "name": "mechanogenesis_workshop",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 8.449,
+      "log_sha256": "3b94032ff4d1242304eac96c3177720225366d319e137e9e6e50d1fec6c55cab"
+    },
+    {
+      "name": "pressure_support_product",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 59.82,
+      "log_sha256": "61ed72f8d654e3344209de0d134749bbb318d2b7f6e250ab182327d63c3c4a82"
+    },
+    {
+      "name": "pressure_support_strict_restart",
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 42.462,
+      "log_sha256": "837fb953b1dbd766fe3eae7d9e259635b07fb4c36079162b403b1198618e0c0a",
+      "completion_error": "Incomplete or failed pressure_support_strict_restart assertions"
+    },
+    {
+      "name": "pressure_support_work_cycles",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 27.5,
+      "log_sha256": "c55e750a8c13aa64d0d49e800ed3855961ee3e9500e01bf1afaf389d148d95d3"
+    },
+    {
+      "name": "pressure_support_departure_routes",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 219.883,
+      "log_sha256": "39d9ef246dc8dfa866598c70e19e1a253fdedbfd28fc432a63d939941647f3d3"
+    },
+    {
+      "name": "test_workbench_actor_catalog",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 1.344,
+      "log_sha256": "60c439e4288679f1d01c6e6837149481a65f180a839ef686a2e4676e866251ea"
+    },
+    {
+      "name": "test_workbench_input",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.702,
+      "log_sha256": "44506527eeb8b0d18292d6ed8db00d79c6c4288c05c0ed1d28f827225d2cec2b"
+    },
+    {
+      "name": "test_workbench_physics_play",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 25.581,
+      "log_sha256": "a0fc103bfa65d0a21d3f84331e680402d29ee7481a1d9e4202804a5f5d3390b0"
+    },
+    {
+      "name": "test_workbench_actor_composition_native",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.731,
+      "log_sha256": "26f48c39da53638a18b91dd139603d5c8d60c2d08517fcf1ca322f3c53c8e3ad"
+    },
+    {
+      "name": "test_transport_profile_reuse",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 3.449,
+      "log_sha256": "37d2391f8ecf5b44a4b646f1bd4e5cdea6900b766220d940fa2eba92f1be0191"
+    }
+  ],
+  "strict_restart_result": {
+    "checks": 21,
+    "evidence": [
+      {
+        "case": "two_heavy_shared_ground",
+        "final_material": 16256,
+        "fleet": [
+          {
+            "body_count": 1,
+            "generation": 1,
+            "id": 1,
+            "name": "MAMMOTH",
+            "position": "(521.1337, 354.3174)",
+            "selected": false
+          },
+          {
+            "body_count": 1,
+            "generation": 1,
+            "id": 2,
+            "name": "MAMMOTH",
+            "position": "(139.8888, 352.5096)",
+            "selected": true
+          }
+        ],
+        "follower_forward": {
+          "distance": 378.660652160645,
+          "final": "(462.9339, 352.1952)",
+          "reached": false,
+          "start": "(84.27322, 352.7106)",
+          "steps": 3600,
+          "target_x": 540.0
+        },
+        "follower_reverse": {
+          "distance": -323.045074462891,
+          "final": "(139.8888, 352.5096)",
+          "reached": true,
+          "start": "(462.9339, 352.1952)",
+          "steps": 1813,
+          "target_x": 140.0
+        },
+        "initial_material": 16256,
+        "lead_clear": {
+          "distance": 0.2685546875,
+          "final": "(522.2736, 354.2662)",
+          "reached": false,
+          "start": "(522.005, 354.2883)",
+          "steps": 2200,
+          "target_x": 760.0
+        },
+        "lead_forward": {
+          "distance": 359.364456176758,
+          "final": "(520.0657, 351.9097)",
+          "reached": true,
+          "start": "(160.7012, 353.3035)",
+          "steps": 1981,
+          "target_x": 520.0
+        },
+        "ledger": {
+          "bearing_moves": 8065,
+          "max_examined": 17396,
+          "max_moves": 32,
+          "max_queries": 20,
+          "metrics": {
+            "activation_ms": 44.223,
+            "capacity": 600,
+            "contacts": {
+              "median": 0.373,
+              "p95": 0.441,
+              "p99": 0.482
+            },
+            "coupled_steps": 10314,
+            "coupled_steps_per_second": 202.718203896936,
+            "distribution_as_of_coupled_step": 10297,
+            "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+            "geometry": {
+              "median": 0.266,
+              "p95": 0.39,
+              "p99": 0.443
+            },
+            "machinery": {
+              "median": 0.136,
+              "p95": 0.163,
+              "p99": 0.185
+            },
+            "native": {
+              "median": 0.1424,
+              "p95": 0.1707,
+              "p99": 0.189
+            },
+            "native_ticks": 10314,
+            "native_ticks_per_second": 202.718203896936,
+            "rapier": {
+              "median": 0.119,
+              "p95": 0.158,
+              "p99": 0.177
+            },
+            "rapier_steps": 10314,
+            "rapier_steps_per_second": 202.718203896936,
+            "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+            "samples": 600,
+            "step": {
+              "median": 4.389,
+              "p95": 4.742,
+              "p99": 4.926
+            },
+            "window_seconds": 1.011256
+          },
+          "moves": 14678,
+          "pressure_moves": 0,
+          "steps": 10314
+        }
+      }
+    ],
+    "failures": [
+      "lead Mammoth clears following-traffic corridor normally",
+      "following Mammoth traverses lead vehicle disturbance and sustained-load patch"
+    ],
+    "source": "8928d12b9f106515f797bdd6bb443a140a67756b",
+    "steps": 10314
+  }
+}

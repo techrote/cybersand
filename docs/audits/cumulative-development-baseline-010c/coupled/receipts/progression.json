@@ -1,0 +1,36 @@
+{
+  "scope": "Hosted software-rendered functional run; FPS is a reported sample, native rates derive from actual counter differences and phase wall time. No owner-hardware or comparative speedup claim.",
+  "phases": [
+    {
+      "phase": "tank-expedition-drive",
+      "native_steps": 92,
+      "semantic_steps": 92,
+      "elapsed_usec": 3032914,
+      "render_fps": 4.0,
+      "native_ms": 2.739413,
+      "physics_ms": 0.493,
+      "step_ms": 10.713,
+      "measured_native_steps_per_wall_second": 30.333863736327505
+    },
+    {
+      "phase": "boat-flotation",
+      "native_steps": 179,
+      "physical_steps": 180,
+      "elapsed_usec": 11449367,
+      "render_fps": 8.0,
+      "frame_ms": 75.704,
+      "measured_native_steps_per_wall_second": 15.634052083403388,
+      "reported_performance_hud": "FPS 8 \u00b7 frame 69.60 ms \u00b7 native-phased 15.2 Hz \u00b7 tick 12.33 ms \u00b7 worker step 0.30 ms \u00b7 Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms \u00b7 snapshot copy 0.01 ms \u00b7 upload 1.05 ms \u00b7 workers Auto requested / 4 capacity"
+    },
+    {
+      "phase": "boat-ordinary-throttle",
+      "native_steps": 72,
+      "physical_steps": 73,
+      "elapsed_usec": 4023091,
+      "render_fps": 11.0,
+      "frame_ms": 88.386,
+      "measured_native_steps_per_wall_second": 17.896686900694018,
+      "reported_performance_hud": "FPS 11 \u00b7 frame 145.09 ms \u00b7 native-phased 17.8 Hz \u00b7 tick 7.94 ms \u00b7 worker step 9.25 ms \u00b7 Water Wave Flow (FreeMass carrier)\nRender exchange 0.33 ms \u00b7 snapshot copy 0.39 ms \u00b7 upload 2.65 ms \u00b7 workers Auto requested / 4 capacity"
+    }
+  ]
+}

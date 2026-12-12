@@ -1,0 +1,90 @@
+{
+  "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "uncommitted_product_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "uncommitted_product_patch_bytes": 0,
+  "project": "/workspace/scratch/0765483ff21b/cybersand/godot",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Original selected vehicle fixtures on actual cumulative application; hosted Linux runtime, no owner-hardware equivalence",
+  "graphical_display": null,
+  "results": [
+    {
+      "case": "pressure_checkpoint_original",
+      "fixture": "test_pixelboats_pressure_checkpoint.gd",
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 33.097,
+      "errors": [
+        "ERROR: PIXELBOATS_CHECKPOINT: explicit capsule and native pressure law versions"
+      ],
+      "summaries": [
+        "PIXELBOATS_PRESSURE_CHECKPOINT: 663 checks, 1 failures"
+      ],
+      "log": "pressure_checkpoint_original/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "marine_flooding",
+      "fixture": "test_pixelboats_marine_flooding.gd",
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 24.326,
+      "errors": [
+        "ERROR: legacy exact cells migrate without inventing mechanism history",
+        "ERROR: legacy exact cells migrate without inventing mechanism history"
+      ],
+      "summaries": [
+        "PIXELBOATS_MARINE_FLOODING: 24896 checks, 2 failures"
+      ],
+      "log": "marine_flooding/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "pressure_flooding",
+      "fixture": "test_pixelboats_pressure_bulk_flooding.gd",
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 21.215,
+      "errors": [
+        "ERROR: legacy exact cells migrate without inventing mechanism history",
+        "ERROR: PF bulk has distinct native physical identity"
+      ],
+      "summaries": [
+        "PIXELBOATS_PRESSURE_BULK_FLOODING: 12451 checks, 2 failures"
+      ],
+      "log": "pressure_flooding/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "pressure_voyage",
+      "fixture": "test_pixelboats_pressure_voyage.gd",
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 142.545,
+      "errors": [
+        "ERROR: PIXELBOATS VOYAGE: complete independent pressure voyage / pressure_bulk",
+        "ERROR: PIXELBOATS VOYAGE: selected law owns its native format and capsule"
+      ],
+      "summaries": [],
+      "log": "pressure_voyage/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "pressure_voyage/results-from-console.json"
+    },
+    {
+      "case": "pressure_voyage_standard",
+      "fixture": "test_pixelboats_pressure_voyage.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 49.309,
+      "errors": [],
+      "summaries": [],
+      "log": "pressure_voyage_standard/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    }
+  ]
+}

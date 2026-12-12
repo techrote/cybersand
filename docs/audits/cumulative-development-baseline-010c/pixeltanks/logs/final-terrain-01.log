@@ -1,0 +1,9 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+PIXELTANKS_TERRAIN_FAIL: ordinary Workbench does not silently enable experimental hydro
+PIXELTANKS_HYDRO_BINDING dry_area=0.0 partial_area=32.0 full_area=64.0 full_buoyancy=(0.0, -3.328) pumped_buoyancy=(0.0, -3.328) fluid_gravity=156.0
+PIXELTANKS_CANVAS (8192, 1024) construct_and_probe_ms=497.297
+PIXELTANKS_CANVAS (4096, 2048) construct_and_probe_ms=789.85
+PIXELTANKS_TERRAIN_RESULT checks=123 failures=1

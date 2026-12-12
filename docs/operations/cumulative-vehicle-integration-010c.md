@@ -10,7 +10,7 @@ related-documents: [cumulative-feature-reconciliation-009.md, pixelboats-cumulat
 
 # Cumulative vehicle integration 010C
 
-**Draft/HOLD; integration and application qualification are ongoing.** This lane
+**Draft/HOLD; recovered consumers have passed the coupled diagnostic application campaign.** This lane
 recovers practical tanks and boats for the cumulative product. Mission 010A,
 [PR #976](https://github.com/techrote/cybersand/pull/976), owns the product branch
 and its one owner-facing Windows executable. Mission 010B,
@@ -21,7 +21,7 @@ and native interfaces. The vehicle donor is
 `b9c2bce5da53e061b402cc9865c7cfef3d58e0b7`.
 
 There is no vehicle-only runtime promotion, mainline merge or competing evaluator.
-Ordinary vehicles use the supported coherent physical representations; unfinished
+Ordinary vehicles use supported rigid and articulated Rapier representations; unfinished
 M5 compact/debris transitions are not a prerequisite for travel, buoyancy or work.
 
 ## Selected implementations
@@ -53,8 +53,17 @@ The third checkpoint includes the published 010B safety changes through
 `65d25f453b33628184e2f2765d944538421f29d5` and the reviewed 010A Workbench/Fast Lip
 interfaces `382257e9599f3a7acdcb9f8859dd04d911a5ae3e` and
 `7997f643bc384e6a71fc973473171150049f2d8b`. Their authority and original evidence
-remain with those lanes. Final combined source and runtime identities will be
-recorded with the executed qualification below.
+remain with those lanes. The final shared implementation is published at `544f9aa195d28358c225623be6dbe22d734a9eb7`,
+tree `db0b0c0d320190829f09a2ed63ca705cda24f415`; the portable class registry follows
+at `431c0d0e7fe7ef28ec139e006e36e25464e055cb`, tree
+`5aa5b592751945f944e4b65aab0417165069de1e`. These are exact tree equivalents
+of local build source `cb00a33e008fc418bbbf1ccf28edb7c203925adb` and tested
+application `0be0eaf1a7a30e714e8d55819696434d829f5d13`, respectively.
+
+GitHub recorded #982 merged when 010A consumed the earlier `45664048` checkpoint
+through `19d5f726`. Later commits remain on the same assigned donor branch; the
+closed PR snapshot is not its current branch head. The final product and any
+mainline decision remain with 010A.
 
 ## Shared physical contracts
 
@@ -75,7 +84,11 @@ Tank Pump/Unweight changes body loading while fluid gravity remains 156.
 
 The core shared native interfaces are supplied by 010B commit
 `2146dce5939647a7a32f1bc9936b579226d142fa`, with the tank arrival-witness
-restore seam `d4401d863d6015855b6a4d98a51bf798cdd268ea`. The interfaces are:
+restore seam `d4401d863d6015855b6a4d98a51bf798cdd268ea`. Final admission also
+requires `bd90d8523ab28185baec319c15c78675080cf724` for paired compartment
+custody and driver/capture ownership, plus
+`c8f5625833b0df2ec3aab7c8024552ab55313642` for schema/Water-law agreement.
+The interfaces are:
 
 - Finite `withdraw_water_quantity` and `deposit_water_quantity` exchange for bilge,
   ballast, breaches and pumping, with actual Water quantity and mutation tracking.
@@ -102,8 +115,9 @@ coherent/M5 registry, including one requiring replacement after retirement.
 
 Actual compartment Water is part of vessel custody. Retained Water Apply refuses
 nonzero compartments at preparation and rechecks them before consuming the
-prepared token. A direct adjunct restore after preparation cannot silently lose
-that quantity. Original finite bilge recovery supplies the positive path.
+prepared token. Public nonzero compartment restore is refused; nonzero inventory reopens
+only with its paired native checkpoint. Original finite bilge recovery supplies
+the positive dry-Apply path.
 
 ## Ordinary owner routes
 
@@ -154,36 +168,93 @@ cannot close that hardware finding. This lane checks new integration costs and
 preserves access to configuration; 010A's cumulative Windows package provides
 the owner test on TITAN RTX/Compatibility.
 
-## Executed evidence and remaining qualification
+## Executed application evidence
 
-The source-built tank-core diagnostic module used local source `7a4e7fbe1`,
-SHA-256 `3fe93f69d235d8dc313bf9210d1cd9382a631c0070bf166386aa2de1bd84483c`.
-It passed original locomotion, machinery, equipment custody, amphibious travel
-and fleet checks. The original 537-check loaded-equipment reopen fixture passed
-after clearing stale sleep before bridge reacquisition. Its initial ten failures
-are retained. Original terrain restore passed 122/123 and identified the missing
-shared arrival-witness restore flag; its positive rerun remains required.
+The final common diagnostic module was compiled from `cb00a33e0` / public tree
+equivalent `544f9aa1`. SHA-256 is
+`2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8`
+(9,070,960 bytes). All twenty translation units, link and complete editor import
+passed. The application was frozen at `0be0eaf1` / public `431c0d0e`; its only
+delta from that native build was the verified sixteen-class portable registry.
+Every final case recorded the actual source and module identity.
 
-Independent original/extended cumulative seam checks total 1,886 assertions with
-zero failures on that scope: roster lifetime/admission, raw property frontiers,
-Workbench canvas and fresh-process reopen, mechanical custody, retirement and
-file transactions. Original graphical Water accessibility passed 30/30 at
-1280 × 720 and 960 × 640. Graphical tank Workshop passed 25/25.
+| Final common-module case | Executed result | Physical or ownership evidence |
+| --- | --- | --- |
+| Same ordinary graphical application | 83 checks, zero failures | Actual tank D drive, F2 retirement, boat flotation and W drive, live voyage Save/Open, and confirmed launcher return. The tank moved 13.75 cells over 92 native turns. Boat throttle moved 9.49 cells over 72 native / 73 physical turns. |
+| Water controls and Restore | 58 + 23 checks, zero failures | Accepted Fast Lip rounds 3, coast 256, throw 512, launch budget 1024, capacity 32768 and workers 2 survive Reset/Restore. Staged rounds 4/workers 1 stay unapplied; cumulative B2 pour/inertia/gas settings remain truthful. |
+| Native custody admission | 60 checks, zero failures | Unpaired nonzero compartment restore refuses; paired wet continuation succeeds; real bilge returns Water before retained Apply. |
+| Shared boat boundaries | 174 checks and 26 independent adverse controls pass | Both empty-mask PF/B2 schema mutations refuse without altering native hash, mask reservation, generation or quantity. Four acknowledged retirements/reopens and four exact paired wet continuation ticks pass. |
+| Original amphibian | 33 checks, zero failures | Dry travel, Water entry, supported floating and dry return; Water inventory exactly 9,720,600. |
+| Original loaded-equipment reopen | 537 checks, zero failures | Actual file reconstruction, moving articulated equipment, subsequent process/physics frames and retirement. |
+| Tank Water profiles and wet comparison | 428 + 21 checks, zero failures | All twelve profiles/readbacks and invalid-admission/lifecycle controls; three original solver references each execute 1,500 force-driven wet turns with conserved Water. |
+| Original engineering work cycles | 195 checks, zero failures | 7,487 actual coupled turns; dozer relocates Sand, loader transfers 30 cells, excavator transfers 27, and recovery crawler pulls a physical peer across wet terrain. Carried mass changes and finite winch assistance are recorded. |
+| Graphical tank Workshop and Water panel | 25 + 116 checks, zero failures | Ordinary controls, original environments, actual Apply/Step and all twelve profiles; native readback and separate clocks/costs stay visible. |
+| Original boat Workbench | 276 checks, zero failures | Twenty-two real phases including propulsion, loaded flotation, assistance, focus, ballast, target fences, waves, terrain edits, reset and authoring. |
+| Original native flooding | 12,653 checks, zero failures | 1,801 real native ticks, finite ingress/discharge and compartment loading. |
+| Flooding through ordinary Workbench | 71 checks, zero failures | Wet Apply refusal preserves exact paused state; actual bilge discharge permits dry retained Apply and clears the owned Water. |
+| Cumulative pressure checkpoint | 663 checks, zero failures | PF and B2 use actual CYPS4/hash4; original donor bulk-format-8 predicate is explicitly recorded false rather than changing native identity. |
+| Tow and winch | 44 checks, zero failures | Real bodies, finite line/winch work and cargo custody. |
 
-A focused tank Water module from `cf142f6f2669042e7ba7c768f3e1746f42cc0c38`,
-SHA-256 `6ecb6b84a036c3217cfad8f08694a6d4261f6fbae5421f2b9890f57271730905`,
-passed 428 native checks across all twelve profiles, 96 conserved-Water ticks
-and 180 coupled tank turns; graphical same-scenario Water/retirement coverage
-passed another 116 checks. These precede the final combined boat runtime.
+The isolated original Long Coast graphical case passes 447 physical/publication
+checks but remains slow on this hosted software renderer: 4.54 render FPS and
+5.17 native/physical steps per second over 180 actual turns. Its sampled median native
+step is 92.75 ms and median frame wall time is 185.95 ms. The original graphical
+fixture has external forcing off; it retains real native Wave and hull coupling.
+Its saved world-view crop is 1409 × 793. This functional pass
+is not performance acceptance.
 
-Unified pure hydromechanics passes 3,007 checks, including the original tank and
-maritime predicates. Original compartment algorithms pass 188,819 checks; these
-are algorithm evidence, not a substitute for coupled application operation.
+A bounded comparison with separately built exact CP13 uses the unchanged native-only
+Long Coast fixture and common tools. Both pass 1,135 checks, but the cumulative
+128-tick steady interval advances at 28.51 native ticks/s versus CP13's 51.25:
+44.38% lower throughput. Initialization/checkpoint phases make the cumulative whole
+fixture faster overall, so the regression is explicitly scoped to steady native
+work. Its cause is not isolated to 010C. The two original graphical cases use
+different camera scales and saved world-view crops; their roughly five native
+ticks/s observations are retained without a matched-resolution FPS claim.
 
-Local diagnostic tooling is Godot 4.7.2, GCC 14.2 and pinned godot-cpp
-`101ae38034304346a46ea9ea84ae156d3e860496`, with the authenticated cumulative
-Rapier Linux payload. Toolchain drift is explicit; these runs do not promote a
-runtime or establish the final pinned Windows campaign. The maritime native API source and tank restore flag are now integrated. The
-final combined native
-admission, graphical navigation, Water controls, flooding, persistence, original
-scenario and ocean-cost results are still pending at this checkpoint.
+Final advanced maritime and isolated ocean observations are recorded in the
+[source-bound 010C handover](../audits/cumulative-development-baseline-010c/handover.md).
+That record separates earlier tank-core evidence from the final common-module
+campaign, and preserves the initial failed runs and all original retained failures.
+No assertion total substitutes for the recorded physical phases.
+
+The original tank-only terrain fixture remains 122 passing assertions and one
+failed denial of explicit ordinary-Workbench hydro admission. That old denial
+conflicts with the intentionally recovered CP13 opt-in boat contract; the original
+fixture is retained unchanged. The original boat hydro population verifies the
+supported explicit profile and unchanged ordinary-body defaults. This result is
+not reported as an untouched 123/123 pass.
+
+## Limits and delivery
+
+The original strict held-load Bearing V4 failure was reproduced on the earlier
+focused tank diagnostic build (`6628f688` application, native SHA-256
+`6ecb6b84a036c3217cfad8f08694a6d4261f6fbae5421f2b9890f57271730905`);
+it was not rerun on the final common module. V4 remains optional and visible
+in the Workshop. Loaded loader/excavator grade work uses
+the existing finite winch; unaided completion is not claimed. Wet-sand bearing
+passes record no soil relocations and do not establish a saturated-soil model.
+Original Reef refloat and long-route Reef/Cargo deadlines remain visible.
+
+The recovered tank continuation format still refuses Wave saves while retaining
+the previous file. Native CYPS6 and supported boat Wave voyages are separate
+contracts. Boat pressure voyages are admitted only for the historical maritime C1024
+domain: zero pour, B2 inertia off and exact gas cadence/recheck/atmosphere
+settings. Later cumulative settings remain available for physical comparison
+and Restore, but their live voyage save is disabled. Historical donor CYPS8 is
+not reinterpreted as cumulative CYPS4.
+
+The CP13 render-journal compactor was off by default and remains omitted. Its
+opt-in shared ACK/recovery/publication path has not been qualified on this
+cumulative foundation. The original finite ocean tile-grid budget and cumulative
+payload/ACK fences remain; omission alone does not establish a regression from
+the donor default. The redundant CP12 column cache is also omitted because the
+cumulative World already implements stronger bounds and inert-column handling.
+
+Diagnostic tooling is Godot 4.7.2, GCC 14.2, GNU ld 2.44 and pinned godot-cpp
+`101ae38034304346a46ea9ea84ae156d3e860496`, with authenticated cumulative Linux
+Rapier `e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e`.
+Toolchain drift and llvmpipe software rendering are explicit. These runs do not
+establish TITAN RTX performance, repair the owner's original 5–12 FPS ocean
+finding, or promote a runtime. The one source-matched Windows evaluator and
+resulting cumulative acceptance belong to 010A.

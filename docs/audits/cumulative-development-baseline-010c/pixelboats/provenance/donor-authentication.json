@@ -1,0 +1,185 @@
+{
+  "schema": "010c-boat-donor-authentication-v1",
+  "retrieved_utc": "2026-12-12T02:30:00Z",
+  "selection": "CP13 core with explicit retained advanced failures; CP05 historical fully qualified fallback",
+  "pull_requests": [
+    {
+      "number": 940,
+      "url": "https://github.com/techrote/cybersand/pull/940",
+      "head": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+      "branch": "renaissance/pixelboats-hydrodynamic-002",
+      "base": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "title": "[Draft/HOLD] PIXELBOATS-HYDRODYNAMIC-RENAISSANCE-003 — wet-flow and conservative flooding recovery",
+      "draft": true,
+      "updated_at": "2026-12-05T18:22:06Z"
+    },
+    {
+      "number": 968,
+      "url": "https://github.com/techrote/cybersand/pull/968",
+      "head": "519482693611b1d5602218f5b77219cc10b12a69",
+      "branch": "renaissance/pixelboats-maritime-004",
+      "base": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+      "title": "[Draft/HOLD] Pixelboats Maritime Renaissance 004 — CP10 coupled recovery and expedition delivery",
+      "draft": false,
+      "updated_at": "2026-12-06T15:58:20Z"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": 47553140215,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47553140215",
+      "head_sha": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47642228860,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47642228860",
+      "head_sha": "670855ce1442411cce0728fd4e4634bc682529c6",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 47646901151,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47646901151",
+      "head_sha": "d51768eae0784d8bb0400c1d42e59e9ffe096bcc",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 47655848085,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47655848085",
+      "head_sha": "82306db2220e649af5d99591e0f56466f057018b",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 47661022521,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47661022521",
+      "head_sha": "519482693611b1d5602218f5b77219cc10b12a69",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "cp13_jobs": [
+    {
+      "id": 146118346701,
+      "name": "Water, hydromechanics and ownership regressions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146118347043,
+      "name": "Build and attest identical native runtimes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146123282704,
+      "name": "Windows boating and sealed owner evaluator",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146123282706,
+      "name": "Continuous Windows expedition (coastal_trench)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146123282713,
+      "name": "Continuous Linux expedition (reef_passage)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 146123282716,
+      "name": "Continuous Windows expedition (archipelago)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146123282724,
+      "name": "Graphical Linux boating and source regressions",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 146123282770,
+      "name": "Continuous Linux expedition (coastal_trench)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146123282792,
+      "name": "Continuous Windows expedition (reef_passage)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 146123282816,
+      "name": "Continuous Linux expedition (archipelago)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146123282822,
+      "name": "Continuous Windows expedition (cargo_route)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 146123282942,
+      "name": "Continuous Linux expedition (cargo_route)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146152130099,
+      "name": "Independently extracted Windows application",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146152130276,
+      "name": "Independently extracted expedition entry (archipelago)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146152130284,
+      "name": "Independently extracted expedition entry (coastal_trench)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146152130287,
+      "name": "Independently extracted expedition entry (reef_passage)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146152130308,
+      "name": "Independently extracted expedition entry (cargo_route)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "owner_report": {
+    "url": "https://github.com/techrote/cybersand/pull/968#issuecomment-7459026511",
+    "reported_fps": "5–12 on TITAN RTX",
+    "acceptance": "interactive acceptance failed",
+    "cp13_fix": "Direct compact boating Water Lab, actual law/workers/Wave rounds beside render FPS and semantic Hz; explicit same-scene restart retaining canvas/vessel"
+  },
+  "linux_source_failure": {
+    "job": 146123282724,
+    "original_test": "test_pixelboats_reef_recovery",
+    "checks": 2428,
+    "retained_failures": [
+      "original casualty physically rises clear of grounding and refloats",
+      "complete actual Reef grounding and recovery"
+    ],
+    "water_conserved": true
+  },
+  "final_disposition": "Draft/HOLD. Donor qualification does not qualify integrated source. No owner performance pass."
+}

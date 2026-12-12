@@ -1,0 +1,255 @@
+{
+  "retrieved_utc": "2026-12-12T03:21:39.110924+00:00",
+  "queries": [
+    {
+      "query": "pixelboats",
+      "results": [
+        {
+          "number": 982,
+          "title": "010C: recover cumulative tanks and boats for shared physical evaluation",
+          "url": "https://github.com/techrote/cybersand/pull/982",
+          "updated_at": "2026-12-12T03:17:27Z"
+        },
+        {
+          "number": 976,
+          "title": "[Draft/HOLD] CUMULATIVE-FEATURE-RECONCILIATION-009 \u2014 common foundation, Water recovery and M5 source admission",
+          "url": "https://github.com/techrote/cybersand/pull/976",
+          "updated_at": "2026-12-12T03:16:35Z"
+        },
+        {
+          "number": 968,
+          "title": "[Draft/HOLD] Pixelboats Maritime Renaissance 004 \u2014 CP10 coupled recovery and expedition delivery",
+          "url": "https://github.com/techrote/cybersand/pull/968",
+          "updated_at": "2026-12-06T15:58:20Z"
+        },
+        {
+          "number": 940,
+          "title": "[Draft/HOLD] PIXELBOATS-HYDRODYNAMIC-RENAISSANCE-003 \u2014 wet-flow and conservative flooding recovery",
+          "url": "https://github.com/techrote/cybersand/pull/940",
+          "updated_at": "2026-12-05T18:22:06Z"
+        },
+        {
+          "number": 886,
+          "title": "[DRAFT/HOLD] Mechanical consumer convergence: authoritative native intervals and shared consumers",
+          "url": "https://github.com/techrote/cybersand/pull/886",
+          "updated_at": "2026-12-04T00:40:09Z"
+        },
+        {
+          "number": 885,
+          "title": "Draft: bounded Rapier consumer contracts and actual-engine qualification",
+          "url": "https://github.com/techrote/cybersand/pull/885",
+          "updated_at": "2026-12-03T09:09:16Z"
+        },
+        {
+          "number": 816,
+          "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 \u2014 large worlds, hydromechanics and Physics Lab",
+          "url": "https://github.com/techrote/cybersand/pull/816",
+          "updated_at": "2026-12-01T05:16:53Z"
+        },
+        {
+          "number": 835,
+          "title": "RAPIER-ADVERSARIAL-LAB-001: hostile rigid-body workloads and qualification corpus",
+          "url": "https://github.com/techrote/cybersand/pull/835",
+          "updated_at": "2026-12-01T04:36:58Z"
+        },
+        {
+          "number": 809,
+          "title": "[Draft/HOLD] RAPIER-RENAISSANCE-002 \u2014 applied physics research and workload corpus",
+          "url": "https://github.com/techrote/cybersand/pull/809",
+          "updated_at": "2026-11-30T17:34:32Z"
+        },
+        {
+          "number": 808,
+          "title": "[Draft/HOLD] RAPIER-RENAISSANCE-001: foundational physics research and experimental laboratory",
+          "url": "https://github.com/techrote/cybersand/pull/808",
+          "updated_at": "2026-11-30T15:52:55Z"
+        },
+        {
+          "number": 814,
+          "title": "[Draft/HOLD] PIXELBOATS-001 \u2014 Inlet Runner and delivery recovery",
+          "url": "https://github.com/techrote/cybersand/pull/814",
+          "updated_at": "2026-11-30T15:47:58Z"
+        }
+      ]
+    },
+    {
+      "query": "maritime",
+      "results": [
+        {
+          "number": 981,
+          "title": "[Draft/HOLD] 010B \u2014 shared mechanical foundation and bounded ObjectShard corrections",
+          "url": "https://github.com/techrote/cybersand/pull/981",
+          "updated_at": "2026-12-12T03:16:19Z"
+        },
+        {
+          "number": 968,
+          "title": "[Draft/HOLD] Pixelboats Maritime Renaissance 004 \u2014 CP10 coupled recovery and expedition delivery",
+          "url": "https://github.com/techrote/cybersand/pull/968",
+          "updated_at": "2026-12-06T15:58:20Z"
+        },
+        {
+          "number": 940,
+          "title": "[Draft/HOLD] PIXELBOATS-HYDRODYNAMIC-RENAISSANCE-003 \u2014 wet-flow and conservative flooding recovery",
+          "url": "https://github.com/techrote/cybersand/pull/940",
+          "updated_at": "2026-12-05T18:22:06Z"
+        }
+      ]
+    },
+    {
+      "query": "pressure support",
+      "results": [
+        {
+          "number": 981,
+          "title": "[Draft/HOLD] 010B \u2014 shared mechanical foundation and bounded ObjectShard corrections",
+          "url": "https://github.com/techrote/cybersand/pull/981",
+          "updated_at": "2026-12-12T03:16:19Z"
+        },
+        {
+          "number": 976,
+          "title": "[Draft/HOLD] CUMULATIVE-FEATURE-RECONCILIATION-009 \u2014 common foundation, Water recovery and M5 source admission",
+          "url": "https://github.com/techrote/cybersand/pull/976",
+          "updated_at": "2026-12-12T03:16:35Z"
+        },
+        {
+          "number": 966,
+          "title": "[Draft/HOLD] Cumulative foundation definitive admission 003",
+          "url": "https://github.com/techrote/cybersand/pull/966",
+          "updated_at": "2026-12-11T21:29:35Z"
+        },
+        {
+          "number": 943,
+          "title": "PIXELTANKS-MECHANICAL-RENAISSANCE-002 \u2014 engineering landscapes and adaptive virtual tracks [Draft/HOLD]",
+          "url": "https://github.com/techrote/cybersand/pull/943",
+          "updated_at": "2026-12-06T04:56:07Z"
+        },
+        {
+          "number": 952,
+          "title": "PIXELFLYERS-ATMOSPHERIC-RENAISSANCE-003 \u2014 weather sampling, pressure steering and expedition gallery [DRAFT/HOLD]",
+          "url": "https://github.com/techrote/cybersand/pull/952",
+          "updated_at": "2026-12-06T01:28:01Z"
+        },
+        {
+          "number": 942,
+          "title": "GEN-006 world continuity renaissance 002 \u2014 predictive residency and seven-area expedition",
+          "url": "https://github.com/techrote/cybersand/pull/942",
+          "updated_at": "2026-12-05T18:13:02Z"
+        },
+        {
+          "number": 920,
+          "title": "PF renaissance: PressureFlow speedups, Fast PF gas and PF bulk Water (B2) with inertia",
+          "url": "https://github.com/techrote/cybersand/pull/920",
+          "updated_at": "2026-12-05T02:16:47Z"
+        },
+        {
+          "number": 886,
+          "title": "[DRAFT/HOLD] Mechanical consumer convergence: authoritative native intervals and shared consumers",
+          "url": "https://github.com/techrote/cybersand/pull/886",
+          "updated_at": "2026-12-04T00:40:09Z"
+        },
+        {
+          "number": 887,
+          "title": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004 \u2014 exact-source material admission candidate (Draft/HOLD)",
+          "url": "https://github.com/techrote/cybersand/pull/887",
+          "updated_at": "2026-12-03T23:40:11Z"
+        },
+        {
+          "number": 878,
+          "title": "MAINLINE-CONVERGENCE-002: cumulative native performance and exact Workbench admission",
+          "url": "https://github.com/techrote/cybersand/pull/878",
+          "updated_at": "2026-12-03T03:50:45Z"
+        },
+        {
+          "number": 847,
+          "title": "[Draft/HOLD] PIXELTANKS-MECHANOGENESIS-PREFLIGHT-001 \u2014 donor convergence and contact projection",
+          "url": "https://github.com/techrote/cybersand/pull/847",
+          "updated_at": "2026-12-01T23:31:42Z"
+        },
+        {
+          "number": 818,
+          "title": "[Draft/HOLD] PIXELTANKS-GENESIS-001 \u2014 tracked machinery and cellular terramechanics",
+          "url": "https://github.com/techrote/cybersand/pull/818",
+          "updated_at": "2026-12-01T22:14:08Z"
+        },
+        {
+          "number": 832,
+          "title": "[Draft/HOLD] TERRAMECHANICS-LAB-001 \u2014 conservative cellular ground response",
+          "url": "https://github.com/techrote/cybersand/pull/832",
+          "updated_at": "2026-12-01T02:40:05Z"
+        },
+        {
+          "number": 745,
+          "title": "GEN-006 RAMCACHE \u2014 owner-accepted mainline integration and durability qualification",
+          "url": "https://github.com/techrote/cybersand/pull/745",
+          "updated_at": "2026-11-28T07:21:52Z"
+        },
+        {
+          "number": 748,
+          "title": "[Draft/HOLD] ACTOR-RECOVERY final: reconcile Art main + acknowledged Apply",
+          "url": "https://github.com/techrote/cybersand/pull/748",
+          "updated_at": "2026-11-27T03:11:38Z"
+        },
+        {
+          "number": 777,
+          "title": "[Draft/HOLD] WORLD-STEER M6\u2013M7 \u2014 Collaborative native architecture, rich parts and bounded delegation",
+          "url": "https://github.com/techrote/cybersand/pull/777",
+          "updated_at": "2026-11-26T23:43:52Z"
+        },
+        {
+          "number": 741,
+          "title": "[DRAFT / HOLD] OBJECTSHARD-M3-PREFLIGHT-001 \u2014 Continuous-Play Workbench Integration and Source-Matched Windows Evaluator",
+          "url": "https://github.com/techrote/cybersand/pull/741",
+          "updated_at": "2026-11-22T19:57:59Z"
+        },
+        {
+          "number": 691,
+          "title": "[MERGED] GENTEK-80-WATER \u2014 qualified integration; Windows Art Note UI follow-up #713",
+          "url": "https://github.com/techrote/cybersand/pull/691",
+          "updated_at": "2026-11-21T19:32:00Z"
+        },
+        {
+          "number": 618,
+          "title": "WAVE-MT-001: complete Wave Flow and qualify native/Godot evaluation [DO NOT MERGE]",
+          "url": "https://github.com/techrote/cybersand/pull/618",
+          "updated_at": "2026-11-19T01:36:31Z"
+        },
+        {
+          "number": 672,
+          "title": "[DRAFT / HOLD] WAVE-WATERWALL-001 \u2014 Waterwall spill: exposed Wave faces collapse, pour and throw",
+          "url": "https://github.com/techrote/cybersand/pull/672",
+          "updated_at": "2026-11-19T01:36:28Z"
+        },
+        {
+          "number": 631,
+          "title": "[DRAFT / DO NOT MERGE] Wave Flow \u2014 finish shared Workbench integration",
+          "url": "https://github.com/techrote/cybersand/pull/631",
+          "updated_at": "2026-11-19T01:36:26Z"
+        },
+        {
+          "number": 651,
+          "title": "perf(render): opt-in sparse material publication with compact dense fallback (#577)",
+          "url": "https://github.com/techrote/cybersand/pull/651",
+          "updated_at": "2026-11-17T20:43:06Z"
+        },
+        {
+          "number": 475,
+          "title": "[Draft research] PressureFlow C1024/C2048/C4096 native gas-capacity qualification",
+          "url": "https://github.com/techrote/cybersand/pull/475",
+          "updated_at": "2026-11-14T23:31:32Z"
+        },
+        {
+          "number": 476,
+          "title": "[Draft / NO-GO] Bounded per-run PressureFlow head repair and differential qualification",
+          "url": "https://github.com/techrote/cybersand/pull/476",
+          "updated_at": "2026-11-14T23:27:39Z"
+        },
+        {
+          "number": 505,
+          "title": "test(perf): source-matched PF gas acceptance screen on complete factorial foundation",
+          "url": "https://github.com/techrote/cybersand/pull/505",
+          "updated_at": "2026-11-14T23:26:21Z"
+        }
+      ]
+    }
+  ],
+  "retrieval_time_note": "Timestamp corrected from an approximate future time; results retrieved during this same source-intake session."
+}

@@ -1,0 +1,827 @@
+{
+  "common_godot_cpp_archive_sha256": "cb862846acae28ffab8166b74a12bacf3cb3e21acbad0eb5e316f779b6e6fcd6",
+  "common_rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "common_source_checks": {
+    "godot/main.tscn": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "de1039e09ece8ca4bf6a22a995399b897cf8e080f3ac436f33ddd268402aabf1",
+        "donor": "de1039e09ece8ca4bf6a22a995399b897cf8e080f3ac436f33ddd268402aabf1"
+      }
+    },
+    "godot/project.godot": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+        "donor": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa"
+      }
+    },
+    "godot/scripts/pixelboat_controller.gd": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "998ab9a58a540aa39224af743c9fbef6848d3fdc12fc5da28b9fcfcf153602ca",
+        "donor": "998ab9a58a540aa39224af743c9fbef6848d3fdc12fc5da28b9fcfcf153602ca"
+      }
+    },
+    "godot/scripts/pixelboat_profile.gd": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "0460082522ce071c605c64fbeab5bbbd4564daa80cb11353004d89a3764707ee",
+        "donor": "0460082522ce071c605c64fbeab5bbbd4564daa80cb11353004d89a3764707ee"
+      }
+    },
+    "godot/scripts/pixelboats_canvas.gd": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "4242f9048b8eed62abf97bb4347932b949276ea7318a5c18111b144aa8564d4f",
+        "donor": "4242f9048b8eed62abf97bb4347932b949276ea7318a5c18111b144aa8564d4f"
+      }
+    },
+    "godot/scripts/pixelboats_scenes.gd": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "7ce07d2fc9dc34059d78ecaaba2743762abba18dd8d0335e80f82e6737e05640",
+        "donor": "7ce07d2fc9dc34059d78ecaaba2743762abba18dd8d0335e80f82e6737e05640"
+      }
+    },
+    "godot/tests/test_pixelboats_large_world.gd": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "95c38ef4d336685cbee6347766c3aef8fd7a9bcd6eb7e362f70ed5c308a12f79",
+        "donor": "95c38ef4d336685cbee6347766c3aef8fd7a9bcd6eb7e362f70ed5c308a12f79"
+      }
+    },
+    "godot/tests/test_pixelboats_large_world_native.gd": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "cbd2f6abdf4eb87a3dcc4cc4070dfe1c8b43f90b79ddac3f6aa28c63495b0ff5",
+        "donor": "cbd2f6abdf4eb87a3dcc4cc4070dfe1c8b43f90b79ddac3f6aa28c63495b0ff5"
+      }
+    },
+    "native/include/cybersand/liquid_solver_policy.hpp": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+        "donor": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+      }
+    },
+    "native/include/cybersand/wave_flow.hpp": {
+      "equal": true,
+      "sha256": {
+        "cumulative": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+        "donor": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7"
+      }
+    }
+  },
+  "compiler_flags": {
+    "cumulative": [
+      "-std=c++20",
+      "-O3",
+      "-DNDEBUG",
+      "-fPIC",
+      "-shared",
+      "-pthread",
+      "-fno-math-errno",
+      "-Wl,--build-id=sha1"
+    ],
+    "donor": [
+      "-std=c++20",
+      "-O3",
+      "-DNDEBUG",
+      "-fPIC",
+      "-shared",
+      "-pthread",
+      "-fno-math-errno",
+      "-Wl,--build-id=sha1"
+    ],
+    "equal": true
+  },
+  "graphical": {
+    "classification": "unmatched view workload observations; no FPS regression percentage or rendering attribution",
+    "common_construction_differences": {
+      "workbench_pressure_large_repair": {
+        "cumulative": true,
+        "donor": false
+      }
+    },
+    "cumulative": {
+      "checks": 447,
+      "counts_stable": true,
+      "extent": [
+        8192,
+        1024
+      ],
+      "failures": [],
+      "far_edge_paint_acknowledged": true,
+      "final_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "first_x": 168.000549316406,
+      "full_route_qualified_by_this_fixture": false,
+      "furthest_x": 228.360595703125,
+      "headless": false,
+      "initial_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "initial_water": {
+        "active_chunks": 261,
+        "capacity_refusals": 0,
+        "chunks": 660,
+        "completed_tick": 0,
+        "construction_options": {
+          "pressure_bulk_ballistic_pour": 0,
+          "pressure_bulk_inertia": false,
+          "pressure_bulk_transport": false,
+          "pressure_gas_atmosphere_cells": 16384,
+          "pressure_gas_atmosphere_recheck": 0,
+          "pressure_gas_cadence": 1,
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false,
+          "workbench_pressure_bulk": false,
+          "workbench_pressure_large_repair": true,
+          "workbench_pressure_voyages": false
+        },
+        "enabled": true,
+        "extent": [
+          8192,
+          1024
+        ],
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "legacy_owner_save_supported": false,
+        "maximum_participants": 0,
+        "native_tick_ms": 0.0,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pixelboats_checkpoint_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 108303360,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 3,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0.0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0.0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 141461192,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 883445,
+        "water_quantity": "225278475",
+        "workers_observed": 0,
+        "workers_requested": 4
+      },
+      "neutral_input_rearmed": true,
+      "offscreen_native_ticks": 12,
+      "offscreen_physical_ticks": 13,
+      "owners_retired": true,
+      "passed": true,
+      "paused_inspection_camera_sizes": [
+        [
+          480,
+          270
+        ]
+      ],
+      "performance": {
+        "coupled_step_ms": {
+          "count": 150,
+          "maximum": 677.172,
+          "mean": 202.791858333333,
+          "p50": 180.025,
+          "p95": 384.288,
+          "p99": 525.191
+        },
+        "frame_wall_ms": {
+          "count": 157,
+          "maximum": 617.486,
+          "mean": 220.843095541401,
+          "p50": 185.953,
+          "p95": 396.7,
+          "p99": 553.595
+        },
+        "native_step_ms": {
+          "count": 148,
+          "maximum": 492.674262,
+          "mean": 93.5037550135135,
+          "p50": 92.746956,
+          "p95": 209.888487,
+          "p99": 381.138699
+        },
+        "optional_pending_compactor": {
+          "available": false
+        },
+        "physical_steps_per_second": 5.1719214202395,
+        "play_native_ticks": 180,
+        "play_physical_ticks": 180,
+        "semantic_steps_per_second": 5.1719214202395,
+        "startup_and_edit_usec": 75676096,
+        "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+        "upload_ms": {
+          "count": 148,
+          "maximum": 82.672,
+          "mean": 16.3687162162162,
+          "p50": 8.501,
+          "p95": 49.671,
+          "p99": 80.375
+        },
+        "workers_observed": 4,
+        "workers_requested": 4
+      },
+      "pilot_control_acknowledged": true,
+      "play_elapsed_usec": 34803313,
+      "play_rendered_frames": 158,
+      "rates_recomputed": {
+        "native_hz": 5.171921420239504,
+        "physical_hz": 5.171921420239504,
+        "render_fps": 4.53979769109912
+      },
+      "rendering_driver": "opengl3",
+      "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "world_view_crop_sizes": [
+        [
+          1409,
+          793
+        ]
+      ]
+    },
+    "donor": {
+      "checks": 495,
+      "counts_stable": true,
+      "extent": [
+        8192,
+        1024
+      ],
+      "failures": [],
+      "far_edge_paint_acknowledged": true,
+      "final_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "first_x": 168.000549316406,
+      "full_route_qualified_by_this_fixture": false,
+      "furthest_x": 228.281478881836,
+      "headless": false,
+      "initial_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "initial_water": {
+        "active_chunks": 261,
+        "capacity_refusals": 0,
+        "chunks": 660,
+        "completed_tick": 0,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false,
+          "workbench_pressure_bulk": false,
+          "workbench_pressure_large_repair": false,
+          "workbench_pressure_voyages": false
+        },
+        "enabled": true,
+        "extent": [
+          8192,
+          1024
+        ],
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "legacy_owner_save_supported": false,
+        "maximum_participants": 0,
+        "native_tick_ms": 0.0,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pixelboats_checkpoint_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 108303360,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 3,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0.0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0.0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 141219264,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 883445,
+        "water_quantity": "225278475",
+        "workers_observed": 0,
+        "workers_requested": 4
+      },
+      "neutral_input_rearmed": true,
+      "offscreen_native_ticks": 11,
+      "offscreen_physical_ticks": 12,
+      "owners_retired": true,
+      "passed": true,
+      "paused_inspection_camera_sizes": [
+        [
+          960,
+          540
+        ]
+      ],
+      "performance": {
+        "coupled_step_ms": {
+          "count": 174,
+          "maximum": 388.834,
+          "mean": 204.460658045977,
+          "p50": 187.345,
+          "p95": 331.886,
+          "p99": 386.971
+        },
+        "frame_wall_ms": {
+          "count": 215,
+          "maximum": 388.834,
+          "mean": 167.916930232558,
+          "p50": 160.121,
+          "p95": 241.215,
+          "p99": 297.911
+        },
+        "native_step_ms": {
+          "count": 173,
+          "maximum": 256.978698,
+          "mean": 115.381342907514,
+          "p50": 163.209079,
+          "p95": 224.05927,
+          "p99": 256.362361
+        },
+        "pending_compact_enabled": false,
+        "pending_compaction_usec": 0,
+        "pending_compactions": 0,
+        "pending_removed_rectangles": 0,
+        "physical_steps_per_second": 4.98663499170813,
+        "play_native_ticks": 180,
+        "play_physical_ticks": 181,
+        "semantic_steps_per_second": 4.95908452214069,
+        "startup_and_edit_usec": 31695111,
+        "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+        "upload_ms": {
+          "count": 173,
+          "maximum": 18.413,
+          "mean": 7.57676300578035,
+          "p50": 6.9,
+          "p95": 12.048,
+          "p99": 18.366
+        },
+        "workers_observed": 4,
+        "workers_requested": 4
+      },
+      "pilot_control_acknowledged": true,
+      "play_elapsed_usec": 36297022,
+      "play_rendered_frames": 216,
+      "rates_recomputed": {
+        "native_hz": 4.959084522140687,
+        "physical_hz": 4.986634991708135,
+        "render_fps": 5.950901426568825
+      },
+      "rendering_driver": "opengl3",
+      "source_revision": "519482693611b1d5602218f5b77219cc10b12a69",
+      "world_view_crop_sizes": [
+        [
+          1713,
+          964
+        ]
+      ]
+    },
+    "external_driver_enabled": false,
+    "fps_regression_percentage": null,
+    "native_timing_scope": "visible publication samples, not every completed tick",
+    "view_workload_matched": false,
+    "wave_parameter_dictionaries_equal": true
+  },
+  "historical_donor_rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "historical_executable_reproduced": false,
+  "native": {
+    "checks_each": 1135,
+    "classification": "matched original steady native simulation/publication interval; substantial observed checkpoint-to-checkpoint regression",
+    "failures_each": 0,
+    "metrics": {
+      "elapsed_usec": {
+        "cumulative": 4490176,
+        "cumulative_over_donor": 1.7977682122996959,
+        "donor": 2497639,
+        "percent_change": 79.77682122996958
+      },
+      "native_step_p50_usec": {
+        "cumulative": 29668.0,
+        "cumulative_over_donor": 1.6212021857923498,
+        "donor": 18300.0,
+        "percent_change": 62.12021857923497
+      },
+      "native_step_p95_usec": {
+        "cumulative": 64336.0,
+        "cumulative_over_donor": 2.820270033315799,
+        "donor": 22812.0,
+        "percent_change": 182.0270033315799
+      },
+      "native_step_p99_usec": {
+        "cumulative": 86564.0,
+        "cumulative_over_donor": 2.0784671532846715,
+        "donor": 41648.0,
+        "percent_change": 107.84671532846714
+      },
+      "render_packet_p50_usec": {
+        "cumulative": 466.0,
+        "cumulative_over_donor": 1.8492063492063493,
+        "donor": 252.0,
+        "percent_change": 84.92063492063492
+      },
+      "render_packet_p95_usec": {
+        "cumulative": 2822.0,
+        "cumulative_over_donor": 5.324528301886793,
+        "donor": 530.0,
+        "percent_change": 432.4528301886793
+      },
+      "simulation_steps_per_second": {
+        "cumulative": 28.5066776892487,
+        "cumulative_over_donor": 0.5562452340398234,
+        "donor": 51.2483989880043,
+        "percent_change": -44.37547659601766
+      }
+    },
+    "original_rows": {
+      "cumulative": {
+        "active_chunks": 21,
+        "authored_construction_usec": 26869,
+        "canvas_id": "long_coast",
+        "cellular_positions": 8388608,
+        "checkpoint_capture_usec": 2422562,
+        "checkpoint_captured_tick": 192,
+        "checkpoint_exact_continuation": true,
+        "checkpoint_file_bytes": 184081272,
+        "checkpoint_native_bytes": 184079374,
+        "checkpoint_read_usec": 246829,
+        "checkpoint_restore_usec": 2035652,
+        "checkpoint_resumed_ticks": 16,
+        "checkpoint_scope": "native World and driver; integrated owner witness covers vessel and UI",
+        "checkpoint_write_usec": 237125,
+        "elapsed_usec": 4490176,
+        "full_refresh_packets": 0,
+        "gpu_texture_transfer_usec": null,
+        "height": 1024,
+        "initial_terrain_full_mask_copies": 1,
+        "local_edit_witnesses": 127,
+        "maximum_dirty_patches": 19,
+        "measured_semantic_ticks": 128,
+        "native_initialization_usec": 4293157,
+        "native_step_max_usec": 114300.0,
+        "native_step_p50_usec": 29668.0,
+        "native_step_p95_usec": 64336.0,
+        "native_step_p99_usec": 86564.0,
+        "native_workers_observed": 4,
+        "native_workers_requested": 4,
+        "process_peak_rss_bytes": null,
+        "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+        "render_packet_bytes": 14064404,
+        "render_packet_p50_usec": 466.0,
+        "render_packet_p95_usec": 2822.0,
+        "rendered_frames_per_second": null,
+        "resident_cell_bytes": 108303360,
+        "resident_chunks": 660,
+        "simulation_steps_per_second": 28.5066776892487,
+        "warmup_ticks": 64,
+        "water_cells": 886509,
+        "water_quantity": "225278475",
+        "wave_side_storage_bytes": 99387080,
+        "width": 8192,
+        "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+      },
+      "donor": {
+        "active_chunks": 21,
+        "authored_construction_usec": 26176,
+        "canvas_id": "long_coast",
+        "cellular_positions": 8388608,
+        "checkpoint_capture_usec": 4540495,
+        "checkpoint_captured_tick": 192,
+        "checkpoint_exact_continuation": true,
+        "checkpoint_file_bytes": 184081212,
+        "checkpoint_native_bytes": 184079314,
+        "checkpoint_read_usec": 244536,
+        "checkpoint_restore_usec": 5802045,
+        "checkpoint_resumed_ticks": 16,
+        "checkpoint_scope": "native World and driver; integrated owner witness covers vessel and UI",
+        "checkpoint_write_usec": 226500,
+        "elapsed_usec": 2497639,
+        "full_refresh_packets": 0,
+        "gpu_texture_transfer_usec": null,
+        "height": 1024,
+        "initial_terrain_full_mask_copies": 1,
+        "local_edit_witnesses": 127,
+        "maximum_dirty_patches": 19,
+        "measured_semantic_ticks": 128,
+        "native_initialization_usec": 5321421,
+        "native_step_max_usec": 76704.0,
+        "native_step_p50_usec": 18300.0,
+        "native_step_p95_usec": 22812.0,
+        "native_step_p99_usec": 41648.0,
+        "native_workers_observed": 4,
+        "native_workers_requested": 4,
+        "process_peak_rss_bytes": null,
+        "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+        "render_packet_bytes": 14064404,
+        "render_packet_p50_usec": 252.0,
+        "render_packet_p95_usec": 530.0,
+        "rendered_frames_per_second": null,
+        "resident_cell_bytes": 108303360,
+        "resident_chunks": 660,
+        "simulation_steps_per_second": 51.2483989880043,
+        "warmup_ticks": 64,
+        "water_cells": 886509,
+        "water_quantity": "225278475",
+        "wave_side_storage_bytes": 99145152,
+        "width": 8192,
+        "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+      }
+    },
+    "rates_recomputed": {
+      "cumulative": 28.506677689248708,
+      "donor": 51.24839898800427
+    },
+    "workload_comparisons": {
+      "active_chunks": {
+        "cumulative": 21,
+        "donor": 21,
+        "equal": true
+      },
+      "canvas_id": {
+        "cumulative": "long_coast",
+        "donor": "long_coast",
+        "equal": true
+      },
+      "cellular_positions": {
+        "cumulative": 8388608,
+        "donor": 8388608,
+        "equal": true
+      },
+      "checkpoint_captured_tick": {
+        "cumulative": 192,
+        "donor": 192,
+        "equal": true
+      },
+      "checkpoint_exact_continuation": {
+        "cumulative": true,
+        "donor": true,
+        "equal": true
+      },
+      "checkpoint_resumed_ticks": {
+        "cumulative": 16,
+        "donor": 16,
+        "equal": true
+      },
+      "full_refresh_packets": {
+        "cumulative": 0,
+        "donor": 0,
+        "equal": true
+      },
+      "height": {
+        "cumulative": 1024,
+        "donor": 1024,
+        "equal": true
+      },
+      "initial_terrain_full_mask_copies": {
+        "cumulative": 1,
+        "donor": 1,
+        "equal": true
+      },
+      "local_edit_witnesses": {
+        "cumulative": 127,
+        "donor": 127,
+        "equal": true
+      },
+      "maximum_dirty_patches": {
+        "cumulative": 19,
+        "donor": 19,
+        "equal": true
+      },
+      "measured_semantic_ticks": {
+        "cumulative": 128,
+        "donor": 128,
+        "equal": true
+      },
+      "native_workers_observed": {
+        "cumulative": 4,
+        "donor": 4,
+        "equal": true
+      },
+      "native_workers_requested": {
+        "cumulative": 4,
+        "donor": 4,
+        "equal": true
+      },
+      "render_packet_bytes": {
+        "cumulative": 14064404,
+        "donor": 14064404,
+        "equal": true
+      },
+      "resident_chunks": {
+        "cumulative": 660,
+        "donor": 660,
+        "equal": true
+      },
+      "warmup_ticks": {
+        "cumulative": 64,
+        "donor": 64,
+        "equal": true
+      },
+      "water_cells": {
+        "cumulative": 886509,
+        "donor": 886509,
+        "equal": true
+      },
+      "water_quantity": {
+        "cumulative": "225278475",
+        "donor": "225278475",
+        "equal": true
+      },
+      "width": {
+        "cumulative": 8192,
+        "donor": 8192,
+        "equal": true
+      }
+    }
+  },
+  "native_sha256": {
+    "cumulative": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+    "donor": "41043cc15dc48591efa0f0da4be9270a8411b6c6ddb6623302127c06eacb05d2"
+  },
+  "new_runtime_processes_started_by_review": 0,
+  "original_console_inputs": {
+    "cumulative_graphical": {
+      "bytes": 91031,
+      "path": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-ocean-dummy/large_display/console.log",
+      "sha256": "f9e4ed9731fff1c353ab13b3bdd4c395816f2e3a3029fd1c7df906baa0306a4c"
+    },
+    "cumulative_native": {
+      "bytes": 1897,
+      "path": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-native-principal/large_native_principal/console.log",
+      "sha256": "0f6208cefb633c0e6deffff9a28346b46af8968c67bde95d56c97f13462c4faf"
+    },
+    "donor_graphical": {
+      "bytes": 48021,
+      "path": "/workspace/scratch/0765483ff21b/boat-cp13-performance/large_display/console.log",
+      "sha256": "70dc9e201d59b7f355c84dd3b42dc80b14571b5812c44c35f20b7ef94b841d54"
+    },
+    "donor_native": {
+      "bytes": 1895,
+      "path": "/workspace/scratch/0765483ff21b/boat-cp13-performance/large_native_principal/console.log",
+      "sha256": "afb0174adbb5368649f4ccfeaf99f4d8abaaebcafcc5816e4c003765c792ecf6"
+    }
+  },
+  "owner_hardware_performance_qualified": false,
+  "review_method": "Independent read-only parsing of original terminal JSON, exact source blobs and build receipts; no runtime or test execution by this review",
+  "run_to_run_variability_established": false,
+  "schema": "cybersand.cumulative-010c.ocean-comparison-review.v1",
+  "source": {
+    "cumulative": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+    "donor": "519482693611b1d5602218f5b77219cc10b12a69"
+  },
+  "specific_010c_cause_established": false
+}

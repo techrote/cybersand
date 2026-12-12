@@ -1,0 +1,5 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+CUMULATIVE_VEHICLE_NATIVE_ADMISSION {"checks":60,"failures":[],"native_sha256":"2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8","ok":true,"records":[{"native_generation":3,"native_hash":"551e702048418e4f","native_tick":0,"phase":"unpaired-adjunct-refusal","reason":"Direct flooding restore requires an exact dry state; nonzero inventory requires its paired native checkpoint and exclusive owner.","refused_quantity":3264,"token":3},{"external":"25921056","native_hash":"da1a1ebe4ee01e60","native_tick":24,"phase":"paired-wet-restore","quantity":3264},{"native_steps":12,"phase":"conservative-recovery","recovered_external":25924320,"remaining_internal":0}],"scope":"actual private preparation, unpaired compartment refusal, token preservation, paired wet checkpoint and conservative bilge recovery","source_revision":"0be0eaf1a7a30e714e8d55819696434d829f5d13"}

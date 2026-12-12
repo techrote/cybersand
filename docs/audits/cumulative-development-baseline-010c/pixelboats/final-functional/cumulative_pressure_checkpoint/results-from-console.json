@@ -1,0 +1,27 @@
+[
+  {
+    "checks": 663,
+    "failures": [],
+    "identities": [
+      {
+        "bulk": false,
+        "capsule_format": 4,
+        "capsule_hash_version": 4,
+        "native_format": 4,
+        "native_hash_version": 4,
+        "original_donor_version_predicate": true
+      },
+      {
+        "bulk": true,
+        "capsule_format": 4,
+        "capsule_hash_version": 4,
+        "native_format": 4,
+        "native_hash_version": 4,
+        "original_donor_version_predicate": false
+      }
+    ],
+    "passed": true,
+    "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+    "suite": "pixelboats_cumulative_pressure_checkpoint"
+  }
+]

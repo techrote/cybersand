@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "documents": 275,
+  "navigation_link_documents": 8,
+  "canonical_claims": 447,
+  "local_links": 5880,
+  "heading_anchors": 965,
+  "questions": 33,
+  "errors": [
+    "docs/architecture/wave-flow-v1.md: broken link ../audits/cumulative-development-baseline-010b/shared-boat-schema-consistency.json",
+    "docs/reference/level-saves-and-replay.md: broken link ../audits/cumulative-development-baseline-010b/shared-boat-adapter-guards.md",
+    "docs/reference/level-saves-and-replay.md: broken link ../audits/cumulative-development-baseline-010b/shared-boat-schema-consistency.json"
+  ],
+  "warnings": [],
+  "limitations": [
+    "Does not verify source semantics or runtime claims",
+    "Does not fetch external URLs",
+    "Does not rewrite or reattest historical audits",
+    "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+  ]
+}

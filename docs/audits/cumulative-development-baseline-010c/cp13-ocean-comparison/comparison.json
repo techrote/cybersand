@@ -1,0 +1,335 @@
+{
+  "schema": "cumulative-development-baseline-010c-cp13-ocean-comparison-v1",
+  "attribution": "Complete selected CP13 versus complete cumulative checkpoint; introduction point within prior009/common integration not isolated.",
+  "native": {
+    "matched_workload_fields": {
+      "canvas_id": {
+        "cp13": "long_coast",
+        "cumulative": "long_coast",
+        "equal": true
+      },
+      "height": {
+        "cp13": 1024,
+        "cumulative": 1024,
+        "equal": true
+      },
+      "width": {
+        "cp13": 8192,
+        "cumulative": 8192,
+        "equal": true
+      },
+      "cellular_positions": {
+        "cp13": 8388608,
+        "cumulative": 8388608,
+        "equal": true
+      },
+      "warmup_ticks": {
+        "cp13": 64,
+        "cumulative": 64,
+        "equal": true
+      },
+      "measured_semantic_ticks": {
+        "cp13": 128,
+        "cumulative": 128,
+        "equal": true
+      },
+      "water_quantity": {
+        "cp13": "225278475",
+        "cumulative": "225278475",
+        "equal": true
+      },
+      "water_cells": {
+        "cp13": 886509,
+        "cumulative": 886509,
+        "equal": true
+      },
+      "native_workers_requested": {
+        "cp13": 4,
+        "cumulative": 4,
+        "equal": true
+      },
+      "native_workers_observed": {
+        "cp13": 4,
+        "cumulative": 4,
+        "equal": true
+      },
+      "render_packet_bytes": {
+        "cp13": 14064404,
+        "cumulative": 14064404,
+        "equal": true
+      },
+      "full_refresh_packets": {
+        "cp13": 0,
+        "cumulative": 0,
+        "equal": true
+      },
+      "maximum_dirty_patches": {
+        "cp13": 19,
+        "cumulative": 19,
+        "equal": true
+      },
+      "resident_cell_bytes": {
+        "cp13": 108303360,
+        "cumulative": 108303360,
+        "equal": true
+      },
+      "resident_chunks": {
+        "cp13": 660,
+        "cumulative": 660,
+        "equal": true
+      },
+      "active_chunks": {
+        "cp13": 21,
+        "cumulative": 21,
+        "equal": true
+      },
+      "initial_terrain_full_mask_copies": {
+        "cp13": 1,
+        "cumulative": 1,
+        "equal": true
+      },
+      "local_edit_witnesses": {
+        "cp13": 127,
+        "cumulative": 127,
+        "equal": true
+      },
+      "checkpoint_captured_tick": {
+        "cp13": 192,
+        "cumulative": 192,
+        "equal": true
+      },
+      "checkpoint_resumed_ticks": {
+        "cp13": 16,
+        "cumulative": 16,
+        "equal": true
+      },
+      "checkpoint_exact_continuation": {
+        "cp13": true,
+        "cumulative": true,
+        "equal": true
+      }
+    },
+    "all_listed_workload_fields_equal": true,
+    "metrics": {
+      "simulation_steps_per_second": {
+        "cp13": 51.2483989880043,
+        "cumulative": 28.5066776892487,
+        "cumulative_divided_by_cp13": 0.5562452340398234
+      },
+      "elapsed_usec": {
+        "cp13": 2497639,
+        "cumulative": 4490176,
+        "cumulative_divided_by_cp13": 1.7977682122996959
+      },
+      "native_step_p50_usec": {
+        "cp13": 18300.0,
+        "cumulative": 29668.0,
+        "cumulative_divided_by_cp13": 1.6212021857923498
+      },
+      "native_step_p95_usec": {
+        "cp13": 22812.0,
+        "cumulative": 64336.0,
+        "cumulative_divided_by_cp13": 2.820270033315799
+      },
+      "native_step_p99_usec": {
+        "cp13": 41648.0,
+        "cumulative": 86564.0,
+        "cumulative_divided_by_cp13": 2.0784671532846715
+      },
+      "render_packet_p50_usec": {
+        "cp13": 252.0,
+        "cumulative": 466.0,
+        "cumulative_divided_by_cp13": 1.8492063492063493
+      },
+      "render_packet_p95_usec": {
+        "cp13": 530.0,
+        "cumulative": 2822.0,
+        "cumulative_divided_by_cp13": 5.324528301886793
+      },
+      "native_initialization_usec": {
+        "cp13": 5321421,
+        "cumulative": 4293157,
+        "cumulative_divided_by_cp13": 0.8067689062752224
+      },
+      "checkpoint_capture_usec": {
+        "cp13": 4540495,
+        "cumulative": 2422562,
+        "cumulative_divided_by_cp13": 0.5335457918134476
+      },
+      "checkpoint_restore_usec": {
+        "cp13": 5802045,
+        "cumulative": 2035652,
+        "cumulative_divided_by_cp13": 0.35085077761375516
+      }
+    },
+    "cumulative_throughput_decrease_percent": 44.37547659601766,
+    "cumulative_measured_interval_increase_percent": 79.77682122996958,
+    "scope": "64 warmup plus128 measured native semantic ticks with active Water driver, no rigid bodies and no graphical renderer. Measured interval includes per-tick native step plus render-packet capture.",
+    "conclusion": "Observed material steady native simulation/publication slowdown; not a claim about full fixture wall time, all environments or the owner machine."
+  },
+  "graphical": {
+    "matched_resolution": false,
+    "cp13": {
+      "passed": true,
+      "checks": 495,
+      "play_elapsed_usec": 36297022,
+      "play_rendered_frames": 216,
+      "measured_play_render_fps": 5.95090142656882,
+      "performance": {
+        "coupled_step_ms": {
+          "count": 174,
+          "maximum": 388.834,
+          "mean": 204.460658045977,
+          "p50": 187.345,
+          "p95": 331.886,
+          "p99": 386.971
+        },
+        "frame_wall_ms": {
+          "count": 215,
+          "maximum": 388.834,
+          "mean": 167.916930232558,
+          "p50": 160.121,
+          "p95": 241.215,
+          "p99": 297.911
+        },
+        "native_step_ms": {
+          "count": 173,
+          "maximum": 256.978698,
+          "mean": 115.381342907514,
+          "p50": 163.209079,
+          "p95": 224.05927,
+          "p99": 256.362361
+        },
+        "pending_compact_enabled": false,
+        "pending_compaction_usec": 0,
+        "pending_compactions": 0,
+        "pending_removed_rectangles": 0,
+        "physical_steps_per_second": 4.98663499170813,
+        "play_native_ticks": 180,
+        "play_physical_ticks": 181,
+        "semantic_steps_per_second": 4.95908452214069,
+        "startup_and_edit_usec": 31695111,
+        "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+        "upload_ms": {
+          "count": 173,
+          "maximum": 18.413,
+          "mean": 7.57676300578035,
+          "p50": 6.9,
+          "p95": 12.048,
+          "p99": 18.366
+        },
+        "workers_observed": 4,
+        "workers_requested": 4
+      },
+      "total_native_ticks": 194,
+      "total_physical_ticks": 193,
+      "initial_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "final_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "distinct_view_hashes": 10,
+      "owners_retired": true,
+      "world_crop_sizes": [
+        [
+          1713,
+          964
+        ]
+      ],
+      "camera_view_sizes": [
+        [
+          960,
+          540
+        ]
+      ],
+      "rendering_driver": "opengl3"
+    },
+    "cumulative": {
+      "passed": true,
+      "checks": 447,
+      "play_elapsed_usec": 34803313,
+      "play_rendered_frames": 158,
+      "measured_play_render_fps": 4.53979769109912,
+      "performance": {
+        "coupled_step_ms": {
+          "count": 150,
+          "maximum": 677.172,
+          "mean": 202.791858333333,
+          "p50": 180.025,
+          "p95": 384.288,
+          "p99": 525.191
+        },
+        "frame_wall_ms": {
+          "count": 157,
+          "maximum": 617.486,
+          "mean": 220.843095541401,
+          "p50": 185.953,
+          "p95": 396.7,
+          "p99": 553.595
+        },
+        "native_step_ms": {
+          "count": 148,
+          "maximum": 492.674262,
+          "mean": 93.5037550135135,
+          "p50": 92.746956,
+          "p95": 209.888487,
+          "p99": 381.138699
+        },
+        "optional_pending_compactor": {
+          "available": false
+        },
+        "physical_steps_per_second": 5.1719214202395,
+        "play_native_ticks": 180,
+        "play_physical_ticks": 180,
+        "semantic_steps_per_second": 5.1719214202395,
+        "startup_and_edit_usec": 75676096,
+        "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+        "upload_ms": {
+          "count": 148,
+          "maximum": 82.672,
+          "mean": 16.3687162162162,
+          "p50": 8.501,
+          "p95": 49.671,
+          "p99": 80.375
+        },
+        "workers_observed": 4,
+        "workers_requested": 4
+      },
+      "total_native_ticks": 194,
+      "total_physical_ticks": 193,
+      "initial_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "final_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "distinct_view_hashes": 10,
+      "owners_retired": true,
+      "world_crop_sizes": [
+        [
+          1409,
+          793
+        ]
+      ],
+      "camera_view_sizes": [
+        [
+          480,
+          270
+        ]
+      ],
+      "rendering_driver": "opengl3"
+    },
+    "comparison_limit": "UNMATCHED actual world-view crop and camera view despite identical fixture window request, project settings, scene and Xorg configuration. No rendering percent regression claim or GPU-normalized rate.",
+    "scope": "One actual Long Coast motor vessel, external Water driver OFF, original play controls, 180 completed native play ticks, ten original map views, owner retirement."
+  },
+  "repetition": "One bounded diagnostic pair per workload, no optimization or further reruns commissioned."
+}

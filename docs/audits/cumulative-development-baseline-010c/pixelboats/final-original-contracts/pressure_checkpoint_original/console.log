@@ -1,0 +1,11 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ERROR: PIXELBOATS_CHECKPOINT: explicit capsule and native pressure law versions
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/test_pixelboats_checkpoint.gd:18)
+       [1] pressure_case (res://tests/test_pixelboats_pressure_checkpoint.gd:39)
+       [2] run (res://tests/test_pixelboats_pressure_checkpoint.gd:84)
+PIXELBOATS_PRESSURE_CHECKPOINT: 663 checks, 1 failures

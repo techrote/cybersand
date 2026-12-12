@@ -1,0 +1,10 @@
+MARITIME_V2_PORTABLE_SPEED: cases=192 maximum_relative_error=2.09346e-16
+MARITIME_V2_WORK: cases=840 minimum_dissipation=3.20742 maximum_frame_error=2.27374e-13
+MARITIME_V2_CURVE: speed=0 froude=0 drag=-0 dynamic_lift=-0 entry=-0 wave_drag=0
+MARITIME_V2_CURVE: speed=10 froude=0.114731 drag=25.0827 dynamic_lift=-0 entry=0.339015 wave_drag=12.4774
+MARITIME_V2_CURVE: speed=20 froude=0.229463 drag=79.8362 dynamic_lift=-0 entry=1.35606 wave_drag=39.4275
+MARITIME_V2_CURVE: speed=40 froude=0.458926 drag=219.22 dynamic_lift=17.0418 entry=5.42424 wave_drag=75.5553
+MARITIME_V2_CURVE: speed=60 froude=0.688389 drag=394.75 dynamic_lift=140.101 entry=12.2045 wave_drag=74.255
+MARITIME_V2_CURVE: speed=90 froude=1.03258 drag=757.882 dynamic_lift=361.184 entry=27.4602 wave_drag=53.7554
+MARITIME_V2_CURVE: speed=120 froude=1.37678 drag=1268.81 dynamic_lift=642.105 entry=48.8182 wave_drag=37.0571
+HYDROMECHANICS: 2903 checks, 0 failures

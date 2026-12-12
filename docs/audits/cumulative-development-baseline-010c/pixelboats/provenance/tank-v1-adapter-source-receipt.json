@@ -1,0 +1,9 @@
+{
+  "donor": "771226f295f8da89fc684d952dd79e2947ed6698",
+  "file": "godot/native_extension/workbench_hydromechanics.inc",
+  "original_body_sha256": "d1331217a6240db72de71071ece601df70d40fd8234d40e2a594dbe473089e65",
+  "integrated_branch_body_sha256": "d1331217a6240db72de71071ece601df70d40fd8234d40e2a594dbe473089e65",
+  "byte_identical_after_indentation": true,
+  "dispatch": "mechanical_terrain_ != nullptr",
+  "physical_runtime_executed": false
+}

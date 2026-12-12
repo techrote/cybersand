@@ -1,0 +1,10 @@
+{
+  "checks": 32,
+  "failures": [
+    "matched fresh compartment adjunct can arrive after preparation"
+  ],
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "ok": false,
+  "records": [],
+  "scope": "actual private preparation, late compartment adjunct refusal, token retention and conservative bilge recovery"
+}

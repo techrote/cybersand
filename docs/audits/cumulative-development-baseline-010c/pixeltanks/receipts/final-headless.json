@@ -1,0 +1,1832 @@
+{
+  "application_source": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "native_source": "cb00a33e008fc418bbbf1ccf28edb7c203925adb",
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "hosted diagnostic on actual combined project; no official 4.7 qualification or owner-hardware performance claim",
+  "results": [
+    {
+      "case": "terrain",
+      "returncode": 1,
+      "wall_seconds": 3.807199034000405,
+      "source_at_launch": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "script_sha256": "5d9f6ce35caf32432b3ed86ad17cfb09222268514dd1d56d6b0e9a0e913099fb",
+      "log_file": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/headless/terrain-01.log",
+      "log_sha256": "ae425071d191e9c5625556fb237066860682862668c4e7b7c2cab5b7efb39f04",
+      "report": {
+        "checks": 123,
+        "failure_count": 1
+      },
+      "errors": []
+    },
+    {
+      "case": "amphibian",
+      "returncode": 0,
+      "wall_seconds": 42.420549487000244,
+      "source_at_launch": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "script_sha256": "99ba7f09423fa3f137fded8ca52f9cc0588170aa8965d012fdfb2a831f567883",
+      "log_file": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/headless/amphibian-01.log",
+      "log_sha256": "63a87c3bf02fb2763b9217bee9815b93e208b96a670722b489ac09c5d7a44cc7",
+      "report": {
+        "backend": "Rapier2D",
+        "checks": 33,
+        "failures": [],
+        "physical_owner_qualified": false,
+        "result": {
+          "bottom_y": 450,
+          "course": {
+            "bottom": 450,
+            "deep_end": 632,
+            "deep_start": 392,
+            "dry_return": 904,
+            "floor_y": 358,
+            "water_surface": 370
+          },
+          "dry_return_ticks": 30,
+          "dry_thrust_peak": 0.0,
+          "final_position": "(952.3143, 343.062)",
+          "final_water_integer": 9720600,
+          "first_floating_tick": 417,
+          "first_return_tick": 2541,
+          "first_wet_tick": 327,
+          "initial_water_integer": 9720600,
+          "input_phase": 3,
+          "last_error": "",
+          "lifecycle": {
+            "bodies_after_release": 2,
+            "bodies_before_release": 1,
+            "first_session": 1,
+            "fleet_count": 2,
+            "fleet_session": 3,
+            "last_error": "",
+            "released_session": 2,
+            "restored_session": 5,
+            "water_integer_after": 9720600,
+            "water_integer_before": 9720600
+          },
+          "maximum_pitch_radians": 0.522514283657074,
+          "mean_supported_y": 364.262289301071,
+          "partial_immersion_ticks": 2063,
+          "scope": "actual native World and Rapier; ordinary product course/runtime; no transform driving",
+          "supported_floating_ticks": 1578,
+          "water_surface_y": 370,
+          "wet_thrust_ticks": 1960
+        },
+        "sample_columns": [
+          "tick",
+          "x",
+          "y",
+          "wet_area",
+          "ground_contacts",
+          "water_thrust",
+          "vertical_speed"
+        ],
+        "samples": [
+          [
+            181,
+            84.0,
+            343.059783935547,
+            0.0,
+            4,
+            0.0,
+            0.974267601966858
+          ],
+          [
+            281,
+            132.38117980957,
+            345.378540039062,
+            0.0,
+            3,
+            0.0,
+            9.49386596679688
+          ],
+          [
+            381,
+            191.487564086914,
+            360.121978759766,
+            55.2382729346264,
+            2,
+            0.0,
+            7.3704948425293
+          ],
+          [
+            481,
+            227.720718383789,
+            364.339721679688,
+            187.55034444403,
+            0,
+            55.0393867492676,
+            -1.55757236480713
+          ],
+          [
+            581,
+            261.372406005859,
+            366.233825683594,
+            280.250095100102,
+            0,
+            67.6687431335449,
+            18.4877738952637
+          ],
+          [
+            681,
+            291.724334716797,
+            366.960876464844,
+            215.41197601666,
+            0,
+            250.0,
+            19.1471881866455
+          ],
+          [
+            781,
+            324.845550537109,
+            362.973480224609,
+            72.386767330994,
+            0,
+            53.7845420837402,
+            -1.07697212696075
+          ],
+          [
+            881,
+            358.727386474609,
+            364.557769775391,
+            226.950973811073,
+            0,
+            58.5269165039062,
+            -1.56183278560638
+          ],
+          [
+            981,
+            392.453094482422,
+            364.151397705078,
+            152.374929850136,
+            0,
+            57.6161956787109,
+            0.925960123538971
+          ],
+          [
+            1081,
+            426.164398193359,
+            364.275543212891,
+            189.817704527368,
+            0,
+            55.3151321411133,
+            -0.180004596710205
+          ],
+          [
+            1181,
+            459.943572998047,
+            364.348480224609,
+            235.643416117787,
+            0,
+            56.1736106872559,
+            1.52068972587585
+          ],
+          [
+            1281,
+            493.704437255859,
+            364.259918212891,
+            188.660281442479,
+            0,
+            56.8342781066895,
+            1.40986049175262
+          ],
+          [
+            1381,
+            527.435119628906,
+            364.329040527344,
+            173.680279673597,
+            0,
+            57.8550910949707,
+            1.99093616008759
+          ],
+          [
+            1481,
+            561.165588378906,
+            364.415832519531,
+            178.694731972458,
+            0,
+            56.1066055297852,
+            2.42857933044434
+          ],
+          [
+            1581,
+            594.919494628906,
+            364.437683105469,
+            238.932985834073,
+            0,
+            56.0767364501953,
+            0.581014275550842
+          ],
+          [
+            1681,
+            628.638244628906,
+            364.584991455078,
+            198.595435072845,
+            0,
+            57.5995445251465,
+            1.5207986831665
+          ],
+          [
+            1781,
+            662.350158691406,
+            364.301544189453,
+            182.475327468158,
+            0,
+            56.2482261657715,
+            1.25924777984619
+          ],
+          [
+            1881,
+            696.027160644531,
+            364.410400390625,
+            199.649832690906,
+            0,
+            59.0948867797852,
+            -0.69976270198822
+          ],
+          [
+            1981,
+            729.706604003906,
+            364.172180175781,
+            177.834915608873,
+            0,
+            60.098876953125,
+            1.35073792934418
+          ],
+          [
+            2081,
+            763.357727050781,
+            364.083740234375,
+            171.896392732985,
+            0,
+            58.8158798217773,
+            0.648791313171387
+          ],
+          [
+            2181,
+            797.049621582031,
+            364.031524658203,
+            195.533927054159,
+            0,
+            59.1201782226562,
+            -0.220853418111801
+          ],
+          [
+            2281,
+            830.879699707031,
+            363.858673095703,
+            102.2779529212,
+            1,
+            61.7566108703613,
+            -4.08659601211548
+          ],
+          [
+            2381,
+            864.992736816406,
+            356.805358886719,
+            3.26681245359416,
+            4,
+            19.2083822512159,
+            -5.17693471908569
+          ],
+          [
+            2481,
+            898.984680175781,
+            346.34912109375,
+            0.0,
+            3,
+            0.0,
+            -6.81341457366943
+          ]
+        ],
+        "schema": 1,
+        "semantic_ticks": 2575,
+        "wall_seconds": 38.65402
+      },
+      "errors": []
+    },
+    {
+      "case": "frame_restore",
+      "returncode": 0,
+      "wall_seconds": 11.49560022300011,
+      "source_at_launch": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "script_sha256": "2abcf349d73404211378d5846739e26f9f720fb94d57ce291497d9bb2f8aca43",
+      "log_file": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/headless/frame_restore-01.log",
+      "log_sha256": "2e8a3b889fdc033e011ab2c4667f1f17d52a9964dbfc935419030296cceb91ea",
+      "report": {
+        "checks": 537,
+        "failures": [],
+        "fixture_sha256": "2abcf349d73404211378d5846739e26f9f720fb94d57ce291497d9bb2f8aca43",
+        "godot": {
+          "build": "official",
+          "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+          "hex": 263938,
+          "major": 4,
+          "minor": 7,
+          "patch": 2,
+          "status": "stable",
+          "string": "4.7.2-stable (official)",
+          "timestamp": 0
+        },
+        "observations": [
+          {
+            "before": {
+              "1/vehicle/0": {
+                "angle": -0.22591070830822,
+                "instance_id": 56371447360,
+                "mass": 5.0,
+                "omega": 0.672646522521973,
+                "position": "(217.2635, 339.2751)",
+                "scene_angle": -0.22591070830822,
+                "scene_position": "(217.2635, 339.2751)",
+                "sleeping": false,
+                "velocity": "(21.62257, -7.163723)"
+              },
+              "2/vehicle/0": {
+                "angle": 0.0212451685220003,
+                "instance_id": 56723768915,
+                "mass": 4.80000019073486,
+                "omega": -0.00036221428308636,
+                "position": "(673.0603, 346.0575)",
+                "scene_angle": 0.0212451685220003,
+                "scene_position": "(673.0603, 346.0575)",
+                "sleeping": false,
+                "velocity": "(-3.67884, 0.979881)"
+              },
+              "2/vehicle/1": {
+                "angle": 0.017133966088295,
+                "instance_id": 56874763868,
+                "mass": 3.29999995231628,
+                "omega": -0.00182094960473478,
+                "position": "(629.0668, 345.2114)",
+                "scene_angle": 0.017133966088295,
+                "scene_position": "(629.0668, 345.2114)",
+                "sleeping": false,
+                "velocity": "(-3.586854, 0.965551)"
+              },
+              "object/0": {
+                "angle": -1.04064590278341e-09,
+                "instance_id": 57260639822,
+                "mass": 2.0,
+                "omega": 0.0,
+                "position": "(880.0, 353.0012)",
+                "scene_angle": -1.04064590278341e-09,
+                "scene_position": "(880.0, 353.0012)",
+                "sleeping": true,
+                "velocity": "(0.0, 0.0)"
+              }
+            },
+            "cargo_cells": 0,
+            "case": "moving_fleet",
+            "frames": [
+              {
+                "bodies": {
+                  "1/vehicle/0": {
+                    "angle": -0.225910693407059,
+                    "instance_id": 178912233085,
+                    "mass": 5.0,
+                    "omega": 0.672646522521973,
+                    "position": "(217.2635, 339.2751)",
+                    "scene_angle": -0.225910693407059,
+                    "scene_position": "(217.2635, 339.2751)",
+                    "sleeping": false,
+                    "velocity": "(21.62257, -7.163723)"
+                  },
+                  "2/vehicle/0": {
+                    "angle": 0.0212451685220003,
+                    "instance_id": 179365217937,
+                    "mass": 4.80000019073486,
+                    "omega": -0.00036221428308636,
+                    "position": "(673.0603, 346.0575)",
+                    "scene_angle": 0.0212451685220003,
+                    "scene_position": "(673.0603, 346.0575)",
+                    "sleeping": false,
+                    "velocity": "(-3.67884, 0.979881)"
+                  },
+                  "2/vehicle/1": {
+                    "angle": 0.0171339679509401,
+                    "instance_id": 179516212890,
+                    "mass": 3.29999995231628,
+                    "omega": -0.00182094960473478,
+                    "position": "(629.0668, 345.2114)",
+                    "scene_angle": 0.0171339679509401,
+                    "scene_position": "(629.0668, 345.2114)",
+                    "sleeping": false,
+                    "velocity": "(-3.586854, 0.965551)"
+                  },
+                  "object/0": {
+                    "angle": -1.04064590278341e-09,
+                    "instance_id": 179834980005,
+                    "mass": 2.0,
+                    "omega": 0.0,
+                    "position": "(880.0, 353.0012)",
+                    "scene_angle": -1.04064590278341e-09,
+                    "scene_position": "(880.0, 353.0012)",
+                    "sleeping": false,
+                    "velocity": "(0.0, 0.0)"
+                  }
+                },
+                "counts": {
+                  "native": 480,
+                  "rapier": 0,
+                  "semantic": 480
+                },
+                "phase": "process_frame"
+              },
+              {
+                "bodies": {
+                  "1/vehicle/0": {
+                    "angle": -0.225910693407059,
+                    "instance_id": 178912233085,
+                    "mass": 5.0,
+                    "omega": 0.672646522521973,
+                    "position": "(217.2635, 339.2751)",
+                    "scene_angle": -0.225910693407059,
+                    "scene_position": "(217.2635, 339.2751)",
+                    "sleeping": false,
+                    "velocity": "(21.62257, -7.163723)"
+                  },
+                  "2/vehicle/0": {
+                    "angle": 0.0212451685220003,
+                    "instance_id": 179365217937,
+                    "mass": 4.80000019073486,
+                    "omega": -0.00036221428308636,
+                    "position": "(673.0603, 346.0575)",
+                    "scene_angle": 0.0212451685220003,
+                    "scene_position": "(673.0603, 346.0575)",
+                    "sleeping": false,
+                    "velocity": "(-3.67884, 0.979881)"
+                  },
+                  "2/vehicle/1": {
+                    "angle": 0.0171339679509401,
+                    "instance_id": 179516212890,
+                    "mass": 3.29999995231628,
+                    "omega": -0.00182094960473478,
+                    "position": "(629.0668, 345.2114)",
+                    "scene_angle": 0.0171339679509401,
+                    "scene_position": "(629.0668, 345.2114)",
+                    "sleeping": false,
+                    "velocity": "(-3.586854, 0.965551)"
+                  },
+                  "object/0": {
+                    "angle": -1.04064590278341e-09,
+                    "instance_id": 179834980005,
+                    "mass": 2.0,
+                    "omega": 0.0,
+                    "position": "(880.0, 353.0012)",
+                    "scene_angle": -1.04064590278341e-09,
+                    "scene_position": "(880.0, 353.0012)",
+                    "sleeping": false,
+                    "velocity": "(0.0, 0.0)"
+                  }
+                },
+                "counts": {
+                  "native": 480,
+                  "rapier": 0,
+                  "semantic": 480
+                },
+                "phase": "physics_frame"
+              },
+              {
+                "bodies": {
+                  "1/vehicle/0": {
+                    "angle": -0.225910693407059,
+                    "instance_id": 178912233085,
+                    "mass": 5.0,
+                    "omega": 0.672646522521973,
+                    "position": "(217.2635, 339.2751)",
+                    "scene_angle": -0.225910693407059,
+                    "scene_position": "(217.2635, 339.2751)",
+                    "sleeping": false,
+                    "velocity": "(21.62257, -7.163723)"
+                  },
+                  "2/vehicle/0": {
+                    "angle": 0.0212451685220003,
+                    "instance_id": 179365217937,
+                    "mass": 4.80000019073486,
+                    "omega": -0.00036221428308636,
+                    "position": "(673.0603, 346.0575)",
+                    "scene_angle": 0.0212451685220003,
+                    "scene_position": "(673.0603, 346.0575)",
+                    "sleeping": false,
+                    "velocity": "(-3.67884, 0.979881)"
+                  },
+                  "2/vehicle/1": {
+                    "angle": 0.0171339679509401,
+                    "instance_id": 179516212890,
+                    "mass": 3.29999995231628,
+                    "omega": -0.00182094960473478,
+                    "position": "(629.0668, 345.2114)",
+                    "scene_angle": 0.0171339679509401,
+                    "scene_position": "(629.0668, 345.2114)",
+                    "sleeping": false,
+                    "velocity": "(-3.586854, 0.965551)"
+                  },
+                  "object/0": {
+                    "angle": -1.04064590278341e-09,
+                    "instance_id": 179834980005,
+                    "mass": 2.0,
+                    "omega": 0.0,
+                    "position": "(880.0, 353.0012)",
+                    "scene_angle": -1.04064590278341e-09,
+                    "scene_position": "(880.0, 353.0012)",
+                    "sleeping": false,
+                    "velocity": "(0.0, 0.0)"
+                  }
+                },
+                "counts": {
+                  "native": 480,
+                  "rapier": 0,
+                  "semantic": 480
+                },
+                "phase": "following_process_frame"
+              }
+            ],
+            "identities": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "immediate": {
+              "1/vehicle/0": {
+                "angle": -0.225910693407059,
+                "instance_id": 178912233085,
+                "mass": 5.0,
+                "omega": 0.672646522521973,
+                "position": "(217.2635, 339.2751)",
+                "scene_angle": -0.225910693407059,
+                "scene_position": "(217.2635, 339.2751)",
+                "sleeping": false,
+                "velocity": "(21.62257, -7.163723)"
+              },
+              "2/vehicle/0": {
+                "angle": 0.0212451685220003,
+                "instance_id": 179365217937,
+                "mass": 4.80000019073486,
+                "omega": -0.00036221428308636,
+                "position": "(673.0603, 346.0575)",
+                "scene_angle": 0.0212451685220003,
+                "scene_position": "(673.0603, 346.0575)",
+                "sleeping": false,
+                "velocity": "(-3.67884, 0.979881)"
+              },
+              "2/vehicle/1": {
+                "angle": 0.0171339679509401,
+                "instance_id": 179516212890,
+                "mass": 3.29999995231628,
+                "omega": -0.00182094960473478,
+                "position": "(629.0668, 345.2114)",
+                "scene_angle": 0.0171339679509401,
+                "scene_position": "(629.0668, 345.2114)",
+                "sleeping": false,
+                "velocity": "(-3.586854, 0.965551)"
+              },
+              "object/0": {
+                "angle": -1.04064590278341e-09,
+                "instance_id": 179834980005,
+                "mass": 2.0,
+                "omega": 0.0,
+                "position": "(880.0, 353.0012)",
+                "scene_angle": -1.04064590278341e-09,
+                "scene_position": "(880.0, 353.0012)",
+                "sleeping": false,
+                "velocity": "(0.0, 0.0)"
+              }
+            },
+            "physical_turns_during_frame_observation": 0,
+            "resumed": {
+              "1/vehicle/0": {
+                "angle": -0.212233826518059,
+                "instance_id": 178912233085,
+                "mass": 5.0,
+                "omega": 0.817212045192719,
+                "position": "(217.554, 339.1371)",
+                "scene_angle": -0.212233826518059,
+                "scene_position": "(217.554, 339.1371)",
+                "sleeping": false,
+                "velocity": "(19.98295, -7.872631)"
+              },
+              "2/vehicle/0": {
+                "angle": 0.0212757624685764,
+                "instance_id": 179365217937,
+                "mass": 4.80000019073486,
+                "omega": 0.00384896690957248,
+                "position": "(672.9982, 346.055)",
+                "scene_angle": 0.0212757624685764,
+                "scene_position": "(672.9982, 346.055)",
+                "sleeping": false,
+                "velocity": "(-3.720893, 0.820489)"
+              },
+              "2/vehicle/1": {
+                "angle": 0.0171241257339716,
+                "instance_id": 179516212890,
+                "mass": 3.29999995231628,
+                "omega": 0.00182170933112502,
+                "position": "(629.0081, 345.2083)",
+                "scene_angle": 0.0171241257339716,
+                "scene_position": "(629.0081, 345.2083)",
+                "sleeping": false,
+                "velocity": "(-3.52122, 0.806971)"
+              },
+              "object/0": {
+                "angle": -1.04064590278341e-09,
+                "instance_id": 179834980005,
+                "mass": 2.0,
+                "omega": 0.0,
+                "position": "(880.0, 353.0012)",
+                "scene_angle": -1.04064590278341e-09,
+                "scene_position": "(880.0, 353.0012)",
+                "sleeping": false,
+                "velocity": "(0.0, -0.0)"
+              }
+            },
+            "save": {
+              "bytes": 4232892,
+              "note": "Native continuation and mechanical poses; live tether released on reopen.",
+              "ok": true,
+              "path": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/headless/frame_restore/profile/godot/app_userdata/Cyber Sand Reference Sandbox/pixeltanks-frame-restore/moving_fleet.pxt",
+              "sha256": "475d4994c95c6d208643d6c1f55f67f00fc235d776ba062d174de51017431e6c",
+              "tick": 480
+            },
+            "saved_tick": 480,
+            "sleep_semantics": "Saved format does not preserve solver sleeping flags; reconstructed flags must remain stable across observer frames."
+          },
+          {
+            "before": {
+              "1/equipment/0": {
+                "angle": -0.597152769565582,
+                "instance_id": 181026162314,
+                "mass": 1.44000005722046,
+                "omega": -0.077102854847908,
+                "position": "(129.4978, 326.8878)",
+                "scene_angle": -0.597152769565582,
+                "scene_position": "(129.4978, 326.8878)",
+                "sleeping": false,
+                "velocity": "(-1.184741, 0.748231)"
+              },
+              "1/equipment/1": {
+                "angle": 0.573305070400238,
+                "instance_id": 181110048421,
+                "mass": 1.08000004291534,
+                "omega": 0.124505519866943,
+                "position": "(145.3282, 326.1466)",
+                "scene_angle": 0.573305070400238,
+                "scene_position": "(145.3282, 326.1466)",
+                "sleeping": false,
+                "velocity": "(-2.225892, 1.052334)"
+              },
+              "1/equipment/2": {
+                "angle": 0.0763474926352501,
+                "instance_id": 181193934481,
+                "mass": 2.20000004768372,
+                "omega": 0.232958182692528,
+                "position": "(155.7277, 333.2515)",
+                "scene_angle": 0.0763474926352501,
+                "scene_position": "(155.7277, 333.2515)",
+                "sleeping": false,
+                "velocity": "(-3.450374, 2.739269)"
+              },
+              "1/equipment/3": {
+                "angle": 0.173569098114967,
+                "instance_id": 181277820568,
+                "mass": 0.540000021457672,
+                "omega": 0.0493254698812962,
+                "position": "(64.92725, 347.276)",
+                "scene_angle": 0.173569098114967,
+                "scene_position": "(64.92725, 347.276)",
+                "sleeping": false,
+                "velocity": "(-0.525584, 3.257091)"
+              },
+              "1/equipment/4": {
+                "angle": 0.00181155232712626,
+                "instance_id": 181378483774,
+                "mass": 0.540000021457672,
+                "omega": -0.00996378064155579,
+                "position": "(128.2077, 357.0004)",
+                "scene_angle": 0.00181155232712626,
+                "scene_position": "(128.2077, 357.0004)",
+                "sleeping": false,
+                "velocity": "(-0.009965, -0.0)"
+              },
+              "1/vehicle/0": {
+                "angle": 0.169646367430687,
+                "instance_id": 180858390135,
+                "mass": 9.0,
+                "omega": -0.0250135455280542,
+                "position": "(99.85423, 332.9077)",
+                "scene_angle": 0.169646367430687,
+                "scene_position": "(99.85423, 332.9077)",
+                "sleeping": false,
+                "velocity": "(-0.813432, 1.863018)"
+              }
+            },
+            "cargo_cells": 52,
+            "case": "loaded_excavator",
+            "frames": [
+              {
+                "bodies": {
+                  "1/equipment/0": {
+                    "angle": -0.597152769565582,
+                    "instance_id": 208758900311,
+                    "mass": 1.44000005722046,
+                    "omega": -0.077102854847908,
+                    "position": "(129.4978, 326.8878)",
+                    "scene_angle": -0.597152769565582,
+                    "scene_position": "(129.4978, 326.8878)",
+                    "sleeping": false,
+                    "velocity": "(-1.184741, 0.748231)"
+                  },
+                  "1/equipment/1": {
+                    "angle": 0.573305070400238,
+                    "instance_id": 208842786396,
+                    "mass": 1.08000004291534,
+                    "omega": 0.124505519866943,
+                    "position": "(145.3282, 326.1466)",
+                    "scene_angle": 0.573305070400238,
+                    "scene_position": "(145.3282, 326.1466)",
+                    "sleeping": false,
+                    "velocity": "(-2.225892, 1.052334)"
+                  },
+                  "1/equipment/2": {
+                    "angle": 0.0763474926352501,
+                    "instance_id": 208926672480,
+                    "mass": 2.20000004768372,
+                    "omega": 0.232958182692528,
+                    "position": "(155.7277, 333.2515)",
+                    "scene_angle": 0.0763474926352501,
+                    "scene_position": "(155.7277, 333.2515)",
+                    "sleeping": false,
+                    "velocity": "(-3.450374, 2.739269)"
+                  },
+                  "1/equipment/3": {
+                    "angle": 0.173569098114967,
+                    "instance_id": 209010558578,
+                    "mass": 0.540000021457672,
+                    "omega": 0.0493254698812962,
+                    "position": "(64.92725, 347.276)",
+                    "scene_angle": 0.173569098114967,
+                    "scene_position": "(64.92725, 347.276)",
+                    "sleeping": false,
+                    "velocity": "(-0.525584, 3.257091)"
+                  },
+                  "1/equipment/4": {
+                    "angle": 0.00181155232712626,
+                    "instance_id": 209111221826,
+                    "mass": 0.540000021457672,
+                    "omega": -0.00996378064155579,
+                    "position": "(128.2077, 357.0004)",
+                    "scene_angle": 0.00181155232712626,
+                    "scene_position": "(128.2077, 357.0004)",
+                    "sleeping": false,
+                    "velocity": "(-0.009965, -0.0)"
+                  },
+                  "1/vehicle/0": {
+                    "angle": 0.169646382331848,
+                    "instance_id": 208591128142,
+                    "mass": 9.0,
+                    "omega": -0.0250135455280542,
+                    "position": "(99.85423, 332.9077)",
+                    "scene_angle": 0.169646382331848,
+                    "scene_position": "(99.85423, 332.9077)",
+                    "sleeping": false,
+                    "velocity": "(-0.813432, 1.863018)"
+                  }
+                },
+                "counts": {
+                  "native": 390,
+                  "rapier": 0,
+                  "semantic": 390
+                },
+                "phase": "process_frame"
+              },
+              {
+                "bodies": {
+                  "1/equipment/0": {
+                    "angle": -0.597152769565582,
+                    "instance_id": 208758900311,
+                    "mass": 1.44000005722046,
+                    "omega": -0.077102854847908,
+                    "position": "(129.4978, 326.8878)",
+                    "scene_angle": -0.597152769565582,
+                    "scene_position": "(129.4978, 326.8878)",
+                    "sleeping": false,
+                    "velocity": "(-1.184741, 0.748231)"
+                  },
+                  "1/equipment/1": {
+                    "angle": 0.573305070400238,
+                    "instance_id": 208842786396,
+                    "mass": 1.08000004291534,
+                    "omega": 0.124505519866943,
+                    "position": "(145.3282, 326.1466)",
+                    "scene_angle": 0.573305070400238,
+                    "scene_position": "(145.3282, 326.1466)",
+                    "sleeping": false,
+                    "velocity": "(-2.225892, 1.052334)"
+                  },
+                  "1/equipment/2": {
+                    "angle": 0.0763474926352501,
+                    "instance_id": 208926672480,
+                    "mass": 2.20000004768372,
+                    "omega": 0.232958182692528,
+                    "position": "(155.7277, 333.2515)",
+                    "scene_angle": 0.0763474926352501,
+                    "scene_position": "(155.7277, 333.2515)",
+                    "sleeping": false,
+                    "velocity": "(-3.450374, 2.739269)"
+                  },
+                  "1/equipment/3": {
+                    "angle": 0.173569098114967,
+                    "instance_id": 209010558578,
+                    "mass": 0.540000021457672,
+                    "omega": 0.0493254698812962,
+                    "position": "(64.92725, 347.276)",
+                    "scene_angle": 0.173569098114967,
+                    "scene_position": "(64.92725, 347.276)",
+                    "sleeping": false,
+                    "velocity": "(-0.525584, 3.257091)"
+                  },
+                  "1/equipment/4": {
+                    "angle": 0.00181155232712626,
+                    "instance_id": 209111221826,
+                    "mass": 0.540000021457672,
+                    "omega": -0.00996378064155579,
+                    "position": "(128.2077, 357.0004)",
+                    "scene_angle": 0.00181155232712626,
+                    "scene_position": "(128.2077, 357.0004)",
+                    "sleeping": false,
+                    "velocity": "(-0.009965, -0.0)"
+                  },
+                  "1/vehicle/0": {
+                    "angle": 0.169646382331848,
+                    "instance_id": 208591128142,
+                    "mass": 9.0,
+                    "omega": -0.0250135455280542,
+                    "position": "(99.85423, 332.9077)",
+                    "scene_angle": 0.169646382331848,
+                    "scene_position": "(99.85423, 332.9077)",
+                    "sleeping": false,
+                    "velocity": "(-0.813432, 1.863018)"
+                  }
+                },
+                "counts": {
+                  "native": 390,
+                  "rapier": 0,
+                  "semantic": 390
+                },
+                "phase": "physics_frame"
+              },
+              {
+                "bodies": {
+                  "1/equipment/0": {
+                    "angle": -0.597152769565582,
+                    "instance_id": 208758900311,
+                    "mass": 1.44000005722046,
+                    "omega": -0.077102854847908,
+                    "position": "(129.4978, 326.8878)",
+                    "scene_angle": -0.597152769565582,
+                    "scene_position": "(129.4978, 326.8878)",
+                    "sleeping": false,
+                    "velocity": "(-1.184741, 0.748231)"
+                  },
+                  "1/equipment/1": {
+                    "angle": 0.573305070400238,
+                    "instance_id": 208842786396,
+                    "mass": 1.08000004291534,
+                    "omega": 0.124505519866943,
+                    "position": "(145.3282, 326.1466)",
+                    "scene_angle": 0.573305070400238,
+                    "scene_position": "(145.3282, 326.1466)",
+                    "sleeping": false,
+                    "velocity": "(-2.225892, 1.052334)"
+                  },
+                  "1/equipment/2": {
+                    "angle": 0.0763474926352501,
+                    "instance_id": 208926672480,
+                    "mass": 2.20000004768372,
+                    "omega": 0.232958182692528,
+                    "position": "(155.7277, 333.2515)",
+                    "scene_angle": 0.0763474926352501,
+                    "scene_position": "(155.7277, 333.2515)",
+                    "sleeping": false,
+                    "velocity": "(-3.450374, 2.739269)"
+                  },
+                  "1/equipment/3": {
+                    "angle": 0.173569098114967,
+                    "instance_id": 209010558578,
+                    "mass": 0.540000021457672,
+                    "omega": 0.0493254698812962,
+                    "position": "(64.92725, 347.276)",
+                    "scene_angle": 0.173569098114967,
+                    "scene_position": "(64.92725, 347.276)",
+                    "sleeping": false,
+                    "velocity": "(-0.525584, 3.257091)"
+                  },
+                  "1/equipment/4": {
+                    "angle": 0.00181155232712626,
+                    "instance_id": 209111221826,
+                    "mass": 0.540000021457672,
+                    "omega": -0.00996378064155579,
+                    "position": "(128.2077, 357.0004)",
+                    "scene_angle": 0.00181155232712626,
+                    "scene_position": "(128.2077, 357.0004)",
+                    "sleeping": false,
+                    "velocity": "(-0.009965, -0.0)"
+                  },
+                  "1/vehicle/0": {
+                    "angle": 0.169646382331848,
+                    "instance_id": 208591128142,
+                    "mass": 9.0,
+                    "omega": -0.0250135455280542,
+                    "position": "(99.85423, 332.9077)",
+                    "scene_angle": 0.169646382331848,
+                    "scene_position": "(99.85423, 332.9077)",
+                    "sleeping": false,
+                    "velocity": "(-0.813432, 1.863018)"
+                  }
+                },
+                "counts": {
+                  "native": 390,
+                  "rapier": 0,
+                  "semantic": 390
+                },
+                "phase": "following_process_frame"
+              }
+            ],
+            "identities": [
+              [
+                1,
+                1
+              ]
+            ],
+            "immediate": {
+              "1/equipment/0": {
+                "angle": -0.597152769565582,
+                "instance_id": 208758900311,
+                "mass": 1.44000005722046,
+                "omega": -0.077102854847908,
+                "position": "(129.4978, 326.8878)",
+                "scene_angle": -0.597152769565582,
+                "scene_position": "(129.4978, 326.8878)",
+                "sleeping": false,
+                "velocity": "(-1.184741, 0.748231)"
+              },
+              "1/equipment/1": {
+                "angle": 0.573305070400238,
+                "instance_id": 208842786396,
+                "mass": 1.08000004291534,
+                "omega": 0.124505519866943,
+                "position": "(145.3282, 326.1466)",
+                "scene_angle": 0.573305070400238,
+                "scene_position": "(145.3282, 326.1466)",
+                "sleeping": false,
+                "velocity": "(-2.225892, 1.052334)"
+              },
+              "1/equipment/2": {
+                "angle": 0.0763474926352501,
+                "instance_id": 208926672480,
+                "mass": 2.20000004768372,
+                "omega": 0.232958182692528,
+                "position": "(155.7277, 333.2515)",
+                "scene_angle": 0.0763474926352501,
+                "scene_position": "(155.7277, 333.2515)",
+                "sleeping": false,
+                "velocity": "(-3.450374, 2.739269)"
+              },
+              "1/equipment/3": {
+                "angle": 0.173569098114967,
+                "instance_id": 209010558578,
+                "mass": 0.540000021457672,
+                "omega": 0.0493254698812962,
+                "position": "(64.92725, 347.276)",
+                "scene_angle": 0.173569098114967,
+                "scene_position": "(64.92725, 347.276)",
+                "sleeping": false,
+                "velocity": "(-0.525584, 3.257091)"
+              },
+              "1/equipment/4": {
+                "angle": 0.00181155232712626,
+                "instance_id": 209111221826,
+                "mass": 0.540000021457672,
+                "omega": -0.00996378064155579,
+                "position": "(128.2077, 357.0004)",
+                "scene_angle": 0.00181155232712626,
+                "scene_position": "(128.2077, 357.0004)",
+                "sleeping": false,
+                "velocity": "(-0.009965, -0.0)"
+              },
+              "1/vehicle/0": {
+                "angle": 0.169646382331848,
+                "instance_id": 208591128142,
+                "mass": 9.0,
+                "omega": -0.0250135455280542,
+                "position": "(99.85423, 332.9077)",
+                "scene_angle": 0.169646382331848,
+                "scene_position": "(99.85423, 332.9077)",
+                "sleeping": false,
+                "velocity": "(-0.813432, 1.863018)"
+              }
+            },
+            "physical_turns_during_frame_observation": 0,
+            "resumed": {
+              "1/equipment/0": {
+                "angle": -0.59831291437149,
+                "instance_id": 208758900311,
+                "mass": 1.44000005722046,
+                "omega": -0.0727840662002563,
+                "position": "(129.479, 326.883)",
+                "scene_angle": -0.59831291437149,
+                "scene_position": "(129.479, 326.883)",
+                "sleeping": false,
+                "velocity": "(-1.094364, 0.72532)"
+              },
+              "1/equipment/1": {
+                "angle": 0.575650632381439,
+                "instance_id": 208842786396,
+                "mass": 1.08000004291534,
+                "omega": 0.135174602270126,
+                "position": "(145.2914, 326.1499)",
+                "scene_angle": 0.575650632381439,
+                "scene_position": "(145.2914, 326.1499)",
+                "sleeping": false,
+                "velocity": "(-2.166358, 1.144861)"
+              },
+              "1/equipment/2": {
+                "angle": 0.0802719593048096,
+                "instance_id": 208926672480,
+                "mass": 2.20000004768372,
+                "omega": 0.229546219110489,
+                "position": "(155.6707, 333.2837)",
+                "scene_angle": 0.0802719593048096,
+                "scene_position": "(155.6707, 333.2837)",
+                "sleeping": false,
+                "velocity": "(-3.442175, 2.902053)"
+              },
+              "1/equipment/3": {
+                "angle": 0.174474358558655,
+                "instance_id": 209010558578,
+                "mass": 0.540000021457672,
+                "omega": 0.0542138479650021,
+                "position": "(64.91983, 347.3203)",
+                "scene_angle": 0.174474358558655,
+                "scene_position": "(64.91983, 347.3203)",
+                "sleeping": false,
+                "velocity": "(-0.461798, 3.626986)"
+              },
+              "1/equipment/4": {
+                "angle": 0.00175709719769657,
+                "instance_id": 209111221826,
+                "mass": 0.540000021457672,
+                "omega": 0.0020429790019989,
+                "position": "(128.2075, 357.0004)",
+                "scene_angle": 0.00175709719769657,
+                "scene_position": "(128.2075, 357.0004)",
+                "sleeping": false,
+                "velocity": "(0.002043, -0.0)"
+              },
+              "1/vehicle/0": {
+                "angle": 0.169165313243866,
+                "instance_id": 208591128142,
+                "mass": 9.0,
+                "omega": -0.0277866013348103,
+                "position": "(99.8422, 332.9227)",
+                "scene_angle": 0.169165313243866,
+                "scene_position": "(99.8422, 332.9227)",
+                "sleeping": false,
+                "velocity": "(-0.747825, 1.865708)"
+              }
+            },
+            "save": {
+              "bytes": 2119388,
+              "note": "Native continuation and mechanical poses; live tether released on reopen.",
+              "ok": true,
+              "path": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/headless/frame_restore/profile/godot/app_userdata/Cyber Sand Reference Sandbox/pixeltanks-frame-restore/loaded_excavator.pxt",
+              "sha256": "4abc4ebbda1d03fe35f8c4125781d297dc772072f59770dfd0f9e36e1b4c8cc3",
+              "tick": 390
+            },
+            "saved_tick": 390,
+            "sleep_semantics": "Saved format does not preserve solver sleeping flags; reconstructed flags must remain stable across observer frames."
+          }
+        ],
+        "physical_owner_acceptance": false,
+        "retirements": [
+          {
+            "active_objects_after_boundary": 0,
+            "boundary": "physics_frame then process_frame after immediate owner invalidation",
+            "physical_turns_after_retirement": 0,
+            "resource_owners": [
+              "native_world",
+              "terrain",
+              "bridge",
+              "physics_world"
+            ],
+            "scene_owners": 21
+          },
+          {
+            "active_objects_after_boundary": 0,
+            "boundary": "physics_frame then process_frame after immediate owner invalidation",
+            "physical_turns_after_retirement": 0,
+            "resource_owners": [
+              "native_world",
+              "terrain",
+              "bridge",
+              "physics_world"
+            ],
+            "scene_owners": 27
+          }
+        ],
+        "schema_version": 1,
+        "scope": "Actual ordinary file reconstruction followed by scene and physics frame boundaries; semantic state, not opaque solver caches.",
+        "semantic_steps": 872,
+        "source_files_sha256": {
+          "addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "fa3949a64c57d801c4738a32bca92d7ece1fe0b4789666da8e1255bba12765c3",
+          "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+          "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+          "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "60ad36628be7dcd6a50c8abd9d3277c38203339b9ac227c151508353691540a0",
+          "scripts/machinery_lab/equipment.gd": "370c8b593028512ce16bdea8f46120af8e732c03905e628a3d5a0826e3912c9e",
+          "scripts/machinery_lab/machinery_runtime.gd": "be618c350cdd94c01e8c3a032840a91973e072eaf8537bd7f772d61f5b2f8216",
+          "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+          "scripts/pixeltanks/pixeltanks_objects.gd": "3e99bb6e6e453f9104245a7f6fe1bb7251aecb3e9cb6da6f6f1f9b5dc41ce0a5",
+          "scripts/pixeltanks/pixeltanks_persistence.gd": "d2904742b9a73aa5f80e3981158e2bf65ef624d4cffcab6e6c7cda95d1752c53",
+          "scripts/pixeltanks/pixeltanks_runtime.gd": "f62cecefa94cb13aa491f9c470a602b1d378c80a1a88644a2907089cb302f941",
+          "scripts/pixeltanks/pixeltanks_vehicle.gd": "e83c62eb64c9ca9b744550f0ce7e75ee873e4d274b4b80a0f97974c83d7faf8d"
+        },
+        "source_sha": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+        "specimen": "mechanogenesis_frame_restore"
+      },
+      "errors": []
+    },
+    {
+      "case": "water_configuration",
+      "returncode": 0,
+      "wall_seconds": 3.801704088000406,
+      "source_at_launch": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "script_sha256": "24f36f75b778f585505acea6410b5c769c231db6ccbcc2a2837c19b37bc33a9b",
+      "log_file": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/headless/water_configuration-01.log",
+      "log_sha256": "7b53aaf48c59e00968b15ac56428ba6a30f3f3210aba3b11c07ed272de76c166",
+      "report": {
+        "checks": 428,
+        "coupled_turns": 180,
+        "elapsed_seconds": 2.056299,
+        "failures": [],
+        "profiles": [
+          {
+            "index": 0,
+            "name": "FreeMass \u00b7 original",
+            "native_tick_ms": 0.197994,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 1,
+            "name": "PF standard \u00b7 calm reservoirs",
+            "native_tick_ms": 0.238575,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 2,
+            "name": "PF bulk \u00b7 responsive rivers",
+            "native_tick_ms": 0.356132,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 3,
+            "name": "PF bulk + pour \u00b7 waterfall reference",
+            "native_tick_ms": 0.457408,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 4,
+            "name": "PF bulk + inertia \u00b7 owner reference",
+            "native_tick_ms": 0.424241,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 5,
+            "name": "Gameplay Wave",
+            "native_tick_ms": 2.601134,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 6,
+            "name": "Wave Fast Lip \u00b7 reference",
+            "native_tick_ms": 0.67358,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 7,
+            "name": "PF heavy flow \u00b7 inertia only",
+            "native_tick_ms": 0.398089,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 8,
+            "name": "PF industrial drainage \u00b7 pour 24",
+            "native_tick_ms": 0.360224,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 9,
+            "name": "PF high-inertia waterfalls \u00b7 pour 16",
+            "native_tick_ms": 0.397642,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 10,
+            "name": "Wave balanced lip \u00b7 exploratory",
+            "native_tick_ms": 0.462821,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 11,
+            "name": "Raw Wave \u00b7 reference (spill off)",
+            "native_tick_ms": 0.214862,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          }
+        ],
+        "scope": "actual native configurations and conservative Water ticks; coupled tank lifecycle on the original Granular Laboratory, not a complete hydrodynamic acceptance"
+      },
+      "errors": []
+    },
+    {
+      "case": "water_coupling",
+      "returncode": 0,
+      "wall_seconds": 66.6211620439999,
+      "source_at_launch": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "script_sha256": "2f448a0a77baa2b1ed9c794d5fc415783de89cffcc376ac6a40b5168ced3d89a",
+      "log_file": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/headless/water_coupling-01.log",
+      "log_sha256": "95c964b601183607ed5e6dbbaaeea75b97e692fa79721f69ebbea4d7ec4303fb",
+      "report": {
+        "checks": 21,
+        "elapsed_seconds": 63.685643,
+        "failures": [],
+        "runs": [
+          {
+            "elapsed_seconds": 12.658925,
+            "first_wet_tick": 327,
+            "mean_coupled_ms": 7.92883866666666,
+            "mean_native_ms": 5.166390496,
+            "mean_rapier_ms": 0.596915333333333,
+            "name": "FreeMass \u00b7 original",
+            "native_ticks": 1500,
+            "partial_immersion_turns": 1174,
+            "position": "(571.2478, 364.3213)",
+            "profile": 0,
+            "supported_float_turns": 1051,
+            "water_quantity_after": "9720600",
+            "water_quantity_before": "9720600",
+            "wet_thrust_turns": 1096,
+            "wet_turns": 1174
+          },
+          {
+            "elapsed_seconds": 14.361684,
+            "first_wet_tick": 327,
+            "mean_coupled_ms": 9.08089066666666,
+            "mean_native_ms": 6.42939108200001,
+            "mean_rapier_ms": 0.389173999999999,
+            "name": "PF standard \u00b7 calm reservoirs",
+            "native_ticks": 1500,
+            "partial_immersion_turns": 1174,
+            "position": "(573.9908, 365.3933)",
+            "profile": 1,
+            "supported_float_turns": 797,
+            "water_quantity_after": "9720600",
+            "water_quantity_before": "9720600",
+            "wet_thrust_turns": 1097,
+            "wet_turns": 1174
+          },
+          {
+            "elapsed_seconds": 36.623285,
+            "first_wet_tick": 325,
+            "mean_coupled_ms": 23.7882393333334,
+            "mean_native_ms": 19.83962249,
+            "mean_rapier_ms": 0.689406,
+            "name": "Wave Fast Lip \u00b7 reference",
+            "native_ticks": 1500,
+            "partial_immersion_turns": 1176,
+            "position": "(639.6499, 371.67)",
+            "profile": 6,
+            "supported_float_turns": 402,
+            "water_quantity_after": "9720600",
+            "water_quantity_before": "9720600",
+            "wet_thrust_turns": 1080,
+            "wet_turns": 1176
+          }
+        ],
+        "scope": "same original vehicle and native course, actual force-driven entry and wet propulsion; solver trajectories may differ; headless simulation cost is not presentation FPS or owner hardware performance"
+      },
+      "errors": []
+    },
+    {
+      "case": "engineering_work",
+      "returncode": 0,
+      "wall_seconds": 55.864468980999845,
+      "source_at_launch": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "script_sha256": "90d0e288795fbb220e1353f9f6a616f372b8c3a81ba90f328f7d30dcaaa09273",
+      "log_file": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/headless/engineering_work-01.log",
+      "log_sha256": "49691a80b3837c7ad094e7af4ef32c461cbf193d43d2357fbe6ee205573d5b81",
+      "report": {
+        "cases": [
+          {
+            "acknowledged_pushes": 221,
+            "case": "grading_dozer",
+            "initial_sand": 1040,
+            "maximum_brake_power_ratio": 0.296532999801254,
+            "maximum_drive_power_ratio": 0.385406525534646,
+            "maximum_examined": 14707,
+            "maximum_force_ratio": 0.963516313836616,
+            "maximum_moves": 9,
+            "maximum_native_queries": 20,
+            "maximum_work_ratio": 0.0504851737551993,
+            "metrics": {
+              "activation_ms": 123.444,
+              "capacity": 600,
+              "contacts": {
+                "median": 0.556,
+                "p95": 1.014,
+                "p99": 1.93
+              },
+              "coupled_steps": 1572,
+              "coupled_steps_per_second": 148.221783266156,
+              "distribution_as_of_coupled_step": 1572,
+              "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+              "geometry": {
+                "median": 0.003,
+                "p95": 0.004,
+                "p99": 0.023
+              },
+              "machinery": {
+                "median": 0.172,
+                "p95": 0.379,
+                "p99": 0.605
+              },
+              "native": {
+                "median": 0.556429,
+                "p95": 3.673451,
+                "p99": 5.967478
+              },
+              "native_ticks": 1572,
+              "native_ticks_per_second": 148.221783266156,
+              "rapier": {
+                "median": 0.233,
+                "p95": 3.451,
+                "p99": 5.378
+              },
+              "rapier_steps": 1572,
+              "rapier_steps_per_second": 148.221783266156,
+              "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+              "samples": 600,
+              "step": {
+                "median": 5.408,
+                "p95": 10.689,
+                "p99": 14.231
+              },
+              "window_seconds": 1.011997
+            },
+            "native_relocations": 392,
+            "phases": [
+              {
+                "cargo": 0,
+                "focus": "(200.3948, 358.593)",
+                "mass": 9.69000005722046,
+                "phase": "dozer_ready",
+                "pitch": 0.114376023411751,
+                "position": "(160.819, 354.13)",
+                "sand": 1040,
+                "tick": 180
+              },
+              {
+                "cargo": 0,
+                "focus": "(223.2964, 361.2658)",
+                "mass": 9.69000005722046,
+                "phase": "dozer_lowered",
+                "pitch": -0.0487974733114243,
+                "position": "(185.2899, 354.2528)",
+                "sand": 1040,
+                "tick": 549
+              },
+              {
+                "cargo": 0,
+                "focus": "(295.1069, 358.8171)",
+                "mass": 9.69000005722046,
+                "phase": "graded",
+                "pitch": -0.0062692635692656,
+                "position": "(265.0907, 343.9775)",
+                "sand": 1040,
+                "tick": 1572
+              }
+            ],
+            "steps": 1572,
+            "work_distance": 79.8007354736328
+          },
+          {
+            "case": "front_loader",
+            "collected": 30,
+            "grade_assistance": [
+              {
+                "after": "(71.7905, 347.237)",
+                "anchor": "(45.86972, 360.0)",
+                "before": "(140.6588, 352.2681)",
+                "cargo": 30,
+                "force": 1458.02454679061,
+                "power": 23328.3927486497
+              }
+            ],
+            "haul_end": "(71.21235, 346.9642)",
+            "haul_start": "(184.47, 354.9702)",
+            "initial_sand": 1040,
+            "maximum_brake_power_ratio": 0.844370705740792,
+            "maximum_drive_power_ratio": 0.886017131554989,
+            "maximum_examined": 4586,
+            "maximum_force_ratio": 1.0,
+            "maximum_moves": 1,
+            "maximum_native_queries": 4,
+            "maximum_work_ratio": 0.0920572376461255,
+            "metrics": {
+              "activation_ms": 115.843,
+              "capacity": 600,
+              "contacts": {
+                "median": 0.339,
+                "p95": 0.695,
+                "p99": 0.969
+              },
+              "coupled_steps": 2187,
+              "coupled_steps_per_second": 163.441867813665,
+              "distribution_as_of_coupled_step": 2182,
+              "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+              "geometry": {
+                "median": 0.002,
+                "p95": 0.004,
+                "p99": 0.004
+              },
+              "machinery": {
+                "median": 0.211,
+                "p95": 0.453,
+                "p99": 0.657
+              },
+              "native": {
+                "median": 0.131019,
+                "p95": 0.644649,
+                "p99": 2.013712
+              },
+              "native_ticks": 2187,
+              "native_ticks_per_second": 163.441867813665,
+              "rapier": {
+                "median": 0.182,
+                "p95": 1.014,
+                "p99": 2.715
+              },
+              "rapier_steps": 2187,
+              "rapier_steps_per_second": 163.441867813665,
+              "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+              "samples": 600,
+              "step": {
+                "median": 4.073,
+                "p95": 6.454,
+                "p99": 8.866
+              },
+              "window_seconds": 1.101309
+            },
+            "native_relocations": 1,
+            "phases": [
+              {
+                "cargo": 0,
+                "focus": "(187.3171, 319.7171)",
+                "mass": 14.4899998903275,
+                "phase": "ready",
+                "pitch": 0.193827539682388,
+                "position": "(160.338, 354.2019)",
+                "sand": 1040,
+                "tick": 240
+              },
+              {
+                "cargo": 0,
+                "focus": "(207.8993, 318.4678)",
+                "mass": 14.4899998903275,
+                "phase": "approach",
+                "pitch": 0.117326453328133,
+                "position": "(185.4163, 354.7857)",
+                "sand": 1040,
+                "tick": 549
+              },
+              {
+                "cargo": 30,
+                "focus": "(244.0845, 349.5696)",
+                "mass": 15.2399998903275,
+                "phase": "captured",
+                "pitch": 0.158609420061111,
+                "position": "(185.6206, 354.65)",
+                "sand": 1010,
+                "tick": 648
+              },
+              {
+                "cargo": 30,
+                "focus": "(209.2699, 319.1164)",
+                "mass": 15.2399998903275,
+                "phase": "lifted",
+                "pitch": 0.142172455787659,
+                "position": "(184.47, 354.9702)",
+                "sand": 1010,
+                "tick": 948
+              },
+              {
+                "cargo": 30,
+                "focus": "(174.4572, 325.1676)",
+                "mass": 15.2399998903275,
+                "phase": "unassisted_grade_stall",
+                "pitch": 0.440544724464417,
+                "position": "(140.6574, 352.2869)",
+                "sand": 1010,
+                "tick": 1668
+              },
+              {
+                "cargo": 30,
+                "focus": "(99.58701, 311.504)",
+                "mass": 15.2399998903275,
+                "phase": "hauled",
+                "pitch": 0.154587581753731,
+                "position": "(71.21235, 346.9642)",
+                "sand": 1010,
+                "tick": 2056
+              },
+              {
+                "cargo": 0,
+                "focus": "(90.50837, 310.4909)",
+                "mass": 14.4899998903275,
+                "phase": "deposited",
+                "pitch": 0.103752784430981,
+                "position": "(70.58322, 346.7562)",
+                "sand": 1040,
+                "tick": 2187
+              }
+            ],
+            "placed_in_receiver": 30,
+            "steps": 2187,
+            "unassisted": false
+          },
+          {
+            "case": "precision_excavator",
+            "collected": 27,
+            "grade_assistance": [
+              {
+                "after": "(90.23884, 349.0595)",
+                "anchor": "(98.0, 360.2418)",
+                "before": "(145.3137, 356.5051)",
+                "cargo": 27,
+                "force": 887.706862723633,
+                "power": 14203.3098035781
+              },
+              {
+                "after": "(71.93259, 348.8439)",
+                "anchor": "(19.70828, 360.0)",
+                "before": "(90.24286, 349.0439)",
+                "cargo": 27,
+                "force": 1076.01826015264,
+                "power": 17216.2921624422
+              }
+            ],
+            "haul_end": "(66.58369, 340.918)",
+            "haul_start": "(189.9913, 357.4965)",
+            "initial_sand": 1040,
+            "maximum_brake_power_ratio": 0.980012595653534,
+            "maximum_drive_power_ratio": 1.0,
+            "maximum_examined": 840,
+            "maximum_force_ratio": 1.0,
+            "maximum_moves": 1,
+            "maximum_native_queries": 4,
+            "maximum_work_ratio": 0.173855260604124,
+            "metrics": {
+              "activation_ms": 100.631,
+              "capacity": 600,
+              "contacts": {
+                "median": 0.324,
+                "p95": 2.448,
+                "p99": 4.378
+              },
+              "coupled_steps": 3188,
+              "coupled_steps_per_second": 67.8561527112411,
+              "distribution_as_of_coupled_step": 3181,
+              "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+              "geometry": {
+                "median": 0.003,
+                "p95": 0.005,
+                "p99": 0.007
+              },
+              "machinery": {
+                "median": 0.315,
+                "p95": 2.14,
+                "p99": 3.869
+              },
+              "native": {
+                "median": 0.123519,
+                "p95": 1.932325,
+                "p99": 4.652678
+              },
+              "native_ticks": 3188,
+              "native_ticks_per_second": 67.8561527112411,
+              "rapier": {
+                "median": 0.286,
+                "p95": 3.228,
+                "p99": 6.721
+              },
+              "rapier_steps": 3188,
+              "rapier_steps_per_second": 67.8561527112411,
+              "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+              "samples": 600,
+              "step": {
+                "median": 5.211,
+                "p95": 19.654,
+                "p99": 30.118
+              },
+              "window_seconds": 1.031594
+            },
+            "native_relocations": 1,
+            "phases": [
+              {
+                "cargo": 0,
+                "focus": "(181.8945, 326.1578)",
+                "mass": 8.25000005960464,
+                "phase": "ready",
+                "pitch": 0.26044300198555,
+                "position": "(159.9292, 357.1795)",
+                "sand": 1040,
+                "tick": 240
+              },
+              {
+                "cargo": 0,
+                "focus": "(202.3701, 313.4142)",
+                "mass": 8.25000005960464,
+                "phase": "approach",
+                "pitch": 0.0125983087345958,
+                "position": "(188.7669, 348.893)",
+                "sand": 1040,
+                "tick": 660
+              },
+              {
+                "cargo": 27,
+                "focus": "(227.1752, 360.2793)",
+                "mass": 8.92500007152557,
+                "phase": "captured",
+                "pitch": 0.0253606270998716,
+                "position": "(189.0185, 348.6024)",
+                "sand": 1013,
+                "tick": 850
+              },
+              {
+                "cargo": 27,
+                "focus": "(207.3248, 313.2971)",
+                "mass": 8.92500007152557,
+                "phase": "lifted",
+                "pitch": 0.0150882052257657,
+                "position": "(188.3737, 348.6224)",
+                "sand": 1013,
+                "tick": 1150
+              },
+              {
+                "cargo": 27,
+                "focus": "(174.7072, 331.6255)",
+                "mass": 8.92500007152557,
+                "phase": "unassisted_grade_stall",
+                "pitch": 0.486641585826874,
+                "position": "(145.3105, 356.5014)",
+                "sand": 1013,
+                "tick": 2110
+              },
+              {
+                "cargo": 27,
+                "focus": "(81.99812, 305.3357)",
+                "mass": 8.92500007152557,
+                "phase": "hauled",
+                "pitch": 0.0136862443760037,
+                "position": "(66.58369, 340.918)",
+                "sand": 1013,
+                "tick": 3037
+              },
+              {
+                "cargo": 0,
+                "focus": "(81.3671, 304.9133)",
+                "mass": 8.25000005960464,
+                "phase": "deposited",
+                "pitch": 0.00945187173783779,
+                "position": "(66.51847, 340.4858)",
+                "sand": 1040,
+                "tick": 3188
+              }
+            ],
+            "placed_in_receiver": 27,
+            "steps": 3188,
+            "unassisted": false
+          },
+          {
+            "case": "recovery_crawler",
+            "initial_sand": 850,
+            "maximum_brake_power_ratio": 4.65266252021479e-16,
+            "maximum_drive_power_ratio": 0.0,
+            "maximum_examined": 15647,
+            "maximum_force_ratio": 3.73048904309483e-08,
+            "maximum_moves": 0,
+            "maximum_native_queries": 4,
+            "maximum_work_ratio": 0.0,
+            "metrics": {
+              "activation_ms": 309.807,
+              "capacity": 600,
+              "contacts": {
+                "median": 0.435,
+                "p95": 3.451,
+                "p99": 5.543
+              },
+              "coupled_steps": 540,
+              "coupled_steps_per_second": 38.8504437952525,
+              "distribution_as_of_coupled_step": 527,
+              "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+              "geometry": {
+                "median": 0.003,
+                "p95": 0.005,
+                "p99": 0.028
+              },
+              "machinery": {
+                "median": 0.246,
+                "p95": 2.834,
+                "p99": 4.974
+              },
+              "native": {
+                "median": 1.243876,
+                "p95": 4.09285,
+                "p99": 6.999919
+              },
+              "native_ticks": 540,
+              "native_ticks_per_second": 38.8504437952525,
+              "rapier": {
+                "median": 0.522,
+                "p95": 2.572,
+                "p99": 5.193
+              },
+              "rapier_steps": 540,
+              "rapier_steps_per_second": 38.8504437952525,
+              "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+              "samples": 527,
+              "step": {
+                "median": 9.565,
+                "p95": 25.39,
+                "p99": 63.705
+              },
+              "window_seconds": 1.055329
+            },
+            "native_relocations": 0,
+            "peak_force": 611.693108316252,
+            "peak_motor_power": 9787.08973306,
+            "peer_after": "(274.7725, 347.5606)",
+            "peer_before": "(305.0, 347.5602)",
+            "peer_travel": 30.2275390625,
+            "phases": [
+              {
+                "cargo": 0,
+                "focus": "(179.2, 346.067)",
+                "mass": 23.5199999809265,
+                "phase": "recovery_ready",
+                "pitch": 2.61940802381844e-10,
+                "position": "(160.0, 348.067)",
+                "sand": 850,
+                "tick": 420
+              },
+              {
+                "cargo": 0,
+                "focus": "(179.721, 346.0671)",
+                "mass": 23.5199999809265,
+                "phase": "recovery_complete",
+                "pitch": 2.68872042852308e-07,
+                "position": "(160.521, 348.0671)",
+                "sand": 850,
+                "tick": 540
+              }
+            ],
+            "steps": 540,
+            "wet_contact_rows": 8
+          }
+        ],
+        "checks": 195,
+        "failures": [],
+        "owner_physically_qualified": false,
+        "scope": "actual native material, selected backend and operator controls; constructor-only authored proving site",
+        "semantic_steps": 7487,
+        "source": "0be0eaf1a7a30e714e8d55819696434d829f5d13"
+      },
+      "errors": []
+    }
+  ]
+}

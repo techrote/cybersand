@@ -233,7 +233,7 @@ func request_apply() -> void:
 	host.runtime.set_paused(true)
 	host._rearm=true
 	_pending={"world":host.runtime.world.get_instance_id(),"settings":requested()}
-	_confirmation.dialog_text="Rebuild %s with the staged Water settings?\nTerrain edits, cargo, fleet additions and current poses will be replaced by this original scenario. The current vehicle definition remains selected.\nUse Save current continuation first if needed. Native Wave continuation is unavailable." % str(host.runtime.environment.title)
+	_confirmation.dialog_text="Rebuild %s with the staged Water settings?\nTerrain edits, cargo, fleet additions and current poses will be replaced by this original scenario. The current vehicle definition remains selected.\nUse Save current continuation first if needed. The tank continuation format does not support Wave." % str(host.runtime.environment.title)
 	_confirmation.popup_centered_clamped(Vector2i(700,230),0.95)
 
 func _confirm_apply() -> void:
@@ -279,4 +279,4 @@ func refresh(delta: float) -> void:
 		Engine.get_frames_per_second(),_frame_ms,int(state.native_tick),float(state.native_ticks_per_second),
 		float(state.semantic_steps_per_second),float(state.native_ms),float(state.physics_ms),
 		float(state.step_ms),int(native.workers),
-		"Native Wave exact continuation is unavailable; Save refuses visibly." if bool(wave.get("enabled",false)) else "Continuation uses the original native save/reopen route."]
+		"Tank Wave continuation is unavailable in this format; Save preserves the previous file." if bool(wave.get("enabled",false)) else "Continuation uses the original native save/reopen route."]

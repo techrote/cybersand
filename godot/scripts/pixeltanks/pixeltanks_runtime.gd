@@ -841,7 +841,7 @@ func capture_state() -> Dictionary:
 	if not active() or failed or not paused: return {"ok":false,"reason":"Pause before saving."}
 	clear_actions()
 	if bool(world.get_wave_flow_status().get("enabled",false)):
-		return {"ok":false,"reason":"Native Wave Flow does not support exact continuation. Existing saved continuation is retained."}
+		return {"ok":false,"reason":"This tank continuation format does not support Wave Flow. Existing saved continuation is retained."}
 	var persistence: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var native_bytes: PackedByteArray = persistence.export_physical_state(world)
 	if native_bytes.is_empty(): return {"ok":false,"reason":"Native continuation serialization refused."}

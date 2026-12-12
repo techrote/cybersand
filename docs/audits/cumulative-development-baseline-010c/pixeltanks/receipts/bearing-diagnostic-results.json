@@ -1,0 +1,1253 @@
+{
+  "application_source": "6628f688fcaeb3ab24b7d8beb344eaa16e4549e1",
+  "native_receipt": "runtime-010c/tanks-water-runtime-receipt.json",
+  "cases": [
+    {
+      "log": "tank-v4-loaded-traffic-diagnostic.log",
+      "sha256": "b9337900a9b91dff80b7d24a8bd459060615713393f31b8185a068e7c2fd5157",
+      "result": {
+        "cases": [
+          {
+            "case": "packed_earth",
+            "completed_40_cell_passes": 6,
+            "final_material": 16256,
+            "final_water_integer": 0,
+            "full_crest_reached": false,
+            "initial_material": 16256,
+            "metrics": {
+              "activation_ms": 153.257,
+              "capacity": 600,
+              "contacts": {
+                "median": 0.25,
+                "p95": 0.483,
+                "p99": 0.635
+              },
+              "coupled_steps": 3600,
+              "coupled_steps_per_second": 325.50463172187,
+              "distribution_as_of_coupled_step": 3540,
+              "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+              "geometry": {
+                "median": 0.002,
+                "p95": 0.539,
+                "p99": 0.72
+              },
+              "machinery": {
+                "median": 0.059,
+                "p95": 0.147,
+                "p99": 0.247
+              },
+              "native": {
+                "median": 0.046429,
+                "p95": 0.155884,
+                "p99": 0.267845
+              },
+              "native_ticks": 3600,
+              "native_ticks_per_second": 325.50463172187,
+              "rapier": {
+                "median": 0.22,
+                "p95": 0.715,
+                "p99": 1.681
+              },
+              "rapier_steps": 3600,
+              "rapier_steps_per_second": 325.50463172187,
+              "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+              "samples": 600,
+              "step": {
+                "median": 2.691,
+                "p95": 4.655,
+                "p99": 7.921
+              },
+              "window_seconds": 1.004594
+            },
+            "moves": 5159,
+            "peak_compaction_q8": 65280,
+            "peak_examined": 15873,
+            "peak_native_queries": 20,
+            "peak_sinkage_q8": 2560,
+            "phases": [
+              {
+                "contact_material_sources": {
+                  "56:cellular": 1272
+                },
+                "distance": 0.701217651367188,
+                "farthest_x": 160.753372192383,
+                "final": "(160.7012, 353.3035)",
+                "hull_ticks": 0,
+                "initial": "(160.0, 335.0)",
+                "least_x": 160.0,
+                "mean_slip": 0.239016758083987,
+                "moves": 127,
+                "native_applied": 636,
+                "native_projected": 636,
+                "phase": "settle",
+                "redistributed": 24,
+                "rise": -18.3035278320312,
+                "supported_turns": 159,
+                "turns": 180
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 476,
+                  "56:cellular": 3302
+                },
+                "distance": 82.6926574707031,
+                "farthest_x": 243.39387512207,
+                "final": "(243.3939, 352.226)",
+                "hull_ticks": 0,
+                "initial": "(160.7012, 353.3035)",
+                "least_x": 160.701217651367,
+                "mean_slip": 0.100085416311128,
+                "moves": 902,
+                "native_applied": 1651,
+                "native_projected": 1651,
+                "phase": "forward_1",
+                "redistributed": 473,
+                "rise": 1.07757568359375,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 42,
+                  "56:cellular": 654
+                },
+                "distance": 1.23854064941406,
+                "farthest_x": 244.632415771484,
+                "final": "(244.6324, 353.5694)",
+                "hull_ticks": 0,
+                "initial": "(243.3939, 352.226)",
+                "least_x": 243.39387512207,
+                "mean_slip": 0.565573432403444,
+                "moves": 109,
+                "native_applied": 327,
+                "native_projected": 327,
+                "phase": "stop_forward_1",
+                "redistributed": 41,
+                "rise": -1.34344482421875,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 664,
+                  "56:cellular": 3102
+                },
+                "distance": -79.2810821533203,
+                "farthest_x": 245.062088012695,
+                "final": "(165.3513, 353.3422)",
+                "hull_ticks": 0,
+                "initial": "(244.6324, 353.5694)",
+                "least_x": 165.351333618164,
+                "mean_slip": 0.109724851397455,
+                "moves": 938,
+                "native_applied": 1551,
+                "native_projected": 1551,
+                "phase": "reverse_1",
+                "redistributed": 537,
+                "rise": 0.2271728515625,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 272,
+                  "56:cellular": 448
+                },
+                "distance": -1.46910095214844,
+                "farthest_x": 165.351333618164,
+                "final": "(163.8822, 353.6681)",
+                "hull_ticks": 0,
+                "initial": "(165.3513, 353.3422)",
+                "least_x": 163.747802734375,
+                "mean_slip": 0.442705929594942,
+                "moves": 55,
+                "native_applied": 224,
+                "native_projected": 224,
+                "phase": "stop_reverse_1",
+                "redistributed": 31,
+                "rise": -0.325836181640625,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 614,
+                  "56:cellular": 3172
+                },
+                "distance": 78.8525848388672,
+                "farthest_x": 242.734817504883,
+                "final": "(242.7348, 352.1567)",
+                "hull_ticks": 0,
+                "initial": "(163.8822, 353.6681)",
+                "least_x": 163.829223632812,
+                "mean_slip": 0.103531483717317,
+                "moves": 862,
+                "native_applied": 1586,
+                "native_projected": 1586,
+                "phase": "forward_2",
+                "redistributed": 503,
+                "rise": 1.5113525390625,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 130,
+                  "56:cellular": 590
+                },
+                "distance": 1.05718994140625,
+                "farthest_x": 244.161071777344,
+                "final": "(243.792, 352.3921)",
+                "hull_ticks": 0,
+                "initial": "(242.7348, 352.1567)",
+                "least_x": 242.734817504883,
+                "mean_slip": 0.390198319839935,
+                "moves": 58,
+                "native_applied": 295,
+                "native_projected": 295,
+                "phase": "stop_forward_2",
+                "redistributed": 29,
+                "rise": -0.2353515625,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 520,
+                  "56:cellular": 3280
+                },
+                "distance": -80.5297241210938,
+                "farthest_x": 243.817520141602,
+                "final": "(163.2623, 352.0751)",
+                "hull_ticks": 0,
+                "initial": "(243.792, 352.3921)",
+                "least_x": 163.262283325195,
+                "mean_slip": 0.0816140164575596,
+                "moves": 727,
+                "native_applied": 1640,
+                "native_projected": 1640,
+                "phase": "reverse_2",
+                "redistributed": 405,
+                "rise": 0.316986083984375,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 6,
+                  "56:cellular": 714
+                },
+                "distance": -2.17770385742188,
+                "farthest_x": 163.262283325195,
+                "final": "(161.0846, 352.7042)",
+                "hull_ticks": 0,
+                "initial": "(163.2623, 352.0751)",
+                "least_x": 160.441101074219,
+                "mean_slip": 0.492935868880401,
+                "moves": 46,
+                "native_applied": 357,
+                "native_projected": 357,
+                "phase": "stop_reverse_2",
+                "redistributed": 22,
+                "rise": -0.62908935546875,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 554,
+                  "56:cellular": 3222
+                },
+                "distance": 80.6190795898438,
+                "farthest_x": 241.703659057617,
+                "final": "(241.7037, 353.2809)",
+                "hull_ticks": 0,
+                "initial": "(161.0846, 352.7042)",
+                "least_x": 161.084579467773,
+                "mean_slip": 0.081928658121906,
+                "moves": 706,
+                "native_applied": 1611,
+                "native_projected": 1611,
+                "phase": "forward_3",
+                "redistributed": 371,
+                "rise": -0.576751708984375,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 392,
+                  "56:cellular": 324
+                },
+                "distance": 0.833999633789062,
+                "farthest_x": 243.146636962891,
+                "final": "(242.5377, 353.4709)",
+                "hull_ticks": 0,
+                "initial": "(241.7037, 353.2809)",
+                "least_x": 241.703659057617,
+                "mean_slip": 0.329875174316543,
+                "moves": 24,
+                "native_applied": 162,
+                "native_projected": 162,
+                "phase": "stop_forward_3",
+                "redistributed": 19,
+                "rise": -0.19000244140625,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 1334,
+                  "56:cellular": 2446
+                },
+                "distance": -78.9384155273438,
+                "farthest_x": 242.537658691406,
+                "final": "(163.5992, 352.6067)",
+                "hull_ticks": 15,
+                "initial": "(242.5377, 353.4709)",
+                "least_x": 163.599243164062,
+                "mean_slip": 0.0789293035396576,
+                "moves": 538,
+                "native_applied": 1223,
+                "native_projected": 1223,
+                "phase": "reverse_3",
+                "redistributed": 329,
+                "rise": 0.8642578125,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 2,
+                  "56:cellular": 698
+                },
+                "distance": -2.02949523925781,
+                "farthest_x": 163.599243164062,
+                "final": "(161.5697, 352.3712)",
+                "hull_ticks": 0,
+                "initial": "(163.5992, 352.6067)",
+                "least_x": 160.132369995117,
+                "mean_slip": 0.608821674639842,
+                "moves": 67,
+                "native_applied": 349,
+                "native_projected": 349,
+                "phase": "stop_reverse_3",
+                "redistributed": 35,
+                "rise": 0.235504150390625,
+                "supported_turns": 90,
+                "turns": 90
+              }
+            ],
+            "pressure_moves": 130,
+            "profile": "bearing_v4",
+            "recovery_moves": 27,
+            "redistributed": 2819,
+            "shear_moves": 5002,
+            "turns": 3600,
+            "valid": true,
+            "wall_ms": 12063.75,
+            "water_integer": 0
+          },
+          {
+            "case": "dry_sand",
+            "completed_40_cell_passes": 6,
+            "final_material": 16256,
+            "final_water_integer": 0,
+            "full_crest_reached": false,
+            "initial_material": 16256,
+            "metrics": {
+              "activation_ms": 60.277,
+              "capacity": 600,
+              "contacts": {
+                "median": 0.481,
+                "p95": 0.8,
+                "p99": 1.155
+              },
+              "coupled_steps": 3600,
+              "coupled_steps_per_second": 204.573305765591,
+              "distribution_as_of_coupled_step": 3575,
+              "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+              "geometry": {
+                "median": 0.002,
+                "p95": 0.003,
+                "p99": 0.005
+              },
+              "machinery": {
+                "median": 0.088,
+                "p95": 0.204,
+                "p99": 0.347
+              },
+              "native": {
+                "median": 0.468819,
+                "p95": 0.710518,
+                "p99": 0.929194
+              },
+              "native_ticks": 3600,
+              "native_ticks_per_second": 204.573305765591,
+              "rapier": {
+                "median": 0.118,
+                "p95": 0.325,
+                "p99": 1.789
+              },
+              "rapier_steps": 3600,
+              "rapier_steps_per_second": 204.573305765591,
+              "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+              "samples": 600,
+              "step": {
+                "median": 4.26,
+                "p95": 5.404,
+                "p99": 9.693
+              },
+              "window_seconds": 1.006974
+            },
+            "moves": 4798,
+            "peak_compaction_q8": 65280,
+            "peak_examined": 16897,
+            "peak_native_queries": 20,
+            "peak_sinkage_q8": 768,
+            "phases": [
+              {
+                "contact_material_sources": {
+                  "2:cellular": 1272
+                },
+                "distance": 0.298782348632812,
+                "farthest_x": 160.315826416016,
+                "final": "(160.2988, 353.5506)",
+                "hull_ticks": 0,
+                "initial": "(160.0, 335.0)",
+                "least_x": 160.0,
+                "mean_slip": 0.139017360645677,
+                "moves": 180,
+                "native_applied": 636,
+                "native_projected": 636,
+                "phase": "settle",
+                "redistributed": 138,
+                "rise": -18.5506286621094,
+                "supported_turns": 159,
+                "turns": 180
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": 86.4397888183594,
+                "farthest_x": 246.738571166992,
+                "final": "(246.7386, 353.6828)",
+                "hull_ticks": 0,
+                "initial": "(160.2988, 353.5506)",
+                "least_x": 160.298782348633,
+                "mean_slip": 0.0430380626976972,
+                "moves": 592,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "forward_1",
+                "redistributed": 435,
+                "rise": -0.1322021484375,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": 1.29470825195312,
+                "farthest_x": 248.505920410156,
+                "final": "(248.0333, 353.8223)",
+                "hull_ticks": 0,
+                "initial": "(246.7386, 353.6828)",
+                "least_x": 246.738571166992,
+                "mean_slip": 0.300089096078753,
+                "moves": 51,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_forward_1",
+                "redistributed": 32,
+                "rise": -0.139434814453125,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": -86.16064453125,
+                "farthest_x": 248.033279418945,
+                "final": "(161.8726, 353.9996)",
+                "hull_ticks": 0,
+                "initial": "(248.0333, 353.8223)",
+                "least_x": 161.872634887695,
+                "mean_slip": 0.0422221299190181,
+                "moves": 777,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "reverse_1",
+                "redistributed": 629,
+                "rise": -0.17730712890625,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": -0.789596557617188,
+                "farthest_x": 161.872634887695,
+                "final": "(161.083, 354.0041)",
+                "hull_ticks": 0,
+                "initial": "(161.8726, 353.9996)",
+                "least_x": 160.147964477539,
+                "mean_slip": 0.369756739886685,
+                "moves": 55,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_reverse_1",
+                "redistributed": 45,
+                "rise": -0.004486083984375,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": 86.0124206542969,
+                "farthest_x": 247.095458984375,
+                "final": "(247.0955, 353.7826)",
+                "hull_ticks": 0,
+                "initial": "(161.083, 354.0041)",
+                "least_x": 161.083038330078,
+                "mean_slip": 0.0379234615642258,
+                "moves": 675,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "forward_2",
+                "redistributed": 526,
+                "rise": 0.22149658203125,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": 0.568405151367188,
+                "farthest_x": 248.574600219727,
+                "final": "(247.6639, 354.0968)",
+                "hull_ticks": 0,
+                "initial": "(247.0955, 353.7826)",
+                "least_x": 247.095458984375,
+                "mean_slip": 0.32896307233928,
+                "moves": 69,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_forward_2",
+                "redistributed": 57,
+                "rise": -0.31427001953125,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": -85.4392852783203,
+                "farthest_x": 247.663864135742,
+                "final": "(162.2246, 353.7442)",
+                "hull_ticks": 0,
+                "initial": "(247.6639, 354.0968)",
+                "least_x": 162.224578857422,
+                "mean_slip": 0.0420664567125072,
+                "moves": 778,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "reverse_2",
+                "redistributed": 624,
+                "rise": 0.3526611328125,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": -0.639022827148438,
+                "farthest_x": 162.224578857422,
+                "final": "(161.5856, 354.0121)",
+                "hull_ticks": 0,
+                "initial": "(162.2246, 353.7442)",
+                "least_x": 160.523895263672,
+                "mean_slip": 0.387603018329375,
+                "moves": 65,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_reverse_2",
+                "redistributed": 55,
+                "rise": -0.2679443359375,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": 85.7011108398438,
+                "farthest_x": 247.286666870117,
+                "final": "(247.2867, 353.8911)",
+                "hull_ticks": 0,
+                "initial": "(161.5856, 354.0121)",
+                "least_x": 161.585556030273,
+                "mean_slip": 0.0421508608325052,
+                "moves": 696,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "forward_3",
+                "redistributed": 540,
+                "rise": 0.121063232421875,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": 0.227783203125,
+                "farthest_x": 248.570861816406,
+                "final": "(247.5145, 354.0907)",
+                "hull_ticks": 0,
+                "initial": "(247.2867, 353.8911)",
+                "least_x": 247.286666870117,
+                "mean_slip": 0.380735153228872,
+                "moves": 62,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_forward_3",
+                "redistributed": 52,
+                "rise": -0.199615478515625,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": -85.2865905761719,
+                "farthest_x": 247.518203735352,
+                "final": "(162.2279, 353.6725)",
+                "hull_ticks": 0,
+                "initial": "(247.5145, 354.0907)",
+                "least_x": 162.22785949707,
+                "mean_slip": 0.0413669346683896,
+                "moves": 746,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "reverse_3",
+                "redistributed": 591,
+                "rise": 0.41815185546875,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": -0.873138427734375,
+                "farthest_x": 162.22785949707,
+                "final": "(161.3547, 354.0646)",
+                "hull_ticks": 0,
+                "initial": "(162.2279, 353.6725)",
+                "least_x": 160.515762329102,
+                "mean_slip": 0.337805058331125,
+                "moves": 52,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_reverse_3",
+                "redistributed": 49,
+                "rise": -0.392120361328125,
+                "supported_turns": 90,
+                "turns": 90
+              }
+            ],
+            "pressure_moves": 79,
+            "profile": "bearing_v4",
+            "recovery_moves": 14,
+            "redistributed": 3773,
+            "shear_moves": 4705,
+            "turns": 3600,
+            "valid": true,
+            "wall_ms": 14728.002,
+            "water_integer": 0
+          },
+          {
+            "case": "wet_sand",
+            "completed_40_cell_passes": 6,
+            "final_material": 16256,
+            "final_water_integer": 1036320,
+            "full_crest_reached": false,
+            "initial_material": 16256,
+            "metrics": {
+              "activation_ms": 72.52,
+              "capacity": 600,
+              "contacts": {
+                "median": 0.299,
+                "p95": 0.574,
+                "p99": 0.885
+              },
+              "coupled_steps": 3600,
+              "coupled_steps_per_second": 300.419599216537,
+              "distribution_as_of_coupled_step": 3536,
+              "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+              "geometry": {
+                "median": 0.001,
+                "p95": 0.002,
+                "p99": 0.003
+              },
+              "machinery": {
+                "median": 0.061,
+                "p95": 0.163,
+                "p99": 0.276
+              },
+              "native": {
+                "median": 0.379491,
+                "p95": 0.609944,
+                "p99": 0.848607
+              },
+              "native_ticks": 3600,
+              "native_ticks_per_second": 300.419599216537,
+              "rapier": {
+                "median": 0.11,
+                "p95": 0.415,
+                "p99": 1.945
+              },
+              "rapier_steps": 3600,
+              "rapier_steps_per_second": 300.419599216537,
+              "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+              "samples": 600,
+              "step": {
+                "median": 2.872,
+                "p95": 4.328,
+                "p99": 7.666
+              },
+              "window_seconds": 1.011918
+            },
+            "moves": 0,
+            "peak_compaction_q8": 65280,
+            "peak_examined": 16901,
+            "peak_native_queries": 20,
+            "peak_sinkage_q8": 0,
+            "phases": [
+              {
+                "contact_material_sources": {
+                  "2:cellular": 1272
+                },
+                "distance": 0.0,
+                "farthest_x": 160.0,
+                "final": "(160.0, 352.5603)",
+                "hull_ticks": 0,
+                "initial": "(160.0, 335.0)",
+                "least_x": 160.0,
+                "mean_slip": 1.33507976798342e-06,
+                "moves": 0,
+                "native_applied": 636,
+                "native_projected": 636,
+                "phase": "settle",
+                "redistributed": 0,
+                "rise": -17.5603332519531,
+                "supported_turns": 159,
+                "turns": 180
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": 87.1195831298828,
+                "farthest_x": 247.119583129883,
+                "final": "(247.1196, 352.5606)",
+                "hull_ticks": 0,
+                "initial": "(160.0, 352.5603)",
+                "least_x": 160.0,
+                "mean_slip": 0.0321363486023037,
+                "moves": 0,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "forward_1",
+                "redistributed": 0,
+                "rise": -0.000244140625,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": 0.533935546875,
+                "farthest_x": 248.527038574219,
+                "final": "(247.6535, 352.5592)",
+                "hull_ticks": 0,
+                "initial": "(247.1196, 352.5606)",
+                "least_x": 247.119583129883,
+                "mean_slip": 0.3659813688861,
+                "moves": 0,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_forward_1",
+                "redistributed": 0,
+                "rise": 0.0013427734375,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": -87.0753479003906,
+                "farthest_x": 247.653518676758,
+                "final": "(160.5782, 352.5606)",
+                "hull_ticks": 0,
+                "initial": "(247.6535, 352.5592)",
+                "least_x": 160.578170776367,
+                "mean_slip": 0.0304784388999079,
+                "moves": 0,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "reverse_1",
+                "redistributed": 0,
+                "rise": -0.0013427734375,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": -0.533981323242188,
+                "farthest_x": 160.578170776367,
+                "final": "(160.0442, 352.5592)",
+                "hull_ticks": 0,
+                "initial": "(160.5782, 352.5606)",
+                "least_x": 159.17073059082,
+                "mean_slip": 0.366152122451199,
+                "moves": 0,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_reverse_1",
+                "redistributed": 0,
+                "rise": 0.001373291015625,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": 87.0755157470703,
+                "farthest_x": 247.119705200195,
+                "final": "(247.1197, 352.5606)",
+                "hull_ticks": 0,
+                "initial": "(160.0442, 352.5592)",
+                "least_x": 160.044189453125,
+                "mean_slip": 0.0304679747042757,
+                "moves": 0,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "forward_2",
+                "redistributed": 0,
+                "rise": -0.001373291015625,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": 0.533935546875,
+                "farthest_x": 248.527160644531,
+                "final": "(247.6536, 352.5592)",
+                "hull_ticks": 0,
+                "initial": "(247.1197, 352.5606)",
+                "least_x": 247.119705200195,
+                "mean_slip": 0.365996335281266,
+                "moves": 0,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_forward_2",
+                "redistributed": 0,
+                "rise": 0.001373291015625,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": -87.0754089355469,
+                "farthest_x": 247.65364074707,
+                "final": "(160.5782, 352.5606)",
+                "hull_ticks": 0,
+                "initial": "(247.6536, 352.5592)",
+                "least_x": 160.578231811523,
+                "mean_slip": 0.030468267669374,
+                "moves": 0,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "reverse_2",
+                "redistributed": 0,
+                "rise": -0.001373291015625,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": -0.534042358398438,
+                "farthest_x": 160.578231811523,
+                "final": "(160.0442, 352.5592)",
+                "hull_ticks": 0,
+                "initial": "(160.5782, 352.5606)",
+                "least_x": 159.170791625977,
+                "mean_slip": 0.366147606737084,
+                "moves": 0,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_reverse_2",
+                "redistributed": 0,
+                "rise": 0.001373291015625,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": 87.0755157470703,
+                "farthest_x": 247.119705200195,
+                "final": "(247.1197, 352.5606)",
+                "hull_ticks": 0,
+                "initial": "(160.0442, 352.5592)",
+                "least_x": 160.044189453125,
+                "mean_slip": 0.0304734815294793,
+                "moves": 0,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "forward_3",
+                "redistributed": 0,
+                "rise": -0.001373291015625,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": 0.533981323242188,
+                "farthest_x": 248.527145385742,
+                "final": "(247.6537, 352.5592)",
+                "hull_ticks": 0,
+                "initial": "(247.1197, 352.5606)",
+                "least_x": 247.119705200195,
+                "mean_slip": 0.366191699438625,
+                "moves": 0,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_forward_3",
+                "redistributed": 0,
+                "rise": 0.0013427734375,
+                "supported_turns": 90,
+                "turns": 90
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 3840
+                },
+                "distance": -87.0755157470703,
+                "farthest_x": 247.653686523438,
+                "final": "(160.5782, 352.5606)",
+                "hull_ticks": 0,
+                "initial": "(247.6537, 352.5592)",
+                "least_x": 160.578170776367,
+                "mean_slip": 0.0304685414280511,
+                "moves": 0,
+                "native_applied": 1920,
+                "native_projected": 1920,
+                "phase": "reverse_3",
+                "redistributed": 0,
+                "rise": -0.0013427734375,
+                "supported_turns": 480,
+                "turns": 480
+              },
+              {
+                "contact_material_sources": {
+                  "2:cellular": 720
+                },
+                "distance": -0.534042358398438,
+                "farthest_x": 160.578170776367,
+                "final": "(160.0441, 352.5592)",
+                "hull_ticks": 0,
+                "initial": "(160.5782, 352.5606)",
+                "least_x": 159.170715332031,
+                "mean_slip": 0.366065532962481,
+                "moves": 0,
+                "native_applied": 360,
+                "native_projected": 360,
+                "phase": "stop_reverse_3",
+                "redistributed": 0,
+                "rise": 0.001373291015625,
+                "supported_turns": 90,
+                "turns": 90
+              }
+            ],
+            "pressure_moves": 0,
+            "profile": "bearing_v4",
+            "recovery_moves": 0,
+            "redistributed": 0,
+            "shear_moves": 0,
+            "turns": 3600,
+            "valid": true,
+            "wall_ms": 12073.195,
+            "water_integer": 1036320
+          },
+          {
+            "case": "loaded_grade",
+            "completed_40_cell_passes": 0,
+            "final_material": 6336,
+            "final_water_integer": 0,
+            "full_crest_reached": true,
+            "initial_material": 6336,
+            "metrics": {
+              "activation_ms": 75.562,
+              "capacity": 600,
+              "contacts": {
+                "median": 0.317,
+                "p95": 0.54,
+                "p99": 0.723
+              },
+              "coupled_steps": 2580,
+              "coupled_steps_per_second": 226.181276356815,
+              "distribution_as_of_coupled_step": 2572,
+              "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+              "geometry": {
+                "median": 0.419,
+                "p95": 0.732,
+                "p99": 1.392
+              },
+              "machinery": {
+                "median": 0.068,
+                "p95": 0.155,
+                "p99": 0.29
+              },
+              "native": {
+                "median": 0.102435,
+                "p95": 0.254983,
+                "p99": 0.342071
+              },
+              "native_ticks": 2580,
+              "native_ticks_per_second": 226.181276356815,
+              "rapier": {
+                "median": 0.273,
+                "p95": 1.632,
+                "p99": 3.604
+              },
+              "rapier_steps": 2580,
+              "rapier_steps_per_second": 226.181276356815,
+              "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+              "samples": 600,
+              "step": {
+                "median": 3.413,
+                "p95": 5.69,
+                "p99": 9.858
+              },
+              "window_seconds": 1.008041
+            },
+            "moves": 3964,
+            "peak_compaction_q8": 65280,
+            "peak_examined": 7313,
+            "peak_native_queries": 20,
+            "peak_sinkage_q8": 1280,
+            "phases": [
+              {
+                "contact_material_sources": {
+                  "58:cellular": 1272
+                },
+                "distance": 0.0,
+                "farthest_x": 160.0,
+                "final": "(160.0, 351.2838)",
+                "hull_ticks": 0,
+                "initial": "(160.0, 335.0)",
+                "least_x": 160.0,
+                "mean_slip": 5.27309180971732e-07,
+                "moves": 0,
+                "native_applied": 636,
+                "native_projected": 636,
+                "phase": "settle",
+                "redistributed": 0,
+                "rise": -16.2837524414062,
+                "supported_turns": 159,
+                "turns": 180
+              },
+              {
+                "contact_material_sources": {
+                  "-1:rapier": 3534,
+                  "56:cellular": 13216,
+                  "58:cellular": 2162
+                },
+                "distance": 639.151794433594,
+                "farthest_x": 799.151794433594,
+                "final": "(799.1518, 319.769)",
+                "hull_ticks": 0,
+                "initial": "(160.0, 351.2838)",
+                "least_x": 160.0,
+                "mean_slip": 0.0457306757530795,
+                "moves": 3964,
+                "native_applied": 7689,
+                "native_projected": 7689,
+                "phase": "unaided_ascent",
+                "redistributed": 2179,
+                "rise": 31.5147705078125,
+                "supported_turns": 2400,
+                "turns": 2400
+              }
+            ],
+            "pressure_moves": 188,
+            "profile": "bearing_v4",
+            "recovery_moves": 2,
+            "redistributed": 2179,
+            "shear_moves": 3774,
+            "turns": 2580,
+            "valid": true,
+            "wall_ms": 9717.365,
+            "water_integer": 0
+          }
+        ],
+        "checks": 266,
+        "failures": [],
+        "owner_physically_qualified": false,
+        "profile": "bearing_v4",
+        "source": "6628f688fcaeb3ab24b7d8beb344eaa16e4549e1"
+      }
+    },
+    {
+      "log": "tank-v4-strict-restart-diagnostic.log",
+      "sha256": "97aa0115af3d78a0b07cb4c724bf54bc82dc56dadb18ad7e123cbba9220eb91a",
+      "result": {
+        "checks": 21,
+        "evidence": [
+          {
+            "case": "two_heavy_shared_ground",
+            "final_material": 16256,
+            "fleet": [
+              {
+                "body_count": 1,
+                "generation": 1,
+                "id": 1,
+                "name": "MAMMOTH",
+                "position": "(521.1337, 354.3174)",
+                "selected": false
+              },
+              {
+                "body_count": 1,
+                "generation": 1,
+                "id": 2,
+                "name": "MAMMOTH",
+                "position": "(139.8888, 352.5096)",
+                "selected": true
+              }
+            ],
+            "follower_forward": {
+              "distance": 378.660652160645,
+              "final": "(462.9339, 352.1952)",
+              "reached": false,
+              "start": "(84.27322, 352.7106)",
+              "steps": 3600,
+              "target_x": 540.0
+            },
+            "follower_reverse": {
+              "distance": -323.045074462891,
+              "final": "(139.8888, 352.5096)",
+              "reached": true,
+              "start": "(462.9339, 352.1952)",
+              "steps": 1813,
+              "target_x": 140.0
+            },
+            "initial_material": 16256,
+            "lead_clear": {
+              "distance": 0.2685546875,
+              "final": "(522.2736, 354.2662)",
+              "reached": false,
+              "start": "(522.005, 354.2883)",
+              "steps": 2200,
+              "target_x": 760.0
+            },
+            "lead_forward": {
+              "distance": 359.364456176758,
+              "final": "(520.0657, 351.9097)",
+              "reached": true,
+              "start": "(160.7012, 353.3035)",
+              "steps": 1981,
+              "target_x": 520.0
+            },
+            "ledger": {
+              "bearing_moves": 8065,
+              "max_examined": 17396,
+              "max_moves": 32,
+              "max_queries": 20,
+              "metrics": {
+                "activation_ms": 225.281,
+                "capacity": 600,
+                "contacts": {
+                  "median": 0.583,
+                  "p95": 1.097,
+                  "p99": 1.799
+                },
+                "coupled_steps": 10314,
+                "coupled_steps_per_second": 149.053510210165,
+                "distribution_as_of_coupled_step": 10300,
+                "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+                "geometry": {
+                  "median": 0.493,
+                  "p95": 0.899,
+                  "p99": 1.308
+                },
+                "machinery": {
+                  "median": 0.163,
+                  "p95": 0.386,
+                  "p99": 0.841
+                },
+                "native": {
+                  "median": 0.236739,
+                  "p95": 0.670636,
+                  "p99": 5.193322
+                },
+                "native_ticks": 10314,
+                "native_ticks_per_second": 149.053510210165,
+                "rapier": {
+                  "median": 0.289,
+                  "p95": 0.734,
+                  "p99": 5.895
+                },
+                "rapier_steps": 10314,
+                "rapier_steps_per_second": 149.053510210165,
+                "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+                "samples": 600,
+                "step": {
+                  "median": 5.538,
+                  "p95": 10.572,
+                  "p99": 16.906
+                },
+                "window_seconds": 1.019768
+              },
+              "moves": 14678,
+              "pressure_moves": 0,
+              "steps": 10314
+            }
+          }
+        ],
+        "failures": [
+          "lead Mammoth clears following-traffic corridor normally",
+          "following Mammoth traverses lead vehicle disturbance and sustained-load patch"
+        ],
+        "source": "6628f688fcaeb3ab24b7d8beb344eaa16e4549e1",
+        "steps": 10314
+      }
+    }
+  ]
+}

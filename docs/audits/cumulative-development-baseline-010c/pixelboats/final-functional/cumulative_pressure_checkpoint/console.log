@@ -1,0 +1,5 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+PIXELBOATS_CUMULATIVE_PRESSURE_CHECKPOINT_RESULT {"checks":663,"failures":[],"identities":[{"bulk":false,"capsule_format":4,"capsule_hash_version":4,"native_format":4,"native_hash_version":4,"original_donor_version_predicate":true},{"bulk":true,"capsule_format":4,"capsule_hash_version":4,"native_format":4,"native_hash_version":4,"original_donor_version_predicate":false}],"passed":true,"source_revision":"0be0eaf1a7a30e714e8d55819696434d829f5d13","suite":"pixelboats_cumulative_pressure_checkpoint"}

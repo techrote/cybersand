@@ -1,0 +1,97 @@
+{
+  "scope": "Independent stable cumulative shared seam qualification on tank-core native build; not boat physics or owner hardware qualification",
+  "native_source_commit": "7a4e7fbe1",
+  "native_sha256": "3fe93f69d235d8dc313bf9210d1cd9382a631c0070bf166386aa2de1bd84483c",
+  "engine": "Godot4.7.2.ed1daf0bf",
+  "rapier": "0.35.2",
+  "display": "headless",
+  "shared_scripts_commit": "d779a434a",
+  "tank_scripts_commit": "771226f29",
+  "boat_scripts_commits": [
+    "c4ed549a4",
+    "13887a993",
+    "8c6926752"
+  ],
+  "rows": [
+    {
+      "fixture": "test_rapier_native_roster_lifetime.gd",
+      "checks": 453,
+      "failures": [],
+      "ok": true,
+      "log": "rapier-roster-lifetime.log",
+      "log_sha256": "87b63564f649fb881f56b52047ef1c1cb5d31d846653f2bb98138f4c881aaf9a"
+    },
+    {
+      "fixture": "test_rapier_native_property_frontier.gd",
+      "checks": 581,
+      "failures": [],
+      "ok": true,
+      "log": "rapier-property-frontier.log",
+      "log_sha256": "f1d25eefa98e7f2d1b19c07f23f32e4a4efe59366c3a87e7df967e190baa0bdf"
+    },
+    {
+      "fixture": "test_cumulative_mechanical_workbench.gd",
+      "checks": 124,
+      "failures": [],
+      "ok": true,
+      "log": "cumulative-mechanical-workbench.log",
+      "log_sha256": "295b6f34d3a5a3ddd44c655c32dcd737195bb9fef8f6cda98ed21c46375e80bc"
+    },
+    {
+      "fixture": "test_rapier_native_roster_admission.gd",
+      "checks": 277,
+      "failures": [],
+      "ok": true,
+      "log": "rapier-roster-admission.log",
+      "log_sha256": "b3189c101e632b1d9441db4b25f76faf1cdb3a6f68391b8569ed204b68e50478"
+    },
+    {
+      "fixture": "test_workbench_mechanical_retirement.gd",
+      "checks": 45,
+      "failures": [],
+      "ok": true,
+      "log": "mechanical-retirement.log",
+      "log_sha256": "33626051fac96c473f5e9037aa72c968747716fe811b0c72a07f9d2d77e0fee0"
+    },
+    {
+      "fixture": "test_workbench_rectangles_memo.gd",
+      "checks": 22,
+      "failures": 0,
+      "ok": true,
+      "log": "rectangles-memo.log",
+      "log_sha256": "b05f25b94dbce9fe1ddd47556938bed673c840131882250bde237aa34b32c572"
+    },
+    {
+      "fixture": "test_workbench_canvas.gd",
+      "checks": 199,
+      "failures": 0,
+      "ok": true,
+      "log": "workbench-canvas.log",
+      "log_sha256": "8c34ac3f90068a3b42cca1380ab9e6907c0aa70427f8c315eda80d272d77ed2b"
+    },
+    {
+      "fixture": "test_workbench_canvas.gd [CYBERSAND_WORKBENCH_REOPEN=1]",
+      "checks": 23,
+      "failures": 0,
+      "ok": true,
+      "log": "workbench-canvas-reopen.log",
+      "log_sha256": "4311ffdf2795e2ca63b18ed065ae2fb926a1aa80bd4b5e4686c26ef207a41d10"
+    },
+    {
+      "fixture": "test_workbench_file_transaction.gd",
+      "checks": 162,
+      "failures": [],
+      "ok": true,
+      "log": "workbench-file-transaction.log",
+      "log_sha256": "48096557998f3cd825b4a9f3815163325d648b81ecabea60e9cebd1bbbc5f73c",
+      "scope": "native file publication plus explicit injected refusal controls; no Windows filesystem claimed"
+    }
+  ],
+  "pending": [
+    "Actual graphical cumulative tank-to-boat navigation",
+    "Source-matched full maritime native runtime",
+    "Wave/PF retained live configuration",
+    "Voyage save/reopen in cumulative vehicle application",
+    "Ocean presentation and native progression comparison"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-12T04:41:40.491827+00:00",
+  "application_qualification_source": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "application_public_tree_equivalent": "431c0d0e7fe7ef28ec139e006e36e25464e055cb",
+  "application_tree": "5aa5b592751945f944e4b65aab0417165069de1e",
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "assembly_parent": "caf7ef83a77697ef8a7afc4464b5e61f2c020367",
+  "native_implementation_changed_since_qualified_application": false,
+  "post_qualification_product_delta": {
+    "paths": [
+      "godot/scripts/pixeltanks/pixeltanks_runtime.gd",
+      "godot/scripts/pixeltanks/pixeltanks_water_panel.gd"
+    ],
+    "scope": "Three user-facing strings scope Wave save refusal to the older tank continuation format; no control flow, native source or physical behavior changes"
+  },
+  "specialist_manifests": [
+    {
+      "lane": "pixeltanks",
+      "files": 36,
+      "mismatches": 0
+    },
+    {
+      "lane": "pixelboats",
+      "files": 83,
+      "mismatches": 0
+    },
+    {
+      "lane": "coupled",
+      "files": 45,
+      "mismatches": 0
+    },
+    {
+      "lane": "cp13-ocean-comparison",
+      "files": 27,
+      "mismatches": 0
+    }
+  ],
+  "retained_artifact_hashes_checked": 191,
+  "documentation": {
+    "status": "passed",
+    "documents": 275,
+    "navigation_link_documents": 8,
+    "canonical_claims": 447,
+    "local_links": 5880,
+    "heading_anchors": 965,
+    "questions": 33,
+    "errors": [],
+    "warnings": [],
+    "limitations": [
+      "Does not verify source semantics or runtime claims",
+      "Does not fetch external URLs",
+      "Does not rewrite or reattest historical audits",
+      "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+    ]
+  },
+  "historical_m11": {
+    "status": "passed",
+    "scope": "historical M11 integrity; no current runtime acceptance",
+    "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+    "records_checked": 18,
+    "source_hashes_checked": 28,
+    "compare_working_tree": false,
+    "working_tree_differences": [],
+    "errors": []
+  },
+  "production_repository_gate": {
+    "status": "HOLD",
+    "errors": [
+      "windows production native provenance: Native compiled source coverage or hashes differ",
+      "linux production native provenance: Native compiled source coverage or hashes differ",
+      "runtime differs from committed LFS identity: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+    ],
+    "pins_or_binaries_promoted": false
+  },
+  "sparse_intake_attempt": "First docs gate observed two already-tracked010B evidence files absent only from sparse working copy. Both exact Git blobs were materialized; final docs gate passes. Original failed reports retained.",
+  "retrieval_summary": {
+    "questions": 33,
+    "canonical_hit_at_1": 20,
+    "canonical_hit_at_k": 31,
+    "mrr_at_k": 0.7333,
+    "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+  },
+  "owner_hardware_accepted": false,
+  "mainline_merged": false,
+  "standalone_vehicle_evaluator_created": false
+}

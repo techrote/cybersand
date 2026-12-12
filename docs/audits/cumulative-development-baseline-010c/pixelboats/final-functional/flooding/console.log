@@ -1,0 +1,6 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+{"external_quantity":5116830,"fixture":"prescribed native hull; not Rapier motion","full_mass":3.36,"full_quantity":42840,"partial_mass":0.485333333333334,"partial_quantity":6188,"recovered_quantity":0}
+{"checks":12653,"failures":0,"semantic_ticks":1801,"suite":"pixelboats_flooding"}

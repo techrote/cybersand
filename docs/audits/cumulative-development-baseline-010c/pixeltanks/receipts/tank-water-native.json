@@ -1,0 +1,13 @@
+{
+  "source": "cf142f6f2669042e7ba7c768f3e1746f42cc0c38",
+  "scope": "focused PixelTanks diagnostic Water module; not a promoted runtime or final combined application",
+  "sha256": "6ecb6b84a036c3217cfad8f08694a6d4261f6fbae5421f2b9890f57271730905",
+  "bytes": 8833120,
+  "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+  "godot_cpp_library_sha256": "cb862846acae28ffab8166b74a12bacf3cb3e21acbad0eb5e316f779b6e6fcd6",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "linker": "GNU ld (GNU Binutils for Debian) 2.44",
+  "toolchain_drift": true,
+  "compile_jobs": 2,
+  "godot": "4.7.2.stable.official.ed1daf0bf"
+}

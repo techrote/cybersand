@@ -1,0 +1,139 @@
+{
+  "application_source": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "native_source": "cb00a33e008fc418bbbf1ccf28edb7c203925adb",
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "hosted diagnostic on actual combined project; no official 4.7 qualification or owner-hardware performance claim",
+  "results": [
+    {
+      "case": "workshop",
+      "returncode": 0,
+      "wall_seconds": 27.62010616400039,
+      "source_at_launch": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "script_sha256": "aca307ffc553dbe4aa1fa18ca3a1423f2f280c28bcb077d3a744a09bab358015",
+      "log_file": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/graphical/workshop-01.log",
+      "log_sha256": "7c438d31fa9c86a262a2f2416bc5dbf211e772b27f0ee6b253ee2bd734fbb92a",
+      "report": {
+        "checks": 25,
+        "failures": [],
+        "headless": false,
+        "owner_physically_qualified": false,
+        "screenshots": [
+          "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/graphical/workshop/expedition-operator.png",
+          "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/graphical/workshop/excavator-equipment.png",
+          "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/graphical/workshop/engineering-diagnostics.png",
+          "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/graphical/workshop/quarry-works.png"
+        ],
+        "wall_ms": 23557.813
+      },
+      "errors": []
+    },
+    {
+      "case": "water_workshop",
+      "returncode": 0,
+      "wall_seconds": 9.923251930000333,
+      "source_at_launch": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "script_sha256": "d6267a8c81f99a22bec23d274db56d1c83568e0d551b0336f46ced45d8e1e959",
+      "log_file": "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/graphical/water_workshop-01.log",
+      "log_sha256": "1ce7b22ee5cf018dfdb56441bb2e9e00c98ea6ce8606a7051a5ed8d2eddf14c4",
+      "report": {
+        "applications": [
+          {
+            "coupled_ms": 4.303,
+            "name": "FreeMass \u00b7 original",
+            "native_ms": 2.155255,
+            "native_ticks": 8,
+            "profile": 0
+          },
+          {
+            "coupled_ms": 19.617,
+            "name": "PF standard \u00b7 calm reservoirs",
+            "native_ms": 14.188901,
+            "native_ticks": 8,
+            "profile": 1
+          },
+          {
+            "coupled_ms": 8.714,
+            "name": "PF bulk \u00b7 responsive rivers",
+            "native_ms": 5.417112,
+            "native_ticks": 8,
+            "profile": 2
+          },
+          {
+            "coupled_ms": 9.261,
+            "name": "PF bulk + pour \u00b7 waterfall reference",
+            "native_ms": 5.630832,
+            "native_ticks": 8,
+            "profile": 3
+          },
+          {
+            "coupled_ms": 7.559,
+            "name": "PF bulk + inertia \u00b7 owner reference",
+            "native_ms": 3.832394,
+            "native_ticks": 8,
+            "profile": 4
+          },
+          {
+            "coupled_ms": 16.5,
+            "name": "Gameplay Wave",
+            "native_ms": 10.173285,
+            "native_ticks": 8,
+            "profile": 5
+          },
+          {
+            "coupled_ms": 8.172,
+            "name": "Wave Fast Lip \u00b7 reference",
+            "native_ms": 5.165369,
+            "native_ticks": 8,
+            "profile": 6
+          },
+          {
+            "coupled_ms": 26.543,
+            "name": "PF heavy flow \u00b7 inertia only",
+            "native_ms": 17.858508,
+            "native_ticks": 8,
+            "profile": 7
+          },
+          {
+            "coupled_ms": 11.531,
+            "name": "PF industrial drainage \u00b7 pour 24",
+            "native_ms": 7.573484,
+            "native_ticks": 8,
+            "profile": 8
+          },
+          {
+            "coupled_ms": 15.414,
+            "name": "PF high-inertia waterfalls \u00b7 pour 16",
+            "native_ms": 11.295823,
+            "native_ticks": 8,
+            "profile": 9
+          },
+          {
+            "coupled_ms": 20.578,
+            "name": "Wave balanced lip \u00b7 exploratory",
+            "native_ms": 16.12743,
+            "native_ticks": 8,
+            "profile": 10
+          },
+          {
+            "coupled_ms": 32.265,
+            "name": "Raw Wave \u00b7 reference (spill off)",
+            "native_ms": 25.192569,
+            "native_ticks": 8,
+            "profile": 11
+          }
+        ],
+        "checks": 116,
+        "failures": [],
+        "owner_hardware_performance": false,
+        "presentation_fps": 2.0,
+        "screenshots": [
+          "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/graphical/water_workshop/water-profile-1.png",
+          "/workspace/scratch/0765483ff21b/tank-combined-qualification/final/graphical/water_workshop/water-profile-6.png"
+        ],
+        "wall_seconds": 7.396603
+      },
+      "errors": []
+    }
+  ]
+}

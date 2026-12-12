@@ -1,0 +1,132 @@
+{
+  "schema": "cybersand.mechanical-foundation-010b.static-receipt.v1",
+  "observed_utc": "2026-12-12T03:35:37.513903+00:00",
+  "reviewed_core_predecessor": "029a556dd14b134d30d69db5176bea37932d03b6",
+  "qualification_apparatus_successor": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+  "qualification_only_changes_present": true,
+  "runtime_publication": false,
+  "gates": {
+    "docs": {
+      "status": "passed",
+      "scope": null,
+      "errors": [],
+      "sha256": "0cf06c3273907dae2fa42ccca82880a18c24615fc3451db5f0a00d924b86e586"
+    },
+    "repository": {
+      "status": "failed",
+      "scope": "current source/documentation and artifact identity",
+      "errors": [
+        "windows production native provenance: Native compiled source coverage or hashes differ",
+        "linux production native provenance: Native compiled source coverage or hashes differ"
+      ],
+      "sha256": "89682bc683293647fda425dc620da936146a618b0ea803b3589085b2ba2a7ae3"
+    },
+    "m11": {
+      "status": "passed",
+      "scope": "historical M11 integrity; no current runtime acceptance",
+      "errors": [],
+      "sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d"
+    },
+    "retrieval-frozen": {
+      "summary": {
+        "questions": 33,
+        "canonical_hit_at_1": 20,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7333,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "unranked": [
+        "Q19",
+        "Q32"
+      ],
+      "sha256": "7d5fbc12b92f5fd8024649ccd24e985378c34f9e9341eb2ab6d776e09cc5831b",
+      "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "fixture_sha256": "7fc1f4b1b33f0647e3e3cbbe827408c3715998b4ec615425bdc8f8eb3c803ac1",
+      "corpus_manifest_sha256": "893aad12c0b250daf1fc89a11a38994006f36d47f4306f010c94abc8558d991b"
+    },
+    "retrieval-challenges": {
+      "summary": {
+        "questions": 170,
+        "canonical_hit_at_1": 127,
+        "canonical_hit_at_k": 164,
+        "mrr_at_k": 0.8445,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "unranked": [
+        "C03",
+        "C09",
+        "USABLE02",
+        "PLAY03",
+        "LCB03",
+        "MEGAFLORA-01"
+      ],
+      "sha256": "96013980ae93542f3c8dc07db4a3a3a3391e1614ba8e4c8ca463b9afa57e24a2",
+      "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "fixture_sha256": "7fc65b65b5d66662e6ba9e276f00c4eabc91214c075d1977a3f9b78a703dd517",
+      "corpus_manifest_sha256": "893aad12c0b250daf1fc89a11a38994006f36d47f4306f010c94abc8558d991b"
+    }
+  },
+  "classification": "Documentation and historical integrity pass; current selected-native provenance holds remain. Retrieval exit0 is not complete semantic correctness.",
+  "canonical_contract_successor": {
+    "scope": "Canonical paired boat checkpoint/World interface documentation; source remains native-equivalent to702ade8c",
+    "documentation_changes_present": true,
+    "gates": {
+      "docs": {
+        "status": "passed",
+        "errors": [],
+        "summary": null,
+        "sha256": "881e39e1cf80df7b8e2a67a66d918196c3a809eeccbee660a9b98079ec12608f"
+      },
+      "retrieval-frozen": {
+        "status": null,
+        "errors": [],
+        "summary": {
+          "questions": 33,
+          "canonical_hit_at_1": 20,
+          "canonical_hit_at_k": 31,
+          "mrr_at_k": 0.7333,
+          "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+        },
+        "sha256": "1f98eab2574c030e10748ce43f50ed5802d07132ea37e5fc2ed17d83e18eaa36",
+        "unranked": [
+          "Q19",
+          "Q32"
+        ]
+      },
+      "retrieval-challenges": {
+        "status": null,
+        "errors": [],
+        "summary": {
+          "questions": 170,
+          "canonical_hit_at_1": 127,
+          "canonical_hit_at_k": 164,
+          "mrr_at_k": 0.8445,
+          "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+        },
+        "sha256": "8b9571697e4115c4a66168e43ff2a1e5623858676934f1468207b001f38c72f7",
+        "unranked": [
+          "C03",
+          "C09",
+          "USABLE02",
+          "PLAY03",
+          "LCB03",
+          "MEGAFLORA-01"
+        ]
+      },
+      "retrieval-wave": {
+        "status": null,
+        "errors": [],
+        "summary": {
+          "questions": 12,
+          "canonical_hit_at_1": 8,
+          "canonical_hit_at_k": 12,
+          "mrr_at_k": 0.8333,
+          "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+        },
+        "sha256": "b1d7c318720f41182ccc25fc082629f66a725887fefb7882a29f97c8bb55b160",
+        "unranked": []
+      }
+    },
+    "observed_utc": "2026-12-12T03:50:05.351485+00:00"
+  }
+}

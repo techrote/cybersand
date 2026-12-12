@@ -1,0 +1,2 @@
+# Preserve process-log bytes, including original Windows CRLF, for SHA-256 review.
+logs/*.log -text

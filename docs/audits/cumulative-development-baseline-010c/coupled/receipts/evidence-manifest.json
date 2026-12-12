@@ -1,0 +1,194 @@
+{
+  "application_source": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "files": {
+    ".gitattributes": {
+      "bytes": 67,
+      "sha256": "872b109d1c4a4e42ba2d5a8b9eb816f63c41989322588a4fb85c4038cfa2ac3d"
+    },
+    "README.md": {
+      "bytes": 20075,
+      "sha256": "5fefe613372ecb9494a14f4f53ae5850946651144d684c3fc820196851bc0329"
+    },
+    "final/functional-runs.json": {
+      "bytes": 4295,
+      "sha256": "eacdf6e89d39017493bdc063aa0966c5773345ccedd35d82584eca935bf4a70f"
+    },
+    "final/mechanical-boat-boundaries-reduction.json": {
+      "bytes": 605,
+      "sha256": "7d7d506fee57039d26a390e37b22446a0c58a35e651154c951679ef758d0e344"
+    },
+    "final/mechanical-boat-boundaries.log": {
+      "bytes": 646840,
+      "sha256": "e925f9b0120588df043de3fb4182594b25d5c7f799cdacb6ac283edf8b5aa882"
+    },
+    "final/native-admission-receipt.json": {
+      "bytes": 1033,
+      "sha256": "a60aec74e633806fd0aeaeb281fd4b24325385dd42b5c36b417ecbfcfc7eab72"
+    },
+    "final/native-admission.log": {
+      "bytes": 1104,
+      "sha256": "8409d3fb0528030aeefef270f8c6a92bcbaf5e7979a054c12252b4b84f8a0480"
+    },
+    "final/native-previous-contract-receipt.json": {
+      "bytes": 352,
+      "sha256": "7740b8c1682d60c5ee8a11843da2fe0b1274c84fc8de97357421d9b58fac662b"
+    },
+    "final/native-previous-contract.log": {
+      "bytes": 950,
+      "sha256": "d5dbbf08026cbe7979ca1a2732f09c1136d0d139509a3a4e9955174f7d8c23fb"
+    },
+    "final/navigation-receipt.json": {
+      "bytes": 20533,
+      "sha256": "840ae377b29412f9d165fd20423177e40601a0567a6f2478fb2169afb2c6d5c6"
+    },
+    "final/navigation.log": {
+      "bytes": 17839,
+      "sha256": "2c5334d6e10ba50f8c3c59eb820895e365123157ab329f25c3ce403c88af47b5"
+    },
+    "final/water-controls-native-ui.json": {
+      "bytes": 27654,
+      "sha256": "65e5c6ed2920a933d42aa4d5638ef110947f18cd987a96675d5c4ef939175807"
+    },
+    "final/water-controls-receipt.json": {
+      "bytes": 30601,
+      "sha256": "95ae152f5d8c2da14fcf479f38ddf568bf4534e5890b8fdea33b6d8f5da778a1"
+    },
+    "final/water-controls.log": {
+      "bytes": 23902,
+      "sha256": "7dc320153b256217d58bd6b14065919f9147cd974b57f4c4db9f5de0c6ca332c"
+    },
+    "final/water-restore-native-ui.json": {
+      "bytes": 14097,
+      "sha256": "ccdce1da21d84c8ebf519c915f84007a28776b5e7a58215e5f8395777df65bd7"
+    },
+    "final/water-restore-receipt.json": {
+      "bytes": 15796,
+      "sha256": "84aff99257e34542f52cf08475fa1c2416c3fcf4029f765f317e248e429b3bb7"
+    },
+    "final/water-restore.log": {
+      "bytes": 12255,
+      "sha256": "d46e9c11fe1b8b51d0ae74d7e87e6076ac2faef4c225627edea315856b68ef3e"
+    },
+    "frames/01-tank-expedition.png": {
+      "bytes": 104546,
+      "sha256": "c6d5673d591afdef84963eb2dc5b890f33722119f2125cbb9c10fb16519270f9"
+    },
+    "frames/02-boat-water-coupling.png": {
+      "bytes": 236779,
+      "sha256": "7092b52dd038aed43f1111b342b2093b06892a94c4cbbde29214537408a33f5a"
+    },
+    "ocean-comparability.md": {
+      "bytes": 12975,
+      "sha256": "d342b5e9bbfa5dc6580d1071c1e636e669a2d7f06d5cf94a450e2d5b15b08b54"
+    },
+    "previous/actor-catalog-c37afac8.log": {
+      "bytes": 302,
+      "sha256": "5a0f3246d4c5cdda2c428c9e7cc487e95b9bb21e3fce9b5913420c02a8b54dca"
+    },
+    "previous/catalog-baseline-comparison.json": {
+      "bytes": 1375,
+      "sha256": "3b57fa95fcedc9474472229e840e796b2dc8eacf7b2c10b5b4553f7c8d53bb2b"
+    },
+    "previous/catalog-baseline-comparison.log": {
+      "bytes": 1387,
+      "sha256": "3d8043bd2d9bccfff65aece0aa91dbf4ee9e97d576fa2e975b2d59369557f557"
+    },
+    "previous/combined-boundaries-receipts.json": {
+      "bytes": 2471,
+      "sha256": "0647899d5780c768fd8e56e200cb931ed28e736381a85ab640d8175fd73ad5bf"
+    },
+    "previous/cumulative-mechanical-workbench.log": {
+      "bytes": 827,
+      "sha256": "295b6f34d3a5a3ddd44c655c32dcd737195bb9fef8f6cda98ed21c46375e80bc"
+    },
+    "previous/mechanical-retirement.log": {
+      "bytes": 6252,
+      "sha256": "33626051fac96c473f5e9037aa72c968747716fe811b0c72a07f9d2d77e0fee0"
+    },
+    "previous/native-admission-c37afac8.log": {
+      "bytes": 850,
+      "sha256": "5f05faa2fe7e0d3ce3677c7621ff5b58aed5d76b25a8ce819d510fb899e3f539"
+    },
+    "previous/rapier-property-frontier.log": {
+      "bytes": 14930,
+      "sha256": "f1d25eefa98e7f2d1b19c07f23f32e4a4efe59366c3a87e7df967e190baa0bdf"
+    },
+    "previous/rapier-roster-admission.log": {
+      "bytes": 2243,
+      "sha256": "b3189c101e632b1d9441db4b25f76faf1cdb3a6f68391b8569ed204b68e50478"
+    },
+    "previous/rapier-roster-lifetime.log": {
+      "bytes": 4313,
+      "sha256": "87b63564f649fb881f56b52047ef1c1cb5d31d846653f2bb98138f4c881aaf9a"
+    },
+    "previous/rectangles-memo.log": {
+      "bytes": 299,
+      "sha256": "b05f25b94dbce9fe1ddd47556938bed673c840131882250bde237aa34b32c572"
+    },
+    "previous/tank-core-shared-seam-qualification.json": {
+      "bytes": 3300,
+      "sha256": "9a80b6f0c3f7921afe59c2d244236508af78a0658ccb2f93089e7de3e5997b83"
+    },
+    "previous/water-accessibility-graphical.json": {
+      "bytes": 2648,
+      "sha256": "946d0d02996a8b90f9b9f86a51e753d2211794285320b7f1d422fc07dd393adf"
+    },
+    "previous/water-accessibility-graphical.log": {
+      "bytes": 3394,
+      "sha256": "689453dc25e97de95480710056e648cad0092d9c04cd6062456b49d08f399c4a"
+    },
+    "previous/water-controls-f991aaad.log": {
+      "bytes": 24889,
+      "sha256": "35387e5c018c5698a1cda9c70419afe5ded2200e2d5966ec334a842d1ceb47d5"
+    },
+    "previous/water-restore-before-c37afac8.log": {
+      "bytes": 14053,
+      "sha256": "9e4aa205e47c8bdccf81e07e34c18edbe275210b471ba031b0314b76baf69d60"
+    },
+    "previous/water-restore-fixed-f991aaad.log": {
+      "bytes": 12194,
+      "sha256": "9d8428e3269616965de1d395cb1420ad933aab67d5f69c01c506392205232fcd"
+    },
+    "previous/workbench-canvas-reopen.log": {
+      "bytes": 788,
+      "sha256": "4311ffdf2795e2ca63b18ed065ae2fb926a1aa80bd4b5e4686c26ef207a41d10"
+    },
+    "previous/workbench-canvas.log": {
+      "bytes": 790,
+      "sha256": "8c34ac3f90068a3b42cca1380ab9e6907c0aa70427f8c315eda80d272d77ed2b"
+    },
+    "previous/workbench-file-transaction.log": {
+      "bytes": 6370,
+      "sha256": "48096557998f3cd825b4a9f3815163325d648b81ecabea60e9cebd1bbbc5f73c"
+    },
+    "receipts/display.txt": {
+      "bytes": 26139,
+      "sha256": "da80e5d633bbd0e58d8cf8a939a2600a1fbf15a865ed8730b67efd4f6fe21e79"
+    },
+    "receipts/native-build.json": {
+      "bytes": 1702,
+      "sha256": "d46c96f30a08bf488af8004815ee38c0a4c8a0201f4fd9208bbabf39e0c29e7f"
+    },
+    "receipts/ocean-comparison-review.json": {
+      "bytes": 26262,
+      "sha256": "17428d8826d43ffcbbfa42ea230bb06de3bd499ab89bb04152c5f8329c938de5"
+    },
+    "receipts/progression.json": {
+      "bytes": 1648,
+      "sha256": "68cf3027dfcfebeae3dff11c61a3ee906950787a0167934163bbac92538a4feb"
+    },
+    "receipts/source-and-tooling.json": {
+      "bytes": 5672,
+      "sha256": "b6ccd8e649a083d0824d39def33fd876a5afbb4837d53ce532b0ddae4891a781"
+    }
+  },
+  "final_engine_checks": 398,
+  "final_engine_failures": 0,
+  "independent_adverse_controls_rejected": 26,
+  "native_previous_contract_expected_failure_retained": true,
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "owner_hardware_performance_qualified": false,
+  "prior_tank_core_engine_checks_separate_scope": 1886,
+  "runtime_promoted": false,
+  "schema": "cybersand.cumulative-010c.coupled-evidence.v1"
+}

@@ -1,0 +1,190 @@
+{
+  "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "uncommitted_product_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "uncommitted_product_patch_bytes": 0,
+  "project": "/workspace/scratch/0765483ff21b/cybersand/godot",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Original selected vehicle fixtures on actual cumulative application; hosted Linux runtime, no owner-hardware equivalence",
+  "graphical_display": null,
+  "results": [
+    {
+      "case": "driver",
+      "fixture": "test_pixelboats_water_driver.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.251,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_WATER_DRIVER: PASS (269 checks, 0 failures)"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/driver/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "workbench",
+      "fixture": "test_pixelboats_workbench.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 90.073,
+      "errors": [],
+      "summaries": [],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/workbench/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/workbench/results-from-console.json"
+    },
+    {
+      "case": "flooding",
+      "fixture": "test_pixelboats_flooding.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 9.597,
+      "errors": [],
+      "summaries": [
+        "{\"checks\":12653,\"failures\":0,\"semantic_ticks\":1801,\"suite\":\"pixelboats_flooding\"}"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/flooding/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "flooding_workbench",
+      "fixture": "test_pixelboats_flooding_workbench.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 61.496,
+      "errors": [],
+      "summaries": [],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/flooding_workbench/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/flooding_workbench/results-from-console.json"
+    },
+    {
+      "case": "cumulative_pressure_checkpoint",
+      "fixture": "test_pixelboats_cumulative_pressure_checkpoint.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 24.14,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_CUMULATIVE_PRESSURE_CHECKPOINT_RESULT {\"checks\":663,\"failures\":[],\"identities\":[{\"bulk\":false,\"capsule_format\":4,\"capsule_hash_version\":4,\"native_format\":4,\"native_hash_version\":4,\"original_donor_version_predicate\":true},{\"bulk\":true,\"capsule_format\":4,\"capsule_hash_version\":4,\"native_format\":4,\"native_hash_version\":4,\"original_donor_version_predicate\":false}],\"passed\":true,\"source_revision\":\"0be0eaf1a7a30e714e8d55819696434d829f5d13\",\"suite\":\"pixelboats_cumulative_pressure_checkpoint\"}"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/cumulative_pressure_checkpoint/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/cumulative_pressure_checkpoint/results-from-console.json"
+    },
+    {
+      "case": "towing",
+      "fixture": "test_pixelboats_towing.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 9.431,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_TOWING: 44 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/towing/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "marine_depth",
+      "fixture": "test_pixelboats_marine_operations.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 100.84,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_MARINE_OPERATIONS: 5355 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/marine_depth/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "marine_rough",
+      "fixture": "test_pixelboats_marine_operations.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 59.959,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_MARINE_OPERATIONS: 3313 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/marine_rough/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "marine_impact",
+      "fixture": "test_pixelboats_marine_operations.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.957,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_MARINE_OPERATIONS: 101 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/marine_impact/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "maritime_equipment",
+      "fixture": "test_pixelboats_maritime_equipment.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 207.524,
+      "errors": [],
+      "summaries": [],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/maritime_equipment/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/maritime_equipment/results-from-console.json"
+    },
+    {
+      "case": "pressure_mechanics",
+      "fixture": "test_pixelboats_pressure_bulk_mechanics.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 73.68,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_PRESSURE_BULK_MECHANICS: 481 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/pressure_mechanics/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "voyage",
+      "fixture": "test_pixelboats_voyage.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 52.617,
+      "errors": [],
+      "summaries": [],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/voyage/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/voyage/results-from-console.json"
+    },
+    {
+      "case": "cumulative_pressure_voyage",
+      "fixture": "test_pixelboats_cumulative_pressure_voyage.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 112.362,
+      "errors": [],
+      "summaries": [],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/cumulative_pressure_voyage/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/cumulative_pressure_voyage/results-from-console.json"
+    }
+  ]
+}

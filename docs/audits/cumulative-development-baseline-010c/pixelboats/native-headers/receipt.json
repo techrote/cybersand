@@ -1,0 +1,47 @@
+{
+  "scope": "CP13 donor native pure-header baseline; not coupled application or integrated runtime qualification",
+  "source_commit": "519482693611b1d5602218f5b77219cc10b12a69",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "results": [
+    {
+      "test": "hydromechanics",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/0765483ff21b/boat-intake/native-source/native/include",
+        "/workspace/scratch/0765483ff21b/boat-intake/native-source/native/tests/test_hydromechanics.cpp",
+        "-o",
+        "/workspace/scratch/0765483ff21b/boat-intake/native-evidence/hydromechanics"
+      ],
+      "build_exit": 0,
+      "source_sha256": "5e771530c76cdac656bafc1decc597454e34f00cd250333b6050a4c2de67fc74",
+      "exit": 0,
+      "output": "MARITIME_V2_PORTABLE_SPEED: cases=192 maximum_relative_error=2.09346e-16\nMARITIME_V2_WORK: cases=840 minimum_dissipation=3.20742 maximum_frame_error=2.27374e-13\nMARITIME_V2_CURVE: speed=0 froude=0 drag=-0 dynamic_lift=-0 entry=-0 wave_drag=0\nMARITIME_V2_CURVE: speed=10 froude=0.114731 drag=25.0827 dynamic_lift=-0 entry=0.339015 wave_drag=12.4774\nMARITIME_V2_CURVE: speed=20 froude=0.229463 drag=79.8362 dynamic_lift=-0 entry=1.35606 wave_drag=39.4275\nMARITIME_V2_CURVE: speed=40 froude=0.458926 drag=219.22 dynamic_lift=17.0418 entry=5.42424 wave_drag=75.5553\nMARITIME_V2_CURVE: speed=60 froude=0.688389 drag=394.75 dynamic_lift=140.101 entry=12.2045 wave_drag=74.255\nMARITIME_V2_CURVE: speed=90 froude=1.03258 drag=757.882 dynamic_lift=361.184 entry=27.4602 wave_drag=53.7554\nMARITIME_V2_CURVE: speed=120 froude=1.37678 drag=1268.81 dynamic_lift=642.105 entry=48.8182 wave_drag=37.0571\nHYDROMECHANICS: 2903 checks, 0 failures\n",
+      "elapsed_seconds": 2.665283786000032
+    },
+    {
+      "test": "pixelboat_compartments",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/0765483ff21b/boat-intake/native-source/native/include",
+        "/workspace/scratch/0765483ff21b/boat-intake/native-source/native/tests/test_pixelboat_compartments.cpp",
+        "-o",
+        "/workspace/scratch/0765483ff21b/boat-intake/native-evidence/pixelboat_compartments"
+      ],
+      "build_exit": 0,
+      "source_sha256": "a121ed0bf602b8528df6454aaae744656564dbcec756c1c872aeb2b0128cdf9f",
+      "exit": 0,
+      "output": "{\"suite\":\"pixelboat_compartments\",\"checks\":188819,\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":0}\n",
+      "elapsed_seconds": 3.963372511999978
+    }
+  ]
+}

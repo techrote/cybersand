@@ -1,0 +1,50 @@
+{
+  "fixture": "godot/tests/test_water_workbench_accessibility.gd",
+  "checks": 30,
+  "failures": 0,
+  "errors": [],
+  "graphical": true,
+  "display": "X11",
+  "renderer": "OpenGL 4.5 compatibility / Mesa25.0.7 llvmpipeLLVM19.1.7",
+  "native_source_commit": "7a4e7fbe1",
+  "native_sha256": "3fe93f69d235d8dc313bf9210d1cd9382a631c0070bf166386aa2de1bd84483c",
+  "shared_scripts_commit": "d779a434a",
+  "test_commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+  "source_scope": "Cumulative actor/coast Water access with shared vehicle seams, before full marine API build",
+  "native_progression_qualified": false,
+  "owner_hardware_performance_qualified": false,
+  "metrics": {
+    "water-coast-vehicle-collapsed": {
+      "actors": 1,
+      "generation": 5,
+      "performance": "[P: (20.0, 46.0), S: (1240.0, 39.0)]",
+      "performance_lines": 2,
+      "text": "FPS 16 \u00b7 frame 36.67 ms \u00b7 native-phased 0.0 Hz \u00b7 tick 0.00 ms \u00b7 worker step 0.26 ms \u00b7 Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms \u00b7 snapshot copy 0.01 ms \u00b7 upload 9.05 ms \u00b7 workers 2 requested / 2 capacity",
+      "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+      "visible_lines": 2,
+      "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+    },
+    "water-vehicle-collapsed": {
+      "actors": 3,
+      "generation": 3,
+      "performance": "[P: (20.0, 46.0), S: (1240.0, 39.0)]",
+      "performance_lines": 2,
+      "text": "FPS 28 \u00b7 frame 35.82 ms \u00b7 native-phased 0.0 Hz \u00b7 tick 0.00 ms \u00b7 worker step 0.22 ms \u00b7 Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms \u00b7 snapshot copy 0.01 ms \u00b7 upload 1.17 ms \u00b7 workers 2 requested / 2 capacity",
+      "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+      "visible_lines": 2,
+      "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+    },
+    "water-vehicle-compact": {
+      "actors": 3,
+      "generation": 3,
+      "performance": "[P: (20.0, 75.0), S: (920.0, 39.0)]",
+      "performance_lines": 2,
+      "text": "FPS 11 \u00b7 frame 35.00 ms \u00b7 native-phased 0.0 Hz \u00b7 tick 0.00 ms \u00b7 worker step 0.22 ms \u00b7 Water Wave Flow (FreeMass carrier)\nRender exchange 0.00 ms \u00b7 snapshot copy 0.01 ms \u00b7 upload 1.17 ms \u00b7 workers 2 requested / 2 capacity",
+      "viewport": "[P: (0.0, 0.0), S: (960.0, 640.0)]",
+      "visible_lines": 2,
+      "water_button": "[P: (430.0, 16.0), S: (83.0, 26.0)]"
+    }
+  },
+  "log": "/workspace/scratch/0765483ff21b/coupled-evidence/water-accessibility-graphical.log",
+  "log_sha256": "689453dc25e97de95480710056e648cad0092d9c04cd6062456b49d08f399c4a"
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "checks": 33,
+    "elapsed_usec": 199854382,
+    "failures": [],
+    "headless": true,
+    "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+    "operation": {
+      "before_release": [
+        847.017028808594,
+        315.133239746094
+      ],
+      "body_count": 12,
+      "cargo_displacement": 426.566711425781,
+      "cargo_instance": 3,
+      "cargo_mass": 2.59999990463257,
+      "cast_attempts": 1,
+      "completed": true,
+      "delivered": [
+        843.750793457031,
+        340.997161865234
+      ],
+      "final_body_1": {
+        "position": [
+          835.547180175781,
+          301.206817626953
+        ],
+        "rotation": 0.015948748216033,
+        "velocity": [
+          -0.269235908985138,
+          -4.96210622787476
+        ]
+      },
+      "final_body_3": {
+        "position": [
+          843.750793457031,
+          340.997161865234
+        ],
+        "rotation": -1.5709912776947,
+        "velocity": [
+          0.113853849470615,
+          0.6059809923172
+        ]
+      },
+      "final_line": {
+        "angular_residual": 0.03125,
+        "brake_work": 0.0,
+        "breaks": 0,
+        "force": [
+          0.0,
+          0.0
+        ],
+        "length": 7.63018646240206,
+        "load": 0.0,
+        "power": -1088.16149902344,
+        "raw_load": 538.081891059926,
+        "reason": "",
+        "source_fitting": "bow",
+        "source_point": [
+          842.754821777344,
+          301.569580078125
+        ],
+        "source_torque": 6298.57861328125,
+        "state": "released",
+        "target_instance": 3,
+        "target_part": 0,
+        "target_point": [
+          846.976806640625,
+          315.094421386719
+        ],
+        "target_torque": 0.0,
+        "winch_work": 13163.7445220389
+      },
+      "lifted": [
+        420.133056640625,
+        308.433776855469
+      ],
+      "native_ticks": 2715,
+      "peak_load": 595.047364645344,
+      "physical_ticks": 2716,
+      "submerged": [
+        420.007293701172,
+        389.993377685547
+      ],
+      "winch_work": 13163.7445220389
+    },
+    "passed": true,
+    "platform": "Linux",
+    "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+    "suite": "pixelboats_maritime_equipment"
+  }
+]

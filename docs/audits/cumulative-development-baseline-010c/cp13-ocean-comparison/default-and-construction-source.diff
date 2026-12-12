@@ -1,0 +1,1104 @@
+diff --git a/godot/native_extension/cyber_prepared_liquid_world.hpp b/godot/native_extension/cyber_prepared_liquid_world.hpp
+index abecfd0bc..45118e7b4 100644
+--- a/godot/native_extension/cyber_prepared_liquid_world.hpp
++++ b/godot/native_extension/cyber_prepared_liquid_world.hpp
+@@ -3,7 +3,9 @@
+ #include "cyber_prepared_level_payload.hpp"
+ 
+ #include <string_view>
++#include <chrono>
+ #include <cmath>
++#include "workbench_extent.hpp"
+ #include "workbench_retained_setup.hpp"
+ #include "cybersand/default_demo_recipe.hpp"
+ 
+@@ -11,6 +13,48 @@
+ // pointer crosses the Godot boundary; only a token and copied value receipts do.
+ namespace godot {
+ namespace prepared_liquid_detail {
++// Diagnostic-only lap clock; written to a Dictionary on every exit path.
++// Laps are sequential and disjoint: each phase runs from the end of the
++// previous lap's bookkeeping to this lap's first clock read, so Dictionary
++// writes are never charged to a phase. That bookkeeping is measured and
++// reported as instrumentation_overhead_duration_nsec. total_duration_usec runs
++// from `started` (after constructor bookkeeping) to the destructor's first
++// clock read, so it includes lap/put bookkeeping but not the constructor's or
++// the destructor's final writes. Values written with
++// put() describe nested sub-phases or counts and are named so.
++struct PhaseClock {
++    using Clock = std::chrono::steady_clock;
++    Dictionary& out;
++    Clock::time_point started, last;
++    Clock::duration overhead{};
++    explicit PhaseClock(Dictionary& target, bool report_sha256 = true) : out(target) {
++        const auto entered = Clock::now();
++        out.clear();
++        if (report_sha256) out["sha256_x86_extensions_flag"] = cybersand::Sha256::hardware_accelerated() ? 1 : 0;
++        started = last = Clock::now();
++        overhead += last - entered;
++    }
++    void lap(const char* name) {
++        const auto now = Clock::now();
++        out[name] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(now - last).count());
++        last = Clock::now();
++        overhead += last - now;
++    }
++    void put(const char* name, std::int64_t value) {
++        const auto before = Clock::now();
++        out[name] = value;
++        const auto after = Clock::now();
++        overhead += after - before;
++        last += after - before; // keep put() bookkeeping out of the running phase
++    }
++    ~PhaseClock() {
++        const auto ended = Clock::now();
++        out["instrumentation_overhead_duration_nsec"] = static_cast<std::int64_t>(
++            std::chrono::duration_cast<std::chrono::nanoseconds>(overhead).count());
++        out["total_duration_usec"] = static_cast<std::int64_t>(
++            std::chrono::duration_cast<std::chrono::microseconds>(ended - started).count());
++    }
++};
+ inline Dictionary encoding(const cybersand::receipt::ReceiptEncoding& value, const char* kind) {
+     Dictionary out;
+     PackedByteArray bytes;
+@@ -100,10 +144,18 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+     // the new request refuses. There is exactly one construction candidate.
+     adapter->pending_liquid_world_.reset();
+     adapter->liquid_construction_attempt_.clear();
++    prepared_liquid_detail::PhaseClock clock(last_liquid_preparation_timing_);
+     try {
+-        const auto retained_before = adapter->liquid_policy_session_generation_ != 0
+-            ? std::make_unique<cybersand::receipt::NativeFacts>(cybersand::receipt::capture_native_facts(
+-                *adapter->world_, adapter->applied_liquid_setup_)) : nullptr;
++        // The retained World is only read until commit, so its facts are
++        // identical at every refusal point. Capture them only when a refusal
++        // receipt needs them (one whole-World pass saved per accepted
++        // preparation), but keep the capture's admission preconditions here.
++        if (adapter->liquid_policy_session_generation_ != 0) {
++            cybersand::setup::validate_setup_descriptor(adapter->applied_liquid_setup_);
++            if (adapter->world_->tick_index() != adapter->world_->completed_tick_index())
++                throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
++        }
++        clock.lap("retained_preconditions_duration_usec");
+         const auto request = std::span<const std::int32_t>(liquid_policy.ptr(),
+             static_cast<std::size_t>(liquid_policy.size()));
+         const auto record_refusal = [&](const cybersand::ConstructionRefusal& refusal) {
+@@ -112,6 +164,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+             // Initial legacy Worlds have no committed construction generation.
+             // Never fabricate a native attempt receipt for that state.
+             if (adapter->liquid_policy_session_generation_ != 0) {
++                const auto retained_before = std::make_unique<cybersand::receipt::NativeFacts>(
++                    cybersand::receipt::capture_native_facts(*adapter->world_, adapter->applied_liquid_setup_));
+                 const auto after = std::make_unique<cybersand::receipt::NativeFacts>(
+                     cybersand::receipt::capture_native_facts(*adapter->world_, adapter->applied_liquid_setup_));
+                 const auto attempt = cybersand::receipt::build_construction_attempt_receipt(*retained_before, *after,
+@@ -138,8 +192,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+             if (response != "RFT" && response != "LA" && response != "LA-SELECTIVE" && response != "LA-EVENT-OFF")
+                 throw std::invalid_argument("Unknown workbench response");
+             extent = options["workbench_extent"];
+-            if (!cybersand::workbench_canvas::valid(extent.x,extent.y,256))
+-                throw std::invalid_argument("Workbench extent must be a multiple of 64 in 256..8192, at most 8388608 cells");
++            if (!cybersand::workbench::valid_extent(extent.x, extent.y))
++                throw std::invalid_argument("Workbench extent must use 256..8192 sides in multiples of 64 and at most 8388608 cells");
+         } else if (options.has("workbench_extent") || options.has("workbench_sample") || options.has("workbench_retain_cells") ||
+                    options.has("workbench_convert_liquid_inventory")) {
+             throw std::invalid_argument("Incomplete workbench configuration");
+@@ -149,6 +203,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+             throw std::invalid_argument("Workbench inventory conversion intent must be boolean");
+         const bool convert = options.get("workbench_convert_liquid_inventory",false);
+         const bool retain = options.get("workbench_retain_cells",false);
++        if (retain && adapter->shard_retains_inventory())
++            throw std::invalid_argument("Retaining live cells requires all physical material inventory to be settled into the same World first");
+         // Main-thread telemetry can lag an ingress step. Check actual native
+         // reservoir ownership at this serialized construction boundary.
+         if (retain && adapter->workbench_) {
+@@ -352,6 +408,50 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+             !pressure_owner_changes)
+             throw std::invalid_argument("Retained gas capacity change requires a fresh World");
+         config->pressure_gas_compartment_capacity = static_cast<std::uint16_t>(gas_capacity);
++        // PF renaissance G2: experimental approximate gas cadence (1 = exact).
++        if (options.has("pressure_gas_cadence") && options["pressure_gas_cadence"].get_type() != Variant::INT)
++            throw std::invalid_argument("Pressure gas cadence must be a signed integer");
++        const auto gas_cadence = static_cast<std::int64_t>(options.get("pressure_gas_cadence", std::int64_t{1}));
++        if (gas_cadence < 1 || gas_cadence > 16)
++            throw std::invalid_argument("Pressure gas cadence outside 1..16");
++        config->pressure_gas_cadence = static_cast<std::uint8_t>(gas_cadence);
++        for (const char* key : {"pressure_gas_atmosphere_recheck", "pressure_gas_atmosphere_cells"})
++            if (options.has(key) && options[key].get_type() != Variant::INT)
++                throw std::invalid_argument(std::string(key) + " must be a signed integer");
++        const auto recheck = static_cast<std::int64_t>(options.get("pressure_gas_atmosphere_recheck", std::int64_t{0}));
++        if (recheck < 0 || recheck > 64) throw std::invalid_argument("Pressure gas atmosphere recheck outside 0..64");
++        config->pressure_gas_atmosphere_recheck = static_cast<std::uint8_t>(recheck);
++        const auto atmosphere = static_cast<std::int64_t>(options.get("pressure_gas_atmosphere_cells",
++            static_cast<std::int64_t>(cybersand::PressureFlowParameters::kCompartmentVolumeLimit)));
++        if (atmosphere < 256 || atmosphere > cybersand::PressureFlowParameters::kCompartmentVolumeLimit)
++            throw std::invalid_argument("Pressure gas atmosphere threshold outside 256..16384");
++        config->pressure_gas_atmosphere_cells = static_cast<std::uint32_t>(atmosphere);
++        // PF renaissance B2: experimental bulk transport on PressureFlow heads.
++        if (options.has("pressure_bulk_transport") && options["pressure_bulk_transport"].get_type() != Variant::BOOL)
++            throw std::invalid_argument("pressure_bulk_transport must be boolean");
++        // 010C: the historical marine spelling aliases the cumulative B2
++        // construction setting. Never silently let two UI fields choose
++        // different actual native laws, or overwrite the retained PF options.
++        if (options.has("workbench_pressure_bulk") &&
++            (!workbench || options["workbench_pressure_bulk"].get_type() != Variant::BOOL))
++            throw std::invalid_argument("workbench_pressure_bulk requires Workbench and a boolean value");
++        if (options.has("pressure_bulk_transport") && options.has("workbench_pressure_bulk") &&
++            static_cast<bool>(options["pressure_bulk_transport"]) != static_cast<bool>(options["workbench_pressure_bulk"]))
++            throw std::invalid_argument("Conflicting cumulative and marine pressure bulk settings");
++        const bool pressure_bulk = options.get("pressure_bulk_transport",
++            options.get("workbench_pressure_bulk", false));
++        if (options.has("workbench_pressure_bulk") && pressure_bulk && !destination_pressure)
++            throw std::invalid_argument("Pressure bulk transport requires PressureFlow Water");
++        config->pressure_bulk_transport = destination_pressure && pressure_bulk;
++        if (options.has("pressure_bulk_ballistic_pour") && options["pressure_bulk_ballistic_pour"].get_type() != Variant::INT)
++            throw std::invalid_argument("pressure_bulk_ballistic_pour must be an integer");
++        const auto pour = static_cast<std::int64_t>(options.get("pressure_bulk_ballistic_pour", 0));
++        if (pour < 0 || pour > 32) throw std::invalid_argument("pressure_bulk_ballistic_pour outside 0..32");
++        config->pressure_bulk_ballistic_pour = config->pressure_bulk_transport ? static_cast<std::uint8_t>(pour) : 0U;
++        if (options.has("pressure_bulk_inertia") && options["pressure_bulk_inertia"].get_type() != Variant::BOOL)
++            throw std::invalid_argument("pressure_bulk_inertia must be boolean");
++        config->pressure_bulk_inertia = config->pressure_bulk_transport &&
++            static_cast<bool>(options.get("pressure_bulk_inertia", false));
+         config->workbench_parallel_pressure_heads = workbench;
+         if (options.has("workbench_pressure_large_repair") &&
+             (!workbench || options["workbench_pressure_large_repair"].get_type() != Variant::BOOL))
+@@ -426,7 +526,6 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+         config->ballistic_water = {};
+         config->inertial_signed_vertical = false;
+         config->wave_flow = {};
+-        config->pressure_bulk_transport = false;
+         for (const char* key : {"workbench_ballistic", "workbench_inertial_signed", "workbench_face_release",
+                                 "workbench_wave_flow", "workbench_pressure_bulk"}) {
+             if (!options.has(key)) continue;
+@@ -437,8 +536,13 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+         config->inertial_signed_vertical = options.get("workbench_inertial_signed", false);
+         config->ballistic_water.face_release = config->ballistic_water.enabled &&
+             static_cast<bool>(options.get("workbench_face_release", false));
++        // Opt-in PF bulk inertia: a torrent off an open face needs room for
++        // its Ballistic Water. At the default 4096 the pool saturates and the
++        // refused launches fall as grid strands that stack into spikes where
++        // the torrent lands.
++        if (config->pressure_bulk_inertia && config->ballistic_water.enabled)
++            config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);
+         config->wave_flow.enabled = options.get("workbench_wave_flow", false);
+-        config->pressure_bulk_transport = options.get("workbench_pressure_bulk", false);
+         if (pressure_voyages && (config->wave_flow.enabled || !config->ballistic_water.enabled))
+             throw std::invalid_argument("Pressure voyages require their own PF law and ballistic custody format");
+         if (config->wave_flow.enabled && config->transport_policy.configured) {
+@@ -542,6 +646,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+             config->wave_flow.spill.*(knob.member) = static_cast<std::int32_t>(value);
+         }
+         if (config->wave_flow.spill.enabled && !spill_parcels) config->wave_flow.spill.launch_budget = 0;
++        // Explicit high-rate spill only: independently reproduce the #922 bounded pool rule.
++        if (config->wave_flow.spill.enabled && spill_parcels && config->wave_flow.spill.launch_budget > 256)
++            config->ballistic_water.capacity = std::max<std::uint32_t>(config->ballistic_water.capacity, 32'768U);
+         // WCX-FR workbench tuning: explicit integers inside the native admission
+         // bounds; absent keys keep the ballistic_water_v1 defaults.
+         struct FaceKnob { const char* key; std::int64_t low, high; };
+@@ -574,6 +681,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+              static_cast<bool>(options.get("liquid_surface_adhesion_enabled", true)) != adapter->liquid_surface_adhesion_enabled_))
+             throw std::invalid_argument("Authoring patch may not change the retained physical configuration");
+ 
++        clock.lap("validation_duration_usec");
+         cybersand::normalization::FinalSetupInput input;
+         if (checkpoint) {
+             // A bounded empty bootstrap supplies the established setup/receipt
+@@ -790,6 +898,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+                     input.cells.push_back({x, y, cell.material, cell.a, cell.b, config->ambient_temperature});
+             }
+         }
++        clock.lap("input_duration_usec");
+         cybersand::normalization::PreparationLimits limits;
+         if (workbench) {
+             limits.maximum_side = static_cast<std::uint32_t>(std::max(extent.x,extent.y));
+@@ -811,9 +920,16 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+                     throw std::invalid_argument(
+                         "Retained Wave Water overfill exceeds the target law's cell capacity; load a comparison scene with the requested solver");
+         }
++        cybersand::PreparationTiming builder_timing;
+         auto result = std::make_unique<cybersand::PreparedWorldBuilder::Result>(cybersand::PreparedWorldBuilder::prepare(
+-            *config, std::move(input), normalize_water ? cybersand::normalization::NormalizationOptIn::WaterNormalizeV1 :
+-                cybersand::normalization::NormalizationOptIn::None, limits));
++            *config, input, normalize_water ? cybersand::normalization::NormalizationOptIn::WaterNormalizeV1 :
++                cybersand::normalization::NormalizationOptIn::None, limits, &builder_timing));
++        clock.lap("builder_duration_usec");
++        clock.put("builder_setup_duration_usec", builder_timing.setup_us);
++        clock.put("builder_install_duration_usec", builder_timing.install_us);
++        clock.put("builder_capture_duration_usec", builder_timing.capture_us);
++        clock.put("builder_ledger_duration_usec", builder_timing.ledger_us);
++        clock.put("input_cell_count", static_cast<std::int64_t>(input.cells.size()));
+         if (const auto* refused = std::get_if<cybersand::ConstructionRefusal>(result.get())) {
+             record_refusal(*refused);
+             return 0;
+@@ -822,6 +938,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+         if (adapter->liquid_policy_session_generation_ == static_cast<std::uint64_t>(INT64_MAX))
+             throw std::length_error("Construction generation space exhausted");
+         auto pending = std::make_unique<CyberNativeCellWorld::PendingLiquidWorld>();
++        pending->retains_cells = retain;
+         pending->world = prepared.take_world();
+         pending->reset_demo_coupling = default_demo;
+         pending->extent = extent;
+@@ -870,7 +987,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+             // Bind the actual tick-zero geometry, per-body context and routing,
+             // independently of the legacy 11-field physical pose receipt.
+             cybersand::setup::encoding::Writer identity;
+-            identity.text("cybersand-workbench-physical-input-v1");
++            identity.text("cybersand-workbench-physical-input-v2");
+             identity.integer(initial.session); identity.integer(initial.epoch);
+             const PackedFloat64Array wire = packet["states"], geometry = packet["geometry"];
+             for (const auto& array : {wire,geometry}) {
+@@ -887,6 +1004,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+                 identity.integer(std::bit_cast<std::uint64_t>(owner.budget));
+                 identity.integer(std::bit_cast<std::uint64_t>(owner.gravity));
+                 identity.integer(static_cast<std::uint8_t>(owner.external_drive));
++                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.x)));
++                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.y)));
+             }
+             pending->workbench_initial_digest=prepared_liquid_detail::digest(cybersand::Sha256::of(identity.bytes));
+             pending->workbench->sample = initial;
+@@ -913,18 +1032,25 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+                 if (physical.valid!=present)
+                     throw std::invalid_argument("Workbench physical input and hull roster differ");
+                 if (!present) continue;
+-                const auto& b=sample.proxies[sample.owners[slot].first];
+-                // The legacy physical bridge samples float32. Its centre is the
+-                // actual rigid origin. Pixelboats can carry an authored local COM offset.
+-                const auto& offset=sample.owners[slot].hydro_com_offset;
+-                const double cosine=std::cos(b.rotation),sine=std::sin(b.rotation);
+-                const double physical_com_x=physical.center.x+cosine*offset.x-sine*offset.y;
+-                const double physical_com_y=physical.center.y+sine*offset.x+cosine*offset.y;
++                const auto& owner=sample.owners[slot];
++                const auto& b=sample.proxies[owner.first];
++                // The legacy physical bridge samples the actual rigid origin,
++                // which differs from a custom COM. Keep the origin agreement
++                // check, using the explicitly admitted body-local COM offset.
++                const auto origin=b.com-owner.local_com.rotated(static_cast<real_t>(b.rotation));
+                 const auto near=[](double left,double right) {
+                     const auto scale=std::max({1.,std::abs(left),std::abs(right)});
+                     return std::abs(left-right)<=4.*std::numeric_limits<float>::epsilon()*scale;
+                 };
+-                if (!near(physical_com_x,b.com.x) || !near(physical_com_y,b.com.y) ||
++                // A large authored offset can cancel back to a small origin.
++                // Bound the float32 representation error by the sampled
++                // operands, not just the small result of that subtraction.
++                const double origin_scale=std::max({1.,std::abs(static_cast<double>(physical.center.x)),
++                    std::abs(static_cast<double>(physical.center.y)),std::abs(static_cast<double>(b.com.x)),
++                    std::abs(static_cast<double>(b.com.y)),std::abs(static_cast<double>(owner.local_com.x)),
++                    std::abs(static_cast<double>(owner.local_com.y))});
++                const double origin_tolerance=4.*std::numeric_limits<float>::epsilon()*origin_scale;
++                if (std::abs(physical.center.x-origin.x)>origin_tolerance || std::abs(physical.center.y-origin.y)>origin_tolerance ||
+                     !near(physical.rotation,b.rotation) || !near(physical.mass,b.mass) ||
+                     !near(physical.angular_velocity,b.angular_velocity) ||
+                     !near(physical.velocity.x,b.velocity.x) || !near(physical.velocity.y,b.velocity.y))
+@@ -1014,6 +1140,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+             conversion_receipt["normalization_produced"] = produced;
+             conversion_receipt["normalization_consumed"] = consumed;
+         }
++        clock.lap("candidate_owner_duration_usec");
+         // Census a fresh authored topology before replacement. A versioned
+         // checkpoint instead restores its bounded, validated gas table and
+         // exact masks; running the tick-zero census would reject any evolved
+@@ -1049,8 +1176,10 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+         pending->exchange = std::make_unique<cybersand::RenderSnapshotExchange>(3, patch_capacity,
+             static_cast<std::size_t>(extent.x) * extent.y * 2);
+         pending->setup = prepared.setup().setup_descriptor();
++        clock.lap("pressure_capacity_and_exchange_duration_usec");
+         const auto facts = std::make_unique<cybersand::receipt::NativeFacts>(
+             cybersand::receipt::capture_native_facts(*pending->world, pending->setup));
++        clock.lap("candidate_capture_duration_usec");
+         cybersand::receipt::HostExecution execution;
+         execution.simulation_window_enabled = pending->window; execution.cadence_lod_enabled = pending->cadence;
+         execution.pacing = pacing == "host_paced" ? cybersand::receipt::Pacing::HostPaced : cybersand::receipt::Pacing::FixedSteps;
+@@ -1108,6 +1237,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+         }
+         pending->receipt["policy_hash"] = String(pending->world->liquid_solver_policy().policy_hash_hex().c_str());
+         pending->receipt["physical_state_hash"] = String::num_uint64(facts->values().physical_hash, 16).lpad(16,"0");
++        pending->candidate_physical_hash = facts->values().physical_hash;
+         pending->receipt["physical_state_hash_version"] = static_cast<std::int64_t>(facts->values().physical_hash_version);
+         Array extensions;
+         for (const auto& extension : facts->values().solver_state_extensions) {
+@@ -1178,7 +1308,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+         pending->token = ++adapter->next_liquid_preparation_token_;
+         pending->retained_generation = adapter->liquid_policy_session_generation_;
+         pending->retained_revision = adapter->revision_;
++        clock.lap("receipt_duration_usec");
+         pending->retained_hash = adapter->world_->physical_state_hash();
++        clock.lap("retained_hash_duration_usec");
+         pending->retained_cadence = adapter->cadence_lod_enabled_;
+         pending->retained_window = adapter->simulation_window_enabled_;
+         const auto token = pending->token;
+@@ -1206,11 +1338,31 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
+ 
+ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>& adapter, std::int64_t token) {
+     error_ = String();
++    // Diagnostic-only: times the unchanged commit guards, staging and swap.
++    prepared_liquid_detail::PhaseClock clock(last_liquid_commit_timing_, false);
+     if (adapter.is_null() || !adapter->pending_liquid_world_ || token <= 0 ||
+         adapter->pending_liquid_world_->token != static_cast<std::uint64_t>(token)) {
+         error_ = "Preparation token is absent or retired";
+         return false;
+     }
++    // Refuse before consuming the prepared token or retiring the current
++    // Registry. Non-retaining candidates must also preserve completed compact
++    // resources and ordinary coherent bodies until their owner acknowledges
++    // retirement. A later explicit retry may consume this same private token.
++    if (const auto* refusal = adapter->mechanical_world_replacement_refusal()) {
++        error_ = refusal;
++        return false;
++    }
++    // Native reservoir adjuncts are not part of the World physical hash.
++    // Recheck them at commit: a direct caller may restore compartments after
++    // preparing a retained-cell candidate. Preserve both ownership and token.
++    if (adapter->pending_liquid_world_->retains_cells && adapter->workbench_) {
++        for (const auto& flood : adapter->workbench_->floods) {
++            if (flood.water.quantity() == 0) continue;
++            error_ = "Bilge all vessel compartments before preserving World through a configuration replacement";
++            return false;
++        }
++    }
+     if (adapter->pending_liquid_world_->continuation) {
+         // Body masks are intentionally absent from physical_state_hash(). A
+         // new host dependency can therefore appear without a physical-hash
+@@ -1231,6 +1383,11 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
+         }
+     }
+     auto pending = std::move(adapter->pending_liquid_world_); // One use, also on refusal.
++    if (pending->retains_cells && adapter->shard_retains_inventory()) {
++        error_ = "Physical material inventory changed after retained-cell preparation";
++        return false;
++    }
++    clock.lap("preconditions_duration_usec");
+     if (pending->receipt.has("workbench_authoring_patch")) {
+         // The physical hash binds scheduling-core coverage, which can remain
+         // unchanged when the exact simulation rectangle moves within a core.
+@@ -1248,6 +1405,8 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
+         error_ = "Retained World changed after preparation";
+         return false;
+     }
++    // Dominated by the retained-World physical_state_hash() comparison above.
++    clock.lap("retained_guard_duration_usec");
+     std::unique_ptr<CyberNativeCellWorld::PendingLiquidWorld> resident_departure;
+     try {
+         if (adapter->active_resident_handle_!=0) {
+@@ -1260,9 +1419,14 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
+         resident_departure=resident_stage_departure(*adapter.ptr());
+     }
+     catch (const std::exception& error) { error_=String(error.what()); return false; }
++    clock.lap("resident_staging_duration_usec");
+     // No allocations, capture, configuration changes or host callbacks after
+     // this fence. All final native facts and copied receipts were prepared.
++    // Retire the exclusive attached material owner while its source World is
++    // still alive. Refused preparation/commit above leaves it untouched.
++    adapter->retire_shard_for_world_replacement();
+     resident_take_active(*adapter.ptr(),std::move(resident_departure));
++    adapter->terramechanics_.reset(); // Retire the borrowed terrain World before replacement.
+     adapter->world_.swap(pending->world);
+     adapter->worker_threads_ = adapter->world_->config().worker_threads;
+     adapter->workbench_.swap(pending->workbench);
+@@ -1289,13 +1453,44 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
+     adapter->last_horizontal_buffer_ = adapter->last_vertical_buffer_ = 0;
+     adapter->cadence_lod_enabled_ = pending->cadence;
+     adapter->liquid_surface_adhesion_enabled_ = pending->adhesion;
+-    adapter->current_bodies_ = adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies;
+-    adapter->previous_bodies_ = adapter->current_bodies_; adapter->clear_observations();
++    adapter->replace_body_states(adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies);
++    adapter->retain_previous_body_states(); adapter->clear_observations();
+     adapter->raster_indices_.clear(); adapter->last_stats_ = {};
+     adapter->simulation_time_ms_ = 0; adapter->tick_failure_count_ = 0; adapter->last_tick_error_ = String();
+     adapter->render_cells_revision_ = adapter->hard_surface_rectangles_revision_ = adapter->hard_surface_chunk_rectangles_revision_ = UINT64_MAX;
+     adapter->render_snapshot_full_refresh_required_ = true;
+     ++adapter->revision_; ++adapter->hard_surface_revision_;
++    clock.lap("swap_duration_usec");
++    // The retired World is released here, exactly where scope exit released it,
++    // synchronously on this thread and in the member order the implicit
++    // destructor used (reverse declaration): candidate storage (receipt,
++    // setup, continuation values, bodies), then render exchange, World (with
++    // its worker pool), Workbench sample. The three owners are moved to locals
++    // only so each release can be timed; diagnostic sub-laps are nested inside
++    // retired_release_duration_usec.
++    {
++        using ReleaseClock = std::chrono::steady_clock;
++        const auto micros = [](ReleaseClock::time_point a, ReleaseClock::time_point b) {
++            return static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(b - a).count());
++        };
++        auto retired_exchange = std::move(pending->exchange);
++        auto retired_world = std::move(pending->world);
++        auto retired_workbench = std::move(pending->workbench);
++        const auto t0 = ReleaseClock::now();
++        pending.reset();
++        const auto t1 = ReleaseClock::now();
++        retired_exchange.reset();
++        const auto t2 = ReleaseClock::now();
++        retired_world.reset();
++        const auto t3 = ReleaseClock::now();
++        retired_workbench.reset();
++        const auto t4 = ReleaseClock::now();
++        clock.put("retired_release_candidate_storage_duration_usec", micros(t0, t1));
++        clock.put("retired_release_render_exchange_duration_usec", micros(t1, t2));
++        clock.put("retired_release_world_duration_usec", micros(t2, t3));
++        clock.put("retired_release_workbench_duration_usec", micros(t3, t4));
++    }
++    clock.lap("retired_release_duration_usec");
+     return true;
+ }
+ } // namespace godot
+diff --git a/godot/scripts/microscenario_contract.gd b/godot/scripts/microscenario_contract.gd
+index e74e1a116..d00559cd6 100644
+--- a/godot/scripts/microscenario_contract.gd
++++ b/godot/scripts/microscenario_contract.gd
+@@ -7,8 +7,9 @@ const VERSION: int = 2
+ const SIDE: int = 1024
+ const WORKBENCH_ID := "workbench/blank"
+ const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+-const WORKBENCH_MAX_SIDE := CanvasLimits.MAX_SIDE
+-const MATERIAL_COUNT: int = 132
++const WORKBENCH_MAX_SIDE := 8192
++const WORKBENCH_MAX_CELLS := 8192 * 1024
++const MATERIAL_COUNT: int = 198
+ const MAX_RECORDS: int = 4096
+ # Bound for the interactive Workbench only, never controlled scenarios.
+ const WORKBENCH_MAX_RECORDS: int = 32768
+@@ -60,8 +61,8 @@ static func validate(value: Variant) -> Dictionary:
+ 		extent = Vector2i(int(value.extent[0]),int(value.extent[1]))
+ 		if extent.x % CanvasLimits.ALIGNMENT or extent.y % CanvasLimits.ALIGNMENT:
+ 			return _error("Workbench extent must be aligned to 64 cells")
+-		if extent.x * extent.y > CanvasLimits.MAX_CELLS:
+-			return _error("Workbench extent exceeds 8,388,608 cells")
++		if extent.x * extent.y > WORKBENCH_MAX_CELLS:
++			return _error("Workbench extent exceeds the 8,388,608-cell construction budget")
+ 	if not _keys(value, keys):
+ 		return _error("Missing or unknown scenario field")
+ 	var presentation: Variant = _presentation(value.presentation,extent) if version == 2 else {}
+@@ -309,4 +310,3 @@ static func _normalize_numbers(value: Variant) -> Variant:
+ 		for entry: Variant in value: result.append(_normalize_numbers(entry))
+ 		return result
+ 	return value
+-
+diff --git a/godot/scripts/workbench_setup.gd b/godot/scripts/workbench_setup.gd
+index 0a79a8782..c87c042a6 100644
+--- a/godot/scripts/workbench_setup.gd
++++ b/godot/scripts/workbench_setup.gd
+@@ -4,6 +4,7 @@ const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+ 
+ # A starting construction recipe. Native runtime state and command leases are never serialized.
+ const Fleet = preload("res://scripts/gcr_review_fleet.gd")
++const FileTransaction = preload("res://scripts/workbench_file_transaction.gd")
+ const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
+ const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+ const AmbientAuthoring = preload("res://scripts/ambient/ambient_authoring.gd")
+@@ -21,6 +22,8 @@ const MATERIAL_NAMES := ["Sand","Dust","Rust","Stone","Seed","Salt","Sodium","Gu
+ # GEN-008 standalone baselines use a separately bounded raw material payload.
+ const MAX_RUNS := 32768
+ const MAX_STAMPS := 32768
++const MAX_CANVAS_SIDE := 8192
++const MAX_CANVAS_CELLS := 8192 * 1024
+ const DIRECTORY := "user://workbench"
+ const BYTE_LIMIT := 1024 * 1024
+ const DEFAULT_OPTIONS := {"budget":20.0,"mass_multiplier":1.0,"inertia_multiplier":1.0,
+@@ -590,8 +593,10 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
+ 	if not value.extent is Array or value.extent.size() != 2:
+ 		return "Invalid canvas extent."
+ 	for side: Variant in value.extent:
+-		if not _integer(side,CanvasLimits.MIN_SIDE,CanvasLimits.MAX_SIDE):
+-			return "Each canvas side must be 512–8192 cells."
++		if not _integer(side,512,MAX_CANVAS_SIDE) or int(side) % 64 != 0:
++			return "Each canvas side must be 512–8192 cells in multiples of 64."
++	if int(value.extent[0]) * int(value.extent[1]) > MAX_CANVAS_CELLS:
++		return "The authored canvas exceeds the 8,388,608-cell construction budget."
+ 	var size := extent_of(value)
+ 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+ 	if value.response not in RESPONSES or not value.normalize is bool or not value.fire is bool:
+@@ -650,6 +655,32 @@ static func physical_definitions(setup: Dictionary) -> Array:
+ 			"workbench_control":control,"usable_index":int(control.usable_index)})
+ 	return result
+ 
++# One-entry memo of the last successful compilation. Restore re-submits the
++# installed start unchanged; recompiling a 2048-row start costs a ~215 ms
++# Main-thread frame on the physical owner machine. The key is the exact extent
++# and a private deep copy of the stamps compared with strict Array equality, so
++# any in-place edit or changed value recompiles. Callers receive a fresh copy.
++# Only the Main thread reads or replaces the memo; the paint planner Thread and
++# any other caller compile directly, so the static slot is never shared.
++static var _rectangles_memo: Dictionary = {}
++# Diagnostic only: whether the latest Main-thread compilation was served by the
++# memo (1), compiled (0) or not attempted on Main (-1). Never a decision input.
++static var last_rectangles_memo_hit: int = -1
++
++static func rectangles(setup: Dictionary) -> Dictionary:
++	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return compile_rectangles(setup)
++	var size := extent_of(setup)
++	if not _rectangles_memo.is_empty() and _rectangles_memo.extent == size \
++			and setup.edits is Array and _rectangles_memo.edits == setup.edits:
++		last_rectangles_memo_hit = 1
++		return {"runs":(_rectangles_memo.runs as Array).duplicate()}
++	last_rectangles_memo_hit = 0
++	var result := compile_rectangles(setup)
++	if result.has("runs") and setup.edits is Array:
++		_rectangles_memo = {"extent":size,"edits":(setup.edits as Array).duplicate(true),
++			"runs":(result.runs as Array).duplicate()}
++	return result
++
+ # Discs use the same integer circle and clipped extent as native paint_disc.
+ # Coalesce each affected row; repeated edits over the same area do not consume
+ # a rectangle for every historical stamp. Empty spans vanish from a blank recipe.
+@@ -729,7 +760,8 @@ static func _rectangles_boxes(setup: Dictionary) -> Dictionary:
+ 	return {"runs":runs}
+ 
+ 
+-static func rectangles(setup: Dictionary) -> Dictionary:
++# Uncached compiler; also the regression oracle for the memo above.
++static func compile_rectangles(setup: Dictionary) -> Dictionary:
+ 	var boxes := _rectangles_boxes(setup)
+ 	if not boxes.is_empty(): return boxes
+ 	var size := extent_of(setup)
+@@ -815,20 +847,7 @@ static func write_named(label: String, setup: Dictionary) -> String:
+ 		return "Setup exceeds the file budget."
+ 	if DirAccess.make_dir_recursive_absolute(DIRECTORY) != OK:
+ 		return "Cannot create the setup directory."
+-	var temp := path + "." + Crypto.new().generate_random_bytes(8).hex_encode() + ".tmp"
+-	var file := FileAccess.open(temp, FileAccess.WRITE)
+-	if file == null:
+-		return "Cannot create temporary setup file."
+-	file.store_string(content)
+-	file.flush()
+-	var result := file.get_error()
+-	file.close()
+-	if result == OK:
+-		result = DirAccess.rename_absolute(temp,path)
+-	if result != OK:
+-		DirAccess.remove_absolute(temp)
+-		return "Could not replace the named setup (%s)." % error_string(result)
+-	return ""
++	return str(FileTransaction.write_text(path, content, BYTE_LIMIT).error)
+ 
+ 
+ # All three authored formats use this after strict Setup.validate, so an
+@@ -874,4 +893,3 @@ static func read_named(label: String) -> Dictionary:
+ 		setup_data["ambient_authoring"] = AmbientAuthoring.canonicalize(setup_data.ambient_authoring)
+ 	if setup_data.has(Pixelboats.KEY): setup_data[Pixelboats.KEY] = Pixelboats.canonicalize(setup_data[Pixelboats.KEY])
+ 	return {"setup":setup_data}
+-
+diff --git a/native/include/cybersand/pressure_optimization.hpp b/native/include/cybersand/pressure_optimization.hpp
+index 1a7dfbd6d..8d6976f1e 100644
+--- a/native/include/cybersand/pressure_optimization.hpp
++++ b/native/include/cybersand/pressure_optimization.hpp
+@@ -9,11 +9,13 @@ namespace cybersand {
+ // break-even model. Fixed weights and windows are bound by execution identity.
+ // Execution v4 (#201 P1) adds derived sleeping-segment wake summaries; physical
+ // results are unchanged, derived work differs, so the identity changes.
+-// Execution v5 (PF renaissance O1b): large sparse repairs stay cached, while
+-// dense repairs use the reference operator with bounded warm-up backoff.
+-// The global 4 Mi budget remains unchanged; maritime large-world admission is
+-// explicit. Execution identities change, authoritative physical hashes do not.
++// Execution v5 (PF renaissance O1b): above kDenseRepairFloorCells a sparse
++// repair stays cached and a dense one uses the reference operator; physical
++// results are unchanged, derived work differs.
+ inline constexpr std::uint64_t kPressureOptimizationExecutionVersion = 5;
++// Estimates at or below this keep the execution-v4 choice exactly (the former
++// 4 Mi default head_repair_cell_budget). Larger repairs whose dirty columns
++// cover at least 3/4 of the indexed cells are dense: reference is cheaper.
+ inline constexpr std::uint64_t kDenseRepairFloorCells = 4U << 20U;
+ inline constexpr std::uint32_t kWarmupBackoffMinimumTicks = 8;
+ inline constexpr std::uint32_t kWarmupBackoffMaximumTicks = 256;
+@@ -30,7 +32,12 @@ inline constexpr std::uint64_t kPressureCertificateSavedCallCredit = 8;
+ // selects the complete admitted reference operator, charged in the counters.
+ struct PressureOptimizationConfig {
+     std::size_t index_chunk_capacity = 4096;
+-    std::uint64_t head_repair_cell_budget = 4U << 20U;
++    // PF renaissance O1: 2^28 exceeds twice the cells of any default 4096-chunk
++    // (C128) index. The previous 4 Mi default left every World above
++    // 2048x1024 cells in permanent cold reference fallback (index rebuild +
++    // full heads each tick, even when settled). Density now selects the
++    // operator above kDenseRepairFloorCells; 0 still forces reference.
++    std::uint64_t head_repair_cell_budget = std::uint64_t{1} << 28U;
+     std::size_t gas_member_capacity = 1U << 20U;
+     std::uint64_t gas_invalidation_pair_budget = 4U << 20U;
+ };
+diff --git a/native/include/cybersand/world.hpp b/native/include/cybersand/world.hpp
+index 19649294c..ade0cc46b 100644
+--- a/native/include/cybersand/world.hpp
++++ b/native/include/cybersand/world.hpp
+@@ -1,6 +1,22 @@
+ #pragma once
+ 
++// Selected exact botanical certificate. Keep this definition in the public
++// World header so the library and every caller use the same private layout.
++// The explicit opt-out is a matched-control build, not a different cell format.
++#if defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
++#error Conflicting botanical cache enable and disable definitions.
++#endif
++#if !defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && !defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
++#define CYBERSAND_BOTANICAL_NOOP_CACHE 1
++#endif
++#if !defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && \
++    (defined(CYBERSAND_BOTANICAL_NOOP_CENSUS) || defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE))
++#error Botanical cache diagnostics require the botanical cache to be enabled.
++#endif
++
++#include "cybersand/behaviours.hpp"
+ #include "cybersand/material.hpp"
++#include "cybersand/native_work_profile.hpp"
+ #include "cybersand/physics_diagnostics.hpp"
+ #include "cybersand/interaction_policy.hpp"
+ #include "cybersand/liquid_solver_policy.hpp"
+@@ -31,6 +47,7 @@ namespace cybersand {
+ 
+ class RenderSnapshotExchange;
+ class PreparedWorldBuilder;
++namespace object_shard { class Coordinator; class MutationJournal; }
+ 
+ enum class SimulationBackend : std::uint8_t {
+     SerialInPlace = 0,
+@@ -52,6 +69,13 @@ struct WorldConfig {
+     // PUBPRES recovery: execution-only, default-off actual-task completion.
+     // Does not alter physical laws, task geometry, saves or physical hashes.
+     bool pubpres_task_completion_barrier = false;
++    // Experimental configuration has one immutable shared owner. Construction,
++    // prepared replacement and clear retain it; CYPS explicitly refuses it.
++    bool sand_wetting_enabled = false;
++    // Wet state survives disabling; its owner cannot silently become ordinary CYPS.
++    bool absorption_state_owned = false;
++    std::uint8_t absorption_mechanisms = 0U;
++    std::shared_ptr<const std::vector<BehaviourProfile>> behaviour_profiles;
+     std::size_t active_core_capacity = 4'096;
+     std::size_t active_chunk_capacity = 4'096;
+     std::size_t maximum_chunk_count = 4'096;
+@@ -74,6 +98,30 @@ struct WorldConfig {
+     // Explicit native C2048 opt-in; 1024 is the unchanged ordinary default.
+     // There is no implicit growth or live resize.
+     std::uint16_t pressure_gas_compartment_capacity = PressureFlowParameters::kCompartmentCapacity;
++    // PF renaissance (experimental, opt-in, NOT exact): run the complete gas
++    // topology pass only on ticks where tick_index % cadence == 0 (1..16).
++    // Between passes labels and compartment gauges persist; kernel-vacated
++    // cells stay vacuum (gauge 0) until the next pass. Sealed-pocket pressure
++    // therefore lags by at most cadence-1 ticks. 1 is the unchanged default.
++    // A cadence other than 1 enters the physical hash domain; it is an
++    // execution choice and is not serialized (restore with the same value).
++    std::uint8_t pressure_gas_cadence = 1;
++    // PF renaissance G3 (experimental, opt-in, NOT exact; owner idea
++    // 2026-12-03): an Empty region larger than this many cells is open
++    // atmosphere (gauge 0, ~STP) rather than a trapped pocket. Discovery stops
++    // exploring a region once it exceeds the limit, so a smaller limit bounds
++    // the per-pass open-air flood. 256..16384; 16384 is the unchanged default.
++    // Non-default values enter the physical hash domain; not serialized.
++    std::uint32_t pressure_gas_atmosphere_cells = PressureFlowParameters::kCompartmentVolumeLimit;
++    // PF renaissance G4 (experimental, opt-in, NOT exact; owner idea
++    // 2026-12-03): open air keeps its atmosphere label between passes, and a
++    // huge open area does not suddenly become a pocket. With a value N >= 2,
++    // discovery treats a region that reaches a cell still labelled atmosphere
++    // as atmosphere at once, instead of re-flooding up to the volume limit.
++    // Every N-th gas pass (by tick index) floods completely, so a region that
++    // sealed while labelled atmosphere becomes a pocket within N passes.
++    // 0 or 1 = complete flood on every pass (unchanged default). 0..64.
++    std::uint8_t pressure_gas_atmosphere_recheck = 0;
+     // Execution-only, opt-in for the finite desktop workbench. Each job owns
+     // complete x-columns of the reference head field before row interpolation.
+     bool workbench_parallel_pressure_heads = false;
+@@ -86,9 +134,36 @@ struct WorldConfig {
+     // WAVE-MT-001 wave_flow_v1 (experimental): opt-in bulk strip-parallel Water
+     // law. Disabled leaves every Current kernel, hash and format unchanged.
+     WaveFlowConfig wave_flow{};
+-    // Explicit maritime B2 law: conservative bulk transport driven by PF heads.
+-    // Inertia, ballistic pour and approximate gas modes remain unadmitted.
++    // PF renaissance B1 "bulk pressure" (experimental, opt-in, NOT a
++    // PressureFlow-exact mode): the wave_flow_v1 strip-parallel engine moves
++    // Water while PressureFlow's gas topology keeps trapped air pockets and
++    // their gauges. A pocket's gauge is added to the head of the Water stack
++    // directly below it, so sealed air pushes Water back and suction pulls it
++    // up. Requires wave_flow.enabled and a gas-enabled PressureFlow Water
++    // policy; PressureFlow heads, certificates and the per-cell PF kernel do
++    // not run. Gas cadence/atmosphere options apply. Hash domain, not saved.
++    bool bulk_pressure_pockets = false;
++    // PF renaissance B2 "pressure bulk transport" (experimental, opt-in, NOT
++    // PressureFlow-exact): PressureFlow's prepared head field (hydrostatic
++    // runs, lids and gas gauges) drives a bulk, conservative, strip-parallel
++    // Water transport (column gravity pass, row momentum/levelling pass) that
++    // replaces the per-cell PressureFlow kernel. Requires a PressureFlow Water
++    // policy and no wave_flow; at most 16 activity blocks per chunk. Hash
++    // domain, not serialized.
+     bool pressure_bulk_transport = false;
++    // B2 ballistic pour (experimental, 0 = off, 1..32): per 16-row band and
++    // tick, up to this many falling-stream Water cells that move sideways
++    // leave as Ballistic Water (their velocity, then gravity), and Ballistic
++    // Water passes through falling streams. Needs pressure_bulk_transport;
++    // inert without ballistic_water. Hash domain, not serialized.
++    std::uint8_t pressure_bulk_ballistic_pour = 0;
++    // B2 inertia (experimental): sideways velocity up to
++    // PressureFlowParameters::kBulkFlowCells cells per tick (extra transport
++    // sweeps for Water that fast), body pressure gradient smoothed over 8
++    // cells inside Water, open faces launched (with ballistic pour) at their
++    // Bernoulli speed, four tapered edge-zone sweeps instead of six. Needs
++    // pressure_bulk_transport. Hash domain, not serialized.
++    bool pressure_bulk_inertia = false;
+ };
+ 
+ struct WorkerPoolDiagnostics {
+@@ -150,6 +225,13 @@ struct TickStats {
+     // Maximum distinct pool workers that executed tasks in one tick dispatch;
+     // configured workers and actual participation are separate observations.
+     std::uint32_t worker_threads_observed = 0;
++#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
++    NativeWorkProfile native_work{};
++#endif
++#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
++    std::uint64_t botanical_cache_hits = 0, botanical_cache_certifications = 0;
++    std::uint64_t botanical_cache_invalidated_slots = 0;
++#endif
+ };
+ 
+ struct DirtyChunk {
+@@ -206,7 +288,22 @@ struct PlayerMaterialFieldResult {
+     bool truncated = false;
+ };
+ 
++struct StoredMaterialCensus {
++    bool complete = false;
++    std::uint64_t resident_chunks = 0;
++    std::uint64_t scanned_cells = 0;
++    std::array<std::uint64_t, kQuantityMaterialSlots> material_cells{};
++    std::array<std::uint64_t, kQuantityMaterialSlots> outside_region_cells{};
++};
++
+ class PrecisionProbe;
++class PhysicalStateHashOracle;
++
++#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
++// Test builds only: count of production physical/liquid comparison hashes that
++// were compared with the per-byte oracle (any difference aborts).
++[[nodiscard]] std::uint64_t physical_state_hash_oracle_checks() noexcept;
++#endif
+ 
+ class World {
+     friend class PrecisionProbe;
+@@ -264,6 +361,23 @@ public:
+     [[nodiscard]] SimulationBackend backend() const noexcept;
+     [[nodiscard]] Material get(std::int64_t x, std::int64_t y) const noexcept;
+     [[nodiscard]] Material stored_material(std::int64_t x, std::int64_t y) const noexcept;
++    struct StoredPayload {
++        Material material{};
++        std::uint16_t state_a{};
++        std::uint8_t state_b{};
++        std::int16_t temperature{};
++        bool operator==(const StoredPayload&) const = default;
++    };
++    // Exclusive external-owner copied observation. Exactly the four stored_*
++    // queries, including masked cells and ambient fallback, with one lookup.
++    // Does not expose mutable Cell/thermal storage or transfer authority.
++    [[nodiscard]] StoredPayload stored_payload(std::int64_t x, std::int64_t y) const noexcept;
++    // Exclusive owner, between ticks. Read one bounded contiguous row of the
++    // actual stored IDs and separate transient occupancy. No visual projection,
++    // lazy allocation, mutation, or pointer into World storage escapes.
++    // Invalid spans/faulted Worlds return false without touching output.
++    [[nodiscard]] bool copy_stored_authoring_row(std::int64_t x, std::int64_t y,
++        std::span<Material> materials, std::span<std::uint16_t> bodies) const noexcept;
+     // Serialized external-owner query. Never called from a rule kernel: its
+     // bounded read neighbourhood extends beyond the kernel write domain.
+     [[nodiscard]] bool granular_support_at(std::int64_t x, std::int64_t y,
+@@ -295,6 +409,22 @@ public:
+     // cells hidden by a transient body mask. Does not expose mutable storage.
+     [[nodiscard]] std::int16_t stored_temperature(std::int64_t x, std::int64_t y) const noexcept;
+ 
++    // Read-only identities from the existing opt-in ObjectShard journal. These
++    // witness actual writes (including equal-payload ABA), not material custody
++    // or permission to mutate. Ordinary Worlds return an unavailable witness.
++    // watch_generation also fences disposal/re-attachment of a Coordinator in
++    // the same World; the journal's internal incarnation alone cannot do so.
++    struct StoredMutationWitness {
++        std::uint64_t watch_generation{}, incarnation{}, revision{};
++        [[nodiscard]] bool available() const noexcept {
++            return watch_generation != 0 && incarnation != 0 && revision != 0;
++        }
++        bool operator==(const StoredMutationWitness&) const = default;
++    };
++    [[nodiscard]] StoredMutationWitness stored_mutation_frontier() const noexcept;
++    [[nodiscard]] StoredMutationWitness stored_mutation_witness(
++        std::int64_t x, std::int64_t y) const noexcept;
++
+     void set(std::int64_t x, std::int64_t y, Material material);
+     [[nodiscard]] bool set_cell_state(std::int64_t x, std::int64_t y, Material material,
+                                       std::uint16_t state_a_value,
+@@ -330,6 +460,58 @@ public:
+     }
+     void set_liquid_surface_adhesion_enabled(bool enabled) noexcept;
+     [[nodiscard]] bool liquid_surface_adhesion_enabled() const noexcept;
++    // Wet Sand (opt-in, default off; 2026-12-05). Sand touching Water becomes
++    // soaked (state_a 255): it falls on alternate ticks (sinks slowly through
++    // liquid) and, while wet, slides sideways only 1 time in 16 (holds steep
++    // banks). Away from Water it dries in steps while its chunk is awake.
++    // Solver-agnostic: it reads neighbouring cells, whichever law moves Water.
++    bool set_sand_wetting_enabled(bool enabled) noexcept;
++    [[nodiscard]] bool sand_wetting_enabled() const noexcept;
++    // Optional absorption mechanisms (AbsorptionMechanism bits in
++    // cybersand/absorption.hpp); default none. They act only while
++    // absorption itself (set_sand_wetting_enabled) is on.
++    bool set_absorption_mechanisms(std::uint8_t mechanisms) noexcept;
++    [[nodiscard]] std::uint8_t absorption_mechanisms() const noexcept;
++
++    // M4 opt-in value-only composition. Both sources supply a complete, strictly
++    // increasing row-major list; the two body-ID namespaces must not overlap.
++    // Validation finishes before the existing mask is modified. A failed
++    // installation quarantines this World rather than publishing partial contact.
++    // Legacy GCR calls remain unchanged until their owner wires this transaction.
++    struct TransientCompositionCell {
++        std::int64_t x{}, y{};
++        std::uint16_t body_id{};
++    };
++    enum class TransientCompositionOutcome : std::uint8_t {
++        Applied, Invalid, Overlap, Capacity, Held, Quarantined
++    };
++    struct TransientCompositionReceipt {
++        TransientCompositionOutcome outcome{TransientCompositionOutcome::Invalid};
++        // A native World token prevents same-revision ABA after replacement.
++        std::uint64_t world_token{}, revision{}, completed_tick{};
++        std::size_t gcr_cells{}, shard_cells{};
++    };
++    [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
++        std::span<const TransientCompositionCell> immutable_gcr,
++        std::span<const TransientCompositionCell> mutable_shards,
++        std::uint16_t first_shard_body_id);
++    // A legacy GCR or Lab clear/set invalidates even an earlier successful
++    // composition receipt. Does not borrow the mask or its scratch storage.
++    [[nodiscard]] bool transient_composition_current(
++        const TransientCompositionReceipt& receipt) const noexcept;
++
++    // Composable behaviour primitives (cybersand/behaviours.hpp). Replaces the
++    // whole profile set; none by default. A profiled material runs its
++    // primitives instead of its rule kernel. Every ownership, bounds, Water,
++    // threading and occupied-state refusal is atomic; see the canonical
++    // material-behaviour-primitives contract for supported combinations.
++    bool set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t count) noexcept;
++    [[nodiscard]] std::size_t behaviour_profile_count() const noexcept;
++    [[nodiscard]] bool has_material_primitives() const noexcept {
++        return config_.absorption_state_owned || sand_wetting_enabled_ ||
++            absorption_mechanisms_ != 0U || behaviour_profile_count_ != 0U;
++    }
++    [[nodiscard]] std::uint8_t render_visual_state(Material material, std::uint16_t a, std::uint8_t b) const noexcept;
+ 
+     // Dynamic rigid bodies are represented by a transient collision field,
+     // separate from authoritative material storage. The field is immutable
+@@ -337,7 +519,7 @@ public:
+     // Full reservation is a construction-time option for a bounded authored
+     // workspace. A sweeping mask can touch each cell of its domain at most once.
+     void configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy = false);
+-    // Value-only adjunct for versioned host-owned PF voyages. CYPS4/CYPS8
++    // Value-only adjunct for versioned host-owned PF voyages. Cumulative CYPS4
+     // deliberately do not encode host masks. Capture is between completed
+     // ticks; restore is restricted to an unexposed PF World with no mask domain.
+     // Restoration installs exact custody without waking cells or invalidating
+@@ -470,7 +652,7 @@ public:
+     WorkbenchLiquidTransfer inherit_workbench_liquid_state(const World& source, RectI64 canvas,
+         bool allow_conversion, bool normalize_water);
+     [[nodiscard]] PressureCellState pressure_cell(std::int64_t x, std::int64_t y) const noexcept;
+-    // B2 downward carrier speed, in sixteenths of a cell per tick.
++    // Copied existing downward carrier speed, in sixteenths of a cell per tick.
+     [[nodiscard]] std::uint8_t pressure_bulk_fall_speed(std::int64_t x, std::int64_t y) const noexcept;
+     // Copies the last pre-kernel derived head slot without preparing/allocating.
+     // May be stale after transport/writes or unprepared after restore; no
+@@ -488,6 +670,10 @@ public:
+     [[nodiscard]] std::uint32_t gas_next_id() const noexcept;
+     [[nodiscard]] PressureFlowLedger pressure_flow_ledger() const noexcept;
+     [[nodiscard]] QuantityLedgerSnapshot quantity_ledger() const;
++    // Explicit serialized-owner diagnostic, independent of the quantity
++    // ledger and viewport projection. Refuses before scanning if the complete
++    // resident authority exceeds maximum_cells. No state mutation/allocation.
++    [[nodiscard]] StoredMaterialCensus material_census(RectI64 region, std::size_t maximum_cells) const;
+     [[nodiscard]] PressureFlowDiagnostics pressure_flow_diagnostics() const noexcept;
+     // WAVE-MT-001 wave_flow_v1: whether this World runs it, and cumulative
+     // diagnostic work/timing counters (all zero when disabled).
+@@ -551,13 +737,15 @@ public:
+     static constexpr std::uint32_t kPhysicalStateHashVersion = 2;
+     // BW-001 ballistic Worlds report and emit version4 (IN or not).
+     [[nodiscard]] std::uint32_t physical_state_hash_version() const noexcept {
+-        return material_audition_changes_behavior() ? 7U
+-             : config_.pressure_bulk_transport ? 8U
++        return has_material_primitives() ? 8U
++             : material_audition_changes_behavior() ? 7U
+              : config_.wave_flow.enabled ? 6U
+              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
+              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
+              : inertial_enabled_ ? 3U : 2U;
+     }
++    // Exact FNV-1a with zero bytes batched (WB800-06A): the digest equals the
++    // original serial per-byte evaluation of the same stream.
+     [[nodiscard]] std::uint64_t physical_state_hash() const;
+ 
+     // Explicit diagnostic domains. Same-tick equivalence normalizes only the
+@@ -578,16 +766,18 @@ public:
+     static constexpr std::uint32_t kPhysicalStateFormatVersion = 2;
+     [[nodiscard]] std::uint32_t physical_state_format_version() const noexcept {
+         // Zero explicitly means that exact physical continuation is unsupported.
+-        return material_audition_changes_behavior() ? 0U
+-             : config_.pressure_bulk_transport ? 8U
++        return has_material_primitives() || material_audition_changes_behavior() ? 0U
+              : config_.wave_flow.enabled ? 6U
+              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
+              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
+              : inertial_enabled_ ? 3U : 2U;
+     }
+     [[nodiscard]] std::vector<std::uint8_t> save_physical_state() const;
++    // Legacy non-Wave streams may reconstruct cold external-body observers
++    // before adopting the saved clock. Wave6 retains its serialized witnesses.
+     [[nodiscard]] static std::unique_ptr<World> restore_physical_state(
+-        const WorldConfig& execution, std::span<const std::uint8_t> bytes);
++        const WorldConfig& execution, std::span<const std::uint8_t> bytes,
++        bool transient_granular_arrivals = false);
+ 
+     [[nodiscard]] std::size_t dirty_chunk_count() const noexcept;
+     [[nodiscard]] std::vector<DirtyChunk> take_dirty_chunks();
+@@ -607,16 +797,46 @@ public:
+     // region.width must be a positive multiple of 64; non-resident cells are
+     // Empty. The display dithering and parcel overlay of copy_material_cells
+     // only exchange Water and Empty, neither of which is a hard surface, so
+-    // this mask equals is_hard_surface of that projection cell by cell.
++    // this mask equals is_hard_surface of that projection cell by cell. The
++    // last included coordinate must be representable (the exclusive end need
++    // not be); host-unrepresentable or undersized requests throw before any
++    // destination word is written.
+     void copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const;
++    // Exact stored lanes, row-major, as stored_material/stored_state_a/
++    // stored_state_b/stored_temperature return them cell by cell (non-resident
++    // cells read Empty with zero state at ambient temperature), but with one
++    // chunk lookup per row run. Construction-time capture only. Negative,
++    // coordinate-overflowing, host-unrepresentable or undersized requests
++    // throw before any destination cell is written.
++    struct StoredCellValue {
++        Material material = Material::Empty;
++        std::uint16_t state_a = 0;
++        std::uint8_t state_b = 0;
++        std::int16_t temperature = 0;
++    };
++    void copy_stored_cells(RectI64 region, std::span<StoredCellValue> destination) const;
+ 
+ private:
+-    [[nodiscard]] std::uint32_t exchange_water_quantity(std::int64_t x, std::int64_t y,
+-        std::uint32_t budget, bool deposit, std::int16_t incoming_flow);
++    // Writes the canonical physical-state byte stream into Sink (see
++    // world_pressure.inc). Production uses the exact zero-run accumulator.
++    template <class Sink>
+     [[nodiscard]] std::uint64_t physical_state_hash_impl(
++        Sink hash, std::optional<LiquidStateProjection> projection) const;
++    // Regression oracle only: the same stream evaluated by the original serial
++    // per-byte FNV-1a. Never a production decision input.
++    [[nodiscard]] std::uint64_t physical_state_hash_oracle(
+         std::optional<LiquidStateProjection> projection) const;
++    friend class PhysicalStateHashOracle;
+     friend class PreparedWorldBuilder;
+     friend class RenderSnapshotExchange;
++    friend class object_shard::Coordinator;
++
++    // Optional standalone ObjectShard Lab witness. Disabled in ordinary Worlds.
++    // It observes committed serial writes and owner-merged worker effects only;
++    // it never grants a worker transfer or Godot authority.
++    std::unique_ptr<object_shard::MutationJournal> object_shard_mutations_;
++    std::uint64_t object_shard_mutation_watch_generation_{};
++    void enable_object_shard_mutation_watch(RectI64 bounds);
+ 
+     struct Chunk;
+     struct PressureChunk;
+@@ -627,6 +847,7 @@ private:
+     struct PressureCache;
+     struct Address;
+     struct KernelReadCursor;
++    struct BotanicalEvaluation;
+     struct JobEffects;
+     struct ParallelState;
+     struct TransientObstacleState;
+@@ -652,6 +873,13 @@ private:
+     bool flow_mixing_enabled_ = false;
+     bool flow_carrying_enabled_ = false;
+     std::unordered_map<ChunkCoord, std::unique_ptr<Chunk>, ChunkCoordHash> chunks_;
++    // Owner-only traversal cache in exactly chunks_' iteration order. Membership
++    // and rehash changes invalidate it; capacity is admitted with chunk storage,
++    // so rebuilding the view at a tick boundary does not allocate.
++    std::vector<std::pair<ChunkCoord, Chunk*>> resident_order_;
++    bool resident_order_stale_ = true;
++    void reserve_resident_order(std::size_t required);
++    void refresh_resident_order();
+     // Dense, authoritative mirror of chunks_ inside one reserved coordinate
+     // window (owner-maintained; read-only during jobs). Coordinates outside it
+     // use the hash map. Pointers are stable: chunks are only inserted or
+@@ -676,6 +904,8 @@ private:
+     std::unique_ptr<PressureBulkState> pressure_bulk_;
+     void reserve_pressure_bulk();
+     void advance_pressure_bulk(TickStats& stats);
++    // B2: whether (x, y) was Water in a falling run at the last bulk pass
++    // (Ballistic Water passes through falling streams instead of landing).
+     [[nodiscard]] bool pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept;
+     void validate_wave_flow_config() const;
+     void advance_wave_flow(TickStats& stats);
+@@ -747,10 +977,24 @@ private:
+     std::optional<CoreRange> selected_core_region_;
+     std::optional<CoreRange> applied_core_region_;
+     bool liquid_surface_adhesion_enabled_ = true;
++    bool sand_wetting_enabled_ = false;
++    std::uint8_t absorption_mechanisms_ = 0U;
+     std::uint64_t tick_index_ = 0;
++    // Heap-owned (allocated by set_behaviour_profiles, never during a tick):
++    // inline storage pushed World past its 64 KiB stack-footprint budget.
++    std::shared_ptr<const std::vector<BehaviourProfile>> behaviour_profiles_;
++    std::size_t behaviour_profile_count_ = 0;
++    std::array<std::uint8_t, 256> behaviour_slots_ = [] {
++        std::array<std::uint8_t, 256> slots{};
++        slots.fill(kNoBehaviour);
++        return slots;
++    }();
+     std::uint64_t completed_tick_index_ = 0;
+     std::uint8_t update_epoch_ = 0;
+     bool tick_in_progress_ = false;
++    // PF bulk (B2) face launch in progress: the resting face cell itself is the
++    // spawn cell (it empties as it launches). Set only by advance_pressure_bulk.
++    bool bulk_face_spawn_ = false;
+     bool tick_failed_ = false;
+     std::uint64_t tick_chunk_allocations_ = 0;
+     std::uint64_t tick_temperature_field_allocations_ = 0;
+@@ -759,6 +1003,19 @@ private:
+     // when storage geometry cannot be represented by aligned 64x64 tile bits.
+     bool hard_surface_full_refresh_required_ = true;
+ 
++#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
++    bool botanical_cache_ever_populated_ = false;
++    bool botanical_serial_cache_requested_ = false;
++#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
++    std::uint64_t botanical_serial_cache_hits_ = 0, botanical_serial_cache_certifications_ = 0;
++    std::uint64_t botanical_cache_invalidated_slots_ = 0;
++#endif
++    void invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
++                                    std::int64_t max_x, std::int64_t max_y) noexcept;
++    [[nodiscard]] bool botanical_cache_clean(const Address& source, const JobEffects* effects) const noexcept;
++    [[nodiscard]] bool botanical_cacheable(const KernelReadCursor& cursor, Material material) const noexcept;
++#endif
++
+     // Hot cell-lookup path (PF renaissance O2): defined inline in world.cpp,
+     // the only translation unit that uses them. The directory miss path and
+     // the public stored_material/transient_obstacle_at stay out of line.
+@@ -852,13 +1109,28 @@ private:
+     void merge_pressure_effects(const JobEffects& effects) noexcept;
+     [[nodiscard]] bool rule_is_active(Material material, std::uint16_t state_a_value,
+                                       std::uint8_t state_b_value) const noexcept;
++    [[nodiscard]] bool update_base_rule_kernel(RuleKernel kernel, Material source_material,
++                                               std::int64_t x, std::int64_t y,
++                                               JobEffects* effects, const KernelReadCursor& cursor);
++    void invalidate_material_configuration() noexcept;
++    [[nodiscard]] std::uint16_t behaviour_initial_a(Material material) const noexcept;
++    [[nodiscard]] std::uint8_t behaviour_initial_b(Material material) const noexcept;
++    [[nodiscard]] bool update_behaviours(const BehaviourProfile& profile, Material material,
++                                         std::int64_t x, std::int64_t y, JobEffects* effects,
++                                         const KernelReadCursor& cursor);
+     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
+                                           std::int64_t x, std::int64_t y,
+-                                          JobEffects* effects, const KernelReadCursor& cursor);
++                                          JobEffects* effects, const KernelReadCursor& cursor
++#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
++                                           , BotanicalEvaluation* botanical_evaluation = nullptr
++#endif
++                                           );
+     [[nodiscard]] std::uint8_t deterministic_random(std::int64_t x, std::int64_t y,
+                                                     std::uint32_t stream) const noexcept;
+     [[nodiscard]] bool granular_sample_stable(std::int64_t x, std::int64_t y,
+                                                bool include_transient_obstacles) const noexcept;
++    [[nodiscard]] std::uint32_t exchange_water_quantity(std::int64_t x, std::int64_t y,
++        std::uint32_t budget, bool deposit, std::int16_t incoming_flow);
+     void record_transient_contact(std::uint16_t body_id, Material material,
+                                   std::int64_t delta_x, std::int64_t delta_y,
+                                   std::int64_t source_x, std::int64_t source_y) noexcept;

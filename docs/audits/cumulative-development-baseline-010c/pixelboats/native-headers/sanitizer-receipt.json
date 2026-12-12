@@ -1,0 +1,43 @@
+{
+  "scope": "CP13 donor native pure-header baseline; not coupled integrated runtime",
+  "results": [
+    {
+      "test": "hydromechanics",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/workspace/scratch/0765483ff21b/boat-intake/native-source/native/include",
+        "/workspace/scratch/0765483ff21b/boat-intake/native-source/native/tests/test_hydromechanics.cpp",
+        "-o",
+        "/workspace/scratch/0765483ff21b/boat-intake/native-evidence/hydromechanics-sanitized"
+      ],
+      "build_exit": 0,
+      "exit": 1,
+      "output": "==11==LeakSanitizer has encountered a fatal error.\n==11==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==11==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "elapsed_seconds": 8.98704132499995
+    },
+    {
+      "test": "pixelboat_compartments",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/workspace/scratch/0765483ff21b/boat-intake/native-source/native/include",
+        "/workspace/scratch/0765483ff21b/boat-intake/native-source/native/tests/test_pixelboat_compartments.cpp",
+        "-o",
+        "/workspace/scratch/0765483ff21b/boat-intake/native-evidence/pixelboat_compartments-sanitized"
+      ],
+      "build_exit": 0,
+      "exit": 1,
+      "output": "==18==LeakSanitizer has encountered a fatal error.\n==18==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==18==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "elapsed_seconds": 16.13408658000003
+    }
+  ]
+}

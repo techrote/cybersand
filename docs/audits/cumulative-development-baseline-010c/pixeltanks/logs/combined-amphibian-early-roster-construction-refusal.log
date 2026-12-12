@@ -1,0 +1,10 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ERROR: AMPHIBIAN: experimental amphibian runtime constructs
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/pixeltanks/test_amphibian.gd:18)
+       [1] _run (res://tests/pixeltanks/test_amphibian.gd:34)
+PIXELTANKS_AMPHIBIAN_RESULT {"backend":"Rapier2D","checks":1,"failures":["experimental amphibian runtime constructs"],"physical_owner_qualified":false,"result":{},"sample_columns":["tick","x","y","wet_area","ground_contacts","water_thrust","vertical_speed"],"samples":[],"schema":1,"semantic_ticks":0,"wall_seconds":0.202257}

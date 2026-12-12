@@ -1,0 +1,278 @@
+{
+  "runtime": {
+    "source": "cf142f6f2669042e7ba7c768f3e1746f42cc0c38",
+    "scope": "focused PixelTanks diagnostic Water module; not a promoted runtime or final combined application",
+    "sha256": "6ecb6b84a036c3217cfad8f08694a6d4261f6fbae5421f2b9890f57271730905",
+    "bytes": 8833120,
+    "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "godot_cpp_library_sha256": "cb862846acae28ffab8166b74a12bacf3cb3e21acbad0eb5e316f779b6e6fcd6",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "linker": "GNU ld (GNU Binutils for Debian) 2.44",
+    "toolchain_drift": true,
+    "compile_jobs": 2,
+    "godot": "4.7.2.stable.official.ed1daf0bf"
+  },
+  "results": [
+    {
+      "log": "tank-water-profiles-initial.log",
+      "sha256": "a62ea5127d02838a924cbd001c17219512db9c74d02d96a6a7774c78449f7a2f",
+      "result": {
+        "checks": 428,
+        "coupled_turns": 180,
+        "elapsed_seconds": 2.313666,
+        "failures": [],
+        "profiles": [
+          {
+            "index": 0,
+            "name": "FreeMass \u00b7 original",
+            "native_tick_ms": 0.255599,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 1,
+            "name": "PF standard \u00b7 calm reservoirs",
+            "native_tick_ms": 0.572263,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 2,
+            "name": "PF bulk \u00b7 responsive rivers",
+            "native_tick_ms": 0.567816,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 3,
+            "name": "PF bulk + pour \u00b7 waterfall reference",
+            "native_tick_ms": 0.630057,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 4,
+            "name": "PF bulk + inertia \u00b7 owner reference",
+            "native_tick_ms": 0.639873,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 5,
+            "name": "Gameplay Wave",
+            "native_tick_ms": 0.507221,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 6,
+            "name": "Wave Fast Lip \u00b7 reference",
+            "native_tick_ms": 0.756284,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 7,
+            "name": "PF heavy flow \u00b7 inertia only",
+            "native_tick_ms": 0.510383,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 8,
+            "name": "PF industrial drainage \u00b7 pour 24",
+            "native_tick_ms": 0.411318,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 9,
+            "name": "PF high-inertia waterfalls \u00b7 pour 16",
+            "native_tick_ms": 0.846242,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 10,
+            "name": "Wave balanced lip \u00b7 exploratory",
+            "native_tick_ms": 0.580259,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          },
+          {
+            "index": 11,
+            "name": "Raw Wave \u00b7 reference (spill off)",
+            "native_tick_ms": 0.411676,
+            "native_ticks": 8,
+            "water_quantity": "195840"
+          }
+        ],
+        "scope": "actual native configurations and conservative Water ticks; coupled tank lifecycle on the original Granular Laboratory, not a complete hydrodynamic acceptance"
+      }
+    },
+    {
+      "log": "tank-water-workshop-initial.log",
+      "sha256": "230c085544ff31ccef90c2068738998a1b99520ff8a12c19ca5678e8ed6edb24",
+      "result": {
+        "applications": [
+          {
+            "coupled_ms": 3.682,
+            "name": "FreeMass \u00b7 original",
+            "native_ms": 2.106104,
+            "native_ticks": 8,
+            "profile": 0
+          },
+          {
+            "coupled_ms": 5.268,
+            "name": "PF standard \u00b7 calm reservoirs",
+            "native_ms": 2.266626,
+            "native_ticks": 8,
+            "profile": 1
+          },
+          {
+            "coupled_ms": 3.665,
+            "name": "PF bulk \u00b7 responsive rivers",
+            "native_ms": 2.112192,
+            "native_ticks": 8,
+            "profile": 2
+          },
+          {
+            "coupled_ms": 6.293,
+            "name": "PF bulk + pour \u00b7 waterfall reference",
+            "native_ms": 3.970916,
+            "native_ticks": 8,
+            "profile": 3
+          },
+          {
+            "coupled_ms": 6.421,
+            "name": "PF bulk + inertia \u00b7 owner reference",
+            "native_ms": 3.965692,
+            "native_ticks": 8,
+            "profile": 4
+          },
+          {
+            "coupled_ms": 6.42,
+            "name": "Gameplay Wave",
+            "native_ms": 4.442646,
+            "native_ticks": 8,
+            "profile": 5
+          },
+          {
+            "coupled_ms": 4.352,
+            "name": "Wave Fast Lip \u00b7 reference",
+            "native_ms": 2.956592,
+            "native_ticks": 8,
+            "profile": 6
+          },
+          {
+            "coupled_ms": 5.004,
+            "name": "PF heavy flow \u00b7 inertia only",
+            "native_ms": 2.688252,
+            "native_ticks": 8,
+            "profile": 7
+          },
+          {
+            "coupled_ms": 5.95,
+            "name": "PF industrial drainage \u00b7 pour 24",
+            "native_ms": 3.864873,
+            "native_ticks": 8,
+            "profile": 8
+          },
+          {
+            "coupled_ms": 6.517,
+            "name": "PF high-inertia waterfalls \u00b7 pour 16",
+            "native_ms": 3.421125,
+            "native_ticks": 8,
+            "profile": 9
+          },
+          {
+            "coupled_ms": 5.176,
+            "name": "Wave balanced lip \u00b7 exploratory",
+            "native_ms": 3.409065,
+            "native_ticks": 8,
+            "profile": 10
+          },
+          {
+            "coupled_ms": 4.7,
+            "name": "Raw Wave \u00b7 reference (spill off)",
+            "native_ms": 2.795188,
+            "native_ticks": 8,
+            "profile": 11
+          }
+        ],
+        "checks": 116,
+        "failures": [],
+        "owner_hardware_performance": false,
+        "presentation_fps": 1.0,
+        "screenshots": [
+          "user://pixeltanks/cumulative-water/water-profile-1.png",
+          "user://pixeltanks/cumulative-water/water-profile-6.png"
+        ],
+        "wall_seconds": 4.698824
+      }
+    },
+    {
+      "log": "tank-water-coupling-initial.log",
+      "sha256": "b165a08be0924e373f467e8aeef002ebdc334887ccabfd3cc95290dc97e22033",
+      "result": {
+        "checks": 21,
+        "elapsed_seconds": 51.010547,
+        "failures": [],
+        "runs": [
+          {
+            "elapsed_seconds": 9.586651,
+            "first_wet_tick": 327,
+            "mean_coupled_ms": 5.88622933333335,
+            "mean_native_ms": 3.602096892,
+            "mean_rapier_ms": 0.291536666666667,
+            "name": "FreeMass \u00b7 original",
+            "native_ticks": 1500,
+            "partial_immersion_turns": 1174,
+            "position": "(571.2478, 364.3213)",
+            "profile": 0,
+            "supported_float_turns": 1051,
+            "water_quantity_after": "9720600",
+            "water_quantity_before": "9720600",
+            "wet_thrust_turns": 1096,
+            "wet_turns": 1174
+          },
+          {
+            "elapsed_seconds": 14.340068,
+            "first_wet_tick": 327,
+            "mean_coupled_ms": 9.00013466666667,
+            "mean_native_ms": 6.434737932,
+            "mean_rapier_ms": 0.259026,
+            "name": "PF standard \u00b7 calm reservoirs",
+            "native_ticks": 1500,
+            "partial_immersion_turns": 1174,
+            "position": "(573.9908, 365.3933)",
+            "profile": 1,
+            "supported_float_turns": 797,
+            "water_quantity_after": "9720600",
+            "water_quantity_before": "9720600",
+            "wet_thrust_turns": 1097,
+            "wet_turns": 1174
+          },
+          {
+            "elapsed_seconds": 27.01076,
+            "first_wet_tick": 327,
+            "mean_coupled_ms": 17.4996453333333,
+            "mean_native_ms": 14.548458536,
+            "mean_rapier_ms": 0.415185333333334,
+            "name": "Wave Fast Lip \u00b7 reference",
+            "native_ticks": 1500,
+            "partial_immersion_turns": 1174,
+            "position": "(614.477, 368.5451)",
+            "profile": 6,
+            "supported_float_turns": 374,
+            "water_quantity_after": "9720600",
+            "water_quantity_before": "9720600",
+            "wet_thrust_turns": 1085,
+            "wet_turns": 1174
+          }
+        ],
+        "scope": "same original vehicle and native course, actual force-driven entry and wet propulsion; solver trajectories may differ; headless simulation cost is not presentation FPS or owner hardware performance"
+      }
+    }
+  ]
+}

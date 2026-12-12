@@ -1,0 +1,126 @@
+{
+  "scope": "One bounded exact-CP13 diagnostic comparison for newly introduced cumulative ocean performance regressions; no numerical changes or runtime promotion",
+  "donor_source": "519482693611b1d5602218f5b77219cc10b12a69",
+  "donor_tree": "815da50a7ebb35fc4dc0e9cbd4cd705fe7ca9631",
+  "cumulative_app_source": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "cumulative_native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "comparisons": [
+    {
+      "path": "godot/tests/test_pixelboats_large_world.gd",
+      "donor_sha256": "95c38ef4d336685cbee6347766c3aef8fd7a9bcd6eb7e362f70ed5c308a12f79",
+      "cumulative_sha256": "95c38ef4d336685cbee6347766c3aef8fd7a9bcd6eb7e362f70ed5c308a12f79",
+      "equal": true
+    },
+    {
+      "path": "godot/tests/test_pixelboats_large_world_display.gd",
+      "donor_sha256": "f07f1e2342d53481c75cd225d2d0ad5df6d0671acffeca769f5a860afacff2cd",
+      "cumulative_sha256": "82872483bc55a1af564befd45904e5fab1316b9d8a6ec936ab1ad9d4b3b5ee37",
+      "equal": false
+    },
+    {
+      "path": "godot/tests/test_pixelboats_large_world_native.gd",
+      "donor_sha256": "cbd2f6abdf4eb87a3dcc4cc4070dfe1c8b43f90b79ddac3f6aa28c63495b0ff5",
+      "cumulative_sha256": "cbd2f6abdf4eb87a3dcc4cc4070dfe1c8b43f90b79ddac3f6aa28c63495b0ff5",
+      "equal": true
+    },
+    {
+      "path": "godot/scripts/pixelboats_scenes.gd",
+      "donor_sha256": "7ce07d2fc9dc34059d78ecaaba2743762abba18dd8d0335e80f82e6737e05640",
+      "cumulative_sha256": "7ce07d2fc9dc34059d78ecaaba2743762abba18dd8d0335e80f82e6737e05640",
+      "equal": true
+    },
+    {
+      "path": "godot/scripts/pixelboats_canvas.gd",
+      "donor_sha256": "4242f9048b8eed62abf97bb4347932b949276ea7318a5c18111b144aa8564d4f",
+      "cumulative_sha256": "4242f9048b8eed62abf97bb4347932b949276ea7318a5c18111b144aa8564d4f",
+      "equal": true
+    },
+    {
+      "path": "native/include/cybersand/wave_flow.hpp",
+      "donor_sha256": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+      "cumulative_sha256": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+      "equal": true
+    },
+    {
+      "path": "native/include/cybersand/liquid_solver_policy.hpp",
+      "donor_sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "cumulative_sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "equal": true
+    }
+  ],
+  "default_audit": {
+    "default_liquid_policy_function_equal": true,
+    "cumulative_new_options": "Default-off absorption/material ownership, default-off bulk-pressure pockets and PF-only cadence/recheck/pour/inertia; inactive in the original Wave fixture",
+    "contract_delta": "Material palette198 versus132 and equivalent extent admission; does not change these original scene materials",
+    "setup_delta": "Adds exact-recipe rectangle memo; unchanged underlying rectangle compiler",
+    "display_fixture_delta": "Only optional pending-compactor telemetry introspection; physical loops, thresholds, viewport and measurement interval unchanged",
+    "relevant_Wave_and_execution_input_defaults_equal": true,
+    "inactive_pressure_budget_difference": {
+      "cp13_head_repair_cell_budget": 4194304,
+      "cumulative_head_repair_cell_budget": 268435456,
+      "derived_large_repair_readback": "false to true",
+      "scope": "PF-only metadata; no enabled PressureFlow transport or head repair in either original Wave workload"
+    },
+    "review_correction": "Specialist C narrowed an initially overbroad common-WorldConfig-defaults statement before audit publication; no runtime input or source was retuned."
+  },
+  "dependency_substitution": {
+    "original_donor_rapier_lfs_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "comparison_rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "reason": "Match final cumulative Godot4.7.2/GCC14/platform dependency by parent instruction; not an exact original owner-machine release reproduction"
+  },
+  "runs": [
+    {
+      "fixture": "res://tests/test_pixelboats_large_world_native.gd",
+      "arguments": [
+        "--canvas=long_coast"
+      ],
+      "warmup": 64,
+      "measured": 128,
+      "extent": [
+        8192,
+        1024
+      ],
+      "wave_substeps": 2,
+      "workers": 4,
+      "driver": {
+        "amplitude": 6.0,
+        "period": 96,
+        "current": 0.25
+      },
+      "rigid_bodies": 0
+    },
+    {
+      "fixture": "res://tests/test_pixelboats_large_world_display.gd",
+      "arguments": [],
+      "extent": [
+        8192,
+        1024
+      ],
+      "play_ticks": 180,
+      "bodies": 5,
+      "joints": 8,
+      "renderer": "gl_compatibility/llvmpipe",
+      "audio": "Dummy",
+      "pending_compactor": "off; environment unset",
+      "requested_viewport": [
+        1920,
+        1080
+      ],
+      "cumulative_rendered_world_crop": [
+        1409,
+        793
+      ],
+      "viewport_match_note": "Use the same Xorg wrapper/configuration; compare actual reported/cropped dimensions because fixture request is not the material-view crop.",
+      "external_water_driver_enabled": false,
+      "initial_water_cells": 883445,
+      "initial_water_quantity": "225278475",
+      "camera_view": [
+        480,
+        270
+      ],
+      "material_publication": "full RG8, two image slots",
+      "diagnostic_treatments": "Clear all inherited CYBERSAND_* keys; set only evidence output and source revision."
+    }
+  ],
+  "attribution_limit": "Complete CP13 donor checkpoint versus complete cumulative checkpoint on the same hosted platform; not causal attribution to Mission010C alone."
+}

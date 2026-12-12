@@ -1,0 +1,95 @@
+{
+  "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010C",
+  "base_product": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+  "branch": "completion/cumulative-vehicle-integration-010c",
+  "product_authority": "010A / PR976",
+  "mechanical_authority": "010B / PR981",
+  "donor_pr": {
+    "number": 982,
+    "recorded_state": "merged into010A integration branch at earlier checkpoint",
+    "recorded_head": "456640482352aa3ea91c30535c5262aa0a8d95d6",
+    "merge_commit": "19d5f726e41fa713120451d047789fa64bba95cf",
+    "mainline_merge": false
+  },
+  "published_checkpoints": [
+    {
+      "commit": "290888ae2f8729f5d4bc124c3ad2f13b46d685cb",
+      "tree": "f736522bc37ae3427eeec7d46ce264a99f0babe8",
+      "scope": "tank core"
+    },
+    {
+      "commit": "8eb104e5e34ed7c379aac3a11ca2ec0305c44897",
+      "tree": "50d858c6c4538b40c879b949dd8177a66409fe81",
+      "scope": "tank Water profiles and terrain helper retirement"
+    },
+    {
+      "commit": "456640482352aa3ea91c30535c5262aa0a8d95d6",
+      "tree": "432c67800421f726da36af1d0985fc80e2316bf4",
+      "local_tree_equivalent": "deff3b6229752041280e4352e09f3d47a00a2f54",
+      "scope": "boat and shared consumers; required010B native APIs follow separately"
+    },
+    {
+      "commit": "544f9aa195d28358c225623be6dbe22d734a9eb7",
+      "tree": "db0b0c0d320190829f09a2ed63ca705cda24f415",
+      "local_tree_equivalent": "cb00a33e008fc418bbbf1ccf28edb7c203925adb",
+      "scope": "coherent native foundation, final custody/schema guards and critical app corrections"
+    },
+    {
+      "commit": "431c0d0e7fe7ef28ec139e006e36e25464e055cb",
+      "tree": "5aa5b592751945f944e4b65aab0417165069de1e",
+      "local_tree_equivalent": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "scope": "verified portable16-class registry; final diagnostic application freeze"
+    }
+  ],
+  "selected_tank": "8928d12b9f106515f797bdd6bb443a140a67756b",
+  "selected_tank_implementation": "27595024e200898742512ac5514aec152a056b38",
+  "selected_boat": "519482693611b1d5602218f5b77219cc10b12a69",
+  "boat_cp10": "670855ce1442411cce0728fd4e4634bc682529c6",
+  "boat_fallback": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+  "010a_native_freeze_compared": "c97ba10d7621ddcd65f3cc085f2255fc451c9d9d",
+  "010a_compile_source_difference": "hydromechanics.hpp trailing blank line only; other native differences are fixtures/reference data, not compiled implementation",
+  "010a_run_observed": {
+    "run_id": 48927007709,
+    "head": "c97ba10d7621ddcd65f3cc085f2255fc451c9d9d",
+    "linux_runtime_job": 150480121838,
+    "linux_result": "success",
+    "windows_runtime_job": 150480121898,
+    "windows_result": "failure",
+    "failure": "authoring-patch-strict Clang -Werror,-Wsign-conversion at absorption.hpp:124, before app execution",
+    "coordination_comment": 7643989116,
+    "not_final_delivery_status": true,
+    "observation_recorded_utc": "2026-12-12T04:06:22.365975+00:00"
+  },
+  "native_experiments_not_admitted": [
+    "optional010B unconfigured-driver delayed-first-enable metadata correction548b1b373; normal boat install restart=true is supported",
+    "optional CP13 render-journal compaction; defaultOFF; cumulative ACK/recovery/publication unqualified",
+    "duplicate CP12 column-cache implementation; cumulative bounds/inert columns retained"
+  ],
+  "owner_hardware_acceptance": false,
+  "runtime_promoted": false,
+  "standalone_vehicle_evaluator": false,
+  "010a_followup_observed": {
+    "comment_id": 7644263855,
+    "comment_utc": "2026-12-12T04:19:29Z",
+    "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+    "tree": "4c2c7fcd2b499a35a5ac3a3e8052b5d0b9b63cde",
+    "producer_run": 48929659280,
+    "critical_544_application_admitted": true,
+    "portable_431_registry": "reconciled locally;130 prior+16 recovered declarations",
+    "direct_delete_open_popup": "new Water-access witness teardown crash under010A investigation; supportedF2passes",
+    "native_corrections": "bounded signedness and portable contact magnitude; separate from frozen010Cdiagnostic source",
+    "not_final_delivery_status": true
+  },
+  "native_performance_coordination_comment": 7644415039,
+  "010a_producer_refresh": {
+    "observed_utc": "2026-12-12T04:41:40.413675+00:00",
+    "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+    "run_id": 48929659280,
+    "windows_job": 150488854055,
+    "windows_result": "success",
+    "linux_job": 150488854095,
+    "linux_result": "success",
+    "canonical_application_delivery_jobs": "skipped in this producer run; later resulting-product qualification is separate",
+    "not_final_owner_executable": true
+  }
+}

@@ -1,6 +1,6 @@
 # Mission 010C: PixelTanks recovery checkpoint
 
-Status: recovered source and executed hosted application diagnostics. Final coupled-product qualification still belongs to the combined Mission 010A build. This is a donor for Mission 010A, not a runtime promotion or mainline merge.
+Status: recovered source with executed final common-module application diagnostics. The [source-bound audit](../audits/cumulative-development-baseline-010c/pixeltanks/README.md) preserves exact source/runtime identities, original fixture and log hashes, failures and corrected reruns. Cumulative admission and the final owner executable remain Mission 010A's responsibility; this is not a runtime promotion or mainline merge.
 
 ## Selected source and evidence
 
@@ -24,13 +24,13 @@ Windows artifact SHA-256: `5641b8fca5ec195770355f43d7594c9bac886222d7d5d89967be5
 
 The recovered source includes the existing tank Workshop, machinery runtime, differentiated vehicles, authored terrain recipes, virtual tracks, cargo and conservative tool transfers, native bounded soil history, amphibian hydro coupling, controls, persistence, and original regressions. The native World and Water transport implementation are unchanged.
 
-Native additions are adapter methods on the existing `CyberNativeCellWorld`: conservative terrain command/snapshot/probe/cargo restore, bounded terramechanics configure/step/save/restore, fleet soil projection, occupancy preview and coupling refresh. The sole World remains the cumulative adapter's existing `world_`. All helpers use existing 009 World APIs.
+Native additions are adapter methods on the existing `CyberNativeCellWorld`: conservative terrain command/snapshot/probe/cargo restore, bounded terramechanics configure/step/save/restore, fleet soil projection, occupancy preview and coupling refresh. The sole World remains the cumulative adapter's existing `world_`. Ordinary core operation uses existing 009 World APIs; 010B supplies the optional restore-observation interface described below.
 
 Cumulative protections retained: generation/serial fences; raw physics properties and local COM; immutable ordinary Workbench geometry; bounded high-water storage; shard/owned-interval mutation refusal; existing native reset custody checks. Tank mass and COM may change only between complete samples through its explicit MechanicalTerrain owner. The tank bridge now uses the cumulative base bridge's detached COM-relative geometry instead of rewriting the retained geometry.
 
 `TerrainLab` borrows the World. Reset/demo/diagnostic and physical-import swaps retire it before swapping World ownership. Mission 010C root also owns the corresponding prepared-liquid swap hook in `cyber_prepared_liquid_world.hpp`. Native build scripts add the original `native/experiments/terramechanics/lab.cpp`; no shipped binary is promoted.
 
-The tank hydro v1 helper needs no new World APIs. Maritime CP13 may supply its compatible v1-preserving superset separately; its optional maritime v2 requirements belong to the coordinated boat/native change.
+The tank hydro v1 helper needs no new World APIs. The final common module retains its original sampler under the dedicated MechanicalTerrain owner, while ordinary maritime consumers use the coordinated CP13 path. The common bridge retains strict receipt validation; the tank subclass declares its bounded hydro profile inside initial roster configuration, before any native sample exists.
 
 ## Ordinary entry and controls
 
@@ -48,7 +48,7 @@ Original environment names recovered:
 
 The original metric panel separates presentation FPS from native tickrate, Rapier steps, coupled steps, native/physics/material costs and motion. The header's **Water settings** button opens the in-scene Water panel. It retains all twelve cumulative Water profiles and the shared Wave, spill and face-release parameter definitions. Applicable PressureFlow bulk/pour/inertia/gas controls are available alongside actual native readback. Staging does not change the running World. **Apply / rebuild current environment** explicitly recreates the current original tank map and selected vehicle definition; it replaces terrain edits, cargo and added fleet members. The confirmation is fenced by native World identity.
 
-The constructor parity adapter validates the same existing native bounds and dependencies as the cumulative prepared builder, before constructing or retiring a World. It does not edit a live solver or change native Water transport. The original FreeMass profile remains the default. Tank continuation now includes its Water configuration; native Wave's lack of exact continuation remains an explicit refusal, preserving any previous save.
+The constructor parity adapter validates the same existing native bounds and dependencies as the cumulative prepared builder, before constructing or retiring a World. It does not edit a live solver or change native Water transport. The original FreeMass profile remains the default. Tank continuation now includes its Water configuration. The recovered tank continuation format explicitly refuses Wave and preserves any previous save; this is a limitation of that tank path. The admitted 010B native CYPS6 format and boat voyage path support Wave. This recovery does not extend the older tank continuation format to use that new state.
 
 Changing a transport profile retains independently selected gas and scheduling settings. Turning spill off withdraws its parcel/full-face requests; re-enabling spill parcels also enables their existing ballistic prerequisite. Turning face release off removes its previously staged face-only tuning. All twelve profile values remain the shared cumulative references. Mission 010A's restored Fast Lip staging order (`045d852ed`) does not change these values: the tank fresh-world constructor already applies Gameplay first, then coast 256, three substeps, launch speed 512 and launch budget 1024.
 
@@ -75,7 +75,7 @@ The first source-built cumulative tank module is root commit `7a4e7fbe1`, SHA-25
 | `test_mechanogenesis_workshop.gd` | 25 checks, zero failures, graphical | Actual ordinary Workshop, drive/pause/equipment controls, Expedition and Quarry Works, four real frame captures; Xorg/OpenGL llvmpipe software rendering. |
 | `test_cumulative_navigation.gd` | Passed | F2 after 12 coupled turns returns to the ordinary launcher; the native World weak reference expires and active Rapier objects are zero. |
 
-The original `test_terrain.gd` initially passed 122 of 123 checks. Its remaining failure identifies a required shared mechanical interface: `World::restore_physical_state(execution, bytes, transient_granular_arrivals=false)` must rebuild optional granular arrival observation on the unexposed tick-zero candidate, before restoring the saved tick. The donor supplies this exact bounded option; 010C root/010B own admission. Enabling observation after restoring a nonzero tick is correctly refused by the existing World. No test predicate is weakened.
+The original `test_terrain.gd` initially passed 122 of 123 checks. Its failure identified the shared interface `World::restore_physical_state(execution, bytes, transient_granular_arrivals=false)`, which rebuilds optional granular arrival observation on the unexposed tick-zero candidate before restoring its saved tick. 010B supplied and root admitted this bounded option as `d4401d863d6015855b6a4d98a51bf798cdd268ea`; that failure is resolved. The final unchanged test remains 123 checks / one different legacy expectation: it denies the explicit ordinary-Workbench hydro request now supported for recovered boats. All physical assertions pass. The audit preserves both failures separately; no original predicate was weakened.
 
 The Workshop now exposes the existing **Bearing V4 (next build)** selection, separate from the stable default. It selects the donor's pressure-consolidation, gravity-bounded-berm and bearing-redistribution bundle; the tooltip explicitly retains the strict held-load failure reproduced below. Ordinary Menu/F2 and Shared Workbench navigation retire the tank owner before scene removal.
 
@@ -99,7 +99,15 @@ The wet comparison used one native worker and a 1024 × 512 original course. Its
 
 All three began and ended with exactly 9,720,600 units of native Water. These are different solver trajectories, not a claim of equivalent buoyancy, identical travel time or full dry-return qualification for every profile. The original full amphibian regression above establishes dry return for its original FreeMass reference. The graphical fixture synchronously rebuilds and steps Worlds; its recorded presentation FPS is unsuitable for a play-performance comparison.
 
-Tank map/reset/Water paths construct a private candidate, close the previous compatibility bridge and World, then adopt the candidate. They do not bind the native full/compact material owner: the tests explicitly read `mechanical_interval_status().owner_bound == false`. A final rerun against 010B's admitted custody fence and the combined tank/boat module remains necessary. No shared custody guard is bypassed.
+Tank map/reset/Water paths construct a private candidate, close the previous compatibility bridge and World, then adopt the candidate. They do not bind the native full/compact material owner: the tests explicitly read `mechanical_interval_status().owner_bound == false`. Final reruns against the admitted 010B custody/schema guards and the combined tank/boat module pass the actual reset, Apply, restore and retirement checks. No shared custody guard is bypassed.
+
+### Final common-module qualification
+
+The final executed application is local `0be0eaf1a7a30e714e8d55819696434d829f5d13`, public tree-equivalent `431c0d0e7fe7ef28ec139e006e36e25464e055cb`, tree `5aa5b592751945f944e4b65aab0417165069de1e`. Its native implementation is local `cb00a33e008fc418bbbf1ccf28edb7c203925adb`, public tree-equivalent `544f9aa195d28358c225623be6dbe22d734a9eb7`, SHA-256 `2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8` (9,070,960 bytes). The application adds only a verified portable class registry after the native build. Full receipt, exact source trees and fixture/log hashes are in the audit.
+
+On this final common module: full original amphibian **33/0**, frame restore **537/0**, cumulative Water configuration/lifecycle **428/0**, wet three-solver comparison **21/0**, original engineering work cycles **195/0**, graphical ordinary Workshop **25/0**, graphical twelve-profile Water Workshop **116/0**. These seven fixtures have no script/engine errors. The original terrain's single superseded denial remains explicitly failed. The original full amphibian completes 2,575 coupled turns, dry return at 2,541 and exact Water conservation at 9,720,600. Its eight-turn trajectory difference from the initial tank-only run is recorded rather than claimed bit-identical.
+
+Engineering work completes **7,487 actual coupled turns**. The dozer performs 221 acknowledged pushes and 392 native relocations over 79.80 cells, retaining all 1,040 Sand cells. The loader transports and deposits all 30 captured cells with physical mass 14.49 → 15.24 → 14.49; the precision excavator does the same for 27 cells and mass 8.25 → 8.925 → 8.25. Both stall on the original unaided loaded grade and complete with existing finite winch assistance; the reports retain that fact. The recovery crawler pulls a physical peer 30.23 cells across wet contacts while retaining all 850 Sand cells. Full phases and native/physical measurements are attached in the audit.
 
 ### Executed loaded bearing comparison and retained failure
 

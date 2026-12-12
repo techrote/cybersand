@@ -1,0 +1,1083 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010C",
+  "recorded_utc": "2026-12-12T04:43:21.359235+00:00",
+  "qualification_application": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "public_qualification_tree_equivalent": "431c0d0e7fe7ef28ec139e006e36e25464e055cb",
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "scope": "Complete retained010C audit and three owner guides; self excluded. Source/runtime qualification remains the original receipts; this inventory authenticates evidence bytes, not new execution.",
+  "files": [
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/.gitattributes",
+      "bytes": 67,
+      "sha256": "872b109d1c4a4e42ba2d5a8b9eb816f63c41989322588a4fb85c4038cfa2ac3d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/README.md",
+      "bytes": 20075,
+      "sha256": "5fefe613372ecb9494a14f4f53ae5850946651144d684c3fc820196851bc0329"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/functional-runs.json",
+      "bytes": 4295,
+      "sha256": "eacdf6e89d39017493bdc063aa0966c5773345ccedd35d82584eca935bf4a70f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/mechanical-boat-boundaries-reduction.json",
+      "bytes": 605,
+      "sha256": "7d7d506fee57039d26a390e37b22446a0c58a35e651154c951679ef758d0e344"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/mechanical-boat-boundaries.log",
+      "bytes": 646840,
+      "sha256": "e925f9b0120588df043de3fb4182594b25d5c7f799cdacb6ac283edf8b5aa882"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/native-admission-receipt.json",
+      "bytes": 1033,
+      "sha256": "a60aec74e633806fd0aeaeb281fd4b24325385dd42b5c36b417ecbfcfc7eab72"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/native-admission.log",
+      "bytes": 1104,
+      "sha256": "8409d3fb0528030aeefef270f8c6a92bcbaf5e7979a054c12252b4b84f8a0480"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/native-previous-contract-receipt.json",
+      "bytes": 352,
+      "sha256": "7740b8c1682d60c5ee8a11843da2fe0b1274c84fc8de97357421d9b58fac662b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/native-previous-contract.log",
+      "bytes": 950,
+      "sha256": "d5dbbf08026cbe7979ca1a2732f09c1136d0d139509a3a4e9955174f7d8c23fb"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/navigation-receipt.json",
+      "bytes": 20533,
+      "sha256": "840ae377b29412f9d165fd20423177e40601a0567a6f2478fb2169afb2c6d5c6"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/navigation.log",
+      "bytes": 17839,
+      "sha256": "2c5334d6e10ba50f8c3c59eb820895e365123157ab329f25c3ce403c88af47b5"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/water-controls-native-ui.json",
+      "bytes": 27654,
+      "sha256": "65e5c6ed2920a933d42aa4d5638ef110947f18cd987a96675d5c4ef939175807"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/water-controls-receipt.json",
+      "bytes": 30601,
+      "sha256": "95ae152f5d8c2da14fcf479f38ddf568bf4534e5890b8fdea33b6d8f5da778a1"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/water-controls.log",
+      "bytes": 23902,
+      "sha256": "7dc320153b256217d58bd6b14065919f9147cd974b57f4c4db9f5de0c6ca332c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/water-restore-native-ui.json",
+      "bytes": 14097,
+      "sha256": "ccdce1da21d84c8ebf519c915f84007a28776b5e7a58215e5f8395777df65bd7"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/water-restore-receipt.json",
+      "bytes": 15796,
+      "sha256": "84aff99257e34542f52cf08475fa1c2416c3fcf4029f765f317e248e429b3bb7"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/final/water-restore.log",
+      "bytes": 12255,
+      "sha256": "d46e9c11fe1b8b51d0ae74d7e87e6076ac2faef4c225627edea315856b68ef3e"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/frames/01-tank-expedition.png",
+      "bytes": 104546,
+      "sha256": "c6d5673d591afdef84963eb2dc5b890f33722119f2125cbb9c10fb16519270f9"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/frames/02-boat-water-coupling.png",
+      "bytes": 236779,
+      "sha256": "7092b52dd038aed43f1111b342b2093b06892a94c4cbbde29214537408a33f5a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/ocean-comparability.md",
+      "bytes": 12975,
+      "sha256": "d342b5e9bbfa5dc6580d1071c1e636e669a2d7f06d5cf94a450e2d5b15b08b54"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/actor-catalog-c37afac8.log",
+      "bytes": 302,
+      "sha256": "5a0f3246d4c5cdda2c428c9e7cc487e95b9bb21e3fce9b5913420c02a8b54dca"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/catalog-baseline-comparison.json",
+      "bytes": 1375,
+      "sha256": "3b57fa95fcedc9474472229e840e796b2dc8eacf7b2c10b5b4553f7c8d53bb2b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/catalog-baseline-comparison.log",
+      "bytes": 1387,
+      "sha256": "3d8043bd2d9bccfff65aece0aa91dbf4ee9e97d576fa2e975b2d59369557f557"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/combined-boundaries-receipts.json",
+      "bytes": 2471,
+      "sha256": "0647899d5780c768fd8e56e200cb931ed28e736381a85ab640d8175fd73ad5bf"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/cumulative-mechanical-workbench.log",
+      "bytes": 827,
+      "sha256": "295b6f34d3a5a3ddd44c655c32dcd737195bb9fef8f6cda98ed21c46375e80bc"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/mechanical-retirement.log",
+      "bytes": 6252,
+      "sha256": "33626051fac96c473f5e9037aa72c968747716fe811b0c72a07f9d2d77e0fee0"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/native-admission-c37afac8.log",
+      "bytes": 850,
+      "sha256": "5f05faa2fe7e0d3ce3677c7621ff5b58aed5d76b25a8ce819d510fb899e3f539"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/rapier-property-frontier.log",
+      "bytes": 14930,
+      "sha256": "f1d25eefa98e7f2d1b19c07f23f32e4a4efe59366c3a87e7df967e190baa0bdf"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/rapier-roster-admission.log",
+      "bytes": 2243,
+      "sha256": "b3189c101e632b1d9441db4b25f76faf1cdb3a6f68391b8569ed204b68e50478"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/rapier-roster-lifetime.log",
+      "bytes": 4313,
+      "sha256": "87b63564f649fb881f56b52047ef1c1cb5d31d846653f2bb98138f4c881aaf9a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/rectangles-memo.log",
+      "bytes": 299,
+      "sha256": "b05f25b94dbce9fe1ddd47556938bed673c840131882250bde237aa34b32c572"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/tank-core-shared-seam-qualification.json",
+      "bytes": 3300,
+      "sha256": "9a80b6f0c3f7921afe59c2d244236508af78a0658ccb2f93089e7de3e5997b83"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/water-accessibility-graphical.json",
+      "bytes": 2648,
+      "sha256": "946d0d02996a8b90f9b9f86a51e753d2211794285320b7f1d422fc07dd393adf"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/water-accessibility-graphical.log",
+      "bytes": 3394,
+      "sha256": "689453dc25e97de95480710056e648cad0092d9c04cd6062456b49d08f399c4a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/water-controls-f991aaad.log",
+      "bytes": 24889,
+      "sha256": "35387e5c018c5698a1cda9c70419afe5ded2200e2d5966ec334a842d1ceb47d5"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/water-restore-before-c37afac8.log",
+      "bytes": 14053,
+      "sha256": "9e4aa205e47c8bdccf81e07e34c18edbe275210b471ba031b0314b76baf69d60"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/water-restore-fixed-f991aaad.log",
+      "bytes": 12194,
+      "sha256": "9d8428e3269616965de1d395cb1420ad933aab67d5f69c01c506392205232fcd"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/workbench-canvas-reopen.log",
+      "bytes": 788,
+      "sha256": "4311ffdf2795e2ca63b18ed065ae2fb926a1aa80bd4b5e4686c26ef207a41d10"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/workbench-canvas.log",
+      "bytes": 790,
+      "sha256": "8c34ac3f90068a3b42cca1380ab9e6907c0aa70427f8c315eda80d272d77ed2b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/previous/workbench-file-transaction.log",
+      "bytes": 6370,
+      "sha256": "48096557998f3cd825b4a9f3815163325d648b81ecabea60e9cebd1bbbc5f73c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/receipts/display.txt",
+      "bytes": 26139,
+      "sha256": "da80e5d633bbd0e58d8cf8a939a2600a1fbf15a865ed8730b67efd4f6fe21e79"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/receipts/evidence-manifest.json",
+      "bytes": 7486,
+      "sha256": "995aff485a80eea27a772c7b3d5c833cd0727285cc42ce26189d10bf698c9181"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/receipts/native-build.json",
+      "bytes": 1702,
+      "sha256": "d46c96f30a08bf488af8004815ee38c0a4c8a0201f4fd9208bbabf39e0c29e7f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/receipts/ocean-comparison-review.json",
+      "bytes": 26262,
+      "sha256": "17428d8826d43ffcbbfa42ea230bb06de3bd499ab89bb04152c5f8329c938de5"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/receipts/progression.json",
+      "bytes": 1648,
+      "sha256": "68cf3027dfcfebeae3dff11c61a3ee906950787a0167934163bbac92538a4feb"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/coupled/receipts/source-and-tooling.json",
+      "bytes": 5672,
+      "sha256": "b6ccd8e649a083d0824d39def33fd876a5afbb4837d53ce532b0ddae4891a781"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/.gitattributes",
+      "bytes": 17,
+      "sha256": "e34dfc770c4134767b196cb2b64de704c438d4edd8ce88d8d7c0bc88dcb6e2bd"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/README.md",
+      "bytes": 11526,
+      "sha256": "9070ec5a46b53f02e579e0b17f582f4d97e3420fa944595caac024391da50828"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/comparison.json",
+      "bytes": 9497,
+      "sha256": "f19b521f1b4caaa5c5cd1d53f354950c51a76b921cbcc222f9f4dd38e821040e"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/default-and-construction-source.diff",
+      "bytes": 69988,
+      "sha256": "a6ca8d8833c49a02bb4272320bfd7a9b12c1218ad46d42a6d79cbc66fd946c54"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/display-fixture.diff",
+      "bytes": 2536,
+      "sha256": "c6f9e7397b063763c2310099212f668570009cddf8b364554accddebe1d7152a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/logs/cp13-build-command.log",
+      "bytes": 2287,
+      "sha256": "3050ac5017a8a501c8e4cd7fa129a36384c1b05f3014c150fe6c8bbd9c598ee6"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/logs/cp13-build.log",
+      "bytes": 21954,
+      "sha256": "c682010ad0052a456c53749747b3e448749e733d3ca627a35abfe83574e1bfef"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/logs/cp13-editor-import.log",
+      "bytes": 74820,
+      "sha256": "8502ae6e180ee45b787f2c4b50fb88ec438823b17a3b3382a88d856587756cb6"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/logs/cp13-graphical.log",
+      "bytes": 48021,
+      "sha256": "70dc9e201d59b7f355c84dd3b42dc80b14571b5812c44c35f20b7ef94b841d54"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/logs/cp13-native.log",
+      "bytes": 1895,
+      "sha256": "afb0174adbb5368649f4ccfeaf99f4d8abaaebcafcc5816e4c003765c792ecf6"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/logs/cumulative-graphical.log",
+      "bytes": 91031,
+      "sha256": "f9e4ed9731fff1c353ab13b3bdd4c395816f2e3a3029fd1c7df906baa0306a4c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/logs/cumulative-native.log",
+      "bytes": 1897,
+      "sha256": "0f6208cefb633c0e6deffff9a28346b46af8968c67bde95d56c97f13462c4faf"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/manifest.json",
+      "bytes": 9501,
+      "sha256": "f382e7fc459790e90e57b505bc8f9e92f06945e5d37f14de5c620fc071d1ec6c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-compilation.json",
+      "bytes": 27552,
+      "sha256": "52ca724a6b29d3c72cc4e32cc79fc940c5dcd6d8ed9b721414816e9dfe134a61"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-editor-import.json",
+      "bytes": 267,
+      "sha256": "21af1e3927c23a2ebc3335ea1a28eb448d159b1d5340fa8731b9761b2bf97222"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-graphical-display.txt",
+      "bytes": 26139,
+      "sha256": "8c199cb663676d9b3b1a4c686771c390a4203e9cac0b317616f1a034b3d2d425"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-graphical-process.json",
+      "bytes": 1965,
+      "sha256": "074bbf3cfdcc0a723704c9b576217e24cb5db2e30fb028308bb7020bfe132b48"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-graphical-result.json",
+      "bytes": 75374,
+      "sha256": "5dedd55262db5bf609bff5c0a8fb941237463383d67d9a54d5323005d7fc19d5"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-native-process.json",
+      "bytes": 2101,
+      "sha256": "ae89af8389f96eb1b743259450e81a7865cc7b03c293661b036970057de896a2"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-native-result.json",
+      "bytes": 1784,
+      "sha256": "f4e8bad30f84d30ac159c363f77c534a8bcb7f25ceec8f2d812dcad7f6d3590d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-plan.json",
+      "bytes": 5670,
+      "sha256": "0056a4f82ccc1073314ee7db70b4992980fa527c44f1f834d5fb3b6f0485ff7b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cp13-runtime.json",
+      "bytes": 3616,
+      "sha256": "dfb08fb7fe54b0b194a1b9450ae4a5bdc49fc57682e3d1956d86b5f088bc2d94"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cumulative-graphical-process.json",
+      "bytes": 1194,
+      "sha256": "d069a0405b1a8b0ff8cb2dcccb53abe4371efce829597fce257415a411e040e7"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cumulative-graphical-result.json",
+      "bytes": 143323,
+      "sha256": "be6a014f8fc7647322bab9bf900f6d2c57ad699c720a2ddb358c2af3339bcd39"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cumulative-native-process.json",
+      "bytes": 1050,
+      "sha256": "0a2e732e2704f18517e9101e76ce75f4373d99567d2c9d8d2fa9e0d262697574"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cumulative-native-result.json",
+      "bytes": 1786,
+      "sha256": "9c5a22febf524ed859eb8f836dbdd9e2cd6051da68a32ab84c08e87b7b56658d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/cumulative-runtime.json",
+      "bytes": 1702,
+      "sha256": "d46c96f30a08bf488af8004815ee38c0a4c8a0201f4fd9208bbabf39e0c29e7f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/cp13-ocean-comparison/receipts/xorg.conf",
+      "bytes": 709,
+      "sha256": "be4876480c6151b4eacbc1a4b4fd54e94588b7eeaeecb92c8ac20433cd581766"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/handover.md",
+      "bytes": 29505,
+      "sha256": "6952c2840ed8e3511bd0ce767515e6dccc83523ca7cd1a9fac1c92b21ea6d0e2"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/README.md",
+      "bytes": 27567,
+      "sha256": "7c09a73db6586e046feaabf05e8be35cb124c21fbef2da6beb530c8d38fab274"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/early-combined-core/cavities/console.log",
+      "bytes": 41712,
+      "sha256": "c215c210b3ae47720e95dc223cdb266e246bc45241a4b56fdc0f4fa22f239a63"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/early-combined-core/flooding_workbench/console.log",
+      "bytes": 35360,
+      "sha256": "eb667fd73578c9fef7cd73e2af87e6c62dbdc41d67c0a724b896952e6990fb51"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/early-combined-core/geometry/console.log",
+      "bytes": 5678,
+      "sha256": "2cc248b8a41f778e12332e741aa3e45b8f47d44e8a7dedbf5d2691c8ee9a9b03"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/early-combined-core/hydromechanics/console.log",
+      "bytes": 21875,
+      "sha256": "110116b7df8f978741e209dcfcbb434833728390f311e0cdfdff2a64126394a2"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/early-combined-core/summary.json",
+      "bytes": 4798,
+      "sha256": "341561ed14af63dd8720a5a84b2efd1bf97a8d210f9094845830c5a2ad6a2fda"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/early-combined-core/worker/console.log",
+      "bytes": 266,
+      "sha256": "30628f47f4b3861ce64611f2d2150bc69c340651c6423f22ea7ec5e5890fd8f1"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/cumulative_pressure_checkpoint/console.log",
+      "bytes": 727,
+      "sha256": "5014ac994b476d088a1dc560aae29e54309ddc5f505a8cb037539a56ffc967c4"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/cumulative_pressure_checkpoint/results-from-console.json",
+      "bytes": 651,
+      "sha256": "835281dbc66268898e4e8f5954d2ee9aae5f46179e3d2483e6ee4dba5920dc30"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/cumulative_pressure_voyage/console.log",
+      "bytes": 41195,
+      "sha256": "a60ae8c8396f2bf1f264e9d558c535e8d8b43672f09eb36518fd4c6ed8dc1d8b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/cumulative_pressure_voyage/results-from-console.json",
+      "bytes": 69647,
+      "sha256": "76e70f7fd7743815164334049383f9031bc5f2279fe35f4d2b8acd26f990454f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/driver/console.log",
+      "bytes": 1263,
+      "sha256": "683cb1d9c6790c4e84a758dd42aaa3fc7ffd2d495279c6c0512eb62e7e317b3c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/flooding/console.log",
+      "bytes": 510,
+      "sha256": "5e1893042de7291cb4801f51d7e2302ea50dd581ce649530ad90d242aeaa8ebc"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/flooding_workbench/console.log",
+      "bytes": 37180,
+      "sha256": "e3baf5f90324a2056a27ef107b7eb4bfa713c6ec7255c08d453de7a7fa83ce0e"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/flooding_workbench/results-from-console.json",
+      "bytes": 66144,
+      "sha256": "4c11bde70acdf58b8975cfbab4bef65ad42959e57a4097df09bacbebf49d8912"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/marine_depth/console.log",
+      "bytes": 52917,
+      "sha256": "c20d53054a74379385e2875d3d3ffee5b1e8a38f20185f4444df8262a00fd4d3"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/marine_impact/console.log",
+      "bytes": 10423,
+      "sha256": "664a03ae3e6b96b62adfc95382723db05d583d187eee656c58e3490f35e01f84"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/marine_rough/console.log",
+      "bytes": 36333,
+      "sha256": "240918ae400d21419d7990cb8698cb15c81a2647fa98c390f5ad759d9d4179ee"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/maritime_equipment/console.log",
+      "bytes": 5867,
+      "sha256": "04132dd298c156a474845e70cbd0224f0fdddd95e7d27eadef32c2336fbc7ad7"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/maritime_equipment/results-from-console.json",
+      "bytes": 2257,
+      "sha256": "1b7d47fe1f858ca196682eb107be0b8b650d20ffd9efd3b9ee5a0e8ea729959b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/original-run-receipt.json",
+      "bytes": 8295,
+      "sha256": "c83178ef88efcbf2412fce67a70efe0a797c31ffd2c6416251a3a68a5bab8dfe"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/pressure_mechanics/console.log",
+      "bytes": 1441,
+      "sha256": "e447a42388e2d5b2e58cb2f8592d828f3d1b126f0a9748b6cbd88326aae84784"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/summary.json",
+      "bytes": 6680,
+      "sha256": "08ba86dde2467c7b7a6659e523038650b0a745a8560cb1b669935c9b35f101f0"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/towing/console.log",
+      "bytes": 1883,
+      "sha256": "0b9fa77a654b789ecb1e6177012f61a539341855e420a3c74af02887885f13ed"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/voyage/console.log",
+      "bytes": 32445,
+      "sha256": "d7f92cd485cd7d601fb5fdf6f2a17181a54d29a1d3113239328d7e6c79d43f52"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/voyage/results-from-console.json",
+      "bytes": 54383,
+      "sha256": "59ba7c6029cc9604484c80dea27557a648ea17f0d00c01b645340a97c0bc91d2"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/workbench/console.log",
+      "bytes": 329482,
+      "sha256": "b28e12bfe2dbfd9414e96764132ed65d8330b8ae5f4990600250eda557facc26"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-functional/workbench/results-from-console.json",
+      "bytes": 639699,
+      "sha256": "aa1ffa90dc4f880039d70bafbafdfc4bee038694677b7472d688626b1087d62b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-native-principal/large_native_principal/console.log",
+      "bytes": 1897,
+      "sha256": "0f6208cefb633c0e6deffff9a28346b46af8968c67bde95d56c97f13462c4faf"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-native-principal/large_native_principal/rows-from-console.json",
+      "bytes": 1786,
+      "sha256": "9c5a22febf524ed859eb8f836dbdd9e2cd6051da68a32ab84c08e87b7b56658d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-native-principal/original-run-receipt.json",
+      "bytes": 1050,
+      "sha256": "0a2e732e2704f18517e9101e76ce75f4373d99567d2c9d8d2fa9e0d262697574"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-native-principal/summary.json",
+      "bytes": 962,
+      "sha256": "4548f984516d4b9c83acce92d91c4fff8c15c2bba949aa517d4da33b102e0dd0"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean/b-final-ocean-display.txt",
+      "bytes": 26139,
+      "sha256": "8ae16d0a41825c0797bb48832d6e5e7e15efb8d5898bbc1e5f466f56054eca29"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean/b-final-ocean-xorg-console.log",
+      "bytes": 2043,
+      "sha256": "2458b33c0a8f5111ecc9f261996eb64d67e2e5bb78a3a0974a5ff833fb476e1d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean/b-final-ocean-xorg.log",
+      "bytes": 55786,
+      "sha256": "3cd18d2ae99e01ca14b1baa3e068d181a7fab0e6f11be98e17eab50cfad435ea"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean/executed-command.json",
+      "bytes": 969,
+      "sha256": "4d3960c133ffe93d6617f6233838d42202e1df267196f646fa05644226db62a9"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean/large_display/console.log",
+      "bytes": 92142,
+      "sha256": "1cb2964d887eb7301f97b6a3513e130ae56c08e58360547770548aa880d05ba4"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean/large_display/results-from-console.json",
+      "bytes": 143371,
+      "sha256": "6ca26aaf6c9679fb565142df8a597f89368e22547d154e0ce0127d2190664d21"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean/original-run-receipt.json",
+      "bytes": 1264,
+      "sha256": "34ff199380cc63d4ced83e527a2152164c899b26b51f0dc4ee134a0445e04927"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean/summary.json",
+      "bytes": 1110,
+      "sha256": "8eca173ee2d42d8f9fa5c1515bb3650c7e0d7e1e821bd0b30f25a4aab67efd1b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean-dummy/b-final-ocean-dummy-display.txt",
+      "bytes": 26139,
+      "sha256": "8ae16d0a41825c0797bb48832d6e5e7e15efb8d5898bbc1e5f466f56054eca29"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean-dummy/b-final-ocean-dummy-xorg-console.log",
+      "bytes": 2049,
+      "sha256": "d92b4fbdf0f05a22e6abae79492fc5461099acad5cf93d3094ed2a1d9e7473c1"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean-dummy/b-final-ocean-dummy-xorg.log",
+      "bytes": 56092,
+      "sha256": "ccbb07c562ce3659916abce5b81827c797be35fb5cbc008afde9199896d38208"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean-dummy/executed-command.json",
+      "bytes": 879,
+      "sha256": "e2dca72e7783065100a99d667550a3f3f4d5346edbd55ecbb41e9c98a5bc759b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean-dummy/large_display/console.log",
+      "bytes": 91031,
+      "sha256": "f9e4ed9731fff1c353ab13b3bdd4c395816f2e3a3029fd1c7df906baa0306a4c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean-dummy/large_display/results-from-console.json",
+      "bytes": 143323,
+      "sha256": "be6a014f8fc7647322bab9bf900f6d2c57ad699c720a2ddb358c2af3339bcd39"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean-dummy/original-run-receipt.json",
+      "bytes": 1194,
+      "sha256": "d069a0405b1a8b0ff8cb2dcccb53abe4371efce829597fce257415a411e040e7"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-ocean-dummy/summary.json",
+      "bytes": 1028,
+      "sha256": "f9eaaf2d5eb185aed50b3ec5431117087f7a536c4a4731921551e33582d3360d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-operations/harbour_rescue/console.log",
+      "bytes": 16955,
+      "sha256": "e7cd3362b81661f381b273e833389c0128d8a23eee0d33c3e061cec0da33e29c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-operations/harbour_rescue/results-from-console.json",
+      "bytes": 9371,
+      "sha256": "b7a252759bd94b65d1f5e54c4a9f52c99d93081371aa8e340895a7feef3ef396"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-operations/original-run-receipt.json",
+      "bytes": 1711,
+      "sha256": "8cf03e4720d62401587a60f4512d5b48635ca4c56faac7a65973f505dc00f31a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-operations/submerged_navigation/console.log",
+      "bytes": 95261,
+      "sha256": "9b5c82a01ddc85c1a71a75e171a034e05a18939515ee27ac474916b4294d3541"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-operations/summary.json",
+      "bytes": 1456,
+      "sha256": "8d05e6a2631d130ce2d40b5eddc0b760d888e208d85ec4b017f4d5513b10b5b6"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/marine_flooding/console.log",
+      "bytes": 9414,
+      "sha256": "aa640891cce5559ae2b0f48641e6d89f4838d992f758d45682747ba29148ec07"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/original-run-receipt.json",
+      "bytes": 3838,
+      "sha256": "268be3dd1f2c32eca919c6c66abbec28772398d8086353535a2781e10217682c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/pressure_checkpoint_original/console.log",
+      "bytes": 682,
+      "sha256": "f044e60a7241eefb318fe9646dd2083d4f409490471386f64abdf15d4f6a16af"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/pressure_flooding/console.log",
+      "bytes": 5195,
+      "sha256": "e12eceb957899b16cb07e4e5c34e5740341e59981838da92c5c4d9e6a3c799c4"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/pressure_voyage/console.log",
+      "bytes": 132503,
+      "sha256": "47a6e31fbc980fb7094ac299b30afba60e9be711bbdfc0e6a2ec74a4ef123741"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/pressure_voyage/results-from-console.json",
+      "bytes": 157260,
+      "sha256": "4e5986b15943cd96440007a48885079195b4a8f129d83c1ec80e9c5962c4faab"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/pressure_voyage_standard/console.log",
+      "bytes": 40945,
+      "sha256": "835c888f66f9aee3d8ced7c118dea0c0ce5e3e71215f73f9852d1798b2ae259c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/pressure_voyage_standard/profiles-from-console.json",
+      "bytes": 69381,
+      "sha256": "6434294bfea6dad1634fa7d9a037d03ea45f8e3da8def5a37c79e11c1cb54ebc"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-original-contracts/summary.json",
+      "bytes": 3298,
+      "sha256": "12b141429560e018060a99e8f9b1eb09d7d085ca45464c012a9652b318922d6b"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-pressure-ocean/original-run-receipt.json",
+      "bytes": 1203,
+      "sha256": "ed8fe5b636a15fab2f0deeca4bfcaf01b0ab8fbd3888cb596bda4be609719c7c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-pressure-ocean/pressure_workbench/console.log",
+      "bytes": 5573,
+      "sha256": "8284c07ce2a5aa0448c8b4eda78201005a6e13c6cea9dc8e697ea4c86448bf0e"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-pressure-ocean/pressure_workbench/results-from-console.json",
+      "bytes": 9483,
+      "sha256": "50d764fb2d8f4e83e8fa1fe29a143435eecf85ba0a0e5f10ae1c95baaf8b1726"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/final-pressure-ocean/summary.json",
+      "bytes": 1031,
+      "sha256": "38e95afbc5a07216588a7c02eebc22821c9c5360648bed326592ddc68c2a0809"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/manifest.json",
+      "bytes": 15578,
+      "sha256": "528c76c0e05222f7242a99fd2db55e1594fc51077d0f706676195f74c7c59e6c"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/asan-ubsan-receipt.json",
+      "bytes": 1624,
+      "sha256": "976a8d9d01d7d90d791b4479576b49e72c4a5fdd35bafaf907b427a7fcc04d59"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/hydromechanics-asan-ubsan.log",
+      "bytes": 929,
+      "sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/hydromechanics-sanitized.log",
+      "bytes": 222,
+      "sha256": "999611800209acf30cece6aeb91a733e6cf9edae7fbfffb0d059915d59f2c185"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/hydromechanics.log",
+      "bytes": 929,
+      "sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/pixelboat_compartments-asan-ubsan.log",
+      "bytes": 113,
+      "sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/pixelboat_compartments-sanitized.log",
+      "bytes": 222,
+      "sha256": "85207a6dc842a5b8bf2c98bd8923aa7c688bd07a6a190ebf99ec07dabf6ba744"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/pixelboat_compartments.log",
+      "bytes": 113,
+      "sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/receipt.json",
+      "bytes": 2665,
+      "sha256": "06470a0df2f9cba54333fb1aa3ab699e52db70c1bf88f8fa409d8f5e1243f32d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/native-headers/sanitizer-receipt.json",
+      "bytes": 1816,
+      "sha256": "5fac7e12d48baa7192603cee4aaaad88e7e5184ad6ab3eacfb20c6f16a51a9e2"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/provenance/donor-authentication.json",
+      "bytes": 5941,
+      "sha256": "6f448affe7e865e2f9872d5f64346f24023ec1a1d7ca930d1e071597d5bfddbf"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/provenance/executed-source.json",
+      "bytes": 23482,
+      "sha256": "017feb41fda5573281dd12904c67b30e13823a1b9b58d2f95982881e4219389e"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/provenance/final-fixture-source-custody.json",
+      "bytes": 14425,
+      "sha256": "8a77c1a0ef33f3842f40f0518063f4bcf331546a20ec6d2bc24309d1ff91ddd2"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/provenance/final-native-compilation.json",
+      "bytes": 31622,
+      "sha256": "15a0db1d9bd6ab9bf6d4619c6f742e88770ecd0a2d290f4e6eed6539f870aa9d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/provenance/final-runtime-receipt.json",
+      "bytes": 1702,
+      "sha256": "d46c96f30a08bf488af8004815ee38c0a4c8a0201f4fd9208bbabf39e0c29e7f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/provenance/native-header-final-equivalence.json",
+      "bytes": 2467,
+      "sha256": "a7657eb4e3a8c8437357cef9f50e44cbd193465e05dd62f326c14ab14f931059"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/provenance/successor-refresh.json",
+      "bytes": 11140,
+      "sha256": "6a0e443c741c72d601504c2cdcab48b35d83ba4ef9a202f2ea0ca6d384f2d64a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixelboats/provenance/tank-v1-adapter-source-receipt.json",
+      "bytes": 450,
+      "sha256": "edf4d4621f3be0ed08e831bc0c1a75b2852360f9bbfbefbafd3ca6b37337e1cc"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/.gitattributes",
+      "bytes": 100,
+      "sha256": "7269f10ca3c1e491990310ddd5ad34d7eeb00af47147d862e167f5c3bb3e7317"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/README.md",
+      "bytes": 13831,
+      "sha256": "21f73914ffa85ba2a315640b05e2d1b035bc94c75a17d3977acb6981d076674a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/bearing-loaded-traffic.log",
+      "bytes": 39414,
+      "sha256": "b9337900a9b91dff80b7d24a8bd459060615713393f31b8185a068e7c2fd5157"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/bearing-strict-restart-failure.log",
+      "bytes": 20855,
+      "sha256": "97aa0115af3d78a0b07cb4c724bf54bc82dc56dadb18ad7e123cbba9220eb91a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/combined-amphibian-early-roster-construction-refusal.log",
+      "bytes": 842,
+      "sha256": "f9776131d13a882b8df0877bfe75b1e689e09ea6231c3192c1a6fdc740286c59"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/combined-amphibian-roster-corrected.log",
+      "bytes": 3539,
+      "sha256": "42dce19d2ff9c12c884e700bcc0d0ab91f8bea2da254cb8c91df93b8c36a2cb4"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/combined-terrain-superseded-expectation.log",
+      "bytes": 633,
+      "sha256": "dc2d80f33cbc33cb80d149a42a72cb8b2ed71c829d35d892a9b706d1e123bb73"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-amphibian.log",
+      "bytes": 3537,
+      "sha256": "fd6b19b0aa1c0ec861b54d1ef061b832e25caa8868ccd5a9630605aaee4fac20"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-fleet.log",
+      "bytes": 15434,
+      "sha256": "bab46b4ae625c4906f94b129dd343a9db99259b6517d2f5c97e763b8887cce47"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-frame-restore-corrected.log",
+      "bytes": 20990,
+      "sha256": "9bbf10abc3afdf75201e2bd9bab2e4092b29d9502bf3d8dd185edbedc810a49f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-frame-restore-initial-failure.log",
+      "bytes": 26262,
+      "sha256": "40d441c4f02a75c659c35b1632c4c478bf0131fc076d46a530dcb0db5a502482"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-locomotion.log",
+      "bytes": 12779,
+      "sha256": "0ae406f5b5e5339a8fe9fbffe63fdc7c88e04076280931c2d509c61d698f450f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-mechanical-material-work.log",
+      "bytes": 9366,
+      "sha256": "9d56a9d7a29bc0b3177add4e5a1cd142e529e15ee9ae5095cc68c51dac4c07f9"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-native-equipment.log",
+      "bytes": 13485,
+      "sha256": "caf5404fff252ea278dce7b4fae07789e57d07d0c13e771f1d3cfaff3918ca3f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-navigation-corrected.log",
+      "bytes": 639,
+      "sha256": "e3a1a88f579f16b651b9a479f3743ed09b36c6900f5a97b95e5f504445ffac92"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-terrain-arrival-failure.log",
+      "bytes": 641,
+      "sha256": "c54514b3d32c1af87f51c95af23a537c05404a3cdeb4db532ba8a16cd20b52ae"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/core-workshop.log",
+      "bytes": 1076,
+      "sha256": "4aad5b95b47ee5bc5776fbebebdbd14b9486b17034f8e5b1cfacb8744527aa6a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/final-amphibian-01.log",
+      "bytes": 3538,
+      "sha256": "63a87c3bf02fb2763b9217bee9815b93e208b96a670722b489ac09c5d7a44cc7"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/final-engineering_work-01.log",
+      "bytes": 13751,
+      "sha256": "49691a80b3837c7ad094e7af4ef32c461cbf193d43d2357fbe6ee205573d5b81"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/final-frame_restore-01.log",
+      "bytes": 21174,
+      "sha256": "2e8a3b889fdc033e011ab2c4667f1f17d52a9964dbfc935419030296cceb91ea"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/final-terrain-01.log",
+      "bytes": 633,
+      "sha256": "ae425071d191e9c5625556fb237066860682862668c4e7b7c2cab5b7efb39f04"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/final-water_configuration-01.log",
+      "bytes": 1957,
+      "sha256": "7b53aaf48c59e00968b15ac56428ba6a30f3f3210aba3b11c07ed272de76c166"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/final-water_coupling-01.log",
+      "bytes": 1785,
+      "sha256": "95c964b601183607ed5e6dbbaaeea75b97e692fa79721f69ebbea4d7ec4303fb"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/final-water_workshop-01.log",
+      "bytes": 2464,
+      "sha256": "1ce7b22ee5cf018dfdb56441bb2e9e00c98ea6ce8606a7051a5ed8d2eddf14c4"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/final-workshop-01.log",
+      "bytes": 1305,
+      "sha256": "7c438d31fa9c86a262a2f2416bc5dbf211e772b27f0ee6b253ee2bd734fbb92a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/historical-windows-strict-restart.log",
+      "bytes": 20831,
+      "sha256": "837fb953b1dbd766fe3eae7d9e259635b07fb4c36079162b403b1198618e0c0a"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/water-coupling-diagnostic.log",
+      "bytes": 1780,
+      "sha256": "b165a08be0924e373f467e8aeef002ebdc334887ccabfd3cc95290dc97e22033"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/water-profile-diagnostic.log",
+      "bytes": 1958,
+      "sha256": "a62ea5127d02838a924cbd001c17219512db9c74d02d96a6a7774c78449f7a2f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/logs/water-workshop-diagnostic.log",
+      "bytes": 2264,
+      "sha256": "230c085544ff31ccef90c2068738998a1b99520ff8a12c19ca5678e8ed6edb24"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/manifest.json",
+      "bytes": 16793,
+      "sha256": "fb7a81327442a1158823393136b087d3911ad83877a1ec34accfff24063a5678"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/bearing-diagnostic-results.json",
+      "bytes": 45194,
+      "sha256": "91c24adb996078df3a4e07e331c648e900b91522cda9ff6140174c4f642e6b45"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/combined-core-attempts.json",
+      "bytes": 12441,
+      "sha256": "7b58f9565eb7345fcff1335f07cec9b75beee2571d80f68b16d1697ab2651710"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/combined-core-native.json",
+      "bytes": 787,
+      "sha256": "8999edf64a70243e6fba0dd6574e8951262d86d3424b3e63fe18149be0f41757"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/final-common-native.json",
+      "bytes": 1702,
+      "sha256": "d46c96f30a08bf488af8004815ee38c0a4c8a0201f4fd9208bbabf39e0c29e7f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/final-graphical.json",
+      "bytes": 5076,
+      "sha256": "b6fbb08eeb12643fcb7d8e303268b7483d82ff64a0c58be4fe6d8c3b977b7aea"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/final-headless.json",
+      "bytes": 68794,
+      "sha256": "34cb7ad5627c84591908dd91303463450fbb38d97218f998b9c2568f542e96b7"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/historical-windows-v4-reviewed.json",
+      "bytes": 16059,
+      "sha256": "893df26203ee860061e498423102365cdbc2c03809f7a2b7c29f0f9abe37b801"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/tank-water-native.json",
+      "bytes": 621,
+      "sha256": "d1c088609d408e613db96b3ef6bcc8c6db91266d55a002ca1dac55de7fe632ca"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/pixeltanks/receipts/water-diagnostic-results.json",
+      "bytes": 9232,
+      "sha256": "09576696cef162e782ccdc49926a52664e0be6c3ab731bd138b4033e564efd33"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/coordination.json",
+      "bytes": 4594,
+      "sha256": "f3aa78d2175b73c4d1b05009df56a47b0de1abb82654df2fa5b6c408fe78f754"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/docs-sparse-intake-attempt.json",
+      "bytes": 891,
+      "sha256": "1eabd0f06efa85137ea2b6e9b43086f979bb8e17d18246e900e8a68616418de3"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/documentation-final.json",
+      "bytes": 470,
+      "sha256": "e595651e50b7f5eb7de28a748eac6f7a986ee83bd59fedf772054b780e736566"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/final-validation.json",
+      "bytes": 3182,
+      "sha256": "d206cd519fbb49752a663aea50fc8dd6ecce6728fd3eb11fa81bd4d0306e11f2"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/historical-m11.json",
+      "bytes": 308,
+      "sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/native-build-receipt.json",
+      "bytes": 1786,
+      "sha256": "97b9baeb98b290cb061b6984aa6746e51587db427d96b0cfdf8b44bd8a3e432f"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/native-build.log",
+      "bytes": 29319,
+      "sha256": "db544f020b06a5a01873b93d8597b37b886deaafebbb54196ee5c3453ae16ae5"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/native-compilation.json",
+      "bytes": 31622,
+      "sha256": "15a0db1d9bd6ab9bf6d4619c6f742e88770ecd0a2d290f4e6eed6539f870aa9d"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/native-editor-import.log",
+      "bytes": 2085,
+      "sha256": "a1bf9265321b82f9ece4c144ec22b35bf5e7654c5ef9838aa80cc834034e9a13"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/repository-provenance-diagnostic.json",
+      "bytes": 2857,
+      "sha256": "4ba7e3554c211f16d3c5b0d830b62708d480062f2067b26a336668f32341a68e"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/repository-sparse-intake-attempt.json",
+      "bytes": 3705,
+      "sha256": "20c7ab304a9dbae47412110a07d3ad473588046110b80b7db68bda294ec8ecc8"
+    },
+    {
+      "path": "docs/audits/cumulative-development-baseline-010c/root/retrieval.json",
+      "bytes": 491022,
+      "sha256": "070c9359e81731e8c8e0ef1b8660ae8b6ef1090906f56de1eacad2269c0ac98f"
+    },
+    {
+      "path": "docs/operations/cumulative-vehicle-integration-010c.md",
+      "bytes": 18764,
+      "sha256": "2b1d44521f56bb85f7d9f180b2efb75c17e0ab49bcc5d124c41718e3228874c4"
+    },
+    {
+      "path": "docs/operations/pixelboats-cumulative-010c.md",
+      "bytes": 31471,
+      "sha256": "ff183cd48b0f08b60b9e78af62e1563fa36ef8f80daed9b77894f5fe4723594c"
+    },
+    {
+      "path": "docs/checkpoints/cumulative-development-baseline-010c-pixeltanks.md",
+      "bytes": 20721,
+      "sha256": "6b2460b767df7d9c4215931f7f21fa1a52527858ad31b1268b9da12ae65e4428"
+    }
+  ],
+  "reviewed_markdown_documents": 9,
+  "local_audit_link_destinations_checked": 88
+}

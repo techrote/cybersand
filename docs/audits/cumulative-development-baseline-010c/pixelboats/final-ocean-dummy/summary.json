@@ -1,0 +1,25 @@
+{
+  "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+  "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+  "uncommitted_product_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "uncommitted_product_patch_bytes": 0,
+  "project": "/workspace/scratch/0765483ff21b/cybersand/godot",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Original selected vehicle fixtures on actual cumulative application; hosted Linux runtime, no owner-hardware equivalence",
+  "graphical_display": "127.0.0.1:197",
+  "results": [
+    {
+      "case": "large_display",
+      "fixture": "test_pixelboats_large_world_display.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 132.047,
+      "errors": [],
+      "summaries": [],
+      "log": "large_display/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "large_display/results-from-console.json"
+    }
+  ]
+}

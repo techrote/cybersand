@@ -1,0 +1,6 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+CYBERSAND_WINDOW_PLACEMENT {"client_size":[1920,1080],"display":"headless","disposition":"host_preserved","moved":false,"physical_display_qualified":false,"viewport_size":[1920.0,1080.0]}
+CUMULATIVE_MECHANICAL_WORKBENCH {"captures":[],"checks":124,"display":"headless","engine":"4.7.2-stable (official)","failures":[],"native_sha256":"3fe93f69d235d8dc313bf9210d1cd9382a631c0070bf166386aa2de1bd84483c","ok":true,"platform":"Linux","records":[{"body_count":4,"native_instance_id":-9223371935805602216,"native_tick":1,"phase":"admitted","scenario":"authoring","wood":2304}],"renderer":"gl_compatibility"}

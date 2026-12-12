@@ -1,0 +1,1666 @@
+[
+  {
+    "checkpoint_comparison": {},
+    "checks": 33,
+    "child": {
+      "checkpoint_comparison": {
+        "bytes_equal": true,
+        "physical_state_equal": true,
+        "restored_bytes": 10062827.0,
+        "restored_native_tick": 333.0,
+        "restored_physical_hash": "d44dda7c54ddcd3d",
+        "restored_sha256": "392bc18d20b8e45c4a66ada667b9da8b158b420b5b3fd659dfa0a1fae91d0dbf",
+        "saved_bytes": 10062827.0,
+        "saved_native_tick": 333.0,
+        "saved_physical_hash": "d44dda7c54ddcd3d",
+        "saved_sha256": "392bc18d20b8e45c4a66ada667b9da8b158b420b5b3fd659dfa0a1fae91d0dbf"
+      },
+      "checks": 76.0,
+      "child": {},
+      "child_mode": true,
+      "creation_only": false,
+      "elapsed_usec": 12704146.0,
+      "failures": [],
+      "far_edge_paint_acknowledged": false,
+      "fresh_process": true,
+      "headless": true,
+      "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+      "native_tick": 452.0,
+      "parent_nonce": "1b116adc54ffe97cb70c865d45bb0fba",
+      "parent_pid": 1783.0,
+      "passed": true,
+      "path": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/voyage/wet-voyage.cyboat",
+      "phases": [
+        {
+          "body": {
+            "angular_velocity": -0.132209479808807,
+            "budget": 20.0,
+            "control_generation": 8.0,
+            "controller": {},
+            "definition_hash": "",
+            "force_limit": 0.0,
+            "gravity": 155.999992787838,
+            "inertia": 627.394226074219,
+            "instance_id": 1.0,
+            "linear_velocity": [
+              -14.5736150741577,
+              -21.1074981689453
+            ],
+            "mass": 4.93733310699463,
+            "model": "pixelboat_motor",
+            "position": [
+              156.556304931641,
+              317.303192138672
+            ],
+            "retained_parts": [
+              {
+                "angular_velocity": -0.132209479808807,
+                "linear_velocity": [
+                  -14.5736150741577,
+                  -21.1074981689453
+                ],
+                "position": [
+                  156.556304931641,
+                  317.303192138672
+                ],
+                "rotation": 0.544056296348572
+              },
+              {
+                "angular_velocity": -0.44259849190712,
+                "linear_velocity": [
+                  -3.04303407669067,
+                  22.7678413391113
+                ],
+                "position": [
+                  166.846557617188,
+                  434.557983398438
+                ],
+                "rotation": -0.60239565372467
+              },
+              {
+                "angular_velocity": -0.145105749368668,
+                "linear_velocity": [
+                  -12.7934408187866,
+                  -21.4812393188477
+                ],
+                "position": [
+                  158.110412597656,
+                  330.430053710938
+                ],
+                "rotation": 0.544034600257874
+              },
+              {
+                "angular_velocity": -0.146166384220123,
+                "linear_velocity": [
+                  -12.1954460144043,
+                  -24.4952735900879
+                ],
+                "position": [
+                  181.074859619141,
+                  334.972534179688
+                ],
+                "rotation": 0.544102549552917
+              },
+              {
+                "angular_velocity": 0.44291490316391,
+                "linear_velocity": [
+                  -0.563218235969543,
+                  -26.0028381347656
+                ],
+                "position": [
+                  152.208450317383,
+                  345.859771728516
+                ],
+                "rotation": -0.158778548240662
+              }
+            ],
+            "rotation": 0.544056296348572,
+            "torque_limit": 0.0
+          },
+          "elapsed_usec": 3526093.0,
+          "mechanics": {
+            "acceleration": [
+              0.941562592983246,
+              4.66518354415894
+            ],
+            "anchor_attachment": [
+              18.1242427825928,
+              -2.57272720336914
+            ],
+            "anchor_length": 36.0,
+            "anchor_load": 0.0,
+            "anchor_part": 3.0,
+            "anchor_point": [
+              185.949035644531,
+              331.185546875
+            ],
+            "anchor_state": "laboratory",
+            "angular_velocity": -0.170796900987625,
+            "assembly_center_of_mass": [
+              158.685745239258,
+              320.216369628906
+            ],
+            "assembly_inertia": 1330.03020214864,
+            "attached_mass": 6.18733310699463,
+            "attitude": 0.546118438243866,
+            "ballast": 0.5,
+            "body_count": 5.0,
+            "cargo_load": 0.0,
+            "cargo_recoveries": 0.0,
+            "cargo_target": -1.0,
+            "center_of_mass": [
+              155.343017578125,
+              316.940521240234
+            ],
+            "center_of_mass_local": [
+              -1.22583031654358,
+              0.317715376615524
+            ],
+            "constraint_breaks": 0.0,
+            "damage": {},
+            "depth_integral": 0.0,
+            "drogue_attachment": [
+              -21.8757572174072,
+              -1.57272720336914
+            ],
+            "drogue_length": 36.0,
+            "drogue_load": 124.52352670643,
+            "drogue_part": 4.0,
+            "drogue_state": "deployed",
+            "effective_weight": 965.223964691162,
+            "equipment_releases": 2.0,
+            "flood_settings": {
+              "bilge": false,
+              "bilge_per_second": 32.0,
+              "ingress_per_second": 32.0,
+              "valve_mask": 0.0,
+              "version": 1.0
+            },
+            "flooding": {
+              "added_mass": 0.0,
+              "bilge": false,
+              "bilge_per_second": 32.0,
+              "blocked_outlets": 0.0,
+              "breach_a": 0.0,
+              "breach_b": 0.0,
+              "capacity": 42840.0,
+              "center_of_mass_local": [
+                -4.40327167510986,
+                0.606685638427734
+              ],
+              "compartment_columns": 14.0,
+              "compartment_quantities": [
+                11951.0,
+                0.0
+              ],
+              "compartment_rows": 6.0,
+              "cumulative_discharge": 0.0,
+              "cumulative_ingress": 11951.0,
+              "discharge_total": 0.0,
+              "dry_intakes": 0.0,
+              "emergency_blow": false,
+              "generation": 3.0,
+              "grid_origin": [
+                -14.0,
+                -3.0
+              ],
+              "incoming_velocity": [
+                0.0,
+                0.0
+              ],
+              "incoming_velocity_estimated": true,
+              "inertia": 10.7141169590643,
+              "ingress_per_second": 32.0,
+              "ingress_total": 11951.0,
+              "instance_id": 1.0,
+              "last_discharge": 0.0,
+              "last_ingress": 0.0,
+              "marine": false,
+              "mass": 0.937333333333334,
+              "occupancy": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 221, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+              "quantity": 11951.0,
+              "quantity_per_cell": 255.0,
+              "removed_mass": 0.0,
+              "revision": 453.0,
+              "tank_actual_fill": 0.278968253968254,
+              "tank_credit": 0.0,
+              "tank_fill": -1.0,
+              "tank_rate": 24.0,
+              "tank_trim": 0.0,
+              "transfer_cells_per_second": 0.0,
+              "transfer_ledger": {
+                "ballast_discharge": 0.0,
+                "ballast_ingress": 0.0,
+                "bilge_discharge": 0.0,
+                "breach_discharge": 0.0,
+                "breach_ingress": 0.0,
+                "emergency_discharge": 0.0,
+                "legacy_discharge": 0.0,
+                "legacy_ingress": 0.0,
+                "manifold_transfer": 0.0,
+                "trim_transfer": 0.0,
+                "valve_ingress": 11951.0,
+                "version": 1.0
+              },
+              "valve_mask": 0.0,
+              "version": 1.0,
+              "water_density": 0.02
+            },
+            "gravity_multiplier": 1.0,
+            "hull_mass": 4.93733310699463,
+            "inertia": 627.394226074219,
+            "joint_count": 4.0,
+            "kick_cooldown": 0.0,
+            "last_kick": [
+              0.0,
+              0.0
+            ],
+            "last_release": {
+              "mass": 0.119999997317791,
+              "momentum": [
+                0.0,
+                0.0
+              ],
+              "part": 4.0,
+              "position": [
+                152.235122680664,
+                371.710998535156
+              ],
+              "velocity": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_velocity": [
+              -14.7781620025635,
+              -24.7499504089355
+            ],
+            "mass_properties": {
+              "ballast_mass": 0.5,
+              "base_mass": 3.5,
+              "center_of_mass_local": [
+                -1.22583031654358,
+                0.317715376615524
+              ],
+              "inertia": 627.394237248708,
+              "mass": 4.93733333333333,
+              "water_mass": 0.937333333333334
+            },
+            "mass_transition": {
+              "added_mass": 0.0,
+              "angular_momentum_about_hull_origin": 282.632341976492,
+              "angular_velocity": 0.165894625205804,
+              "linear_momentum": [
+                -56.9903793334961,
+                -165.927093505859
+              ],
+              "linear_velocity": [
+                -11.54274559021,
+                -33.6066246032715
+              ],
+              "momentum_residual": [
+                0.0,
+                0.0
+              ],
+              "outgoing_velocity": [
+                -11.3032569885254,
+                -34.0814208984375
+              ],
+              "removed_mass": 0.0,
+              "spin_angular_momentum": 104.081331844656
+            },
+            "neutral_tank_fill": 0.0,
+            "parameters": {
+              "anchor_mode": "laboratory",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 0.5,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "steering_torque": 3200.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 1.0,
+              "trim": -0.35,
+              "unweight_multiplier": 0.2
+            },
+            "payload_count": 1.0,
+            "payload_releases": 1.0,
+            "position": [
+              156.798706054688,
+              317.67626953125
+            ],
+            "tether_law": "unilateral implicit spring-damper; force and overload bounded",
+            "tow": {
+              "state": "stowed"
+            },
+            "trim": -0.35,
+            "water_mass": 0.937333333333334
+          },
+          "native_ticks": 119.0,
+          "phase": "fresh-process continued navigation",
+          "physical_ticks": 120.0
+        }
+      ],
+      "physical_tick": 120.0,
+      "physical_windows_qualification": "pending",
+      "pid": 1972.0,
+      "platform": "Linux",
+      "principal_world": false,
+      "process_nonce": "bf1e42c628b8f0d99da18e7c06ff1b2b",
+      "restored_far_edge_confirmed": false,
+      "saved_extent": [
+        512.0,
+        512.0
+      ],
+      "saved_native_tick": 333.0,
+      "saved_physical_tick": 332.0,
+      "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+      "suite": "pixelboats_voyage",
+      "voyage_sha256": "a9e5a4a36b1d3d69d7b47b1804792d633148190343ed9d98ac27d7129ff6b910",
+      "witness_sha256": "e7a4156bd9d9c8e2ae66e1929d2799f104e58fc2f1b19f885360c0b2c42a0a64"
+    },
+    "child_mode": false,
+    "creation_only": false,
+    "elapsed_usec": 40767079,
+    "failures": [],
+    "far_edge_paint_acknowledged": false,
+    "fresh_process": true,
+    "headless": true,
+    "native_sha256": "2ad7566c69252155834033b91b1fb8347fb009acf2a0c5298cf580c430f439a8",
+    "native_tick": -1,
+    "parent_nonce": "",
+    "parent_pid": -1,
+    "passed": true,
+    "path": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/final-functional-01/voyage/wet-voyage.cyboat",
+    "phases": [
+      {
+        "body": {
+          "angular_velocity": -0.107268095016479,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 604.902465820312,
+          "instance_id": 1,
+          "linear_velocity": [
+            -3.90779519081116,
+            16.9982051849365
+          ],
+          "mass": 4.0,
+          "model": "pixelboat_motor",
+          "position": [
+            167.664810180664,
+            294.294555664062
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": -0.107268095016479,
+              "linear_velocity": [
+                -3.90779519081116,
+                16.9982051849365
+              ],
+              "position": [
+                167.664810180664,
+                294.294555664062
+              ],
+              "rotation": 0.189699560403824
+            },
+            {
+              "angular_velocity": -0.107400715351105,
+              "linear_velocity": [
+                -2.98166728019714,
+                17.9857978820801
+              ],
+              "position": [
+                157.964141845703,
+                303.049682617188
+              ],
+              "rotation": 0.189696982502937
+            },
+            {
+              "angular_velocity": -0.108428925275803,
+              "linear_velocity": [
+                -2.65385341644287,
+                16.2925434112549
+              ],
+              "position": [
+                173.677093505859,
+                306.066680908203
+              ],
+              "rotation": 0.189700931310654
+            },
+            {
+              "angular_velocity": -0.10985454171896,
+              "linear_velocity": [
+                -3.0583291053772,
+                13.8208436965942
+              ],
+              "position": [
+                196.790954589844,
+                302.358642578125
+              ],
+              "rotation": 0.189682930707932
+            },
+            {
+              "angular_velocity": -0.106684736907482,
+              "linear_velocity": [
+                -4.23385524749756,
+                19.9284744262695
+              ],
+              "position": [
+                139.831405639648,
+                291.421905517578
+              ],
+              "rotation": 0.189700305461884
+            }
+          ],
+          "rotation": 0.189699560403824,
+          "torque_limit": 0.0
+        },
+        "elapsed_usec": 3665184,
+        "mechanics": {
+          "acceleration": [
+            4.71875619888306,
+            54.795108795166
+          ],
+          "anchor_attachment": [
+            18.1242427825928,
+            -2.57272720336914
+          ],
+          "anchor_length": 0.0,
+          "anchor_load": 0.0,
+          "anchor_part": 3,
+          "anchor_point": [
+            0.0,
+            0.0
+          ],
+          "anchor_state": "stowed",
+          "angular_velocity": -0.109188720583916,
+          "assembly_center_of_mass": [
+            170.148864746094,
+            297.120086669922
+          ],
+          "assembly_inertia": 1479.26084875686,
+          "attached_mass": 5.86999999731779,
+          "attitude": 0.191488936543465,
+          "ballast": 0.5,
+          "body_count": 5,
+          "cargo_load": 0.0,
+          "cargo_recoveries": 0,
+          "cargo_target": -1,
+          "center_of_mass": [
+            167.145050048828,
+            294.449310302734
+          ],
+          "center_of_mass_local": [
+            -0.481249988079071,
+            0.25
+          ],
+          "constraint_breaks": 0,
+          "damage": {},
+          "depth_integral": 0.0,
+          "drogue_attachment": [
+            -21.8757572174072,
+            -1.57272720336914
+          ],
+          "drogue_length": 0.0,
+          "drogue_load": 0.0,
+          "drogue_part": 4,
+          "drogue_state": "stowed",
+          "effective_weight": 915.719999581575,
+          "equipment_releases": 0,
+          "flood_settings": {
+            "bilge": false,
+            "bilge_per_second": 32.0,
+            "ingress_per_second": 32.0,
+            "valve_mask": 0,
+            "version": 1
+          },
+          "flooding": {
+            "added_mass": 0.0,
+            "bilge": false,
+            "bilge_per_second": 32.0,
+            "blocked_outlets": 0,
+            "breach_a": 0.0,
+            "breach_b": 0.0,
+            "capacity": 42840,
+            "center_of_mass_local": [
+              0.0,
+              0.0
+            ],
+            "compartment_columns": 14,
+            "compartment_quantities": [
+              0,
+              0
+            ],
+            "compartment_rows": 6,
+            "cumulative_discharge": 0,
+            "cumulative_ingress": 0,
+            "discharge_total": 0,
+            "dry_intakes": 0,
+            "emergency_blow": false,
+            "generation": 3,
+            "grid_origin": [
+              -14.0,
+              -3.0
+            ],
+            "incoming_velocity": [
+              0.0,
+              0.0
+            ],
+            "incoming_velocity_estimated": true,
+            "inertia": 0.0,
+            "ingress_per_second": 32.0,
+            "ingress_total": 0,
+            "instance_id": 1,
+            "last_discharge": 0,
+            "last_ingress": 0,
+            "marine": false,
+            "mass": 0.0,
+            "occupancy": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+            "quantity": 0,
+            "quantity_per_cell": 255,
+            "removed_mass": 0.0,
+            "revision": 120,
+            "tank_actual_fill": 0.0,
+            "tank_credit": 0.0,
+            "tank_fill": -1.0,
+            "tank_rate": 24.0,
+            "tank_trim": 0.0,
+            "transfer_cells_per_second": 0.0,
+            "transfer_ledger": {
+              "ballast_discharge": 0,
+              "ballast_ingress": 0,
+              "bilge_discharge": 0,
+              "breach_discharge": 0,
+              "breach_ingress": 0,
+              "emergency_discharge": 0,
+              "legacy_discharge": 0,
+              "legacy_ingress": 0,
+              "manifold_transfer": 0,
+              "trim_transfer": 0,
+              "valve_ingress": 0,
+              "version": 1
+            },
+            "valve_mask": 0,
+            "version": 1,
+            "water_density": 0.02
+          },
+          "gravity_multiplier": 1.0,
+          "hull_mass": 4.0,
+          "inertia": 604.902465820312,
+          "joint_count": 8,
+          "kick_cooldown": 0.0,
+          "last_kick": [
+            0.0,
+            0.0
+          ],
+          "last_release": {},
+          "linear_velocity": [
+            -3.97398829460144,
+            14.353551864624
+          ],
+          "mass_properties": {
+            "ballast_mass": 0.5,
+            "base_mass": 3.5,
+            "center_of_mass_local": [
+              -0.481249988079071,
+              0.25
+            ],
+            "inertia": 604.902465989192,
+            "mass": 4.0,
+            "water_mass": 0.0
+          },
+          "mass_transition": {
+            "added_mass": 0.5,
+            "angular_momentum_about_hull_origin": 0.0,
+            "angular_velocity": 0.0,
+            "linear_momentum": [
+              0.0,
+              0.0
+            ],
+            "linear_velocity": [
+              0.0,
+              0.0
+            ],
+            "momentum_residual": [
+              0.0,
+              0.0
+            ],
+            "outgoing_velocity": [
+              0.0,
+              0.0
+            ],
+            "removed_mass": 0.0,
+            "spin_angular_momentum": 0.0
+          },
+          "neutral_tank_fill": 0.0,
+          "parameters": {
+            "anchor_mode": "laboratory",
+            "anchor_offset_x": 0.0,
+            "anchor_offset_y": 0.0,
+            "angular_damping": 0.04,
+            "ballast": 0.5,
+            "base_gravity_multiplier": 1.0,
+            "brace_damping": 3.5,
+            "break_threshold": 5000.0,
+            "drogue_drag": 8.0,
+            "gravity_ramp": 10.0,
+            "kick_cooldown": 0.8,
+            "kick_impulse": 42.0,
+            "pump_multiplier": 2.5,
+            "reel_speed": 24.0,
+            "steering_torque": 3200.0,
+            "tether_damping": 28.0,
+            "tether_length": 36.0,
+            "tether_max_force": 3500.0,
+            "tether_slack": 4.0,
+            "tether_stiffness": 180.0,
+            "throttle_slew": 2.4,
+            "thrust_multiplier": 1.0,
+            "trim": -0.35,
+            "unweight_multiplier": 0.2
+          },
+          "payload_count": 2,
+          "payload_releases": 0,
+          "position": [
+            167.730224609375,
+            294.028350830078
+          ],
+          "tether_law": "unilateral implicit spring-damper; force and overload bounded",
+          "tow": {
+            "state": "stowed"
+          },
+          "trim": -0.35,
+          "water_mass": 0.0
+        },
+        "native_ticks": 120,
+        "phase": "loaded dry equilibrium",
+        "physical_ticks": 120
+      },
+      {
+        "body": {
+          "angular_velocity": -0.608468115329742,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 646.763366699219,
+          "instance_id": 1,
+          "linear_velocity": [
+            -11.5332698822021,
+            15.7259702682495
+          ],
+          "mass": 4.93200016021729,
+          "model": "pixelboat_motor",
+          "position": [
+            182.841171264648,
+            373.325256347656
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": -0.608468115329742,
+              "linear_velocity": [
+                -11.5332698822021,
+                15.7259702682495
+              ],
+              "position": [
+                182.841171264648,
+                373.325256347656
+              ],
+              "rotation": 0.127055615186691
+            },
+            {
+              "angular_velocity": -0.60772168636322,
+              "linear_velocity": [
+                -6.00518178939819,
+                20.3095741271973
+              ],
+              "position": [
+                173.709289550781,
+                382.671020507812
+              ],
+              "rotation": 0.12693265080452
+            },
+            {
+              "angular_velocity": -0.611081182956696,
+              "linear_velocity": [
+                -4.74943494796753,
+                10.6659736633301
+              ],
+              "position": [
+                189.580612182617,
+                384.695495605469
+              ],
+              "rotation": 0.127176210284233
+            },
+            {
+              "angular_velocity": -0.611088454723358,
+              "linear_velocity": [
+                -7.84329128265381,
+                -3.2551064491272
+              ],
+              "position": [
+                212.415405273438,
+                379.547912597656
+              ],
+              "rotation": 0.128670230507851
+            },
+            {
+              "angular_velocity": -0.608837723731995,
+              "linear_velocity": [
+                -12.4040355682373,
+                31.7547836303711
+              ],
+              "position": [
+                154.882415771484,
+                372.200958251953
+              ],
+              "rotation": 0.126852512359619
+            }
+          ],
+          "rotation": 0.127055615186691,
+          "torque_limit": 0.0
+        },
+        "elapsed_usec": 5252794,
+        "mechanics": {
+          "acceleration": [
+            -11.0220327377319,
+            11.6215314865112
+          ],
+          "anchor_attachment": [
+            18.1242427825928,
+            -2.57272720336914
+          ],
+          "anchor_length": 36.0,
+          "anchor_load": 606.084530372396,
+          "anchor_part": 3,
+          "anchor_point": [
+            185.949035644531,
+            331.185546875
+          ],
+          "anchor_state": "laboratory",
+          "angular_velocity": -0.57876193523407,
+          "assembly_center_of_mass": [
+            184.255493164062,
+            375.687866210938
+          ],
+          "assembly_inertia": 1564.71663619794,
+          "attached_mass": 6.80200015753508,
+          "attitude": 0.136528640985489,
+          "ballast": 0.5,
+          "body_count": 5,
+          "cargo_load": 0.0,
+          "cargo_recoveries": 0,
+          "cargo_target": -1,
+          "center_of_mass": [
+            181.217254638672,
+            373.564636230469
+          ],
+          "center_of_mass_local": [
+            -1.58049464225769,
+            0.443227857351303
+          ],
+          "constraint_breaks": 0,
+          "damage": {},
+          "depth_integral": 0.0,
+          "drogue_attachment": [
+            -21.8757572174072,
+            -1.57272720336914
+          ],
+          "drogue_length": 0.0,
+          "drogue_load": 0.0,
+          "drogue_part": 4,
+          "drogue_state": "stowed",
+          "effective_weight": 2652.78006143868,
+          "equipment_releases": 0,
+          "flood_settings": {
+            "bilge": false,
+            "bilge_per_second": 32.0,
+            "ingress_per_second": 32.0,
+            "valve_mask": 1,
+            "version": 1
+          },
+          "flooding": {
+            "added_mass": 0.00533333333333333,
+            "bilge": false,
+            "bilge_per_second": 32.0,
+            "blocked_outlets": 0,
+            "breach_a": 0.0,
+            "breach_b": 0.0,
+            "capacity": 42840,
+            "center_of_mass_local": [
+              -6.29828310012817,
+              1.27253222465515
+            ],
+            "compartment_columns": 14,
+            "compartment_quantities": [
+              11883,
+              0
+            ],
+            "compartment_rows": 6,
+            "cumulative_discharge": 0,
+            "cumulative_ingress": 11883,
+            "discharge_total": 0,
+            "dry_intakes": 2,
+            "emergency_blow": false,
+            "generation": 3,
+            "grid_origin": [
+              -14.0,
+              -3.0
+            ],
+            "incoming_velocity": [
+              -1.25379133224487,
+              0.0
+            ],
+            "incoming_velocity_estimated": true,
+            "inertia": 15.4931874105865,
+            "ingress_per_second": 32.0,
+            "ingress_total": 11883,
+            "instance_id": 1,
+            "last_discharge": 0,
+            "last_ingress": 68,
+            "marine": false,
+            "mass": 0.932,
+            "occupancy": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 0, 153, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+            "quantity": 11883,
+            "quantity_per_cell": 255,
+            "removed_mass": 0.0,
+            "revision": 302,
+            "tank_actual_fill": 0.277380952380952,
+            "tank_credit": 0.0,
+            "tank_fill": -1.0,
+            "tank_rate": 24.0,
+            "tank_trim": 0.0,
+            "transfer_cells_per_second": 16.0,
+            "transfer_ledger": {
+              "ballast_discharge": 0,
+              "ballast_ingress": 0,
+              "bilge_discharge": 0,
+              "breach_discharge": 0,
+              "breach_ingress": 0,
+              "emergency_discharge": 0,
+              "legacy_discharge": 0,
+              "legacy_ingress": 0,
+              "manifold_transfer": 0,
+              "trim_transfer": 0,
+              "valve_ingress": 11883,
+              "version": 1
+            },
+            "valve_mask": 1,
+            "version": 1,
+            "water_density": 0.02
+          },
+          "gravity_multiplier": 2.5,
+          "hull_mass": 4.93200016021729,
+          "inertia": 646.763366699219,
+          "joint_count": 8,
+          "kick_cooldown": 0.0,
+          "last_kick": [
+            0.0,
+            0.0
+          ],
+          "last_release": {},
+          "linear_velocity": [
+            -11.0964040756226,
+            9.75886344909668
+          ],
+          "mass_properties": {
+            "ballast_mass": 0.5,
+            "base_mass": 3.5,
+            "center_of_mass_local": [
+              -1.58049464225769,
+              0.443227857351303
+            ],
+            "inertia": 646.763355066849,
+            "mass": 4.932,
+            "water_mass": 0.932
+          },
+          "mass_transition": {
+            "added_mass": 0.00533333333333333,
+            "angular_momentum_about_hull_origin": -440.329563196373,
+            "angular_velocity": -0.578761945606042,
+            "linear_momentum": [
+              -54.727466583252,
+              48.1307144165039
+            ],
+            "linear_velocity": [
+              -11.0964040756226,
+              9.75886344909668
+            ],
+            "momentum_residual": [
+              0.0,
+              3.814697265625e-06
+            ],
+            "outgoing_velocity": [
+              -10.9871711730957,
+              12.5091419219971
+            ],
+            "removed_mass": 0.0,
+            "spin_angular_momentum": -374.322017725181
+          },
+          "neutral_tank_fill": 0.0,
+          "parameters": {
+            "anchor_mode": "laboratory",
+            "anchor_offset_x": 0.0,
+            "anchor_offset_y": 0.0,
+            "angular_damping": 0.04,
+            "ballast": 0.5,
+            "base_gravity_multiplier": 1.0,
+            "brace_damping": 3.5,
+            "break_threshold": 5000.0,
+            "drogue_drag": 8.0,
+            "gravity_ramp": 10.0,
+            "kick_cooldown": 0.8,
+            "kick_impulse": 42.0,
+            "pump_multiplier": 2.5,
+            "reel_speed": 24.0,
+            "steering_torque": 3200.0,
+            "tether_damping": 28.0,
+            "tether_length": 36.0,
+            "tether_max_force": 3500.0,
+            "tether_slack": 4.0,
+            "tether_stiffness": 180.0,
+            "throttle_slew": 2.4,
+            "thrust_multiplier": 1.0,
+            "trim": -0.35,
+            "unweight_multiplier": 0.2
+          },
+          "payload_count": 2,
+          "payload_releases": 0,
+          "position": [
+            183.031051635742,
+            373.112487792969
+          ],
+          "tether_law": "unilateral implicit spring-damper; force and overload bounded",
+          "tow": {
+            "state": "stowed"
+          },
+          "trim": -0.35,
+          "water_mass": 0.932
+        },
+        "native_ticks": 179,
+        "phase": "anchored Pump and cellular ingress",
+        "physical_ticks": 180
+      },
+      {
+        "body": {
+          "angular_velocity": 0.0815242901444435,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 657.226928710938,
+          "instance_id": 1,
+          "linear_velocity": [
+            -9.82360553741455,
+            -15.4518766403198
+          ],
+          "mass": 4.93733310699463,
+          "model": "pixelboat_motor",
+          "position": [
+            178.031173706055,
+            372.238403320312
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": 0.0815242901444435,
+              "linear_velocity": [
+                -9.82360553741455,
+                -15.4518766403198
+              ],
+              "position": [
+                178.031173706055,
+                372.238403320312
+              ],
+              "rotation": -0.00853054132312536
+            },
+            {
+              "angular_velocity": -0.473454356193542,
+              "linear_velocity": [
+                -0.784111499786377,
+                20.2313137054443
+              ],
+              "position": [
+                172.689147949219,
+                390.157409667969
+              ],
+              "rotation": -0.067300871014595
+            },
+            {
+              "angular_velocity": 0.0785640403628349,
+              "linear_velocity": [
+                -10.6156578063965,
+                -14.6470308303833
+              ],
+              "position": [
+                186.244049072266,
+                382.596008300781
+              ],
+              "rotation": -0.00851928163319826
+            },
+            {
+              "angular_velocity": 0.0634493380784988,
+              "linear_velocity": [
+                -9.96096038818359,
+                -12.8397579193115
+              ],
+              "position": [
+                208.175048828125,
+                374.408630371094
+              ],
+              "rotation": -0.0085684834048152
+            },
+            {
+              "angular_velocity": 0.0131685044616461,
+              "linear_velocity": [
+                -10.2511596679688,
+                -4.26211452484131
+              ],
+              "position": [
+                153.148071289062,
+                372.358856201172
+              ],
+              "rotation": -0.0169628001749516
+            }
+          ],
+          "rotation": -0.00853054132312536,
+          "torque_limit": 0.0
+        },
+        "elapsed_usec": 608435,
+        "mechanics": {
+          "acceleration": [
+            14.0855016708374,
+            -53.2662925720215
+          ],
+          "anchor_attachment": [
+            18.1242427825928,
+            -2.57272720336914
+          ],
+          "anchor_length": 36.0,
+          "anchor_load": 0.0,
+          "anchor_part": 3,
+          "anchor_point": [
+            185.949035644531,
+            331.185546875
+          ],
+          "anchor_state": "laboratory",
+          "angular_velocity": -0.000695928931236267,
+          "assembly_center_of_mass": [
+            180.937652587891,
+            373.707916259766
+          ],
+          "assembly_inertia": 1383.37947103229,
+          "attached_mass": 6.18733310699463,
+          "attitude": -0.00989903416484594,
+          "ballast": 0.5,
+          "body_count": 5,
+          "cargo_load": 0.0,
+          "cargo_recoveries": 0,
+          "cargo_target": -1,
+          "center_of_mass": [
+            176.262802124023,
+            372.701385498047
+          ],
+          "center_of_mass_local": [
+            -1.77225542068481,
+            0.447880119085312
+          ],
+          "constraint_breaks": 0,
+          "damage": {},
+          "depth_integral": 0.0,
+          "drogue_attachment": [
+            -21.8757572174072,
+            -1.57272720336914
+          ],
+          "drogue_length": 36.0,
+          "drogue_load": 0.0,
+          "drogue_part": 4,
+          "drogue_state": "deployed",
+          "effective_weight": 965.223964691162,
+          "equipment_releases": 2,
+          "flood_settings": {
+            "bilge": false,
+            "bilge_per_second": 32.0,
+            "ingress_per_second": 32.0,
+            "valve_mask": 0,
+            "version": 1
+          },
+          "flooding": {
+            "added_mass": 0.0,
+            "bilge": false,
+            "bilge_per_second": 32.0,
+            "blocked_outlets": 0,
+            "breach_a": 0.0,
+            "breach_b": 0.0,
+            "capacity": 42840,
+            "center_of_mass_local": [
+              -7.28152465820312,
+              1.29231858253479
+            ],
+            "compartment_columns": 14,
+            "compartment_quantities": [
+              11951,
+              0
+            ],
+            "compartment_rows": 6,
+            "cumulative_discharge": 0,
+            "cumulative_ingress": 11951,
+            "discharge_total": 0,
+            "dry_intakes": 2,
+            "emergency_blow": false,
+            "generation": 3,
+            "grid_origin": [
+              -14.0,
+              -3.0
+            ],
+            "incoming_velocity": [
+              0.0,
+              0.0
+            ],
+            "incoming_velocity_estimated": true,
+            "inertia": 16.382661082864,
+            "ingress_per_second": 32.0,
+            "ingress_total": 11951,
+            "instance_id": 1,
+            "last_discharge": 0,
+            "last_ingress": 0,
+            "marine": false,
+            "mass": 0.937333333333334,
+            "occupancy": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 206, 206, 157, 118, 94, 83, 79, 78, 76, 67, 48, 22, 7, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+            "quantity": 11951,
+            "quantity_per_cell": 255,
+            "removed_mass": 0.0,
+            "revision": 326,
+            "tank_actual_fill": 0.278968253968254,
+            "tank_credit": 0.0,
+            "tank_fill": -1.0,
+            "tank_rate": 24.0,
+            "tank_trim": 0.0,
+            "transfer_cells_per_second": 0.0,
+            "transfer_ledger": {
+              "ballast_discharge": 0,
+              "ballast_ingress": 0,
+              "bilge_discharge": 0,
+              "breach_discharge": 0,
+              "breach_ingress": 0,
+              "emergency_discharge": 0,
+              "legacy_discharge": 0,
+              "legacy_ingress": 0,
+              "manifold_transfer": 0,
+              "trim_transfer": 0,
+              "valve_ingress": 11951,
+              "version": 1
+            },
+            "valve_mask": 0,
+            "version": 1,
+            "water_density": 0.02
+          },
+          "gravity_multiplier": 1.0,
+          "hull_mass": 4.93733310699463,
+          "inertia": 657.226928710938,
+          "joint_count": 4,
+          "kick_cooldown": 0.0,
+          "last_kick": [
+            0.0,
+            0.0
+          ],
+          "last_release": {
+            "mass": 0.119999997317791,
+            "momentum": [
+              -1.23694455623627,
+              1.54450964927673
+            ],
+            "part": 4,
+            "position": [
+              154.473022460938,
+              373.104309082031
+            ],
+            "velocity": [
+              -10.3078718185425,
+              12.8709144592285
+            ]
+          },
+          "linear_velocity": [
+            -9.98176002502441,
+            -18.6597442626953
+          ],
+          "mass_properties": {
+            "ballast_mass": 0.5,
+            "base_mass": 3.5,
+            "center_of_mass_local": [
+              -1.77225542068481,
+              0.447880119085312
+            ],
+            "inertia": 657.226908004085,
+            "mass": 4.93733333333333,
+            "water_mass": 0.937333333333334
+          },
+          "mass_transition": {
+            "added_mass": 0.0,
+            "angular_momentum_about_hull_origin": 185.3394460228,
+            "angular_velocity": -0.000695928902579831,
+            "linear_momentum": [
+              -49.283275604248,
+              -92.1293716430664
+            ],
+            "linear_velocity": [
+              -9.98176002502441,
+              -18.6597442626953
+            ],
+            "momentum_residual": [
+              0.0,
+              0.0
+            ],
+            "outgoing_velocity": [
+              -9.98113441467285,
+              -18.6559219360352
+            ],
+            "removed_mass": 0.0,
+            "spin_angular_momentum": -0.457383200833218
+          },
+          "neutral_tank_fill": 0.0,
+          "parameters": {
+            "anchor_mode": "laboratory",
+            "anchor_offset_x": 0.0,
+            "anchor_offset_y": 0.0,
+            "angular_damping": 0.04,
+            "ballast": 0.5,
+            "base_gravity_multiplier": 1.0,
+            "brace_damping": 3.5,
+            "break_threshold": 5000.0,
+            "drogue_drag": 8.0,
+            "gravity_ramp": 10.0,
+            "kick_cooldown": 0.8,
+            "kick_impulse": 42.0,
+            "pump_multiplier": 2.5,
+            "reel_speed": 24.0,
+            "steering_torque": 3200.0,
+            "tether_damping": 28.0,
+            "tether_length": 36.0,
+            "tether_max_force": 3500.0,
+            "tether_slack": 4.0,
+            "tether_stiffness": 180.0,
+            "throttle_slew": 2.4,
+            "thrust_multiplier": 1.0,
+            "trim": -0.35,
+            "unweight_multiplier": 0.2
+          },
+          "payload_count": 1,
+          "payload_releases": 1,
+          "position": [
+            178.194564819336,
+            372.509948730469
+          ],
+          "tether_law": "unilateral implicit spring-damper; force and overload bounded",
+          "tow": {
+            "state": "stowed"
+          },
+          "trim": -0.35,
+          "water_mass": 0.937333333333334
+        },
+        "native_ticks": 20,
+        "phase": "released payload and deployed drogue",
+        "physical_ticks": 20
+      },
+      {
+        "body": {
+          "angular_velocity": 0.233139723539352,
+          "budget": 20.0,
+          "control_generation": 10,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 656.376647949219,
+          "instance_id": 1,
+          "linear_velocity": [
+            -8.73685741424561,
+            -11.2278928756714
+          ],
+          "mass": 4.93733310699463,
+          "model": "pixelboat_motor",
+          "position": [
+            177.117858886719,
+            370.706573486328
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": 0.233139723539352,
+              "linear_velocity": [
+                -8.73685741424561,
+                -11.2278928756714
+              ],
+              "position": [
+                177.117858886719,
+                370.706573486328
+              ],
+              "rotation": 0.0088628251105547
+            },
+            {
+              "angular_velocity": -0.433091640472412,
+              "linear_velocity": [
+                -0.541394710540771,
+                20.1781616210938
+              ],
+              "position": [
+                172.623107910156,
+                392.073455810547
+              ],
+              "rotation": -0.111565388739109
+            },
+            {
+              "angular_velocity": 0.231968611478806,
+              "linear_velocity": [
+                -11.0617341995239,
+                -8.95882034301758
+              ],
+              "position": [
+                185.149383544922,
+                381.205444335938
+              ],
+              "rotation": 0.0088724372908473
+            },
+            {
+              "angular_velocity": 0.214580595493317,
+              "linear_velocity": [
+                -9.2548999786377,
+                -3.79209208488464
+              ],
+              "position": [
+                207.219482421875,
+                373.400726318359
+              ],
+              "rotation": 0.00882281176745892
+            },
+            {
+              "angular_velocity": 0.525508642196655,
+              "linear_velocity": [
+                -8.58634567260742,
+                -4.47640562057495
+              ],
+              "position": [
+                152.235122680664,
+                371.710998535156
+              ],
+              "rotation": 0.00229106307961047
+            }
+          ],
+          "rotation": 0.0088628251105547,
+          "torque_limit": 0.0
+        },
+        "elapsed_usec": 147234,
+        "mechanics": {
+          "acceleration": [
+            11.0425176620483,
+            73.5768051147461
+          ],
+          "anchor_attachment": [
+            18.1242427825928,
+            -2.57272720336914
+          ],
+          "anchor_length": 36.0,
+          "anchor_load": 0.0,
+          "anchor_part": 3,
+          "anchor_point": [
+            185.949035644531,
+            331.185546875
+          ],
+          "anchor_state": "laboratory",
+          "angular_velocity": 0.145500093698502,
+          "assembly_center_of_mass": [
+            180.009704589844,
+            372.226501464844
+          ],
+          "assembly_inertia": 1381.87551335353,
+          "attached_mass": 6.18733310699463,
+          "attitude": 0.0049588237889111,
+          "ballast": 0.5,
+          "body_count": 5,
+          "cargo_load": 0.0,
+          "cargo_recoveries": 0,
+          "cargo_target": -1,
+          "center_of_mass": [
+            175.355941772461,
+            371.138854980469
+          ],
+          "center_of_mass_local": [
+            -1.75802218914032,
+            0.447880119085312
+          ],
+          "constraint_breaks": 0,
+          "damage": {},
+          "depth_integral": 0.0,
+          "drogue_attachment": [
+            -21.8757572174072,
+            -1.57272720336914
+          ],
+          "drogue_length": 36.0,
+          "drogue_load": 0.0,
+          "drogue_part": 4,
+          "drogue_state": "deployed",
+          "effective_weight": 1930.44792938232,
+          "equipment_releases": 2,
+          "flood_settings": {
+            "bilge": false,
+            "bilge_per_second": 32.0,
+            "ingress_per_second": 32.0,
+            "valve_mask": 0,
+            "version": 1
+          },
+          "flooding": {
+            "added_mass": 0.0,
+            "bilge": false,
+            "bilge_per_second": 32.0,
+            "blocked_outlets": 0,
+            "breach_a": 0.0,
+            "breach_b": 0.0,
+            "capacity": 42840,
+            "center_of_mass_local": [
+              -7.20655155181885,
+              1.29231858253479
+            ],
+            "compartment_columns": 14,
+            "compartment_quantities": [
+              11951,
+              0
+            ],
+            "compartment_rows": 6,
+            "cumulative_discharge": 0,
+            "cumulative_ingress": 11951,
+            "discharge_total": 0,
+            "dry_intakes": 2,
+            "emergency_blow": false,
+            "generation": 3,
+            "grid_origin": [
+              -14.0,
+              -3.0
+            ],
+            "incoming_velocity": [
+              0.0,
+              0.0
+            ],
+            "incoming_velocity_estimated": true,
+            "inertia": 16.3024506024874,
+            "ingress_per_second": 32.0,
+            "ingress_total": 11951,
+            "instance_id": 1,
+            "last_discharge": 0,
+            "last_ingress": 0,
+            "marine": false,
+            "mass": 0.937333333333334,
+            "occupancy": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 155, 155, 144, 130, 115, 102, 90, 79, 68, 58, 47, 38, 32, 28, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+            "quantity": 11951,
+            "quantity_per_cell": 255,
+            "removed_mass": 0.0,
+            "revision": 332,
+            "tank_actual_fill": 0.278968253968254,
+            "tank_credit": 0.0,
+            "tank_fill": -1.0,
+            "tank_rate": 24.0,
+            "tank_trim": 0.0,
+            "transfer_cells_per_second": 0.0,
+            "transfer_ledger": {
+              "ballast_discharge": 0,
+              "ballast_ingress": 0,
+              "bilge_discharge": 0,
+              "breach_discharge": 0,
+              "breach_ingress": 0,
+              "emergency_discharge": 0,
+              "legacy_discharge": 0,
+              "legacy_ingress": 0,
+              "manifold_transfer": 0,
+              "trim_transfer": 0,
+              "valve_ingress": 11951,
+              "version": 1
+            },
+            "valve_mask": 0,
+            "version": 1,
+            "water_density": 0.02
+          },
+          "gravity_multiplier": 2.0,
+          "hull_mass": 4.93733310699463,
+          "inertia": 656.376647949219,
+          "joint_count": 4,
+          "kick_cooldown": 0.0,
+          "last_kick": [
+            0.0,
+            0.0
+          ],
+          "last_release": {
+            "mass": 0.119999997317791,
+            "momentum": [
+              -1.23694455623627,
+              1.54450964927673
+            ],
+            "part": 4,
+            "position": [
+              154.473022460938,
+              373.104309082031
+            ],
+            "velocity": [
+              -10.3078718185425,
+              12.8709144592285
+            ]
+          },
+          "linear_velocity": [
+            -8.90847110748291,
+            -17.0850486755371
+          ],
+          "mass_properties": {
+            "ballast_mass": 0.5,
+            "base_mass": 3.5,
+            "center_of_mass_local": [
+              -1.75802218914032,
+              0.447880119085312
+            ],
+            "inertia": 656.376638956662,
+            "mass": 4.93733333333333,
+            "water_mass": 0.937333333333334
+          },
+          "mass_transition": {
+            "added_mass": 0.0,
+            "angular_momentum_about_hull_origin": 263.301523356725,
+            "angular_velocity": 0.145500094625869,
+            "linear_momentum": [
+              -43.9840888977051,
+              -84.3545761108398
+            ],
+            "linear_velocity": [
+              -8.90847110748291,
+              -17.0850486755371
+            ],
+            "momentum_residual": [
+              0.0,
+              0.0
+            ],
+            "outgoing_velocity": [
+              -9.0273962020874,
+              -17.8800163269043
+            ],
+            "removed_mass": 0.0,
+            "spin_angular_momentum": 95.5028630784044
+          },
+          "neutral_tank_fill": 0.0,
+          "parameters": {
+            "anchor_mode": "laboratory",
+            "anchor_offset_x": 0.0,
+            "anchor_offset_y": 0.0,
+            "angular_damping": 0.04,
+            "ballast": 0.5,
+            "base_gravity_multiplier": 1.0,
+            "brace_damping": 3.5,
+            "break_threshold": 5000.0,
+            "drogue_drag": 8.0,
+            "gravity_ramp": 10.0,
+            "kick_cooldown": 0.8,
+            "kick_impulse": 42.0,
+            "pump_multiplier": 2.5,
+            "reel_speed": 24.0,
+            "steering_torque": 3200.0,
+            "tether_damping": 28.0,
+            "tether_length": 36.0,
+            "tether_max_force": 3500.0,
+            "tether_slack": 4.0,
+            "tether_stiffness": 180.0,
+            "throttle_slew": 2.4,
+            "thrust_multiplier": 1.0,
+            "trim": -0.35,
+            "unweight_multiplier": 0.2
+          },
+          "payload_count": 1,
+          "payload_releases": 1,
+          "position": [
+            177.262268066406,
+            370.919616699219
+          ],
+          "tether_law": "unilateral implicit spring-damper; force and overload bounded",
+          "tow": {
+            "state": "stowed"
+          },
+          "trim": -0.35,
+          "water_mass": 0.937333333333334
+        },
+        "native_ticks": 7,
+        "phase": "held Pump before save",
+        "physical_ticks": 6
+      }
+    ],
+    "physical_tick": -1,
+    "physical_windows_qualification": "pending",
+    "pid": 1783,
+    "platform": "Linux",
+    "principal_world": false,
+    "process_nonce": "1b116adc54ffe97cb70c865d45bb0fba",
+    "restored_far_edge_confirmed": false,
+    "saved_extent": [
+      512,
+      512
+    ],
+    "saved_native_tick": 333,
+    "saved_physical_tick": 332,
+    "source_revision": "0be0eaf1a7a30e714e8d55819696434d829f5d13",
+    "suite": "pixelboats_voyage",
+    "voyage_sha256": "a9e5a4a36b1d3d69d7b47b1804792d633148190343ed9d98ac27d7129ff6b910",
+    "witness_sha256": "e7a4156bd9d9c8e2ae66e1929d2799f104e58fc2f1b19f885360c0b2c42a0a64"
+  }
+]

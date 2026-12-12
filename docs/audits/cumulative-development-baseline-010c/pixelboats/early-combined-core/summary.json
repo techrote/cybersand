@@ -1,0 +1,124 @@
+{
+  "source_revision": "c37afac8b782e0967b30c744173b4d2a140189d2",
+  "native_sha256": "d974974315b27dc275e47dd81ecd3da100cea1241a6f2db2805961bb45dfd0d0",
+  "uncommitted_product_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "uncommitted_product_patch_bytes": 0,
+  "project": "/workspace/scratch/0765483ff21b/cybersand/godot",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Original selected vehicle fixtures on actual cumulative application; hosted Linux runtime, no owner-hardware equivalence",
+  "graphical_display": null,
+  "results": [
+    {
+      "case": "driver",
+      "fixture": "test_pixelboats_water_driver.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 1.124,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_WATER_DRIVER: PASS (269 checks, 0 failures)"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/driver/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "hydromechanics",
+      "fixture": "test_pixelboats_hydromechanics.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 25.814,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_HYDROMECHANICS: 143 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/hydromechanics/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "geometry",
+      "fixture": "test_pixelboats_hydro_geometry.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.524,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_HYDRO_GEOMETRY: 43 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/geometry/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "cavities",
+      "fixture": "test_pixelboats_hydro_cavities.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.239,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_HYDRO_CAVITIES: 565 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/cavities/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "flooding",
+      "fixture": "test_pixelboats_flooding.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 5.145,
+      "errors": [],
+      "summaries": [
+        "{\"checks\":12653,\"failures\":0,\"semantic_ticks\":1801,\"suite\":\"pixelboats_flooding\"}"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/flooding/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "worker",
+      "fixture": "test_pixelboats_worker.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.627,
+      "errors": [],
+      "summaries": [
+        "PIXELBOATS_WORKER: 23 checks, 0 failures"
+      ],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/worker/console.log",
+      "structured_result_count": 0,
+      "source_and_native_unchanged_at_end": true
+    },
+    {
+      "case": "workbench",
+      "fixture": "test_pixelboats_workbench.gd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 56.036,
+      "errors": [],
+      "summaries": [],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/workbench/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/workbench/results-from-console.json"
+    },
+    {
+      "case": "flooding_workbench",
+      "fixture": "test_pixelboats_flooding_workbench.gd",
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 41.376,
+      "errors": [
+        "ERROR: PIXELBOATS FLOODING WORKBENCH: dry Water Apply does not reintroduce compartment Water"
+      ],
+      "summaries": [],
+      "log": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/flooding_workbench/console.log",
+      "structured_result_count": 1,
+      "source_and_native_unchanged_at_end": true,
+      "structured_results": "/workspace/scratch/0765483ff21b/boat-intake/application-evidence/combined-core-01/flooding_workbench/results-from-console.json"
+    }
+  ]
+}

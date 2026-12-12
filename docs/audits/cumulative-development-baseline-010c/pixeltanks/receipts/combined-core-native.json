@@ -1,0 +1,14 @@
+{
+  "scope": "source-built diagnostic combined tank and boat native API core; final010B adapter guards pending",
+  "source_commit": "c37afac8b782e0967b30c744173b4d2a140189d2",
+  "source_tree": "9ec12136f60620bc62ef0ca8aa86188e4ab4e95e",
+  "module_sha256": "d974974315b27dc275e47dd81ecd3da100cea1241a6f2db2805961bb45dfd0d0",
+  "module_bytes": 9066864,
+  "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "compiler": "GCC14.2 diagnostic drift",
+  "native_core_010b": "2146dce5939647a7a32f1bc9936b579226d142fa",
+  "observer_restore_010b": "d4401d863d6015855b6a4d98a51bf798cdd268ea",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "compiled_at_utc": "2026-12-12T03:30:48.927562+00:00"
+}
