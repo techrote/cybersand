@@ -309,10 +309,14 @@ not establish an end-to-end turnaround percentage.
 
 ## Shared capacity and concurrency
 
-The GDExtension matrices each use `max-parallel: 8`. Together with Native's six
-families, the routine regression phase can use 22 slots before small auxiliary
-jobs. This leaves capacity within the owner's stated 40 standard hosted slots,
-but is not an account-wide cap: multiple PRs and other repositories add demand.
+The GDExtension Linux and Windows regression matrices each use
+`max-parallel: 20`, following the owner's admission-013 instruction to prioritize
+elapsed completion of the complete population with 40 standard hosted slots.
+These two matrices can request 40 slots; Native's six families and auxiliary
+jobs compete for the same account capacity. Matrix limits do not create an
+account-wide reservation: multiple PRs and other repositories add demand.
+The scheduling policy permits this larger literal bound only for these two
+named matrices. Every other matrix retains its existing 1..8 policy limit.
 Physical stress has its own smaller matrix budgets. Launch exceptional campaigns
 deliberately and use the [workflow audit](../audits/2026-11-01-ci-workflow-audit.md)
 and machine inventory when changing independent fan-out.
