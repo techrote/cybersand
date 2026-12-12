@@ -1,0 +1,90 @@
+name: Admission 013 original palette artifact recovery
+on:
+  push:
+    branches: [admission/013-render-palette]
+    paths: [.github/workflows/admission013-palette-artifact-recovery.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission013-palette-recovery-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: linux-visual-0, id: '16638354846', sha256: '0c6c33a863713a3af6454a6ffa81295810ef62772b370a35cd9a602a6695a47c'}
+          - {label: linux-visual-1, id: '16638364845', sha256: 'c8c0ecf70a1cdcb599092249e255d258377e6500e024159bc385a693664212e1'}
+          - {label: linux-main-cache-0, id: '16638833298', sha256: '3e3a54f6c311e0829be8f093bc686f8526f4d375921b69bbbc316c368ab4906c'}
+          - {label: win32-visual-0, id: '16638688361', sha256: '0599b568182bcd8ee97f34f58f530edf5c75a9657cef86c32ff248d8bb0e8454'}
+          - {label: win32-visual-1, id: '16639221166', sha256: '4549d35d9ea01ad565572e25e4ee030368ae4a14d3e8c1d88c5c1a190d1f7803'}
+          - {label: win32-main-cache-0, id: '16639191252', sha256: '248242d62ed694522ca269d0d0e68b2400d12d9c22d060fa17608e93bc9edf29'}
+    steps:
+      - name: Recover and authenticate the complete original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ matrix.id }}
+          EXPECTED_SHA256: ${{ matrix.sha256 }}
+          COHORT: ${{ matrix.label }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/techrote/cybersand/actions/artifacts/$ARTIFACT_ID/zip" > original.zip
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, zipfile
+          archive = pathlib.Path('original.zip')
+          with archive.open('rb') as handle:
+              observed = hashlib.file_digest(handle, 'sha256').hexdigest()
+          assert observed == os.environ['EXPECTED_SHA256'], (observed, 'original archive digest changed')
+          out = pathlib.Path('recovered')
+          out.mkdir()
+          members = []
+          with zipfile.ZipFile(archive) as z:
+              for info in z.infolist():
+                  path = pathlib.PurePosixPath(info.filename)
+                  assert not path.is_absolute() and '..' not in path.parts
+                  if info.is_dir():
+                      continue
+                  keep = (path.suffix.lower() in ('.json', '.jsonl', '.log', '.txt', '.raw', '.png', '.rgba16f', '.gd', '.gdshader', '.py')
+                          and not any(part in ('main-cache', 'cold-cache-snapshot', '.godot', '.git', 'shader_cache') for part in path.parts))
+                  digest = hashlib.sha256()
+                  target = out / 'original-members' / str(path)
+                  if keep:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as source:
+                      dest = target.open('wb') if keep else None
+                      try:
+                          while block := source.read(1024 * 1024):
+                              digest.update(block)
+                              if dest:
+                                  dest.write(block)
+                      finally:
+                          if dest:
+                              dest.close()
+                  members.append({'path': info.filename, 'bytes': info.file_size, 'crc32': f'{info.CRC:08x}',
+                                  'sha256': digest.hexdigest(), 'retained_copy': keep})
+          receipt = {'schema': 'admission013-original-palette-recovery-v1', 'original_run_id': '49026069614',
+                     'original_attempt': 1, 'original_source': '144405449fbf9c6d500a44c4413e7097238f512d',
+                     'artifact_id': os.environ['ARTIFACT_ID'], 'cohort': os.environ['COHORT'],
+                     'archive_bytes': archive.stat().st_size, 'archive_sha256': observed,
+                     'all_members_read_and_crc_checked': True, 'members': members,
+                     'recovery_source': os.environ['GITHUB_SHA'], 'recovery_run': os.environ['GITHUB_RUN_ID'],
+                     'scope': 'Complete original ZIP authenticated and every member read; retained report/frame bytes are unchanged. Large cache/source/runtime members remain in original archive and are represented here by exact size, CRC32 and SHA256. No qualification verdict is changed.'}
+          (out / 'recovery.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps({'cohort': receipt['cohort'], 'archive_sha256': observed, 'members': len(members),
+                            'retained_members': sum(row['retained_copy'] for row in members),
+                            'retained_bytes': sum(row['bytes'] for row in members if row['retained_copy'])}))
+          PY
+      - name: Retain authenticated original reports and frames with complete member manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission013-palette-original-${{ matrix.label }}-${{ github.run_id }}
+          path: recovered/
+          if-no-files-found: error
+          retention-days: 30
