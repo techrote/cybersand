@@ -29,3 +29,27 @@ for reuse with the corrected native source: a genuine Linux and Windows producer
 is requested, with delivery and canonical publication disabled until its actual
 bytes and input custody are authenticated. Source-admission registration and
 full targeted executions are separate obligations, not claimed by this receipt.
+
+## Actual five original native World controls
+
+The five unchanged `NativeWorldCandidateTests` now pass on this exact corrected
+native source. The owned command returned zero naturally in 506.167 seconds,
+with no timeout or surviving child report. The raw log and
+`native-world-controls.json` retain the command, complete 164-input before/after
+source identities and original Q2 test-file hash. Those input digests are equal.
+Only unrelated workflow/runtime-selection commits landed during this campaign;
+its initial and final Git revisions are both retained, and every file consumed
+by the native World experiment remained unchanged.
+
+Every method compiled and executed independent external reference and candidate
+Worlds using the original compiler flags, deadlines and assertions. The passing
+methods cover density/RGBA changes and exact exported replay sources; the last
+Megaflora identity and complete material census; pair products and quantity
+accounting; short static persistence with the complete physical owner; and
+unchanged generated-table parity with untouched native source. Their shared
+original assertions also retain worker-count equality, restored physical-state
+hashes, palette bounds, reserved-ID exclusion and full stored-grid accounting.
+
+This closes the five demonstrated local native World failures. The complete
+hosted documentation campaign and packaged-runtime qualification remain separate
+mandatory observations. No original Q2 failure is relabelled as a pass.

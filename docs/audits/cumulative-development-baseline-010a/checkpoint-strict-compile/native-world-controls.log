@@ -1,0 +1,10 @@
+test_density_changes_movement_and_exports_replayable_sources (test_world_candidate.NativeWorldCandidateTests.test_density_changes_movement_and_exports_replayable_sources) ... ok
+test_last_megaflora_identity_reaches_real_native_world_probe (test_world_candidate.NativeWorldCandidateTests.test_last_megaflora_identity_reaches_real_native_world_probe) ... ok
+test_pair_products_are_applied_by_world_with_quantity_accounting (test_world_candidate.NativeWorldCandidateTests.test_pair_products_are_applied_by_world_with_quantity_accounting) ... ok
+test_short_static_persistence_uses_complete_physical_owner (test_world_candidate.NativeWorldCandidateTests.test_short_static_persistence_uses_complete_physical_owner) ... ok
+test_unchanged_tables_match_untouched_world (test_world_candidate.NativeWorldCandidateTests.test_unchanged_tables_match_untouched_world) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 505.846s
+
+OK
