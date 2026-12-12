@@ -83,4 +83,3 @@ def validate_application(report: dict) -> None:
               "Application evidence does not name the exact evaluator rendering profile")
     c.require(all(row.get("rendering_environment") == {VARIABLE: POLICY} for row in report["cases"]),
               "An application process used a different rendering environment")
-
