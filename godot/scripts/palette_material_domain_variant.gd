@@ -22,13 +22,17 @@ const BODY_REPLACEMENT := "{\n\t// Complete current/previous material-domain pro
 static func selection_policy(environment: String) -> String:
 	# Default candidate uses only the two actually observed cold constructions:
 	# ordinary Workbench31 and botanical/laboratory7. This is not admission.
-	# Explicit1 keeps the broader31-program diagnostic;0/unknown values refuse.
+	# The named 010 evaluator additionally selects its qualified building30 arm;
+	# it does not promote that arm into the retained empty-environment default.
+	# Explicit1 keeps the broader31-program diagnostic;0/other values refuse.
 	if environment.is_empty(): return "measured"
+	if environment == "baseline010": return "baseline010"
 	return "all" if environment == "1" else "off"
 
 
 static func policy_allows(policy: String, absent: int) -> bool:
 	if policy == "measured": return absent == 31 or absent == 7
+	if policy == "baseline010": return absent == 31 or absent == 30 or absent == 7
 	# Retain a narrow explicit comparison policy for the regional diagnostic.
 	if policy == "startup": return absent == (1 << FAMILY_COUNT) - 1
 	return policy == "all" and absent > 0 and absent < (1 << FAMILY_COUNT)
