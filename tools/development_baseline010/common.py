@@ -38,6 +38,8 @@ BUILD_FILES = (
     "tools/cumulative_runtime_preflight/custody.py", "tools/rapier_production/native_runtime.py",
     "tools/rapier_production/run_candidate_adversarial.py",
     "native/tests/test_workbench_authoring_patch.cpp",
+    "native/tests/test_epoch_clear_certificate.cpp", "Makefile",
+    "tools/objectshard_m5/test_support_wake_graph.cpp",
     "tools/development_baseline010/build_runtime.py",
     "tools/development_baseline010/common.py",
 )

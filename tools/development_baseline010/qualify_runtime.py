@@ -2,7 +2,8 @@
 """Execute retained native and CLI controls on their real target OS.
 
 This bounded development-baseline population preserves every original command,
-180-second child deadline and result marker. It is not full SWARM re-admission.
+original SWARM 180-second child deadlines and result markers. The added full
+epoch population has an explicit 600-second development-run watchdog. It is not full SWARM re-admission.
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ def main() -> int:
     original = c.module("baseline010_native_markers", c.ROOT / "tools/swarm45/native_checks.py")
     results = []
 
-    def run(label: str, command: list[str], logical: str = "") -> None:
+    def run(label: str, command: list[str], logical: str = "", timeout: int = 180) -> None:
         log = output / (label + ".log")
         began = time.monotonic()
         timed_out = False
@@ -42,7 +43,7 @@ def main() -> int:
             process = subprocess.Popen(command, cwd=c.ROOT, stdout=stream, stderr=subprocess.STDOUT,
                                        start_new_session=os.name != "nt")
             try:
-                process.wait(timeout=180)
+                process.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
                 timed_out = True
                 if os.name == "nt":
@@ -51,12 +52,19 @@ def main() -> int:
                     os.killpg(process.pid, signal.SIGKILL)
                 process.wait(timeout=30)
         text = log.read_text(encoding="utf-8", errors="replace")
-        valid = original.marker_valid(logical, text) if logical else True
+        if logical == "test_epoch_clear_certificate":
+            families = re.findall(r"^EPOCH_CERTIFICATE ([a-z_]+) stream=[0-9]+ content=[0-9]+ physical=[0-9]+$", text, re.MULTILINE)
+            valid = families == ["quiet", "flora", "freemass", "pressure", "wave", "serial", "pressure_bulk", "pressure_bulk_inertia"] and \
+                len(re.findall(r"^EPOCH_CERTIFICATE PASS checks=[1-9][0-9]*$", text, re.MULTILINE)) == 1
+        elif logical == "test_support_wake_graph":
+            valid = len(re.findall(r"^M5_SUPPORT_WAKE_GRAPH [1-9][0-9]* checks PASS$", text, re.MULTILINE)) == 1
+        else:
+            valid = original.marker_valid(logical, text) if logical else True
         if label == "v1-v2-request":
             valid = bool(re.search(r"Ran [1-9][0-9]* tests? in", text) and re.search(r"^OK$", text, re.MULTILINE)
                          and "skipped" not in text.lower())
         results.append({"name": label, "command": command, "returncode": process.returncode,
-                        "timed_out": timed_out, "deadline_seconds": 180,
+                        "timed_out": timed_out, "deadline_seconds": timeout,
                         "elapsed_seconds": time.monotonic() - began, "log_sha256": c.sha(log),
                         "passed": process.returncode == 0 and not timed_out and valid})
         c.write(output / "results.json", results)
@@ -65,7 +73,7 @@ def main() -> int:
         binary = runtime / name
         if platform == "linux":
             binary.chmod(binary.stat().st_mode | 0o111)
-        run(logical, [str(binary)], logical)
+        run(logical, [str(binary)], logical, 600 if logical == "test_epoch_clear_certificate" else 180)
     cli = runtime / receipt["cli_file"]
     if platform == "linux":
         cli.chmod(cli.stat().st_mode | 0o111)

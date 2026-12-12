@@ -86,6 +86,17 @@ def build(platform: str, output: Path, evidence: Path) -> dict:
         *simulation, "native/tests/test_workbench_authoring_patch.cpp",
         "-o", str(output / "tests" / ("test_workbench_authoring_patch" + suffix))])
     tests.append("test_workbench_authoring_patch")
+    # The unchanged full epoch oracle includes the cumulative parallel clear,
+    # historical populations, and the integrated PressureFlow bulk/inertia arms.
+    run("epoch-certificate", [*flags, "-O2", "-g", "-pthread", "-DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE",
+        *(["-static"] if platform == "windows" else []), *simulation,
+        "native/tests/test_epoch_clear_certificate.cpp", "-o",
+        str(output / "tests" / ("test_epoch_clear_certificate" + suffix))])
+    tests.append("test_epoch_clear_certificate")
+    run("support-wake-graph", [compiler, "-std=c++20", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
+        *(["-static"] if platform == "windows" else []), "tools/objectshard_m5/test_support_wake_graph.cpp",
+        "-o", str(output / "tests" / ("test_support_wake_graph" + suffix))])
+    tests.append("test_support_wake_graph")
     native_file = output / "native" / c.EXTENSIONS[platform]
     cli_file = output / "cli" / c.CLI_PATHS[platform]
     c.require(c.source() == before, "Source changed during compilation")

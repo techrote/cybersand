@@ -10,6 +10,18 @@
       "script": "test_mechanical_contact_roster_frontier.gd",
       "marker": "MECHANICAL_CONTACT_ROSTER_FRONTIER ",
       "graphical": false
+    },
+    {
+      "name": "mechanical-persistence-boundaries",
+      "script": "test_mechanical_persistence_boundaries.gd",
+      "marker": "MECHANICAL_PERSISTENCE_BOUNDARIES ",
+      "graphical": false
+    },
+    {
+      "name": "workbench-engine-lab",
+      "script": "test_workbench_engine_lab.gd",
+      "marker": "ENGINE_LAB_RESULT ",
+      "graphical": true
     }
   ],
   "disposition": "Infrastructure prepared; root will explicitly freeze source and arm actual builds. No mainline merge."

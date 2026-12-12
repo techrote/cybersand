@@ -165,6 +165,12 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 c.require(receipt.get("ok") is True or (receipt.get("failures") in (0, []) and
                           max(receipt.get("checks", 0), receipt.get("assertions", 0)) > 0), "Supplemental original result did not pass")
                 entry["receipt"] = receipt
+                if script == "test_mechanical_persistence_boundaries.gd":
+                    reducer_path = c.ROOT / "tools/objectshard_m5/synthesis_qualification/reduce_persistence_boundaries.py"
+                    reducer = c.module("baseline010_original_persistence_reducer", reducer_path)
+                    reduction = reducer.reduce_report(reducer.read_report(location / process["log"]))
+                    c.write(location / "original-persistence-reduction.json", reduction)
+                    entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path))
             except Exception as error:
                 failure(label, error)
             save()
