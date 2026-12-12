@@ -1,0 +1,2 @@
+# 001D delivery-only carrier
+Frozen product 9db74559980b7e4b2f44f8c2f46e154431f0d1c4, original source-built PAINT DLL artifact 16585161468 from successful run 48903189678. Pinned 001B helper 71bdb9a37b7c988ee29ab31c21af3f3eb73abd0d; actual launcher and immutable-payload method from 001C carrier 18d156bbeaf61e090c20fc73b728da533b7c927e. No product changes. Fresh displayed extracted author/reopen and exact-module launcher/natural-close are mandatory before publication.
