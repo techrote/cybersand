@@ -141,7 +141,9 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
         overrides = {name: str(root / relative) for name, relative in paths.items()}
         overrides.update({"APPDATA": str(profile / "appdata"),
                           "LOCALAPPDATA": str(profile / "localappdata"),
-                          "XDG_DATA_HOME": str(profile / "xdg-data")})
+                          "XDG_DATA_HOME": str(profile / "xdg-data"),
+                          "XDG_CONFIG_HOME": str(profile / "xdg-config"),
+                          "XDG_CACHE_HOME": str(profile / "xdg-cache")})
         for name, value in overrides.items():
             path = Path(value)
             (path.parent if name == "ARCHITECTURE_GAMEPLAY_MANIFEST" else path).mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,391 @@
+{
+  "artifacts": [
+    {
+      "admission": "PERFORMANCE HOLD",
+      "arms": [
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 55.48585925499992,
+          "index": 1,
+          "jobs": 1,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 15105748992,
+            "peak_sampled_tree_rss_bytes": 506589184,
+            "raw_samples_sha256": "e31ad822cce545ac89be2a8d552e3dfa6906c962fdfb991082c67c01aba14e64",
+            "sample_interval_seconds": 0.25,
+            "samples": 211,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 211,
+          "natural_success": true,
+          "receipt_sha256": "f7888c7f19cf932dfbbcf0926382bbdead8e5c198c7236cac81929e1ba563f0e",
+          "runtime_sha256": "cc341e1a048dfeafbbc074005913fe81c20cad45709a6d6f958f968db09dbe9c",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 1.3182610000000001,
+          "user_cpu_seconds": 54.113359
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 30.16976359199998,
+          "index": 2,
+          "jobs": 2,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 14713978880,
+            "peak_sampled_tree_rss_bytes": 911028224,
+            "raw_samples_sha256": "cee39124bb3cf4a5aa5b5c259198176646c8e0219d80e64c92103a6d850c12a6",
+            "sample_interval_seconds": 0.25,
+            "samples": 113,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 113,
+          "natural_success": true,
+          "receipt_sha256": "ff65da2f766daf5bb6b4be26ea1ba2a0d42721b91ad2db5f7d20b9ef570cc51f",
+          "runtime_sha256": "ab69a9fbbdbc527fc5c5dc240dbb04123db620e70a8d3b8f4efb53c562053b68",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 4.561345,
+          "user_cpu_seconds": 59.98227800000001
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 30.27242714299996,
+          "index": 3,
+          "jobs": 2,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 14735466496,
+            "peak_sampled_tree_rss_bytes": 911097856,
+            "raw_samples_sha256": "a0ab928838bbfb14d56c89d7fb24fd2328d7512c94d86a6987d9767e5c788a9f",
+            "sample_interval_seconds": 0.25,
+            "samples": 114,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 114,
+          "natural_success": true,
+          "receipt_sha256": "730f19e2e1265dfdea63dadced890fca57ec76cf242d8c843e681eb500449558",
+          "runtime_sha256": "0d41e5a1793989576502742ced41d29cccc3662ec4cf20da810f4e9a27f0df32",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 4.748047,
+          "user_cpu_seconds": 60.194703000000004
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 55.61270797999987,
+          "index": 4,
+          "jobs": 1,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 15081345024,
+            "peak_sampled_tree_rss_bytes": 506544128,
+            "raw_samples_sha256": "ebf44b6db5fdba9b47b32e7c993dd15a68d97b6d9be25f1403496667030962da",
+            "sample_interval_seconds": 0.25,
+            "samples": 212,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 212,
+          "natural_success": true,
+          "receipt_sha256": "36c8cdf771c837addd4455e85b4d2202ed6b3fb98c15380245cd0013c1db9f8f",
+          "runtime_sha256": "aa49963432574b26b89eb444d47233fadb199de7c9f1def0114f3d2cd4d1e9f8",
+          "runtime_size": 6901760,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 1.3953570000000006,
+          "user_cpu_seconds": 54.16014800000002
+        }
+      ],
+      "artifact_id": 15666258475,
+      "artifact_metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15666258475/zip",
+        "created_at": "2026-12-02T23:30:22Z",
+        "digest": "sha256:bc29ea85cd91545092cad97519af481695c24b46129b677411b9d419fdd8b869",
+        "expired": false,
+        "expires_at": "2027-03-02T23:23:35Z",
+        "id": 15666258475,
+        "name": "native-compile-proof-windows-46994186488-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNTY2NjI1ODQ3NQ==",
+        "size_in_bytes": 10677900,
+        "updated_at": "2026-12-02T23:30:22Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15666258475",
+        "workflow_run": {
+          "head_branch": "qualification/ci-renaissance-build-proof-001",
+          "head_repository_id": 1350077435,
+          "head_sha": "598fee78337703965a68debdb2335954e8cabbc3",
+          "id": 46994186488,
+          "repository_id": 1350077435
+        }
+      },
+      "binary_difference_observations": [
+        {
+          "against_arm": 1,
+          "arm": 2,
+          "changed_sections": [
+            ".rdata",
+            ".buildid"
+          ],
+          "different_byte_count": 14,
+          "embedded_output_name": ".runtime.dll.partial.mEOWfJ",
+          "offsets": [
+            4575141,
+            4575142,
+            4575143,
+            4575144,
+            4575145,
+            4575146,
+            5035040,
+            5035041,
+            5035042,
+            5035043,
+            5035044,
+            5035045,
+            5035046,
+            5035047
+          ]
+        },
+        {
+          "against_arm": 1,
+          "arm": 3,
+          "changed_sections": [
+            ".rdata",
+            ".buildid"
+          ],
+          "different_byte_count": 14,
+          "embedded_output_name": ".runtime.dll.partial.9x1pmk",
+          "offsets": [
+            4575141,
+            4575142,
+            4575143,
+            4575144,
+            4575145,
+            4575146,
+            5035040,
+            5035041,
+            5035042,
+            5035043,
+            5035044,
+            5035045,
+            5035046,
+            5035047
+          ]
+        },
+        {
+          "against_arm": 1,
+          "arm": 4,
+          "changed_sections": [
+            ".rdata",
+            ".buildid"
+          ],
+          "different_byte_count": 14,
+          "embedded_output_name": ".runtime.dll.partial.gZI9DW",
+          "offsets": [
+            4575141,
+            4575142,
+            4575143,
+            4575144,
+            4575145,
+            4575146,
+            5035040,
+            5035041,
+            5035042,
+            5035043,
+            5035044,
+            5035045,
+            5035046,
+            5035047
+          ]
+        }
+      ],
+      "committed_build_and_native_input_hashes_verified": 382,
+      "comparison_sha256": "70eaf9797c56fb15ca4013f5da11e265edcb5042844f1277801f9e5989a6a8f1",
+      "original_archive_verified": true,
+      "original_process_logs_verified": 39,
+      "original_zip_members_verified": 61,
+      "registered_reduction": {
+        "complete": false,
+        "failures": [
+          "Paired runtime bytes differ"
+        ],
+        "status": "failed"
+      },
+      "target": "windows",
+      "verified_observed_metrics": null
+    },
+    {
+      "admission": "build experiment only; fresh behavioural gates still required",
+      "arms": [
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 87.14336333099999,
+          "index": 1,
+          "jobs": 1,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 14604275712,
+            "peak_sampled_tree_rss_bytes": 766873600,
+            "raw_samples_sha256": "0b131a279ae988a87a61eee299cb1e5b8a42b6dfa97bafcf0f46fa758d37060d",
+            "sample_interval_seconds": 0.25,
+            "samples": 332,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 332,
+          "natural_success": true,
+          "receipt_sha256": "21c1ae779877517f3c25b29f030b846c4af313102588dfb5e5beb950bc03510e",
+          "runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "runtime_size": 5633848,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 2.3165500000000003,
+          "user_cpu_seconds": 84.355609
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 47.34316623400002,
+          "index": 2,
+          "jobs": 2,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 13968314368,
+            "peak_sampled_tree_rss_bytes": 1392300032,
+            "raw_samples_sha256": "96bc0e0149449b8466ef00f1e37d7cc831fd49e1ad0a448b2bbaa0ed386643ac",
+            "sample_interval_seconds": 0.25,
+            "samples": 179,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 179,
+          "natural_success": true,
+          "receipt_sha256": "58c68b6431202e54ce8dc6c2dd046f4cace1b02e2af5f352388896f5fad7f39e",
+          "runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "runtime_size": 5633848,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 5.868118000000001,
+          "user_cpu_seconds": 93.72659700000001
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 47.95482118099994,
+          "index": 3,
+          "jobs": 2,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 14096719872,
+            "peak_sampled_tree_rss_bytes": 1397280768,
+            "raw_samples_sha256": "4211341241345a648e96e02ff80c897ba1cc4242dcae2d3a2ccf1fd95a11f9dd",
+            "sample_interval_seconds": 0.25,
+            "samples": 180,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 180,
+          "natural_success": true,
+          "receipt_sha256": "09859b6261e592e98611f12994e116e3902df52d7cd39a867c1dd1a6b20421d4",
+          "runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "runtime_size": 5633848,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 6.857809,
+          "user_cpu_seconds": 95.13824299999999
+        },
+        {
+          "cpu_scope": "waited child processes including descendants; apparatus queries may contribute",
+          "elapsed_seconds": 87.02986164600009,
+          "index": 4,
+          "jobs": 1,
+          "memory": {
+            "error": null,
+            "minimum_host_memavailable_bytes": 14692925440,
+            "peak_sampled_tree_rss_bytes": 766464000,
+            "raw_samples_sha256": "af80fe2959f4c93221c97da7ad11d432c096465f5d0dda292b9047d5722592c7",
+            "sample_interval_seconds": 0.25,
+            "samples": 331,
+            "scope": "sampled descendant RSS sum, shared pages counted per process; not physical peak memory"
+          },
+          "memory_samples_verified": 331,
+          "natural_success": true,
+          "receipt_sha256": "fe0c2e11dbef67c0b178178c009b7c2031a0fc1fa0ac06c1e5513988014e68bb",
+          "runtime_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "runtime_size": 5633848,
+          "source_run_attempt_verified": true,
+          "system_cpu_seconds": 2.3586470000000013,
+          "user_cpu_seconds": 84.59053499999999
+        }
+      ],
+      "artifact_id": 15665954256,
+      "artifact_metadata": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15665954256/zip",
+        "created_at": "2026-12-02T23:33:37Z",
+        "digest": "sha256:08fd208f37c1f739217673576e0279a600a773d47dcd3335dbb040088c9425ed",
+        "expired": false,
+        "expires_at": "2027-03-02T23:23:35Z",
+        "id": 15665954256,
+        "name": "native-compile-proof-linux-46994186488-1",
+        "size_in_bytes": 9233144,
+        "updated_at": "2026-12-02T23:33:37Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15665954256",
+        "workflow_run": {
+          "head_branch": "qualification/ci-renaissance-build-proof-001",
+          "head_repository_id": 1350077435,
+          "head_sha": "598fee78337703965a68debdb2335954e8cabbc3",
+          "id": 46994186488,
+          "repository_id": 1350077435
+        }
+      },
+      "binary_difference_observations": [],
+      "committed_build_and_native_input_hashes_verified": 382,
+      "comparison_sha256": "0c374e797d4be402221dd064dcd6121bd2ee67b25453a9c5876d147cf7c5eb7f",
+      "original_archive_verified": true,
+      "original_process_logs_verified": 39,
+      "original_zip_members_verified": 61,
+      "registered_reduction": {
+        "complete": true,
+        "failures": [],
+        "status": "passed"
+      },
+      "target": "linux",
+      "verified_observed_metrics": {
+        "cpu_time_increase_percent": 16.109440140771632,
+        "extension_runner_minutes_saved_per_build": 0.6572936463500009,
+        "extension_wall_reduction_percent": 45.28551249620356,
+        "parallel_mean_cpu_seconds": 100.7953835,
+        "parallel_mean_wall_seconds": 47.64899370749998,
+        "scope": "same-worker extension build arms only; not whole workflow or account-wide savings",
+        "serial_mean_cpu_seconds": 86.8106705,
+        "serial_mean_wall_seconds": 87.08661248850004
+      }
+    }
+  ],
+  "attempt": "1",
+  "limitations": [
+    "Original registered equality gates remain authoritative; no normalized binary comparison can replace them.",
+    "No fresh behavioural, cumulative integration, shipped-command or physical owner execution occurred in this review.",
+    "Timing observations from a failed experiment do not establish a performance admission."
+  ],
+  "reviewed_utc": "2026-12-02T23:42:58.843716+00:00",
+  "run_id": "46994186488",
+  "schema": "ci-renaissance-hosted-extension-independent-review-v1",
+  "source": "598fee78337703965a68debdb2335954e8cabbc3",
+  "tree": "ee5cb22862270e6610eaa5adadcac8a47cf5cd80",
+  "windows_staging_source_review": {
+    "controls_passed": 14,
+    "elapsed_seconds": 3.724,
+    "output_sha256": "97fc61160fb4960d633790545fb91acf34c4957d176d39c372380263079dc54d",
+    "scope": "source-level correction and real-shell deterministic driver fixture; actual pinned PE equality pending fresh experiment",
+    "source_commit": "15648158621e8417cc42e4eec0dfb1b793aab2a9",
+    "source_snapshot": {
+      "commit": "15648158621e8417cc42e4eec0dfb1b793aab2a9",
+      "files": {
+        ".github/workflows/ci-renaissance-build-proof.yml": "40ef2dacbb912d9579e0531bf475ee4fda2e25b566a01aa688b57be914e8495c",
+        "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "tools/build_native_extension.sh": "5677527c55e24a52820488a5906b1f3e0b4b6eee8c533ce7f7080a36369c9075",
+        "tools/build_native_extension_windows.sh": "7f83e839cd8cbe10982442592e02f4b609ddcbcb49d08e2f6e58c20ff09ed8e6",
+        "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+        "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+        "tools/ci/godot_timeout_diagnostics.py": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+        "tools/ci/native_compile_pair.py": "6abd802ae52ed4da5e6acd76400eb89e3a9323ef2e07fb668ff92621969d79d1",
+        "tools/ci/parallel_native_compile.py": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c",
+        "tools/ci/run_timed_command.py": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+        "tools/ci/test_native_compile_pair.py": "27bb5faf0b688907a3e62fdf4e2ebc19c4f3fa8f655a0b2c7e4b731f47e0c452",
+        "tools/ci/test_parallel_native_compile.py": "9acb22022dbab03e03ae27dc5f86203b789837837d0b2f73132e7771b2e3e4bd",
+        "tools/verify_pinned_source_tree.py": "a0524839c9a2857906013c9cef6327dfd3fd1878372da05ca16c34a497eaea97"
+      }
+    }
+  }
+}

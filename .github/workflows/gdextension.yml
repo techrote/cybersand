@@ -3,7 +3,7 @@ name: GDExtension build and current Godot regression
 on:
   push:
     # Owner-authorized complete qualification while the integration stays Draft.
-    branches: [main, codex/wb-art-paint-integrated-20261111]
+    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-gdextension-001, qualification/admission-001b-closure]
     paths-ignore:
       - '.github/workflows/**'
       - 'docs/**'
@@ -157,6 +157,9 @@ jobs:
           python3 tools/ci/test_godot_attempt_custody.py
           python3 tools/ci/test_godot_scheduling.py
           python3 tools/ci/test_verify_linux_godot_shards.py
+          # Fail Windows evidence-reader controls before admitting the matrix;
+          # retain its original independent tests in the Windows reducer too.
+          python3 tools/ci/test_verify_windows_godot_shards.py
           python3 tools/ci/test_verify_retained_play_readback.py
           python3 tools/ci/test_performance_history.py
           python3 tools/ci/test_prepare_linux_display.py
@@ -230,11 +233,20 @@ jobs:
           git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
 
+      - name: Select bounded Linux dependency compilation from actual capacity
+        id: build_capacity
+        run: |
+          python3 tools/ci/native_build_capacity.py --target linux --maximum 4 \
+            --expected-source "$GITHUB_SHA" --output build/build-timing/capacity-linux.json
+
       - name: Build Linux godot-cpp and CyberSand extension
         env:
           GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
           SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
-          SCONS_JOBS: "2"
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
+          # Same-worker ABBA proof preserves full runtime bytes and build inputs.
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-linux/compilation
           CYBERSAND_REAL_CXX: /usr/bin/g++-13
           LINUX_CXX: /usr/bin/g++-13
           CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
@@ -366,11 +378,20 @@ jobs:
             ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
           fi
 
+      - name: Record bounded Windows dependency compilation capacity
+        id: build_capacity
+        run: |
+          python3 tools/ci/native_build_capacity.py --target windows --maximum 2 \
+            --expected-source "$GITHUB_SHA" --output build/build-timing/capacity-windows.json
+
       - name: Build Windows godot-cpp and CyberSand extension
         env:
           GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
           SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
-          SCONS_JOBS: "2"
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
+          # Bounded extension compilation only; matrix and SCons caps are separate.
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-windows/compilation
           LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
           WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
           CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll

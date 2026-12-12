@@ -6,11 +6,13 @@ from collections import Counter
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest import mock
 
 import run_windows_godot_regressions as subject
@@ -346,6 +348,41 @@ class ExecutionTests(unittest.TestCase):
             archive.write_bytes(b"not the official archive")
             with self.assertRaisesRegex(RuntimeError, "archive SHA-512 mismatch"):
                 subject.prepare_godot(archive)
+
+
+class VersionProfileIsolationTests(unittest.TestCase):
+    def test_authenticated_archive_version_probe_isolates_all_owner_profiles(self):
+        # Synthetic archive admission plus an actual Python child validates the
+        # probe environment; this does not execute or qualify Windows Godot.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "godot.zip"
+            with zipfile.ZipFile(archive, "w") as bundle:
+                bundle.writestr("Godot_v4.7-stable_win64_console.exe", b"synthetic console")
+                bundle.writestr("Godot_v4.7-stable_win64.exe", b"synthetic engine")
+            inherited = {key: str(root / "owner" / key) for key in subject.runner.PROFILE_DIRECTORIES}
+            seen = []
+            def probe(command, *, text, timeout, env):
+                self.assertEqual(command[-1], "--version")
+                self.assertGreater(timeout, 0)
+                child = subprocess.run([sys.executable, "-c", "import os,pathlib,json; "
+                    "keys=('APPDATA','LOCALAPPDATA','XDG_DATA_HOME','XDG_CONFIG_HOME','XDG_CACHE_HOME'); "
+                    "[(pathlib.Path(os.environ[k])/'probe').write_text('isolated') for k in keys]; "
+                    "print(json.dumps({k:os.environ[k] for k in keys}))"],
+                    env=env, capture_output=True, text=True, check=True)
+                seen.append(json.loads(child.stdout))
+                return subject.GODOT_VERSION + "\n"
+            with mock.patch.dict(os.environ, inherited), \
+                 mock.patch.object(subject, "GODOT_SHA512", hashlib.sha512(archive.read_bytes()).hexdigest()), \
+                 mock.patch.object(subject.subprocess, "check_output", side_effect=probe):
+                for _ in range(2):
+                    _, record = subject.prepare_godot(archive)
+                    self.assertEqual(record["version"], subject.GODOT_VERSION)
+            self.assertEqual(len(seen), 2)
+            for key in subject.runner.PROFILE_DIRECTORIES:
+                self.assertNotEqual(seen[0][key], seen[1][key])
+                self.assertTrue(all(row[key] != inherited[key] and not Path(row[key]).exists() for row in seen))
+            self.assertFalse((root / "owner").exists())
 
 
 if __name__ == "__main__":
