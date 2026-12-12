@@ -1,0 +1,17 @@
+{
+  "source_commit": "bb70d678c13be526f98d23034b71d22d7342bdeb",
+  "source_tree": "666db57b14cb7e34c4eb8116830cb2538251557e",
+  "compiler": "/usr/bin/x86_64-linux-gnu-g++-14",
+  "compiler_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+  "compiler_version": "x86_64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "command": [
+    "make",
+    "build/wave_waterwall"
+  ],
+  "environment_platform": "linux",
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_seconds": 70.58236801000021,
+  "build_log_sha256": "9c4a27be43bdc89b497f041029722380200c63ad825eecc59bf564844a6d0ccb",
+  "binary_sha256": "64a1493b9ae9c6a87057d85fa8b074c10105561aa0feab56f8d7d960004e8782"
+}

@@ -1,0 +1,10 @@
+{
+  "path": "/workspace/scratch/fff78be83af3/water-evidence/water-original-comparison-final-ae8.zip",
+  "bytes": 4422252,
+  "sha256": "16ad7103d32d9573f6c89527171e807841b8fe8ca043cec5dea6db2bbdc0c32f",
+  "members": 536,
+  "frames": 220,
+  "published_source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+  "current_binary_sha256": "64a1493b9ae9c6a87057d85fa8b074c10105561aa0feab56f8d7d960004e8782",
+  "comparison_sha256": "64e7dde52625d6746fcf261284dbc21049e17500bc92d177ab3b9fb63a691afe"
+}
