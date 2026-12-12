@@ -104,3 +104,26 @@ principles without weakening original admission contracts.
 001A can use this infrastructure after independent review. Until then maintain
 separate candidates, source-matched receipts and an explicit join, never a
 silent binary overlay or cross-branch package substitution.
+
+## 001A exact coordination and readback
+
+[001A #978](https://github.com/techrote/cybersand/pull/978) at observed
+7f9d65c5e862ef005c8b70e7743b1af244469d16 (tree
+3d42105d6fecaddc0fc1c2680f45a54cea3d123f) changes the compiled SHA-256
+header, original native test and documentation only. Native rebuilds for
+both platforms are required; evaluate Workbench/SWARM definition inputs
+rather than presume the three 009 SWARM-related holds transfer. The full
+combined source, not 001A or 001B's historical result, must drive the
+next genuine qualification and any owner-authorized portable delivery.
+
+Connector readback at 001B checkpoint b972bd1036b4fbb5e5b53ea532f503d2ebcd0a25
+verified the two exact retained licence blob identities, capture hashes,
+decoded 39,644 and 63,513 bytes and original SHA-256s. Six adverse controls
+(single-byte mutation, truncation, and cross-substitution for each capture)
+were rejected by an independent digest/decode check. This is capture custody,
+not actual Windows Authenticode/PE staging or an engine qualification.
+The local checkout could not be materialized because container DNS cannot
+resolve GitHub; full local source compilation/tests and actual Windows are
+not available in this session. The hosted Documentation job now runs the
+focused original-source tooling controls even on a Draft; the separate
+native/application/Art gates still retain their original admission policies.

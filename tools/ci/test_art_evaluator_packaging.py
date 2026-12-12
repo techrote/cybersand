@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -236,6 +237,87 @@ class EvaluatorPackaging(unittest.TestCase):
             source.write_bytes(b"changed after manifest")
             with self.assertRaisesRegex(ValueError, "Packaged file changed"):
                 package_tool.verify(package)
+
+
+class IndependentLauncherControls(unittest.TestCase):
+    """Synthetic launcher boundary controls, not actual Windows engine evidence."""
+
+    def test_refuses_related_or_missing_explicit_caller_before_launch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = root / "installed package"
+            package.mkdir()
+            child = package / "nested"
+            child.mkdir()
+            for caller in (root, package, child, root / "missing"):
+                with self.subTest(caller=caller), \
+                        patch.object(package_tool, "verify", return_value={"source_commit": "a" * 40}), \
+                        patch.object(package_tool.subprocess, "Popen") as launch:
+                    evidence = root / "evidence"
+                    with self.assertRaises(ValueError):
+                        package_tool.smoke(SimpleNamespace(output=package, evidence=evidence, launch_cwd=caller))
+                    launch.assert_not_called()
+                    self.assertFalse(evidence.exists())
+
+    def test_explicit_caller_refuses_prior_profile_or_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = root / "installed"
+            caller = root / "caller"
+            evidence = root / "evidence"
+            package.mkdir()
+            caller.mkdir()
+            (package / "profile").mkdir()
+            with patch.object(package_tool, "verify", return_value={"source_commit": "a" * 40}), \
+                    patch.object(package_tool.subprocess, "Popen") as launch:
+                args = SimpleNamespace(output=package, evidence=evidence, launch_cwd=caller)
+                with self.assertRaisesRegex(ValueError, "fresh installation"):
+                    package_tool.smoke(args)
+                (package / "profile").rmdir()
+                evidence.mkdir()
+                with self.assertRaises(FileExistsError):
+                    package_tool.smoke(args)
+                launch.assert_not_called()
+
+    def test_actual_command_uses_external_cwd_and_preserves_natural_failure(self):
+        for code in (0, 7):
+            with self.subTest(code=code), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                package = root / "installed package"
+                caller = root / "independent caller"
+                evidence = root / "evidence"
+                package.mkdir()
+                caller.mkdir()
+                identity = {"source_commit": "a" * 40}
+
+                def launch(command, *, cwd, env, stdout, stderr):
+                    self.assertEqual(Path(cwd), caller.resolve())
+                    self.assertEqual(command, ["cmd.exe", "/d", "/c", str(package.resolve() / "Open Workbench.cmd")])
+                    self.assertEqual(env["WB_ART_EVALUATOR_SMOKE_SECONDS"], "5")
+                    stdout.write("original child output\n")
+                    diagnostics = package / "diagnostics"
+                    diagnostics.mkdir()
+                    (diagnostics / "art-responsiveness.json").write_text(json.dumps({
+                        "source_commit": identity["source_commit"],
+                        "display": "windowed", "events": [{"event": "workbench_ready"}],
+                        "teardown_completed": True}), encoding="utf-8")
+                    return SimpleNamespace(wait=lambda timeout: code)
+
+                with patch.object(package_tool, "verify", return_value=identity), \
+                        patch.object(package_tool, "import_descriptor_snapshot", return_value={}), \
+                        patch.object(package_tool.subprocess, "Popen", side_effect=launch):
+                    args = SimpleNamespace(output=package, evidence=evidence, launch_cwd=caller)
+                    if code:
+                        with self.assertRaisesRegex(ValueError, "Installed launcher failed"):
+                            package_tool.smoke(args)
+                    else:
+                        package_tool.smoke(args)
+                receipt = json.loads((evidence / "installed-execution.json").read_text())
+                self.assertEqual(receipt["exit_code"], code)
+                self.assertFalse(receipt["timed_out"])
+                self.assertTrue(receipt["launcher_working_directory_outside_package"])
+                self.assertEqual((evidence / "installed-launcher.log").read_text(), "original child output\n")
+                self.assertEqual((evidence / "installed-result.json").exists(), code == 0)
 
 
 if __name__ == "__main__":
