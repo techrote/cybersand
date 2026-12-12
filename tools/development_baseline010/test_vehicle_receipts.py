@@ -11,13 +11,21 @@ application = c.module("baseline010_vehicle_receipt_controls", Path(__file__).wi
 
 
 class VehicleReceiptControls(unittest.TestCase):
+    def test_native_quantity_is_lossless_and_rejects_coercion(self):
+        for value in (0, "0", 25921056, "25921056", (1 << 64) - 1, str((1 << 64) - 1)):
+            self.assertEqual(application.water_quantity(value), int(value))
+        for value in (True, False, None, 0.0, 25921056.0, -1, "-1", "+1", "01", " 1", "1 ",
+                      "", "1.0", "1e3", "\u0661", 1 << 64, str(1 << 64)):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                application.water_quantity(value)
+
     def test_native_bilge_witness_requires_real_recovery_and_matching_file(self):
         script = "test_cumulative_vehicle_native_admission.gd"
         source, native = "a" * 40, "b" * 64
         report = {"ok": True, "source_revision": source, "native_sha256": native, "records": [
             {"phase": "unpaired-adjunct-refusal", "token": 17, "refused_quantity": 32,
              "reason": "requires paired native checkpoint"},
-            {"phase": "paired-wet-restore", "quantity": 32, "external": 1000},
+            {"phase": "paired-wet-restore", "quantity": 32, "external": "1000"},
             {"phase": "conservative-recovery", "native_steps": 8, "remaining_internal": 0,
              "recovered_external": 1032}]}
         with tempfile.TemporaryDirectory() as directory:

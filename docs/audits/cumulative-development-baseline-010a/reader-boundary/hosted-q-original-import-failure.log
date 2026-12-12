@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/runner/work/cybersand/cybersand/native/experiments/gentek_swarm/test_reciprocal_io.py", line 14, in <module>
+    from reciprocal_gallery import read_record
+  File "/home/runner/work/cybersand/cybersand/native/experiments/gentek_swarm/reciprocal_gallery.py", line 20, in <module>
+    from gallery import BG, FG, MUTED, ROOT as NATIVE_ROOT, font, overlays, raster
+  File "/home/runner/work/cybersand/cybersand/native/experiments/gentek_swarm/gallery.py", line 43, in <module>
+    PALETTE = catalogue()
+              ^^^^^^^^^^^
+  File "/home/runner/work/cybersand/cybersand/native/experiments/gentek_swarm/gallery.py", line 39, in catalogue
+    raise RuntimeError("Expected the unchanged 132-slot native palette")
+RuntimeError: Expected the unchanged 132-slot native palette

@@ -1,0 +1,358 @@
+{
+  "schema": "cybersand-010a-legacy-catalogue-reader-audit-v1",
+  "references": [
+    {
+      "source": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+      "header_sha256": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "slot_count": 132
+    },
+    {
+      "source": "27d41d8b8512bab6220be3e6ae707499a44ba84c",
+      "header_sha256": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "slot_count": 132
+    },
+    {
+      "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+      "header_sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "slot_count": 198
+    }
+  ],
+  "original_first_132_initializers_byte_identical": true,
+  "original_initializer_sha256": "3bd454be9eb9c2a171084def6da2772cc94f2f55efecf66fc11b688a0bc88842",
+  "current_slots": 198,
+  "current_valid_authoring_materials": 197,
+  "legacy_gallery_parser_matches": 167,
+  "appended_slots": [
+    {
+      "id": 132,
+      "name": "fuel-gas",
+      "initializer_sha256": "812bd019fae2a52a8be0916f38539764f1adddf7ce39e81a2f2ddf82655207ea"
+    },
+    {
+      "id": 133,
+      "name": "flammable-vapour",
+      "initializer_sha256": "14817c179206792ec50fd84ec1065f4d6900b13e0b8611ebb0e5d16a8f8e75b1"
+    },
+    {
+      "id": 134,
+      "name": "ash",
+      "initializer_sha256": "ebe938097aededf68c2ce8296bd3c6fc1264e0da93909dcf4090288a9d49f4a9"
+    },
+    {
+      "id": 135,
+      "name": "resin",
+      "initializer_sha256": "c4bb5d99e9005712247e51140da74735c1d7a51dc4c6d6c825eed96e861252a3"
+    },
+    {
+      "id": 136,
+      "name": "cured-resin",
+      "initializer_sha256": "158c0a76800648f204b9c7882efadd511af8cbe0bb18829fc5c9f36b15a870c0"
+    },
+    {
+      "id": 137,
+      "name": "aerogel",
+      "initializer_sha256": "7625abf1fef0cdaa21eea44d8f7a0f8be8fc2d834671cef1697833cea69528b9"
+    },
+    {
+      "id": 138,
+      "name": "conductive-granules",
+      "initializer_sha256": "be8bd53ea4c6c4482c29d143593c4be9f390fc2ee67fb805d93a5287b3b95c25"
+    },
+    {
+      "id": 139,
+      "name": "nano-feed",
+      "initializer_sha256": "d055e082900595874131f0f2d836e361fd5cd0dd14f848d7622565db464cc303"
+    },
+    {
+      "id": 140,
+      "name": "nano-waste",
+      "initializer_sha256": "6f2380419693de131847978d9c28c0dd67beb95c4b48890113cc4dd9cc1ca5ca"
+    },
+    {
+      "id": 141,
+      "name": "nano-seed",
+      "initializer_sha256": "6febe57276595b90337525bad17d17c130e5b858c52351f7aef3df08fab51976"
+    },
+    {
+      "id": 142,
+      "name": "morph-gel",
+      "initializer_sha256": "1a79b07f7a96c4923a051d064d2a409b29d5a2a070fb5747e71516e2e22199dc"
+    },
+    {
+      "id": 143,
+      "name": "branchite",
+      "initializer_sha256": "7e461674b32ad1e1f449c891e6e7ffe4edbef6672b83bf56eca508ec8cfa8c02"
+    },
+    {
+      "id": 144,
+      "name": "repair-gel",
+      "initializer_sha256": "1ed50ca8885d2323f4aa7c509b780d4edebd57474f3f2406a025941906cb6131"
+    },
+    {
+      "id": 145,
+      "name": "scar-tissue",
+      "initializer_sha256": "bf27bb2c7cc2086ab122234662d02448115841e54d47129656bab3f476bb2ea2"
+    },
+    {
+      "id": 146,
+      "name": "synaptech",
+      "initializer_sha256": "12084c204fb045c90d8a8505b84d46701b87d86ab250444368ec5de0035182b5"
+    },
+    {
+      "id": 147,
+      "name": "pulse-cell",
+      "initializer_sha256": "1d4192d0a0ad645ef0d95382aaf104c1d9e42c58707da707a284e44b6cd4e1dc"
+    },
+    {
+      "id": 148,
+      "name": "inhibitor-cell",
+      "initializer_sha256": "5d80b70d4b053b6a5ae5ab75b1df1b7554482d25cd20f6327aa174a499601632"
+    },
+    {
+      "id": 149,
+      "name": "grey-goo",
+      "initializer_sha256": "699122238aa0853769a9ec0bc539b220ecf79dbe54bf62cdf125fab33472399f"
+    },
+    {
+      "id": 150,
+      "name": "branch-vine",
+      "initializer_sha256": "77df9cc52160df44557206f32cab9a30238448e150670f3ba843bff8b6f58386"
+    },
+    {
+      "id": 151,
+      "name": "tide-kelp",
+      "initializer_sha256": "43ced00df96b93aa928f515ebce1b6c19c79e7e49308666dd3f483e3ed67de89"
+    },
+    {
+      "id": 152,
+      "name": "shore-creeper",
+      "initializer_sha256": "ca1af17af24e767e5abdc5d203b6217d8849695e275db78895509d547d2e400e"
+    },
+    {
+      "id": 153,
+      "name": "bloom-climber",
+      "initializer_sha256": "cbb306b77b8b0def338915785d9f5b9f434e12e1dd3305456e4cfe53fd14562f"
+    },
+    {
+      "id": 154,
+      "name": "lumen-coral",
+      "initializer_sha256": "add7560a45f2fe44bffb5c99e5b96aabf9e143d638f2020d9bc96512555a206f"
+    },
+    {
+      "id": 155,
+      "name": "mycelium",
+      "initializer_sha256": "a15083bca05a7c63912c3e1b76b1f2726b5755685c1ad291c8c46c416f8f326a"
+    },
+    {
+      "id": 156,
+      "name": "living-spore",
+      "initializer_sha256": "da1f3d60d44faaf5e2bdcc2c8ed4cf7410af866611821c0afcf60a5da3b92be7"
+    },
+    {
+      "id": 157,
+      "name": "nibblebyte",
+      "initializer_sha256": "b7124ec9c77689d438fcf1781ccd8fc37c562c7774e2842b1ab8da650de172bf"
+    },
+    {
+      "id": 158,
+      "name": "bloomboing",
+      "initializer_sha256": "6b8070c1c318ad99f7b124e5b8c3e835e932d9abe107773d51a5d37553de20f5"
+    },
+    {
+      "id": 159,
+      "name": "lanternsnail",
+      "initializer_sha256": "e8adac5d3da5a069f96c1f0fc4bcbe2ab540ecc17013ad1003399bf129eff7b6"
+    },
+    {
+      "id": 160,
+      "name": "coilviper",
+      "initializer_sha256": "5fda5154ebea242b2713a617c417bf6e892dda48722a2542d929460a51e0cb2d"
+    },
+    {
+      "id": 161,
+      "name": "crystal-solution",
+      "initializer_sha256": "298bfc9512404a185cb297ea4e9756076d5235493beeae24093de6898b53ff00"
+    },
+    {
+      "id": 162,
+      "name": "wick-fibre",
+      "initializer_sha256": "1b8df126c17eec914097c7ba876c5e01b7844a08fccd3ef44298339c076ce335"
+    },
+    {
+      "id": 163,
+      "name": "reactive-foam",
+      "initializer_sha256": "04869d17e17388210bb72e1d25d74c426a7b823a4ad05b25ec24c510ada3b12a"
+    },
+    {
+      "id": 164,
+      "name": "edge-weaver",
+      "initializer_sha256": "6a193f43b2dde5beddd37b757473c030d1082741dab912770b4b30b23f3618bc"
+    },
+    {
+      "id": 165,
+      "name": "memory-mesh",
+      "initializer_sha256": "95754d91296175af984decdf4f8cde544f888a1539c0c52e185bd31e9e355462"
+    },
+    {
+      "id": 166,
+      "name": "nutrient-vein",
+      "initializer_sha256": "91fca0ed71aed96666850e4ca63b5e2c80c0afc4a7c90f785ffddb5a5fa95084"
+    },
+    {
+      "id": 167,
+      "name": "broad-oak",
+      "initializer_sha256": "375752b2a7c10aff9b96a8a22766ac77efde60e4c37ecebfc577e97f4b5101bb"
+    },
+    {
+      "id": 168,
+      "name": "spire-tree",
+      "initializer_sha256": "b3c43f0f64861244326fb6adf97d99a0bb0e94006bf0e1db7d2779f39dc50cf1"
+    },
+    {
+      "id": 169,
+      "name": "blue-conifer",
+      "initializer_sha256": "ff1433dff2fbef9bc1a4caae9dd5f4124d2545a22e0a6e359149b37f9bfec1c0"
+    },
+    {
+      "id": 170,
+      "name": "drywood-tree",
+      "initializer_sha256": "5726078fd517fa58dd40a4ef50002d3a20790b6f7da89703832fd76264764dad"
+    },
+    {
+      "id": 171,
+      "name": "mangrove-tree",
+      "initializer_sha256": "5451bd267c191427eb531bee7e68f5db3445da617fb1efeca2c490c803c5b53a"
+    },
+    {
+      "id": 172,
+      "name": "lattice-tree",
+      "initializer_sha256": "5b7e34e01f77a8a079392810b470c59593f6509f1160be854c4d40a487548145"
+    },
+    {
+      "id": 173,
+      "name": "meadow-grass",
+      "initializer_sha256": "ca38f6c3202ea35a8ee637a50926e1c14eb1cba414d602a208737552753757d9"
+    },
+    {
+      "id": 174,
+      "name": "marsh-reed",
+      "initializer_sha256": "74e1ce8ca8582bc4fbcd26966756a24b39240c175b5569fab6a59c811e3835f9"
+    },
+    {
+      "id": 175,
+      "name": "bramble-shrub",
+      "initializer_sha256": "4516192e637610024061f87b0bbbb1f284bd6deebdacdde01527e87d12d4d870"
+    },
+    {
+      "id": 176,
+      "name": "climbing-vine",
+      "initializer_sha256": "ca8daee91b1cf7b9e50c48e5844432c376eb9d4f7b4996b86f770ca17803ec2e"
+    },
+    {
+      "id": 177,
+      "name": "carpet-moss",
+      "initializer_sha256": "7369b25158d46908afd3cd2cb1f5d7c1fe7d5e3582cee5782885c1327fe88c59"
+    },
+    {
+      "id": 178,
+      "name": "giant-kelp",
+      "initializer_sha256": "1a61f6c216f185937df6d71a75792e33316b6f374745d9cff8320cbdc9c106ab"
+    },
+    {
+      "id": 179,
+      "name": "floating-fern",
+      "initializer_sha256": "6ae5e7d75bbdcec267a141508d0b5e70c0d204da27769289b28944b556717ea0"
+    },
+    {
+      "id": 180,
+      "name": "myco-network",
+      "initializer_sha256": "1c6963d0a5a6df887ab1d8dcac95ce759316105d4cfef51150ba13df6768950a"
+    },
+    {
+      "id": 181,
+      "name": "tower-fungus",
+      "initializer_sha256": "d90c7af0ee957e93ca4266f021f24d5d58fdfa6cd680d73513f20ac646dd2a4b"
+    },
+    {
+      "id": 182,
+      "name": "fan-coral",
+      "initializer_sha256": "ef834209d6aea9cdbc08ae0537316015f8416fec7e6075dbef65c7e5c78dcab7"
+    },
+    {
+      "id": 183,
+      "name": "prism-flora",
+      "initializer_sha256": "d32bbbfbd5a95f93cc1257273da51932e22c1c74f6abcac72acd0789dbc4d936"
+    },
+    {
+      "id": 184,
+      "name": "weave-flora",
+      "initializer_sha256": "d83f6bed43b6a0a112090fae09659322bfb44316284272d6aea63621ea4ecf4e"
+    },
+    {
+      "id": 185,
+      "name": "lantern-bloom",
+      "initializer_sha256": "f8d38faf5708d2cda7717eb3d022063b3717b03e4bb042ede83a331f520c96ec"
+    },
+    {
+      "id": 186,
+      "name": "giant-redwood",
+      "initializer_sha256": "17ef07ec2acc87a3f5df471d72a3dc66d67386fa6da526930d111b69eef8ab83"
+    },
+    {
+      "id": 187,
+      "name": "banyan-tree",
+      "initializer_sha256": "2bf480c960c6264e8444bc057060c6165ae3ec82e12914661132178bd05dca71"
+    },
+    {
+      "id": 188,
+      "name": "weeping-willow",
+      "initializer_sha256": "0e98fe144561c0b1472621808c5203a7173788c2c03d40a9e095af50a48fbac4"
+    },
+    {
+      "id": 189,
+      "name": "umbrella-acacia",
+      "initializer_sha256": "e2c631943efacb0c8e2113faf78cf14e80a88926fe0b0d995d32b9e67b49bc74"
+    },
+    {
+      "id": 190,
+      "name": "fern-bracken",
+      "initializer_sha256": "37a7fa1a87942469629e583df582f9fa9b0cb2ef974057f09ef9addc21c4e5ef"
+    },
+    {
+      "id": 191,
+      "name": "bamboo-reed",
+      "initializer_sha256": "c60db514120b7697eef2d5451434798e1cdaa2ebf7f0d08ab50d682471f0e3e5"
+    },
+    {
+      "id": 192,
+      "name": "water-lily",
+      "initializer_sha256": "c2ee07199b91b9c28db6cece395015b96b103ceb3642c8939ff2358757f6c92b"
+    },
+    {
+      "id": 193,
+      "name": "hanging-epiphyte",
+      "initializer_sha256": "fad1a005863e1992cd0dbdad0a76688546a3714d25e68b70a0ee1c242d2cf161"
+    },
+    {
+      "id": 194,
+      "name": "shelf-fungus",
+      "initializer_sha256": "c74eedec491d2b848ac5850c82454a45db8fb62ee41c15fd89bfc93cd144cf6b"
+    },
+    {
+      "id": 195,
+      "name": "puffball-colony",
+      "initializer_sha256": "1c95112f6eb770cefb8e6b65814252154bd08e4c967af7901728c219d0b51a4e"
+    },
+    {
+      "id": 196,
+      "name": "spiral-coral",
+      "initializer_sha256": "0c3b4893af0bdcf7bd599a25ea435e0b88166477d736d5a63f7aad10bf1fc739"
+    },
+    {
+      "id": 197,
+      "name": "living-lattice",
+      "initializer_sha256": "5ce4bf3d9c77207a30e2317522619be075f84d96185e7f3827e4aeccc9676adf"
+    }
+  ],
+  "scope": "Exact historical132 initializers preserved;66 current appended IDs132..197 retained, native slot10 remains invalid. Pure evidence-reader import must not initialize the separately bounded historical renderer. No material/parser domain enlargement is authorized by this audit."
+}

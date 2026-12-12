@@ -1,0 +1,9 @@
+{
+  "pure_reader_body_byte_identical": true,
+  "reader_body_sha256": "a72a45a529bed3b36942f85b0a38f254d912da7e2a2fe5bb213e334fde2b6cf7",
+  "pure_import_does_not_initialize_renderer_or_pillow": true,
+  "legacy_renderer_expanded_domain_refusal_unchanged": true,
+  "legacy_guard_output": "Expected the unchanged 132-slot native palette",
+  "original_protocol_predicates_unchanged": true,
+  "native_CPP_or_build_driver_files_changed": false
+}

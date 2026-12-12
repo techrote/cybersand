@@ -11,6 +11,7 @@ import importlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import subprocess
 import sys
 
@@ -31,6 +32,16 @@ VEHICLE_RECEIPTS = {
     "test_cumulative_vehicle_water_restore.gd": "cumulative-vehicle-water-controls.json",
     "test_cumulative_vehicle_native_admission.gd": "cumulative-vehicle-native-admission.json",
 }
+
+
+def water_quantity(value: object) -> int:
+    """Decode exact native uint64 units, including its lossless JSON string form."""
+    c.require(type(value) is int or (type(value) is str and
+              re.fullmatch(r"0|[1-9][0-9]{0,19}", value) is not None),
+              "Water quantity must be an exact nonnegative integer or canonical decimal string")
+    result = int(value)
+    c.require(0 <= result <= (1 << 64) - 1, "Water quantity exceeds the native uint64 domain")
+    return result
 
 
 def validate_vehicle_receipt(script: str, receipt: dict, location: Path, source: str, native: str) -> str:
@@ -83,11 +94,15 @@ def validate_vehicle_receipt(script: str, receipt: dict, location: Path, source:
                   ["unpaired-adjunct-refusal", "paired-wet-restore", "conservative-recovery"],
                   "Native boat admission requires all original wet-custody phases")
         refusal, paired, recovery = rows
-        c.require(refusal.get("token", 0) > 0 and refusal.get("refused_quantity", 0) > 0 and
+        refused = water_quantity(refusal.get("refused_quantity"))
+        internal = water_quantity(paired.get("quantity"))
+        external = water_quantity(paired.get("external"))
+        remaining = water_quantity(recovery.get("remaining_internal"))
+        recovered = water_quantity(recovery.get("recovered_external"))
+        c.require(refusal.get("token", 0) > 0 and refused > 0 and
                   "paired native checkpoint" in refusal.get("reason", "") and
-                  paired.get("quantity") == refusal["refused_quantity"] and
-                  recovery.get("native_steps", 0) > 0 and recovery.get("remaining_internal") == 0 and
-                  recovery.get("recovered_external") == paired.get("external", 0) + paired["quantity"],
+                  internal == refused and recovery.get("native_steps", 0) > 0 and remaining == 0 and
+                  recovered == external + internal,
                   "Native boat admission did not preserve the candidate and recover all real Water")
     return c.sha(stored)
 
@@ -262,12 +277,18 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                     entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path))
                 if script == "test_mechanical_boat_boundaries.gd":
                     reducer_path = c.ROOT / "tools/objectshard_m5/synthesis_qualification/reduce_boat_boundaries.py"
-                    reducer = c.module("baseline010_original_boat_boundary_reducer", reducer_path)
-                    reduction = reducer.reduce_report(reducer.read_report(location / process["log"]))
+                    reduced = location / "original-boat-boundary-reduction.json"
+                    command = [sys.executable, str(reducer_path), str(location / process["log"]),
+                               "--output", str(reduced)]
+                    with (location / "original-boat-boundary-reducer.log").open("w", encoding="utf-8") as stream:
+                        completed = subprocess.run(command, cwd=c.ROOT, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
+                    c.require(completed.returncode == 0, "Original boat-custody reducer refused actual engine evidence")
+                    reduction = json.loads(reduced.read_text(encoding="utf-8"))
                     c.require(reduction.get("ok") is True and reduction.get("adverse_controls_rejected") == 26,
                               "Original boat-custody reducer did not reject all 26 adverse mutations")
-                    c.write(location / "original-boat-boundary-reduction.json", reduction)
-                    entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path))
+                    entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path),
+                                 reducer_log_sha256=c.sha(location / "original-boat-boundary-reducer.log"),
+                                 reducer_command=command)
                 if script in ORIGINAL_M5_REDUCERS:
                     relative, arguments, adverse_key, adverse_count = ORIGINAL_M5_REDUCERS[script]
                     reducer_path = c.ROOT / relative

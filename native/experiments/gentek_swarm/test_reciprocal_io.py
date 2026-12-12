@@ -11,7 +11,7 @@ import sys
 import tempfile
 import unittest
 
-from reciprocal_gallery import read_record
+from reciprocal_records import read_record
 from run_reciprocal import CompressionWorker, atomic_json
 
 

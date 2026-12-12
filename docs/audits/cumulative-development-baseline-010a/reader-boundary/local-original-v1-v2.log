@@ -1,0 +1,19 @@
+test_cancel_retains_uncompressed_evidence_and_stops_worker (__main__.CompressionTests.test_cancel_retains_uncompressed_evidence_and_stops_worker) ... ok
+test_directory_alias_preserves_relative_storage_and_verified_bytes (__main__.CompressionTests.test_directory_alias_preserves_relative_storage_and_verified_bytes) ... ok
+test_duplicate_views_compress_once_with_verified_original_bytes (__main__.CompressionTests.test_duplicate_views_compress_once_with_verified_original_bytes) ... ok
+test_existing_archive_is_not_overwritten_or_original_deleted (__main__.CompressionTests.test_existing_archive_is_not_overwritten_or_original_deleted) ... ok
+test_incomplete_index_does_not_publish_or_delete_records (__main__.CompressionTests.test_incomplete_index_does_not_publish_or_delete_records) ... ok
+test_path_escape_is_rejected (__main__.CompressionTests.test_path_escape_is_rejected) ... ok
+test_storage_hash_detects_tampered_native_arrays (__main__.CompressionTests.test_storage_hash_detects_tampered_native_arrays) ... ok
+test_invalid_masks_materials_and_trailing_data (__main__.RequestParserTests.test_invalid_masks_materials_and_trailing_data) ... ok
+test_native_shared_extent_cannot_be_spoofed (__main__.RequestParserTests.test_native_shared_extent_cannot_be_spoofed) ... ok
+test_out_of_range_and_nonfinite_header_fields (__main__.RequestParserTests.test_out_of_range_and_nonfinite_header_fields) ... ok
+test_protocol_reaches_native_coordinator_with_exact_fields (__main__.RequestParserTests.test_protocol_reaches_native_coordinator_with_exact_fields) ... ok
+test_v2_independent_controls_are_strict_and_bounded (__main__.RequestParserTests.test_v2_independent_controls_are_strict_and_bounded) ... ok
+test_v2_linked_controls_are_exactly_v1_equivalent (__main__.RequestParserTests.test_v2_linked_controls_are_exactly_v1_equivalent) ... ok
+test_v2_per_gentek_values_and_fixed_ownership_preserve_transition (__main__.RequestParserTests.test_v2_per_gentek_values_and_fixed_ownership_preserve_transition) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.388s
+
+OK
