@@ -1,0 +1,99 @@
+{
+  "schema": "cybersand.m5.contact-counter-historical-parity.v1",
+  "scope": "Diagnostic comparison only; no redevelopment or reducer changes.",
+  "historical": {
+    "source": "35a741e8350422b44cffe6ac98311d69f7d6c5ac",
+    "run": 47664616450,
+    "artifact": 15995182965
+  },
+  "support_wake_corrected": {
+    "source": "ab15e91bd65842052a395344793d02b358a8b433",
+    "run": 48916578593,
+    "artifact": 16591735092
+  },
+  "predicate": "0 <= increment <= preceding live claim count && reported increment == lifetime-counter increment",
+  "comparison": "Read both retained terminal reports; compare first mismatch and mismatch population per original registered case. All six first mismatches and mismatch counts are identical.",
+  "cases": [
+    {
+      "case_id": "M5-R3-native-supported-contact-43-wall",
+      "samples": 144,
+      "first_mismatch": {
+        "sample": 139,
+        "tick": 141,
+        "physics_step": 560,
+        "contacts_increment": 8,
+        "preceding_live_claims": 7,
+        "reported_increment": 8
+      },
+      "mismatching_samples": 3
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-43-ceiling",
+      "samples": 152,
+      "first_mismatch": {
+        "sample": 151,
+        "tick": 153,
+        "physics_step": 608,
+        "contacts_increment": 12,
+        "preceding_live_claims": 6,
+        "reported_increment": 12
+      },
+      "mismatching_samples": 2
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-7-wall",
+      "samples": 144,
+      "first_mismatch": {
+        "sample": 139,
+        "tick": 141,
+        "physics_step": 560,
+        "contacts_increment": 8,
+        "preceding_live_claims": 7,
+        "reported_increment": 8
+      },
+      "mismatching_samples": 3
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-7-ceiling",
+      "samples": 152,
+      "first_mismatch": {
+        "sample": 151,
+        "tick": 153,
+        "physics_step": 608,
+        "contacts_increment": 12,
+        "preceding_live_claims": 6,
+        "reported_increment": 12
+      },
+      "mismatching_samples": 2
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-62-wall",
+      "samples": 144,
+      "first_mismatch": {
+        "sample": 139,
+        "tick": 141,
+        "physics_step": 560,
+        "contacts_increment": 8,
+        "preceding_live_claims": 7,
+        "reported_increment": 8
+      },
+      "mismatching_samples": 3
+    },
+    {
+      "case_id": "M5-R3-native-supported-contact-62-ceiling",
+      "samples": 152,
+      "first_mismatch": {
+        "sample": 151,
+        "tick": 153,
+        "physics_step": 608,
+        "contacts_increment": 12,
+        "preceding_live_claims": 6,
+        "reported_increment": 12
+      },
+      "mismatching_samples": 2
+    }
+  ],
+  "engine_assertions": 20542,
+  "independent_reducer": "FAIL: Actual contact counter differs",
+  "disposition": "HOLD; separate contact-counter engineering objective"
+}
