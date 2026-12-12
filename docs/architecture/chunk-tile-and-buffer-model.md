@@ -109,7 +109,10 @@ declare bounded behavior in [material definitions](../../native/include/cybersan
 Activity and render dirtiness are distinct. Sleeping blocks eliminate rule
 scans; dirty chunk bounds track needed visual publication and remain until
 successful capture. The compact epoch prevents accidental repeated cell work
-and incurs a full loaded-cell epoch clear on wrap. Normal sparse work claims
+and requires every loaded-cell epoch to be zero on wrap. The bounded 001A
+serial certificate can skip only chunks proved already zero; see the
+[owner-side certificate contract](simulation-tick-and-threading.md#admission-001a-serial-epoch-clear-certificate-drafthold).
+Normal sparse work claims
 must account for that periodic exception. Detailed wake/sleep behavior belongs
 in [activity tracking](../systems/activity-dirty-regions-and-waking.md).
 

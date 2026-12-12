@@ -2,6 +2,9 @@
 #include "cybersand/precision_storage.hpp"
 #include "cybersand/water_normalization.hpp"
 #include <exception>
+#if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
+#include <cstdio>
+#endif
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/interaction_rules.hpp"
@@ -240,6 +243,12 @@ struct World::Chunk {
     std::size_t non_empty_cell_count = 0;
     bool active = false;
     bool changed_this_tick = false;
+    // Conservative derived certificate: false proves that every stored epoch
+    // is zero unless a new mutation witness is pending. Fresh/restored chunks
+    // start uncertified. Only the World owner harvests the joined mutation
+    // witness; workers never write this shared header. No cell/hash/save bytes
+    // are added. The certificate travels with its owning Chunk.
+    bool epochs_may_be_nonzero = true;
     std::uint32_t quiet_ticks = 0;
     bool dirty = false;
     std::int32_t dirty_min_x = 0;
@@ -4461,11 +4470,38 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 void World::begin_tick(TickStats& stats) {
     ++tick_index_;
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
-    if (update_epoch_ == 0) {
+    const bool epoch_wrapped = update_epoch_ == 0;
+    if (epoch_wrapped) {
+#if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
+        std::size_t cleared_chunks = 0, skipped_chunks = 0;
+#endif
         for (auto& [coord, chunk] : chunks_) {
             (void)coord;
-            for (auto& cell : chunk->cells) cell.set_epoch(0);
+            // The previous tick's joined writes and between-tick edits are
+            // included before consuming the witness. Empty cells and chunks
+            // outside the selected simulation region obey the same rule.
+            if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick) {
+                for (auto& cell : chunk->cells) cell.set_epoch(0);
+                chunk->epochs_may_be_nonzero = false;
+#if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
+                ++cleared_chunks;
+#endif
+            }
+#if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
+            else ++skipped_chunks;
+            // Independent literal postcondition, including skipped chunks.
+            for (const auto& cell : chunk->cells) {
+                if (cell.epoch_value() != 0U) {
+                    std::fputs("EPOCH_CLEAR_CERTIFICATE_VIOLATION\n", stderr);
+                    std::terminate();
+                }
+            }
+#endif
         }
+#if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
+        std::fprintf(stderr, "EPOCH_CLEAR_VERIFY tick=%llu cleared=%zu skipped=%zu\n",
+            static_cast<unsigned long long>(tick_index_), cleared_chunks, skipped_chunks);
+#endif
         update_epoch_ = 1;
     }
     stats.tick = tick_index_;
@@ -4490,6 +4526,11 @@ void World::begin_tick(TickStats& stats) {
     // Reuse the existing metadata pass, with no cell scan or region-sized
     // allocation. Coalesced/equivalent windows do not repeatedly wake blocks.
     for (auto& [coord, chunk] : chunks_) {
+        // Harvest joined scalar/worker/Wave/PF bulk writes and paused edits
+        // before resetting the existing owner-side mutation witness. On wrap
+        // the literal clearing pass above has already consumed that witness.
+        if (!epoch_wrapped && chunk->changed_this_tick)
+            chunk->epochs_may_be_nonzero = true;
         chunk->changed_this_tick = false;
         for (std::size_t index = 0; index < chunk->activity_blocks.size(); ++index) {
             auto& block = chunk->activity_blocks[index];
