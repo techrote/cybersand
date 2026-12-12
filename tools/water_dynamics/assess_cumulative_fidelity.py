@@ -27,7 +27,7 @@ import stage_original_reference as original
 SCHEMA = "cumulative-010a-development-water-fidelity-v1"
 SOURCE_SCHEMA = "cumulative-010a-development-water-source-v1"
 REVIEW_PATH = Path(__file__).with_name("development_fidelity_review.json")
-REVIEW_SHA256 = "2cf6e54610b9440ee89b2a37d3aff912c273ed7a13692785ba17569522a9ea3d"
+REVIEW_SHA256 = "a3dfb9420c9169961a35ae9f573c6ba40a4186065e27d8adfdc82dae2ba8f75f"
 BASELINE = "0622eada8ac16ab5d67857ccc27a6a5e482a74b0"
 PRODUCER = "ae8c4270592be3157af1d0d78b543e71eb26a4e8"
 PRODUCER_TREE = "7343ba1e1027177df7108e6e97ab5167af089d73"
@@ -201,6 +201,29 @@ def derive_catalogue(blobs: Mapping[str, bytes]) -> dict:
             "policy": decode_policy(words), "wire": words}
 
 
+def reviewed_main_successor(base: bytes, current: bytes) -> dict:
+    """Admit only the separately reviewed two-helper STRATA ownership repair."""
+    boundary = review()["application_source_successor"]
+    require(boundary["kind"] == "strata-palette-owner-handoff-v1" and
+            boundary["path"] == "godot/scripts/main.gd" and
+            boundary["base_source_commit"] == review()["reviewed_observation"]["source_commit"] and
+            digest(base) == boundary["before_sha256"] == review()["source_sha256"]["candidate"][boundary["path"]],
+            "STRATA application source predecessor differs")
+    text = base.decode()
+    require(text.count(boundary["insert_before"]) == 1 and text.count(boundary["guard_before"]) == 1,
+            "STRATA source repair anchors differ")
+    expected = text.replace(boundary["insert_before"], boundary["inserted_helpers"] + boundary["insert_before"], 1)
+    expected = expected.replace(boundary["guard_before"], boundary["guard_after"], 1).encode()
+    require(digest(expected) == boundary["after_sha256"] and
+            hashlib.sha1(b"blob " + str(len(expected)).encode() + b"\0" + expected).hexdigest() == boundary["after_git_blob"],
+            "STRATA source successor is not the exact reviewed blob")
+    require(current in (base, expected), "Unknown Main source outside the bounded STRATA repair")
+    return {"path": boundary["path"], "before_sha256": boundary["before_sha256"],
+            "reviewed_successor_sha256": boundary["after_sha256"], "actual_sha256": digest(current),
+            "selected": "original-q3" if current == base else boundary["kind"],
+            "scope": boundary["scope"]}
+
+
 def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_commit: str,
                  candidate_tree: str) -> dict:
     approved = review(); pins = approved["source_sha256"]
@@ -222,6 +245,9 @@ def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_com
     require(len(compiled) == 299 and len(definition) == 52, "Frozen producer input population changed")
     identities = {"reference": strict.REFERENCE_SHA, "baseline": BASELINE, "candidate": candidate_commit, "producer": PRODUCER}
     source_files, identities_record = {}, {}
+    app_boundary = approved["application_source_successor"]
+    original_main = committed(source_root, app_boundary["base_source_commit"], (app_boundary["path"],))[app_boundary["path"]]
+    app_review = None
     for label, commit in identities.items():
         tree = git(source_root, "rev-parse", commit + "^{tree}").decode().strip()
         if label == "candidate": require(tree == candidate_tree, "Qualified candidate tree mismatch")
@@ -233,7 +259,10 @@ def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_com
         if label in ("reference", "candidate"): paths.add(strict.FIXTURE)
         blobs = committed(source_root, commit, paths); source_files[label] = blobs
         for path, expected in pins.get(label, {}).items():
-            require(digest(blobs[path]) == expected, "Unreviewed source-byte drift: " + label + "/" + path)
+            if label == "candidate" and path == app_boundary["path"]:
+                app_review = reviewed_main_successor(original_main, blobs[path])
+            else:
+                require(digest(blobs[path]) == expected, "Unreviewed source-byte drift: " + label + "/" + path)
         for inventory in ([compiled, definition] if label in ("candidate", "producer") else [original_inputs] if label == "reference" else []):
             for path, expected in inventory.items():
                 raw = blobs[path] if label == "reference" else blobs[path].replace(b"\r\n", b"\n")
@@ -267,6 +296,7 @@ def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_com
     return {"schema": SOURCE_SCHEMA, "review_sha256": REVIEW_SHA256, "sources": identities_record,
             "runtime_manifest_sha256": RUNTIME_SHA256, "original_runtime_manifest_sha256": original.MEMBERS["PUBPRES-RUNTIME.json"],
             "compiled_input_counts": {"candidate": 299, "definition": 52, "reference": 116},
+            "application_source_review": app_review,
             "catalogues": catalogues,
             "three_added_readbacks": {
                 "workbench_pressure_bulk": {"value": False, "source": "alias of the existing pressure_bulk_transport=false"},

@@ -85,6 +85,20 @@ class DevelopmentFidelityTests(unittest.TestCase):
         self.assertEqual(assessment.review()["observed_original_launch"]["workers_requested"], 4)
         self.assertEqual(assessment.review()["observed_original_config"]["workers_requested"], 6)
 
+    def test_only_the_exact_strata_ownership_successor_is_source_reviewed(self):
+        boundary = assessment.review()["application_source_successor"]
+        base = assessment.committed(ROOT, SOURCE, (boundary["path"],))[boundary["path"]]
+        successor = base.decode().replace(boundary["insert_before"], boundary["inserted_helpers"] + boundary["insert_before"], 1)
+        successor = successor.replace(boundary["guard_before"], boundary["guard_after"], 1).encode()
+        self.assertEqual(assessment.reviewed_main_successor(base, base)["selected"], "original-q3")
+        self.assertEqual(assessment.reviewed_main_successor(base, successor)["selected"], "strata-palette-owner-handoff-v1")
+        for changed in (successor + b"\n", base + b"\n", successor.replace(b"strata_presentation_handoff", b"unreviewed_handoff"),
+                        successor.replace(b"and not _strata_borrows_play_palette()", b"and true")):
+            with self.subTest(sha=assessment.digest(changed)), self.assertRaises(ValueError):
+                assessment.reviewed_main_successor(base, changed)
+        with self.assertRaises(ValueError):
+            assessment.reviewed_main_successor(base + b"\n", successor)
+
     def test_unknown_missing_duplicate_json_and_raw_population_refuse(self):
         for name, mutation in (
             ("missing raw", lambda f: f.pop("reference-original-apply/stdout.log")),

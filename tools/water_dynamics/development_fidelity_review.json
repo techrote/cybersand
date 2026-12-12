@@ -1,4 +1,18 @@
 {
+  "application_source_successor": {
+    "after_git_blob": "4da7df3f2ef5c13f82d1c87b44ab7a00ba46b2cb",
+    "after_sha256": "cf2d575d28f82aa5567c70c8628d7283de052d753508f02c53c4192067c68f15",
+    "base_source_commit": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+    "before_sha256": "3a59a1f1b6d83582d034fdc4c762966a49b0451ea77517903d36e224cc0c7b6d",
+    "guard_after": "\treturn _palette_domain_requested and not _workbench_submission_requested and not _strata_borrows_play_palette() \\\n",
+    "guard_before": "\treturn _palette_domain_requested and not _workbench_submission_requested \\\n",
+    "insert_before": "func _palette_domain_owner_supported() -> bool:",
+    "inserted_helpers": "func prepare_strata_palette_owner(controller: Node) -> bool:\n\t# Only this Workbench's actual layered controller may borrow the play\n\t# material. Retire our generated subset before it prepares a private opacity\n\t# adapter; its existing exact source/resource checks remain authoritative.\n\tif not is_instance_valid(shared_workbench) or not is_instance_valid(controller) \\\n\t\t\tor shared_workbench.get(\"strata\") != controller or controller.get(\"wb\") != shared_workbench:\n\t\treturn false\n\t_palette_domain_certificate.refuse(\"strata_presentation_handoff\")\n\treturn world_shader != null and is_instance_valid(world_view) and world_view.material == world_shader \\\n\t\tand CyberPaletteShader.material_domain_identity(world_shader.shader).is_empty()\n\n\nfunc _strata_borrows_play_palette() -> bool:\n\tif not is_instance_valid(shared_workbench): return false\n\tvar controller: Variant = shared_workbench.get(\"strata\")\n\treturn is_instance_valid(controller) and controller.borrows_play_palette()\n\n\n",
+    "kind": "strata-palette-owner-handoff-v1",
+    "path": "godot/scripts/main.gd",
+    "reviewed_local_donor_commit": "6d67aa2d95880ebe365af4e5764e253b4794e648",
+    "scope": "Identity-checked STRATA borrowed-palette handoff; exact two helpers and one owner exclusion. All Water launch/profile/voyages methods and all other Main bytes remain unchanged."
+  },
   "observed_current_pf_default_config": {
     "construction": {
       "pressure_bulk_ballistic_pour": 8,
