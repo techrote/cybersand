@@ -526,10 +526,22 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 	_spill_status.text = "Waterwall spill · awaiting native readback"
 	tuning.add_child(_spill_status)
 
-# Reuse the selected Water Dynamics integration of the exact #922 bundle.
-# stage_water_profile retains #929’s pending-request guard and native ownership.
+# Claude #922's original order: stage gameplay, then all four overrides,
+# then enable Wave/FreeMass. The gallery delegates to this same path.
 func stage_fast_lip_drain() -> void:
-	stage_water_profile(6)
+	if not host.pending_microscenario_apply.is_empty():
+		_comparison_refused("Wait for the current solver application before staging Fast Lip.")
+		return
+	for index: int in WAVE_PRESETS.size():
+		if WAVE_PRESETS[index].get("gameplay",false): _select_wave_preset(index)
+	for key: String in FAST_LIP_DRAIN:
+		host.workbench_water_options[key] = int(FAST_LIP_DRAIN[key])
+		if _wave_fields.has(key): _wave_fields[key].set_value_no_signal(int(FAST_LIP_DRAIN[key]))
+		if _spill_fields.has(key): _spill_fields[key].set_value_no_signal(int(FAST_LIP_DRAIN[key]))
+	if not _option_on("workbench_wave_flow"): _wave.button_pressed = true
+	_fallback_message = "Fast lip drain staged (gameplay Wave). Apply solver / tuning to use it."
+	_wave_notice.text = _fallback_message
+	_sync_studio_solver()
 
 func _stage_max_over_ledge() -> void:
 	_stage_spill_bundle(MAX_OVER_LEDGE)
@@ -909,6 +921,9 @@ func stage_water_profile(index: int) -> bool:
 		return _comparison_refused("Choose an available Water profile before staging.")
 	if not host.pending_microscenario_apply.is_empty():
 		return _comparison_refused("Wait for the current solver application before staging a Water profile.")
+	if index == 6:
+		stage_fast_lip_drain()
+		return _option_on("workbench_wave_flow")
 	var entry: Array = WATER_PROFILES[index]
 	if bool(entry[1]):
 		if not _option_on("workbench_wave_flow"): _set_wave(true)
@@ -926,9 +941,7 @@ func stage_water_profile(index: int) -> bool:
 			for i: int in WAVE_PRESETS.size():
 				if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
 		var overrides := {}
-		if index == 6:
-			overrides = FAST_LIP_DRAIN
-		elif index == 10:
+		if index == 10:
 			overrides = {"workbench_wave_coast":128,"workbench_wave_substeps":2,"workbench_wave_spill_launch_speed":384,"workbench_wave_spill_launch_budget":512}
 		for key: String in overrides:
 			host.workbench_water_options[key] = int(overrides[key])

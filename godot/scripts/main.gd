@@ -2383,10 +2383,10 @@ func _ready() -> void:
 				defaults.workbench_wave_spill_full_face = false
 			if defaults.get("workbench_face_release") == true or defaults.get("workbench_inertial_signed") == true:
 				defaults.workbench_wave_flow = false
-			# Owner-approved launch configuration (2026-12-04): --workbench
-			# opens PressureFlow Water (shared_workbench.gd) with PF bulk,
-			# ballistic pour 8 and inertia. Other entry points retain the
-			# gameplay defaults; recovery and explicit selections remain above.
+			# Ordinary --workbench retains accepted PF bulk/pour8/inertia.
+			# Explicit --claude-fast-lip restores #922's original gameplay Wave
+			# launch bundle while retaining the cumulative capacity parser and
+			# PF settings for later selection. Recovery/caller selections win.
 			if OS.get_cmdline_user_args().has("--workbench"):
 				var capacity_profile: Dictionary = preload("res://scripts/workbench_launch_capacity.gd").parse(OS.get_cmdline_user_args())
 				if not capacity_profile.accepted:
@@ -2397,7 +2397,10 @@ func _ready() -> void:
 					defaults.pressure_gas_compartment_capacity = int(capacity_profile.capacity)
 				defaults.merge({"pressure_bulk_transport": true, "pressure_bulk_ballistic_pour": 8, "pressure_bulk_inertia": true}, false)
 				defaults.workbench_ballistic = true
-				defaults.workbench_wave_flow = false  # PressureFlow Water, not Wave
+				if OS.get_cmdline_user_args().has("--claude-fast-lip"):
+					defaults.merge(preload("res://scripts/workbench_water_spray_panel.gd").FAST_LIP_DRAIN, true)
+				else:
+					defaults.workbench_wave_flow = false  # PressureFlow Water, not Wave
 			workbench_water_options = defaults
 	if not recovery.is_empty() or get_tree().get_meta("cybersand_feature","") == "shared_workbench": paused = true
 	if OS.get_cmdline_user_args().has("--depth-lab") and not get_tree().has_meta("cybersand_depth_lab_visited"):
