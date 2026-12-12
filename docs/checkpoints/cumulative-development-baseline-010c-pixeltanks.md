@@ -1,6 +1,6 @@
 # Mission 010C: PixelTanks recovery checkpoint
 
-Status: source integration checkpoint; application qualification is recorded separately after a matching native build. This is a donor for Mission 010A, not a runtime promotion or mainline merge.
+Status: recovered source and executed hosted application diagnostics. Final coupled-product qualification still belongs to the combined Mission 010A build. This is a donor for Mission 010A, not a runtime promotion or mainline merge.
 
 ## Selected source and evidence
 
@@ -50,6 +50,8 @@ The original metric panel separates presentation FPS from native tickrate, Rapie
 
 The constructor parity adapter validates the same existing native bounds and dependencies as the cumulative prepared builder, before constructing or retiring a World. It does not edit a live solver or change native Water transport. The original FreeMass profile remains the default. Tank continuation now includes its Water configuration; native Wave's lack of exact continuation remains an explicit refusal, preserving any previous save.
 
+Changing a transport profile retains independently selected gas and scheduling settings. Turning spill off withdraws its parcel/full-face requests; re-enabling spill parcels also enables their existing ballistic prerequisite. Turning face release off removes its previously staged face-only tuning. All twelve profile values remain the shared cumulative references. Mission 010A's restored Fast Lip staging order (`045d852ed`) does not change these values: the tank fresh-world constructor already applies Gameplay first, then coast 256, three substeps, launch speed 512 and launch budget 1024.
+
 ## Checkpoint validation and limits
 
 The integrated GDExtension translation unit passed GCC 14 C++20 syntax validation against the repository's exact pinned godot-cpp source. Existing narrowing warnings remain. Application tests require the matching source-built extension; syntax success is not an application pass.
@@ -75,6 +77,41 @@ The first source-built cumulative tank module is root commit `7a4e7fbe1`, SHA-25
 
 The original `test_terrain.gd` initially passed 122 of 123 checks. Its remaining failure identifies a required shared mechanical interface: `World::restore_physical_state(execution, bytes, transient_granular_arrivals=false)` must rebuild optional granular arrival observation on the unexposed tick-zero candidate, before restoring the saved tick. The donor supplies this exact bounded option; 010C root/010B own admission. Enabling observation after restoring a nonzero tick is correctly refused by the existing World. No test predicate is weakened.
 
-The Workshop now exposes the existing **Bearing V4 (next build)** selection, separate from the stable default. It selects the donor's pressure-consolidation, gravity-bounded-berm and bearing-redistribution bundle; the tooltip retains the historical Windows strict held-load failure. Ordinary Menu/F2 and Shared Workbench navigation retire the tank owner before scene removal.
+The Workshop now exposes the existing **Bearing V4 (next build)** selection, separate from the stable default. It selects the donor's pressure-consolidation, gravity-bounded-berm and bearing-redistribution bundle; the tooltip explicitly retains the strict held-load failure reproduced below. Ordinary Menu/F2 and Shared Workbench navigation retire the tank owner before scene removal.
+
+### Executed Water integration diagnostics
+
+The focused native module built from tank source `cf142f6f2669042e7ba7c768f3e1746f42cc0c38` has SHA-256 `6ecb6b84a036c3217cfad8f08694a6d4261f6fbae5421f2b9890f57271730905` (8,833,120 bytes). It uses the same pinned godot-cpp source, GCC 14.2 and GNU ld 2.44, with explicit diagnostic toolchain drift, two compile jobs, and Godot 4.7.2. It is a diagnostic module for the existing application, not a separate evaluator or a promoted executable. The tests include the accompanying tank-only UI dependency and lifecycle checks.
+
+| Fixture | Executed result | Actual scope |
+| --- | --- | --- |
+| `test_cumulative_water_configuration.gd` | 428 checks, zero failures | All twelve historical profiles construct, report the expected native solver/settings and conserve Water through eight native ticks each. Three solver families complete 180 additional coupled tank turns. Invalid admission leaves the prior World/tick/generation intact. Reset, original map change and restore retire prior native World references and renew command generations. |
+| `test_cumulative_water_workshop.gd` | 116 checks, zero failures, graphical | The ordinary Workshop exposes all twelve profiles and applies each to the original wet Excavation Laboratory. The real Apply/Step paths complete 96 coupled turns; native readback and separate cost/clock labels are visible. Stale confirmations refuse, hidden tuning is withdrawn when disabled, independent settings survive profile changes, and final navigation retires the native World. Two actual Water-window screenshots were inspected. |
+| `test_cumulative_water_coupling.gd` | 21 checks, zero failures | The same original amphibian and Amphibious Transition Laboratory complete 1,500 actual force-driven native/Rapier turns under each of FreeMass, PF standard and Fast Lip Wave. All enter native Water progressively, sustain wet propulsion, remain finite and conserve the complete Water inventory. |
+
+The wet comparison used one native worker and a 1024 × 512 original course. Its results describe this hosted diagnostic run, with no presentation-FPS inference:
+
+| Applied reference | Native turns | First wet tick | Wet propulsion turns | Observed supported-floating turns | Mean native / coupled cost |
+| --- | --- | --- | --- | --- | --- |
+| FreeMass original | 1,500 | 327 | 1,096 | 1,051 | 3.60 / 5.89 ms |
+| PF standard | 1,500 | 327 | 1,097 | 797 | 6.43 / 9.00 ms |
+| Fast Lip Wave | 1,500 | 327 | 1,085 | 374 | 14.55 / 17.50 ms |
+
+All three began and ended with exactly 9,720,600 units of native Water. These are different solver trajectories, not a claim of equivalent buoyancy, identical travel time or full dry-return qualification for every profile. The original full amphibian regression above establishes dry return for its original FreeMass reference. The graphical fixture synchronously rebuilds and steps Worlds; its recorded presentation FPS is unsuitable for a play-performance comparison.
+
+Tank map/reset/Water paths construct a private candidate, close the previous compatibility bridge and World, then adopt the candidate. They do not bind the native full/compact material owner: the tests explicitly read `mechanical_interval_status().owner_bound == false`. A final rerun against 010B's admitted custody fence and the combined tank/boat module remains necessary. No shared custody guard is bypassed.
+
+### Executed loaded bearing comparison and retained failure
+
+The unchanged `test_loaded_traffic_bearing.gd` passed 266 checks with zero failures on the same focused module, with pressure consolidation, gravity-bounded berms and Bearing V4 explicitly enabled. It executed 13,380 native/Rapier turns under the original force and power bounds:
+
+| Original case | Turns | Actual result | Material / Water result |
+| --- | --- | --- | --- |
+| Packed Earth | 3,600 | Six completed 40-cell passes; 5,159 material relocations, including 2,819 bearing moves. | Exactly 16,256 material cells retained. |
+| Dry sand | 3,600 | Six completed passes; 4,798 relocations, including 3,773 bearing moves. | Exactly 16,256 sand cells retained. |
+| Wet sand | 3,600 | Six completed passes across actual shallow native Water. This run recorded zero soil relocations; it does not establish deforming saturated-soil behaviour. | Exactly 16,256 sand cells and 1,036,320 Water units retained. |
+| Loaded grade | 2,580 | Original crest reached: 639.15 cells forward, 31.51 cells rise, zero hard-hull-contact turns. 3,964 relocations, including 2,179 bearing moves. | Exactly 6,336 material cells retained. |
+
+The unchanged `test_pressure_support_strict_restart.gd` remains **failed: 21 checks, two failures, 10,314 actual turns**. The current Linux diagnostic reproduces the historical Windows outcome exactly: the loaded lead advances only 0.2685546875 cells after its sustained hold; the follower stops at x=462.9339 rather than x=540; reverse reaches x=139.8888 and passes. All 16,256 Packed Earth cells remain conserved, with 14,678 actual relocations including 8,065 bearing moves. The fixture and native force/terrain predicates were not altered. This is a preserved physical limitation, not evidence that V4 is fully accepted or that cumulative integration repaired it.
 
 No M5 compact/debris completion, standalone evaluator, soil redesign, Water numerical change, runtime promotion, unrelated feature mergedown or mainline merge is part of this checkpoint. Hosted software rendering cannot establish owner hardware ocean or tank performance.

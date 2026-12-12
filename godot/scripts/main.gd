@@ -855,7 +855,7 @@ func open_workbench_mechanics() -> void:
 
 
 func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
-		material_baseline: Dictionary = {}) -> bool:
+		material_baseline: Dictionary = {}, restore_accepted_water: bool = false) -> bool:
 	if shared_workbench == null or (not simulation_worker.has_failed() and not workbench_mechanical_active() \
 		and not workbench_mechanical_replacement_required()): return false
 	if _playable_recovery_queued or _playable_recovery_cancelled or not is_inside_tree() or get_tree().current_scene != self:
@@ -896,7 +896,8 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
 		"workbench_water_options":accepted_water,
 		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
-			"material_baseline":material_baseline.duplicate(true)}},_playable_recovery_epoch)
+			"material_baseline":material_baseline.duplicate(true),
+			"restore_accepted_water":restore_accepted_water}},_playable_recovery_epoch)
 	return true
 
 func cancel_playable_session_recovery() -> void:
@@ -974,7 +975,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		preserve_cells: bool = false, convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {},
-		pixelboat_checkpoint: Dictionary = {}) -> bool:
+		pixelboat_checkpoint: Dictionary = {}, restore_accepted_water: bool = false) -> bool:
 	if shared_workbench == null: return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
@@ -1046,7 +1047,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# Editing a body or restoring the current authored start must not apply
 	# unfinished Water controls. Only explicit Apply/Load promotes that proposal;
 	# the accepted setup is recorded after native preparation and commit succeed.
-	var water_options: Dictionary = (workbench_water_options if apply_staged_water or shared_workbench.applied.is_empty()
+	var water_options: Dictionary = (workbench_water_options if (apply_staged_water and not restore_accepted_water) or shared_workbench.applied.is_empty()
 		else microscenario_liquid_setup)
 	if not pixelboat_checkpoint.is_empty():
 		if not pixelboat_checkpoint.get("restore_water_options",{}) is Dictionary:
@@ -1056,7 +1057,10 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# An explicitly authored boating start restores its selected Water law and
 	# spray substrate. This is scenario-local; ordinary World defaults and live
 	# advanced-law comparisons retain their existing ownership and staging.
-	if not preserve_cells and pixelboat_checkpoint.is_empty() and candidate.get("pixelboats") is Dictionary:
+	# Restore start keeps the last acknowledged construction, including tuning,
+	# worker count and PF options. Only a deliberate fresh maritime scenario
+	# selects the historical defaults; staged controls never redefine Restore.
+	if not preserve_cells and not restore_accepted_water and pixelboat_checkpoint.is_empty() and candidate.get("pixelboats") is Dictionary:
 		water_options = water_options.duplicate(true)
 		# Large maritime canvases use the qualified deterministic four-worker
 		# path. This is a fresh scenario choice, never a global solver default
@@ -1170,7 +1174,8 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	pending_microscenario_apply.workbench = candidate.duplicate(true)
 	pending_microscenario_apply.workbench_resume = resume_play
 	pending_microscenario_apply.workbench_adopt_authored_law = adopt_authored_law
-	pending_microscenario_apply.workbench_adopt_marine_controls = not preserve_cells and candidate.get("pixelboats") is Dictionary
+	pending_microscenario_apply.workbench_adopt_marine_controls = not preserve_cells \
+		and candidate.get("pixelboats") is Dictionary and (not restore_accepted_water or shared_workbench.applied.is_empty())
 	return true
 
 # Optional GEN-006 host hooks. They keep construction-source identity separate

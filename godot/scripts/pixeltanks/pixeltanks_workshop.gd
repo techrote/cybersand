@@ -196,7 +196,7 @@ func _build_ui() -> void:
 		row.add_child(_consolidated_soil_button)
 		_bearing_soil_button=CheckButton.new()
 		_bearing_soil_button.text="Bearing V4 (next build)"
-		_bearing_soil_button.tooltip_text="Existing opt-in pressure consolidation, gravity-bounded berms and full-footprint redistribution. Stable default is off. Historical Windows strict held-load restart failed; ordinary mobility and work-cycle evidence is separate."
+		_bearing_soil_button.tooltip_text="Existing opt-in pressure consolidation, gravity-bounded berms and full-footprint redistribution. Stable default is off. Strict held-load restart still fails in the recovered application; ordinary loaded travel, wet terrain and climbing evidence is separate."
 		_bearing_soil_button.toggled.connect(func(on: bool) -> void:
 			_consolidated_soil_button.disabled=on
 			if on: _consolidated_soil_button.set_pressed_no_signal(false))

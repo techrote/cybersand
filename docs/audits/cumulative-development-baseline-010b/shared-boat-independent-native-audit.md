@@ -1,0 +1,9 @@
+# CP13 selective native API audit — specialist C
+
+The supplemental cumulative-material checkpoint fixture passed 234 checks on A’s extracted Wave6 native implementation. It exercises the existing ordinary format2 as well as Wave format6, all 31 botanical material IDs with state above255, exact payload/hash/save bytes, eight resumed ticks, and actual transient body17 arrival/reset after reopen. The 198-slot catalogue and 8-byte Cell remain intact.
+
+The supplemental inlet fixture first reproduced an actual source defect: the unguarded donor accepted quantity100 at ordinary PF velocity1025, beyond the cumulative saved-flow domain. The same fixture passes 30 checks after A’s pre-mutation refusal. All eight out-of-domain inputs preserve physical hash and Water quantity; admitted boundary values and exact native reopening remain usable. Existing B2 uses its existing ±6144 bound; ordinary PF uses ±1024. No transport law or donor PF-format8 migration was adopted.
+
+The paired JSON contains complete compiler/link/run commands, source and native object SHA-256 values, the retained negative result, pass log digests, and scope limits. Local GCC14.2 diagnostics are compiler drift, not pinned release or Windows qualification. Native object receipts identify the specimens compiled while A’s extraction was still in progress; A’s final committed source and subsequent source-matched gate provide the release binding.
+
+The Wave6 extraction preserves cumulative hash/format precedence, the original non-Wave byte paths, full botanical state, material-profile refusals, and the existing derived wake cache. A small added reconstruction of the transient contact reset range is covered by the body17 probe. Original CP13 specimens are unchanged. A’s unrelated full Marine repair-budget failure remains negative evidence; its separate named shared-substrate wrapper must not be presented as a full Marine pass.

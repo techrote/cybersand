@@ -173,6 +173,14 @@ bool World::pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept
     return ((state.airborne[slot * state.words + at.index / 64U] >> (at.index % 64U)) & 1U) != 0U;
 }
 
+std::uint8_t World::pressure_bulk_fall_speed(std::int64_t x,std::int64_t y) const noexcept {
+    if (pressure_bulk_==nullptr) return 0;
+    const auto at=address(x,y);
+    const auto* chunk=find_chunk(at.chunk);
+    return chunk && chunk->cells[at.index].material_value()==Material::Water
+        ? chunk->pressure->fall[at.index] : 0;
+}
+
 void World::advance_pressure_bulk(TickStats& stats) {
     using P = PressureFlowParameters;
     auto& state = *pressure_bulk_;

@@ -1,13 +1,13 @@
 extends "res://scripts/workbench_physics_bridge.gd"
 
-# PixelTanks alone admits dynamic mass properties under its mechanical native
-# contract. Ordinary Workbench policy is unchanged. Native proxy geometry is
+# PixelTanks admits dynamic mass properties under its dedicated mechanical
+# native contract. Ordinary property checks stay on the base path. Proxy geometry is
 # relative to physical COM while rectangle geometry is authored from body origin.
 var _hydro_profiles: Dictionary = {}
 var _hydro_receipts: Dictionary = {}
 
 func configure_hydromechanics(body_index: int, profile: Dictionary, authored_probe: Vector2) -> Error:
-	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session != 0 or _serial != 0:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session != 0 or _serial != 0 or _configuring_instances:
 		return ERR_UNCONFIGURED
 	if body_index < 0 or body_index >= _body_rids.size() or not authored_probe.is_finite() or absf(authored_probe.x) > 128.0 or absf(authored_probe.y) > 128.0:
 		return ERR_INVALID_DATA
@@ -18,6 +18,21 @@ func configure_hydromechanics(body_index: int, profile: Dictionary, authored_pro
 		if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)) or float(value) < bounds[key].x or float(value) > bounds[key].y:
 			return ERR_INVALID_DATA
 	_hydro_profiles[body_index] = {"profile": profile.duplicate(true), "probe": authored_probe}
+	return OK
+
+func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Error:
+	# Tank profiles are validated after Rapier initialize, before the common
+	# roster exists. Configuration's inherited reentrancy guard keeps them
+	# immutable during rig callouts. Complete the declaration synchronously,
+	# before configure_instances returns and before any native sample exists.
+	var profiles: Dictionary = _hydro_profiles.duplicate(true)
+	var result: Error = super._prepare_instance_roster(definitions,rigs,epoch)
+	if result != OK: return result
+	# Successful common admission proves the unchanged body count/generation;
+	# these prevalidated indices need no new fallible post-publication checks.
+	for slot: int in profiles:
+		_members[slot]["hydromechanics"] = profiles[slot].profile.duplicate(true)
+		_members[slot]["hydromechanical_probe"] = profiles[slot].probe
 	return OK
 
 func pack_sample(drives: Array[bool]) -> Dictionary:

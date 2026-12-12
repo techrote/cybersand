@@ -52,9 +52,43 @@ The CP05 [campaign 47553140215](https://github.com/techrote/cybersand/actions/ru
 finished successfully and remains a recoverable comparison. These original
 outcomes and thresholds are retained.
 
+### Cumulative implementation checkpoints
+
+These are actual commits in the integration director's cumulative checkout,
+not a claim that the resulting executable has finished qualification:
+
+| Cumulative commit | Contribution |
+| --- | --- |
+| `0ba7d729f` | Selected CP13 boat scripts, native consumer components, original fixtures and this guide |
+| `3c74ab284` | Persistent boating controls and accepted native Water-law metadata |
+| `194968e6f` | Complete telemetry wrapping at compact viewport widths |
+| `228b48789` | Shared Workbench, actor, worker, Water and ordinary launcher seams |
+| `7a65bab0f` | Historical maritime B2 versus cumulative B2 readback distinction |
+| `360b61b97` | Qualified tank-v1 Water sampler under its existing mechanical owner |
+| `1868fa2d8` | Native voyage capture refusal across coherent mechanical custody |
+| `deff3b622` | Shared native maritime adapter reconciled with cumulative ownership and Water contracts |
+
+The final admitted head, source-built runtime identity, 010B World interfaces
+and resulting application receipts are recorded by the integration director.
+
 ## Ordinary application routes
 
-Use **Workbench → Boating…** to open the recovered panel. The compact boating
+From the ordinary feature launcher choose **Pixelboats — pilot Inlet Runner
+through simulated waves in the Workbench**. This opens the existing
+`res://main.tscn` Workbench with **Wavy Boats inlet** and the normal human pilot.
+The four adjacent **Pixelboats expedition** entries use the same application
+and an 8192-wide × 1024-high authored World:
+
+| Launcher expedition | Original starting vessel | Practical operation |
+| --- | --- | --- |
+| Rocky Archipelago | Coastal Rescue Runner | Approach the breached survey launch, attach and tow it to harbour; select the casualty to inspect damage and operate its bilge |
+| Coastal Trench | Harbour Tug | Meter actual Water ballast to descend to the flooded works and recover its two original cargo bodies |
+| Reef Passage | Shallow Survey Launch | Tow and pump the grounded damaged skiff through shallow shelves; the original refloat failure remains open |
+| Open Water Cargo Route | Floating Engineering Platform | Tow the unpowered barge, hoist submerged cargo clear of the stern propeller, deliver to the receiving cradle and release with T |
+
+Use **Workbench → Boating…** at any time to open the recovered panel. The
+ordinary **Workspace → Feature launcher… [F2]** route returns to navigation
+through the existing owner-retirement flow. The compact boating
 strip retains **World / vessel…**, **Water Lab…**, **Physics Lab**, **Save voyage**,
 **Open voyage**, piloting and authoring routes. From **World / vessel…**, choose
 the environment, canvas and vessel, then **Create selected world**. Preparation
@@ -64,6 +98,11 @@ For an initial compact experiment choose **512 × 512**, **Mechanical Basin** an
 **Workboat / Inlet Runner**. The unchanged larger **Long Coast** route is
 1024 high × 8192 wide. The seven original canvas presets and 8,388,608-cell
 limit remain distinct from the 32,768-rectangle mechanical capacity.
+The canvas chooser labels dimensions **height × width**: 512 × 512,
+512 × 768, 512 × 2048, 1024 × 1024, 1024 × 2048, 1024 × 4096 and
+1024 × 8192. All sixteen original environments can also be selected with a
+compact canvas in this panel. This is useful for comparing the same machinery
+before taking the full ocean workload.
 
 | Original environment | Practical use |
 | --- | --- |
@@ -104,6 +143,30 @@ reachable vessel or cargo body. Inspecting a casualty preserves the current
 pilot; **Pilot / follow boat** and **Pilot and close** explicitly change it.
 Held controls must be released after a focus or ownership change to rearm.
 
+For practical flooding and repair, open **F9 → Flooding**. Choose the aft,
+fore or both valves; the internal equalizer is a separate option. Close the
+valves and enable **Bilge pump** or press **V** to discharge back into actual
+external Water capacity. Enable **Water ballast and damage controls** for
+target fill, fore/aft tank trim, tank pumping rate, breach severity, impact
+damage, level trim and depth hold. Repair a selected vessel by setting its
+aft/fore breach severity to zero and applying flooding parameters. A breach
+can bypass a closed valve until repaired.
+
+**Target Water fill** ranges from zero to one; **−1** leaves manual valve and
+bilge operation in control. **Hold current depth** operates the real tanks from
+the measured vertical position. **Emergency empty and ascend** requests tank
+discharge. Neither moves a body directly: blocked outlets, excessive loading,
+damage or grounding can prevent recovery. **Level trim with tank pump** moves
+existing internal Water and shares the finite pumping rate. **B** and **Q/E**
+remain the separate solid-ballast controls.
+
+For towing, approach the target and use **T**, or select it through **F9 → Tow
+and salvage → Refresh targets → Attach selected target**. **Z/Y** change the
+physical cable length. Slack produces no force and overload can break the
+line. **G** releases one of the original carried payloads; **H** recovers the
+piloted vessel's own released payload. Cross-vessel cargo keeps its original
+body ownership while attached to a tow line.
+
 **Water Lab…** is reachable directly while boating. The native readback, render
 FPS, frame time, completed simulation rate and native simulation cost must be
 read separately. Opening the panel is non-mutating. Apply follows ordinary
@@ -120,6 +183,18 @@ readbacks and retired-owner receipts cannot relabel the saved voyage.
 The boating telemetry wraps within the ordinary flow layout; all numerical
 fields remain visible without forcing a wide minimum application window.
 
+The Water Lab retains **Solvers & scenes**, **Wave tuning**, **Transport &
+spray**, **Equipment** and **Advanced policy** tabs. Solver profile selection,
+worker count and native tuning are staged; **Apply solver / tuning** follows
+the existing retained-World transaction. **Restore native Wave values** restores actual
+native values. Native applied/readback labels are outside the tabs and remain
+visible while editing. The twelve existing reference/profile entries remain,
+including FreeMass original, PF standard, PF bulk, PF bulk + pour waterfall
+reference, PF bulk + inertia owner reference, Gameplay Wave, Wave Fast Lip
+reference, PF heavy flow, industrial drainage, high-inertia waterfalls,
+exploratory balanced lip and Raw Wave reference with spill off. Their numeric
+definitions are retained in `workbench_water_spray_panel.gd`.
+
 **World / vessel… → Water law** selects Wave Flow, PressureFlow, PF bulk,
 Current Water or Inertial Water for a fresh authored experiment. **Restart same
 scene with selected law…** explicitly confirms replacement and retains the
@@ -132,11 +207,59 @@ historical configuration domain. Later cumulative B2 inertia, ballistic-pour or
 non-default gas configurations report `pressure_bulk_transport`; their actual
 numerical settings remain available in Water Lab.
 
+Retained Water Apply refuses while any vessel owns compartment Water; the
+actionable route is to discharge that Water through the real bilge first.
+**Restore world start** explicitly replaces the evolved World and its
+compartments. A retained tuning operation also requires coherent Structures
+custody to be retired and the native World replaced through the ordinary
+workflow. This preserves the existing authority boundary without making
+ordinary boating dependent on unfinished M5 destruction transitions.
+
 Save a live voyage with the dedicated boating action when its exact native
 checkpoint format is supported. Ordinary **Save start** / Ctrl+S saves authored
 starting conditions. Unknown or unsupported live formats must be refused before
 owner replacement. Successful save/reopen qualification requires fresh process
 execution against the actual integrated native runtime.
+The Water Lab's authored-save note remains authoritative: ordinary authored
+saves store material law, rule radius and starting normalization; session-only
+Wave/spill tuning, worker count, later PF options and live spray must be
+reapplied after reopening. A live voyage has its separately versioned native
+continuation contract. Coherent Structures/M5 custody is not contained in a
+boat voyage; capture explicitly refuses active or retired coherent registries
+until the native World is replaced.
+
+### Physics Lab experiments and measurements
+
+The six ordinary Physics Lab tabs are **Vessel**, **Anchor and drogue**,
+**Tow and salvage**, **Flooding**, **Experiments** and **Measurements**.
+Parameter Apply targets the selected physical vessel; selection and piloting
+are independent. **Pilot and close** changes the input owner explicitly.
+**Finite propeller power** is an existing opt-in; historical voyages keep their
+original force law until enabled.
+
+The original experiment names are **Static Equilibrium**, **Pump Oscillation**,
+**Unweight Re-entry**, **Anchored Thrust**, **Constraint Overload**, **Ballast
+Redistribution**, **Payload Release**, **Drogue Stability**, **Progressive
+Flooding**, **Flooding Recovery** and **Compound Excitation**. Use **Restore
+world start** between comparisons. The two flooding presets specify **Flooding
+Test Vessel** and 0.5 solid ballast for their sinking/recovery experiment.
+These schedules drive ordinary controls on completed physical ticks; they do
+not supply poses, Water samples or scripted movement.
+
+**Normal / Half / Quarter speed** request 60 / 30 / 15 physical callbacks per
+wall-clock second while retaining a 1/60 physical integration delta. Actual
+throughput may be lower. The strip's **sim steps/s** counts completed native
+ticks over wall time; **render FPS** counts presentation frames. The ordinary
+performance HUD also reports frame time, native tick cost, worker-step cost,
+render exchange, snapshot copy and upload cost. Requested native pool size and
+observed worker participation are separate readbacks. A high FPS value while
+paused or waiting for a native tick is not evidence of simulation progress.
+
+**Measurements** exposes actual mass, inertia, Water quantity, tank fill,
+compartment loading, hydro forces, tow tension, completed physical/native ticks
+and live body/shape/joint counts. **Experiments → Export this session CSV**
+exports the bounded 900-sample observation history; missing measurements stay
+empty and UI sampling does not claim to observe every native tick.
 
 ## Shared native and ownership contract
 
@@ -185,6 +308,9 @@ The original tank-v1 pure hydromechanics fixture also passes its **117 checks**
 against the unified CP13 header. The restored tank sampler body matches its
 selected donor exactly after indentation. Actual amphibian operation still
 requires the integrated native adapter and its original application fixture.
+The integration director's combined native hydromechanics fixture at
+`deff3b622` passes **3,007 checks** with the retained tank-v1 assertions and
+maritime population together.
 
 The original application fixtures and their physical predicates are recovered,
 including core
@@ -204,6 +330,11 @@ compaction helper is preserved for fixture loading, but the worker-compaction
 fixture is not admitted while that optional optimization is omitted.
 Resulting-source application receipts belong in
 the cumulative 010C qualification record.
+The original flooding Workbench fixture now additionally stages real Water
+tuning while wet, compares before/after paused native capsule hashes and
+custody on refusal, then requires successful retained Apply after real bilge
+discharge. It parses successfully; its runtime outcome is still pending the
+full native build at this handover checkpoint.
 
 The [owner's ocean navigation report](https://github.com/techrote/cybersand/pull/968#issuecomment-7459026511)
 recorded **5–12 FPS** and failed interactive acceptance. CP13 restored missing Water controls; that restoration did not close
@@ -213,3 +344,11 @@ refloating, exact-cell-boundary sampling alias, deep PF outlet capacity and
 extended submerged expeditions remain explicit limitations. The implementation
 is planar numerical hydromechanics and does not claim resolved CFD or exact
 global fluid/body momentum conservation.
+
+Explicit exclusions are the donor's standalone evaluator packaging and runtime
+promotion, its optional render-journal compaction integration, duplicate CP12
+mask-cache code already superseded in the cumulative World, numerical
+PressureFlow redevelopment, and new vehicle architecture. The four expeditions
+remain available with their original failure predicates; no route completion
+threshold or deadline is relaxed to obtain a pass. Historical CP05 is preserved
+as an authenticated donor fallback, not introduced as a competing executable.

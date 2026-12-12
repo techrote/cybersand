@@ -7,8 +7,19 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const Physical = preload("res://scripts/physical_actor_catalog.gd")
 const Flight = preload("res://scripts/physical_flight_profile.gd")
+const Boats = preload("res://scripts/pixelboat_profile.gd")
 const Generated = preload("res://scripts/workbench_generated_map.gd")
 const Baseline = preload("res://scripts/workbench_material_baseline.gd")
+# Exact b9c2bce5 cumulative registry order. Boat admission appends identities;
+# no original picker index or authored model identity may move.
+const ORIGINAL_IDS: Array[String] = [
+	"midge","needle","kestrel","afterglow","surveyor","cartographer","observatory","scooper","reference_barrel",
+	"runner","skimmer","crawler","scout","scrabbler","ripper","groundeffect","digger","copter","pouncer","dropbot","lineshank",
+	"walljumper","clamberer","swinger","rocketjumper","springjack","gyrocrate","bellows","winchbug","magpie","skatesail",
+	"astra","claude","luna","qwen","bonsai","jev","gemini","monowheel","inchworm","pendulum","rocker","hammerhead","rocketblade",
+	"tandem","tricopter","tiltrotor","heavylift","needlejet","gyrosled","stuntbuggy","trialsbike","acrobat","arcadelander","jetbarrel",
+	"4ly_trainer","4ly_hauler","4ly_drifter","4ly_dart",
+]
 var checks := 0
 var failures := 0
 
@@ -30,8 +41,14 @@ func run() -> void:
 		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 		policy = bridge.call(&"default_liquid_policy")
 	var models := Catalog.ids()
-	check(models.size() == Fleet.count() + Physical.RIG_IDS.size() + Flight.IDS.size() + 1,
+	check(models.size() == Fleet.count() + Physical.RIG_IDS.size() + Flight.IDS.size() + Boats.IDS.size() + 1,
 		"all accepted physical identities and unchanged fleet are discoverable")
+	check(ORIGINAL_IDS.size() == 59 and models.slice(0,ORIGINAL_IDS.size()) == ORIGINAL_IDS,
+		"every original cumulative actor keeps its exact identity and picker index")
+	var expected_boats: Array[String] = []
+	for model: StringName in Boats.IDS: expected_boats.append(str(model))
+	check(expected_boats.size() == 9 and models.slice(ORIGINAL_IDS.size()) == expected_boats,
+		"the nine existing vessel identities append after the unchanged cumulative registry")
 	var seen := {}
 	var maximum_parts := 0
 	for model: String in models:

@@ -26,6 +26,12 @@ Sixteen projection passes are followed by a final geometric check. Every final d
 
 A completed peer may appear as a static blocker along another commit's path. It is ignored only after the exact simultaneous unit-square sweep certifies a miss using that peer's actual committed path. The final material destination must still be free. Unknown future peer motion is not accepted as a vacancy witness.
 
+## Contact accounting
+
+`contacts` counts carrier commits affected by contact. A native motion update contributes at most one, whether it encountered a prepared peer projection, a final swept collision, or both. Each separately acknowledged coherent-owner relocation contributes one for that affected carrier. `contact_events` retains the raw sum of prepared projection events and final collision events, including the previously conflated repeated events for one carrier. Peer impulses, position corrections, support decisions and their existing counters remain separate; this accounting does not change motion or material custody.
+
+For `completed_hard_below`, `qualified_support_contacts` also includes an already certified parked proposal that commits without another final swept collision. `prepared_support_contacts` identifies that previously omitted subset. These counters are advanced on carrier commit, never during speculative preparation or a retry. The existing completed native support check still withdraws a parked claim if its support disappeared during the native tick; no counter grants permission to deposit material.
+
 ## Native endpoint response
 
 After proposals are staged, late native chain impulses are endpoint velocity projections. An affected peer that has not yet committed retains the position belonging to that same native interval. Its changed velocity applies to its following interval. Reintegrating that peer's position would consume or rewind part of the already staged native time. All material mutations commit forward, and no coherent pose or consumed solver segment is changed.

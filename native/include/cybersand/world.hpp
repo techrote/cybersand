@@ -429,6 +429,16 @@ public:
     [[nodiscard]] bool set_cell_state(std::int64_t x, std::int64_t y, Material material,
                                       std::uint16_t state_a_value,
                                       std::uint8_t state_b_value);
+    // Exclusive serialized owner, between ticks: finite World/reservoir Water
+    // exchange. Only the returned quantity changes custody. Refuses foreign,
+    // masked, nonresident and out-of-region cells. PF overfill is included in
+    // withdrawal; discharge fills visible capacity without creating overfill.
+    // pressure_flow is incoming horizontal velocity in PF's 1/1024 cell/tick
+    // units. Other solvers retain their existing external-write momentum law.
+    [[nodiscard]] std::uint32_t withdraw_water_quantity(std::int64_t x, std::int64_t y,
+                                                        std::uint32_t budget);
+    [[nodiscard]] std::uint32_t deposit_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, std::int16_t pressure_flow = 0);
     void set_temperature(std::int64_t x, std::int64_t y, std::int16_t temperature);
     void paint_disc(std::int64_t centre_x, std::int64_t centre_y, std::int32_t radius, Material material);
     void reserve_region(RectI64 region);
@@ -509,6 +519,18 @@ public:
     // Full reservation is a construction-time option for a bounded authored
     // workspace. A sweeping mask can touch each cell of its domain at most once.
     void configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy = false);
+    // Value-only adjunct for versioned host-owned PF voyages. Cumulative CYPS4
+    // deliberately do not encode host masks. Capture is between completed
+    // ticks; restore is restricted to an unexposed PF World with no mask domain.
+    // Restoration installs exact custody without waking cells or invalidating
+    // the restored pressure/gas state. Ordinary moving masks use set/clear.
+    struct TransientObstacleCheckpoint {
+        RectI64 region{};
+        bool granular_wrenches = false;
+        std::vector<std::pair<std::uint64_t,std::uint16_t>> occupied;
+    };
+    [[nodiscard]] TransientObstacleCheckpoint capture_transient_obstacles_checkpoint() const;
+    void restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint& saved);
     [[nodiscard]] std::size_t transient_occupancy_capacity() const noexcept;
     void clear_transient_obstacles();
     [[nodiscard]] bool set_transient_obstacle(std::int64_t x, std::int64_t y,
@@ -525,6 +547,11 @@ public:
     [[nodiscard]] std::uint64_t transient_contact_count(std::uint16_t body_id) const noexcept;
     [[nodiscard]] std::int64_t transient_contact_impulse_x(std::uint16_t body_id) const noexcept;
     [[nodiscard]] std::int64_t transient_contact_impulse_y(std::uint16_t body_id) const noexcept;
+    // Water's partition of the legacy direction/density contact heuristic.
+    // This is not measured fluid momentum. Consumers may replace this force
+    // without changing material motion, counts, or other material responses.
+    [[nodiscard]] std::int64_t transient_water_contact_impulse_x(std::uint16_t body_id) const noexcept;
+    [[nodiscard]] std::int64_t transient_water_contact_impulse_y(std::uint16_t body_id) const noexcept;
     // BW-001: momentum (quantity * q256 velocity) parcels delivered to a body
     // since the last contact-observation reset. Serialized owner reads only.
     [[nodiscard]] std::int64_t transient_ballistic_impulse_x(std::uint16_t body_id) const noexcept;
@@ -625,6 +652,8 @@ public:
     WorkbenchLiquidTransfer inherit_workbench_liquid_state(const World& source, RectI64 canvas,
         bool allow_conversion, bool normalize_water);
     [[nodiscard]] PressureCellState pressure_cell(std::int64_t x, std::int64_t y) const noexcept;
+    // Copied existing downward carrier speed, in sixteenths of a cell per tick.
+    [[nodiscard]] std::uint8_t pressure_bulk_fall_speed(std::int64_t x, std::int64_t y) const noexcept;
     // Copies the last pre-kernel derived head slot without preparing/allocating.
     // May be stale after transport/writes or unprepared after restore; no
     // freshness, authority or optimization-skip permission is implied.
@@ -653,6 +682,10 @@ public:
     // Copied retained right-face flux, in 1/4096 mass units per substep.
     // Includes frozen/excluded faces; zero when the solver/chunk is absent.
     [[nodiscard]] std::int32_t wave_flow_flux(std::int64_t x, std::int64_t y) const noexcept;
+    // Exclusive owner, between ticks. Rect cells name their right-hand faces.
+    // Only resident, selected, unmasked Water-to-Water faces accept an impulse;
+    // skipped faces remain unchanged and are counted. No allocation or mass edit.
+    [[nodiscard]] WaveFlowImpulseResult impart_wave_flow(RectI64 faces, std::int32_t delta_flux);
     // Opt-in W-CY owns only Water motion/quantity; material identity and hooks
     // remain Water. No sidecar is needed for its indivisible full-cell state.
     [[nodiscard]] bool water_cellular_yield_enabled() const noexcept { return water_cellular_yield_; }
@@ -733,14 +766,18 @@ public:
     static constexpr std::uint32_t kPhysicalStateFormatVersion = 2;
     [[nodiscard]] std::uint32_t physical_state_format_version() const noexcept {
         // Zero explicitly means that exact physical continuation is unsupported.
-        return has_material_primitives() || material_audition_changes_behavior() || config_.wave_flow.enabled ? 0U
+        return has_material_primitives() || material_audition_changes_behavior() ? 0U
+             : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
              : inertial_enabled_ ? 3U : 2U;
     }
     [[nodiscard]] std::vector<std::uint8_t> save_physical_state() const;
+    // Legacy non-Wave streams may reconstruct cold external-body observers
+    // before adopting the saved clock. Wave6 retains its serialized witnesses.
     [[nodiscard]] static std::unique_ptr<World> restore_physical_state(
-        const WorldConfig& execution, std::span<const std::uint8_t> bytes);
+        const WorldConfig& execution, std::span<const std::uint8_t> bytes,
+        bool transient_granular_arrivals = false);
 
     [[nodiscard]] std::size_t dirty_chunk_count() const noexcept;
     [[nodiscard]] std::vector<DirtyChunk> take_dirty_chunks();
@@ -1092,6 +1129,8 @@ private:
                                                     std::uint32_t stream) const noexcept;
     [[nodiscard]] bool granular_sample_stable(std::int64_t x, std::int64_t y,
                                                bool include_transient_obstacles) const noexcept;
+    [[nodiscard]] std::uint32_t exchange_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, bool deposit, std::int16_t incoming_flow);
     void record_transient_contact(std::uint16_t body_id, Material material,
                                   std::int64_t delta_x, std::int64_t delta_y,
                                   std::int64_t source_x, std::int64_t source_y) noexcept;

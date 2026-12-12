@@ -306,16 +306,25 @@ static func decode(bytes: PackedByteArray) -> Dictionary:
 static func _validate_pressure_v1(packet: Dictionary) -> String:
 	var solver := str(packet.setup.get("pixelboats",{}).get("solver",""))
 	var bulk := solver == "pressure_bulk"
-	var format_version := 8 if bulk else 4
+	# Cumulative World owns these identities. Its admitted C1024 pressure
+	# voyages use ballistic CYPS4/hash4 for both standard PF and B2; B2 is
+	# separately bound by its law/options and physical hash. Cumulative hash8
+	# belongs to material primitives (format0: unsupported continuation); it
+	# must not be confused with the donor's distinct CYPS8 B2 wire format.
+	# Never relabel an old donor capsule or reinterpret its native bytes.
+	if bulk and packet.capsule.get("physical_format_version",0)==8 \
+			and packet.capsule.get("physical_hash_version",0)==8:
+		return "Historical maritime B2 CYPS8 voyages cannot be reinterpreted by the cumulative CYPS4 owner."
 	if solver not in ["pressure","pressure_bulk"] or packet.capsule.get("schema",0)!=2 \
-			or packet.capsule.get("physical_format_version",0)!=format_version \
-			or packet.capsule.get("physical_hash_version",0)!=format_version \
+			or packet.capsule.get("physical_format_version",0)!=4 \
+			or packet.capsule.get("physical_hash_version",0)!=4 \
 			or packet.capsule.get("pressure_law","")!=("pressure_bulk_b2_maritime_v1" if bulk else "pressure_flow_v1") \
 			or packet.capsule.get("pressure_gas_capacity",0)!=1024:
 		return "Pressure voyage law, native format or gas capacity differs from its explicit profile."
 	var options: Dictionary=packet.water_options
 	if options.get("workbench_wave_flow",true)!=false or options.get("workbench_pressure_voyages",false)!=true \
 			or options.get("workbench_ballistic",false)!=true or options.get("workbench_pressure_bulk",not bulk)!=bulk \
+			or options.get("pressure_bulk_transport",bulk)!=bulk \
 			or options.get("pressure_gas_compartment_capacity",0)!=1024:
 		return "Pressure voyage construction options do not retain its selected Water law."
 	if not packet.capsule.get("host_masks") is Dictionary or not packet.capsule.get("water_driver") is Dictionary:

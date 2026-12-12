@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-12",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
     "operations/cumulative-feature-reconciliation-009.md",
@@ -275,7 +275,9 @@
     "operations/map-authoring-validation-and-acceptance.md",
     "tools/backlog-register.md",
     "operations/water-dynamics-evaluation.md",
-    "operations/mainline-feature-evaluation.md"
+    "operations/mainline-feature-evaluation.md",
+    "operations/cumulative-vehicle-integration-010c.md",
+    "operations/pixelboats-cumulative-010c.md"
   ],
   "navigation": [
     "README.md",

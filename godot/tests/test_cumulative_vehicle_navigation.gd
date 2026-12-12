@@ -124,10 +124,12 @@ func tank_session() -> bool:
 	var before: Dictionary = runtime.observation()
 	var start := Time.get_ticks_usec()
 	root.gui_release_focus()
-	workshop._rearm = false
+	if not check(root.has_focus(),"actual graphical application has input focus before tank drive"): return false
 	key(KEY_P,true); key(KEY_P,false)
+	if not await until(func() -> bool: return not workshop._rearm,"ordinary neutral input rearms tank controls"): return false
+	before = runtime.observation()
+	start = Time.get_ticks_usec()
 	key(KEY_D,true)
-	workshop._rearm = false
 	if not await until(func() -> bool: return runtime.tick >= int(before.tick)+90 or runtime.failed,"ordinary tank drive advances simulation"): return false
 	key(KEY_D,false)
 	key(KEY_P,true); key(KEY_P,false)

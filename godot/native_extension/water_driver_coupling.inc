@@ -46,6 +46,16 @@ Dictionary CyberNativeCellWorld::water_driver_settings_dictionary(const WaterDri
 }
 
 Dictionary CyberNativeCellWorld::set_water_driver(const Dictionary& request) try {
+    // Match the worker mailbox admission. These commands belong to its
+    // ordinary native Workbench, outside a shared mechanical lease or shard
+    // owner; they cannot bypass interval preparation or coherent custody.
+    if (mechanical_.bound || shard_lab_.is_valid() || object_shard_m5_ ||
+        mechanical_mutation_fenced() || !world_ ||
+        world_->tick_index()!=world_->completed_tick_index()) {
+        Dictionary out; out["accepted"]=false;
+        out["refusal"]="Water driver requires the unbound native Workbench owner at a completed tick";
+        return out;
+    }
     if (has_failed()) return native_failure_status();
     const bool current_generation = water_driver_.generation == liquid_policy_session_generation_;
     auto next = current_generation ? water_driver_.settings : WaterDriverSettings{};
@@ -139,7 +149,9 @@ Dictionary CyberNativeCellWorld::get_water_driver() const try {
     Dictionary value;
     value["schema"] = "bounded-water-driver-v1";
     value["settings"] = water_driver_settings_dictionary(state.settings);
-    value["available"] = world_ != nullptr && world_->wave_flow_enabled();
+    value["available"] = world_ != nullptr && world_->wave_flow_enabled() &&
+        !mechanical_.bound && !shard_lab_.is_valid() && !object_shard_m5_ &&
+        !mechanical_mutation_fenced() && world_->tick_index()==world_->completed_tick_index();
     value["session_generation"] = static_cast<std::int64_t>(liquid_policy_session_generation_);
     value["ticks"] = static_cast<std::int64_t>(state.ticks);
     value["changed_faces"] = static_cast<std::int64_t>(state.changed_faces);
@@ -172,6 +184,9 @@ Dictionary CyberNativeCellWorld::get_water_driver() const try {
 }
 
 void CyberNativeCellWorld::water_driver_before_tick() try {
+    if (mechanical_.bound || shard_lab_.is_valid() || object_shard_m5_ ||
+        mechanical_mutation_fenced() || !world_ ||
+        world_->tick_index()!=world_->completed_tick_index()) return;
     if (water_driver_.generation != liquid_policy_session_generation_) {
         water_driver_ = {}; // Native reset/replace revokes all prior actuators.
         return;

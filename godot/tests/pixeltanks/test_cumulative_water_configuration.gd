@@ -89,8 +89,20 @@ func _run() -> void:
 				check(not bool(saved.get("ok",false)) and "Wave" in str(saved.get("reason","")),"native Wave continuation refusal is explicit")
 			else:
 				check(bool(saved.get("ok",false)) and saved.get("water",{})==runtime.config.water,"continuation retains applied Water request")
+				var old_world: WeakRef=weakref(runtime.world)
+				var old_generation: int=runtime.machinery_generation
 				check(runtime.restore_state(saved),"coupled tank profile %d restores exact native continuation" % index)
 				check(runtime.config.water.profile==index,"restored profile %d identity" % index)
+				check(old_world.get_ref()==null and runtime.machinery_generation>old_generation,"restore retires the prior World and fences commands with a new generation")
+			for scenario: String in ["granular","traction"]:
+				var previous_world: WeakRef=weakref(runtime.world)
+				var previous_generation: int=runtime.machinery_generation
+				var replacement: Dictionary=runtime.config.duplicate(true)
+				replacement.environment=scenario
+				check(runtime.configure(replacement),"profile %d resets or changes original map to %s" % [index,scenario])
+				check(previous_world.get_ref()==null,"reset/map retires the old native World")
+				check(runtime.machinery_generation>previous_generation and runtime.tick==0,"reset/map fences commands and starts a fresh native clock")
+				check(not bool(runtime.world.mechanical_interval_status().get("owner_bound",true)),"replacement has no second bound material owner")
 		runtime.close()
 		check(runtime.world==null and runtime.bridge==null,"profile %d runtime retires both owners" % index)
 		runtime.free()
