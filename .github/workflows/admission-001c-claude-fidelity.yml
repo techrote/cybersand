@@ -1,4 +1,4 @@
-name: 001C Claude fidelity: independently built original and corrected Windows Workbenches
+name: "001C Claude fidelity: independently built original and corrected Windows Workbenches"
 on:
   push:
     branches: [qualification/001c-claude-fidelity]
