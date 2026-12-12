@@ -1,0 +1,231 @@
+{
+  "actual_application_execution": true,
+  "cli_sha256": "e67aed9b92ee3e41e19fdc06f2b2f595aab9b86cfd799e1761f2f55dcad743d3",
+  "errors": [
+    "cumulative-scalar-author: ValueError: Actual application did not pass with natural completion: cumulative-scalar-author",
+    "cumulative-scalar-reopen: ValueError: Actual application did not pass with natural completion: cumulative-scalar-reopen"
+  ],
+  "full_ten_process_programme": false,
+  "immutable_inputs_unchanged": true,
+  "native_sha256": "3af1b22f178d551f0528184fc184b8536cd0f0eeb55fa2358888ee6bdbdd3f7d",
+  "physical_acceptance": false,
+  "platform": "windows",
+  "runtime_build_source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+  "runtime_manifest_sha256": "cdfd2af4e5467cfde752bdad87be7e8580dded0849ffc19c6b1c8ba913993c42",
+  "schema": "cybersand-development-baseline010-application-controls-v1",
+  "source_commit": "9676e70e6c35315555765a4ef255e77e1a41eb7a",
+  "source_tree": "81e1e94a2d361851f8df7c4d30431b16a1af168b",
+  "status": "FAIL",
+  "cases": [
+    {
+      "label": "project-import",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 4.828,
+      "log_sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+    },
+    {
+      "label": "paint-author",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 72.704,
+      "log_sha256": "d9398e7cf0e098c7e5fdfac4cf670d28b71312d32b5dbcdcfc600667cb867c66"
+    },
+    {
+      "label": "paint-reopen",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 9.375,
+      "log_sha256": "415245f3112f49183d0e09c82fbc137aaaf0b884509eb4d293af2ccb66a82ab5"
+    },
+    {
+      "label": "cumulative-scalar-author",
+      "status": "FAIL",
+      "error": "ValueError: Actual application did not pass with natural completion: cumulative-scalar-author",
+      "returncode": 1,
+      "natural_completion": true,
+      "elapsed_seconds": 132.375,
+      "log_sha256": "7cdff6644ce482cbd14ca284cb2d1cb3cb479e26666821fff9333b265ce1c065"
+    },
+    {
+      "label": "cumulative-scalar-reopen",
+      "status": "FAIL",
+      "error": "ValueError: Actual application did not pass with natural completion: cumulative-scalar-reopen",
+      "returncode": 1,
+      "natural_completion": true,
+      "elapsed_seconds": 9.063,
+      "log_sha256": "537326df983a381d8809c0fa3a77e0d9b06127effb2bb974a05779e16663701f"
+    },
+    {
+      "label": "workbench-wave",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 17.812,
+      "log_sha256": "8cfd9428524f16939d11359ed4023b8e6f49b0e0819596e5fbb7e65a62709648"
+    },
+    {
+      "label": "waterlab-owner-transition",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 6.797,
+      "log_sha256": "5167ad2ecd2e5d0efb6d65fea6a04c8d4c92d9d11f757c70b0d40ccb7750f776"
+    },
+    {
+      "label": "mechanical-contact-roster-frontier",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 0.453,
+      "log_sha256": "f7869a716736ac8fbbcdaf78bd44739fbaf1f99112de7e85ce8ed0c85ab839f5"
+    },
+    {
+      "label": "mechanical-persistence-boundaries",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 1.781,
+      "log_sha256": "4f7992b5e4801b0fb28784d876227f82dcee33556b57c46835f1df19d28d8395"
+    },
+    {
+      "label": "workbench-engine-lab",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 61.0,
+      "log_sha256": "278e9a07fb02f261d23598b4a65d95eaa2a99d6254f5ca0c48d92e73efde6248"
+    },
+    {
+      "label": "cumulative-mechanical-workbench",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 66.75,
+      "log_sha256": "28af12eb480f6f72c620402fd0b9e91c611c79921a79bf61db207086d4106c7b"
+    },
+    {
+      "label": "cumulative-vehicle-navigation",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 85.016,
+      "log_sha256": "30ccb9501af914858b552ca18af0b4c948dd1ed103622a51730844e38d78fbe0"
+    },
+    {
+      "label": "cumulative-vehicle-water-controls",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 70.469,
+      "log_sha256": "726864f03aab3bbc70792b2d683963d348361cb057c66befd0fb5b35e0994def"
+    },
+    {
+      "label": "pixeltanks-cumulative-water",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 2.5,
+      "log_sha256": "c1977c56bcea551df0b5e8c6cf8e440dffd056d3c5d5b7f5e9c2c48a0349b25f"
+    },
+    {
+      "label": "water-original-fixture",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 0.265,
+      "log_sha256": "30d4777cbb572d1b2faeada2423bcbeb8b008c6511bfbf7f17d9737f263fd0be"
+    },
+    {
+      "label": "water-original-access",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 6.687,
+      "log_sha256": "89aca77c5e7afd0ed9d9e9e7a71f3b15685b0eeb330c5f513a64af5ee7429cf9"
+    },
+    {
+      "label": "m5-native-contact-support",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 5.672,
+      "log_sha256": "7de1bdf40e0b75ba4ceceb5b0f05af054f4d69720cde5899edffa970e18f1e14"
+    },
+    {
+      "label": "m5-cut-geometry-boundaries",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 1.203,
+      "log_sha256": "3f0358df9b6ceb6effcb74f1ff23bed83eb20fa664b23a3c24d406b4936331ee"
+    },
+    {
+      "label": "m5-continuing-mixed",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 2.421,
+      "log_sha256": "a6798a97a3802c13ed34e7ac786bea1f83c7e415ce80ad4b5a9c71485cb59bb9"
+    },
+    {
+      "label": "water-original-saves",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 9.375,
+      "log_sha256": "7d73fcb5fcfd3d68a0944cbc296d7ab49c52fec16003eec899e847a82d5d9894"
+    },
+    {
+      "label": "cumulative-vehicle-water-restore",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 69.672,
+      "log_sha256": "92aa2646a0e868a217e620a71308ace004921d9870a5cf00933c07e596530c0b"
+    },
+    {
+      "label": "cumulative-vehicle-native-admission",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 1.109,
+      "log_sha256": "6f8a7efabcb50bb19275593e3d2aceacf75d50bba7de5189fcf16e13ab047bed"
+    },
+    {
+      "label": "mechanical-boat-boundaries",
+      "status": "PASS",
+      "error": null,
+      "returncode": 0,
+      "natural_completion": true,
+      "elapsed_seconds": 1.938,
+      "log_sha256": "3926c3b5eb9f717889be93c2b8c021282068ee2cc570753c4ccff4aec49fa8df"
+    }
+  ],
+  "artifact_id": 16601220707,
+  "archive_sha256": "4de7809d4050832a7c191b8bdd4bfc96d0b3152daa3d3f445e616854dff95b37",
+  "application_report_sha256": "393070024f03b40cc8f0d878a98108fd2fb26361d029290b1907bfa59d0dc977"
+}

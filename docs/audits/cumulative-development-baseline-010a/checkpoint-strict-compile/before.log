@@ -1,0 +1,16 @@
+/workspace/scratch/fff78be83af3/a-evidence/checkpoint-loop-strict-gcc/world-before.cpp: In member function ‘void cybersand::World::restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint&)’:
+/workspace/scratch/fff78be83af3/a-evidence/checkpoint-loop-strict-gcc/world-before.cpp:2833:21: error: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<long unsigned int, short unsigned int>’ [-Werror=range-loop-construct]
+ 2833 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+/workspace/scratch/fff78be83af3/a-evidence/checkpoint-loop-strict-gcc/world-before.cpp:2833:21: note: use reference type to prevent copying
+ 2833 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+      |                     &
+/workspace/scratch/fff78be83af3/a-evidence/checkpoint-loop-strict-gcc/world-before.cpp:2841:21: error: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<long unsigned int, short unsigned int>’ [-Werror=range-loop-construct]
+ 2841 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+/workspace/scratch/fff78be83af3/a-evidence/checkpoint-loop-strict-gcc/world-before.cpp:2841:21: note: use reference type to prevent copying
+ 2841 |     for (const auto [index,id] : saved.occupied) {
+      |                     ^~~~~~~~~~
+      |                     &
+cc1plus: all warnings being treated as errors

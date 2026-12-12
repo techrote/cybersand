@@ -1,0 +1,21 @@
+{
+  "source": "9f77095168c60b48a50159f7d75083b00a786459",
+  "fixture_sha256": "8fb3265f465f50a2e136d97a68e9f5ed6c9f3b7188fb668d6c98b37206632278",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "scope": "Full fixture parse-only under pinned4.7. Shared836 native is present for parsing dependencies; no actual application or popup execution is claimed.",
+  "command": [
+    "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/fff78be83af3/a-evidence/palette-2524-stage/godot",
+    "--check-only",
+    "--script",
+    "res://tests/test_mainline_feature_authoring.gd"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_seconds": 1.6711812670000654,
+  "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+}

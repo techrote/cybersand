@@ -56,3 +56,36 @@ Godot's parse-only check; that is not an application execution claim.
 The existing graphical default and mask-batch-2 fixtures must still run on the
 actual delivery platforms. They cover both enabled measured masks 31 and 7;
 other unselected graphical mask batches remain outside this bounded rerun.
+
+## Repeated Windows observation and the remaining popup boundary
+
+The subsequent actual Q2 source
+`9676e70e6c35315555765a4ef255e77e1a41eb7a` passed ordinary painting and
+reopen, mechanical Workbench, the vehicle cases and the other independent
+application cases on Windows. The source-bound archive is artifact
+`16601220707`, SHA-256
+`4de7809d4050832a7c191b8bdd4bfc96d0b3152daa3d3f445e616854dff95b37`.
+`q2-windows-application-summary.json` retains all 23 process outcomes. Twenty-one
+passed; full scalar authoring again failed the actual material-popup assertion,
+and its missing-save reopen failed downstream. The overall report remains FAIL.
+The earlier cold-start deadline failure is retained; a later passing execution
+shows that delay is host/cache sensitive and does not erase the failed attempt.
+
+The bounded popup correction changes only `_motion` and `_raw_click` in the
+existing full authoring fixture. Its global button route previously received
+viewport-only motion and no OS-pointer positioning. The corrected global route
+moves the actual pointer to the intended control, submits motion and buttons
+through `Input.parse_input_event`, and flushes the ordered stages. It records
+viewport/screen coordinates, window identity, pressed/released state and real
+popup visibility. It never opens the popup directly or emits selection signals.
+All 28 other functions, including `_choose`, `_author`, `_reopen`, gesture and
+readback predicates, are byte-identical. Every deadline remains unchanged.
+
+The complete corrected fixture passed the pinned Godot 4.7 parse-only check;
+`popup-full-fixture-parse.json` and its raw log record that limited result. There
+is no local graphical execution claim. The actual Windows full authoring and
+reopen processes must establish that the corrected event route works. The
+complete scalar pair now runs before the painting pair to expose this result
+earlier; both pair ASTs and every remaining module statement are unchanged,
+including the original receipt and persistence checks. The review record binds
+that ordering-only change.
