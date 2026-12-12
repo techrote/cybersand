@@ -32,6 +32,7 @@
 #include <unordered_map>
 
 namespace godot {
+#include "pixeltanks_water_configuration.inc"
 namespace {
 
 constexpr std::int32_t kInputBodyId = 0;
@@ -3016,6 +3017,7 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
             config.transport_policy=cybersand::TransportPolicy::unpack(
                 {profile.ptr(),static_cast<std::size_t>(profile.size())});
         }
+        if (mechanical_world) configure_pixeltanks_water(config, options, workbench, extent);
         auto candidate = std::make_unique<cybersand::World>(config);
         candidate->reserve_region({0, 0, extent.x, extent.y});
         candidate->configure_transient_obstacles({0, 0, extent.x, extent.y}, workbench);

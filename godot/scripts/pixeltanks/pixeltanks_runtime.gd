@@ -1,5 +1,6 @@
 class_name CyberPixelTanksRuntime
 extends Node
+const WaterSettings = preload("res://scripts/pixeltanks/pixeltanks_water_settings.gd")
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const Vehicle = preload("res://scripts/pixeltanks/pixeltanks_vehicle.gd")
 const ArticulatedVehicle = preload("res://scripts/pixeltanks/pixeltanks_articulated_vehicle.gd")
@@ -129,9 +130,12 @@ func configure(value: Dictionary) -> bool:
 		return _refuse("Matching native and Rapier runtimes are required.")
 	var next_world: Object = ClassDB.instantiate(&"CyberNativeCellWorld")
 	if not next_world.has_method("mechanical_terrain_command"): return _refuse("This runtime predates PixelTanks.")
-	if not next_world.diagnostic_reset({"extent":extent,"mechanical_world":true,
-			"workers":clampi(int(value.get("workers",1)),1,8),"telemetry":false,
-			"workbench":true,"wave_flow":false}):
+	var water: Dictionary = WaterSettings.native_options(value.get("water",{}))
+	if not bool(water.get("ok",false)): return _refuse(str(water.get("reason","Water configuration refused.")))
+	var native_options := {"extent":extent,"mechanical_world":true,
+		"workers":clampi(int(value.get("workers",1)),1,8),"telemetry":false,"workbench":true}
+	native_options.merge(water.options,true)
+	if not next_world.diagnostic_reset(native_options):
 		return _refuse("Native canvas admission refused: "+str(next_world.get_last_tick_error()))
 	next_world.set_simulation_window_enabled(false)
 	next_world.set_cadence_lod_enabled(false)
@@ -181,6 +185,7 @@ func configure(value: Dictionary) -> bool:
 	if not _bind_fleet_material_owners():
 		return _refuse("Material owner admission refused.")
 	config = value.duplicate(true)
+	config["water"] = Dictionary(water.settings).duplicate(true)
 	config.merge({"extent":extent,"vehicle":model,"architecture":architecture,
 		"environment":env_id,"definition":definition},true)
 	environment = layout
@@ -835,6 +840,8 @@ func spawn_object(kind: String, position: Vector2) -> bool:
 func capture_state() -> Dictionary:
 	if not active() or failed or not paused: return {"ok":false,"reason":"Pause before saving."}
 	clear_actions()
+	if bool(world.get_wave_flow_status().get("enabled",false)):
+		return {"ok":false,"reason":"Native Wave Flow does not support exact continuation. Existing saved continuation is retained."}
 	var persistence: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var native_bytes: PackedByteArray = persistence.export_physical_state(world)
 	if native_bytes.is_empty(): return {"ok":false,"reason":"Native continuation serialization refused."}
@@ -845,7 +852,7 @@ func capture_state() -> Dictionary:
 		extra.append({"id":member.id,"generation":int(member.get("generation",1)),"definition":member.definition.duplicate(true),
 			"vehicle":member.vehicle.capture_state(),"equipment":member.equipment.export_state()})
 	var state: Dictionary = {"ok":true,"schema":1,"kind":"pixeltanks-continuation",
-		"extent":config.extent,"environment":config.environment,
+		"extent":config.extent,"environment":config.environment,"water":config.get("water",WaterSettings.profile(0)).duplicate(true),
 		"definition":primary.definition.duplicate(true),"workers":int(world.get_worker_threads()),"native":native_bytes,
 		"cargo":world.mechanical_cargo_state(),"vehicle":primary.vehicle.capture_state(),
 		"equipment":primary.equipment.export_state(),"objects":objects.capture_state(),"tick":tick,"view":view,
@@ -966,7 +973,7 @@ func restore_state(state: Dictionary) -> bool:
 	add_child(candidate)
 	var settings := {"extent":state.extent,"environment":str(state.get("environment","suspension")),
 		"vehicle":str(definition.get("id","scout")),"architecture":str(definition.get("track_architecture","sampled")),
-		"definition":definition,"workers":int(state.get("workers",1)),
+		"definition":definition,"workers":int(state.get("workers",1)),"water":state.get("water",{}),
 		"assembly_id":int(identity.primary_id),"assembly_generation":int(identity.primary_generation)}
 	if bool(state.get("consolidated_shear",false)): settings["consolidated_shear"] = true
 	if bool(state.get("pressure_consolidation",false)): settings["pressure_consolidation"] = true

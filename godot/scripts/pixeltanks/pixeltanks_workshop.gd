@@ -1,4 +1,5 @@
 extends Control
+const WaterPanel = preload("res://scripts/pixeltanks/pixeltanks_water_panel.gd")
 const Runtime = preload("res://scripts/pixeltanks/pixeltanks_runtime.gd")
 const MachineryRuntime = preload("res://scripts/machinery_lab/machinery_runtime.gd")
 const Worlds = preload("res://scripts/pixeltanks/pixeltanks_worlds.gd")
@@ -6,6 +7,7 @@ const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definit
 const Persistence = preload("res://scripts/pixeltanks/pixeltanks_persistence.gd")
 const Experiments = preload("res://scripts/pixeltanks/pixeltanks_experiments.gd")
 var runtime: Node
+var _water_panel: RefCounted
 var _mechanogenesis: bool = false
 var _diagnostics: bool = false
 var _advanced_controls: Array[Control]=[]
@@ -147,6 +149,9 @@ func _build_ui() -> void:
 	root.add_child(heading)
 	var title: Label = _label(heading,"PIXELTANKS  /  MECHANOGENESIS" if _mechanogenesis else "PIXELTANKS  /  MECHANICAL WORKSHOP",24)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_water_panel = WaterPanel.new()
+	_water_panel.build(self)
+	_button(heading,"Water settings",func() -> void: _water_panel.open())
 	_button(heading,"Controls · F1",_show_help)
 	_button(heading,"Engineering · F3",_toggle_diagnostics)
 	_button(heading,"Shared Workbench",func() -> void:
@@ -307,7 +312,8 @@ func _open(custom: bool = false) -> void:
 		for key: String in _tuning: definition[key] = float(_tuning[key].value)
 	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
 		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":model,
-		"architecture":architecture,"definition":definition,"workers":int(_native_workers.value)}
+		"architecture":architecture,"definition":definition,"workers":int(_native_workers.value),
+		"water":_water_panel.requested()}
 	if is_instance_valid(_consolidated_soil_button) and _consolidated_soil_button.button_pressed: settings["consolidated_shear"]=true
 	if not runtime.configure(settings):
 		_message = runtime.last_error
@@ -321,10 +327,30 @@ func _open(custom: bool = false) -> void:
 	if _mechanogenesis: _message += " · P to run. "+str(runtime.environment.get("brief",""))
 	_follow = true
 
+func _rebuild_water(water: Dictionary) -> bool:
+	if runtime == null or not runtime.active(): return false
+	var settings: Dictionary = runtime.config.duplicate(true)
+	settings["water"] = water.duplicate(true)
+	if not runtime.configure(settings):
+		_message = runtime.last_error
+		return false
+	_canvas.texture = runtime.viewport.get_texture()
+	_camera_center = runtime.observation().position
+	_rearm = true
+	_equipment_pose = ""
+	_equipment_mode = false
+	_experiment_tick = -1
+	_placing = ""
+	_placing_vehicle = ""
+	_sync_definition_controls()
+	_message = "Applied Water settings to a fresh "+str(runtime.environment.title)+". P to run."
+	return true
+
 func _sync_definition_controls() -> void:
 	if runtime == null or not runtime.active(): return
 	var definition: Dictionary = runtime.config.definition
 	_native_workers.value = int(runtime.world.get_worker_threads())
+	if _water_panel != null: _water_panel.sync_runtime()
 	if is_instance_valid(_consolidated_soil_button): _consolidated_soil_button.set_pressed_no_signal(bool(runtime.config.get("consolidated_shear",false)))
 	for key: String in _tuning: _tuning[key].value = float(definition[key])
 	var model_index: int = _vehicle_ids().find(str(definition.id))
@@ -438,6 +464,7 @@ func _pose_axis() -> Vector3:
 	return command
 
 func _input_state() -> Dictionary:
+	if _water_panel != null and _water_panel.visible(): return {}
 	if not _focused or _painting or (is_instance_valid(_definition_dialog) and _definition_dialog.visible): return {}
 	if get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit: return {}
 	if _rearm:
@@ -497,6 +524,7 @@ func _physics_process(_delta: float) -> void:
 			get_tree().quit(1 if runtime.failed else 0)
 
 func _process(delta: float) -> void:
+	if _water_panel != null: _water_panel.refresh(delta)
 	if runtime == null or not runtime.active(): return
 	var state: Dictionary = runtime.observation()
 	if _follow:

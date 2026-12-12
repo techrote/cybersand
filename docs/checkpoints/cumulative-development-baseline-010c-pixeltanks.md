@@ -46,11 +46,15 @@ Original environment names recovered:
 - Quarry Works; Floodplain Engineering; Vertical Frontier; Mechanical Proving Ground; Open Sandbox.
 - Mountain Excavation; Floodplain Works; Deep Quarry; Swamp Recovery; Alpine Expedition; Industrial Construction; Long-distance Cargo Route.
 
-The original metric panel separates presentation FPS from native tickrate, Rapier steps, coupled steps, native/physics/material costs and motion. Water profile controls are a subsequent bounded integration task; no historical Water profile is silently relabelled or rewritten in this source checkpoint.
+The original metric panel separates presentation FPS from native tickrate, Rapier steps, coupled steps, native/physics/material costs and motion. The header's **Water settings** button opens the in-scene Water panel. It retains all twelve cumulative Water profiles and the shared Wave, spill and face-release parameter definitions. Applicable PressureFlow bulk/pour/inertia/gas controls are available alongside actual native readback. Staging does not change the running World. **Apply / rebuild current environment** explicitly recreates the current original tank map and selected vehicle definition; it replaces terrain edits, cargo and added fleet members. The confirmation is fenced by native World identity.
+
+The constructor parity adapter validates the same existing native bounds and dependencies as the cumulative prepared builder, before constructing or retiring a World. It does not edit a live solver or change native Water transport. The original FreeMass profile remains the default. Tank continuation now includes its Water configuration; native Wave's lack of exact continuation remains an explicit refusal, preserving any previous save.
 
 ## Checkpoint validation and limits
 
 The integrated GDExtension translation unit passed GCC 14 C++20 syntax validation against the repository's exact pinned godot-cpp source. Existing narrowing warnings remain. Application tests require the matching source-built extension; syntax success is not an application pass.
+
+The Water parity translation unit passed the same native syntax check. The Water panel, runtime and Workshop passed Godot 4.7.2 check-only parsing. The original pure hydromechanics test passed 117 checks with zero failures. These checks do not substitute for the original coupled application corpus or source-pinned official 4.7 qualification.
 
 The original `tools/pixeltanks/qualify.py` and Machinery qualification runner are retained, including their source/runtime/dependency/engine attestations and strong original predicates. Local execution on a different Godot patch build must be reported as diagnostic qualification and must not silently weaken those official gates.
 
