@@ -42,3 +42,11 @@ was removed to obtain a successful result.
 The two large reproducible diagnostic source copies were removed only after all
 owned processes ended; their original Git sources, exact overlay, runtime artifact
 identities and all unique logs remain available.
+
+
+The subsequent exact application commit `9fb1eabbec7e0c1a6a5bae5e99bbb1c3654647f4`
+was separately staged against the actual corrected 83608 Linux native producer.
+All 299 native/build inputs and 52 definition inputs match. The unchanged Water
+access fixture passed sixteen checks and natural cleanup with no editor import;
+the corrected-runtime identity and original log are retained separately. This
+closes that Linux access/lifecycle control, not Windows or full package admission.

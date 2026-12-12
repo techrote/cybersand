@@ -281,3 +281,13 @@ zero differences. Its artifact `16597840867` is 1,266,865 bytes with GitHub
 archive SHA-256 `40a88b9f336b1975d783eafa0ac73d43a416551bcbb1bf941c0d608d093474fb`.
 This exact-source result is distinct from the earlier c97 gate and from native
 extension/CLI production, loaded-module and complete application qualification.
+
+
+The unchanged Water access control was subsequently executed on exact application
+`9fb1eabbec7e0c1a6a5bae5e99bbb1c3654647f4` against the actual corrected Linux
+producer `83608c95362ca6bd174b482b0ef62c6ccf25acbb`. Complete 299 compiled/build
+and 52 definition input equality was authenticated before staging. Native SHA-256
+`f5b48c64f5c4758446f6a588281ccca5436142f5b484e78ae52a7e542783753a`, authentic
+Rapier and pinned Godot 4.7 passed all sixteen original predicates and natural
+owner cleanup without an editor import. This is an actual corrected-runtime
+Linux control; Windows and the full final package remain separate requirements.
