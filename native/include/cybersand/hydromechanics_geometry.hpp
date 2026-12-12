@@ -88,4 +88,3 @@ inline Volume volume(const Polygon& polygon,Bilinear wet) {
     return result;
 }
 } // namespace cybersand::hydro::geometry
-

@@ -360,7 +360,7 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_bulk.text = "PF bulk"
 	_pf_bulk.tooltip_text = "Experimental (PF renaissance B2): keep PressureFlow's pressure field and air pockets but move Water with bulk transport instead of the per-cell PressureFlow kernel. This is an approximate alternate transport law; Water no longer reacts or mixes through its own kernel. Needs PressureFlow Water. Staged until Apply solver / tuning."
 	_pf_bulk.button_pressed = bool(host.workbench_water_options.get("pressure_bulk_transport",false))
-	_pf_bulk.toggled.connect(func(on: bool) -> void: host.workbench_water_options["pressure_bulk_transport"] = on)
+	_pf_bulk.toggled.connect(_set_pf_bulk)
 	_pf_pour.text = "Bulk ballistic pour"
 	_pf_pour.tooltip_text = "Experimental, with PF bulk and Ballistic Water: Water falling off an edge while moving sideways turns into Ballistic Water (up to the selected pour rate (default 8) per 16-row band per tick). It then accelerates under gravity and lands, instead of falling one cell per tick; Ballistic Water also passes through falling streams. Staged until Apply solver / tuning."
 	_pf_pour.button_pressed = int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0)) > 0
@@ -909,6 +909,41 @@ func _update_wave_controls() -> void:
 	if _workbench != null and _workbench._liquids != null:
 		_workbench._liquids.normalize_water.disabled = enabled
 
+func adopt_marine_construction(accepted: Dictionary) -> void:
+	# Only an acknowledged fresh marine start or voyage calls this. A retained
+	# Apply keeps the owner's staging. Do not make the next worker/tuning Apply
+	# accidentally select the Water law that preceded this scenario.
+	for key: String in accepted:
+		if key.begins_with("workbench_wave_") or key.begins_with("workbench_face_") \
+				or key.begins_with("workbench_pressure_") or key.begins_with("pressure_") \
+				or key in ["workbench_ballistic","workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads"]:
+			host.workbench_water_options[key] = accepted[key]
+	for item: Array in [["workbench_wave_flow",_wave],["workbench_ballistic",_ballistic],
+			["workbench_face_release",_face],["workbench_inertial_signed",_signed],["workbench_fine_cores",_fine],
+			["pressure_bulk_transport",_pf_bulk],["pressure_bulk_inertia",_pf_inertia]]:
+		var toggle: CheckButton = item[1]
+		toggle.set_pressed_no_signal(_option_on(item[0]))
+	for controls: Dictionary in [_wave_fields,_spill_fields]:
+		for key: String in controls:
+			if accepted.has(key): controls[key].set_value_no_signal(accepted[key])
+	for key: String in _spill_toggles:
+		if accepted.has(key): _spill_toggles[key].set_pressed_no_signal(accepted[key])
+	if accepted.has("workbench_worker_threads"): _worker_threads.set_value_no_signal(accepted.workbench_worker_threads)
+	_pf_c2048.set_pressed_no_signal(int(host.workbench_water_options.get("pressure_gas_compartment_capacity",1024)) == 2048)
+	_pf_fast_gas.set_pressed_no_signal(int(host.workbench_water_options.get("pressure_gas_cadence",1)) > 1)
+	_set_pf_pour_rate(int(host.workbench_water_options.get("pressure_bulk_ballistic_pour",0)))
+	_non_wave_policy = PackedInt32Array()
+	_non_wave_options.clear()
+	_update_wave_controls()
+	_sync_studio_solver()
+
+func _set_pf_bulk(on: bool) -> void:
+	host.workbench_water_options["pressure_bulk_transport"] = on
+	# Imported marine starts retain the donor alias for exact voyage receipts.
+	# One ordinary UI action must update that same requested setting atomically.
+	if host.workbench_water_options.has("workbench_pressure_bulk"):
+		host.workbench_water_options["workbench_pressure_bulk"] = on
+
 func _set_pf_pour_rate(rate: int) -> void:
 	host.workbench_water_options["pressure_bulk_ballistic_pour"] = rate
 	_pf_pour.set_pressed_no_signal(rate > 0)
@@ -951,7 +986,7 @@ func stage_water_profile(index: int) -> bool:
 		var family := "freemass_v1" if index == 0 else "pressure_flow_v1"
 		var variant := "reference" if index == 0 else "cached_dormant"
 		if not _stage_solver(family,variant): return false
-		host.workbench_water_options["pressure_bulk_transport"] = bool(entry[2])
+		_set_pf_bulk(bool(entry[2]))
 		_pf_bulk.set_pressed_no_signal(bool(entry[2]))
 		_set_pf_pour_rate(int(entry[3]))
 		host.workbench_water_options["pressure_bulk_inertia"] = bool(entry[4])

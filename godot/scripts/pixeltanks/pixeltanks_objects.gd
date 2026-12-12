@@ -97,6 +97,8 @@ func restore_state(state: Dictionary) -> bool:
 		body.global_transform = pose
 		body.linear_velocity = value.velocity
 		body.angular_velocity = float(value.angular_velocity)
+		if Vector2(value.velocity).length_squared()>0.0 or float(value.angular_velocity)!=0.0:
+			PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING,false)
 		PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM,pose)
 		PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,value.velocity)
 		PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,float(value.angular_velocity))

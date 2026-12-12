@@ -166,6 +166,8 @@ func run() -> void:
 		"healthy acquired owner stays visibly ON despite its eventual native replacement fence")
 	check(host.simulation_worker._world.get_instance_id() == native_identity,"enable retains exactly the same native World")
 	check(not host.simulation_worker._thread.is_started() and host.simulation_worker._running,"worker joins before exclusive main-thread native custody")
+	check(host.simulation_worker.queue_water_driver({"enabled":false},int(host.latest_snapshot.physics_world_generation)) == 0,
+		"maritime forcing cannot queue a second native command owner during the mechanical lease")
 	check(int(host.simulation_worker._world.tick_index) == maxi(before_tick,1),"admission performs at most its explicit initial native interval")
 	var frame: Dictionary = controller.material.frame()
 	var wood: int = actual_count(frame,7)

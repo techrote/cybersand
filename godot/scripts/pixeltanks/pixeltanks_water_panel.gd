@@ -24,7 +24,11 @@ func build(owner: Control) -> void:
 	window.title="PixelTanks · Water and simulation"
 	window.size=Vector2i(1060,760)
 	window.transient=true
+	window.visible=false
 	window.close_requested.connect(func() -> void: window.hide())
+	window.window_input.connect(func(event: InputEvent) -> void:
+		var navigation: Node=host.get_node_or_null("/root/FeatureNavigation")
+		if navigation!=null: navigation.handle_navigation_input(event,window))
 	host.add_child(window)
 	var box:=VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

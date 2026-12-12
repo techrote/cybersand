@@ -40,6 +40,25 @@ struct Observation {
     }
 }
 
+[[nodiscard]] inline bool maritime_pressure_bulk_profile(const WorldConfig& config) noexcept {
+    // The historical maritime adapter predates the cumulative optional B2
+    // inertia/pour and approximate gas modes. Keep its established identity
+    // only inside that configuration domain; observation never changes it.
+    return config.pressure_bulk_transport && !config.wave_flow.enabled &&
+        !config.bulk_pressure_pockets && !config.pressure_bulk_inertia &&
+        config.pressure_bulk_ballistic_pour == 0 && config.pressure_gas_cadence == 1 &&
+        config.pressure_gas_atmosphere_recheck == 0 &&
+        config.pressure_gas_atmosphere_cells == PressureFlowParameters::kCompartmentVolumeLimit &&
+        config.pressure_gas_compartment_capacity == PressureFlowParameters::kCompartmentCapacity;
+}
+
+[[nodiscard]] inline const char* name(const World& world) noexcept {
+    const auto selected_solver = solver(world);
+    if (selected_solver == Solver::PressureBulk && !maritime_pressure_bulk_profile(world.config()))
+        return "pressure_bulk_transport";
+    return name(selected_solver);
+}
+
 [[nodiscard]] inline const char* flow_semantics(Solver value) noexcept {
     switch (value) {
         case Solver::Wave: return "wet-conditioned-horizontal-retained-face-flux-proxy";

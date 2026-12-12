@@ -1,6 +1,7 @@
 extends Control
 
 const Trial = preload("res://scripts/physical_actor_trial.gd")
+const BoatConfig = preload("res://scripts/pixelboats_config.gd")
 const FEATURE_SCENES := {
 	"shared_workbench":"res://main.tscn", "play_session":"res://main.tscn",
 	"blacksite":"res://main.tscn", "showcase":"res://main.tscn",
@@ -13,6 +14,7 @@ const FEATURE_SCENES := {
 	"worldgen":"res://worldgen_workbench.tscn", "semantic_depth":"res://semantic_depth.tscn",
 	"depth":"res://depth_lab.tscn", "deepworks":"res://deepworks.tscn",
 	"player_playground":"res://player_playground.tscn",
+	"pixeltanks":"res://pixeltanks.tscn", "pixelboats":"res://main.tscn",
 }
 var _launch_pending := false
 var launch_error := ""
@@ -28,6 +30,20 @@ func _ready() -> void:
 	get_tree().set_meta("cybersand_launch_args_consumed", true)
 	if first_launch:
 		preload("res://scripts/window_placement.gd").apply_at_launch(get_window())
+	if first_launch and "--pixeltanks-mechanogenesis" in OS.get_cmdline_user_args():
+		launch.call_deferred("pixeltanks")
+		return
+	if first_launch and "--pixelboats" in OS.get_cmdline_user_args():
+		var args: PackedStringArray = OS.get_cmdline_user_args()
+		var index: int = args.find("--pixelboats-expedition")
+		if index>=0:
+			if index+1>=args.size() or args.count("--pixelboats-expedition")!=1 or not BoatConfig.EXPEDITIONS.has(args[index+1]):
+				push_error("Refused unknown or ambiguous Pixelboats expedition")
+				get_tree().quit(2)
+				return
+			launch.call_deferred("pixelboats:"+args[index+1])
+		else: launch.call_deferred("pixelboats")
+		return
 	if first_launch and "--wave-flow" in OS.get_cmdline_user_args():
 		launch.call_deferred("wave_flow")
 		return
@@ -89,6 +105,10 @@ func _build_menu() -> void:
 	_launch_status.visible = not launch_error.is_empty()
 	column.add_child(_launch_status)
 	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
+	_button(column, "PixelTanks — tracked tanks, engineering vehicles, dry and wet terrain", "pixeltanks")
+	_button(column, "Pixelboats — pilot Inlet Runner through simulated waves in the Workbench", "pixelboats")
+	for route: String in BoatConfig.EXPEDITIONS:
+		_button(column,"Pixelboats expedition — "+str(BoatConfig.item(BoatConfig.SCENES,route).label)+" · 8192 × 1024","pixelboats:"+route)
 	_button(column, "Persistent areas — experimental three-area Workbench, saved dynamics and bounded catch-up", "persistent_areas")
 	_button(column, "Materials Lab — native inspector, candidate authoring and reproducible tests", "materials_lab")
 	_button(column, "Play session — shared desktop course, five mechanical players and solver choices", "play_session")
@@ -128,6 +148,8 @@ func _button(parent: Node, text: String, destination: String) -> void:
 
 func scene_for_feature(destination: String) -> String:
 	if Trial.contains(destination): return "res://main.tscn"
+	if destination.begins_with("pixelboats:"):
+		return "res://main.tscn" if BoatConfig.EXPEDITIONS.has(destination.trim_prefix("pixelboats:")) else ""
 	return str(FEATURE_SCENES.get(destination,""))
 
 
@@ -137,8 +159,8 @@ func _request_scene_change(scene: String) -> Error:
 
 func _refuse_launch(reason: String) -> bool:
 	launch_error = reason
-	# A direct --workbench launch can fail before the menu was built. Keep
-	# the same recovery choices available instead of leaving an empty scene.
+	# A direct launch can fail before the menu was built. Keep the same
+	# recovery choices available instead of leaving an empty scene.
 	if _launch_status == null: _build_menu()
 	_launch_status.text = reason
 	_launch_status.show()
@@ -146,22 +168,32 @@ func _refuse_launch(reason: String) -> bool:
 
 
 func launch(destination: String) -> bool:
-	# change_scene_to_file removes this menu immediately, then adds the new
-	# scene at the end of the frame. A second click must not change the accepted
-	# destination or try to reach the SceneTree through a detached menu.
+	# Keep feature and vehicle route metadata in the same scene transaction.
+	# A refused or duplicate click must not poison a later ordinary Workbench.
 	if _launch_pending or not is_inside_tree(): return false
 	var tree: SceneTree = get_tree()
 	if tree.current_scene != self: return false
 	var scene := scene_for_feature(destination)
 	if scene.is_empty(): return _refuse_launch("Unknown feature; choose one of the available entries.")
-	var had_feature := tree.has_meta("cybersand_feature")
-	var previous_feature: Variant = tree.get_meta("cybersand_feature") if had_feature else null
+	var previous: Dictionary = {}
+	for key: String in ["cybersand_feature","cybersand_pixelboats_start","cybersand_pixelboats_start_model"]:
+		if tree.has_meta(key): previous[key] = tree.get_meta(key)
+	var feature: String = destination
+	tree.remove_meta("cybersand_pixelboats_start")
+	tree.remove_meta("cybersand_pixelboats_start_model")
+	if destination == "pixelboats" or destination.begins_with("pixelboats:"):
+		feature = "shared_workbench"
+		var route: String = "inlet" if destination == "pixelboats" else destination.trim_prefix("pixelboats:")
+		tree.set_meta("cybersand_pixelboats_start",route)
+		if BoatConfig.EXPEDITIONS.has(route):
+			tree.set_meta("cybersand_pixelboats_start_model",BoatConfig.EXPEDITIONS[route])
 	_launch_pending = true
 	launch_error = ""
-	tree.set_meta("cybersand_feature",destination)
+	tree.set_meta("cybersand_feature",feature)
 	var error := _request_scene_change(scene)
 	if error == OK: return true
 	_launch_pending = false
-	if had_feature: tree.set_meta("cybersand_feature",previous_feature)
-	else: tree.remove_meta("cybersand_feature")
+	for key: String in ["cybersand_feature","cybersand_pixelboats_start","cybersand_pixelboats_start_model"]:
+		if previous.has(key): tree.set_meta(key,previous[key])
+		else: tree.remove_meta(key)
 	return _refuse_launch("Could not open this feature (%s). The current selection is unchanged; choose an entry to retry." % error_string(error))

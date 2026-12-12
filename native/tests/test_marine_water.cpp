@@ -7,6 +7,7 @@
 #include <limits>
 #include <memory>
 #include <stdexcept>
+#include <string_view>
 
 namespace {
 using namespace cybersand;
@@ -33,6 +34,29 @@ void box(World& w) {
     w.reserve_region({0,0,64,64});w.set_simulation_region(RectI64{0,0,64,64});
     w.configure_transient_obstacles({0,0,64,64});
     for (int i=0;i<64;++i) for (const int j:{0,63}) {w.set(i,j,Material::Wall);w.set(j,i,Material::Wall);}
+}
+void pressure_profile_readback() {
+    auto historical=config(3,1,2);
+    historical.pressure_bulk_transport=true;
+    World reference(historical);
+    require(marine_water::maritime_pressure_bulk_profile(reference.config()),"historical B2 profile lost its configuration domain");
+    require(std::string_view(marine_water::name(reference))=="pressure_bulk_b2_maritime_v1","historical B2 readback changed");
+    for (int option=0;option<6;++option) {
+        auto changed=historical;
+        if (option==0) changed.pressure_bulk_inertia=true;
+        if (option==1) {changed.pressure_bulk_ballistic_pour=1;changed.ballistic_water.enabled=true;}
+        if (option==2) changed.pressure_gas_cadence=2;
+        if (option==3) changed.pressure_gas_atmosphere_recheck=2;
+        if (option==4) changed.pressure_gas_atmosphere_cells=256;
+        if (option==5) changed.pressure_gas_compartment_capacity=PressureFlowParameters::kAdmittedCompartmentCapacity;
+        World actual(changed);
+        const auto before=actual.physical_state_hash();
+        require(!marine_water::maritime_pressure_bulk_profile(actual.config()),"later cumulative B2 option inherited historical profile identity");
+        require(std::string_view(marine_water::name(actual))=="pressure_bulk_transport","later cumulative B2 option misreported as maritime v1");
+        require(actual.physical_state_hash()==before,"profile readback changed native state");
+    }
+    World ordinary(config(1));
+    require(std::string_view(marine_water::name(ordinary))=="freemass_v1","ordinary Water readback changed");
 }
 void observation_and_refusal(int family) {
     const auto c=config(family);
@@ -261,6 +285,7 @@ void pressure_mask_checkpoint() {
 }
 int main() {
     try {
+        pressure_profile_readback();
         for (const int family:{0,1,3,4}) {observation_and_refusal(family);evolving_exchange(family);}
         for (int variant=0;variant<3;++variant) pressure_velocity_and_overfill(variant);
         evolving_exchange(3,1);evolving_exchange(3,2);

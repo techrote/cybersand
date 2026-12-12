@@ -1,5 +1,8 @@
 extends Control
 
+const PixelboatsInput = preload("res://scripts/pixelboats_input.gd")
+const PixelboatsProfile = preload("res://scripts/pixelboat_profile.gd")
+
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
 const PalettePresentationCache = preload("res://scripts/palette_presentation_cache.gd")
@@ -887,7 +890,7 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
 		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
 		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells",
-		"pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia"]
+		"pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]
 	for key: String in construction_keys:
 		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
@@ -970,7 +973,8 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		policy: PackedInt32Array, normalize_water: bool, radius: int, response: String,
 		preserve_cells: bool = false, convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
-		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {}) -> bool:
+		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {},
+		pixelboat_checkpoint: Dictionary = {}) -> bool:
 	if shared_workbench == null: return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
@@ -1020,6 +1024,11 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		"maximum_rule_radius":radius,"workbench_response":response,"workbench_retain_cells":preserve_cells,
 		"workbench_sample":{"session":_microscenario_request_serial+1,"epoch":_physical_epoch+1,
 			"states":PackedFloat64Array(),"geometry":PackedFloat64Array(),"bodies":[],"emitters":[]}}
+	if not pixelboat_checkpoint.is_empty():
+		if preserve_cells or convert_liquid_inventory or not persistent_options.is_empty():
+			microscenario_error = "Pixelboats checkpoint requires a fresh paused owner."
+			return false
+		settings["workbench_checkpoint"] = pixelboat_checkpoint
 	if not persistent_options.is_empty():
 		settings["persistent_operation_id"] = str(persistent_options.get("operation_id",""))
 		settings["persistent_stage"] = bool(persistent_options.get("stage",false))
@@ -1039,9 +1048,47 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# the accepted setup is recorded after native preparation and commit succeed.
 	var water_options: Dictionary = (workbench_water_options if apply_staged_water or shared_workbench.applied.is_empty()
 		else microscenario_liquid_setup)
+	if not pixelboat_checkpoint.is_empty():
+		if not pixelboat_checkpoint.get("restore_water_options",{}) is Dictionary:
+			microscenario_error = "Voyage Water settings must be a dictionary."
+			return false
+		water_options = pixelboat_checkpoint.get("restore_water_options",water_options).duplicate(true)
+	# An explicitly authored boating start restores its selected Water law and
+	# spray substrate. This is scenario-local; ordinary World defaults and live
+	# advanced-law comparisons retain their existing ownership and staging.
+	if not preserve_cells and pixelboat_checkpoint.is_empty() and candidate.get("pixelboats") is Dictionary:
+		water_options = water_options.duplicate(true)
+		# Large maritime canvases use the qualified deterministic four-worker
+		# path. This is a fresh scenario choice, never a global solver default
+		# or an override of an explicit request or saved voyage configuration.
+		if extent.x*extent.y >= 1048576 and not water_options.has("workbench_worker_threads"):
+			water_options["workbench_worker_threads"] = 4
+		water_options["workbench_wave_flow"] = str(candidate.pixelboats.solver) == "wave"
+		water_options["workbench_ballistic"] = true
+		water_options["workbench_face_release"] = false
+		water_options["workbench_inertial_signed"] = false
+		# Marine B2 is the historical bulk law. Later cumulative pour, inertia
+		# and approximate gas choices must not leak from a previous experiment
+		# into a newly named maritime reference profile or its saved voyage.
+		var maritime_bulk := str(candidate.pixelboats.solver) == "pressure_bulk"
+		water_options["workbench_pressure_bulk"] = maritime_bulk
+		water_options["pressure_bulk_transport"] = maritime_bulk
+		water_options["pressure_bulk_ballistic_pour"] = 0
+		water_options["pressure_bulk_inertia"] = false
+		water_options["pressure_gas_compartment_capacity"] = 1024
+		water_options["pressure_gas_cadence"] = 1
+		water_options["pressure_gas_atmosphere_recheck"] = 0
+		water_options["pressure_gas_atmosphere_cells"] = 16384
+		if str(candidate.pixelboats.solver) in ["pressure","pressure_bulk"]:
+			water_options["workbench_pressure_large_repair"]=true
+			water_options["workbench_pressure_voyages"]=true
+		else:
+			water_options.erase("workbench_pressure_large_repair")
+			water_options.erase("workbench_pressure_voyages")
+		if bool(water_options.workbench_wave_flow): water_options["workbench_wave_substeps"] = 2
 	# Preserve present values until native validation. Silently dropping a wrong
 	# type would falsely report that a different/default configuration applied.
-	for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow"]:
+	for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]:
 		if water_options.has(key):
 			if not water_options[key] is bool:
 				microscenario_error = key+" must be boolean; the running World is unchanged."
@@ -1053,7 +1100,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# Its selected law wins on load. Validate retained/live Apply as requested.
 	var wave_requested := bool(settings.get("workbench_wave_flow",false))
 	var check_authored_law := not preserve_cells and apply_staged_water and wave_requested
-	var has_pressure_capacity := false
+	var has_pressure_capacity := water_options.has("workbench_pressure_bulk") or water_options.has("workbench_pressure_voyages") or water_options.has("workbench_pressure_large_repair")
 	for key: String in ["pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells","pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia"]:
 		has_pressure_capacity = has_pressure_capacity or water_options.has(key)
 	var water_family := ""
@@ -1074,6 +1121,26 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# PF renaissance approximate gas modes (all default-exact when absent).
 	for key: String in ["pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells","pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia"]:
 		if water_options.has(key) and water_family == "pressure_flow_v1": settings[key] = water_options[key]
+	# The donor voyage format admits only its historical PressureFlow bundle.
+	# These are save/repair capabilities, not a request to change the selected
+	# Water physics. Retained Apply may choose any supported cumulative law.
+	if settings.has("workbench_pressure_large_repair") or settings.has("workbench_pressure_voyages"):
+		var marine_pressure := water_family == "pressure_flow_v1" and not bool(settings.get("workbench_wave_flow",false))
+		if not marine_pressure:
+			settings["workbench_pressure_large_repair"] = false
+			settings["workbench_pressure_voyages"] = false
+		elif settings.get("pressure_gas_compartment_capacity",1024) != 1024 \
+				or settings.get("workbench_ballistic",false) != true \
+				or settings.get("pressure_bulk_ballistic_pour",0) != 0 \
+				or settings.get("pressure_bulk_inertia",false) != false \
+				or settings.get("pressure_gas_cadence",1) != 1 \
+				or settings.get("pressure_gas_atmosphere_recheck",0) != 0 \
+				or settings.get("pressure_gas_atmosphere_cells",16384) != 16384:
+			settings["workbench_pressure_voyages"] = false
+	# An old B2 alias has no effect outside PressureFlow. Its requested value
+	# remains available in the panel for the next PressureFlow comparison.
+	if water_family != "pressure_flow_v1" and settings.has("workbench_pressure_bulk"):
+		settings["workbench_pressure_bulk"] = false
 	if settings.get("workbench_face_release",false) and settings.get("workbench_ballistic",false):
 		for key: String in FACE_TUNING:
 			if water_options.has(key): settings[key] = water_options[key]
@@ -1103,6 +1170,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	pending_microscenario_apply.workbench = candidate.duplicate(true)
 	pending_microscenario_apply.workbench_resume = resume_play
 	pending_microscenario_apply.workbench_adopt_authored_law = adopt_authored_law
+	pending_microscenario_apply.workbench_adopt_marine_controls = not preserve_cells and candidate.get("pixelboats") is Dictionary
 	return true
 
 # Optional GEN-006 host hooks. They keep construction-source identity separate
@@ -3251,6 +3319,8 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				else:
 					_capture_workbench_water_dependencies(physics_snapshot)
 				_record_completed_playable_course_step()
+				if shared_workbench != null and physics_snapshot != null and shared_workbench.has_method("record_pixelboat_experiment_step"):
+					shared_workbench.record_pixelboat_experiment_step(physics_snapshot)
 				_cadence_rapier_completed(cadence_step_started_usec,cadence_step_completed_usec,physics_snapshot)
 	_publish_physical_body_state()
 	if _pubpres_trace_enabled:
@@ -3531,9 +3601,24 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 
+func _workbench_boat_piloted() -> bool:
+	if shared_workbench == null: return false
+	var actor: Dictionary = shared_workbench.actor(shared_workbench.applied,shared_workbench.pilot_id())
+	return str(actor.get("model","")) in PixelboatsProfile.IDS
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
 		var focused: Control = get_viewport().gui_get_focus_owner()
+		if event is InputEventKey and not event.echo and not (focused is LineEdit or focused is TextEdit) \
+				and not shared_workbench.modal_input_blocked():
+			if event.keycode == KEY_F9 and event.pressed and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed or event.shift_pressed):
+				shared_workbench.pixelboats.open_lab()
+				get_viewport().set_input_as_handled()
+				return
+			if _workbench_boat_piloted() and event.keycode in PixelboatsInput.KEYS and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed):
+				_publish_workbench_keyboard()
+				get_viewport().set_input_as_handled()
+				return
 		if event is InputEventKey and event.pressed and not event.echo \
 				and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed or event.shift_pressed) \
 				and not (focused is LineEdit or focused is TextEdit) and not shared_workbench.modal_input_blocked():
@@ -7747,6 +7832,12 @@ func _publish_workbench_keyboard() -> void:
 		physical_actor_session.submit_workbench_action(
 			shared_workbench.pilot_id(),action,ports,false)
 		return
+	if _workbench_boat_piloted():
+		var laboratory_action: Dictionary = shared_workbench.pixelboats.experimental_action()
+		if not laboratory_action.is_empty():
+			physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),laboratory_action,
+				{"q":false,"e":false,"s":false,"boost":false},false)
+			return
 	var gesture: bool = shared_workbench.actor_interaction != null \
 		and shared_workbench.actor_interaction.actively_manipulating()
 	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not _actor_window_has_focus() \
@@ -7767,7 +7858,9 @@ func _publish_workbench_keyboard() -> void:
 	var observed: Dictionary = physical_actor_session._view(slot,false)
 	var model: String = str(observed.get("model",""))
 	var is_fleet: bool = shared_workbench.Fleet.index_for_id(model) >= 0
+	var is_boat: bool = model in PixelboatsProfile.IDS
 	var action := CyberPlayerPlaygroundInput.sample(true,true)
+	if is_boat: action = PixelboatsInput.sample(action)
 	var ports := {"q":_workbench_key(KEY_Q),"e":_workbench_key(KEY_E),
 		"s":_workbench_key(KEY_S) or _workbench_key(KEY_DOWN),"boost":_workbench_key(KEY_SHIFT)}
 	if is_fleet: action.secondary = _workbench_key(KEY_CTRL)
@@ -7781,7 +7874,7 @@ func _publish_workbench_keyboard() -> void:
 			aim = (world_position_from_local_point(pointer,true)-pose.origin).normalized()
 	if aim.length_squared() < 0.0001: aim = Vector2.RIGHT
 	action.aim = aim
-	action.reel = float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
+	if not is_boat: action.reel = float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
 	var tool := _workbench_key(KEY_M)
 	var alternate := _workbench_key(KEY_ALT)
 	var drop := _workbench_key(KEY_N)
@@ -7798,7 +7891,7 @@ func _publish_workbench_keyboard() -> void:
 	if model == "kestrel":
 		action.move.y = -1.0 if _workbench_key(KEY_W) or _workbench_key(KEY_UP) else minf(0.0,action.move.y)
 	if _actor_input_rearm:
-		if CyberPlayerPlaygroundInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
+		if PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),
@@ -7897,7 +7990,7 @@ func update_camera(delta: float) -> void:
 	if shared_workbench != null:
 		# Resolve follow before the parent publishes terrain, overlays and picking
 		# for this frame. The child process used to move it after publication.
-		shared_workbench.update_camera(workbench_presentation_frame)
+		shared_workbench.update_camera(workbench_presentation_frame,delta)
 		return
 	if water_controlled_run_active(): return
 	if _blacksite_keyboard_blocked(): return
@@ -8692,7 +8785,13 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	# an optional cache hit can exhaust the guard before the pilot is examined.
 	# A new identity is conservative even for identical bytes. Bounds proven
 	# unchanged by the actual patches still carry their own local certificate.
-	var compare_full_contents := not _flight_pacing or paused or shared_workbench == null \
+	# Maritime play needs the exact current/previous images, but an optional
+	# identity cache need not compare every offscreen byte on each Water tick.
+	# Keep the complete images and all uploads; minting a new identity merely
+	# declines a cache hit and cannot certify unexamined material as unchanged.
+	var maritime_owner := shared_workbench != null and shared_workbench.has_method("pilot_id") \
+		and shared_workbench.applied.get("pixelboats") is Dictionary
+	var compare_full_contents := not (_flight_pacing or maritime_owner) or paused or shared_workbench == null \
 		or physical_actor_session == null or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET
 	# Both immutable images already exist for bounded contact crops. On the
 	# large active path the optional byte arrays would retain/release another

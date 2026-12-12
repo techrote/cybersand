@@ -1168,7 +1168,8 @@ public:
         try {
             auto execution = adapter->world_->config();
             auto candidate = cybersand::World::restore_physical_state(
-                execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())});
+                execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())},
+                adapter->mechanical_terrain_ != nullptr && adapter->workbench_ != nullptr);
             const auto region = candidate->simulation_region();
             const auto adhesion = candidate->liquid_surface_adhesion_enabled();
             install(*adapter.ptr(), std::move(candidate));
