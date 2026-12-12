@@ -103,9 +103,18 @@ bytes with SHA-256
 `evidence-archive.json` records that identity; it is not a hosted artifact ID or
 the principal Windows evaluator.
 
-Before attributing this result to the final delivery freeze, compare every
-current project compilation input and its Make build inputs with that exact
-frozen Git tree. If any compiled input differs, rebuild and repeat these same
+Final native/build freeze reconciliation **passes** at
+`f8742373c41f3648f9867e41f2ca60f5511b59cc`, tree
+`df0a63f24a2fc77d304e3b055b9f3556bbf68580`. All 136 materialized source/build
+files match that frozen Git source byte-for-byte, including all 75
+compiler-emitted project inputs and both Make build inputs. There are zero
+differences. `final-input-reconciliation.json`, SHA-256
+`5490c72f4c234725f78998abb3bdd0087504d9f7cdae23a8f9da4822e2385def`, records
+every frozen input hash and the tested executable/result identities. The final
+extension custody changes did not change this native apparatus input closure.
+
+This reconciles the ten-pair standalone native result to the frozen native
+source; it does not replace GDExtension, Windows or vehicle execution. Any
+later change to a compiled input requires rebuilding and repeating these same
 bounded cases. Application-only changes with identical native inputs do not
-require another native comparison. The final input reconciliation receipt
-must identify the actual delivery source explicitly.
+require another native comparison.
