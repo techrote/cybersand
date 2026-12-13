@@ -17,24 +17,25 @@ import tempfile
 import threading
 import zipfile
 
+import artifact_log_chunks
+from artifact_log_chunks import MAX_ARCHIVE, MAX_EXPANDED, MAX_MEMBERS
 import execution_policy
 from godot_attempt_custody import require
 from performance_history import GitHub, strict_json
 
-MAX_ARCHIVE = 256 * 1024 * 1024
-MAX_EXPANDED = 1024 * 1024 * 1024
-MAX_MEMBERS = 65536
 MAX_WORKERS = 4
 PRODUCER_PREFIXES = ("linux-runtime", "native-candidate-windows", "windows-lfs-runtime")
 
 
-def extract(data, destination):
+def extract(data, destination, *, until=None):
     """Validate the whole ZIP directory before writing any member."""
+    artifact_log_chunks.check_deadline(until)
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         members = archive.infolist()
         require(0 < len(members) <= MAX_MEMBERS, "Artifact member count exceeds bound")
         names, expanded, files = set(), 0, 0
         for member in members:
+            artifact_log_chunks.check_deadline(until)
             name = member.orig_filename
             path = PurePosixPath(name)
             require(name == member.filename and name and not path.is_absolute() and
@@ -53,13 +54,26 @@ def extract(data, destination):
             require(expanded <= MAX_EXPANDED, "Expanded artifact exceeds bound")
             files += not member.is_dir()
         require(files > 0, "Artifact contains no files")
+        require(not destination.is_symlink() and
+                (not destination.exists() or destination.is_dir() and not any(destination.iterdir())),
+                "Artifact extraction destination is not empty")
+        restored = artifact_log_chunks.restore(archive, destination, until=until,
+                                               max_member=MAX_ARCHIVE, max_expanded=MAX_EXPANDED)
+        if restored is not None:
+            return restored
         for member in members:
+            artifact_log_chunks.check_deadline(until)
             target = destination.joinpath(*PurePosixPath(member.filename).parts)
             if member.is_dir():
                 target.mkdir(parents=True, exist_ok=True)
             else:
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(archive.read(member))  # Includes ZIP CRC verification.
+                with archive.open(member) as source, target.open("xb") as output:
+                    # Streaming retains ZIP CRC verification without allocating
+                    # an entire member, and shares the acquisition deadline.
+                    artifact_log_chunks.copy_exact(source, output, member.file_size, until)
+                    require(not source.read(1), "ZIP member exceeds declared bytes")
+        artifact_log_chunks.check_deadline(until)
         return files
 
 
@@ -134,7 +148,7 @@ def download_artifacts(client, repository, rows, destination, *, run_id, separat
                     "Artifact archive size or SHA-256 mismatch")
             name = row["name"]
             target = stage / name if separate_directories else stage
-            files = extract(data, target)
+            files = extract(data, target, until=getattr(reader, "until", None))
             return {"artifact_id": artifact_id, "name": name, "sha256": digest[7:],
                     "bytes": size, "files": files}
 

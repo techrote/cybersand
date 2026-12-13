@@ -1,0 +1,39 @@
+{
+  "schema": "cybersand-original-log-transport-inputs-v1",
+  "repository": "techrote/cybersand",
+  "run_id": 49066336252,
+  "run_attempt": 1,
+  "source_sha": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "source_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
+  "original_run_conclusion": "failure",
+  "artifacts": [
+    {
+      "artifact_id": 16657536108,
+      "name": "linux-godot-shard-68-49066336252-1",
+      "artifact_digest": "sha256:2e5c6e71ebb293e3efd278c0a319c6ae022b58ad624e1ac8a95fd4c90fdf4608",
+      "archive_bytes": 25996823,
+      "job_id": 150931863937,
+      "job_name": "linux regression shard 68",
+      "shard_index": 68,
+      "receipt_path": "godot-regressions/shard-68/timings.json",
+      "case_name": "test_object_shard_m5_original_motion",
+      "log_path": "godot-regressions/shard-68/test_object_shard_m5_original_motion.log",
+      "log_bytes": 619221862,
+      "log_sha256": "f80b52ac7b97c1b1aed9c47c96ca4be801bde9672e5995a1bac9c4390bef02ed"
+    },
+    {
+      "artifact_id": 16657298724,
+      "name": "linux-godot-shard-69-49066336252-1",
+      "artifact_digest": "sha256:e308179b2b57fdd861c802fe251799430d5cb14979356770c3a830b8950e98bf",
+      "archive_bytes": 40493664,
+      "job_id": 150931864000,
+      "job_name": "linux regression shard 69",
+      "shard_index": 69,
+      "receipt_path": "godot-regressions/shard-69/timings.json",
+      "case_name": "test_object_shard_m5_original_native",
+      "log_path": "godot-regressions/shard-69/test_object_shard_m5_original_native.log",
+      "log_bytes": 720699647,
+      "log_sha256": "b667a2c6ec105320fb1dd06bc005705256a0262ebe558b3a1c47ea06bcb5d6e1"
+    }
+  ]
+}

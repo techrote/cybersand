@@ -562,13 +562,25 @@ jobs:
           set -euo pipefail
           python tools/ci/test_physical_internal_watchdog.py --godot "$RUNNER_TEMP/godot-windows/Godot_v4.7-stable_win64_console.exe"
 
+      - name: Prepare lossless Windows log transport
+        id: evidence_transport
+        if: always()
+        timeout-minutes: 2
+        run: >-
+          python tools/ci/artifact_log_chunks.py
+          --root "build/godot-regressions/windows-${{ matrix.shard }}" --include .
+          --output "build/godot-evidence-transport/windows-${{ matrix.shard }}"
+          --allowance-seconds 110
+
       - name: Retain actual Windows execution evidence
-        timeout-minutes: 5
+        # Packaging + upload retain the original five-minute artifact reserve.
+        timeout-minutes: 3
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: windows-godot-headless-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/godot-regressions/windows-${{ matrix.shard }}/
+          # A packaging failure stays failed and retains the original evidence.
+          path: ${{ steps.evidence_transport.outcome == 'success' && format('build/godot-evidence-transport/windows-{0}/', matrix.shard) || format('build/godot-regressions/windows-{0}/', matrix.shard) }}
           if-no-files-found: error
           retention-days: 30
 
@@ -810,17 +822,30 @@ jobs:
           python3 tools/ci/readback_4ly003_development.py --regression-output "build/godot-regressions/shard-${{ matrix.shard }}" --expect-source-sha "$(git rev-parse HEAD)"
           git diff --exit-code -- .             ':!godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'             ':!godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
 
+      - name: Prepare lossless Linux log transport
+        id: evidence_transport
+        if: always()
+        timeout-minutes: 2
+        run: >-
+          python3 tools/ci/artifact_log_chunks.py --root build
+          --include "godot-regressions/shard-${{ matrix.shard }}"
+          --include linux-runtime/source-sha.txt --include linux-runtime/runtime.sha256
+          --include linux-runtime-downloads.json
+          --output "build/godot-evidence-transport/linux-${{ matrix.shard }}"
+          --allowance-seconds 110
+
       - name: Retain shard evidence
-        timeout-minutes: 10
+        # Packaging + upload retain the original ten-minute artifact reserve.
+        timeout-minutes: 8
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: linux-godot-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            build/godot-regressions/shard-${{ matrix.shard }}/
-            build/linux-runtime/source-sha.txt
-            build/linux-runtime/runtime.sha256
-            build/linux-runtime-downloads.json
+            ${{ steps.evidence_transport.outcome == 'success' && format('build/godot-evidence-transport/linux-{0}/', matrix.shard) || format('build/godot-regressions/shard-{0}/', matrix.shard) }}
+            ${{ steps.evidence_transport.outcome != 'success' && 'build/linux-runtime/source-sha.txt' || '' }}
+            ${{ steps.evidence_transport.outcome != 'success' && 'build/linux-runtime/runtime.sha256' || '' }}
+            ${{ steps.evidence_transport.outcome != 'success' && 'build/linux-runtime-downloads.json' || '' }}
           if-no-files-found: warn
           retention-days: 30
 

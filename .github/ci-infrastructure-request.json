@@ -1,7 +1,8 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 2,
-  "purpose": "Bounded infrastructure controls, nine immutable artifact transfers, and matched original 32-case Linux/Windows scheduling probes",
+  "revision": 3,
+  "purpose": "Bounded controls, exact 4,170-case preservation, matched nine-artifact transfers and Linux/Windows lossless replay of two authenticated original oversized logs",
   "full_regression_qualification": false,
-  "reason": "Preserve failed control run49071436864; acquire complete tested-source ancestry required by original reference-manifest controls. No application case ran in that attempt."
+  "reason": "Original postmerge run 49066336252 remains failed. Its successful Linux 68/69 producers retained 619 MB/721 MB raw logs rejected by the collector. Qualify lossless transport without truncating original bytes, changing caps or rerunning application cases. Original 128-case campaign 49071838808 remains bound to 82bfc9d6.",
+  "experiment": "artifact-transport"
 }
