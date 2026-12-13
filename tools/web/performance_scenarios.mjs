@@ -97,7 +97,10 @@ export async function runPerformanceScenario({page,report,output,deadline,clickC
     if(state.max_physics_steps_per_frame===steps)return;
     const index=new Map([[2,0],[1,1],[8,2]]).get(steps);
     if(index===undefined)throw new Error('Unsupported Web pacing choice: '+steps);
-    await clickControl(/^Pacing ·/);
+    // Current Workbench names the three policy choices directly. Retain the
+    // legacy donor label as an input adapter; completed steps and timing
+    // predicates below remain exact for both presentations.
+    await clickControl(/^(?:Pacing ·|Responsive · 2 catch-up steps$|Input priority · 1 step$|Maximum ticks · 8 steps$)/);
     for(let i=0;i<=index;i++)await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.waitForFunction(expected=>window.cybersand.max_physics_steps_per_frame===expected,steps,limit(30000));
