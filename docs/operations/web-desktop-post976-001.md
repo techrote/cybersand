@@ -102,8 +102,8 @@ activating layered presentation. No ca174 browser result is transferred.
 
 | Original case on 7120160 | Firefox compatibility | Firefox threaded | Fresh Chromium |
 |---|---|---|---|
-| Ordinary Workbench and authored start roundtrip | 21/21 PASS | 21/21 PASS | Separate retained-package run in progress |
-| Persistent save, travel and fresh-runtime reload | 16/16 PASS | 16/16 PASS | Same |
+| Ordinary Workbench and authored start roundtrip | 21/21 PASS | 21/21 PASS | Both profiles 21/21 PASS |
+| Persistent save, travel and fresh-runtime reload | 16/16 PASS | 16/16 PASS | Both profiles 16/16 PASS |
 | Cellular STRATA layered activation and full roundtrip | FAIL after 12 retained checks, original 30-second progress gate | Same | Not scheduled in this focused correction |
 | Isolated pinned-engine IDBFS scratch regression | 14/14 PASS | Compatibility-only preflight refusal, exit 2 | Not scheduled here |
 
@@ -125,11 +125,31 @@ Main, rendering or a native World; it is not an ordinary gameplay or native
 IndexedDB checkpoint pass.
 
 The separate [Chromium run 49106494738](https://github.com/techrote/cybersand/actions/runs/49106494738)
-uses these already compiled immutable packages and original Workbench/persistence
-predicates. Its actual outcomes remain separate until reports are available.
-For owner testing, the complete fresh Compatibility package is now a qualified
-starting point for those Firefox core/persistence routes; the broader ca174
-feature population remains separately sourced below.
+also passes Workbench 21/21 and persistence 16/16 in both profiles, using the
+already compiled immutable packages and original predicates. All four fresh
+browser/profile combinations therefore have their own core/persistence evidence.
+The final fresh ledger contains ten actual application attempts: eight passes,
+two STRATA failures and 172 recorded check rows. The isolated 14-check engine
+probe remains separate. No fresh case is pending.
+
+Chromium artifact identities are compatibility 16674170753 (2,926,394 bytes,
+SHA-256 c6e6a9062b0e259ebbd1fd03da8cd88b87a0087c53080c5418f033fd3d9dffa8)
+and threaded 16673368649 (2,928,621 bytes, SHA-256
+bc2113ba575d636699e113e34c55355e3d001afceb36266c6011bee1daacc979).
+Whole-case wrapper times are Workbench 401.743/493.226 seconds and persistence
+502.772/559.430 seconds for compatibility/threaded. These do not measure a single
+save operation. Actual Linux Chromium 141.0.7390.37 uses forced SwiftShader.
+
+The fresh ordinary painted-world samples are Firefox compatibility 4.947 RAF/s
+and 9.405 native ticks/s, Firefox threaded 6.441 and 12.727; Chromium compatibility
+0.713 and 0.772, Chromium threaded 0.593 and 0.764. These are independent
+shared-runner samples, not a speedup comparison or smooth-gameplay admission.
+The five-population workload evidence below remains attached to ca174.
+
+For owner testing, the complete fresh Compatibility package is the recommended
+starting point for ordinary Workbench and persistence. The broader ca174 feature
+population remains separately sourced below. The producer workflow remains
+failed because both STRATA cases fail; successful independent routes are retained.
 
 The focused candidate workflow initially scheduled the existing isolated IDBFS probe
 for both profiles, although its original admission guard is compatibility-only.
