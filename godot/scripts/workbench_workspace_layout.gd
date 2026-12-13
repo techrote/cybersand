@@ -40,6 +40,7 @@ var _retained_netgraph_mode := "off"
 var _exit_host_id := 0
 var _exit_request_serial := 0
 var _confirmed_host_id := 0
+var _exit_destination := ""
 var _reflow_window: Window
 var _reflow_token: RefCounted
 var preset := "Classic"
@@ -165,7 +166,7 @@ func mount(workbench: Control) -> void:
 		_move_button(caption, row)
 	row = _flow(tools_page)
 	_label(row, "Labs")
-	for caption: String in ["Engine Lab…", "Batch Lab…", "Reciprocal assembly…"]:
+	for caption: String in ["Engine Lab…", "Batch Lab…", "Reciprocal assembly…", "Destruction Workshop (Experimental)…"]:
 		_move_button(caption, row)
 	row = _flow(tools_page)
 	_label(row, "Canvas")
@@ -429,7 +430,8 @@ func launcher_block_reason() -> String:
 	return ""
 
 
-func request_launcher_exit() -> bool:
+func request_launcher_exit(destination: String = "") -> bool:
+	if destination not in ["", "destruction_workshop"]: return false
 	if _modal_open(): return false
 	var reason := launcher_block_reason()
 	if not reason.is_empty(): return wb.refuse(reason)
@@ -438,6 +440,9 @@ func request_launcher_exit() -> bool:
 	_exit_host_id = wb.host.get_instance_id()
 	_exit_request_serial = wb.host._microscenario_request_serial
 	_confirmed_host_id = 0
+	_exit_destination = destination
+	exit_dialog.title = "Open Destruction Workshop (Experimental)?" if destination == "destruction_workshop" else "Return to feature launcher?"
+	exit_dialog.ok_button_text = "Open without saving" if destination == "destruction_workshop" else "Return without saving"
 	exit_dialog.popup_centered(Vector2i(580, 185))
 	exit_dialog.get_cancel_button().grab_focus()
 	return true
@@ -452,7 +457,7 @@ func _confirm_launcher_exit() -> void:
 		return
 	_confirmed_host_id = _exit_host_id
 	var navigation: Node = get_tree().root.get_node_or_null("FeatureNavigation")
-	if is_instance_valid(navigation): navigation.complete_workbench_exit(wb)
+	if is_instance_valid(navigation): navigation.complete_workbench_exit(wb, _exit_destination)
 
 
 func consume_exit_permission(scene: Node) -> bool:

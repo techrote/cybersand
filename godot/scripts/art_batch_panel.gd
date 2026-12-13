@@ -1133,7 +1133,8 @@ func _poll_traffic_export() -> void:
 	var progress: Dictionary = provider.poll_export()
 	if bool(progress.get("done",false)):
 		var err := int(progress.get("error",FAILED))
-		export_message = "Full session export completed: "+export_destination if err == OK else "Export refused (%d). %s" % [err,provider.export_message]
+		export_message = "Full session export completed." if err == OK else "Export refused (%d). %s" % [err,provider.export_message]
+		if err == OK: preload("res://scripts/export_path_actions.gd").show_for(traffic_path,export_destination)
 		if err == OK and not provider.export_message.is_empty(): export_message += " · "+provider.export_message
 	else:
 		var phase := "Verifying closed export" if progress.get("phase", "") == "verify" else "Exporting"

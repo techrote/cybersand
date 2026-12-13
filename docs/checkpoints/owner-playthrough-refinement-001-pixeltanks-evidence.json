@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-13",
+  "foundation": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "controls_source": "5e46b5178792d3232a2dbb29a4541bf756cb1e66",
+  "status": "experimental_draft_hold",
+  "owner_physically_qualified": false,
+  "files": [
+    {
+      "path": "controls-exact/controls.json",
+      "bytes": 7881,
+      "sha256": "f7fbe39a6e0693e9b381291dbee993d4b136c6c8276f49585e78272cf23acd04"
+    },
+    {
+      "path": "controls-exact.log",
+      "bytes": 6498,
+      "sha256": "f1b22ba79b6ef3241a01ef917d04fc92eeace8df50ef242eebc5b37fa3355c78"
+    },
+    {
+      "path": "controls-exact-graphical/controls.json",
+      "bytes": 8081,
+      "sha256": "8ee0757935fb305050909bfd0b08576eee91200da08985b3bf9489a9ecb2d5f6"
+    },
+    {
+      "path": "controls-exact-graphical/equipment-latched-supports.png",
+      "bytes": 156190,
+      "sha256": "0c3db16b130e1caadac810ca77bff9df68e8ee4adbc9682c574fdec69393479f"
+    },
+    {
+      "path": "controls-exact-graphical/equipment-brake-released.png",
+      "bytes": 150275,
+      "sha256": "d80947442f53ca24d6ea5c00fda6026c0c03a1a0aa9e6e28376826796c17f5e1"
+    },
+    {
+      "path": "controls-exact-graphical.log",
+      "bytes": 6985,
+      "sha256": "202d1f677ddab75766d68f11a960c78cabd5569da8c513fd2172310273359aa9"
+    },
+    {
+      "path": "before-graphical/routes.json",
+      "bytes": 89503,
+      "sha256": "574de0a5bd75a2b69a65832cb5a8555b48ad0a29dfb191b5af6e7f2ad6ab74c9"
+    },
+    {
+      "path": "before-graphical/granular-scout-0481.png",
+      "bytes": 7004,
+      "sha256": "536077b62e20209ccd574120c4bdeab2b5eb8e429d0be2a4defc6c2c5aeeabbb"
+    },
+    {
+      "path": "before-graphical/granular-mammoth-0481.png",
+      "bytes": 10714,
+      "sha256": "d97d1dc0939c3adb059f662cc63f00b22a172d5d883165c82f5dd5ac1a10fb0b"
+    },
+    {
+      "path": "before-graphical/granular-centipede-1201.png",
+      "bytes": 10270,
+      "sha256": "56493e45c0e78a7e5850cbdfd46426c91d4999617d69d7c02abbd9817df39f1e"
+    },
+    {
+      "path": "baseline-granular/routes.json",
+      "bytes": 126445,
+      "sha256": "d1169fde02f586ee1ac46d824009ff623870ce15529e0f9df6b84a4751a4138e"
+    },
+    {
+      "path": "unselected-geometry.patch",
+      "bytes": 13269,
+      "sha256": "64cf289781a80045004bcd6e8716c21b944d30887aae4cab9afe8bb8029094c2"
+    }
+  ],
+  "controls-exact": {
+    "checks": 208,
+    "failures": [],
+    "source": null,
+    "sources_sha256": {}
+  },
+  "controls-exact-graphical": {
+    "checks": 210,
+    "failures": [],
+    "source": null,
+    "sources_sha256": {}
+  }
+}

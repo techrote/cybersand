@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "mission": "OWNER-PLAYTHROUGH-REFINEMENT-001",
+  "mode": "build",
+  "checkpoint": "loaded-supports-supported-acid-and-controls",
+  "disposition": "Experimental / Draft / HOLD",
+  "physical_owner_acceptance": false,
+  "mainline_merge": false
+}

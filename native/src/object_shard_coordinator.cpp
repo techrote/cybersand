@@ -774,15 +774,28 @@ BatchEditResult Coordinator::act_on_shard_batch(std::span<const ShardEditRequest
 BatchEditResult Coordinator::act_on_world_batch(std::uint64_t session,std::uint64_t sequence,
         std::uint64_t material_revision,std::span<const WorldEditTarget> targets,
         ShardAction action,EditSelection selection) {
+    return act_on_world_batch_impl(session,sequence,material_revision,targets,action,selection,false);
+}
+
+BatchEditResult Coordinator::remove_world_supports(std::uint64_t session,std::uint64_t sequence,
+        std::uint64_t material_revision,std::span<const WorldEditTarget> targets) {
+    return act_on_world_batch_impl(session,sequence,material_revision,targets,ShardAction::Erase,{},true);
+}
+
+BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::uint64_t sequence,
+        std::uint64_t material_revision,std::span<const WorldEditTarget> targets,
+        ShardAction action,EditSelection selection,bool support_withdrawal) {
     BatchEditResult out;
     out.stats.requested_cells=static_cast<std::uint32_t>(std::min<std::size_t>(targets.size(),UINT32_MAX));
-    if (targets.empty() || targets.size()>kMaximumEditCells || !valid_selection(selection) ||
+    if (targets.empty() || targets.size()>kMaximumEditCells ||
+        (support_withdrawal && targets.size()>256) || !valid_selection(selection) ||
         (action!=ShardAction::Erase && action!=ShardAction::Ignite)) {
         out.result=finish({targets.size()>kMaximumEditCells ? Outcome::Capacity : Outcome::Invalid,
             {},0,Phase::Empty,"bounded World batch requires 1..4096 targets and a supported selection"});return out;
     }
     std::uint64_t fingerprint=1469598103934665603ULL;
-    hash_word(fingerprint,0x574f524c44424154ULL);hash_word(fingerprint,session);hash_word(fingerprint,sequence);
+    hash_word(fingerprint,support_withdrawal ? 0x574f524c44535550ULL : 0x574f524c44424154ULL);
+    hash_word(fingerprint,session);hash_word(fingerprint,sequence);
     hash_word(fingerprint,material_revision);hash_word(fingerprint,static_cast<std::uint8_t>(action));
     selection_fingerprint(fingerprint,selection);hash_word(fingerprint,targets.size());
     for (const auto& r:targets) {
@@ -810,7 +823,8 @@ BatchEditResult Coordinator::act_on_world_batch(std::uint64_t session,std::uint6
         metrics_.batch_mutation_ns+=out.stats.mutation_ns;
         return out;
     };
-    if (paused() || microfragment_active()) return done(Outcome::Fenced,"material/physics installation barrier");
+    if (paused() || microfragment_active() || owner_tick_admitted_ || world_->is_tick_in_progress() || world_->has_failed())
+        return done(Outcome::Fenced,"material/physics installation barrier");
     if (world_->object_shard_mutations_->exhausted())
         return done(Outcome::GenerationExhausted,"World material witness generation exhausted");
     if (material_revision!=world_material_revision()) return done(Outcome::Stale,"World material revision changed");
@@ -818,8 +832,19 @@ BatchEditResult Coordinator::act_on_world_batch(std::uint64_t session,std::uint6
     for (std::size_t at=0;at<targets.size();++at) {
         const auto& r=targets[at];ordered[at]=static_cast<std::uint32_t>(at);
         if (!resident(r.x,r.y)) return done(Outcome::NotResident,"World batch crosses residency boundary");
-        if (protected_world_edit(r.x,r.y) || owned_material_at(r.x,r.y))
+        if (owned_material_at(r.x,r.y) || (!support_withdrawal && protected_world_edit(r.x,r.y)))
             return done(Outcome::DestinationUnavailable,"World batch intersects protected physical or visible material ownership");
+        if (support_withdrawal) {
+            // This is removal of an actual inert World support, not permission
+            // to paint through an accepted body or dispose another owner's cell.
+            if (r.expected!=Payload{Material::Wall,0,0,config_.limits.ambient_temperature})
+                return done(Outcome::Unsupported,"support withdrawal requires unchanged ambient World Wall");
+            const auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+                std::pair{r.y,r.x},[](const auto& c,const auto& key){return std::pair{c.y,c.x}<key;});
+            if (immutable_occupied(r.x,r.y) ||
+                (claim!=protected_motion_claims_.end() && claim->x==r.x && claim->y==r.y))
+                return done(Outcome::DestinationUnavailable,"support withdrawal intersects another physical owner");
+        }
         if (world_witness(r.x,r.y)!=r.witness || inspect_world(r.x,r.y)!=r.expected)
             return done(Outcome::Stale,"World cell witness changed");
     }
@@ -854,7 +879,7 @@ BatchEditResult Coordinator::act_on_world_batch(std::uint64_t session,std::uint6
         const auto material=static_cast<std::uint8_t>(r.expected.material);
         const auto accounted_before=accounting_.authored_destroyed[material];
         Outcome committed=Outcome::Quarantined;
-        try {committed=edit(r.x,r.y,value).outcome;}
+        try {committed=support_withdrawal ? write_authored_world_cell(r.x,r.y,value).outcome : edit(r.x,r.y,value).outcome;}
         catch (...) {
             // Even an unexpected exception after the tuple debit must retain
             // the actual prefix and cannot escape as a no-effect refusal.
@@ -874,7 +899,9 @@ BatchEditResult Coordinator::act_on_world_batch(std::uint64_t session,std::uint6
         }
     }
     out.stats.mutation_ns=now_ns()-mutation_start;
-    return done(Outcome::Accepted,"bounded World edit applied under one exclusive owner transaction");
+    return done(Outcome::Accepted,support_withdrawal ?
+        "witnessed World supports removed; actual terrain installation and physical wake required" :
+        "bounded World edit applied under one exclusive owner transaction");
 }
 
 bool Coordinator::owned_material_at(std::int64_t x,std::int64_t y) const noexcept {

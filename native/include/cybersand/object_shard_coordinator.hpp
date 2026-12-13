@@ -463,6 +463,12 @@ public:
     [[nodiscard]] BatchEditResult act_on_world_batch(std::uint64_t session,
         std::uint64_t sequence, std::uint64_t material_revision,
         std::span<const WorldEditTarget> targets, ShardAction action, EditSelection selection = {});
+    // Explicit monotone withdrawal of witnessed World-owned inert supports.
+    // Ordinary authoring retains its projected custody fence. This route may
+    // erase a resting contact's raster fringe, never visible/foreign inventory.
+    [[nodiscard]] BatchEditResult remove_world_supports(std::uint64_t session,
+        std::uint64_t sequence, std::uint64_t material_revision,
+        std::span<const WorldEditTarget> targets);
     [[nodiscard]] NativeEditFrontier native_edit_frontier() const noexcept;
     [[nodiscard]] Outcome commit_native_edit_with_micro(const NativeEditFrontier& frontier,
         std::span<const NativeEditTarget> targets, std::span<const PoseSample> full_poses,
@@ -588,6 +594,10 @@ private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_;
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
     std::vector<World::TransientCompositionCell> shard_occupancy_;
+    [[nodiscard]] BatchEditResult act_on_world_batch_impl(std::uint64_t session,
+        std::uint64_t sequence, std::uint64_t material_revision,
+        std::span<const WorldEditTarget> targets, ShardAction action,
+        EditSelection selection, bool support_withdrawal);
     std::vector<ProtectedMotionClaim> protected_motion_claims_;
     std::vector<std::uint64_t> protected_motion_serial_scratch_;
     std::vector<ProtectedMotionRelocation> protected_motion_relocations_;

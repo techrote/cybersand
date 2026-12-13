@@ -1346,6 +1346,46 @@ func continue_m5_micro_retirement(stop_after: String = "", max_operations: int =
 	return {"accepted":false,"deferred":true,"reason":"m5_retirement_forward_completion_deferred","custody":m5_status()}
 
 
+func request_world_support_removal(cells: Array[Vector2i]) -> Dictionary:
+	if not _material_boundary() or _m5_pending or cells.is_empty() or cells.size()>256:
+		return {"accepted":false,"reason":"world_support_completed_owner_boundary_required"}
+	if _m5_enabled and int(m5_status().get("microfragment_count",0))>0:
+		return {"accepted":false,"reason":"world_support_compact_contact_cohort_not_qualified"}
+	# A specific erasure operation retains ordinary edit protection. It only
+	# removes witnessed ambient World Wall; the native owner authenticates every
+	# cell before its first write, including fringe contact and foreign custody.
+	var receipt: Dictionary = _native_world.object_shard_remove_supports({
+		"native_instance_id":_native_world.get_instance_id(),"shard_session":_material_session,
+		"world_incarnation":_material_incarnation,"generation":_generation,
+		"world_revision":_native_world.get_revision(),"cells":cells})
+	if not receipt.get("accepted",false):
+		return receipt
+	var synchronized: Dictionary = synchronize_population(false)
+	if not synchronized.get("accepted",false):
+		return _material_hold("world_support_terrain_installation",{"removal":receipt,"terrain":synchronized})
+	# Rapier does not automatically wake neighbours when a static collider is
+	# withdrawn. Wake the bounded full cohort (including loads resting on loads)
+	# after replacement terrain is installed; no pose, velocity, impulse or time
+	# is fabricated. Re-publish the actual selected-backend readback immediately.
+	var woken: Array[int] = []
+	for id: Variant in _material_bodies:
+		var body: Dictionary = _material_bodies[id]
+		if body.get("active",false) and is_instance_valid(body.node):
+			PhysicsServer2D.body_set_state(body.node.get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING,false)
+			woken.append(int(id))
+	refresh_dynamic_states()
+	_publish()
+	var payload: Dictionary = _native_segment_payload(observe())
+	var acknowledged: Dictionary = _native_world.object_shard_accept_motion(payload.get("poses",[]))
+	if not acknowledged.get("ok",false):
+		return _material_hold("world_support_wake_publication",{"removal":receipt,"wake":acknowledged})
+	receipt["committed"] = true
+	receipt["woken_bodies"] = woken
+	receipt["physics_step"] = _manual_step_count
+	receipt["reason"] = "world_supports_removed_terrain_installed_actual_cohort_woken"
+	return receipt
+
+
 func request_m5_native_edit(changes: Array, stop_after: String = "") -> Dictionary:
 	if not _material_boundary() or _m5_pending or not _m5_enabled or changes.is_empty() or changes.size() > 64:
 		return {"accepted":false,"reason":"m5_native_edit_owner_boundary"}

@@ -35,6 +35,9 @@ var _pause: Button
 var _follow: bool = true
 var _painting: bool = false
 var _equipment_mode: bool = false
+var _brake_latch_button: Button
+var _support_friction: SpinBox
+var _support_friction_label: Label
 var _equipment_pose: String = ""
 var _pose_controls: Array[Button]=[]
 const EXCAVATOR_POSES: Dictionary={"carry":Vector3(-1.50,-.05,-1.20),"cut":Vector3(0,.90,-.80),"deep_cut":Vector3(-.10,1.30,-.45),"place":Vector3(-.50,.65,-.65)}
@@ -302,11 +305,24 @@ func _build_ui() -> void:
 	var tools := HFlowContainer.new()
 	root.add_child(tools)
 	_button(tools,"Drive / equipment · Tab",_toggle_equipment)
+	_brake_latch_button = _button(tools,"Latch brake · H",_toggle_brake_latch)
+	_brake_latch_button.toggle_mode = true
+	_brake_latch_button.tooltip_text = "Latches the selected vehicle's finite brake. H or this button deliberately releases it; switching mode, selection or focus keeps it engaged. Down remains a held brake."
+	_support_friction_label = _label(tools,"Foot friction",13)
+	_support_friction = SpinBox.new()
+	_support_friction.min_value = 0.0
+	_support_friction.max_value = 1.0
+	_support_friction.step = 0.05
+	_support_friction.value = 0.85
+	_support_friction.custom_minimum_size.x = 90
+	_support_friction.tooltip_text = "Actual support-foot contact friction, 0 (slippery) to 1 (highest). Affects the selected machine now and persists in its saved continuation. Foot contact and finite support loads are still required."
+	_support_friction.value_changed.connect(_set_support_friction)
+	tools.add_child(_support_friction)
 	_pose_controls.append(_button(tools,"Carry pose",func() -> void: _choose_equipment_pose("carry")))
 	_pose_controls.append(_button(tools,"Cut pose",func() -> void: _choose_equipment_pose("cut")))
 	_pose_controls.append(_button(tools,"Place pose",func() -> void: _choose_equipment_pose("place")))
 	_pose_controls.append(_button(tools,"Deep cut",func() -> void: _choose_equipment_pose("deep_cut")))
-	for button: Button in _pose_controls: button.tooltip_text="Moves finite actuator targets. Down brakes; O deploys supports. Manual equipment axes cancel the preset."
+	for button: Button in _pose_controls: button.tooltip_text="Moves finite actuator targets. H latches the brake; Down holds it; O deploys supports. Manual equipment axes cancel the preset."
 	_camera_mode = _picker(tools,["Follow chassis","Frame equipment","Free inspection"])
 	_camera_mode.item_selected.connect(func(index: int) -> void: _follow = index!=2)
 	_button(tools,"Zoom −",func() -> void: _zoom = mini(3,_zoom+1))
@@ -484,6 +500,27 @@ func _toggle_pause() -> void:
 	_rearm = true
 	runtime.set_paused(not runtime.paused)
 
+func _toggle_brake_latch() -> void:
+	if runtime == null or not runtime.active() or runtime.failed: return
+	runtime.vehicle.set_brake_latched(not bool(runtime.vehicle.brake_latched))
+	_sync_brake_controls()
+	_message = "Brake latched on the selected vehicle. H or Release brake deliberately releases it." if runtime.vehicle.brake_latched else "Brake released. Down still provides the ordinary held brake."
+
+func _sync_brake_controls() -> void:
+	if not is_instance_valid(_brake_latch_button): return
+	var active: bool = runtime != null and runtime.active() and not runtime.failed
+	var latched: bool = active and bool(runtime.vehicle.brake_latched)
+	_brake_latch_button.disabled = not active
+	_brake_latch_button.set_pressed_no_signal(latched)
+	_brake_latch_button.text = "Release brake · H" if latched else "Latch brake · H"
+
+func _set_support_friction(value: float) -> void:
+	if runtime == null or not runtime.active() or runtime.failed: return
+	if not runtime.equipment.set_support_friction(value):
+		_message = "Support friction refused: use a finite value from 0 to 1."
+		return
+	_message = "Support-foot friction %.2f on the selected machine. Deploy O and check feet touching before loading." % value
+
 func _toggle_equipment() -> void:
 	_equipment_mode = not _equipment_mode
 	_rearm = true
@@ -493,7 +530,8 @@ func _save() -> void:
 	_equipment_pose=""
 	runtime.set_paused(true)
 	var result: Dictionary = Persistence.save(runtime)
-	_message = "Saved: "+str(result.get("path","")) if result.get("ok",false) else str(result.get("reason","Save failed."))
+	_message = "Continuation saved." if result.get("ok",false) else str(result.get("reason","Save failed."))
+	if result.get("ok",false): preload("res://scripts/export_path_actions.gd").show_for(_status,str(result.path))
 
 func _load() -> void:
 	_equipment_pose=""
@@ -524,7 +562,8 @@ func _export() -> void:
 		"bounded_history":runtime.history,"terrain":runtime.terrain.history(),
 		"scope":"per-session model and measured values; no SI pressure or exact replay claim"}),"\t"))
 	file.close()
-	_message = "Session log: "+ProjectSettings.globalize_path(path)
+	_message = "Session log exported."
+	preload("res://scripts/export_path_actions.gd").show_for(_status,path)
 
 func _json_value(value: Variant) -> Variant:
 	if value is Vector2 or value is Vector2i: return [value.x,value.y]
@@ -550,7 +589,7 @@ func _choose_equipment_pose(preset: String) -> void:
 	_equipment_mode=true
 	_rearm=true
 	runtime.clear_actions()
-	_message=preset.capitalize()+" command · finite actuators; Down brakes, O supports. Manual equipment axes cancel."
+	_message=preset.capitalize()+" command · finite actuators; H latches brake, O supports. Manual equipment axes cancel."
 
 func _pose_axis() -> Vector3:
 	if _equipment_pose.is_empty(): return Vector3.ZERO
@@ -646,7 +685,7 @@ func _process(delta: float) -> void:
 	_refresh_clock = 0.0
 	runtime.refresh_render()
 	_pause.text = "Play · P" if runtime.paused else "Pause · P"
-	_controls.text = "EQUIPMENT: W/S boom · A/D stick · Q/E bucket · Down brake · M dig / hook · N release · Tab drive" if _equipment_mode else "DRIVE: A/D · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · G drop · R/T height"
+	_controls.text = "EQUIPMENT: W/S boom · A/D stick · Q/E bucket · Down brake / H latch · M dig / hook · N release · Tab drive" if _equipment_mode else "DRIVE: A/D · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · G drop · R/T height"
 	_status.text = ("PAINT ON · left paint / right erase · " if _painting else "")+("SLOW ¼ · " if _slow else "")+_message
 	if runtime.failed: _status.text = "HOLD: "+runtime.last_error
 	if _fleet_picker.item_count!=state.fleet.size():
@@ -859,6 +898,7 @@ func _input(event: InputEvent) -> void:
 		KEY_P: _toggle_pause()
 		KEY_PERIOD: _single_step()
 		KEY_TAB: _toggle_equipment()
+		KEY_H: _toggle_brake_latch()
 		KEY_F1: _show_help()
 		KEY_F3: _toggle_diagnostics()
 		KEY_HOME:
@@ -1032,7 +1072,8 @@ func _save_definition() -> void:
 	file.flush()
 	var result: Error = file.get_error()
 	file.close()
-	_definition_status.text = "Saved: "+ProjectSettings.globalize_path(path) if result==OK else "Definition write failed."
+	_definition_status.text = "Definition saved." if result==OK else "Definition write failed."
+	if result==OK: preload("res://scripts/export_path_actions.gd").show_for(_definition_status,path)
 
 func _read_definition(path: String) -> void:
 	var file := FileAccess.open(path,FileAccess.READ)
@@ -1149,7 +1190,9 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	_hud.text = "%s  |  %s  |  %s  |  %s · %d cargo cells  |  ballast %.1f  |  %s" % [
 		mode,str(runtime.config.definition.name),motion_text,title,cargo,float(vehicle_state.get("ballast_mass",0)),winch]
 	for button: Button in _pose_controls: button.visible=str(equipment_state.get("kind","none"))=="excavator"
+	_sync_brake_controls()
 	var details: Array[String] = []
+	if bool(vehicle_state.get("brake_latched",false)): details.append("BRAKE LATCHED · H releases")
 	if _precision_drive: details.append("Precision drive")
 	if _terrain_assist and not _equipment_mode:
 		if int(runtime.config.definition.get("section_count",1))>1: details.append("Terrain assist unavailable for articulation")
@@ -1157,6 +1200,9 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 		else: details.append("Terrain assist selected")
 	if not _equipment_pose.is_empty(): details.append(_equipment_pose.capitalize()+" target advancing")
 	var feet: Array=equipment_state.get("outriggers",[])
+	_support_friction.visible = not feet.is_empty()
+	_support_friction_label.visible = not feet.is_empty()
+	_support_friction.set_value_no_signal(float(equipment_state.get("support_friction",0.85)))
 	if not feet.is_empty():
 		var touching: int=0
 		for foot: Dictionary in feet:
@@ -1182,7 +1228,7 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	if _mechanogenesis and not _equipment_mode:
 		_controls.text = "A/D drive · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · G drop · R/T ride · Tab equipment · F1 controls"
 	elif _mechanogenesis:
-		_controls.text = "W/S boom · A/D stick · Q/E bucket · Down brake · M dig / hook · N deposit / release · O outriggers · Tab drive · F1 controls"
+		_controls.text = "W/S boom · A/D stick · Q/E bucket · Down brake / H latch · M dig / hook · N deposit / release · O outriggers · Tab drive · F1 controls"
 
 func _show_help() -> void:
 	runtime.set_paused(true)
@@ -1202,6 +1248,9 @@ Raycast manoeuvres use finite suspension forces. Airborne controls cannot create
 POWERED EQUIPMENT — Tab switches drive / equipment
 W / S   Boom or first axis       A / D   Stick or telescope       Q / E   Bucket
 Down   Brake and hold in either mode; S operates the boom in equipment mode
+H / Latch brake   Engage; H / Release brake deliberately releases it in either mode
+The latch stays with each vehicle across mode, selection, focus and save/reopen.
+Foot friction   Set actual support-foot friction from 0 to 1; deploy O before loading.
 Carry / Cut / Place buttons move finite targets. Manual equipment axes cancel them.
 M   Excavate / blade work / hook         N   Deposit cargo / release hook
 O   Outriggers         L   Set blade grade plane at its current position
@@ -1223,7 +1272,7 @@ Build selected world replaces the scene. Save before replacing a valued landscap
 F3   Engineering readings and parameters         F1   This reference
 
 CONTINUITY
-Save preserves native matter, cargo, poses, equipment and soil history.
+Save preserves native matter, cargo, poses, equipment, brake latches, foot friction and soil history.
 Reopen reconstructs constraints paused; recovery tethers and lifting hooks release.
 Rapier solver caches are not saved. Exact trajectory continuation is not promised.
 Close this reference and press P to resume."""

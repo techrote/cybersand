@@ -60,6 +60,8 @@ def main() -> int:
             families = re.findall(r"^EPOCH_CERTIFICATE ([a-z_]+) stream=[0-9]+ content=[0-9]+ physical=[0-9]+$", text, re.MULTILINE)
             valid = families == ["quiet", "flora", "freemass", "pressure", "wave", "serial", "pressure_bulk", "pressure_bulk_inertia"] and \
                 len(re.findall(r"^EPOCH_CERTIFICATE PASS checks=[1-9][0-9]*$", text, re.MULTILINE)) == 1
+        elif logical == "test_object_shard_coordinator":
+            valid = len(re.findall(r"^ObjectShard coordinator: [1-9][0-9]* checks, 0 failures$", text, re.MULTILINE)) == 1
         elif logical == "test_support_wake_graph":
             valid = len(re.findall(r"^M5_SUPPORT_WAKE_GRAPH [1-9][0-9]* checks PASS$", text, re.MULTILINE)) == 1
         else:

@@ -23,6 +23,9 @@ SCHEMA = "cybersand-development-baseline010-runtime-v1"
 BRANCH = "integration/cumulative-feature-reconciliation-009"
 WORKFLOW = ".github/workflows/cumulative-development-baseline010.yml"
 REQUEST = ".github/development-baseline010-request.json"
+OWNER_BRANCH = "renaissance/owner-playthrough-refinement-001"
+OWNER_WORKFLOW = ".github/workflows/owner-playthrough-refinement-001.yml"
+OWNER_REQUEST = ".github/owner-playthrough-refinement-request.json"
 SOURCE_DIRS = ("native/include", "native/src", "godot/native_extension",
                "native/experiments/terramechanics", "tools/objectshard_m5/native_debris",
                "native/experiments/gentek_swarm")
@@ -41,6 +44,17 @@ BUILD_FILES = (
     "tools/rapier_production/run_candidate_adversarial.py",
     "native/tests/test_workbench_authoring_patch.cpp",
     "native/tests/test_epoch_clear_certificate.cpp", "Makefile",
+    "native/tests/test_object_shard_coordinator.cpp",
+    "native/tests/test_object_shard_domain_cache.inc",
+    "native/tests/test_object_shard_m5_dynamic.inc",
+    "native/tests/test_object_shard_microfragment.inc",
+    "native/tests/test_object_shard_microfragment_cover.inc",
+    "native/tests/test_object_shard_microfragment_split.inc",
+    "native/tests/test_object_shard_native_contact.inc",
+    "native/tests/test_object_shard_native_debris.inc",
+    "native/tests/test_object_shard_native_edit_with_micro.inc",
+    "native/tests/test_object_shard_renaissance.inc",
+    "native/tests/test_object_shard_zero_margin.inc",
     "tools/objectshard_m5/test_support_wake_graph.cpp",
     "tools/development_baseline010/build_runtime.py",
     "tools/development_baseline010/common.py",
@@ -108,21 +122,29 @@ def source(root: Path = ROOT) -> dict:
 def context() -> dict:
     require(os.environ.get("GITHUB_REPOSITORY") == "techrote/cybersand", "Hosted repository custody absent")
     branch = os.environ.get("GITHUB_REF", "")
-    require(branch == "refs/heads/" + BRANCH, "Build must use the authoritative cumulative branch")
-    require(os.environ.get("GITHUB_WORKFLOW_REF") == "techrote/cybersand/" + WORKFLOW + "@" + branch,
+    # A separately authorised corrective candidate has its own real producer
+    # identity. It cannot masquerade as the earlier cumulative campaign.
+    allowed = {"refs/heads/" + BRANCH: WORKFLOW, "refs/heads/" + OWNER_BRANCH: OWNER_WORKFLOW}
+    require(branch in allowed, "Build must use an explicitly registered evaluator branch")
+    workflow = allowed[branch]
+    require(os.environ.get("GITHUB_WORKFLOW_REF") == "techrote/cybersand/" + workflow + "@" + branch,
             "Unexpected source-bound producer workflow")
     require(os.environ.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch"), "Unsupported build trigger")
     run, attempt = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_RUN_ATTEMPT", "")
     require(run.isdecimal() and attempt.isdecimal() and int(attempt) > 0, "Missing actual run/attempt")
-    return {"repository": "techrote/cybersand", "branch": BRANCH, "workflow": WORKFLOW,
+    return {"repository": "techrote/cybersand", "branch": branch.removeprefix("refs/heads/"), "workflow": workflow,
             "run_id": run, "run_attempt": attempt,
             "url": "https://github.com/techrote/cybersand/actions/runs/" + run}
 
 
 def request(root: Path = ROOT) -> dict:
-    record = json.loads((root / REQUEST).read_text(encoding="utf-8"))
-    require(record.get("schema") == 1 and record.get("mission") == "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+    owner = os.environ.get("GITHUB_REF") == "refs/heads/" + OWNER_BRANCH
+    record = json.loads((root / (OWNER_REQUEST if owner else REQUEST)).read_text(encoding="utf-8"))
+    mission = "OWNER-PLAYTHROUGH-REFINEMENT-001" if owner else "CUMULATIVE-DEVELOPMENT-BASELINE-010A"
+    require(record.get("schema") == 1 and record.get("mission") == mission,
             "Invalid development-baseline request")
+    if owner:
+        require(record.get("mode") == "build", "Corrective evaluator currently requires a fresh pinned producer")
     require(record.get("mode") in ("disabled", "build", "reuse"), "Unknown delivery mode")
     if record["mode"] == "reuse":
         producer = record.get("producer", {})

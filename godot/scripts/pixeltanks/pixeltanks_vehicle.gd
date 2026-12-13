@@ -22,6 +22,9 @@ var definition: Dictionary = {}
 var ballast_mass: float = 0.0
 var trim: float = 0.0
 var ride_offset: float = 0.0
+# A latched mechanical brake survives released input, mode changes and save/reopen.
+# It reuses the ordinary finite brake force, never a frozen body or pose clamp.
+var brake_latched: bool = false
 var effective_gravity_multiplier: float = 1.0
 var _linked_track: RefCounted
 var _raycast_track: RefCounted
@@ -95,6 +98,7 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	ballast_mass = float(definition.get("initial_ballast_mass", 0.0))
 	trim = 0.0
 	ride_offset = 0.0
+	brake_latched = false
 	_previous_velocity = Vector2.ZERO
 	_previous_position = origin
 	_transport_velocity = Vector2.ZERO
@@ -285,7 +289,7 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	var start: int = Time.get_ticks_usec()
 	_last_delta = delta
 	var drive: float = _finite_axis(input.get("drive", 0.0))
-	var brake: bool = bool(input.get("brake", false))
+	var brake: bool = brake_latched or bool(input.get("brake", false))
 	var pump: bool = bool(input.get("pump", false))
 	var unweight: bool = bool(input.get("unweight", false))
 	var mechanogenesis: bool = _raycast_track != null
@@ -365,6 +369,12 @@ func _advance_suspension_controls(input: Dictionary, pump: bool, unweight: bool,
 		_suspension_input_pitch = _kick_direction * minf(1.5, travel * 0.15)
 		_manoeuvre = "leading_strut_kick"
 	if _brace and _manoeuvre == "neutral": _manoeuvre = "brace_damping"
+
+func set_brake_latched(engaged: bool) -> void:
+	brake_latched = engaged
+	if is_instance_valid(_chassis):
+		PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
+	if configured: refresh_observation()
 
 func _finite_axis(value: Variant) -> float:
 	if typeof(value) not in [TYPE_FLOAT, TYPE_INT] or not is_finite(float(value)): return 0.0
@@ -816,7 +826,7 @@ func refresh_observation() -> Dictionary:
 		"chassis_mass": _chassis.mass, "center_of_mass": pose * _chassis.center_of_mass,
 		"chassis_inertia": _chassis.inertia, "ballast_mass": ballast_mass, "trim": trim,
 		"initial_ballast_mass": float(definition.get("initial_ballast_mass", 0.0)),
-		"ride_offset": ride_offset, "effective_gravity_multiplier": effective_gravity_multiplier,
+		"ride_offset": ride_offset, "brake_latched": brake_latched, "effective_gravity_multiplier": effective_gravity_multiplier,
 		"manoeuvre": _manoeuvre if _raycast_track != null else "legacy_loading", "ballast_refused": _ballast_refused,
 		"effective_weight": _assembly_mass() * float(definition.gravity) * effective_gravity_multiplier,
 		"motor_torque": _motor_torque, "kick_active": _kick_time > 0.0, "track_speed": _belt_omega * float(definition.wheel_radius),
@@ -916,7 +926,7 @@ func capture_state() -> Dictionary:
 		parts.append({"state": [pose.origin.x, pose.origin.y, pose.get_rotation(), velocity.x, velocity.y, _omega(body)],
 			"size": [_sizes[index].x, _sizes[index].y], "mass": body.mass, "released": body in _released})
 	var result: Dictionary = {"schema_version": 1, "definition": Definitions.portable(definition),
-		"ballast_mass": ballast_mass, "trim": trim, "ride_offset": ride_offset,
+		"ballast_mass": ballast_mass, "trim": trim, "ride_offset": ride_offset, "brake_latched": brake_latched,
 		"belt_omega": _belt_omega, "parts": parts}
 	if _raycast_track != null: result["raycast_actuation"] = _raycast_track.capture_actuation_state()
 	return result
@@ -925,6 +935,7 @@ func can_restore_state(value: Dictionary) -> bool:
 	if not configured or value.get("schema_version") != 1 or not value.get("parts") is Array: return false
 	if not value.get("definition") is Dictionary or Definitions.from_portable(value.definition) != definition: return false
 	if value.has("raycast_actuation") and (_raycast_track == null or not _raycast_track.can_restore_actuation_state(value.raycast_actuation)): return false
+	if value.has("brake_latched") and not value.brake_latched is bool: return false
 	var parts: Array = value.parts
 	var fixed_parts: int = _bodies.size() - _released.size()
 	# In-place restoration cannot remove live owned payloads; the runtime
@@ -971,6 +982,7 @@ func restore_state(value: Dictionary) -> bool:
 	ballast_mass = float(value.ballast_mass)
 	trim = float(value.trim)
 	ride_offset = float(value.ride_offset)
+	brake_latched = bool(value.get("brake_latched", false))
 	_belt_omega = float(value.belt_omega)
 	_set_mass_properties()
 	for index: int in range(parts.size()):

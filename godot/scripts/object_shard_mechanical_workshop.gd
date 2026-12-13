@@ -30,6 +30,8 @@ var _presentation_clock: float = 0.0
 var _intervals: int = 0
 var _replacements: int = 0
 var _last_interval_usec: int = 0
+var _last_interval_observation: Dictionary = {}
+var _terminal_interval_failure: Dictionary = {}
 var _last_occupancy_usec: float = 0.0
 var _diagnostics_enabled: bool = false
 var _failures: Array[String] = []
@@ -228,6 +230,8 @@ func _replace_world() -> void:
 	_stopped = false
 	_clock = 0.0
 	_intervals = 0
+	_last_interval_observation.clear()
+	_terminal_interval_failure.clear()
 	_selected = 0
 	_replacements += 1
 	_active_workers = _workers
@@ -353,11 +357,28 @@ func _step(commands: Array[Dictionary] = []) -> bool:
 	if _diagnostics_enabled:
 		occupancy_before = int(_owner.material_snapshot().metrics.occupancy_ns)
 	var started: int = Time.get_ticks_usec() if _diagnostics_enabled else 0
+	var native_tick_before: int = _world.get_tick_index()
+	var physics_step_before: int = _owner._manual_step_count
 	var result: Dictionary = _owner.run_material_interval(_segments,commands)
+	_last_interval_observation = {"accepted":bool(result.get("accepted",false)),
+		"native_tick_before":native_tick_before,"native_tick_after":_world.get_tick_index(),
+		"physics_step_before":physics_step_before,"physics_step_after":_owner._manual_step_count,
+		"segments_requested":_segments,"consumed_delta":result.get("consumed_delta",0.0),
+		"native_consumed_delta":result.get("native_consumed_delta",0.0),
+		"reason":result.get("reason","")}
 	if _diagnostics_enabled:
 		_last_interval_usec = Time.get_ticks_usec() - started
 		_last_occupancy_usec = float(int(_owner.material_snapshot().metrics.occupancy_ns) - occupancy_before) / 1000.0
 	if not result.get("accepted",false):
+		# Preserve the first failed boundary before a reset or later inspection.
+		# The complete receipt is retained only on failure, avoiding full custody
+		# copies during ordinary successful gameplay.
+		if _terminal_interval_failure.is_empty():
+			_terminal_interval_failure = _last_interval_observation.duplicate(true)
+			_terminal_interval_failure["receipt"] = result.duplicate(true)
+			_terminal_interval_failure["commands"] = commands.duplicate(true)
+			_terminal_interval_failure["material_owner"] = _owner.material_diagnostics()
+			print("OBJECT_SHARD_TERMINAL_INTERVAL ",JSON.stringify(_terminal_interval_failure))
 		_stop("Mechanical continuation held: " + str(result.get("reason","unknown")))
 		return false
 	_intervals += 1

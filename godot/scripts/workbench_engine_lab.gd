@@ -523,7 +523,8 @@ func _finish_benchmark() -> void:
 		"elapsed":elapsed,"render_fps":report.render_callback_fps,
 		"native_hz":report.native_actual_hz,"rapier_hz":report.rapier_actual_hz,
 		"guard":guard},"  ")
-	_status.text = "Saved "+ProjectSettings.globalize_path(filename) if file != null else "Capture completed, file could not be saved"
+	_status.text = "Capture saved." if file != null else "Capture completed, file could not be saved"
+	if file != null: preload("res://scripts/export_path_actions.gd").show_for(_status,filename)
 
 # Launch a fresh-proc deterministic suite. This is deliberately separate from
 # the existing authored World, uses bundled Godot and one local ZIP, and does

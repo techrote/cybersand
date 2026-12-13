@@ -1640,7 +1640,8 @@ func export_diagnostics() -> void:
 		return
 	file.store_string(JSON.stringify(evidence(),"\t")+"\n")
 	file.close()
-	message = "Diagnostics exported to "+path
+	message = "Diagnostics exported."
+	if is_instance_valid(panel): preload("res://scripts/export_path_actions.gd").show_for(panel._message,path)
 	_refresh_panel()
 
 

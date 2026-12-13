@@ -1221,7 +1221,8 @@ func _file_selected(path: String) -> void:
 			if not saved.ok:
 				_status.text = "Test case save: " + str(saved.error)
 				return
-			_status.text = "Saved reproducible test case: " + path
+			_status.text = "Reproducible test case saved."
+			preload("res://scripts/export_path_actions.gd").show_for(_status,path)
 
 func _commit_candidate_fields() -> void:
 	# Button activation can precede the SpinBox focus-exit callback. Commit

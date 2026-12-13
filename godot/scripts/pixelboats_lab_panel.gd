@@ -634,6 +634,20 @@ func refresh(context: Dictionary) -> void:
 		var measured: Variant = hydro_reading.get(str(pair[0]))
 		lines.append(str(pair[1])+": "+_value(measured/float(state.physics_delta) if measured is Vector2 and float(state.physics_delta)>0.0 else null))
 	lines.append("Hull force estimates exclude the additional Water resistance of attached gear and contact loads from other bodies.")
+	var flotation: Dictionary = state.get("flotation",{})
+	lines.append("Whole-assembly flotation: "+("current native samples" if bool(flotation.get("available",false)) else str(flotation.get("reason","unavailable"))))
+	if bool(flotation.get("available",false)):
+		for pair: Array in [["displaced_mass","Displaced Water mass / attached assembly"],
+			["full_displacement_mass","Full displacement capacity / Water mass"],
+			["buoyancy_force","Measured assembly hydrostatic force"],["resistance_force","Measured assembly Water resistance"],
+			["full_buoyancy_reserve","Full-immersion lift minus current effective weight"],
+			["required_submerged_fraction","Required submerged fraction / above 1 cannot float neutrally"],
+			["hull_water_relative_velocity","Hull velocity relative to sampled Water"],
+			["fluid_gravity","Displaced-fluid gravity / unaffected by Pump"],["coupled_delta","Actual coupled interval / seconds"]]:
+			lines.append(str(pair[1])+": "+_value(flotation.get(str(pair[0]))))
+		if bool(flotation.get("overloaded",false)):
+			lines.append("Current weight exceeds full displacement. Release Pump or reduce carried mass to recover flotation reserve.")
+		lines.append("Assembly readings exclude terrain contact, tether forces and legacy overlap/parcel impulses.")
 	var flood_reading: Dictionary = state.get("flooding",{})
 	lines.append("Aft / fore compartment Water quanta: "+_value(flood_reading.get("compartment_quantities")))
 	lines.append("Tank actual / requested fill: "+_value(flood_reading.get("tank_actual_fill"))+" / "+_value(flood_reading.get("tank_fill")))
@@ -676,4 +690,6 @@ func export_session() -> void:
 		return
 	var timestamp := Time.get_datetime_string_from_system().replace(":","-")
 	var path := folder+"/session-"+timestamp+"-"+str(Time.get_ticks_msec())+".csv"
-	_message = "Exported "+ProjectSettings.globalize_path(path) if laboratory.export_csv(path) else "Experiment export failed."
+	var exported := laboratory.export_csv(path)
+	_message = "Experiment exported." if exported else "Experiment export failed."
+	if exported: preload("res://scripts/export_path_actions.gd").show_for(status,path)
