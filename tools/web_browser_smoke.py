@@ -156,7 +156,7 @@ def main() -> int:
     parser.add_argument('--windows-preview',action='store_true',help='Run the actual bundled PowerShell preview for browser integration on Windows')
     parser.add_argument('--windows-preview-script',type=Path,help='Optional absolute path to a committed external PowerShell preview; requires --windows-preview and preserves the sealed application')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
-    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','cellular-art','cellular-generator','cellular-materials','cellular-strata','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','catalogue','workloads','performance','material-corpus'),default='workbench')
+    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','cellular-art','cellular-generator','cellular-materials','cellular-strata','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','catalogue','workloads','performance','material-corpus','runtime-resilience'),default='workbench')
     parser.add_argument('--engine-filesystem-probe',action='store_true',help='Run the pinned engine IDBFS scratch regression without an application main or renderer')
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')
@@ -217,7 +217,8 @@ def main() -> int:
         shutil.copy2(manifest_path,output/'served-application-source.json')
     try:
         with serve_snapshot(served,output,args.without_isolation,args.windows_preview,args.windows_preview_script) as (url,transport):
-            browser_script = 'idbfs_probe.mjs' if args.engine_filesystem_probe else 'browser_smoke.mjs'
+            browser_script = ('idbfs_probe.mjs' if args.engine_filesystem_probe else
+                              'runtime_resilience_probe.mjs' if args.scenario == 'runtime-resilience' else 'browser_smoke.mjs')
             command = [shutil.which('node') or 'node',str(ROOT/'tools/web'/browser_script),
                        '--url',url,'--output',str(output),
                        '--browser',args.browser,'--timeout-ms',str(args.timeout_seconds*1000),'--scenario',args.scenario]
