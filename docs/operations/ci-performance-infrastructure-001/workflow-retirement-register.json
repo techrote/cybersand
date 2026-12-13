@@ -1,6 +1,7 @@
 {
   "baseline_commit": "521cf16d94e16e49811fd4707556b96fcc642c36",
   "qualification_tools_removed": [],
+  "qualified_implementation": "82bfc9d64d3e001279e6636bce24a844b14c2507",
   "replacements": [
     {
       "case_predicates_changed": false,
@@ -47,7 +48,7 @@
       "replacement": "tools/ci/qualification_scope.py",
       "responsibility": "ready-for-review Native/Godot source selection",
       "semantic_mapping": "All original ignored prefixes and exact paths are identical. Each previous qualifying source path still requires full checks. Renames also include old paths; empty, malformed, truncated, changing or unauthenticated evidence now requires full qualification.",
-      "status": "replacement implemented; shared-workflow integration supplied to supervisor"
+      "status": "implemented and reviewed in qualified source; unchanged original scope exemptions; 29 control methods passed"
     },
     {
       "case_predicates_changed": false,
@@ -89,7 +90,7 @@
       },
       "responsibility": "same-run Linux runtime distribution",
       "semantic_mapping": "Both consecutive upload steps read the identical unchanged directory. The canonical artifact is already consumed by regression and custody. Active .github/tools source search finds no duplicate-name consumer. Different outer ZIP hashes are preserved as distinct historical artifacts; no binary reuse from a different source.",
-      "status": "independently reviewed source duplication; supervisor owns workflow removal"
+      "status": "implemented and independently reviewed in qualified source; canonical runtime producer and consumers retained"
     }
   ],
   "retained_candidates": [
@@ -103,6 +104,7 @@
   ],
   "review_date": "2026-12-13",
   "schema": "cybersand-workflow-retirement-review-v1",
+  "targeted_qualification_run": 49071838808,
   "unknown_disposition": "Retain pending caller, source, semantic-coverage and lifecycle review; static non-reference does not authorize removal.",
   "whole_workflows_removed": []
 }

@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand-ci-documentation-publication-source-binding-v1",
+  "qualified_infrastructure_source": "4aafffd8731956f86f09b82b702714821faf2340",
+  "qualified_infrastructure_tree": "f4d19bdb94673fb6427b7fc2fda15c519c2a7fba",
+  "infrastructure_run_id": 49079555275,
+  "application_source": "82bfc9d64d3e001279e6636bce24a844b14c2507",
+  "application_run_id": 49071838808,
+  "admitted_reference": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "publication_delta_scope": "Documentation and retained evidence only; final Git commit identity is reported by the PR. Original receipts retain their executed source identities.",
+  "code_objects": {
+    ".github": {
+      "qualified": "eb67cc2d8cf2c4aa0d8653c80db55878d71af206",
+      "publication_parent": "eb67cc2d8cf2c4aa0d8653c80db55878d71af206",
+      "worktree_delta_empty": true
+    },
+    "tools": {
+      "qualified": "b1d12d389c32039172632176b60ee91cad8912b9",
+      "publication_parent": "b1d12d389c32039172632176b60ee91cad8912b9",
+      "worktree_delta_empty": true
+    },
+    "godot": {
+      "qualified": "58cba3c5f229252b5ca6a582144b9fa50203a2c1",
+      "publication_parent": "58cba3c5f229252b5ca6a582144b9fa50203a2c1",
+      "worktree_delta_empty": true
+    },
+    "native": {
+      "qualified": "7ea88b75377ebb1c91bc2c2dec438c979252022a",
+      "publication_parent": "7ea88b75377ebb1c91bc2c2dec438c979252022a",
+      "worktree_delta_empty": true
+    },
+    "materials": {
+      "qualified": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "publication_parent": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "worktree_delta_empty": true
+    },
+    "third_party": {
+      "qualified": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "publication_parent": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "worktree_delta_empty": true
+    }
+  }
+}

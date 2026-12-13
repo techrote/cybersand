@@ -295,6 +295,10 @@
   ],
   "excluded": [
     {
+      "path": "operations/ci-performance-infrastructure-001/performance-report.md",
+      "reason": "Source-bound measured CI baseline, bounded hosted qualification and original adverse evidence for qualified source 82bfc9d6. Retrieve explicitly through the mission runbook; scoped timing observations and projected full-plan savings do not establish later-source or comprehensive runtime admission."
+    },
+    {
       "path": "operations/ci-performance-infrastructure-001/regression-planning.md",
       "reason": "Source-bound Draft/HOLD regression planning, preservation and local infrastructure evidence for CI consolidation 001. Retrieve explicitly through the mission guide and canonical CI execution contract; planned shard reductions and historical platform receipts do not establish current-source runtime admission or accepted policy."
     },

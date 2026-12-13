@@ -5,7 +5,7 @@ document-kind: evidence
 scope: Source-bound case-preservation and local infrastructure controls for the post-976 CI consolidation; no complete candidate runtime admission
 canonical-for: [ci-infrastructure-001-regression-evidence]
 last-reviewed: 2026-12-13
-related-documents: [../ci-execution-and-performance.md, ../github-development-and-release.md]
+related-documents: [../ci-execution-and-performance.md, ../github-development-and-release.md, README.md, performance-report.md]
 ---
 
 # Regression planning and bounded recovery increment
@@ -15,6 +15,18 @@ at admitted main `521cf16d94e16e49811fd4707556b96fcc642c36`. The implementation
 checkpoint is `75e1006feb9b586662a5aad918b84cfa40ff4fec`, tree
 `964a84f9a0d0556a1c9a0e06a25db260366c6ce9`. Parent integration and its resulting
 hosted qualification have separate identities.
+
+This is the retained specialist planning checkpoint. Its local-control counts
+and references to pending hosted work describe that checkpoint. The
+[final measured qualification report](performance-report.md) records the later
+successful source `82bfc9d64d3e001279e6636bce24a844b14c2507` and hosted run
+`49071838808`, including actual Linux/Windows execution, original failures and
+comparison limits. Those 128 scoped application instances retain that source
+binding. The linked preservation mapping is renewed separately at final
+infrastructure source `4aafffd8731956f86f09b82b702714821faf2340`, hosted control
+run `49079555275`, attempt 1. Its `qualification_status` remains `not_evaluated`: a
+complete contract map is not a new complete 4,170-case execution. The later
+Linux/Windows original-log transport replay renews no application cases.
 
 ## Scheduling change and exact preserved population
 
@@ -90,20 +102,60 @@ keeps the original failed aggregate records. This reproduces the scope of the
 historical checkout incident; it does not undo the already completed #976
 composite admission or request another run of that admitted campaign.
 
+The input contains a `run` object and flattened `jobs` and `artifacts` lists,
+with repository identity in the original run or an exact `api_root`/run URL.
+Keep every original API page separately. Job collection must use `filter=all`
+so retained earlier executions remain distinguishable from new attempt records.
+With authenticated `gh` access, this read-only collector uses the existing
+pagination and completeness checks; choose a new directory each time:
+
+```sh
+python3 - ORIGINAL_RUN_ID build/recovery-capture-01 <<'PY'
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0, "tools/ci")
+from ci_run_metrics import flatten_pages, gh_json
+
+run_id = int(sys.argv[1])
+directory = Path(sys.argv[2])
+directory.mkdir(parents=True, exist_ok=False)
+base = f"repos/techrote/cybersand/actions/runs/{run_id}"
+
+def save(name, value):
+    with (directory / (name + ".json")).open("x", encoding="utf-8") as handle:
+        json.dump(value, handle, indent=2)
+        handle.write("\n")
+
+run = gh_json(base)
+save("run", run)
+jobs = gh_json(base + "/jobs?filter=all&per_page=100", True)
+save("job-pages", jobs)
+artifacts = gh_json(base + "/artifacts?per_page=100", True)
+save("artifact-pages", artifacts)
+snapshot = {"run": run, "jobs": flatten_pages(jobs, "jobs"),
+            "artifacts": flatten_pages(artifacts, "artifacts")}
+save("complete-actions-inventory", snapshot)
+PY
+```
+
+Use the captured `run.run_attempt` as `--attempt` and the original plan's actual
+tested checkout as `--source`, preserving its distinction from the API head:
+
 ```sh
 python3 tools/ci/godot_recovery_plan.py \
-  --inventory build/complete-actions-inventory.json \
+  --inventory build/recovery-capture-01/complete-actions-inventory.json \
   --execution-plan build/original-execution-plan.json \
   --plan-sha256 ORIGINAL_EXTRACTED_PLAN_SHA256 \
   --source ORIGINAL_CHECKOUT_SHA --repository techrote/cybersand \
   --run-id ORIGINAL_RUN_ID --attempt CURRENT_ATTEMPT \
-  --output build/recovery-plan.json
+  --output build/recovery-plan-01.json
 ```
 
-The inventory contains `run`, every `jobs` page and every `artifacts` page,
-with repository identity in the original run or an exact `api_root`/run URL.
-Capture it through authenticated GitHub reads and retain the downloaded plan's
-provider/ZIP custody separately. The suggested `gh run rerun --job` commands
+Retain the downloaded original plan's provider identity, ZIP digest
+and extracted-file digest separately; computing a fresh local hash does not
+authenticate its producer. Treat `waiting` and `blocked` results as unresolved.
+The suggested `gh run rerun --job` commands
 are proposals, not proof of permission or successful execution. GitHub may also
 renew dependent aggregate jobs. After any renewal, the unchanged
 `godot_attempt_custody.py`, artifact reader and Linux/Windows coverage reducers
@@ -173,8 +225,11 @@ automatic retries of actual test failures.
 
 No native binaries, product source, fixture predicates, execution-policy values
 or historical failures were modified. The source-sensitive runtime checks remain
-authoritative. Actual hosted comparison and independent review remain required;
-this note does not admit the new full 4,170-case schedule by inspection.
+authoritative. Hosted comparison and independent review were outstanding at
+this checkpoint; their later scoped outcome is recorded in the
+[final report](performance-report.md). This note does not admit the new full
+4,170-case schedule by inspection, and comprehensive admission requirements
+remain unchanged.
 
 A separate current orchestration issue remains visible:
 `test_megaflora_performance_app.gd` inherits its support from
