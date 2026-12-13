@@ -2949,7 +2949,7 @@ func set_lockstep_coupling(enabled: bool, hold_timeout_usec: int = 250000) -> bo
 	# previous tick consumed; it never blocks main and never ticks on a stale
 	# sample. Labs, MicroScenarios and the workbench keep their own pacing.
 	# Refused after start: the fence changes pacing semantics of a live owner.
-	if _running or _thread.is_started() or hold_timeout_usec < 1000 or hold_timeout_usec > 10000000:
+	if (_synchronous_owner and _running) or _thread.is_started() or hold_timeout_usec < 1000 or hold_timeout_usec > 10000000:
 		return false
 	_lockstep_enabled = enabled
 	_lockstep_hold_timeout_usec = hold_timeout_usec
