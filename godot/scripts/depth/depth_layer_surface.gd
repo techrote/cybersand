@@ -2,6 +2,7 @@ class_name CyberDepthLayerSurface
 extends SubViewport
 
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
+const DomainCertificate = preload("res://scripts/palette_material_domain_certificate.gd")
 const NATIVE_SIZE: Vector2i = Vector2i(1024, 1024)
 const MATERIAL_SURFACE_SIZE: Vector2i = Vector2i(640, 360)
 const MAX_PATCHES: int = 4096
@@ -29,6 +30,8 @@ var _configured: bool = false
 var _palette_driver_contract: String = ""
 var _prepared_palette: Shader
 var _prepared_palette_identity: Dictionary = {}
+var _web_domain_requested: bool = false
+var _web_domain_proof: RefCounted
 # Web Workbench's frozen, tightly packed full-plane transport only. Desktop
 # and generic patch publication retain the original implementation.
 var _web_exact_packets: int = 0
@@ -43,7 +46,7 @@ var _material_rect: TextureRect
 var _material: ShaderMaterial
 
 func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATERIAL_SURFACE_SIZE,
-		backing_size: Vector2i = NATIVE_SIZE, palette_driver: String = "") -> bool:
+		backing_size: Vector2i = NATIVE_SIZE, palette_driver: String = "", web_domain: bool = false) -> bool:
 	if backing_size.x < 8 or backing_size.y < 8 or backing_size.x > 2048 or backing_size.y > 2048:
 		return _reject("Material backing dimensions must be within 8..2048 cells on each axis")
 	if (authored_size.x < 8 or authored_size.y < 8
@@ -51,9 +54,11 @@ func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATER
 		return _reject("Material surface dimensions must be within the admitted backing")
 	if _configured:
 		return id == layer_id and frozen == static_bake and authored_size == material_surface_size \
-			and backing_size == native_size and palette_driver == _palette_driver_contract
+			and backing_size == native_size and palette_driver == _palette_driver_contract \
+			and web_domain == _web_domain_requested
 	_configured = true
 	_palette_driver_contract = palette_driver
+	_web_domain_requested = web_domain
 	layer_id = id
 	static_bake = frozen
 	material_surface_size = authored_size
@@ -70,7 +75,14 @@ func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATER
 	cell_image.fill(Color(0.0, 0.0, 0.0, 1.0))
 	# RenderingServer may retain this Image in its separate-owner queue.
 	# Later packets mutate cell_image, so creation needs its own snapshot too.
-	cell_texture = ImageTexture.create_from_image(cell_image.duplicate())
+	if web_domain and frozen and CyberPaletteShader.uses_bounded_crossfade(palette_driver):
+		_web_domain_proof = DomainCertificate.new()
+		cell_texture = _web_domain_proof.create_texture(cell_image)
+		if cell_texture == null:
+			_web_domain_proof.retire()
+			_web_domain_proof = null
+	if cell_texture == null:
+		cell_texture = ImageTexture.create_from_image(cell_image.duplicate())
 
 	_material_rect = TextureRect.new()
 	_material_rect.name = "MaterialSurface"
@@ -117,6 +129,8 @@ func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATER
 	return true
 
 func set_source_texture(texture: Texture2D) -> void:
+	if _web_domain_proof != null and texture != cell_texture:
+		_web_domain_proof.refuse("foreign_decorative_sampler")
 	_material_rect.texture = texture
 	_material.set_shader_parameter("current_world_texture", texture)
 	_material.set_shader_parameter("previous_world_texture", texture)
@@ -172,7 +186,7 @@ func apply_packet(packet: Dictionary, exact_static_full: bool = false) -> bool:
 	if not images.is_empty():
 		# The mutable CPU atlas is reused by the next packet. Preserve the
 		# exact bytes of this accepted upload until the rendering owner consumes it.
-		cell_texture.update(cell_image.duplicate())
+		_publish_owned_image(cell_image)
 		set_source_texture(cell_texture)
 		if not render_enabled: render_target_update_mode = SubViewport.UPDATE_ONCE
 		upload_count += 1
@@ -182,13 +196,15 @@ func apply_packet(packet: Dictionary, exact_static_full: bool = false) -> bool:
 	if static_bake and not images.is_empty():
 		bake_requests += 1
 	_accept_packet_identity(packet)
+	_refresh_owned_domain()
 	return true
 
 func _apply_exact_static_full_packet(packet: Dictionary, cells: PackedByteArray) -> bool:
 	var started: int = Time.get_ticks_usec()
 	# Exact full-byte comparison, including the condition channel. No hash,
 	# material-ID-only test, resolution reduction or approximate dirty mask.
-	var changed: bool = cell_image.get_data() != cells
+	var changed: bool = cell_image.get_data() != cells \
+		or (_web_domain_proof != null and _web_domain_proof.pair_domain(cell_texture, cell_texture).is_empty())
 	var first: bool = accepted_packets == 0
 	if changed:
 		# A complete publication needs neither a compacted subimage nor a blit
@@ -196,7 +212,7 @@ func _apply_exact_static_full_packet(packet: Dictionary, cells: PackedByteArray)
 		var fresh: Image = Image.create_from_data(native_size.x, native_size.y, false, Image.FORMAT_RG8, cells)
 		if fresh == null or fresh.is_empty():
 			return _reject("Image construction rejected an otherwise bounded full plane")
-		cell_texture.update(fresh.duplicate())
+		_publish_owned_image(fresh)
 		cell_image = fresh
 		upload_count += 1
 		uploaded_bytes += cells.size()
@@ -217,10 +233,31 @@ func _apply_exact_static_full_packet(packet: Dictionary, cells: PackedByteArray)
 		render_target_update_mode = SubViewport.UPDATE_ONCE
 		bake_requests += 1
 	_accept_packet_identity(packet)
+	_refresh_owned_domain()
 	_web_exact_packets += 1
 	_web_exact_last_cpu_us = Time.get_ticks_usec() - started
 	_web_exact_total_cpu_us += _web_exact_last_cpu_us
 	return true
+
+func _publish_owned_image(value: Image) -> void:
+	if _web_domain_proof != null:
+		if _web_domain_proof.publish(cell_texture, value): return
+		_web_domain_proof.retire()
+		_web_domain_proof = null
+	cell_texture.update(value.duplicate())
+
+
+func _refresh_owned_domain() -> void:
+	if _web_domain_proof == null: return
+	# The presenter already checked the native owner, generation, revision,
+	# extent and serial. This certificate sees only THIS surface's own complete
+	# immutable texture upload; no other layer or Main supplies its mask.
+	_web_domain_proof.bind(_material, _material_rect, cell_texture, cell_texture,
+		_palette_driver_contract, "all")
+	if _prepared_palette != _material.shader:
+		_prepared_palette = _material.shader
+		_prepared_palette_identity["palette"] = CyberPaletteShader.provenance(_prepared_palette)
+
 
 func _accept_packet_identity(packet: Dictionary) -> void:
 	var incoming_generation: int = int(packet["reset_generation"])
@@ -248,6 +285,9 @@ func set_render_enabled(enabled: bool) -> void:
 
 func palette_contract_observation() -> Dictionary:
 	var result: Dictionary = _prepared_palette_identity.duplicate(true)
+	if _web_domain_requested:
+		result["domain_certificate"] = _web_domain_proof.status() if _web_domain_proof != null else {}
+		result["publication"] = {"layer_id":layer_id, "generation":reset_generation, "serial":last_serial}
 	result["bound_now"] = _material != null and _material_rect != null \
 		and _material_rect.material == _material and _material.shader == _prepared_palette
 	return result

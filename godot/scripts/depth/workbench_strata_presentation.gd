@@ -20,8 +20,6 @@ const GLOW_SOURCE_META: StringName = &"strata_play_glow_source"
 const PLAY_OPACITY_UNIFORM: StringName = &"strata_play_opacity"
 # One current private program per kind is shared across staged/replaced
 # compositions. Existing adapters retain their reference until retirement.
-static var _cached_play_source: Shader
-static var _cached_play_variant: Shader
 static var _cached_glow_source: Shader
 static var _cached_glow_variant: Shader
 
@@ -92,7 +90,7 @@ func prepare(authored_extent: Vector2i, palette_driver: String = "") -> bool:
 	haze_shader.code = HAZE_SHADER
 	for id: String in REAR_IDS:
 		var surface := Surface.new()
-		if not surface.configure(id, true, extent, extent, _palette_driver_contract):
+		if not surface.configure(id, true, extent, extent, _palette_driver_contract, OS.has_feature("web")):
 			surface.free()
 			return _reject("Could not prepare native material presentation for " + id)
 		surface.name = "StrataSurface_" + id
@@ -415,7 +413,8 @@ func diagnostics() -> Dictionary:
 		"active_shader_instance_id":_view.material.get_instance_id() if is_instance_valid(_view) and _view.material != null else 0,
 		"play_shader_source_sha256":_prepared_shader.code.sha256_text() if _prepared_shader != null else "",
 		"play_shader_variant_sha256":_private_shader.shader.code.sha256_text() if _private_shader != null else "",
-		"play_shader_variant_bound":_private_shader != null and _private_shader.shader.code == _play_variant_code(_prepared_shader),
+		"play_shader_variant_bound":_private_shader != null and CyberPaletteShader.strata_opacity_base(_private_shader.shader) != null,
+		"play_shader_selected_base":CyberPaletteShader.provenance(CyberPaletteShader.strata_opacity_base(_private_shader.shader)) if _private_shader != null and CyberPaletteShader.strata_opacity_base(_private_shader.shader) != null else {},
 		"play_glow_source_sha256":_prepared_glow_shader.code.sha256_text() if _prepared_glow_shader != null else "",
 		"play_glow_variant_sha256":_private_glow_shader.shader.code.sha256_text() if _private_glow_shader != null else "",
 		"play_glow_variant_bound":_private_glow_shader != null and _private_glow_shader.shader.code == _glow_variant_code(_prepared_glow_shader),
@@ -591,25 +590,7 @@ static func transparent_empty_lut(source: Texture2D = null) -> ImageTexture:
 	return ImageTexture.create_from_image(image)
 
 static func _play_variant_code(source: Shader) -> String:
-	if source == null: return ""
-	var output := "COLOR = colour;"
-	var replacement := "COLOR = vec4(colour.rgb, colour.a * strata_play_opacity);"
-	var code: String = source.code
-	if not code.contains("#ifdef CYBER_RGBA_CACHE_WRITE"):
-		return _opacity_variant_code(source, output, replacement)
-	# The retained 008 shader also writes raw RGBA to an offscreen cache. That
-	# transport output must stay untouched. Admit its exact known writer and
-	# terminal display branch, rather than treating both outputs as display.
-	var writer := "#ifdef CYBER_RGBA_CACHE_WRITE\n" \
-		+ "\t\t// No framebuffer blend premultiplies RGB: one RGBA16F texel carries\n" \
-		+ "\t\t// the same four half-float components as the literal opaque pair.\n" \
-		+ "\t\tCOLOR = colour;\n#else\n" \
-		+ "\t\tCOLOR = int(cache_storage_pixel.x) % 2 == 0\n" \
-		+ "\t\t\t? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);\n#endif\n"
-	var display := "\t} else {\n\t\tCOLOR = colour;\n\t}\n\t}\n}\n"
-	if code.count(output) != 2 or code.count(writer) != 1 or not code.ends_with(display):
-		return ""
-	return _opacity_variant_code(source, display, display.replace(output, replacement))
+	return CyberPaletteShader.strata_opacity_code(source)
 
 static func _glow_variant_code(source: Shader) -> String:
 	# Additive glow contributes RGB independently of material alpha. Scale its
@@ -631,19 +612,11 @@ static func _opacity_variant_code(source: Shader, output: String, replacement: S
 static func _play_source(palette: Shader) -> Shader:
 	if palette == null: return null
 	if not palette.has_meta(PLAY_SOURCE_META): return palette
-	var source: Variant = palette.get_meta(PLAY_SOURCE_META)
-	if not source is Shader or source == palette or palette.code != _play_variant_code(source): return null
-	return source
+	return CyberPaletteShader.strata_opacity_base(palette)
+
 
 static func _play_variant(source: Shader) -> Shader:
-	var code: String = _play_variant_code(source)
-	if code.is_empty(): return null
-	if _cached_play_source != source or _cached_play_variant == null or _cached_play_variant.code != code:
-		_cached_play_source = source
-		_cached_play_variant = Shader.new()
-		_cached_play_variant.code = code
-		_cached_play_variant.set_meta(PLAY_SOURCE_META, source)
-	return _cached_play_variant
+	return CyberPaletteShader.strata_opacity_for_shader(source)
 
 static func _glow_source(palette: Shader) -> Shader:
 	if palette == null: return null
