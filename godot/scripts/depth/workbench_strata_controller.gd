@@ -179,7 +179,12 @@ func _prepare(doc: Dictionary) -> bool:
 	var token := int(admitted.token)
 	var candidate: Control = Presentation.new()
 	started = Time.get_ticks_usec()
-	if not candidate.prepare(Document.extent_of(doc)):
+	# Main captures this explicit Web contract before its first draw. Decorative
+	# surfaces share that all-family choice, never its owned domain certificate.
+	var palette_driver := ""
+	if OS.has_feature("web"):
+		palette_driver = str(wb.host.browser_presentation_observation().get("effective_driver", ""))
+	if not candidate.prepare(Document.extent_of(doc), palette_driver):
 		layer_owner.cancel(token)
 		candidate.free()
 		return _refuse("The complete decorative presentation could not be prepared.")
@@ -1190,6 +1195,7 @@ func web_observation() -> Dictionary:
 	return {"enabled":enabled(),"active":active_layer(),"ready":has_document(),
 		"authoring_busy":authoring_busy(),"presentation":_document.get("presentation",{}).duplicate(true),
 		"extent":_document.get("extent",[]),"planes":planes,"owner":layer_owner.stats(),
-		"last_edit_receipt":receipt,"status":_status}
+		"last_edit_receipt":receipt,"status":_status,
+		"palette_contract":presenter.palette_contract_observation() if is_instance_valid(presenter) else {}}
 
 

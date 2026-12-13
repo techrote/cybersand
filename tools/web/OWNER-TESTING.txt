@@ -8,7 +8,7 @@ Extract the entire ZIP into a writable local folder.
 On Windows, double-click "Open CyberSand.cmd". It starts the included localhost
 PowerShell preview and opens the application. Keep that preview window open.
 Python, Node, Godot and a compiler are not required for the Windows launcher.
-On Linux/macOS with Python 3, run: python3 serve_web.py --open
+On Linux/macOS with Python 3.10 or newer, run: python3 serve_web.py --open
 Do not open index.html as a file:// page.
 
 PROFILES AND HOSTING
@@ -20,6 +20,10 @@ capabilities instead of silently pretending a threaded engine started.
 Compatibility is a separate complete evaluator; it is not a hidden runtime swap.
 
 CURRENT APPLICATION
+For current evaluation, begin with the Compatibility profile. Before opening
+Workbench, explicitly select "Experimental · desktop ANGLE contract" under
+"Presentation for next Workbench". Reference remains the unchanged default and
+has separate retained software-rendering failures; record your chosen route.
 Use the ordinary launcher to open Workbench. Paint materials, pause/resume, Step,
 and clear or import a World using the normal application controls.
 The browser shell supplies loading, file transport, storage state and diagnostics.
@@ -43,7 +47,8 @@ The launcher has "Presentation for next Workbench". Reference is the unchanged
 default. "Experimental · desktop ANGLE contract" explicitly selects the existing
 desktop presentation contract for a separate browser comparison; it does not
 change the actual browser graphics driver. It applies to the next Workbench
-session, so return with F2 before changing it. Browser appearance and performance
+session, so press F2 and confirm "Return without saving" before changing it.
+Use "Stay" if you need to export or save first. Browser appearance and performance
 qualification are recorded per selected path. Record this choice in feedback.
 The first Reference runs stalled under hosted Chromium software rendering even
 with an empty paused World. This is not a TITAN RTX performance measurement.

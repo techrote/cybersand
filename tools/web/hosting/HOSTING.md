@@ -2,7 +2,7 @@
 
 The evaluator ZIP contains the complete application. The bundled local preview
 is the shortest path to evaluation: extract everything, run `Open CyberSand.cmd`
-on Windows, or `python3 serve_web.py --open` on Linux/macOS.
+on Windows, or `python3 serve_web.py --open` with Python 3.10 or newer on Linux/macOS.
 
 ## Deploy one complete version
 
