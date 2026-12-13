@@ -1,0 +1,153 @@
+name: ULTIMA post-976 Windows storage qualification
+
+on:
+  push:
+    branches: [qualification/post976-ultima-storage-windows-001]
+    paths: [.github/workflows/ultima-post976-storage-qualification.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ultima-storage-windows-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  ULTIMA_PRODUCT_SHA: '947d8fe5b095e6704432335bcefe52ec7c846972'
+  ULTIMA_PRODUCT_TREE: 'ff78b442a92d6f9a2cf7a7484067320c5d90a4ee'
+
+jobs:
+  windows:
+    name: Exact recorder, capture and Tower storage consumers
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/post976-ultima-storage-windows-001'
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source text
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out frozen product, independently of this carrier
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.ULTIMA_PRODUCT_SHA }}
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate product and execution inputs
+        timeout-minutes: 2
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path.cwd();out=root/'build/ultima-storage-windows';out.mkdir(parents=True)
+          git=lambda *args: subprocess.check_output(['git',*args],text=True).strip()
+          assert git('rev-parse','HEAD')==os.environ['ULTIMA_PRODUCT_SHA']
+          assert git('rev-parse','HEAD^{tree}')==os.environ['ULTIMA_PRODUCT_TREE']
+          assert not git('status','--porcelain'), 'Frozen checkout is not clean'
+          suffixes={'.gd','.tscn','.tres','.gdshader','.gdextension','.godot','.cfg','.json','.py','.cpp','.hpp','.h','.inc','.inl','.tpp','.sh','.ps1'}
+          paths=git('ls-files','godot','native','tools/ci').splitlines()
+          inputs={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in paths if pathlib.Path(p).suffix in suffixes and not p.startswith('godot/.godot/')}
+          value={'product_sha':os.environ['ULTIMA_PRODUCT_SHA'],'product_tree':os.environ['ULTIMA_PRODUCT_TREE'],'carrier_sha':os.environ['GITHUB_SHA'],'inputs':inputs}
+          (out/'source.json').write_text(json.dumps(value,indent=2)+'\n')
+          print('Frozen product',value['product_sha'],'inputs',len(inputs))
+          PY
+      - name: Materialize only the retained source-bound Windows runtimes
+        timeout-minutes: 12
+        run: |
+          python tools/ci/materialize_lfs.py --root . --expected-source "$ULTIMA_PRODUCT_SHA" \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/ultima-storage-windows/lfs --allowance-seconds 600
+          python - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path.cwd();receipts=[]
+          for relative in ['godot/addons/cybersand_native/runtime-provenance.json','godot/addons/godot-rapier2d/runtime-provenance.windows.json']:
+              record=json.loads((root/relative).read_text());artifact=root/record['artifact']
+              actual=hashlib.sha256(artifact.read_bytes()).hexdigest()
+              pointer=subprocess.check_output(['git','show','HEAD:'+record['artifact']],text=True)
+              assert 'oid sha256:'+actual+'\n' in pointer and actual==record['sha256']
+              assert artifact.stat().st_size==record['size']
+              assert record['source_inputs'], 'Missing runtime source identity'
+              for path,expected in record['source_inputs'].items():
+                  assert hashlib.sha256((root/path).read_bytes()).hexdigest()==expected, path
+              receipts.append({'provenance':relative,'sha256':actual,'artifact':record['artifact'],'size':record['size'],'source_commit':record.get('source_commit'),'inputs_matched':len(record['source_inputs'])})
+          (root/'build/ultima-storage-windows/runtime.json').write_text(json.dumps(receipts,indent=2)+'\n')
+          print('Native/backend source and byte identities verified')
+          PY
+      - name: Acquire and verify pinned official Windows Godot
+        timeout-minutes: 7
+        run: |
+          curl --fail --location --retry 2 --connect-timeout 30 --max-time 300 \
+            --output "$RUNNER_TEMP/ultima-godot.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,sys
+          sys.path.insert(0,str(pathlib.Path('tools/ci').resolve()))
+          from run_windows_godot_regressions import prepare_godot
+          wrapper,identity=prepare_godot(pathlib.Path(os.environ['RUNNER_TEMP'])/'ultima-godot.zip')
+          engine=wrapper.with_name('Godot_v4.7-stable_win64.exe')
+          actual=hashlib.sha256(engine.read_bytes()).hexdigest()
+          assert actual=='b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8'
+          assert subprocess.check_output([str(engine),'--version'],text=True,timeout=15).strip()=='4.7.stable.official.5b4e0cb0f'
+          identity.update(executed_engine=str(engine),executed_engine_sha256=actual,process_role='direct engine; not console wrapper')
+          pathlib.Path('build/ultima-storage-windows/engine.json').write_text(json.dumps(identity,indent=2)+'\n')
+          with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as stream:stream.write('GODOT_BIN='+str(engine)+'\n')
+          PY
+      - name: Execute actual Windows failure and recovery populations
+        timeout-minutes: 12
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess
+          root=pathlib.Path.cwd();out=root/'build/ultima-storage-windows';engine=os.environ['GODOT_BIN']
+          failures=[];summaries=[]
+          campaigns=[('recorder','run_recorder_storage_qualification.py',5),('capture','run_microscenario_capture_qualification.py',4),('tower','run_tower_observation_qualification.py',4)]
+          for name,runner,count in campaigns:
+              command=['python','tools/ci/'+runner,'--godot',engine,'--project','godot','--evidence',str(out/name)]
+              result=subprocess.run(command,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=240)
+              (out/(name+'-runner.log')).write_text(result.stdout+result.stderr,encoding='utf-8')
+              report_path=out/name/'report.json'
+              report=json.loads(report_path.read_text()) if report_path.is_file() else {}
+              passed=result.returncode==0 and report.get('status')=='passed' and report.get('completed') is True and len(report.get('cases',[]))==count
+              if name=='recorder':passed=passed and report.get('passed') is True
+              summaries.append({'campaign':name,'passed':passed,'exit':result.returncode,'cases':len(report.get('cases',[])),'expected_cases':count,'command':command})
+              if not passed:failures.append(name)
+          for script,marker in [('test_workbench_file_transaction.gd','FILE_TRANSACTION_RESULT '),('test_gameplay_recorder.gd','GAMEPLAY_RECORDER_RESULT ')]:
+              profile=out/(script+'.profile');profile.mkdir()
+              env=dict(os.environ,APPDATA=str(profile),XDG_DATA_HOME=str(profile),XDG_CONFIG_HOME=str(profile/'config'),XDG_CACHE_HOME=str(profile/'cache'))
+              command=[engine,'--headless','--audio-driver','Dummy','--path',str(root/'godot'),'--script','res://tests/'+script]
+              result=subprocess.run(command,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=120)
+              log=result.stdout+result.stderr;(out/(script+'.log')).write_text(log,encoding='utf-8')
+              lines=[line[len(marker):] for line in log.splitlines() if line.startswith(marker)]
+              record=json.loads(lines[-1]) if len(lines)==1 else {}
+              passed=result.returncode==0 and len(lines)==1 and record.get('checks',0)>0 and record.get('failures') in (0,[]) and not re.search(r'SCRIPT ERROR|(?:^|\n)ERROR:|Parse Error|Failed to load script|Error loading extension',log)
+              summaries.append({'test':script,'passed':passed,'exit':result.returncode,'result':record,'command':command})
+              if not passed:failures.append(script)
+          source=json.loads((out/'source.json').read_text())
+          changed=[path for path,digest in source['inputs'].items() if hashlib.sha256((root/path).read_bytes()).hexdigest()!=digest]
+          runtime=json.loads((out/'runtime.json').read_text())
+          changed += [row['artifact'] for row in runtime if hashlib.sha256((root/row['artifact']).read_bytes()).hexdigest()!=row['sha256']]
+          engine_identity=json.loads((out/'engine.json').read_text())
+          if hashlib.sha256(pathlib.Path(engine).read_bytes()).hexdigest()!=engine_identity['executed_engine_sha256']:changed.append('executed-Godot-engine')
+          if changed:failures.append('changed-execution-inputs')
+          report={'product_sha':source['product_sha'],'product_tree':source['product_tree'],'carrier_sha':source['carrier_sha'],'platform':'windows','completed':True,'passed':not failures,'failures':failures,'changed_inputs':changed,'results':summaries,'scope':'Actual Windows file-sharing refusal/recovery and direct-engine interruption; injected retry timing remains separately labelled; no power-loss or physical-display acceptance.'}
+          (out/'qualification.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps({'passed':report['passed'],'failures':failures,'campaigns':summaries},indent=2))
+          raise SystemExit(bool(failures))
+          PY
+      - name: Preserve all original outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ultima-storage-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/ultima-storage-windows/
+          if-no-files-found: error
+          retention-days: 90
