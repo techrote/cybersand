@@ -4,9 +4,11 @@ extends RefCounted
 var _workbench: WeakRef
 var _source_identity := ""
 var _native_path := ""
+var _gameplay := preload("res://scripts/material_gameplay_lab_controller.gd").new()
 
 func bind(workbench: Control) -> void:
 	_workbench = weakref(workbench)
+	_gameplay.bind(workbench)
 	_native_path = "res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
 	var digest: String = FileAccess.get_sha256(_native_path) if FileAccess.file_exists(_native_path) else ""
 	_source_identity = "native-file-sha256:" + digest if digest.length() == 64 else ""
@@ -52,4 +54,12 @@ func cancel_material_audition(request_id: String) -> Dictionary:
 func request_material_audition_demo(scene_id: String) -> Dictionary:
 	var owner: Variant = _owner()
 	if owner == null: return {"ok":false,"error":"The Workbench has closed."}
-	return owner.load_material_audition_demo(scene_id)
+	var result: Dictionary = owner.load_material_audition_demo(scene_id)
+	_gameplay.note_load(scene_id,result)
+	return result
+
+func material_gameplay_state() -> Dictionary:
+	return _gameplay.state()
+
+func request_material_gameplay_intervention(scene_id: String,index: int) -> Dictionary:
+	return _gameplay.intervene(scene_id,index)
