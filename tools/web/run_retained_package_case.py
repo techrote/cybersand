@@ -35,6 +35,48 @@ def sha256(path: Path) -> str:
     return value.hexdigest()
 
 
+def external_preview_identity(path: Path, application: Path) -> dict:
+    """Bind an optional transport to this harness, independently of its application."""
+    if not path.is_absolute():
+        raise ValueError("External Windows preview must be an absolute path")
+    path = path.resolve(strict=True)
+    if not path.is_file() or path.suffix.lower() != ".ps1":
+        raise ValueError("External Windows preview must be an existing PowerShell file")
+    if path.is_relative_to(application.resolve()):
+        raise ValueError("External Windows preview must be outside the sealed application")
+    relative = path.relative_to(ROOT.resolve()).as_posix()
+    commit = git("rev-parse", "HEAD")
+    # Honor the repository's explicit eol=crlf checkout policy while retaining
+    # the actual executed bytes' SHA256 as a separate before/after identity.
+    committed_blob = git("rev-parse", commit + ":" + relative)
+    if git("hash-object", "--path=" + relative, str(path)) != committed_blob:
+        raise ValueError("External Windows preview differs from its committed harness source")
+    return {"path": str(path), "sha256": sha256(path), "source_commit": commit,
+            "source_tree": git("rev-parse", commit + "^{tree}"), "source_path": relative}
+
+
+def preview_transport_matches(requested: dict | None, observed: dict | None,
+                              application: Path, browser_output: Path) -> bool:
+    if requested is None:
+        return True
+    if not isinstance(observed, dict):
+        return False
+    evidence = observed.get("external_script_evidence")
+    if (not isinstance(evidence, dict)
+            or evidence.get("path") != "external-preview/Start-WebPreview.ps1"
+            or evidence.get("sha256") != requested["sha256"]):
+        return False
+    retained_script = (browser_output / evidence["path"]).resolve(strict=True)
+    if (not retained_script.is_relative_to(browser_output.resolve())
+            or not retained_script.is_file() or sha256(retained_script) != requested["sha256"]):
+        return False
+    return (observed.get("kind") == "external-windows-powershell"
+            and observed.get("external_script") == requested
+            and observed.get("external_script_unchanged") is True
+            and observed.get("sealed_snapshot_unchanged") is True
+            and external_preview_identity(Path(requested["path"]), application) == requested)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, required=True)
@@ -50,9 +92,13 @@ def main() -> int:
                         default="reference")
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--windows-preview", action="store_true")
+    parser.add_argument("--windows-preview-script", type=Path,
+                        help="Optional committed external PowerShell transport; sealed application remains unchanged")
     parser.add_argument("--skip-core-interaction", action="store_true")
     parser.add_argument("--timeout-seconds", type=int, default=1200)
     args = parser.parse_args()
+    if args.windows_preview_script is not None and not args.windows_preview:
+        parser.error("--windows-preview-script requires --windows-preview")
     if args.chromium_graphics != "swiftshader" and args.browser != "chromium":
         parser.error("--chromium-graphics platform-default requires Chromium")
     if not 30 <= args.timeout_seconds <= 1800:
@@ -63,6 +109,7 @@ def main() -> int:
     if git("status", "--porcelain", "--untracked-files=no"):
         raise ValueError("Independent qualification requires a clean committed harness")
     directory = args.directory.resolve()
+    preview_script = external_preview_identity(args.windows_preview_script, directory) if args.windows_preview_script else None
     identity = verify_export(directory)
     if (identity["source_commit"] != args.expected_commit
             or identity["source_tree"] != args.expected_tree
@@ -95,6 +142,8 @@ def main() -> int:
         "browser": args.browser, "scenario": args.scenario,
         "presentation_requested": args.presentation,
         "chromium_graphics_requested": args.chromium_graphics if args.browser == "chromium" else None,
+        "preview_transport_requested": preview_script,
+        "preview_transport_source_blob": git("rev-parse", "HEAD:" + preview_script["source_path"]) if preview_script else None,
         "status": "running", "qualification_pass": False,
         "scope": "This named case only. Original source-bound failures remain separate. "
                  "The immutable application is not relabelled to this harness revision.",
@@ -119,6 +168,8 @@ def main() -> int:
     for flag in ("headed", "windows_preview", "skip_core_interaction"):
         if getattr(args, flag):
             command.append("--" + flag.replace("_", "-"))
+    if preview_script:
+        command += ["--windows-preview-script", preview_script["path"]]
     receipt["command"] = command
     save()
     started = time.monotonic()
@@ -158,6 +209,10 @@ def main() -> int:
                                           "vendor": item.get("browser", {}).get("vendor")}
                                          for item in report.get("observations", []) if isinstance(item, dict)]
         receipt["graphics_observation_scope"] = "WebGL renderer/vendor readback, separate from the requested mode; absent readback does not establish a backend or hardware acceleration."
+        receipt["preview_transport"] = report.get("preview_transport")
+        receipt["preview_transport_matches"] = preview_transport_matches(preview_script, report.get("preview_transport"), directory, output / "browser")
+        receipt["http_non_success_responses"] = report.get("http_non_success_responses", [])
+        receipt["http_response_scope"] = report.get("http_response_scope")
         receipt["failed_checks"] = [item for item in report.get("checks", [])
                                     if isinstance(item, dict) and item.get("ok") is False]
         receipt["failure"] = report.get("failure")
@@ -166,10 +221,11 @@ def main() -> int:
         passed = (code == 0 and report.get("status") == "passed"
                   and receipt["application_identity_matches"] and receipt["presentation_matches"]
                   and receipt["chromium_graphics_matches"] and receipt["unchanged_application_after_case"]
+                  and receipt["preview_transport_matches"]
                   and receipt["checks_completed"] > 0 and not receipt["failed_checks"])
         receipt["status"] = "passed" if passed else "failed"
         receipt["qualification_pass"] = passed
-    except (subprocess.TimeoutExpired, OSError, ValueError, KeyError) as error:
+    except (subprocess.SubprocessError, OSError, ValueError, KeyError) as error:
         receipt["status"] = "failed"
         receipt["error"] = str(error)
     finally:

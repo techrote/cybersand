@@ -1,6 +1,8 @@
-param([int]$Port = 8000, [switch]$NoOpen)
+param([int]$Port = 8000, [switch]$NoOpen, [string]$Root = $PSScriptRoot)
 $ErrorActionPreference = 'Stop'
-$root = [IO.Path]::GetFullPath($PSScriptRoot) + [IO.Path]::DirectorySeparatorChar
+# An external corrected transport can serve an unchanged sealed evaluator.
+# The default remains this script's directory; all payload validation follows.
+$root = [IO.Path]::GetFullPath($Root).TrimEnd('\','/') + [IO.Path]::DirectorySeparatorChar
 function Get-PayloadFile([string]$Name) {
     if ([string]::IsNullOrEmpty($Name) -or $Name.Contains('\') -or $Name.Contains(':') -or $Name.StartsWith('/') -or
         @($Name.Split('/') | Where-Object { $_ -in @('', '.', '..') }).Count -gt 0) { throw "Invalid payload path: $Name" }
@@ -155,6 +157,12 @@ using System.Threading;
 namespace CyberSandPreview {
     public sealed class LoopbackServer {
         private const int HeaderLimit = 16384;
+        private const int ActiveTransfers = 8;
+        private const int PendingCapacity = 64;
+        // A short worker-start burst may wait; an unadmitted socket cannot
+        // occupy the queue behind slow transfers indefinitely. Receive and
+        // transfer deadlines below begin only after a worker takes the socket.
+        private const int PendingMilliseconds = 5000;
         private const int HeaderMilliseconds = 5000;
         // Deadline for network writes in the file transfer loop; filesystem calls can block independently.
         private const int TransferMilliseconds = 30000;
@@ -163,9 +171,20 @@ namespace CyberSandPreview {
         private readonly HashSet<string> files;
         private readonly List<TcpListener> listeners = new List<TcpListener>();
         private readonly List<Thread> acceptors = new List<Thread>();
+        private readonly List<Thread> workers = new List<Thread>();
+        private sealed class PendingClient {
+            public readonly TcpClient Client;
+            public readonly long AcceptedMilliseconds;
+            public PendingClient(TcpClient client, long acceptedMilliseconds) {
+                Client = client;
+                AcceptedMilliseconds = acceptedMilliseconds;
+            }
+        }
+        private readonly Queue<PendingClient> pending = new Queue<PendingClient>();
+        private readonly Stopwatch admissionClock = Stopwatch.StartNew();
+        private Timer pendingTimer;
         private readonly HashSet<TcpClient> clients = new HashSet<TcpClient>();
         private readonly object clientGate = new object();
-        private readonly SemaphoreSlim slots = new SemaphoreSlim(8, 8);
         private volatile bool running;
         public bool IsRunning { get { return running; } }
         public string Failure { get; private set; }
@@ -190,6 +209,13 @@ namespace CyberSandPreview {
                 AddListener(IPAddress.Loopback);
                 if (Socket.OSSupportsIPv6) AddListener(IPAddress.IPv6Loopback);
                 running = true;
+                for (int i = 0; i < ActiveTransfers; i++) {
+                    Thread worker = new Thread(ServePending);
+                    worker.IsBackground = true;
+                    workers.Add(worker);
+                    worker.Start();
+                }
+                pendingTimer = new Timer(delegate(object ignored) { ExpirePending(); }, null, 100, 100);
                 foreach (TcpListener listener in listeners) {
                     TcpListener current = listener;
                     Thread thread = new Thread(delegate() { Accept(current); });
@@ -216,7 +242,19 @@ namespace CyberSandPreview {
                     return;
                 } catch (ObjectDisposedException) { return; }
                 client.NoDelay = true;
-                if (!slots.Wait(0)) {
+                bool admitted = false;
+                lock (clientGate) {
+                    if (running) {
+                        ExpirePendingLocked();
+                        if (pending.Count < PendingCapacity) {
+                            clients.Add(client);
+                            pending.Enqueue(new PendingClient(client, admissionClock.ElapsedMilliseconds));
+                            admitted = true;
+                            Monitor.Pulse(clientGate);
+                        }
+                    }
+                }
+                if (!admitted) {
                     try {
                         using (NetworkStream stream = client.GetStream()) {
                             stream.WriteTimeout = 1000;
@@ -226,8 +264,34 @@ namespace CyberSandPreview {
                     finally { client.Close(); }
                     continue;
                 }
-                lock (clientGate) { clients.Add(client); }
-                ThreadPool.QueueUserWorkItem(delegate(object ignored) { Serve(client); });
+            }
+        }
+        private void ServePending() {
+            while (true) {
+                TcpClient client;
+                lock (clientGate) {
+                    while (running && pending.Count == 0) Monitor.Wait(clientGate);
+                    if (!running) return;
+                    ExpirePendingLocked();
+                    if (pending.Count == 0) continue;
+                    client = pending.Dequeue().Client;
+                }
+                Serve(client);
+            }
+        }
+        private void ExpirePending() {
+            lock (clientGate) {
+                if (running) ExpirePendingLocked();
+            }
+        }
+        private void ExpirePendingLocked() {
+            long now = admissionClock.ElapsedMilliseconds;
+            while (pending.Count != 0 && now - pending.Peek().AcceptedMilliseconds >= PendingMilliseconds) {
+                TcpClient expired = pending.Dequeue().Client;
+                clients.Remove(expired);
+                // No header has been admitted. Close without adding a response
+                // writer which could itself make expired admission unbounded.
+                expired.Close();
             }
         }
         private static string ReadHeader(NetworkStream stream, Socket socket) {
@@ -383,7 +447,6 @@ namespace CyberSandPreview {
             finally {
                 client.Close();
                 lock (clientGate) { clients.Remove(client); }
-                slots.Release();
             }
         }
         private static void Headers(NetworkStream stream, int status, string type, long length) {
@@ -417,11 +480,20 @@ namespace CyberSandPreview {
         }
         public void Stop() {
             running = false;
+            if (pendingTimer != null) pendingTimer.Dispose();
             foreach (TcpListener listener in listeners) listener.Stop();
             lock (clientGate) {
                 foreach (TcpClient client in clients) client.Close();
+                pending.Clear();
+                Monitor.PulseAll(clientGate);
             }
             foreach (Thread thread in acceptors) thread.Join(1000);
+            Stopwatch joining = Stopwatch.StartNew();
+            foreach (Thread worker in workers) {
+                int remaining = 1000 - (int)joining.ElapsedMilliseconds;
+                if (remaining <= 0) break;
+                worker.Join(remaining);
+            }
         }
     }
 }
