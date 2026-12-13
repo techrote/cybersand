@@ -9,7 +9,7 @@ const EXCLUDED={
   whole_desktop_parity:'Not claimed by these bounded capability cases.'
 };
 function scope(report,text){report.qualification_scope=text+(report.core_interaction?.omitted?'; basic interaction explicitly omitted':'');}
-async function prepare(context,kind){
+export async function prepareCellular(context,kind){
   const {page,report,deadline,clickControl,setPaused,snapshot,check}=context;
   await setPaused(true);
   const before=await snapshot(kind+'-cellular-owner');
@@ -33,19 +33,19 @@ async function prepare(context,kind){
     frame,{timeout:Math.min(deadline(),30000)});
 }
 export async function runCellularArtScenario(context){
-  await prepare(context,'cellular-art');
+  await prepareCellular(context,'cellular-art');
   scope(context.report,'cellular-only-ordinary-direct-json-and-offline-art-native-authoring');
   // Reuse every original Direct JSON, bounded native focus, zero-write preview,
   // approved-stage readback and original traffic-download predicate verbatim.
   await runAdvancedFeatureScenarios({...context,cellularArtOnly:true});
 }
 export async function runCellularGeneratorScenario(context){
-  await prepare(context,'cellular-generator');
+  await prepareCellular(context,'cellular-generator');
   scope(context.report,'cellular-only-ordinary-gen007-native-preview-install-and-progression');
   await runModernFeatureScenarios({...context,generatorOnly:true});
 }
 export async function runCellularMaterialsScenario(context){
-  await prepare(context,'cellular-materials');
+  await prepareCellular(context,'cellular-materials');
   await runMaterialAuditionScenario(context);
   scope(context.report,'cellular-only-current-native-material-audition-and-original-profile-roundtrip');
 }
