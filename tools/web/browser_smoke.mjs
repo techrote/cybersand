@@ -20,6 +20,8 @@ import {returnToLauncher} from './workbench_navigation.mjs';
 import {runCellularArtScenario,runCellularGeneratorScenario,runCellularMaterialsScenario} from './cellular_feature_scenarios.mjs';
 import {runCellularStrataScenario} from './cellular_strata_scenario.mjs';
 
+import {installStrataWebGlCpuTiming} from './strata_webgl_cpu_timing.mjs';
+
 const args = new Map();
 for (let i=2;i<process.argv.length;i+=2) args.set(process.argv[i],process.argv[i+1]);
 const output = resolve(args.get('--output'));
@@ -54,7 +56,7 @@ report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','strata_webgl_cpu_timing.mjs','modern_feature_scenarios.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs','cellular_feature_scenarios.mjs','cellular_strata_scenario.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -78,7 +80,7 @@ const snapshot = async (label,observedPage=page) => {
       if(pool)pthreadPool={running:pool.runningWorkers?.length??null,unused:pool.unusedWorkers?.length??null,
         finished:pool.finishedThreads?.size??null,pthreads:Object.keys(pool.pthreads||{}).length};
     }catch{}
-    return {state:window.cybersand||null,browser:{
+    return {state:window.cybersand||null,...(window.__cybersandStrataGlTiming?{webgl_cpu_timing:window.__cybersandStrataGlTiming}:{}),browser:{
       raf_intervals_ms:window.__cybersandBrowser.raf.slice(),
       workers_created:window.__cybersandBrowser.workers_created,
       workers_active:window.__cybersandBrowser.workers_active,
@@ -325,6 +327,11 @@ try {
       if(event.target instanceof HTMLCanvasElement)window.__cybersandBrowser.last_canvas_pointer_up_ms=performance.now();
     },true);
   });
+  if(process.env.CYBERSAND_WEB_STRATA_GL_CPU_TIMING==='1'){
+    if(scenario!=='cellular-strata'||report.build_info.profile!=='compat')throw new Error('WebGL CPU timing is a separate compatibility STRATA diagnostic only');
+    report.webgl_cpu_timing_scope='Instrumented main-thread WebGL2 synchronous API wall times; no GPU fences or additional GL queries. Instrumentation overhead is not an ordinary qualification or hardware benchmark.';
+    await installStrataWebGlCpuTiming(context);
+  }
   url.searchParams.set('web_test','1');
   if(scenario==='performance')url.searchParams.set('web_performance_test','1');
   if(scenario==='material-corpus')url.searchParams.set('web_material_corpus_test','1');
