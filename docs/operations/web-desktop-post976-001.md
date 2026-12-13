@@ -65,8 +65,10 @@ credited only to the refusal case.
 
 ## Feature support register
 
-This initial checkpoint records implementation targets; current-source runtime
-qualification will be added with exact run and artifact identities.
+This register separates implementation from ordinary browser qualification.
+The first real Chromium execution reached the launcher and native Workbench,
+then failed its interactive rendering witness. Its precise source and software
+graphics environment are recorded below; later candidates require their own runs.
 
 | Capability | Admitted desktop | Compatibility Web | Threaded Web |
 |---|---|---|---|
@@ -307,3 +309,32 @@ Chromium and headed Windows Firefox feature/persistence/performance populations
 remain intact, including same-browser contention. This avoids requiring a second
 runner allocation before the first browser startup signal and does not substitute
 Linux Firefox for the historical Windows comparison.
+
+### First actual Chromium failure and rendering investigation
+
+The compatibility performance case on source
+`8348b17e96b527ea0e69ad2e79a33d39b8c95454` failed in
+[job 150985927137](https://github.com/techrote/cybersand/actions/runs/49083345394/job/150985927137).
+Chromium 141.0.7390.37 used forced ANGLE/Vulkan SwiftShader at 1600 × 1000,
+not a hardware GPU. The genuine launcher screenshot, native extension startup,
+two original 120-tick native-reference rows and Workbench installation passed.
+The following Workbench screenshot exceeded its original 60-second deadline.
+There were no reported page errors or request failures in that report.
+
+The paused, empty 512 × 512 Workbench stayed at native tick zero. Across
+105.084 seconds, only 13 process callbacks were observed. Recent RAF intervals
+were approximately 7.35–7.62 seconds, with a 14.85-second maximum. Last-completed
+Main and synchronous-owner CPU samples were below one millisecond; these samples
+overlap and are not an accounting of all browser work. This points toward the
+rendering/driver path, but does not by itself prove a particular shader or effect
+caused the stall. Godot reports `opengl3` in Web, selecting the original
+`full_crossfade` shader; the accepted Windows ANGLE path is selected only by
+`opengl3_angle`. Controlled comparisons retain the original failure and source.
+
+Artifact `16664883578` preserves the report, observations and launcher screenshot;
+its outer ZIP SHA-256 is
+`2239c25c22a8b195f2b44859ac2f8de4e6fd75b5bf9e754726c205bc33c7909e`.
+The 480² and 960² native reference rows completed at 11.334 and 9.481 diagnostic
+completions per second. Their fixed execution counts and terminal hashes remain
+intact. Those diagnostic rates are not interactive frame rates and do not
+discharge ordinary painting, persistence or Firefox qualification.

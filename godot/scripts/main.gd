@@ -10087,6 +10087,22 @@ func install_browser_pacing_control(parent: Container) -> void:
 	pacing.tooltip_text = "Bounds fixed simulation steps between browser display/input frames. Under load, game time may advance slower than wall time; native and physical time steps do not change."
 	pacing.item_selected.connect(func(index: int) -> void: set_browser_catchup_budget(pacing.get_item_id(index)))
 	row.add_child(pacing)
+	var effects := HFlowContainer.new()
+	parent.add_child(effects)
+	var glow := CheckBox.new()
+	glow.name = "BrowserGlow"
+	glow.text = "Glow"
+	glow.set_pressed_no_signal(glow_enabled)
+	glow.tooltip_text = "Presentation only: enable the existing emissive glow passes. Native materials and simulation timing stay unchanged."
+	glow.toggled.connect(set_glow_enabled)
+	effects.add_child(glow)
+	var vapour := CheckBox.new()
+	vapour.name = "BrowserVapourTrails"
+	vapour.text = "Vapour trails"
+	vapour.set_pressed_no_signal(vapour_trail_enabled)
+	vapour.tooltip_text = "Presentation only: remember fading Steam and Smoke afterimages. Turning this off clears visual history without changing native cells."
+	vapour.toggled.connect(set_vapour_trail_enabled)
+	effects.add_child(vapour)
 
 func _show_browser_runtime_refusal(reason: String) -> void:
 	worker_start_error = ERR_INVALID_PARAMETER
