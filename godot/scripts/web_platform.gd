@@ -370,6 +370,10 @@ func _refresh_capabilities() -> void:
 		_capabilities = decoded
 		_capabilities["threads"] = OS.has_feature("threads")
 		_capabilities["native_available"] = ClassDB.class_exists("CyberNativeCellWorld")
+		_capabilities["rapier_available"] = ClassDB.class_exists("RapierPhysicsServer2D")
+		_capabilities["mechanical_structures"] = false
+		_capabilities["max_canvas_side"] = 2048
+		_capabilities["simulation_ownership"] = "synchronous bounded browser callback"
 
 
 func request_file_import(accept: String = ".json", max_bytes: int = 33554432) -> Error:

@@ -238,6 +238,13 @@ func _button(row: Control, caption: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.focus_mode = Control.FOCUS_ALL
 	button.text = caption
+	if OS.has_feature("web"):
+		if caption in ["Structures / Mechanics…","Reciprocal assembly…"]:
+			button.disabled = true
+			button.tooltip_text = "This tool requires the desktop owner or external executable. It is unavailable in this browser evaluator."
+		elif not ClassDB.class_exists(&"RapierPhysicsServer2D") and caption in ["Boating…","Configuration…","Place at X/Y","Replace with model","Save reset spawn","Use body position","Move to X/Y"]:
+			button.disabled = true
+			button.tooltip_text = "Actor and vehicle physics require a source-built Rapier browser runtime; this evaluator supports native cellular simulation."
 	button.pressed.connect(func() -> void:
 		_commit_field(button.get_viewport())
 		action.call())
@@ -411,13 +418,15 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Reload JSON + reset",reload_definitions)
 	row = _row(_details)
 	for axis: String in ["New width","height"]:
-		_extent.append(_spin(row,axis,SpinBox.new(),512,Setup.MAX_CANVAS_SIDE,64,2048))
+		_extent.append(_spin(row,axis,SpinBox.new(),512,Setup.CanvasLimits.maximum_side(),64,512 if OS.has_feature("web") else 2048))
 	_name.text = "my-canvas"
 	_name.custom_minimum_size.x = 150
 	_name.focus_entered.connect(_cancel)
 	row.add_child(_name)
 	var save_start_button := _button(row,"Save start [Ctrl+S]",save_setup)
 	var load_start_button := _button(row,"Load start",load_setup)
+	if OS.has_feature("web"):
+		host.install_browser_pacing_control(_details)
 	save_start_button.tooltip_text = water_lab.AUTHORED_WATER_SCOPE
 	load_start_button.tooltip_text = water_lab.AUTHORED_WATER_SCOPE
 	add_child(_generated_dialog)
@@ -437,6 +446,11 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_name.tooltip_text = "Name of the authored starting map; Save does not capture evolved simulation."
 	save_start_button.reparent(paint_editor)
 	load_start_button.reparent(paint_editor)
+	if OS.has_feature("web"):
+		_button(paint_editor,"Download start…",download_browser_start)
+		_button(paint_editor,"Import start…",import_browser_start)
+		save_start_button.tooltip_text += " Browser synchronization is requested separately; keep a downloaded copy."
+		_label(paint_editor,"Browser files · authored layouts; evolved checkpoints use Persistent areas")
 	var import_boat_button := _button(paint_editor,"Import Pixelboats v1 start",import_pixelboats_predecessor)
 	import_boat_button.tooltip_text = "Explicitly import an exact PR #814 authored start under a new name. Preserves the original file; rechecks current five-body geometry and capacity. Does not import live physics snapshots."
 	_flatten_button = _button(paint_editor,"Flatten / Bake History…",_flatten_pressed)
@@ -487,6 +501,10 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
 	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
+	if OS.has_feature("web"):
+		_processor_label = "%d browser-reported logical CPUs" % CyberWebCapabilities.reported_logical_threads()
+		var identity: Dictionary = preload("res://scripts/web_capture_identity.gd").read()
+		binary_hash = str(identity.get("native",{}).get("wasm_sha256","unavailable"))
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
 	workspace_layout.finish_mount()
 	actions = preload("res://scripts/workbench_actions.gd").new()
@@ -1145,6 +1163,8 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {},
 		restore_accepted_water: bool = false) -> bool:
+	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D") and not candidate.get("actors",[]).is_empty():
+		return refuse("This browser evaluator supports native materials and Water. Actor and vehicle definitions need a qualified Rapier runtime; the current world is retained.")
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
 		if not checkpoint.is_empty() or not saved_bodies.is_empty():
@@ -1949,6 +1969,9 @@ func save_setup() -> bool:
 		if material_state.get("changes_behavior",false):
 			message += ". Material audition profile is separate: save it in Materials Lab and reapply after loading."
 	message += ". " + water_lab.AUTHORED_WATER_SCOPE
+	if OS.has_feature("web"):
+		preload("res://scripts/web_platform.gd").ensure(get_tree()).flush_user_storage()
+		message += " Browser synchronization requested; download a portable copy before reloading."
 	return true
 
 func _authored_load_feedback(accepted: bool) -> bool:
@@ -2685,3 +2708,40 @@ func _process(_delta: float) -> void:
 		_detail_label.text += "\nWorld limits · %s bodies, %s proxies, %s raster cells · arrivals %s bytes" % [
 			gcr.get("body_limit","—"),gcr.get("proxy_limit","—"),gcr.get("world_mask_cell_limit","—"),gcr.get("arrival_storage_bytes","—")]
 		_detail_label.text += "\n" + _participation_report(host.latest_snapshot)
+
+
+func download_browser_start() -> bool:
+	if not save_setup(): return false
+	var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(self,Setup._path(_name.text),_name.text+".cybersand")
+	if error != OK: return refuse("Could not download authored start: " + error_string(error))
+	message = "Download requested for " + _name.text + ".cybersand. This is the authored start, not evolved simulation state."
+	return true
+
+
+func import_browser_start() -> bool:
+	if not _editable(): return false
+	var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".cybersand,.json",preload("res://scripts/workbench_browser_files.gd").LIMIT,_browser_start_selected,refuse)
+	if error != OK: return refuse("Could not open the browser file picker: " + error_string(error))
+	message = "Choose a CyberSand authored start. The current scene is retained until validation succeeds."
+	return true
+
+
+func _browser_start_selected(filename: String, bytes: PackedByteArray) -> void:
+	if not _editable(): return
+	var result: Dictionary = preload("res://scripts/workbench_browser_files.gd").read_bytes(bytes)
+	if result.has("error"):
+		refuse("Import refused: " + str(result.error))
+		return
+	var admitted := true
+	if result.get("layered",false):
+		admitted = ensure_strata().load_document(result)
+	elif result.get("flattened",false):
+		admitted = apply(result.setup,false,0,false,false,{},result.baseline)
+	elif result.get("generated",false):
+		_generated_dialog.open_saved(result.setup,result.generation)
+	else:
+		admitted = apply(result.setup)
+	if not admitted: return
+	# Imported files never replace a previously saved name implicitly. Save is
+	# an explicit subsequent action after the ordinary native admission.
+	message = "Validated import from " + filename + "; ordinary native admission is pending. Save start records it under the chosen name."

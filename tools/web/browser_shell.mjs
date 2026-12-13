@@ -145,6 +145,8 @@ export function installBrowserPanel(win = window, doc = document) {
       <p id="cybersand-browser-storage-detail" class="cybersand-browser-muted"></p>
       <button id="cybersand-browser-protect" type="button" disabled>Ask for eviction protection</button>
       <p id="cybersand-browser-origin" class="cybersand-browser-muted"></p>
+      <h3>Application capabilities</h3>
+      <p id="cybersand-browser-capabilities" class="cybersand-browser-muted"></p>
       <h3>Files and controls</h3>
       <p>Use the Workbench download/import controls for authored starts. Persistent areas has Save &amp; download checkpoint; restore it from the launcher using the matching evaluator.</p>
       <p>F2 returns to the launcher. Click the canvas to restore keyboard focus. Escape leaves fullscreen through the browser.</p>
@@ -200,7 +202,7 @@ export function installBrowserPanel(win = window, doc = document) {
   const getCapabilities = () => {
     try {
       const encoded = win.CyberSandPlatform?.capabilities?.();
-      if (typeof encoded === 'string') return JSON.parse(encoded);
+      if (typeof encoded === 'string') return {...(win.cybersand?.capabilities || {}), ...JSON.parse(encoded)};
     } catch { /* The startup snapshot below can still explain unavailable storage. */ }
     return win.cybersand?.capabilities ?? null;
   };
@@ -221,6 +223,12 @@ export function installBrowserPanel(win = window, doc = document) {
   function update() {
     const state = observedState();
     const storage = storageSummary(state.capabilities, isolated);
+    const capabilities = state.capabilities || {};
+    element(panel, '#cybersand-browser-capabilities').textContent = capabilities.native_available === false
+      ? 'The current native runtime is unavailable. Read the startup failure before opening a World.'
+      : capabilities.rapier_available === false
+        ? 'Native materials, Water, painting and authored files · canvas sides up to 2048. Actor and vehicle physics require a qualified Rapier runtime. Mechanical Structures and external executable tools require desktop.'
+        : 'Canvas sides up to 2048. Available controls reflect this evaluator; implemented features still need their own browser qualification. Mechanical Structures and external executable tools require desktop.';
     const profile = isolated ? {heading: 'Transient isolated session', detail: 'No persistent profile is mounted here.'} : profileSummary(state);
     element(panel, '#cybersand-browser-save-heading').textContent = profile.heading;
     element(panel, '#cybersand-browser-save-detail').textContent = profile.detail;

@@ -412,9 +412,8 @@ var _palette_cache_requested := not OS.has_feature("web") \
 @onready var test_rigid_body_2: RigidBody2D = $RigidBodies/TestBody2
 @onready var test_rigid_body_3: RigidBody2D = $RigidBodies/TestBody3
 
-# Desktop construction samples the current native capacity before entering the
-# tree. The browser constructs its gameplay World in its synchronous controller.
-var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(not OS.has_feature("web"))
+# Both platforms construct the current native World; only execution ownership differs.
+var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(true)
 var gameplay_recorder = GameplayRecorder.new()
 var recording_button: Button
 var player_environment_panel
@@ -977,6 +976,12 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {},
 		pixelboat_checkpoint: Dictionary = {}, restore_accepted_water: bool = false) -> bool:
 	if shared_workbench == null: return false
+	if OS.has_feature("web") and (extent.x > 2048 or extent.y > 2048):
+		microscenario_error = "The browser evaluator supports canvas sides up to 2048 cells."
+		return false
+	if _web_cellular_only() and not actors.is_empty():
+		microscenario_error = "This cellular browser evaluator has no source-built Rapier runtime. Actor and vehicle authoring requires a qualified physics evaluator."
+		return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
 		if not refused.is_empty():
@@ -2057,6 +2062,12 @@ func recording_configuration() -> Dictionary:
 
 
 func toggle_gameplay_recording() -> void:
+	if OS.has_feature("web"):
+		var reason := "Native gameplay recording requires the desktop Workbench. Download start keeps the authored layout."
+		if shared_workbench != null: shared_workbench.refuse(reason)
+		else: microscenario_error = reason
+		_refresh_recording_button()
+		return
 	if gameplay_recorder.is_active():
 		var current_status: Dictionary = gameplay_recorder.status()
 		if bool(current_status.get("accepting", false)):
@@ -2081,6 +2092,11 @@ func toggle_gameplay_recording() -> void:
 
 func _refresh_recording_button() -> void:
 	if recording_button == null or (shared_workbench != null and not recording_button.is_visible_in_tree()):
+		return
+	if OS.has_feature("web"):
+		recording_button.disabled = true
+		recording_button.text = "Recording · desktop"
+		recording_button.tooltip_text = "Download start retains the authored layout; native gameplay recording requires desktop."
 		return
 	var recorder_status: Dictionary = gameplay_recorder.status()
 	recording_button.disabled = bool(recorder_status.get("finalizing", false))
@@ -2268,6 +2284,13 @@ var render_snapshot_hz: int = RENDER_SNAPSHOT_HZ_PRESETS[render_snapshot_hz_inde
 var status_accumulator: float = 0.0
 var upload_time_ms: float = 0.0
 var last_uploaded_revision: int = -1
+var _browser_previous_catchup_budget: int = -1
+var browser_catchup_budget: int = 0
+var _web_process_callback_count: int = 0
+var _web_process_last_usec: int = 0
+var _web_process_total_usec: int = 0
+var _web_process_max_usec: int = 0
+var _web_material_consumption_usec: int = 0
 var frame_time_ms: float = 0.0
 var maximum_frame_time_ms: float = 0.0
 var maximum_collider_time_ms: float = 0.0
@@ -2395,6 +2418,10 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		preload("res://scripts/web_platform.gd").ensure(get_tree())
+		get_window().gui_embed_subwindows = true
+		set_browser_catchup_budget(int(ProjectSettings.get_setting("cybersand/web_catchup_budget",2)))
 	if _palette_domain_requested or _emission_proof_requested:
 		_palette_domain_certificate.revoked.connect(_palette_domain_revoked)
 		RenderingServer.frame_pre_draw.connect(_guard_palette_material_domain)
@@ -2530,11 +2557,15 @@ func _ready() -> void:
 	# active-list cache is not yet a completed observation of that choice.
 	for body: RigidBody2D in rigid_bodies:
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, body.sleeping)
-	rapier_start_error = rapier_bridge.initialize(
-		get_viewport().world_2d.space,
-		rigid_bodies,
-		body_sizes
-	)
+	if _web_cellular_only():
+		# Keep the actual missing-backend status visible; no rigid owner is substituted.
+		rapier_start_error = ERR_UNAVAILABLE
+	else:
+		rapier_start_error = rapier_bridge.initialize(
+			get_viewport().world_2d.space,
+			rigid_bodies,
+			body_sizes
+		)
 	if rapier_start_error != OK:
 		for body: RigidBody2D in rigid_bodies:
 			body.freeze = true
@@ -2677,6 +2708,8 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	if _browser_previous_catchup_budget >= 0:
+		Engine.max_physics_steps_per_frame = _browser_previous_catchup_budget
 	if RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain):
 		RenderingServer.frame_pre_draw.disconnect(_guard_palette_material_domain)
 	if _palette_static_region_trace:
@@ -2759,7 +2792,9 @@ var _launcher_ready_frames: int = 0
 var _launcher_ready_progress_count: int = 0
 var _launcher_ready_progress_next_msec: int = 0
 
+
 func _process(delta: float) -> void:
+	var web_started_usec: int = Time.get_ticks_usec() if OS.has_feature("web") else 0
 	var foundation_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	_retry_physics_retirements()
 	if workbench_mechanics != null: workbench_mechanics.process_owner()
@@ -2786,7 +2821,7 @@ func _process(delta: float) -> void:
 		else:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
 	var foundation_material_start: int = Time.get_ticks_usec() if _foundation_timing else 0
-	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
+	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled or web_started_usec > 0 else 0
 	consume_worker_snapshot()
 	_reconcile_live_scenario_outcome()
 	# A paused World may publish no newer mailbox. An already offered material
@@ -2794,6 +2829,7 @@ func _process(delta: float) -> void:
 	_drain_material_deadline()
 	_drain_material_steps()
 	if _foundation_timing: _foundation_material_usec = Time.get_ticks_usec() - foundation_material_start
+	if web_started_usec > 0: _web_material_consumption_usec = Time.get_ticks_usec() - material_started_usec
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("material_consumption", material_started_usec, latest_snapshot,
 			{"uploaded_serial":last_uploaded_render_snapshot_serial, "ack_serial":_engine_lab_last_ack_serial})
@@ -2868,12 +2904,17 @@ func _process(delta: float) -> void:
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("main_process_exit", causal_started_usec, null, {})
 	if _foundation_timing: _foundation_process_usec = Time.get_ticks_usec() - foundation_start
+	if web_started_usec > 0:
+		_web_process_callback_count += 1
+		_web_process_last_usec = Time.get_ticks_usec() - web_started_usec
+		_web_process_total_usec += _web_process_last_usec
+		_web_process_max_usec = maxi(_web_process_max_usec,_web_process_last_usec)
 
 
 func _initial_workbench_world_installed() -> bool:
 	if shared_workbench == null or shared_workbench.applied.is_empty() \
 		or not pending_microscenario_apply.is_empty() or _pending_physical_candidate != null \
-		or worker_start_error != OK or rapier_start_error != OK \
+		or worker_start_error != OK or (rapier_start_error != OK and not _web_cellular_only()) \
 		or latest_snapshot == null or latest_snapshot.simulation_failed \
 		or not _workbench_frame_error.is_empty() \
 		or last_uploaded_revision < 0 or last_uploaded_world_generation < 0 \
@@ -2894,7 +2935,7 @@ func _advance_initial_workbench_presentation() -> void:
 	if not _initial_workbench_world_installed():
 		if is_instance_valid(_initial_workbench_label) and (simulation_worker.has_failed() \
 			or not microscenario_error.is_empty() or not _workbench_frame_error.is_empty() \
-			or worker_start_error != OK or rapier_start_error != OK):
+			or worker_start_error != OK or (rapier_start_error != OK and not _web_cellular_only())):
 			_initial_workbench_label.text = "Workbench could not be opened. See the message above."
 		return
 	_initial_workbench_presentation_pending = false
@@ -3051,6 +3092,10 @@ func _write_launcher_ready_receipt() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if simulation_worker.is_synchronous_owner():
+		# Paused and replacement handshakes progress before physical holds.
+		update_worker_frame_state()
+		simulation_worker.advance_synchronous()
 	if workbench_mechanical_active():
 		workbench_mechanics.physics_tick()
 		return
@@ -9972,3 +10017,52 @@ func material_name(material_id: int) -> String:
 			if material_id >= CyberCellWorld.FIRST_RENAISSANCE_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
 				return CyberCellWorld.RENAISSANCE_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_RENAISSANCE_MATERIAL]
 			return "material-%d" % material_id
+
+
+func web_performance_observation() -> Dictionary:
+	# Existing completed phase costs are copied; no native World is queried and
+	# no diagnostic probe or scheduling mutation is enabled by this observation.
+	return {"schema":"cybersand-web-host-costs-v1", "process_callbacks":_web_process_callback_count,
+		"process_last_ms":_web_process_last_usec/1000.0,
+		"process_total_ms":_web_process_total_usec/1000.0,
+		"process_max_ms":_web_process_max_usec/1000.0,
+		"material_consumption_last_ms":_web_material_consumption_usec/1000.0,
+		"upload_last_ms":upload_time_ms, "upload_serial":last_uploaded_render_snapshot_serial,
+		"upload_revision":last_uploaded_revision,
+		"publication":_material_publication_last.duplicate(),
+		"rapier_step_last_ms":rapier_bridge.last_step_time_ms(),
+		"rapier_flush_last_ms":rapier_bridge.last_flush_time_ms(),
+		"collider_build_last_ms":rapier_bridge.last_hard_surface_build_time_ms(),
+		"scope":"Last completed CPU phases can have different ages and overlap; do not sum them into a frame. Upload submission is not GPU completion. Process excludes physics callbacks and browser rendering."}
+
+
+# Opt-in installed-launcher qualification. Ordinary sessions never enter this
+# path. A loaded extension banner alone does not prove Workbench installation.
+
+func set_browser_catchup_budget(steps: int) -> bool:
+	if steps not in [1, 2, 8] or not simulation_worker.is_synchronous_owner(): return false
+	if _browser_previous_catchup_budget < 0:
+		_browser_previous_catchup_budget = Engine.max_physics_steps_per_frame
+	browser_catchup_budget = steps
+	Engine.max_physics_steps_per_frame = steps
+	ProjectSettings.set_setting("cybersand/web_catchup_budget", steps)
+	return true
+
+func _web_cellular_only() -> bool:
+	return OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D")
+
+func install_browser_pacing_control(parent: Container) -> void:
+	if not OS.has_feature("web"): return
+	var row := HBoxContainer.new()
+	parent.add_child(row)
+	var label := Label.new()
+	label.text = "Browser pacing"
+	row.add_child(label)
+	var pacing := OptionButton.new()
+	pacing.add_item("Responsive · 2 catch-up steps",2)
+	pacing.add_item("Input priority · 1 step",1)
+	pacing.add_item("Maximum ticks · 8 steps",8)
+	pacing.select(1 if browser_catchup_budget == 1 else (2 if browser_catchup_budget == 8 else 0))
+	pacing.tooltip_text = "Bounds fixed simulation steps between browser display/input frames. Under load, game time may advance slower than wall time; native and physical time steps do not change."
+	pacing.item_selected.connect(func(index: int) -> void: set_browser_catchup_budget(pacing.get_item_id(index)))
+	row.add_child(pacing)
