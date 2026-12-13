@@ -1,0 +1,172 @@
+name: Admission013 retire only superseded Godot attempts
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/admission013-retire-superseded-godot.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: write
+concurrency:
+  group: admission013-retire-superseded-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  retire:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Preserve evidence and cancel only the six authenticated obsolete runs
+        shell: python
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: |
+          import datetime, json, os, time, urllib.error, urllib.request
+          from pathlib import Path
+
+          REPOSITORY = 'techrote/cybersand'
+          REPOSITORY_ID = 1350077435
+          API = 'https://api.github.com/repos/' + REPOSITORY
+          ALLOWLIST = (
+              (984, 49035796714, '2a20689367b686054a93f213b583784aab8e32ad', 'admission/013-native-prepared'),
+              (985, 49036246458, '7ee29245b7153198b0708765711c5c137aedd6e2', 'admission/013-native-wave'),
+              (986, 49036338234, 'c2fdfcca39c9cf6a96b91151bfff07fb75f9885f', 'admission/013-godot'),
+              (987, 49036872303, 'a7771c986c010f28b21b6f6813fd7923110eb82c', 'qualification/admission013-render-a7771c98'),
+              (988, 49036941371, 'c4f3ddce6c768fcc2c3325aabe1ece6a378d8022', 'admission/013-m5-original-context'),
+              (989, 49037455550, '5a22baa76f5519113d1a8802b5d453444cf79800', 'admission/013-godot-complete'),
+          )
+          PROTECTED = {976: '37e41ca564ab738f78ed84ed5100939b227b21fa', 990: 'a9edbee99d3619c029d5c2604d055d0e9b1490bb'}
+          OUT = Path('admission013-retirement-evidence')
+          OUT.mkdir()
+          def now():
+              return datetime.datetime.now(datetime.timezone.utc).isoformat()
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+          def save(path, value):
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + '\n', encoding='utf-8')
+          def api(path, method='GET'):
+              require(path.startswith('/'), 'Unexpected API path')
+              headers = {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN']}
+              request = urllib.request.Request(API + path, headers=headers, method=method, data=b'{}' if method == 'POST' else None)
+              try:
+                  with urllib.request.urlopen(request, timeout=45) as response:
+                      body = response.read().decode('utf-8')
+                      return response.status, json.loads(body) if body else None
+              except urllib.error.HTTPError as error:
+                  body = error.read().decode('utf-8', errors='replace')
+                  try:
+                      detail = json.loads(body)
+                  except ValueError:
+                      detail = {'body': body}
+                  return error.code, detail
+          def get(path):
+              status, payload = api(path)
+              require(status == 200, 'GET failed for ' + path + ': HTTP ' + str(status))
+              return payload
+          def protected_heads(directory):
+              records = {}
+              for number, source in PROTECTED.items():
+                  record = get('/pulls/' + str(number))
+                  save(directory / ('protected-pr-' + str(number) + '.json'), record)
+                  require(record['number'] == number and record['state'] == 'open' and record['head']['sha'] == source and record['base']['repo']['id'] == REPOSITORY_ID and record['head']['repo']['id'] == REPOSITORY_ID, 'Protected PR identity or head changed')
+                  records[str(number)] = {'head': record['head']['sha'], 'state': record['state']}
+              return records
+          def census(run_id, directory):
+              first = get('/actions/runs/' + str(run_id) + '/jobs?filter=latest&per_page=100&page=1')
+              total = first['total_count']
+              pages = [first]
+              jobs = list(first['jobs'])
+              for page in range(2, (total + 99) // 100 + 1):
+                  item = get('/actions/runs/' + str(run_id) + '/jobs?filter=latest&per_page=100&page=' + str(page))
+                  require(item['total_count'] == total, 'Job population changed while preserving census')
+                  pages.append(item)
+                  jobs.extend(item['jobs'])
+              require(len(jobs) == total and len({job['id'] for job in jobs}) == total, 'Incomplete or duplicate job census')
+              save(directory / 'job-pages.json', pages)
+              save(directory / 'jobs.json', {'total_count': total, 'jobs': jobs})
+              counts = {}
+              for job in jobs:
+                  label = job['conclusion'] if job['status'] == 'completed' else job['status']
+                  counts[label] = counts.get(label, 0) + 1
+              return counts
+
+          report = {'schema': 'cybersand-admission013-obsolete-godot-retirement-v1', 'started_at': now(), 'status': 'RUNNING', 'allowlist': [list(row) for row in ALLOWLIST], 'protected_heads': PROTECTED, 'other_runs_modified': False, 'source_or_gate_modified': False, 'outcomes': [], 'controller_context': {key: os.environ.get(key) for key in ('GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA', 'GITHUB_REF', 'GITHUB_WORKFLOW_REF', 'GITHUB_EVENT_NAME')}}
+          try:
+              require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Wrong controller repository')
+              for number, run_id, source, branch in ALLOWLIST:
+                  directory = OUT / str(run_id)
+                  directory.mkdir()
+                  row = {'pr': number, 'run_id': run_id, 'expected_head': source, 'started_at': now(), 'outcome': 'NOT_ACTED'}
+                  report['outcomes'].append(row)
+                  row['protected_before'] = protected_heads(directory / 'initial-guards')
+                  pr = get('/pulls/' + str(number))
+                  run = get('/actions/runs/' + str(run_id))
+                  save(directory / 'original-pr.json', pr)
+                  save(directory / 'original-run.json', run)
+                  require(pr['number'] == number and pr['state'] == 'closed' and pr['merged'] is False and pr['head']['sha'] == source and pr['head']['ref'] == branch and pr['head']['repo']['id'] == REPOSITORY_ID and pr['base']['repo']['id'] == REPOSITORY_ID, 'Obsolete PR identity differs')
+                  require(run['id'] == run_id and run['head_sha'] == source and run['head_branch'] == branch and run['event'] == 'pull_request' and run['workflow_id'] == 344993861 and run['path'].split('@')[0] == '.github/workflows/gdextension.yml' and run['repository']['id'] == REPOSITORY_ID and run['repository']['full_name'] == REPOSITORY and run['head_repository']['id'] == REPOSITORY_ID, 'Allowlisted workflow identity differs')
+                  row['pre_cancel_counts'] = census(run_id, directory / 'pre-cancel')
+                  save(OUT / 'RETIREMENT.json', report)
+                  if run['status'] == 'completed':
+                      row.update(outcome='ALREADY_COMPLETED_NO_ACTION', observed_status=run['status'], observed_conclusion=run['conclusion'])
+                  else:
+                      row['protected_at_action'] = protected_heads(directory / 'action-guards')
+                      current = get('/actions/runs/' + str(run_id))
+                      save(directory / 'at-action-run.json', current)
+                      require(current['head_sha'] == source and current['path'].split('@')[0] == '.github/workflows/gdextension.yml', 'Run identity changed')
+                      if current['status'] == 'completed':
+                          row.update(outcome='COMPLETED_BEFORE_ACTION_NO_ACTION', observed_status=current['status'], observed_conclusion=current['conclusion'])
+                      else:
+                          status, response = api('/actions/runs/' + str(run_id) + '/cancel', method='POST')
+                          row.update(cancel_http_status=status, cancel_response=response, cancel_requested_at=now())
+                          save(OUT / 'RETIREMENT.json', report)
+                          observed = get('/actions/runs/' + str(run_id))
+                          save(directory / 'immediate-post-run.json', observed)
+                          row.update(observed_status=observed['status'], observed_conclusion=observed['conclusion'])
+                          if status == 202:
+                              row['outcome'] = 'CANCEL_REQUEST_ACCEPTED'
+                          elif status == 409 and observed['status'] == 'completed':
+                              row['outcome'] = 'COMPLETED_DURING_REQUEST'
+                          else:
+                              row['outcome'] = 'CANCEL_REQUEST_FAILED'
+                              raise ValueError('Cancellation endpoint returned HTTP ' + str(status))
+                  save(OUT / 'RETIREMENT.json', report)
+                  print('ADMISSION013_RETIREMENT_OUTCOME ' + json.dumps(row, sort_keys=True), flush=True)
+              for attempt in range(10):
+                  pending = []
+                  for row in report['outcomes']:
+                      run_id = row['run_id']
+                      observed = get('/actions/runs/' + str(run_id))
+                      save(OUT / str(run_id) / 'latest-post-run.json', observed)
+                      row.update(observed_status=observed['status'], observed_conclusion=observed['conclusion'])
+                      if observed['status'] != 'completed':
+                          pending.append(run_id)
+                  save(OUT / 'RETIREMENT.json', report)
+                  if not pending:
+                      break
+                  time.sleep(2)
+              report.update(status='ACTUAL_OUTCOMES_RECORDED', completed_at=now())
+          except BaseException as error:
+              report.update(status='ERROR', error=type(error).__name__ + ': ' + str(error), completed_at=now())
+              raise
+          finally:
+              save(OUT / 'RETIREMENT.json', report)
+              print('ADMISSION013_RETIREMENT_FINAL ' + json.dumps(report, sort_keys=True), flush=True)
+      - name: Preserve original identities, every census page and actual API outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission013-retirement-${{ github.run_id }}-${{ github.run_attempt }}
+          path: admission013-retirement-evidence/
+          if-no-files-found: error
+          retention-days: 90
