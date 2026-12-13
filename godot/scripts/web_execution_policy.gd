@@ -23,3 +23,19 @@ static func model_service_refusal() -> String:
 
 static func source_authoring_refusal() -> String:
 	return "Compiling material definitions requires the desktop Materials Lab. Browser inspection, built-in native tests and Current scene audition remain available."
+
+# Threaded Web reserves room for the active World and bounded replacements in
+# the fixed template pool. Auto is the existing 2/4/6 native policy. Desktop
+# admission and its full requested-worker domain remain with the native owner.
+static func allowed_worker_requests() -> Array[int]:
+	if not OS.has_feature("web"):
+		return [0,1,2,4,6,8,12,16,24,32]
+	return [0,1,2,4,6] if OS.has_feature("threads") else [0,1]
+
+
+static func worker_request_error(requested: int) -> String:
+	if not OS.has_feature("web") or requested in allowed_worker_requests():
+		return ""
+	if OS.has_feature("threads"):
+		return "This threaded browser supports Auto, 1, 2, 4 or 6 native workers. Choose a supported worker count before applying this World."
+	return "This compatibility browser uses one native worker. Choose Auto or 1 before applying this World."
