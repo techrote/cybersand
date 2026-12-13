@@ -3,7 +3,7 @@
   "files": [
     {
       "path": "docs/audits/admission013-specialist-a/qualification-register.json",
-      "characters": 87087
+      "characters": 119393
     },
     {
       "path": "docs/audits/admission013-specialist-a/raw/original-failure-job-150798749890.log",
@@ -148,7 +148,32 @@
     {
       "path": "docs/audits/admission013-specialist-a/README.md",
       "characters": 1989
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-native-aggregate-150858914348.log",
+      "characters": 173600
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/failed-retirement-controller-150857882881.log",
+      "characters": 23746
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/ordinary-retirement-controller-150862001310.log",
+      "characters": 32775
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/failed-retirement-report.json",
+      "characters": 2181
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/ordinary-retirement-report.json",
+      "characters": 8356
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/combined-to-final-source-comparison.json",
+      "characters": 50530
     }
   ],
-  "binary_or_source_duplicates": false
+  "binary_or_source_duplicates": false,
+  "self_excluded_from_file_rows": true
 }

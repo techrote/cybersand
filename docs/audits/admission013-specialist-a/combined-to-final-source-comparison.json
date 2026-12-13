@@ -1,0 +1,645 @@
+{
+  "url": "https://api.github.com/repos/techrote/cybersand/compare/a9edbee99d3619c029d5c2604d055d0e9b1490bb...10b73791605d174435101761bf69d1bb2cb4a6ff",
+  "html_url": "https://github.com/techrote/cybersand/compare/a9edbee99d3619c029d5c2604d055d0e9b1490bb...10b73791605d174435101761bf69d1bb2cb4a6ff",
+  "permalink_url": "https://github.com/techrote/cybersand/compare/techrote:a9edbee...techrote:10b7379",
+  "diff_url": "https://github.com/techrote/cybersand/compare/a9edbee99d3619c029d5c2604d055d0e9b1490bb...10b73791605d174435101761bf69d1bb2cb4a6ff.diff",
+  "patch_url": "https://github.com/techrote/cybersand/compare/a9edbee99d3619c029d5c2604d055d0e9b1490bb...10b73791605d174435101761bf69d1bb2cb4a6ff.patch",
+  "base_commit": {
+    "sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+    "node_id": "C_kwDOUHiL-9oAKGE5ZWRiZWU5OWQzNjE5YzAyOWQ1YzI2MDRkMDU1ZDBlOWIxNDkwYmI",
+    "commit": {
+      "author": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com",
+        "date": "2026-12-12T23:13:27Z"
+      },
+      "committer": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com",
+        "date": "2026-12-12T23:13:27Z"
+      },
+      "message": "Complete admission013 fixture reconciliation and full hosted scheduling\n\nPreserve the authentic stale-catalogue CP05 transactional refusal and separately attributed compatible v1 migration with exact native bytes, persistent ledgers and original60-interval continuation. Register all new source-backed guides and native contact evidence. Permit only the existing complete Linux/Windows Godot matrices up to20 hosted slots each; every original case, watchdog, fail-fast and source boundary remains intact.\n\nAll299 compiled/build inputs and52 definition inputs remain equal to genuine producer source5f588bd3814366ba01bdc3ed602711acd4841ceb. Native producer49037959067 remains independent and is not cancelled. Final actual runtime selection, canonical qualification, source-bound Windows publication and guarded mainline merge remain required.",
+      "tree": {
+        "sha": "160492eaec86b328453b2e96c35defc6a6161390",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/trees/160492eaec86b328453b2e96c35defc6a6161390"
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/git/commits/a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/techrote/cybersand/commits/a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+    "html_url": "https://github.com/techrote/cybersand/commit/a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+    "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/a9edbee99d3619c029d5c2604d055d0e9b1490bb/comments",
+    "author": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "url": "https://api.github.com/repos/techrote/cybersand/commits/5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "html_url": "https://github.com/techrote/cybersand/commit/5f588bd3814366ba01bdc3ed602711acd4841ceb"
+      },
+      {
+        "sha": "6b3911e82b04aa0a33bc4bc1c3f4b97b9dba3f96",
+        "url": "https://api.github.com/repos/techrote/cybersand/commits/6b3911e82b04aa0a33bc4bc1c3f4b97b9dba3f96",
+        "html_url": "https://github.com/techrote/cybersand/commit/6b3911e82b04aa0a33bc4bc1c3f4b97b9dba3f96"
+      },
+      {
+        "sha": "92017b48177ba57483c197752a68e898e06dcb55",
+        "url": "https://api.github.com/repos/techrote/cybersand/commits/92017b48177ba57483c197752a68e898e06dcb55",
+        "html_url": "https://github.com/techrote/cybersand/commit/92017b48177ba57483c197752a68e898e06dcb55"
+      }
+    ]
+  },
+  "merge_base_commit": {
+    "sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+    "node_id": "C_kwDOUHiL-9oAKGE5ZWRiZWU5OWQzNjE5YzAyOWQ1YzI2MDRkMDU1ZDBlOWIxNDkwYmI",
+    "commit": {
+      "author": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com",
+        "date": "2026-12-12T23:13:27Z"
+      },
+      "committer": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com",
+        "date": "2026-12-12T23:13:27Z"
+      },
+      "message": "Complete admission013 fixture reconciliation and full hosted scheduling\n\nPreserve the authentic stale-catalogue CP05 transactional refusal and separately attributed compatible v1 migration with exact native bytes, persistent ledgers and original60-interval continuation. Register all new source-backed guides and native contact evidence. Permit only the existing complete Linux/Windows Godot matrices up to20 hosted slots each; every original case, watchdog, fail-fast and source boundary remains intact.\n\nAll299 compiled/build inputs and52 definition inputs remain equal to genuine producer source5f588bd3814366ba01bdc3ed602711acd4841ceb. Native producer49037959067 remains independent and is not cancelled. Final actual runtime selection, canonical qualification, source-bound Windows publication and guarded mainline merge remain required.",
+      "tree": {
+        "sha": "160492eaec86b328453b2e96c35defc6a6161390",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/trees/160492eaec86b328453b2e96c35defc6a6161390"
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/git/commits/a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/techrote/cybersand/commits/a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+    "html_url": "https://github.com/techrote/cybersand/commit/a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+    "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/a9edbee99d3619c029d5c2604d055d0e9b1490bb/comments",
+    "author": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "url": "https://api.github.com/repos/techrote/cybersand/commits/5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "html_url": "https://github.com/techrote/cybersand/commit/5f588bd3814366ba01bdc3ed602711acd4841ceb"
+      },
+      {
+        "sha": "6b3911e82b04aa0a33bc4bc1c3f4b97b9dba3f96",
+        "url": "https://api.github.com/repos/techrote/cybersand/commits/6b3911e82b04aa0a33bc4bc1c3f4b97b9dba3f96",
+        "html_url": "https://github.com/techrote/cybersand/commit/6b3911e82b04aa0a33bc4bc1c3f4b97b9dba3f96"
+      },
+      {
+        "sha": "92017b48177ba57483c197752a68e898e06dcb55",
+        "url": "https://api.github.com/repos/techrote/cybersand/commits/92017b48177ba57483c197752a68e898e06dcb55",
+        "html_url": "https://github.com/techrote/cybersand/commit/92017b48177ba57483c197752a68e898e06dcb55"
+      }
+    ]
+  },
+  "status": "ahead",
+  "ahead_by": 5,
+  "behind_by": 0,
+  "total_commits": 5,
+  "commits": [
+    {
+      "sha": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+      "node_id": "C_kwDOUHiL-9oAKDM3ZTQxY2E1NjRhYjczOGY3OGVkODRlZDUxMDA5MzliMjI3YjIxZmE",
+      "commit": {
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-12T23:52:02Z"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-12T23:52:02Z"
+        },
+        "message": "Arm admission013 qualification for independently authenticated native runtimes\n\nSelect genuine producer 49037959067 at 5f588bd3814366ba01bdc3ed602711acd4841ceb after complete hosted archive/input/custody authentication in run 49041874468. Preserve S3 history, both backend selections, all original application cases and every existing publication gate.\n\nOnly the request and runtime selection change. Actual canonical/application/palette/Windows qualification, guarded runtime publication and final resulting-source admission remain required.",
+        "tree": {
+          "sha": "b8afbb6a3d2531737982215ae5995cb86deddb48",
+          "url": "https://api.github.com/repos/techrote/cybersand/git/trees/b8afbb6a3d2531737982215ae5995cb86deddb48"
+        },
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/37e41ca564ab738f78ed84ed5100939b227b21fa",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/commits/37e41ca564ab738f78ed84ed5100939b227b21fa",
+      "html_url": "https://github.com/techrote/cybersand/commit/37e41ca564ab738f78ed84ed5100939b227b21fa",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/37e41ca564ab738f78ed84ed5100939b227b21fa/comments",
+      "author": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "url": "https://api.github.com/repos/techrote/cybersand/commits/a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "html_url": "https://github.com/techrote/cybersand/commit/a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+        }
+      ]
+    },
+    {
+      "sha": "b8266e32804e9a801744d86f6c2d09a3a504eb3d",
+      "node_id": "C_kwDOUHiL-9oAKGI4MjY2ZTMyODA0ZTlhODAxNzQ0ZDg2ZjZjMmQwOWEzYTUwNGViM2Q",
+      "commit": {
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-13T00:30:02Z"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-13T00:30:02Z"
+        },
+        "message": "Preserve Q9 palette ownership in the native Water composition fixture",
+        "tree": {
+          "sha": "c4d2e48dd7bb559c1a1c8998798c27941b03c70d",
+          "url": "https://api.github.com/repos/techrote/cybersand/git/trees/c4d2e48dd7bb559c1a1c8998798c27941b03c70d"
+        },
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/b8266e32804e9a801744d86f6c2d09a3a504eb3d",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/commits/b8266e32804e9a801744d86f6c2d09a3a504eb3d",
+      "html_url": "https://github.com/techrote/cybersand/commit/b8266e32804e9a801744d86f6c2d09a3a504eb3d",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/b8266e32804e9a801744d86f6c2d09a3a504eb3d/comments",
+      "author": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+          "url": "https://api.github.com/repos/techrote/cybersand/commits/37e41ca564ab738f78ed84ed5100939b227b21fa",
+          "html_url": "https://github.com/techrote/cybersand/commit/37e41ca564ab738f78ed84ed5100939b227b21fa"
+        }
+      ]
+    },
+    {
+      "sha": "d67192cd30955623140d71dc70f367baf6044d3a",
+      "node_id": "C_kwDOUHiL-9oAKGQ2NzE5MmNkMzA5NTU2MjMxNDBkNzFkYzcwZjM2N2JhZjYwNDRkM2E",
+      "commit": {
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-13T00:32:24Z"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-13T00:32:24Z"
+        },
+        "message": "Retain the original Water draw observer when no palette guard exists",
+        "tree": {
+          "sha": "2de61cfa1b378986250f94165eaf776ccc0badd1",
+          "url": "https://api.github.com/repos/techrote/cybersand/git/trees/2de61cfa1b378986250f94165eaf776ccc0badd1"
+        },
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/d67192cd30955623140d71dc70f367baf6044d3a",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/commits/d67192cd30955623140d71dc70f367baf6044d3a",
+      "html_url": "https://github.com/techrote/cybersand/commit/d67192cd30955623140d71dc70f367baf6044d3a",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/d67192cd30955623140d71dc70f367baf6044d3a/comments",
+      "author": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "b8266e32804e9a801744d86f6c2d09a3a504eb3d",
+          "url": "https://api.github.com/repos/techrote/cybersand/commits/b8266e32804e9a801744d86f6c2d09a3a504eb3d",
+          "html_url": "https://github.com/techrote/cybersand/commit/b8266e32804e9a801744d86f6c2d09a3a504eb3d"
+        }
+      ]
+    },
+    {
+      "sha": "98907f3a51f4a215a76dc8ecd13600238d300526",
+      "node_id": "C_kwDOUHiL-9oAKDk4OTA3ZjNhNTFmNGEyMTVhNzZkYzhlY2QxMzYwMDIzOGQzMDA1MjY",
+      "commit": {
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-13T00:33:20Z"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-13T00:33:20Z"
+        },
+        "message": "Read the Q9 palette witness after the original initialized framebuffer boundary",
+        "tree": {
+          "sha": "17d19d0aa5c18490b3bff93d329133299ce72351",
+          "url": "https://api.github.com/repos/techrote/cybersand/git/trees/17d19d0aa5c18490b3bff93d329133299ce72351"
+        },
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/98907f3a51f4a215a76dc8ecd13600238d300526",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/commits/98907f3a51f4a215a76dc8ecd13600238d300526",
+      "html_url": "https://github.com/techrote/cybersand/commit/98907f3a51f4a215a76dc8ecd13600238d300526",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/98907f3a51f4a215a76dc8ecd13600238d300526/comments",
+      "author": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "d67192cd30955623140d71dc70f367baf6044d3a",
+          "url": "https://api.github.com/repos/techrote/cybersand/commits/d67192cd30955623140d71dc70f367baf6044d3a",
+          "html_url": "https://github.com/techrote/cybersand/commit/d67192cd30955623140d71dc70f367baf6044d3a"
+        }
+      ]
+    },
+    {
+      "sha": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+      "node_id": "C_kwDOUHiL-9oAKDEwYjczNzkxNjA1ZDE3NDQzNTEwMTc2MWJmNjlkMWJiMmNiNGE2ZmY",
+      "commit": {
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-13T00:37:30Z"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-13T00:37:30Z"
+        },
+        "message": "ci: qualify corrected Q9 composition observer on exact application source\n\nRe-arm the complete original canonical, application, native, palette and Windows evaluator campaign after the fixture-only Main-owned pre-draw observation correction. Preserve explicit-off observer routing and check the selected program at the original rendered-frame boundary. Reuse only the independently authenticated native producer with unchanged compiled/build inputs; preserve source37 history, original deadlines, five framebuffer controls, ownership refusals and actual-submission full-path contracts.",
+        "tree": {
+          "sha": "b1d22cc7e825278dad9f53bda57741f223311335",
+          "url": "https://api.github.com/repos/techrote/cybersand/git/trees/b1d22cc7e825278dad9f53bda57741f223311335"
+        },
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/10b73791605d174435101761bf69d1bb2cb4a6ff",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/commits/10b73791605d174435101761bf69d1bb2cb4a6ff",
+      "html_url": "https://github.com/techrote/cybersand/commit/10b73791605d174435101761bf69d1bb2cb4a6ff",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/10b73791605d174435101761bf69d1bb2cb4a6ff/comments",
+      "author": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "98907f3a51f4a215a76dc8ecd13600238d300526",
+          "url": "https://api.github.com/repos/techrote/cybersand/commits/98907f3a51f4a215a76dc8ecd13600238d300526",
+          "html_url": "https://github.com/techrote/cybersand/commit/98907f3a51f4a215a76dc8ecd13600238d300526"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "20c3de4b57d54f63fbee0f7f1c924490dd1a844f",
+      "filename": ".github/development-baseline010-request.json",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 5,
+      "changes": 19,
+      "blob_url": "https://github.com/techrote/cybersand/blob/10b73791605d174435101761bf69d1bb2cb4a6ff/.github%2Fdevelopment-baseline010-request.json",
+      "raw_url": "https://github.com/techrote/cybersand/raw/10b73791605d174435101761bf69d1bb2cb4a6ff/.github%2Fdevelopment-baseline010-request.json",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/.github%2Fdevelopment-baseline010-request.json?ref=10b73791605d174435101761bf69d1bb2cb4a6ff",
+      "patch": "@@ -1,9 +1,9 @@\n {\n   \"schema\": 1,\n   \"mission\": \"CUMULATIVE-DEVELOPMENT-BASELINE-010A\",\n-  \"mode\": \"build\",\n-  \"deliver\": false,\n-  \"canonical_registry\": false,\n+  \"mode\": \"reuse\",\n+  \"deliver\": true,\n+  \"canonical_registry\": true,\n   \"additional_application_cases\": [\n     {\n       \"name\": \"mechanical-contact-roster-frontier\",\n@@ -114,8 +114,8 @@\n       \"graphical\": false\n     }\n   ],\n-  \"disposition\": \"FINAL-REPOSITORY-ADMISSION-013 native build staging. Produce genuine pinned Linux and Windows native/SWARM artifacts for the narrowly qualified same-owner raster-corner correction; preserve prior producer and all historical Q9 evidence. This stage does not publish runtimes, construct an evaluator or confer repository admission. Subsequent reuse must pin actual archive/manifests and prove complete compiled/build-input equality, then execute both unchanged canonical registries, full application and independent Windows extraction/launcher checks before guarded publication and the owner-authorized normal mainline merge. Preserve Q9 shader selection and all controls, vehicle systems, experimental M5 and capacities; Q10 and compact-v2 remain excluded.\",\n-  \"publish_runtime\": false,\n+  \"disposition\": \"FINAL-REPOSITORY-ADMISSION-013 guarded qualification and publication. Reuse the genuine source 5f588bd3814366ba01bdc3ed602711acd4841ceb Linux/Windows producer 49037959067, attempt 1, independently authenticated by read-only inspection 49041874468 with complete original archive/member/custody and 299 compiled/build plus 52 definition input equality. Preserve the prior S3 producer, all historical Q9 failures and the retained backend bytes. Execute both unchanged complete canonical registries, full application/native/palette populations and independent Windows extraction/launcher checks before the existing guarded eight-path runtime publication and final resulting-source repository admission. Owner authority for the normal history-preserving expected-head merge is conditional on genuine applicable requirements passing. Preserve Q9 rendering, accessible controls, both vehicle systems, experimental M5 and all capacities; Q10 and compact-v2 remain excluded. Successor application qualification includes the source-backed Water composition fixture correction through 98907f3a51f4a215a76dc8ecd13600238d300526: observe through the unchanged Main-owned pre-draw guard when connected, retain the original observer for explicit profiles without that guard, and default only an unset ordinary profile to accepted baseline010-compact. Preserve the original 90-second startup, 60-second operation predicates, all five framebuffer controls, actual-submission full-path reversals and the foreign-callback refusal adverse control. Read back the actual selected program after the fixture's existing initial rendered-frame stage, without adding a wait or prewarming. This fixture changes canonical and package source inventories, so retain source37e41ca campaign history and execute fresh complete application qualification/package; only the already-authenticated native binaries are reused by unchanged compiled/build inputs.\",\n+  \"publish_runtime\": true,\n   \"paint_trace\": false,\n   \"previous_qualified_producer\": {\n     \"run_id\": 48937988579,\n@@ -125,5 +125,14 @@\n       \"linux\": \"534d175268eaa8a6b992dad1c2676379d69bc576d76e92164182dab2cbc23086\",\n       \"windows\": \"06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad\"\n     }\n+  },\n+  \"producer\": {\n+    \"run_id\": 49037959067,\n+    \"run_attempt\": 1,\n+    \"source_commit\": \"5f588bd3814366ba01bdc3ed602711acd4841ceb\",\n+    \"manifest_sha256\": {\n+      \"linux\": \"2840b9bee6bc19e610125161c0d4d7b39454cf393361b31ecee90c45025c2547\",\n+      \"windows\": \"d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af\"\n+    }\n   }\n }"
+    },
+    {
+      "sha": "18891579869284a1302b38e7d436719adbe05491",
+      "filename": "godot/tests/test_workbench_water_composition_native.gd",
+      "status": "modified",
+      "additions": 52,
+      "deletions": 2,
+      "changes": 54,
+      "blob_url": "https://github.com/techrote/cybersand/blob/10b73791605d174435101761bf69d1bb2cb4a6ff/godot%2Ftests%2Ftest_workbench_water_composition_native.gd",
+      "raw_url": "https://github.com/techrote/cybersand/raw/10b73791605d174435101761bf69d1bb2cb4a6ff/godot%2Ftests%2Ftest_workbench_water_composition_native.gd",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/godot%2Ftests%2Ftest_workbench_water_composition_native.gd?ref=10b73791605d174435101761bf69d1bb2cb4a6ff",
+      "patch": "@@ -10,7 +10,14 @@ const Fleet = preload(\"res://scripts/gcr_review_fleet.gd\")\n const WAIT_MS := 60000\n \n class FocusHost extends \"res://scripts/main.gd\":\n+\t# Observe the existing Main-owned engine pre-draw callback after its complete\n+\t# production guard. A separate RenderingServer callback would revoke the\n+\t# material-domain owner contract and select a different full-shader path.\n+\tsignal fixture_frame_pre_draw\n \tvar dependency_witnesses: Dictionary = {}\n+\tfunc _guard_palette_material_domain() -> void:\n+\t\tsuper._guard_palette_material_domain()\n+\t\tfixture_frame_pre_draw.emit()\n \tfunc _actor_window_has_focus() -> bool: return true\n \tfunc _capture_workbench_water_dependencies(native_snapshot: CyberSimulationSnapshot) -> void:\n \t\tsuper._capture_workbench_water_dependencies(native_snapshot)\n@@ -140,7 +147,39 @@ func record_stock_draw() -> void:\n func record_atomic_draw(frame: Dictionary) -> void:\n \trecord_restored_draw(frame,\"atomic_submission\")\n \n+func _foreign_pre_draw_control() -> void:\n+\tpass\n+\n+func check_palette_fixture() -> void:\n+\tif not graphical or RenderingServer.get_current_rendering_driver_name() != \"opengl3_angle\": return\n+\tif host._workbench_submission_requested:\n+\t\tcheck(not host._palette_domain_owner_supported(),\"actual-submission fixture retains its original full-shader contract\")\n+\t\treturn\n+\tif OS.get_environment(\"CYBERSAND_PALETTE_MATERIAL_DOMAIN\") != \"baseline010-compact\": return\n+\tvar domain: Dictionary = host._palette_domain_certificate.status()\n+\tvar mask := int(domain.get(\"absent_families\",0))\n+\tvar exact := int(domain.get(\"exact_absent_families\",0))\n+\tcheck(host._palette_domain_policy == \"baseline010-compact\" and domain.get(\"active\",false)\n+\t\tand ((mask == 30 and exact in [30,31] and domain.get(\"program_construction\",\"\") == \"compact-v1\"\n+\t\t\tand domain.get(\"program_sha256\",\"\") == \"ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3\")\n+\t\t\tor (mask == 7 and exact == 7)),\n+\t\t\"actual Main rendering uses the supported Q9 compact-v1 evaluator policy\")\n+\tcheck(host._palette_domain_owner_supported(),\"read-only fixture observation retains Main-owned pre-draw custody\")\n+\t# No await or draw occurs during this adverse control. Unknown callbacks\n+\t# must still refuse the production certificate; no allowlist is extended.\n+\tRenderingServer.frame_pre_draw.connect(_foreign_pre_draw_control)\n+\tcheck(not host._palette_domain_owner_supported(),\"foreign pre-draw callback still refuses the original owner guard\")\n+\tRenderingServer.frame_pre_draw.disconnect(_foreign_pre_draw_control)\n+\tcheck(host._palette_domain_owner_supported(),\"removing the foreign callback restores the same owner contract\")\n+\n func _initialize() -> void:\n+\t# The accepted Q9 evaluator selects compact-v1 through this existing policy.\n+\t# Keep its original cold-start and operation deadlines; do not prewarm.\n+\t# Explicit reversal profiles and the separate actual-submission experiment\n+\t# retain their original full-path contracts.\n+\tif not OS.has_environment(\"CYBERSAND_PALETTE_MATERIAL_DOMAIN\") \\\n+\t\t\tand OS.get_environment(\"CYBERSAND_DIAG_ACTUAL_SUBMISSION\") != \"1\":\n+\t\tOS.set_environment(\"CYBERSAND_PALETTE_MATERIAL_DOMAIN\", \"baseline010-compact\")\n \t# This fixture exercises the historical material-occlusion presentation policy.\n \tOS.set_environment(\"CYBERSAND_DIAG_ACTOR_AUTHORITY\", \"material_history\")\n \tEngine.max_fps = 60\n@@ -868,7 +907,12 @@ func _run() -> void:\n \troot.size = Vector2i(1280,800)\n \tif graphical:\n \t\tRenderingServer.frame_post_draw.connect(observe_frame)\n-\t\tRenderingServer.frame_pre_draw.connect(record_stock_draw)\n+\t\tif RenderingServer.frame_pre_draw.is_connected(host._guard_palette_material_domain):\n+\t\t\thost.fixture_frame_pre_draw.connect(record_stock_draw)\n+\t\telse:\n+\t\t\t# Explicit palette-off without an emission guard keeps the original\n+\t\t\t# observer; no material-domain certificate is active on this path.\n+\t\t\tRenderingServer.frame_pre_draw.connect(record_stock_draw)\n \t\thost.workbench_presentation_submitted.connect(record_atomic_draw)\n \tif check(await until(func() -> bool: return host.shared_workbench != null and not host.shared_workbench.applied.is_empty(),90000),\n \t\t\t\"ordinary Workbench startup with real native runtime\"):\n@@ -880,6 +924,7 @@ func _run() -> void:\n \t\t\tawait paused_history_retention(\"initialized_paused_history\")\n \t\t\tif not host.workbench_presentation_frame.get(\"water_proofs\",{}).is_empty():\n \t\t\t\tawait framebuffer_visibility(\"initial_authoring_framebuffer\")\n+\t\t\tcheck_palette_fixture()\n \t\t\tif await movement():\n \t\t\t\tawait paused_history_retention(\"completed_paused_history\")\n \t\t\t\tawait framebuffer_visibility(\"submerged_framebuffer\")\n@@ -901,7 +946,10 @@ func _run() -> void:\n \tkey(KEY_W,false)\n \tif graphical:\n \t\tRenderingServer.frame_post_draw.disconnect(observe_frame)\n-\t\tRenderingServer.frame_pre_draw.disconnect(record_stock_draw)\n+\t\tif host.fixture_frame_pre_draw.is_connected(record_stock_draw):\n+\t\t\thost.fixture_frame_pre_draw.disconnect(record_stock_draw)\n+\t\telse:\n+\t\t\tRenderingServer.frame_pre_draw.disconnect(record_stock_draw)\n \t\thost.workbench_presentation_submitted.disconnect(record_atomic_draw)\n \tvar inputs: Dictionary = {}\n \tfor path: String in [get_script().resource_path,\"res://scripts/main.gd\",\"res://scripts/simulation_worker.gd\",\n@@ -915,6 +963,8 @@ func _run() -> void:\n \tvar report := {\"schema\":\"pubpres-water-composition-native-v1\",\"source_revision\":OS.get_environment(\"CYBERSAND_SOURCE_REVISION\"),\n \t\t\"display\":DisplayServer.get_name(),\"graphical\":graphical,\"input_hashes\":inputs,\"checks\":checks,\"failures\":failures,\n \t\t\"selectors\":{\"water_composition\":OS.get_environment(\"CYBERSAND_DIAG_WATER_COMPOSITION\"),\n+\t\t\t\"palette_material_domain\":OS.get_environment(\"CYBERSAND_PALETTE_MATERIAL_DOMAIN\"),\n+\t\t\t\"palette_material_domain_actual\":host._palette_domain_certificate.status(),\n \t\t\t\"actual_submission\":OS.get_environment(\"CYBERSAND_DIAG_ACTUAL_SUBMISSION\"),\n \t\t\t\"actual_submission_status\":host.workbench_presentation_submission_status() \\\n \t\t\t\tif host.has_method(\"workbench_presentation_submission_status\") else {}},"
+    },
+    {
+      "sha": "eca12dac3e40edffd67bf47ba9aa9e4f6d9e3fcb",
+      "filename": "tools/cumulative_mechanical/runtime-selection.json",
+      "status": "modified",
+      "additions": 35,
+      "deletions": 11,
+      "changes": 46,
+      "blob_url": "https://github.com/techrote/cybersand/blob/10b73791605d174435101761bf69d1bb2cb4a6ff/tools%2Fcumulative_mechanical%2Fruntime-selection.json",
+      "raw_url": "https://github.com/techrote/cybersand/raw/10b73791605d174435101761bf69d1bb2cb4a6ff/tools%2Fcumulative_mechanical%2Fruntime-selection.json",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/tools%2Fcumulative_mechanical%2Fruntime-selection.json?ref=10b73791605d174435101761bf69d1bb2cb4a6ff",
+      "patch": "@@ -33,11 +33,11 @@\n         \"zip_sha256\": \"1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241\"\n       },\n       \"native\": {\n-        \"source\": \"ae8c4270592be3157af1d0d78b543e71eb26a4e8\",\n-        \"run_id\": 48937988579,\n-        \"artifact_id\": 16601531890,\n-        \"zip_sha256\": \"997f2108c81dbb656459d2c52f941519056aacf8da57c1f3ae66b0840085a446\",\n-        \"artifact_name\": \"baseline010-runtime-linux-48937988579-1\",\n+        \"source\": \"5f588bd3814366ba01bdc3ed602711acd4841ceb\",\n+        \"run_id\": 49037959067,\n+        \"artifact_id\": 16644259581,\n+        \"zip_sha256\": \"95fb3ce11eb1f28c9326d8d7a53c85e29a01233fe984f4f3aabe2e50c5c9a0c4\",\n+        \"artifact_name\": \"baseline010-runtime-linux-49037959067-1\",\n         \"manifest_member\": \"native/native-candidate.json\"\n       }\n     },\n@@ -51,17 +51,17 @@\n         \"zip_sha256\": \"de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3\"\n       },\n       \"native\": {\n-        \"source\": \"ae8c4270592be3157af1d0d78b543e71eb26a4e8\",\n-        \"run_id\": 48937988579,\n-        \"artifact_id\": 16601347347,\n-        \"zip_sha256\": \"bac3990ce34a309d285ad02129bc64d97fa4073f3ea8317246aa8205a1f4b330\",\n-        \"artifact_name\": \"baseline010-runtime-windows-48937988579-1\",\n+        \"source\": \"5f588bd3814366ba01bdc3ed602711acd4841ceb\",\n+        \"run_id\": 49037959067,\n+        \"artifact_id\": 16645495940,\n+        \"zip_sha256\": \"edd88cfad29dcd5af634808fcb137cbc422a10f2b18340e866046d26309e8d2e\",\n+        \"artifact_name\": \"baseline010-runtime-windows-49037959067-1\",\n         \"manifest_member\": \"native/native-candidate.json\"\n       }\n     }\n   },\n   \"schema\": \"cybersand.rapier-production.runtime-selection.v1\",\n-  \"scope\": \"010A genuine S3 producer selection: exact sourceae8c4270, originalrun48937988579/attempt1, authenticated API artifact IDs and complete ZIP SHA256. Current compiled/build inputs and the complete original application registries must independently match. Retained Rapier backend selection remains unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.\",\n+  \"scope\": \"Admission013 genuine native producer selection: source 5f588bd3814366ba01bdc3ed602711acd4841ceb, original run 49037959067, attempt 1. Read-only hosted inspection 49041874468 authenticated both original provider archives, every runtime member, executable formats, 239 native custody entries, 299 compiled/build inputs and 52 definition inputs against combined source a9edbee99d3619c029d5c2604d055d0e9b1490bb. Prior S3 selection and failed historical outcomes remain retained; backend selections and bytes are unchanged. This selection alone is not application qualification, runtime publication, owner physical re-evaluation or mainline admission. The unchanged complete registries and all resulting-source gates remain mandatory.\",\n   \"historical_development_009_selection\": {\n     \"native_source\": \"51ba0648f4cf0a903b40d99bbc6c59f1a5834731\",\n     \"native_run_id\": 48833335735,\n@@ -90,5 +90,29 @@\n       }\n     },\n     \"scope\": \"Genuine S2 producer and original Q1/Q2 outcomes retained. Superseded only after the strict-GCC World source correction and authenticated genuine S3 rebuild; no prior build or failed qualification receipt is relabelled.\"\n+  },\n+  \"historical_development_010a_s3_selection\": {\n+    \"native_source\": \"ae8c4270592be3157af1d0d78b543e71eb26a4e8\",\n+    \"native_run_id\": 48937988579,\n+    \"platforms\": {\n+      \"linux\": {\n+        \"source\": \"ae8c4270592be3157af1d0d78b543e71eb26a4e8\",\n+        \"run_id\": 48937988579,\n+        \"artifact_id\": 16601531890,\n+        \"zip_sha256\": \"997f2108c81dbb656459d2c52f941519056aacf8da57c1f3ae66b0840085a446\",\n+        \"artifact_name\": \"baseline010-runtime-linux-48937988579-1\",\n+        \"manifest_member\": \"native/native-candidate.json\"\n+      },\n+      \"windows\": {\n+        \"source\": \"ae8c4270592be3157af1d0d78b543e71eb26a4e8\",\n+        \"run_id\": 48937988579,\n+        \"artifact_id\": 16601347347,\n+        \"zip_sha256\": \"bac3990ce34a309d285ad02129bc64d97fa4073f3ea8317246aa8205a1f4b330\",\n+        \"artifact_name\": \"baseline010-runtime-windows-48937988579-1\",\n+        \"manifest_member\": \"native/native-candidate.json\"\n+      }\n+    },\n+    \"scope\": \"010A genuine S3 producer selection: exact sourceae8c4270, originalrun48937988579/attempt1, authenticated API artifact IDs and complete ZIP SHA256. Current compiled/build inputs and the complete original application registries must independently match. Retained Rapier backend selection remains unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.\",\n+    \"retained_at_source\": \"a9edbee99d3619c029d5c2604d055d0e9b1490bb\"\n   }\n }"
+    }
+  ]
+}

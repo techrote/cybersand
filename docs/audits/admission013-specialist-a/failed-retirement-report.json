@@ -1,0 +1,79 @@
+{
+  "allowlist": [
+    [
+      984,
+      49035796714,
+      "2a20689367b686054a93f213b583784aab8e32ad",
+      "admission/013-native-prepared"
+    ],
+    [
+      985,
+      49036246458,
+      "7ee29245b7153198b0708765711c5c137aedd6e2",
+      "admission/013-native-wave"
+    ],
+    [
+      986,
+      49036338234,
+      "c2fdfcca39c9cf6a96b91151bfff07fb75f9885f",
+      "admission/013-godot"
+    ],
+    [
+      987,
+      49036872303,
+      "a7771c986c010f28b21b6f6813fd7923110eb82c",
+      "qualification/admission013-render-a7771c98"
+    ],
+    [
+      988,
+      49036941371,
+      "c4f3ddce6c768fcc2c3325aabe1ece6a378d8022",
+      "admission/013-m5-original-context"
+    ],
+    [
+      989,
+      49037455550,
+      "5a22baa76f5519113d1a8802b5d453444cf79800",
+      "admission/013-godot-complete"
+    ]
+  ],
+  "completed_at": "2026-12-13T00:23:16.066891+00:00",
+  "controller_context": {
+    "GITHUB_EVENT_NAME": "pull_request",
+    "GITHUB_REF": "refs/pull/992/merge",
+    "GITHUB_REPOSITORY": "techrote/cybersand",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "49044317875",
+    "GITHUB_SHA": "c920f2dc3d2916b55aa58bbff707061713b9b3ac",
+    "GITHUB_WORKFLOW_REF": "techrote/cybersand/.github/workflows/admission013-retire-superseded-godot.yml@refs/pull/992/merge"
+  },
+  "error": "ValueError: Obsolete PR identity differs",
+  "other_runs_modified": false,
+  "outcomes": [
+    {
+      "expected_head": "2a20689367b686054a93f213b583784aab8e32ad",
+      "outcome": "NOT_ACTED",
+      "pr": 984,
+      "protected_before": {
+        "976": {
+          "head": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "run_id": 49035796714,
+      "started_at": "2026-12-13T00:23:14.547072+00:00"
+    }
+  ],
+  "protected_heads": {
+    "976": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+    "990": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+  },
+  "schema": "cybersand-admission013-obsolete-godot-retirement-v1",
+  "source_or_gate_modified": false,
+  "started_at": "2026-12-13T00:23:14.547072+00:00",
+  "status": "ERROR"
+}
