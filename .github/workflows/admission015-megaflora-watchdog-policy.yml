@@ -1,0 +1,93 @@
+name: Admission015 named Megaflora watchdog policy qualification
+on:
+  push:
+    branches: [qualification/admission015-megaflora-watchdog-policy]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission015-megaflora-policy-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: afcc3ddeb78d5252d12f06bf51e4c94f5280fac0
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49049202788
+          name: godot-execution-plan-49049202788-1
+          path: build/admission015-original-plan
+      - name: Verify two-file apparatus scope and run original policy controls
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = afcc3ddeb78d5252d12f06bf51e4c94f5280fac0
+          test "$(git rev-parse HEAD^{tree})" = f8cccac3e8f6f557428569a77971f7deb44b947b
+          test "$(git rev-parse HEAD^)" = 5e974afa9631dfd48d84cf657226230af219c56d
+          mkdir -p build/admission015-policy
+          git diff --name-only HEAD^ HEAD | sort > build/admission015-policy/changed-paths.txt
+          printf '%s\n' tools/ci/execution_policy.py tools/ci/test_execution_policy.py | diff -u - build/admission015-policy/changed-paths.txt
+          python tools/ci/test_execution_policy.py 2>&1 | tee build/admission015-policy/policy-tests.log
+          python tools/ci/test_godot_job_plan.py 2>&1 | tee build/admission015-policy/job-plan-tests.log
+          python tools/ci/godot_job_plan.py --output build/admission015-policy/corrected-plan.json
+      - name: Prove complete original case identity and only named outer allowance changes
+        run: |
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          original = Path("build/admission015-original-plan/execution-plan.json")
+          assert hashlib.sha256(original.read_bytes()).hexdigest() == "94745509f0fce943f7047b46cd8d879c56d8acf07506f55f0a5793fe052fb477"
+          before = json.loads(original.read_text())
+          out = Path("build/admission015-policy")
+          after = json.loads((out / "corrected-plan.json").read_text())
+          changes = {}
+          for platform, expected in (("linux", 2103), ("windows", 2067)):
+              def flatten(plan):
+                  rows = [row for shard in plan[platform]["shards"] for row in shard["cases"]]
+                  assert len(rows) == expected == len({row["name"] for row in rows})
+                  return {row["name"]: {k: v for k, v in row.items() if k != "estimated_seconds"} for row in rows}
+              left, right = flatten(before), flatten(after)
+              assert left.keys() == right.keys()
+              differences = [name for name in left if left[name] != right[name]]
+              assert differences == ["test_megaflora_performance_app"], (platform, differences)
+              named = differences[0]
+              previous = left[named].copy()
+              current = right[named].copy()
+              assert previous.pop("timeout_seconds") == 1200
+              assert current.pop("timeout_seconds") == 3940
+              assert previous == current
+              assert before[platform]["execution_policy"] == after[platform]["execution_policy"]
+              changes[platform] = {"original_population": expected, "corrected_population": expected,
+                  "changed_case": named, "old_timeout_seconds": 1200, "new_timeout_seconds": 3940,
+                  "all_other_case_contracts_identical": True, "original_shards": before[platform]["shard_count"],
+                  "corrected_shards": after[platform]["shard_count"]}
+          receipt = {"status": "PASS", "source_commit": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "source_tree": subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+              "published_parent": "5e974afa9631dfd48d84cf657226230af219c56d",
+              "original_plan_artifact": 16648776587, "scope": "Apparatus and planning only; no application or full CI pass claimed",
+              "changes": changes}
+          (out / "comparison.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: admission015-megaflora-policy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/admission015-policy/
+          if-no-files-found: warn
+          retention-days: 90
