@@ -15,6 +15,22 @@ export async function runBrowserShellScenario({page, report, output, deadline,
     input_scope: 'Ordinary browser controls, embedded pacing popup, fullscreen gesture, viewport resize, download and keyboard focus. No privileged World mutations.'};
   await page.waitForFunction(() => window.CyberSandBrowser?.schema === 'cybersand-web-browser-tools-v1', null, limit(30000));
   await setPaused(true);
+  // The current Workbench groups this control under Tools & settings / Details.
+  // Keep ordinary popup/focus predicates intact after revealing its actual page.
+  const pacingShown = state => state.controls?.some(item => item.path?.endsWith('/BrowserPhysicsBudget'));
+  const advanceControl = async pattern => {
+    const frame = await page.evaluate(() => window.cybersand.process_frames);
+    await clickControl(pattern);
+    await page.waitForFunction(previous => window.cybersand.process_frames > previous,
+      frame, limit(30000));
+  };
+  let openedPacingDetails = false, navigatedPacingTab = false;
+  if (!pacingShown(await page.evaluate(() => window.cybersand))) {
+    await advanceControl(/^Tools & settings$/); navigatedPacingTab = true;
+    if (!pacingShown(await page.evaluate(() => window.cybersand))) {
+      await advanceControl(/^Details$/); openedPacingDetails = true;
+    }
+  }
   const before = await snapshot('browser-shell-before');
   const originalViewport = page.viewportSize();
   const initialGeometry = await page.locator('canvas').boundingBox();
@@ -191,5 +207,10 @@ export async function runBrowserShellScenario({page, report, output, deadline,
       rapier_available: capabilityBefore.capabilities?.rapier_available ?? null,
       scope: 'Cellular-only refusal predicate not applicable; no claim about Rapier gameplay.'};
   }
+  if (openedPacingDetails) await advanceControl(/^Details$/);
+  if (navigatedPacingTab) await advanceControl(/^Paint & save$/);
+  report.browser_shell_scenario.pacing_navigation = {
+    tools_tab_opened: navigatedPacingTab, details_opened: openedPacingDetails,
+    baseline_paint_page_restored: navigatedPacingTab};
   await snapshot('browser-shell-complete');
 }
