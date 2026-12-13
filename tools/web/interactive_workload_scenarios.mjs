@@ -68,6 +68,7 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
   const evidence={schema:'cybersand-interactive-workloads-v1',scenario_sha256:sourceSha256,
     material_source:{header_sha256:headerHash,slots:materials.slots,named_ids:materials.ids},
     nominal_observation_ms:8000,conditions:[],restored:false,
+    sampling_scope:'Native/owner/CPU phase costs are last-completed subsamples at observer cadence, not every tick; overlapping phases must not be summed. RAF has its own sample count/window. WASM bytes are allocated linear capacity, not process RSS.',
     scope:'Real rendered Workbench, ordinary authored-file imports, fixed 512-square extent and inherited Water configuration. Native ticks, browser RAF and process callbacks are separate rates. Hosted software rendering is not owner hardware acceptance; no GPU completion or physical input-to-display latency claim.'};
   report.interactive_workloads=evidence;
   await setPaused(true);
@@ -150,6 +151,7 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
         wall_ms:wallMs,native_ticks:nativeTicks,process_callbacks:processCallbacks,
         native_ticks_per_second:nativeTicks*1000/wallMs,
         process_callbacks_per_second:processCallbacks*1000/wallMs,
+        browser_raf_samples:intervals.length,browser_raf_window_ms:intervals.reduce((a,b)=>a+b,0),
         browser_raf_per_second:intervals.length?1000*intervals.length/intervals.reduce((a,b)=>a+b,0):null,
         browser_frame_time_ms:endObservation.browser.frame_time_ms,
         native_tick_ms:summary(samples.map(value=>value.native.tick_ms)),
