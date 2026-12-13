@@ -30,6 +30,9 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
+          # Comparison controls authenticate the immutable admitted manifests.
+          fetch-depth: 2147483647
+          fetch-tags: false
           lfs: false
           persist-credentials: false
       - name: Select Python 3.12

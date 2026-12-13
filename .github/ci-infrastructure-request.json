@@ -1,6 +1,7 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 1,
+  "revision": 2,
   "purpose": "Bounded infrastructure controls, nine immutable artifact transfers, and matched original 32-case Linux/Windows scheduling probes",
-  "full_regression_qualification": false
+  "full_regression_qualification": false,
+  "reason": "Preserve failed control run49071436864; acquire complete tested-source ancestry required by original reference-manifest controls. No application case ran in that attempt."
 }
