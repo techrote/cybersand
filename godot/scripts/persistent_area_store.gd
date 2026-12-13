@@ -558,8 +558,12 @@ func read_area(area_id: String) -> Dictionary:
 func prepare_commit(next_state: Dictionary, updates: Dictionary, expected_revision: int, operation_nonce: String, owner_fence: Dictionary) -> Dictionary:
 	if _io == null or _quarantined: return _fail("Persistent profile is unavailable or quarantined")
 	if not _pending.is_empty(): return _fail("A persistent publication is already prepared")
+	# Seven immutable area identities exceed the legacy scalar estimate because
+	# every hash character is charged as four UTF-8 bytes. Only this fixed profile
+	# receives bounded estimator headroom; encoded fences still fit 16 KiB below.
+	var fence_preflight_bytes := 32768 if _profile_id == Clock.EXPEDITION_PROFILE_ID else 16384
 	if expected_revision != int(_manifest.revision) or not _hex(operation_nonce, 32) \
-		or operation_nonce == _manifest.operation_nonce or not metadata_size(owner_fence,16384,1024).get("ok",false) \
+		or operation_nonce == _manifest.operation_nonce or not metadata_size(owner_fence,fence_preflight_bytes,1024).get("ok",false) \
 		or var_to_bytes(owner_fence).size() > 16384:
 		return _fail("Persistent prepare rejected a stale revision or invalid operation/owner fence")
 	if not _keys(next_state, ["active_area", "clock"]) or not next_state.active_area in _area_ids:

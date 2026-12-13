@@ -866,9 +866,9 @@ func _finish() -> void:
 				# Observe the product's ordinary retirement; the fixture must not
 				# quit while the former Main still owns a running native thread.
 				await until(func() -> bool:
-					return current_scene!=null and current_scene.is_inside_tree()
+					return (current_scene!=null and current_scene.is_inside_tree()
 						and current_scene.scene_file_path=="res://feature_launcher.tscn"
-						and not worker._thread.is_started() and worker._resident_prefetch_thread==null,
+						and not worker._thread.is_started() and worker._resident_prefetch_thread==null),
 					"durable scene exit with joined native and preparation owners",30000)
 	if not output.is_empty():
 		write_json(output.path_join("workbench-"+mode+".json"),{"schema":1,"mode":mode,"expedition":expedition,

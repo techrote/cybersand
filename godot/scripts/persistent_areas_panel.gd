@@ -57,6 +57,7 @@ var _prefetch := CheckButton.new()
 var _cache_summary := Label.new()
 var _cache_areas := RichTextLabel.new()
 var _cache_prepare := OptionButton.new()
+var _cache_prepare_action: Button
 var _cache_apply: Button
 var _cache_clear: Button
 var _cache_save: Button
@@ -273,8 +274,9 @@ func _build_cache() -> void:
 	for area: Dictionary in area_specs:
 		_cache_prepare.add_item("%s · %s" % [area.letter,area.label])
 	preparation.add_child(_cache_prepare)
-	_button(preparation,"Prepare destination",func() -> void:
-		prefetch_requested.emit(str(area_specs[_cache_prepare.selected].id)))
+	_cache_prepare_action = _button(preparation,"Prepare destination",func() -> void:
+		if _cache_prepare.selected >= 0:
+			prefetch_requested.emit(str(area_specs[_cache_prepare.selected].id)))
 	_cache_areas.bbcode_enabled = false
 	_cache_areas.fit_content = true
 	_cache_areas.scroll_active = false
@@ -383,6 +385,21 @@ func _refresh_cache() -> void:
 	var state := _last_state
 	var cache: Dictionary = state.get("cache",{})
 	var configuration: Dictionary = state.get("cache_configuration",{})
+	if expedition:
+		# Explicit travel can choose any profile area; bounded preparation only
+		# admits authored neighbours. Keep that narrower choice visible here.
+		var neighbours := Connectivity.adjacent(str(state.get("active_area","")),true)
+		var first_neighbour := -1
+		for index: int in range(area_specs.size()):
+			var admitted: bool = str(area_specs[index].id) in neighbours
+			_cache_prepare.set_item_disabled(index,not admitted)
+			if admitted and first_neighbour < 0: first_neighbour = index
+		if _cache_prepare.selected < 0 or _cache_prepare.is_item_disabled(_cache_prepare.selected):
+			_cache_prepare.select(first_neighbour)
+		var unavailable := bool(state.get("busy",false)) or not bool(state.get("ready",false)) or first_neighbour < 0
+		_cache_prepare.disabled = unavailable
+		_cache_prepare_action.disabled = unavailable
+		_cache_prepare.tooltip_text = "Preparation follows the current area's neighbour links. All seven destinations remain available for explicit travel."
 	if not _cache_controls_loaded and not configuration.is_empty():
 		_cache_controls_loaded = true
 		_cache_enabled.set_pressed_no_signal(bool(configuration.get("enabled",true)))

@@ -51,7 +51,9 @@ available for explicit editor travel.
 | **G · Chemical laboratory** | A Industrial fire, F Coastal settlement | Glass-lined bays contain Acid, Salt/Water and Ice/Lava. Erase the wooden Salt shelf near **(248, 350)** or the glass Ice shelf near **(400, 364)** to bring existing native materials into contact. |
 
 Coordinates are canvas cells in the authored starts, not screen pixels. Pause
-before a precise edit. The notes describe available materials and geometry;
+before a precise edit. To open a gate, drag the eraser through its full wooden
+thickness; a small mark in its centre can leave a blocking strip on either side.
+The notes describe available materials and geometry;
 they do not promise a particular ecological, chemical or structural outcome.
 For example, removing a timber support does not imply a separately implemented
 rigid-body collapse. Observe the actual native simulation.
@@ -86,8 +88,10 @@ The initial session settings remain **512 MiB cache admission budget, strict
 durability, background saving enabled and automatic preparation disabled**.
 Open **RAM cache…**, enable **Prepare likely destinations before travel**, then
 press **Apply cache settings** to exercise prediction. This does not enlarge
-the cache. To make a strong deliberate preparation request, choose an area in
-that dialog and press **Prepare destination**. Explicit travel has precedence
+the cache. To make a strong deliberate preparation request, choose a neighbouring
+destination in that dialog and press **Prepare destination**. The current area
+and non-neighbours are disabled in the preparation list; the main travel buttons
+still allow all seven destinations. Explicit travel has precedence
 over speculative preparation.
 
 For a useful comparison, keep the same cache budget and durability settings:

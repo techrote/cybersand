@@ -3,10 +3,10 @@ title: Persistent area native residency and write-behind
 document-kind: contract
 status: Current
 canonical-for: [persistent-area-native-residency, persistent-area-cache-and-prefetch]
-scope: Opt-in GEN-006 RAM cache, exclusive native ownership, bounded resources, asynchronous durability and predictive preparation
+scope: Opt-in GEN-006 RAM cache, exclusive native ownership, bounded resources, asynchronous durability, predictive preparation and the optional seven-area expedition
 keywords: [GEN-006, HOT, WARM, COLD, residency, prefetch, durability, game time]
-related-documents: [persistent-authored-areas.md, ../architecture/data-ownership-and-lifetimes.md, ../decisions/ADR-016-persistent-area-native-residency.md, ../operations/persistent-area-ramcache-evaluation.md, ../audits/2026-11-22-gen006-ramcache.md]
-last-reviewed: 2026-11-27
+related-documents: [persistent-authored-areas.md, ../architecture/data-ownership-and-lifetimes.md, ../decisions/ADR-016-persistent-area-native-residency.md, ../operations/persistent-area-ramcache-evaluation.md, ../operations/persistent-expedition-evaluation.md, ../audits/2026-11-22-gen006-ramcache.md]
+last-reviewed: 2026-12-13
 ---
 
 # Persistent area native residency and write-behind
@@ -126,7 +126,8 @@ metadata ledger may be reinitialized after successful restoration, without clear
 
 ## Predictive preparation and game-time admission
 
-`persistent_area_connectivity.gd` declares the A/B/C graph, authored exit regions and directional priorities.
+`persistent_area_connectivity.gd` declares the default A/B/C graph and the separately selected seven-area graph,
+authored exit regions and directional priorities.
 Explicit destination intent has priority; camera approach/motion and recent/adjacent areas provide weaker signals.
 The metadata is not a square-grid residency assumption and does not pretend a persistent player actor exists.
 
@@ -179,3 +180,53 @@ publisher retains pinned inputs, target-OS execution, exact custody, original lo
 under a branch lease. Local diagnostic builds remain separate. Physical NVIDIA playfeel, larger canvases,
 actor/Rapier persistence, cross-area flux, selective chunks and recipe reconciliation remain future admissions.
 This does not complete GEN-006 #194.
+
+## Recovered optional seven-area expedition — Draft/HOLD
+
+The post-#976 continuity increment selectively recovers #942's application
+policy and authored expedition. The ordinary **Persistent expedition** launcher
+entry selects `persistent_expedition.tscn`; **Persistent areas** still opens the
+accepted three-area route. See the [owner guide](../operations/persistent-expedition-evaluation.md)
+for the actual controls, connected tour and repeatable material interventions.
+This branch is Experimental / Draft / HOLD pending independent qualification
+and owner admission. Historical donor passes are not current-source results.
+
+The expedition contains A Industrial fire, B Waterworks, C Foundry gallery,
+D Mountain quarry, E Forest valley, F Coastal settlement and G Chemical
+laboratory. It retains 512 × 512 per area, the existing Current/FreeMass
+continuation domain and the editor/camera traveller. The reciprocal ring is
+A–B–C–D–E–F–G–A, with A–C and B–F shortcuts. The graph drives ranked
+preparation; an explicit editor request may still select any known area.
+
+Profiles are exact typed sets throughout clock, cache, store, recovery,
+writeback and worker transport admission. Legacy storage remains
+`user://persistent-areas/three-areas-v1`; expedition storage is
+`user://persistent-areas/seven-area-expedition-v1`. A mismatched stored profile
+refuses instead of replacing its contents. Neither save format nor native
+snapshot ownership changes. Runtime identity is still bound by the existing
+native profile contract.
+
+Ranking distinguishes explicit preparation intent, a dwelled expedition
+destination hover, directional camera approach, proximity, recent adjacency
+and ordinary adjacency. Selection then checks useful work: a HOT destination
+with zero debt is skipped, and unavailable, cooling-down or inadmissible
+destinations cannot consume private preparation. A scalar memory preflight
+precedes checkpoint decoding or private native allocation. At most one
+private preparation remains in flight; its reservation is not released until
+the owner retires. A strong directional reversal can cancel obsolete private
+work. Explicit travel, saving, foreground authoring and existing durability
+requirements retain priority.
+
+The default settings remain unchanged: a 512 MiB cache admission budget,
+strict durability, background saving enabled and automatic preparation
+disabled. Enabling prediction does not increase cache capacity. The copied
+diagnostics report chosen/skipped destinations, reasons, reservations,
+completed preparation work and phase timings; process working set is measured
+separately. Useful-work gains require comparisons at the same cache capacity
+and saved frontier. Cold storage validation, native preparation, activation,
+render progression and background simulation are separate measurements.
+
+The [scoped recovery record](../operations/gen006-post976-continuity-001/README.md)
+binds implementation identities, current executable evidence and original
+adverse donor results. Larger worlds, cross-area physical flux and persistent
+actors remain outside this slice.
