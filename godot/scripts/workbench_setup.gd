@@ -866,6 +866,12 @@ static func read_named(label: String) -> Dictionary:
 	var path := _path(label)
 	if path.is_empty():
 		return {"error":"Invalid setup name."}
+	return read_path(path)
+
+
+# Decode the same authored format from an explicitly selected transport path.
+# All size, format, integrity and source validation below is shared with Save/Load.
+static func read_path(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return {"error":"Named setup could not be opened."}

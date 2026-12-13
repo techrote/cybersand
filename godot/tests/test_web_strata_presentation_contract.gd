@@ -1,0 +1,96 @@
+extends SceneTree
+
+# Actual prepared surfaces and shader resources; no browser, GPU pixel or
+# native-layer simulation claim. Existing handoff/opacity witnesses remain intact.
+const Surface = preload("res://scripts/depth/depth_layer_surface.gd")
+const Presentation = preload("res://scripts/depth/workbench_strata_presentation.gd")
+const Selector = preload("res://scripts/palette_shader_selector.gd")
+const Palette = preload("res://shaders/material_palette.gdshader")
+
+var checks := 0
+var failures: Array[String] = []
+
+
+func check(value: bool, label: String) -> void:
+	checks += 1
+	if not value:
+		failures.append(label)
+		push_error("WEB_STRATA_PRESENTATION_CONTRACT: " + label)
+
+
+func _initialize() -> void:
+	call_deferred("run")
+
+
+func run() -> void:
+	var source_before: String = Palette.code
+	var default_surface: SubViewport = Surface.new()
+	check(default_surface.configure("default", true, Vector2i(8,8), Vector2i(8,8)),
+		"default surface configures through the existing renderer")
+	check(default_surface._material.shader == Selector.for_current_renderer(Palette),
+		"empty optional contract keeps the exact current-renderer resource")
+	check(default_surface._prepared_palette_identity.is_empty(),
+		"default desktop preparation adds no source-hashing work")
+	check(default_surface.configure("default", true, Vector2i(8,8), Vector2i(8,8)),
+		"identical default preparation remains idempotent")
+	var default_shader: Shader = default_surface._material.shader
+	check(not default_surface.configure("default", true, Vector2i(8,8), Vector2i(8,8), "opengl3_angle")
+		and default_surface._material.shader == default_shader,
+		"prepared default surface refuses a changed explicit contract without mutation")
+	default_surface.free()
+	var reference: SubViewport = Surface.new()
+	check(reference.configure("reference", true, Vector2i(8,8), Vector2i(8,8), "opengl3"),
+		"explicit browser reference surface prepares")
+	check(reference._material.shader == Palette and reference._material.shader.code == source_before,
+		"explicit reference contract retains the exact original source resource and bytes")
+	check(reference.palette_contract_observation().palette.variant == "full_crossfade",
+		"reference preparation records its actual selected contract")
+	reference.free()
+	var candidate: Control = Presentation.new()
+	check(candidate.prepare(Vector2i(512,512), "opengl3_angle"),
+		"explicit browser ANGLE presentation prepares three decorative surfaces")
+	check(candidate._surfaces.size() == 3, "preparation retains exactly three decorative surfaces")
+	var expected: Shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+	var recorded: Dictionary = candidate.palette_contract_observation()
+	check(recorded.requested_driver == "opengl3_angle" and recorded.planes.size() == 3,
+		"presentation records its frozen requested contract separately for each plane")
+	for id: String in Presentation.REAR_IDS:
+		var surface: SubViewport = candidate._surfaces[id]
+		var selected: Shader = surface._material.shader
+		var info: Dictionary = surface.palette_contract_observation()
+		check(selected == expected and selected.code == Selector.code_for_driver(Palette, "opengl3_angle"),
+			id + " uses the exact accepted all-family ANGLE shader resource and bytes")
+		check(Selector.source_shader(selected) == Palette and Selector.material_domain_identity(selected).is_empty()
+			and not selected.has_meta(Selector.MATERIAL_DOMAIN_META),
+			id + " retains source identity and borrows no material-domain certificate")
+		check(info.requested_driver == "opengl3_angle" and info.effective_driver == "opengl3_angle"
+			and info.actual_driver == RenderingServer.get_current_rendering_driver_name(),
+			id + " distinguishes requested/effective presentation from the actual renderer")
+		check(info.bound_now and info.palette.source_bound and info.palette.program_specialization == "none"
+			and info.palette.absent_material_families == 0 and not info.palette.full_history_transport
+			and info.palette.source_sha256 == source_before.sha256_text()
+			and info.palette.variant_sha256 == selected.code.sha256_text(),
+			id + " preparation identity matches the bound complete shader")
+		check(surface.static_bake and not surface.render_enabled
+			and surface.render_target_update_mode == SubViewport.UPDATE_DISABLED,
+			id + " remains a frozen decorative surface awaiting its admitted first bake")
+		var identity_before: Dictionary = surface.palette_contract_observation()
+		check(not surface.configure(id, true, Vector2i(512,512), Vector2i(512,512), "opengl3")
+			and surface._material.shader == selected and surface.palette_contract_observation() == identity_before,
+			id + " refuses in-place contract replacement without losing prepared identity")
+		info.palette["variant_sha256"] = "caller mutation"
+		check(surface.palette_contract_observation().palette.variant_sha256 == selected.code.sha256_text(),
+			id + " observation copies cannot alter the retained preparation record")
+	check(candidate.prepare(Vector2i(512,512), "opengl3_angle"),
+		"same presentation extent and contract remain idempotent")
+	check(not candidate.prepare(Vector2i(512,512), "opengl3")
+		and candidate.palette_contract_observation() == recorded,
+		"prepared presentation refuses a changed contract before changing any plane")
+	check(not candidate.prepare(Vector2i(576,512), "opengl3_angle")
+		and candidate.extent == Vector2i(512,512),
+		"original prepared-extent refusal remains in force")
+	check(Palette.code == source_before, "global accepted shader bytes remain unchanged")
+	candidate.free()
+	print("WEB_STRATA_PRESENTATION_CONTRACT_RESULT ", JSON.stringify({"checks":checks,"failures":failures,
+		"scope":"Prepared host surfaces, exact shader resources, immutable contract selection and copied metadata; no rendered-pixel/browser/native-layer execution claim."}))
+	quit(0 if failures.is_empty() else 1)

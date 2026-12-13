@@ -125,7 +125,7 @@ See the [owner authoring intent](docs/decisions/2026-11-14-owner-authoring-inten
 
 The native C++ engine owns material simulation; the desktop application coordinates native World operations, Rapier physical bodies, presentation and interactive authoring. The Godot host remains a substantial engine dependency, rather than a replacement for CyberSand's domain-specific systems.
 
-Desktop and historical Web paths have different execution and compatibility boundaries. Do not assume equivalent performance or material semantics from a fallback runtime.
+The [post976 Web recovery](docs/operations/web-desktop-post976-001.md) builds the current native simulation and Workbench for compatibility and threaded browsers. Its experimental evaluator includes local preview launchers, authored-file transport and browser persistence adapters. The support register records actual browser results and restrictions; build success does not qualify interactive performance. Desktop and Web retain different execution and compatibility boundaries.
 
 ## Development direction
 

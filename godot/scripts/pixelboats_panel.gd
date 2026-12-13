@@ -258,6 +258,9 @@ func _restart_selected_solver() -> void:
 
 func open() -> void:
 	if wb == null: return
+	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		wb.refuse("Boating requires a source-built Rapier browser runtime. Use Water Lab for native Water configuration in this evaluator.")
+		return
 	wb._cancel()
 	if not is_instance_valid(window): _build_window()
 	_sync_fields()
@@ -698,6 +701,9 @@ func _update_operation_description() -> void:
 		operation_description.text += "\n"+MaritimeWorlds.guidance(str(scene.id),extent)
 
 func open_lab() -> void:
+	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		if wb != null: wb.refuse("The boating laboratory requires a source-built Rapier browser runtime. Native Water controls remain available in Water Lab.")
+		return
 	close()
 	laboratory.open()
 
