@@ -99,6 +99,7 @@ def main() -> int:
     parser.add_argument('--directory',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--browser',choices=('chromium','firefox'),required=True)
+    parser.add_argument('--chromium-graphics',choices=('swiftshader','platform-default'),default='swiftshader',help='Chromium qualification backend request; platform-default keeps the sandbox and does not force a renderer')
     parser.add_argument('--presentation',choices=('reference','desktop-angle-experimental'),default='reference',help='Select the next Workbench presentation through the ordinary launcher; reference remains the default')
     parser.add_argument('--executable',type=Path)
     parser.add_argument('--headed',action='store_true')
@@ -117,6 +118,8 @@ def main() -> int:
     parser.add_argument('--observation-note',help='Record relevant concurrent host activity or measurement limitations')
     parser.add_argument('--timeout-seconds',type=int,default=300)
     args = parser.parse_args()
+    if args.chromium_graphics != 'swiftshader' and (args.browser != 'chromium' or args.engine_filesystem_probe):
+        parser.error('--chromium-graphics platform-default requires Chromium and the application browser harness')
     if args.presentation != 'reference' and (args.engine_filesystem_probe or args.scenario == 'goblin'):
         parser.error('This isolated probe has no ordinary Workbench presentation selector')
     if args.windows_preview and (os.name != 'nt' or args.without_isolation or args.engine_filesystem_probe):
@@ -163,7 +166,8 @@ def main() -> int:
             command = [shutil.which('node') or 'node',str(ROOT/'tools/web'/browser_script),
                        '--url',url,'--output',str(output),
                        '--browser',args.browser,'--timeout-ms',str(args.timeout_seconds*1000),'--scenario',args.scenario]
-            if not args.engine_filesystem_probe: command += ['--presentation',args.presentation]
+            if not args.engine_filesystem_probe:
+                command += ['--presentation',args.presentation,'--chromium-graphics',args.chromium_graphics]
             if args.executable: command += ['--executable',str(args.executable.resolve())]
             if args.headed: command += ['--headed','true']
             if args.observe_only: command += ['--observe-only','true']
@@ -186,6 +190,9 @@ def main() -> int:
                 print('Browser process supplied no structured report; see retained process.log')
                 return 1
             report = json.loads((output/'report.json').read_text())
+            if not args.engine_filesystem_probe and report.get('chromium_graphics_requested') != (args.chromium_graphics if args.browser == 'chromium' else None):
+                print('Requested Chromium graphics mode mismatch')
+                return 1
             if report.get('build_info') != identity:
                 print('Served source identity mismatch')
                 return 1

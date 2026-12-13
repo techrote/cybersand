@@ -24,6 +24,9 @@ const args = new Map();
 for (let i=2;i<process.argv.length;i+=2) args.set(process.argv[i],process.argv[i+1]);
 const output = resolve(args.get('--output'));
 const browserName = args.get('--browser');
+const chromiumGraphics = args.get('--chromium-graphics') || 'swiftshader';
+if(!['swiftshader','platform-default'].includes(chromiumGraphics))throw new Error('Unknown Chromium graphics mode: '+chromiumGraphics);
+if(browserName!=='chromium'&&chromiumGraphics!=='swiftshader')throw new Error('A Chromium graphics mode requires Chromium');
 const url = new URL(args.get('--url'));
 const timeout = Number(args.get('--timeout-ms') || 300000);
 const observeOnly = args.get('--observe-only') === 'true';
@@ -41,6 +44,8 @@ const report = {schema:'cybersand-browser-qualification-v1',status:'running',bro
   qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='browser-shell'?'ordinary-browser-controls-focus-fullscreen-files':scenario==='catalogue'?'ordinary-source-bound-material-popup-and-keyboard':scenario==='material-corpus'?'isolated-expanded-material-and-botanical-envelopes':scenario==='performance'?'isolated-native-reference-and-ordinary-pacing-comparison':scenario==='workloads'?'ordinary-rendered-empty-sparse-mixed-water-and-early-living-workloads':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],browser_process_events:[],request_failures:[],screenshots:[],build_info:null};
 report.presentation_requested=presentation;
+report.chromium_graphics_requested=browserName==='chromium'?chromiumGraphics:null;
+report.graphics_observation_scope='Actual WebGL renderer/vendor are read back in observations[].browser; a requested mode does not establish a backend or hardware acceleration.';
 report.native_probe_requested=nativeProbeRequested;
 report.native_probe_pacing=args.get('--native-probe-pacing')||'bounded';
 if(!['single','bounded'].includes(report.native_probe_pacing))throw new Error('Unknown native probe pacing');
@@ -218,7 +223,14 @@ try {
   if(expectIsolationRefusal&&(!withoutIsolation||report.build_info.profile!=='threaded'))throw new Error('Expected isolation refusal requires a threaded export without isolation headers');
   const launch={headless:report.headless,timeout:60000};
   if(args.get('--executable'))launch.executablePath=args.get('--executable');
-  if(browserName==='chromium')launch.args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'];
+  if(browserName==='chromium'){
+    if(chromiumGraphics==='swiftshader')launch.args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'];
+    else{
+      // Let Chromium select its platform backend. Keep its sandbox enabled;
+      // do not waive GPU blocklists or force software/hardware rendering.
+      launch.chromiumSandbox=true;
+    }
+  }
   else launch.firefoxUserPrefs={'webgl.force-enabled':true,'webgl.disabled':false,'gfx.webrender.software':true};
   report.launch_options=launch;
   browser=await ({chromium,firefox}[browserName]).launch(launch);
