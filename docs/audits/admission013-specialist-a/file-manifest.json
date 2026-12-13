@@ -14,6 +14,10 @@
       "characters": 2181
     },
     {
+      "path": "docs/audits/admission013-specialist-a/final-native-completed-family-readbacks.json",
+      "characters": 26833
+    },
+    {
       "path": "docs/audits/admission013-specialist-a/final-native-execution-commit.json",
       "characters": 2844
     },
@@ -30,8 +34,160 @@
       "characters": 2403
     },
     {
+      "path": "docs/audits/admission013-specialist-a/FINAL-STATUS.md",
+      "characters": 3698
+    },
+    {
       "path": "docs/audits/admission013-specialist-a/final-wave-artifact-readback.json",
       "characters": 49413
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-import/result.json",
+      "characters": 492,
+      "bytes": 492,
+      "sha256": "41f73804435b3b87fdb7c291283835c34912a77783ef939b56b53d1dd73988f2"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-import/stdout.log",
+      "characters": 107732,
+      "bytes": 107732,
+      "sha256": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-launch/result.json",
+      "characters": 9648,
+      "bytes": 9648,
+      "sha256": "bf89b5709580c6860b66f594fae6d65ec5ebda8753fad11337a340a1b02db7fe"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-launch/stdout.log",
+      "characters": 6435,
+      "bytes": 6435,
+      "sha256": "ab6783318bc9f57f5b7337a7610f97a4c062037ce4c9e8a534694066e4a9c3f2"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-pf-default/result.json",
+      "characters": 3522,
+      "bytes": 3522,
+      "sha256": "a46bb634bee8f61a24a4d294d9fbb632f34e5cf53a3123c8d5d6a9bf5763eb87"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-pf-default/stdout.log",
+      "characters": 2503,
+      "bytes": 2503,
+      "sha256": "a9e664a03d2b8c6841d1ce59f3653caecc2f5facf6f54b2f1d2418403dd3bef9"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-pf-return/result.json",
+      "characters": 9666,
+      "bytes": 9666,
+      "sha256": "49372249a57a1e599202521b538e238a021e13c0746430d2b72b0a1c4505a93b"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-pf-return/stdout.log",
+      "characters": 6438,
+      "bytes": 6438,
+      "sha256": "4b77b1b3259df93b9386075eafa1c37d455fe06297593bf234b0064e16ea5c6d"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/candidate-runtime.json",
+      "characters": 55498,
+      "bytes": 55498,
+      "sha256": "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/development-fidelity-source.json",
+      "characters": 192980,
+      "bytes": 192980,
+      "sha256": "b0db0ea128dc03630f8054e5ec72ba8e52adb91e87493e6cc39f0ab1f6b8309a"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/development-fidelity.json",
+      "characters": 6957,
+      "bytes": 6957,
+      "sha256": "863518f28424661c3de670e759ab2c0e93913a035f3724bb2990959a04937740"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/input-identities.json",
+      "characters": 2061,
+      "bytes": 2061,
+      "sha256": "dd9b57c7c70fb1d7a77c9a0f488fc84747dd697ada40ec8fd7a655a0be895344"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/parity.json",
+      "characters": 58345,
+      "bytes": 58345,
+      "sha256": "d22c016d551e9e712b9529b5acd592bad200ba109b60a100d8c1ffe0313d3810"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/reference-import/result.json",
+      "characters": 541,
+      "bytes": 541,
+      "sha256": "40515ab4b631ab82d5d7541f65c13d798e9c025223d2ef9c672d306169ee589d"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/reference-import/stdout.log",
+      "characters": 72046,
+      "bytes": 72046,
+      "sha256": "f1074b9d661c137d3115d540b6eddb0627f3f9b232d40c51d99c6ba1a6520304"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/reference-launch/result.json",
+      "characters": 9094,
+      "bytes": 9094,
+      "sha256": "dc6f4f95731b6dfa43d0ff0256107d8b212ab31ad29660b8d364e38daa9b7da8"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/reference-launch/stdout.log",
+      "characters": 5951,
+      "bytes": 5951,
+      "sha256": "69dcca619d17586c19b67d297fe798bb29b26b8a104c211540bbd91e82151cc0"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/reference-original-apply/result.json",
+      "characters": 604,
+      "bytes": 604,
+      "sha256": "592505435a33595116e466572af9db6c61b0dd8c46625fdd5188486a7cfdccda"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/reference-original-apply/stdout.log",
+      "characters": 287,
+      "bytes": 287,
+      "sha256": "6e0d81501ff310914b2b603c47017d29d571c05131b1bed3c4562e36910bf257"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/reference-pf-return/result.json",
+      "characters": 9100,
+      "bytes": 9100,
+      "sha256": "23461eb9c6090270338b9d25cdd4d5e1dc56fec3f8be2c5a9b2ff5ea9e20efa6"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-comparison/reference-pf-return/stdout.log",
+      "characters": 5954,
+      "bytes": 5954,
+      "sha256": "6d2f3e50c7cb12bfe7cd38bd95adf236bdeef3a89bf254b8dcf439e2ba23f37d"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-reference/original-artifact.json",
+      "characters": 845,
+      "bytes": 845,
+      "sha256": "1d2956624b7c7447fd9adc688a250226a5b4f8c498da84eeb24a09d75851ea6c"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-reference/original-run.json",
+      "characters": 13628,
+      "bytes": 13628,
+      "sha256": "a2cfde534720c4d49b98e50056b7c950733ab196fc73ab179eeaa5d9a8eb11a1"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/baseline010-water-reference/reference-staging.json",
+      "characters": 16054,
+      "bytes": 16054,
+      "sha256": "991563a70ac59ad8ed08a9f4216502b7d19185ae29ecad984e4014fbdc7ab533"
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final9c-water/independent-artifact-verification.json",
+      "characters": 10436
     },
     {
       "path": "docs/audits/admission013-specialist-a/force-retirement-artifacts.json",
@@ -55,7 +211,7 @@
     },
     {
       "path": "docs/audits/admission013-specialist-a/qualification-register.json",
-      "characters": 242282
+      "characters": 308540
     },
     {
       "path": "docs/audits/admission013-specialist-a/raw/combined-native-aggregate-150858914348.log",
@@ -110,8 +266,16 @@
       "characters": 23746
     },
     {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-native-normal-150875074538.log",
+      "characters": 112141
+    },
+    {
       "path": "docs/audits/admission013-specialist-a/raw/final9c-native-policy-150873905660.log",
       "characters": 28399
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-native-presentation-domain-150875074496.log",
+      "characters": 32025
     },
     {
       "path": "docs/audits/admission013-specialist-a/raw/final9c-native-soliding-normal-150875074541.log",
@@ -420,5 +584,5 @@
   ],
   "binary_or_source_duplicates": false,
   "self_excluded_from_file_rows": true,
-  "last_observed_utc": "2026-12-13T01:27:05Z"
+  "last_observed_utc": "2026-12-13T01:34:39Z"
 }

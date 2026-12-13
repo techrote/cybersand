@@ -1,0 +1,178 @@
+{
+  "candidate_commit": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+  "candidate_tree": "980d1f12379312a9f14872667d22daf296bf085d",
+  "closed_added_liquids": [
+    {
+      "family": 2,
+      "material": 135,
+      "name": "resin",
+      "variant": 0
+    },
+    {
+      "family": 2,
+      "material": 142,
+      "name": "morph-gel",
+      "variant": 0
+    },
+    {
+      "family": 2,
+      "material": 144,
+      "name": "repair-gel",
+      "variant": 0
+    },
+    {
+      "family": 2,
+      "material": 149,
+      "name": "grey-goo",
+      "variant": 0
+    },
+    {
+      "family": 2,
+      "material": 161,
+      "name": "crystal-solution",
+      "variant": 0
+    }
+  ],
+  "complete_common_liquids": [
+    3,
+    8,
+    12,
+    16,
+    20,
+    21,
+    24,
+    30,
+    32,
+    33,
+    36
+  ],
+  "errors": [],
+  "owner_physical_acceptance": false,
+  "process_count": 8,
+  "processes": [
+    {
+      "label": "reference-import",
+      "returncode": 0,
+      "stdout_sha256": "f1074b9d661c137d3115d540b6eddb0627f3f9b232d40c51d99c6ba1a6520304",
+      "timed_out": false
+    },
+    {
+      "label": "candidate-import",
+      "returncode": 0,
+      "stdout_sha256": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9",
+      "timed_out": false
+    },
+    {
+      "label": "reference-original-apply",
+      "returncode": 0,
+      "stdout_sha256": "6e0d81501ff310914b2b603c47017d29d571c05131b1bed3c4562e36910bf257",
+      "timed_out": false
+    },
+    {
+      "label": "reference-launch",
+      "returncode": 0,
+      "stdout_sha256": "69dcca619d17586c19b67d297fe798bb29b26b8a104c211540bbd91e82151cc0",
+      "timed_out": false
+    },
+    {
+      "label": "candidate-launch",
+      "returncode": 0,
+      "stdout_sha256": "ab6783318bc9f57f5b7337a7610f97a4c062037ce4c9e8a534694066e4a9c3f2",
+      "timed_out": false
+    },
+    {
+      "label": "candidate-pf-return",
+      "returncode": 0,
+      "stdout_sha256": "4b77b1b3259df93b9386075eafa1c37d455fe06297593bf234b0064e16ea5c6d",
+      "timed_out": false
+    },
+    {
+      "label": "reference-pf-return",
+      "returncode": 0,
+      "stdout_sha256": "6d2f3e50c7cb12bfe7cd38bd95adf236bdeef3a89bf254b8dcf439e2ba23f37d",
+      "timed_out": false
+    },
+    {
+      "label": "candidate-pf-default",
+      "returncode": 0,
+      "stdout_sha256": "a9e664a03d2b8c6841d1ce59f3653caecc2f5facf6f54b2f1d2418403dd3bef9",
+      "timed_out": false
+    }
+  ],
+  "producer_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+  "producer_tree": "6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d",
+  "raw_files_sha256": {
+    "candidate-import/result.json": "41f73804435b3b87fdb7c291283835c34912a77783ef939b56b53d1dd73988f2",
+    "candidate-import/stdout.log": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9",
+    "candidate-launch/result.json": "bf89b5709580c6860b66f594fae6d65ec5ebda8753fad11337a340a1b02db7fe",
+    "candidate-launch/stdout.log": "ab6783318bc9f57f5b7337a7610f97a4c062037ce4c9e8a534694066e4a9c3f2",
+    "candidate-pf-default/result.json": "a46bb634bee8f61a24a4d294d9fbb632f34e5cf53a3123c8d5d6a9bf5763eb87",
+    "candidate-pf-default/stdout.log": "a9e664a03d2b8c6841d1ce59f3653caecc2f5facf6f54b2f1d2418403dd3bef9",
+    "candidate-pf-return/result.json": "49372249a57a1e599202521b538e238a021e13c0746430d2b72b0a1c4505a93b",
+    "candidate-pf-return/stdout.log": "4b77b1b3259df93b9386075eafa1c37d455fe06297593bf234b0064e16ea5c6d",
+    "candidate-runtime.json": "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af",
+    "development-fidelity-source.json": "b0db0ea128dc03630f8054e5ec72ba8e52adb91e87493e6cc39f0ab1f6b8309a",
+    "input-identities.json": "dd9b57c7c70fb1d7a77c9a0f488fc84747dd697ada40ec8fd7a655a0be895344",
+    "original-artifact.json": "1d2956624b7c7447fd9adc688a250226a5b4f8c498da84eeb24a09d75851ea6c",
+    "original-owner-canvas.txt": "10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276",
+    "original-run.json": "a2cfde534720c4d49b98e50056b7c950733ab196fc73ab179eeaa5d9a8eb11a1",
+    "parity.json": "d22c016d551e9e712b9529b5acd592bad200ba109b60a100d8c1ffe0313d3810",
+    "reference-import/result.json": "40515ab4b631ab82d5d7541f65c13d798e9c025223d2ef9c672d306169ee589d",
+    "reference-import/stdout.log": "f1074b9d661c137d3115d540b6eddb0627f3f9b232d40c51d99c6ba1a6520304",
+    "reference-launch/result.json": "dc6f4f95731b6dfa43d0ff0256107d8b212ab31ad29660b8d364e38daa9b7da8",
+    "reference-launch/stdout.log": "69dcca619d17586c19b67d297fe798bb29b26b8a104c211540bbd91e82151cc0",
+    "reference-original-apply/result.json": "592505435a33595116e466572af9db6c61b0dd8c46625fdd5188486a7cfdccda",
+    "reference-original-apply/stdout.log": "6e0d81501ff310914b2b603c47017d29d571c05131b1bed3c4562e36910bf257",
+    "reference-pf-return/result.json": "23461eb9c6090270338b9d25cdd4d5e1dc56fec3f8be2c5a9b2ff5ea9e20efa6",
+    "reference-pf-return/stdout.log": "6d2f3e50c7cb12bfe7cd38bd95adf236bdeef3a89bf254b8dcf439e2ba23f37d",
+    "reference-runtime/GODOT-CPP-DEPENDENCY.json": "d27724d8bb6ceb358925633450209a2d0953c2064b905c160c54c05bf9f99514",
+    "reference-runtime/PUBPRES-RUNTIME.json": "a0c3f7c969a46b82f8d63ea3d1b5e6442ec6cc9f57015dc8364391f95b02cc92",
+    "reference-runtime/candidate-provenance.json": "9fdda78eb1fdf980c74216f8eab5d537304dc61af7a1c55cc0e54c75c9908225",
+    "reference-staging.json": "991563a70ac59ad8ed08a9f4216502b7d19185ae29ecad984e4014fbdc7ab533"
+  },
+  "recorded_quantity": "29325255",
+  "recorded_ticks": [
+    0,
+    60,
+    120,
+    300
+  ],
+  "reference_commit": "27d41d8b8512bab6220be3e6ae707499a44ba84c",
+  "reference_tree": "9bbcecd916194401354f71018fdb64ea80dc0d9f",
+  "schema": "cumulative-010a-development-water-fidelity-v1",
+  "scope": "Exact recorded original owner-canvas trajectories under both direct Fast Lip and PF-return conditions, complete reviewed configurations and source-derived cumulative catalogue. No hidden-state, PF advancement, vehicle forcing, other-map, performance or owner-acceptance claim. Original strict comparison remains FAIL.",
+  "source_proof_sha256": "b0db0ea128dc03630f8054e5ec72ba8e52adb91e87493e6cc39f0ab1f6b8309a",
+  "status": "PASS",
+  "strict_comparison_pass": false,
+  "strict_errors": [],
+  "strict_modes": {
+    "launch": {
+      "equality": {
+        "config": false,
+        "launch": false,
+        "trajectory": true
+      }
+    },
+    "pf-return": {
+      "equality": {
+        "config": false,
+        "launch": false,
+        "trajectory": true
+      }
+    }
+  },
+  "three_added_readbacks": {
+    "workbench_pressure_bulk": {
+      "source": "alias of the existing pressure_bulk_transport=false",
+      "value": false
+    },
+    "workbench_pressure_large_repair": {
+      "source": "the same original/current 1<<28 budget exceeds the new 4Mi readback threshold",
+      "value": true
+    },
+    "workbench_pressure_voyages": {
+      "source": "new optional checkpoint admission is inactive; original did not contain this capability",
+      "value": false
+    }
+  }
+}

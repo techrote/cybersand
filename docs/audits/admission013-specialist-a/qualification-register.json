@@ -1,6 +1,6 @@
 {
   "schema": "cybersand-admission013-native-wave-qualification-register-v2",
-  "last_observed_utc": "2026-12-13T01:26:33Z",
+  "last_observed_utc": "2026-12-13T01:34:39Z",
   "status": "QUALIFICATION_IN_PROGRESS_NOT_ADMISSION",
   "repository": "techrote/cybersand",
   "authority": {
@@ -9,7 +9,9 @@
     "tree": "980d1f12379312a9f14872667d22daf296bf085d",
     "previous_authoritative_head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
     "initial_combined_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
-    "initial_combined_tree": "160492eaec86b328453b2e96c35defc6a6161390"
+    "initial_combined_tree": "160492eaec86b328453b2e96c35defc6a6161390",
+    "last_verified_open_and_unmerged": true,
+    "verified_head": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
   },
   "original_failures": {
     "wave_run": 49026069612,
@@ -2957,7 +2959,7 @@
     "run": 49049140728,
     "source": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
     "tree": "980d1f12379312a9f14872667d22daf296bf085d",
-    "last_observed_utc": "2026-12-13T01:26:33Z",
+    "last_observed_utc": "2026-12-13T01:33:12Z",
     "jobs": [
       {
         "id": 150873712898,
@@ -3351,8 +3353,8 @@
       {
         "id": 150877750968,
         "name": "palette_linux",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "run_id": 49049140728,
         "logs_url": null,
         "steps": [
@@ -3400,50 +3402,171 @@
           },
           {
             "name": "Execute original source guard, default59 and mask batch2 on Linux",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 8
           },
           {
             "name": "Execute independent conservative resource and exact18 rendered controls on Linux",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 9
           },
           {
             "name": "Execute independent compact resource and exact36 rendered controls on Linux",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 10
           },
           {
             "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 11
           },
           {
             "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 21
           },
           {
             "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
           }
         ]
       },
       {
         "id": 150877750982,
         "name": "windows_delivery",
-        "status": "queued",
+        "status": "in_progress",
         "conclusion": null,
         "run_id": 49049140728,
         "logs_url": null,
-        "steps": null
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Preserve canonical source bytes and long paths before checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Authenticate engine, backend and licensed Windows dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Execute original native and CLI controls on actual Windows",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Construct and independently extract the source-matched qualification evaluator",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Capture retained strict Water identity FAIL and actual execution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Require the separate exhaustive development Water fidelity assessment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Retain bounded early original Water evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Execute delivered batch launcher, configuration and actual module paths",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 12
+          },
+          {
+            "name": "Execute original graphical authoring and reopen on extracted bytes",
+            "status": "pending",
+            "conclusion": null,
+            "number": 13
+          },
+          {
+            "name": "Retain early original Windows application evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 14
+          },
+          {
+            "name": "Execute the retained ordinary and adverse benchmark campaigns",
+            "status": "pending",
+            "conclusion": null,
+            "number": 15
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null,
+            "number": 16
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "pending",
+            "conclusion": null,
+            "number": 33
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null,
+            "number": 34
+          }
+        ]
       },
       {
         "id": 150877751000,
@@ -3549,43 +3672,43 @@
           },
           {
             "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 2
           },
           {
             "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 3
           },
           {
             "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 4
           },
           {
             "name": "Restore exact engine, backend and transport dependency",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 5
           },
           {
             "name": "Execute original native and CLI controls on Linux",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 6
           },
           {
             "name": "Stage complete cumulative source with exact candidate runtimes",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 7
           },
           {
             "name": "Execute original graphical Workbench authoring and reopen controls",
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null,
             "number": 8
           },
@@ -3594,6 +3717,12 @@
             "status": "pending",
             "conclusion": null,
             "number": 9
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17
           },
           {
             "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
@@ -3618,6 +3747,44 @@
         "expires_at": "2027-03-13T01:04:55Z",
         "updated_at": "2026-12-13T01:23:15Z",
         "digest": "sha256:8517ce98014c3e105e68f73a6d0e1728493e88aaca820a67529264efe73d16b5",
+        "workflow_run": {
+          "id": 49049140728,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/cumulative-feature-reconciliation-009",
+          "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+        }
+      },
+      {
+        "id": 16649354045,
+        "name": "baseline010-water-early-49049140728-1",
+        "size_in_bytes": 6831920,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649354045",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649354045/zip",
+        "expired": false,
+        "created_at": "2026-12-13T01:32:46Z",
+        "expires_at": "2027-03-13T01:04:55Z",
+        "updated_at": "2026-12-13T01:32:46Z",
+        "digest": "sha256:04bed0910522919de4de5901d2601fa009d2dec117d3d3cb5f49e9783e1f305a",
+        "workflow_run": {
+          "id": 49049140728,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/cumulative-feature-reconciliation-009",
+          "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+        }
+      },
+      {
+        "id": 16649134052,
+        "name": "baseline010-palette-linux-49049140728-1",
+        "size_in_bytes": 21177445,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649134052",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649134052/zip",
+        "expired": false,
+        "created_at": "2026-12-13T01:29:06Z",
+        "expires_at": "2027-03-13T01:04:55Z",
+        "updated_at": "2026-12-13T01:29:06Z",
+        "digest": "sha256:7dfd4339a1d1a858fbb5055af73e8230964718ff72c0d81732377cf7622f653f",
         "workflow_run": {
           "id": 49049140728,
           "repository_id": 1350077435,
@@ -3782,7 +3949,7 @@
     "tree": "980d1f12379312a9f14872667d22daf296bf085d",
     "native_run": 49049202710,
     "wave_run": 49049202628,
-    "last_observed_utc": "2026-12-13T01:26:33Z",
+    "last_observed_utc": "2026-12-13T01:34:39Z",
     "native_jobs": [
       {
         "id": 150873905660,
@@ -3900,11 +4067,60 @@
       {
         "id": 150875074496,
         "name": "Native family / presentation-domain",
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "run_id": 49049202710,
         "logs_url": null,
-        "steps": null
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Record compiler, linker and exact source identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Execute complete test family with shared watchdogs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Retain original family outcome and source fingerprints",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Preserve original family logs and scientific outputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Check out source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
       },
       {
         "id": 150875074532,
@@ -3961,8 +4177,8 @@
       {
         "id": 150875074538,
         "name": "Native family / native-normal",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "run_id": 49049202710,
         "logs_url": null,
         "steps": [
@@ -3986,27 +4202,33 @@
           },
           {
             "name": "Execute complete test family with shared watchdogs",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 4
           },
           {
             "name": "Retain original family outcome and source fingerprints",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 5
           },
           {
             "name": "Preserve original family logs and scientific outputs",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 6
           },
           {
             "name": "Post Check out source",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
           }
         ]
       },
@@ -4793,6 +5015,25 @@
     "native_execution_tree_equals_application_tree": true,
     "native_artifacts": [
       {
+        "id": 16649702881,
+        "name": "native-shard-native-normal-49049202710-1",
+        "size_in_bytes": 56692,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649702881",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649702881/zip",
+        "expired": false,
+        "created_at": "2026-12-13T01:33:33Z",
+        "expires_at": "2027-03-13T01:05:32Z",
+        "updated_at": "2026-12-13T01:33:33Z",
+        "digest": "sha256:e8f08fccfe6d8a70df0db348d6de38d143411e2e4fef94434487a7ea80e64cee",
+        "workflow_run": {
+          "id": 49049202710,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/admission013-final-9c098a8f",
+          "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+        }
+      },
+      {
         "id": 16649586163,
         "name": "native-shard-soliding-normal-49049202710-1",
         "size_in_bytes": 85748,
@@ -4803,6 +5044,44 @@
         "expires_at": "2027-03-13T01:05:32Z",
         "updated_at": "2026-12-13T01:22:48Z",
         "digest": "sha256:8fb5b50a9b62cdb591bf05e7ed475c070eeb93c9561f18a9dbed94bfbf1d0398",
+        "workflow_run": {
+          "id": 49049202710,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/admission013-final-9c098a8f",
+          "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+        }
+      },
+      {
+        "id": 16649209926,
+        "name": "native-shard-soliding-asan-49049202710-1",
+        "size_in_bytes": 22849,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649209926",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649209926/zip",
+        "expired": false,
+        "created_at": "2026-12-13T01:34:59Z",
+        "expires_at": "2027-03-13T01:05:32Z",
+        "updated_at": "2026-12-13T01:34:59Z",
+        "digest": "sha256:cb15ef6a753c5bd3f957e982454998ed7d8cf3075cbd18a5dc31b093a448e5d2",
+        "workflow_run": {
+          "id": 49049202710,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "qualification/admission013-final-9c098a8f",
+          "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+        }
+      },
+      {
+        "id": 16649108394,
+        "name": "native-shard-presentation-domain-49049202710-1",
+        "size_in_bytes": 12859,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649108394",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649108394/zip",
+        "expired": false,
+        "created_at": "2026-12-13T01:28:47Z",
+        "expires_at": "2027-03-13T01:05:32Z",
+        "updated_at": "2026-12-13T01:28:47Z",
+        "digest": "sha256:f9588a45f066313637a8bdc1f806f2b91c28fa7ca6eb51a4d9efcc40b9071766",
         "workflow_run": {
           "id": 49049202710,
           "repository_id": 1350077435,
@@ -5062,6 +5341,642 @@
         },
         "whole_archive_and_member_crc_verified": true
       }
+    },
+    "native_family_readbacks": [
+      {
+        "archive_name": "native-shard-presentation-domain-49049202710-1.zip",
+        "archive_bytes": 12859,
+        "archive_sha256": "f9588a45f066313637a8bdc1f806f2b91c28fa7ca6eb51a4d9efcc40b9071766",
+        "crc_verified": true,
+        "all_referenced_command_and_scientific_outputs_verified": 9,
+        "run_log_verified": true,
+        "files": [
+          {
+            "name": "native-parallel/presentation-domain/commands/presentation-domain-sanitize/command.log",
+            "bytes": 431,
+            "sha256": "9bba80fabb4abff0204e1c675032f1f207cba41c124982bffaca06d0be9c44a9"
+          },
+          {
+            "name": "native-parallel/presentation-domain/commands/presentation-domain-sanitize/performance.jsonl",
+            "bytes": 2762,
+            "sha256": "8895853df23912938363b269aa4c0a53c2584d4aebc766e5954d97405e93cb2b"
+          },
+          {
+            "name": "native-parallel/presentation-domain/commands/presentation-domain-sanitize/receipt.json",
+            "bytes": 2250,
+            "sha256": "de66fed706bc6c807f30523eddcd2bd84018187533ecd6a7028d013d3f48ba09"
+          },
+          {
+            "name": "native-parallel/presentation-domain/commands/presentation-domain-test/command.log",
+            "bytes": 334,
+            "sha256": "cba2ae236d6a2664f7f4da1b5a4bc4e2084e66e3768301516457ee0a9a707e3c"
+          },
+          {
+            "name": "native-parallel/presentation-domain/commands/presentation-domain-test/performance.jsonl",
+            "bytes": 2766,
+            "sha256": "17da1cad2807662642e65d6fe7e77030d37680e56381974681fd5a67879a4a73"
+          },
+          {
+            "name": "native-parallel/presentation-domain/commands/presentation-domain-test/receipt.json",
+            "bytes": 2144,
+            "sha256": "e1eac6bff16ad5a55541477149f7d76c72032d75f9b5965f4dd23007215ee787"
+          },
+          {
+            "name": "native-parallel/presentation-domain/family/command.log",
+            "bytes": 937,
+            "sha256": "1c4be5d784955e2ac5b3b05e56f2eb8468906200cd31f34d05a041d60bf46a5c"
+          },
+          {
+            "name": "native-parallel/presentation-domain/family/performance.jsonl",
+            "bytes": 2750,
+            "sha256": "2a4d87185c26963cf5c8558b017698485d0823b00e241a6d3cd20ad50973ebd6"
+          },
+          {
+            "name": "native-parallel/presentation-domain/family/receipt.json",
+            "bytes": 2209,
+            "sha256": "464e17ee722c7896891a57a1a9a1d5fb34b2679907603bafb999a359bfc17be0"
+          },
+          {
+            "name": "native-parallel/presentation-domain/family-exit-code.txt",
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          {
+            "name": "native-parallel/presentation-domain/log-capture-exit-code.txt",
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          {
+            "name": "native-parallel/presentation-domain/receipt.json",
+            "bytes": 3686,
+            "sha256": "f931f65711549e04f34761afdef3f82e555b95a4ebe77cce59f606f5404cf44c"
+          },
+          {
+            "name": "native-parallel/presentation-domain/run.log",
+            "bytes": 1212,
+            "sha256": "488b4a8d12bcdae1b5ad8b9f835d01986fb0b210ce6c26f64acd626baec5c10c"
+          }
+        ],
+        "receipt_content": "{\n  \"command_outputs\": {\n    \"commands/presentation-domain-sanitize/command.log\": {\n      \"bytes\": 431,\n      \"sha256\": \"9bba80fabb4abff0204e1c675032f1f207cba41c124982bffaca06d0be9c44a9\"\n    },\n    \"commands/presentation-domain-sanitize/performance.jsonl\": {\n      \"bytes\": 2762,\n      \"sha256\": \"8895853df23912938363b269aa4c0a53c2584d4aebc766e5954d97405e93cb2b\"\n    },\n    \"commands/presentation-domain-sanitize/receipt.json\": {\n      \"bytes\": 2250,\n      \"sha256\": \"de66fed706bc6c807f30523eddcd2bd84018187533ecd6a7028d013d3f48ba09\"\n    },\n    \"commands/presentation-domain-test/command.log\": {\n      \"bytes\": 334,\n      \"sha256\": \"cba2ae236d6a2664f7f4da1b5a4bc4e2084e66e3768301516457ee0a9a707e3c\"\n    },\n    \"commands/presentation-domain-test/performance.jsonl\": {\n      \"bytes\": 2766,\n      \"sha256\": \"17da1cad2807662642e65d6fe7e77030d37680e56381974681fd5a67879a4a73\"\n    },\n    \"commands/presentation-domain-test/receipt.json\": {\n      \"bytes\": 2144,\n      \"sha256\": \"e1eac6bff16ad5a55541477149f7d76c72032d75f9b5965f4dd23007215ee787\"\n    },\n    \"family/command.log\": {\n      \"bytes\": 937,\n      \"sha256\": \"1c4be5d784955e2ac5b3b05e56f2eb8468906200cd31f34d05a041d60bf46a5c\"\n    },\n    \"family/performance.jsonl\": {\n      \"bytes\": 2750,\n      \"sha256\": \"2a4d87185c26963cf5c8558b017698485d0823b00e241a6d3cd20ad50973ebd6\"\n    },\n    \"family/receipt.json\": {\n      \"bytes\": 2209,\n      \"sha256\": \"464e17ee722c7896891a57a1a9a1d5fb34b2679907603bafb999a359bfc17be0\"\n    }\n  },\n  \"errors\": [],\n  \"event_sha\": \"c6daf053171f73159a0633f76bb4b2c80f61bd94\",\n  \"exit_code_sha256\": {\n    \"family\": \"9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa\",\n    \"log_capture\": \"9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa\"\n  },\n  \"exit_codes\": {\n    \"family\": 0,\n    \"log_capture\": 0\n  },\n  \"job_outcome\": \"success\",\n  \"log_bytes\": 1212,\n  \"log_present\": true,\n  \"log_sha256\": \"488b4a8d12bcdae1b5ad8b9f835d01986fb0b210ce6c26f64acd626baec5c10c\",\n  \"run_attempt\": 1,\n  \"run_id\": 49049202710,\n  \"runner_os\": \"Linux\",\n  \"schema\": \"cybersand-native-shard-v2\",\n  \"scientific_outputs\": {},\n  \"source_delta_paths\": [],\n  \"source_fingerprints\": {\n    \"command_runner\": \"f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da\",\n    \"execution_policy\": \"cb03373ab659dca1214afa2d1a1783ef19d1ea60dc9c4e84ad0f66ea60c2cd90\",\n    \"makefile\": \"d6a7fccb6ad4c9f4a219ed31ce5467b431cc2cc1570c60d336bd7fa87428c105\",\n    \"native_execution_policy\": \"2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d\",\n    \"native_family\": \"5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205\",\n    \"native_watchdog_tests\": \"3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b\",\n    \"physics_cli\": \"ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908\",\n    \"presentation_domain_header\": \"c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552\",\n    \"presentation_domain_test\": \"4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a\",\n    \"test_registry\": \"f7af44a1e0aaebb189fcc0af5abc7f98d2e845dbb5a7638947b06e3ea21e235d\",\n    \"verifier\": \"04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50\",\n    \"verifier_tests\": \"ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00\",\n    \"watchdog_policy\": \"9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc\",\n    \"workflow\": \"480462e572e4c6ad8d2cd32be341d839e3c8557c3669a90f5a027f75e8ab02cd\",\n    \"worldgen_inventory\": \"1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7\"\n  },\n  \"source_sha\": \"c6daf053171f73159a0633f76bb4b2c80f61bd94\",\n  \"source_tree\": \"980d1f12379312a9f14872667d22daf296bf085d\",\n  \"suite\": \"presentation-domain\"\n}\n",
+        "receipt": {
+          "command_outputs": {
+            "commands/presentation-domain-sanitize/command.log": {
+              "bytes": 431,
+              "sha256": "9bba80fabb4abff0204e1c675032f1f207cba41c124982bffaca06d0be9c44a9"
+            },
+            "commands/presentation-domain-sanitize/performance.jsonl": {
+              "bytes": 2762,
+              "sha256": "8895853df23912938363b269aa4c0a53c2584d4aebc766e5954d97405e93cb2b"
+            },
+            "commands/presentation-domain-sanitize/receipt.json": {
+              "bytes": 2250,
+              "sha256": "de66fed706bc6c807f30523eddcd2bd84018187533ecd6a7028d013d3f48ba09"
+            },
+            "commands/presentation-domain-test/command.log": {
+              "bytes": 334,
+              "sha256": "cba2ae236d6a2664f7f4da1b5a4bc4e2084e66e3768301516457ee0a9a707e3c"
+            },
+            "commands/presentation-domain-test/performance.jsonl": {
+              "bytes": 2766,
+              "sha256": "17da1cad2807662642e65d6fe7e77030d37680e56381974681fd5a67879a4a73"
+            },
+            "commands/presentation-domain-test/receipt.json": {
+              "bytes": 2144,
+              "sha256": "e1eac6bff16ad5a55541477149f7d76c72032d75f9b5965f4dd23007215ee787"
+            },
+            "family/command.log": {
+              "bytes": 937,
+              "sha256": "1c4be5d784955e2ac5b3b05e56f2eb8468906200cd31f34d05a041d60bf46a5c"
+            },
+            "family/performance.jsonl": {
+              "bytes": 2750,
+              "sha256": "2a4d87185c26963cf5c8558b017698485d0823b00e241a6d3cd20ad50973ebd6"
+            },
+            "family/receipt.json": {
+              "bytes": 2209,
+              "sha256": "464e17ee722c7896891a57a1a9a1d5fb34b2679907603bafb999a359bfc17be0"
+            }
+          },
+          "errors": [],
+          "event_sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+          "exit_code_sha256": {
+            "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_codes": {
+            "family": 0,
+            "log_capture": 0
+          },
+          "job_outcome": "success",
+          "log_bytes": 1212,
+          "log_present": true,
+          "log_sha256": "488b4a8d12bcdae1b5ad8b9f835d01986fb0b210ce6c26f64acd626baec5c10c",
+          "run_attempt": 1,
+          "run_id": 49049202710,
+          "runner_os": "Linux",
+          "schema": "cybersand-native-shard-v2",
+          "scientific_outputs": {},
+          "source_delta_paths": [],
+          "source_fingerprints": {
+            "command_runner": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+            "execution_policy": "cb03373ab659dca1214afa2d1a1783ef19d1ea60dc9c4e84ad0f66ea60c2cd90",
+            "makefile": "d6a7fccb6ad4c9f4a219ed31ce5467b431cc2cc1570c60d336bd7fa87428c105",
+            "native_execution_policy": "2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d",
+            "native_family": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+            "native_watchdog_tests": "3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b",
+            "physics_cli": "ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908",
+            "presentation_domain_header": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+            "presentation_domain_test": "4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a",
+            "test_registry": "f7af44a1e0aaebb189fcc0af5abc7f98d2e845dbb5a7638947b06e3ea21e235d",
+            "verifier": "04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50",
+            "verifier_tests": "ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00",
+            "watchdog_policy": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+            "workflow": "480462e572e4c6ad8d2cd32be341d839e3c8557c3669a90f5a027f75e8ab02cd",
+            "worldgen_inventory": "1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7"
+          },
+          "source_sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+          "source_tree": "980d1f12379312a9f14872667d22daf296bf085d",
+          "suite": "presentation-domain"
+        }
+      },
+      {
+        "archive_name": "native-shard-soliding-normal-49049202710-1.zip",
+        "archive_bytes": 85748,
+        "archive_sha256": "8fb5b50a9b62cdb591bf05e7ed475c070eeb93c9561f18a9dbed94bfbf1d0398",
+        "crc_verified": true,
+        "all_referenced_command_and_scientific_outputs_verified": 17,
+        "run_log_verified": true,
+        "files": [
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-benchmark-smoke/command.log",
+            "bytes": 2449,
+            "sha256": "e2f2a7b84694d78e174cfdb736e153af269b9da12262e5bfdf9f8f5cb49730fc"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-benchmark-smoke/performance.jsonl",
+            "bytes": 3387,
+            "sha256": "79e89d4d14b1c0408bdaaacdff178b3db38cad3630198b15784a913e7a3048df"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-benchmark-smoke/receipt.json",
+            "bytes": 2139,
+            "sha256": "90f4ba34a0f8ec307bbe8188a49cfff7fb259a49cae38be7dcd0a80b3943150a"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-stage3-cost-smoke/command.log",
+            "bytes": 6842,
+            "sha256": "1f703b3c574adbcf2a2001ce2be70d1fd851993d325377e6373c2c3111d237e2"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-stage3-cost-smoke/performance.jsonl",
+            "bytes": 3465,
+            "sha256": "c00117bd8a292fbb60722aa603d36dc8593e622fa987180ad25919a3f6f3da49"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-stage3-cost-smoke/receipt.json",
+            "bytes": 2143,
+            "sha256": "7a26016ad5fece002315ee4736706665218e0e92f3b30f1b5726a5709788f964"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-stage3b-validation-apparatus-test/command.log",
+            "bytes": 604,
+            "sha256": "277b290c048b59e25a3cdf41d72d95bba1de3bebfd3051ba27b6e4bdbd3c3f53"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-stage3b-validation-apparatus-test/performance.jsonl",
+            "bytes": 2770,
+            "sha256": "9419bbb59cf9b6d05b8b69c6345cbbd96851bfa8dfb53114b8816795783586e4"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-stage3b-validation-apparatus-test/receipt.json",
+            "bytes": 2175,
+            "sha256": "548058a387adfa644df6d5d19d6f0af9570e8de8a8ea386031c7d566d3f02b8b"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-test/command.log",
+            "bytes": 8189,
+            "sha256": "4e02cca274752f59814d02eb1ff66b0a64a4a400e864538761fca3a1209be0c3"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-test/performance.jsonl",
+            "bytes": 2742,
+            "sha256": "433a3d3b6f0dc3dd2a3f6c945444aeb5b508c5c914f204fc5416b3f09b94cefa"
+          },
+          {
+            "name": "native-parallel/soliding-normal/commands/soliding-test/receipt.json",
+            "bytes": 2118,
+            "sha256": "7bc5cdd66eae34dbdb2570a2d3b5b8386e75286b7f86f9f204d2442285d8c24b"
+          },
+          {
+            "name": "native-parallel/soliding-normal/family/command.log",
+            "bytes": 18415,
+            "sha256": "762ba78c61cf6636ccd9a1ef8b5d5ab7339d617455485f2ec84e2482cc5f5b71"
+          },
+          {
+            "name": "native-parallel/soliding-normal/family/performance.jsonl",
+            "bytes": 4089,
+            "sha256": "e1d51b94b6227d06b8236b005354b680d24e8b7ef69702ac803552bff20079b8"
+          },
+          {
+            "name": "native-parallel/soliding-normal/family/receipt.json",
+            "bytes": 2201,
+            "sha256": "bfe4962055c2d13b9d88c7fc261f9dda9b467a7accaf01987a88a5b96e35b72f"
+          },
+          {
+            "name": "native-parallel/soliding-normal/family-exit-code.txt",
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          {
+            "name": "native-parallel/soliding-normal/log-capture-exit-code.txt",
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          {
+            "name": "native-parallel/soliding-normal/receipt.json",
+            "bytes": 5032,
+            "sha256": "4fed1c2e223d9ebce3647428a38a58b7e8210dc47d56b25d78ff73d5f20a07ac"
+          },
+          {
+            "name": "native-parallel/soliding-normal/run.log",
+            "bytes": 18679,
+            "sha256": "3934da4c43a032471caad68f0499f8748d08f17571f31291f19d6f31061dba67"
+          },
+          {
+            "name": "stage3b-validation-plan-smoke.json",
+            "bytes": 331774,
+            "sha256": "272dd33d85f21b325e10ddbe7af923a0abb6615648fbc0ec01a9bf1eb9cc4fc1"
+          },
+          {
+            "name": "stage3b-validation-synthetic-smoke.json",
+            "bytes": 873588,
+            "sha256": "627fa711e4fa8d49d9229e9a3450f4c3bf6b3faac42441dcc406f20ed89f8a85"
+          }
+        ],
+        "receipt_content": "{\n  \"command_outputs\": {\n    \"commands/soliding-benchmark-smoke/command.log\": {\n      \"bytes\": 2449,\n      \"sha256\": \"e2f2a7b84694d78e174cfdb736e153af269b9da12262e5bfdf9f8f5cb49730fc\"\n    },\n    \"commands/soliding-benchmark-smoke/performance.jsonl\": {\n      \"bytes\": 3387,\n      \"sha256\": \"79e89d4d14b1c0408bdaaacdff178b3db38cad3630198b15784a913e7a3048df\"\n    },\n    \"commands/soliding-benchmark-smoke/receipt.json\": {\n      \"bytes\": 2139,\n      \"sha256\": \"90f4ba34a0f8ec307bbe8188a49cfff7fb259a49cae38be7dcd0a80b3943150a\"\n    },\n    \"commands/soliding-stage3-cost-smoke/command.log\": {\n      \"bytes\": 6842,\n      \"sha256\": \"1f703b3c574adbcf2a2001ce2be70d1fd851993d325377e6373c2c3111d237e2\"\n    },\n    \"commands/soliding-stage3-cost-smoke/performance.jsonl\": {\n      \"bytes\": 3465,\n      \"sha256\": \"c00117bd8a292fbb60722aa603d36dc8593e622fa987180ad25919a3f6f3da49\"\n    },\n    \"commands/soliding-stage3-cost-smoke/receipt.json\": {\n      \"bytes\": 2143,\n      \"sha256\": \"7a26016ad5fece002315ee4736706665218e0e92f3b30f1b5726a5709788f964\"\n    },\n    \"commands/soliding-stage3b-validation-apparatus-test/command.log\": {\n      \"bytes\": 604,\n      \"sha256\": \"277b290c048b59e25a3cdf41d72d95bba1de3bebfd3051ba27b6e4bdbd3c3f53\"\n    },\n    \"commands/soliding-stage3b-validation-apparatus-test/performance.jsonl\": {\n      \"bytes\": 2770,\n      \"sha256\": \"9419bbb59cf9b6d05b8b69c6345cbbd96851bfa8dfb53114b8816795783586e4\"\n    },\n    \"commands/soliding-stage3b-validation-apparatus-test/receipt.json\": {\n      \"bytes\": 2175,\n      \"sha256\": \"548058a387adfa644df6d5d19d6f0af9570e8de8a8ea386031c7d566d3f02b8b\"\n    },\n    \"commands/soliding-test/command.log\": {\n      \"bytes\": 8189,\n      \"sha256\": \"4e02cca274752f59814d02eb1ff66b0a64a4a400e864538761fca3a1209be0c3\"\n    },\n    \"commands/soliding-test/performance.jsonl\": {\n      \"bytes\": 2742,\n      \"sha256\": \"433a3d3b6f0dc3dd2a3f6c945444aeb5b508c5c914f204fc5416b3f09b94cefa\"\n    },\n    \"commands/soliding-test/receipt.json\": {\n      \"bytes\": 2118,\n      \"sha256\": \"7bc5cdd66eae34dbdb2570a2d3b5b8386e75286b7f86f9f204d2442285d8c24b\"\n    },\n    \"family/command.log\": {\n      \"bytes\": 18415,\n      \"sha256\": \"762ba78c61cf6636ccd9a1ef8b5d5ab7339d617455485f2ec84e2482cc5f5b71\"\n    },\n    \"family/performance.jsonl\": {\n      \"bytes\": 4089,\n      \"sha256\": \"e1d51b94b6227d06b8236b005354b680d24e8b7ef69702ac803552bff20079b8\"\n    },\n    \"family/receipt.json\": {\n      \"bytes\": 2201,\n      \"sha256\": \"bfe4962055c2d13b9d88c7fc261f9dda9b467a7accaf01987a88a5b96e35b72f\"\n    }\n  },\n  \"errors\": [],\n  \"event_sha\": \"c6daf053171f73159a0633f76bb4b2c80f61bd94\",\n  \"exit_code_sha256\": {\n    \"family\": \"9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa\",\n    \"log_capture\": \"9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa\"\n  },\n  \"exit_codes\": {\n    \"family\": 0,\n    \"log_capture\": 0\n  },\n  \"job_outcome\": \"success\",\n  \"log_bytes\": 18679,\n  \"log_present\": true,\n  \"log_sha256\": \"3934da4c43a032471caad68f0499f8748d08f17571f31291f19d6f31061dba67\",\n  \"run_attempt\": 1,\n  \"run_id\": 49049202710,\n  \"runner_os\": \"Linux\",\n  \"schema\": \"cybersand-native-shard-v2\",\n  \"scientific_outputs\": {\n    \"stage3b-validation-plan-smoke.json\": {\n      \"bytes\": 331774,\n      \"sha256\": \"272dd33d85f21b325e10ddbe7af923a0abb6615648fbc0ec01a9bf1eb9cc4fc1\"\n    },\n    \"stage3b-validation-synthetic-smoke.json\": {\n      \"bytes\": 873588,\n      \"sha256\": \"627fa711e4fa8d49d9229e9a3450f4c3bf6b3faac42441dcc406f20ed89f8a85\"\n    }\n  },\n  \"source_delta_paths\": [],\n  \"source_fingerprints\": {\n    \"command_runner\": \"f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da\",\n    \"execution_policy\": \"cb03373ab659dca1214afa2d1a1783ef19d1ea60dc9c4e84ad0f66ea60c2cd90\",\n    \"makefile\": \"d6a7fccb6ad4c9f4a219ed31ce5467b431cc2cc1570c60d336bd7fa87428c105\",\n    \"native_execution_policy\": \"2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d\",\n    \"native_family\": \"5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205\",\n    \"native_watchdog_tests\": \"3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b\",\n    \"physics_cli\": \"ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908\",\n    \"presentation_domain_header\": \"c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552\",\n    \"presentation_domain_test\": \"4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a\",\n    \"test_registry\": \"f7af44a1e0aaebb189fcc0af5abc7f98d2e845dbb5a7638947b06e3ea21e235d\",\n    \"verifier\": \"04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50\",\n    \"verifier_tests\": \"ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00\",\n    \"watchdog_policy\": \"9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc\",\n    \"workflow\": \"480462e572e4c6ad8d2cd32be341d839e3c8557c3669a90f5a027f75e8ab02cd\",\n    \"worldgen_inventory\": \"1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7\"\n  },\n  \"source_sha\": \"c6daf053171f73159a0633f76bb4b2c80f61bd94\",\n  \"source_tree\": \"980d1f12379312a9f14872667d22daf296bf085d\",\n  \"suite\": \"soliding-normal\"\n}\n",
+        "receipt": {
+          "command_outputs": {
+            "commands/soliding-benchmark-smoke/command.log": {
+              "bytes": 2449,
+              "sha256": "e2f2a7b84694d78e174cfdb736e153af269b9da12262e5bfdf9f8f5cb49730fc"
+            },
+            "commands/soliding-benchmark-smoke/performance.jsonl": {
+              "bytes": 3387,
+              "sha256": "79e89d4d14b1c0408bdaaacdff178b3db38cad3630198b15784a913e7a3048df"
+            },
+            "commands/soliding-benchmark-smoke/receipt.json": {
+              "bytes": 2139,
+              "sha256": "90f4ba34a0f8ec307bbe8188a49cfff7fb259a49cae38be7dcd0a80b3943150a"
+            },
+            "commands/soliding-stage3-cost-smoke/command.log": {
+              "bytes": 6842,
+              "sha256": "1f703b3c574adbcf2a2001ce2be70d1fd851993d325377e6373c2c3111d237e2"
+            },
+            "commands/soliding-stage3-cost-smoke/performance.jsonl": {
+              "bytes": 3465,
+              "sha256": "c00117bd8a292fbb60722aa603d36dc8593e622fa987180ad25919a3f6f3da49"
+            },
+            "commands/soliding-stage3-cost-smoke/receipt.json": {
+              "bytes": 2143,
+              "sha256": "7a26016ad5fece002315ee4736706665218e0e92f3b30f1b5726a5709788f964"
+            },
+            "commands/soliding-stage3b-validation-apparatus-test/command.log": {
+              "bytes": 604,
+              "sha256": "277b290c048b59e25a3cdf41d72d95bba1de3bebfd3051ba27b6e4bdbd3c3f53"
+            },
+            "commands/soliding-stage3b-validation-apparatus-test/performance.jsonl": {
+              "bytes": 2770,
+              "sha256": "9419bbb59cf9b6d05b8b69c6345cbbd96851bfa8dfb53114b8816795783586e4"
+            },
+            "commands/soliding-stage3b-validation-apparatus-test/receipt.json": {
+              "bytes": 2175,
+              "sha256": "548058a387adfa644df6d5d19d6f0af9570e8de8a8ea386031c7d566d3f02b8b"
+            },
+            "commands/soliding-test/command.log": {
+              "bytes": 8189,
+              "sha256": "4e02cca274752f59814d02eb1ff66b0a64a4a400e864538761fca3a1209be0c3"
+            },
+            "commands/soliding-test/performance.jsonl": {
+              "bytes": 2742,
+              "sha256": "433a3d3b6f0dc3dd2a3f6c945444aeb5b508c5c914f204fc5416b3f09b94cefa"
+            },
+            "commands/soliding-test/receipt.json": {
+              "bytes": 2118,
+              "sha256": "7bc5cdd66eae34dbdb2570a2d3b5b8386e75286b7f86f9f204d2442285d8c24b"
+            },
+            "family/command.log": {
+              "bytes": 18415,
+              "sha256": "762ba78c61cf6636ccd9a1ef8b5d5ab7339d617455485f2ec84e2482cc5f5b71"
+            },
+            "family/performance.jsonl": {
+              "bytes": 4089,
+              "sha256": "e1d51b94b6227d06b8236b005354b680d24e8b7ef69702ac803552bff20079b8"
+            },
+            "family/receipt.json": {
+              "bytes": 2201,
+              "sha256": "bfe4962055c2d13b9d88c7fc261f9dda9b467a7accaf01987a88a5b96e35b72f"
+            }
+          },
+          "errors": [],
+          "event_sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+          "exit_code_sha256": {
+            "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_codes": {
+            "family": 0,
+            "log_capture": 0
+          },
+          "job_outcome": "success",
+          "log_bytes": 18679,
+          "log_present": true,
+          "log_sha256": "3934da4c43a032471caad68f0499f8748d08f17571f31291f19d6f31061dba67",
+          "run_attempt": 1,
+          "run_id": 49049202710,
+          "runner_os": "Linux",
+          "schema": "cybersand-native-shard-v2",
+          "scientific_outputs": {
+            "stage3b-validation-plan-smoke.json": {
+              "bytes": 331774,
+              "sha256": "272dd33d85f21b325e10ddbe7af923a0abb6615648fbc0ec01a9bf1eb9cc4fc1"
+            },
+            "stage3b-validation-synthetic-smoke.json": {
+              "bytes": 873588,
+              "sha256": "627fa711e4fa8d49d9229e9a3450f4c3bf6b3faac42441dcc406f20ed89f8a85"
+            }
+          },
+          "source_delta_paths": [],
+          "source_fingerprints": {
+            "command_runner": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+            "execution_policy": "cb03373ab659dca1214afa2d1a1783ef19d1ea60dc9c4e84ad0f66ea60c2cd90",
+            "makefile": "d6a7fccb6ad4c9f4a219ed31ce5467b431cc2cc1570c60d336bd7fa87428c105",
+            "native_execution_policy": "2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d",
+            "native_family": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+            "native_watchdog_tests": "3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b",
+            "physics_cli": "ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908",
+            "presentation_domain_header": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+            "presentation_domain_test": "4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a",
+            "test_registry": "f7af44a1e0aaebb189fcc0af5abc7f98d2e845dbb5a7638947b06e3ea21e235d",
+            "verifier": "04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50",
+            "verifier_tests": "ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00",
+            "watchdog_policy": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+            "workflow": "480462e572e4c6ad8d2cd32be341d839e3c8557c3669a90f5a027f75e8ab02cd",
+            "worldgen_inventory": "1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7"
+          },
+          "source_sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+          "source_tree": "980d1f12379312a9f14872667d22daf296bf085d",
+          "suite": "soliding-normal"
+        }
+      }
+    ],
+    "native_status": "IN_PROGRESS",
+    "native_run_metadata": {
+      "id": 49049202710,
+      "name": "Native C++ validation",
+      "node_id": "WFR_kwLOUHiL-88AAAALa49wFg",
+      "head_branch": "qualification/admission013-final-9c098a8f",
+      "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "path": ".github/workflows/native.yml",
+      "display_title": "QUALIFICATION ONLY — admission013 final source9c098a8f",
+      "run_number": 7850,
+      "event": "pull_request",
+      "status": "in_progress",
+      "conclusion": null,
+      "workflow_id": 344993864,
+      "check_suite_id": 132600182993,
+      "check_suite_node_id": "CS_kwDOUHiL-88AAAAe35Y40Q",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202710",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/49049202710",
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/techrote/cybersand/pulls/996",
+          "id": 5799186818,
+          "number": 996,
+          "head": {
+            "ref": "qualification/admission013-final-9c098a8f",
+            "sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+            "repo": {
+              "id": 1350077435,
+              "url": "https://api.github.com/repos/techrote/cybersand",
+              "name": "cybersand"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+            "repo": {
+              "id": 1350077435,
+              "url": "https://api.github.com/repos/techrote/cybersand",
+              "name": "cybersand"
+            }
+          }
+        }
+      ],
+      "created_at": "2026-12-13T01:05:32Z",
+      "updated_at": "2026-12-13T01:28:12Z",
+      "actor": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "run_attempt": 1,
+      "referenced_workflows": [],
+      "run_started_at": "2026-12-13T01:05:32Z",
+      "triggering_actor": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202710/jobs",
+      "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202710/logs",
+      "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/132600182993",
+      "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202710/artifacts",
+      "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202710/cancel",
+      "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202710/rerun",
+      "previous_attempt_url": null,
+      "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/344993864",
+      "head_commit": {
+        "id": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+        "tree_id": "980d1f12379312a9f14872667d22daf296bf085d",
+        "message": "admission: reconcile exact Water custody and preserve the original long-coast deadline\n\nIntegrate independently reviewed apparatus corrections without changing native or application production inputs. Retain the historical Water review, strict failure, eight-process population and exact physical predicates. Restore the original large-world fixture's 30-minute inner allowance beneath the existing complex-process watchdog.\n\nRearm complete final-source qualification and guarded runtime publication using the independently authenticated input-equivalent producer49037959067. Earlier source37 and10b results retain their original identities; no merge or admission is claimed by this commit.",
+        "timestamp": "2026-12-13T01:04:46Z",
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        }
+      },
+      "repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      },
+      "head_repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      }
     }
   },
   "runtime_to_regression_correspondence": {
@@ -5086,7 +6001,8 @@
     ],
     "matches_original_authenticated_producer_bytes": true,
     "original_result_log_hashes_verified_by_c": 259,
-    "specialist_c_immutable_register": "https://github.com/techrote/cybersand/blob/66f6796aa3fef61e95787b54aa21fef39191e9e4/docs/operations/final-repository-admission-013-godot-execution-register.json"
+    "specialist_c_immutable_register": "https://github.com/techrote/cybersand/blob/66f6796aa3fef61e95787b54aa21fef39191e9e4/docs/operations/final-repository-admission-013-godot-execution-register.json",
+    "latest_c_register": "https://github.com/techrote/cybersand/blob/2b0d2a9b5b7fba30ce502578077042f2a0010462/docs/operations/final-repository-admission-013-godot-execution-register.json"
   },
   "retirement_controllers": {
     "failed_windows": {
@@ -6631,6 +7547,223 @@
     "original_failed_assessment": "water-custody-readback/original-failed-development-fidelity.json",
     "original_failed_assessment_sha256": "7fa97a1ed51effdc4a5d4cb42959e12c7b2593c28191ab771af8b15ce23c47e3",
     "physical_predicates_or_populations_weakened": false,
-    "final_source_receipts_required_separately": true
+    "final_source_receipts_required_separately": true,
+    "final_source_execution": {
+      "artifact": {
+        "id": 16649354045,
+        "name": "baseline010-water-early-49049140728-1",
+        "sha256": "04bed0910522919de4de5901d2601fa009d2dec117d3d3cb5f49e9783e1f305a",
+        "bytes": 6831920
+      },
+      "all_member_crc_verified": true,
+      "all_assessment_raw_hashes_verified": {
+        "candidate-import/result.json": "41f73804435b3b87fdb7c291283835c34912a77783ef939b56b53d1dd73988f2",
+        "candidate-import/stdout.log": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9",
+        "candidate-launch/result.json": "bf89b5709580c6860b66f594fae6d65ec5ebda8753fad11337a340a1b02db7fe",
+        "candidate-launch/stdout.log": "ab6783318bc9f57f5b7337a7610f97a4c062037ce4c9e8a534694066e4a9c3f2",
+        "candidate-pf-default/result.json": "a46bb634bee8f61a24a4d294d9fbb632f34e5cf53a3123c8d5d6a9bf5763eb87",
+        "candidate-pf-default/stdout.log": "a9e664a03d2b8c6841d1ce59f3653caecc2f5facf6f54b2f1d2418403dd3bef9",
+        "candidate-pf-return/result.json": "49372249a57a1e599202521b538e238a021e13c0746430d2b72b0a1c4505a93b",
+        "candidate-pf-return/stdout.log": "4b77b1b3259df93b9386075eafa1c37d455fe06297593bf234b0064e16ea5c6d",
+        "candidate-runtime.json": "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af",
+        "development-fidelity-source.json": "b0db0ea128dc03630f8054e5ec72ba8e52adb91e87493e6cc39f0ab1f6b8309a",
+        "input-identities.json": "dd9b57c7c70fb1d7a77c9a0f488fc84747dd697ada40ec8fd7a655a0be895344",
+        "original-artifact.json": "1d2956624b7c7447fd9adc688a250226a5b4f8c498da84eeb24a09d75851ea6c",
+        "original-owner-canvas.txt": "10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276",
+        "original-run.json": "a2cfde534720c4d49b98e50056b7c950733ab196fc73ab179eeaa5d9a8eb11a1",
+        "parity.json": "d22c016d551e9e712b9529b5acd592bad200ba109b60a100d8c1ffe0313d3810",
+        "reference-import/result.json": "40515ab4b631ab82d5d7541f65c13d798e9c025223d2ef9c672d306169ee589d",
+        "reference-import/stdout.log": "f1074b9d661c137d3115d540b6eddb0627f3f9b232d40c51d99c6ba1a6520304",
+        "reference-launch/result.json": "dc6f4f95731b6dfa43d0ff0256107d8b212ab31ad29660b8d364e38daa9b7da8",
+        "reference-launch/stdout.log": "69dcca619d17586c19b67d297fe798bb29b26b8a104c211540bbd91e82151cc0",
+        "reference-original-apply/result.json": "592505435a33595116e466572af9db6c61b0dd8c46625fdd5188486a7cfdccda",
+        "reference-original-apply/stdout.log": "6e0d81501ff310914b2b603c47017d29d571c05131b1bed3c4562e36910bf257",
+        "reference-pf-return/result.json": "23461eb9c6090270338b9d25cdd4d5e1dc56fec3f8be2c5a9b2ff5ea9e20efa6",
+        "reference-pf-return/stdout.log": "6d2f3e50c7cb12bfe7cd38bd95adf236bdeef3a89bf254b8dcf439e2ba23f37d",
+        "reference-runtime/GODOT-CPP-DEPENDENCY.json": "d27724d8bb6ceb358925633450209a2d0953c2064b905c160c54c05bf9f99514",
+        "reference-runtime/PUBPRES-RUNTIME.json": "a0c3f7c969a46b82f8d63ea3d1b5e6442ec6cc9f57015dc8364391f95b02cc92",
+        "reference-runtime/candidate-provenance.json": "9fdda78eb1fdf980c74216f8eab5d537304dc61af7a1c55cc0e54c75c9908225",
+        "reference-staging.json": "991563a70ac59ad8ed08a9f4216502b7d19185ae29ecad984e4014fbdc7ab533"
+      },
+      "assessment": {
+        "candidate_commit": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+        "candidate_tree": "980d1f12379312a9f14872667d22daf296bf085d",
+        "closed_added_liquids": [
+          {
+            "family": 2,
+            "material": 135,
+            "name": "resin",
+            "variant": 0
+          },
+          {
+            "family": 2,
+            "material": 142,
+            "name": "morph-gel",
+            "variant": 0
+          },
+          {
+            "family": 2,
+            "material": 144,
+            "name": "repair-gel",
+            "variant": 0
+          },
+          {
+            "family": 2,
+            "material": 149,
+            "name": "grey-goo",
+            "variant": 0
+          },
+          {
+            "family": 2,
+            "material": 161,
+            "name": "crystal-solution",
+            "variant": 0
+          }
+        ],
+        "complete_common_liquids": [
+          3,
+          8,
+          12,
+          16,
+          20,
+          21,
+          24,
+          30,
+          32,
+          33,
+          36
+        ],
+        "errors": [],
+        "owner_physical_acceptance": false,
+        "process_count": 8,
+        "processes": [
+          {
+            "label": "reference-import",
+            "returncode": 0,
+            "stdout_sha256": "f1074b9d661c137d3115d540b6eddb0627f3f9b232d40c51d99c6ba1a6520304",
+            "timed_out": false
+          },
+          {
+            "label": "candidate-import",
+            "returncode": 0,
+            "stdout_sha256": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9",
+            "timed_out": false
+          },
+          {
+            "label": "reference-original-apply",
+            "returncode": 0,
+            "stdout_sha256": "6e0d81501ff310914b2b603c47017d29d571c05131b1bed3c4562e36910bf257",
+            "timed_out": false
+          },
+          {
+            "label": "reference-launch",
+            "returncode": 0,
+            "stdout_sha256": "69dcca619d17586c19b67d297fe798bb29b26b8a104c211540bbd91e82151cc0",
+            "timed_out": false
+          },
+          {
+            "label": "candidate-launch",
+            "returncode": 0,
+            "stdout_sha256": "ab6783318bc9f57f5b7337a7610f97a4c062037ce4c9e8a534694066e4a9c3f2",
+            "timed_out": false
+          },
+          {
+            "label": "candidate-pf-return",
+            "returncode": 0,
+            "stdout_sha256": "4b77b1b3259df93b9386075eafa1c37d455fe06297593bf234b0064e16ea5c6d",
+            "timed_out": false
+          },
+          {
+            "label": "reference-pf-return",
+            "returncode": 0,
+            "stdout_sha256": "6d2f3e50c7cb12bfe7cd38bd95adf236bdeef3a89bf254b8dcf439e2ba23f37d",
+            "timed_out": false
+          },
+          {
+            "label": "candidate-pf-default",
+            "returncode": 0,
+            "stdout_sha256": "a9e664a03d2b8c6841d1ce59f3653caecc2f5facf6f54b2f1d2418403dd3bef9",
+            "timed_out": false
+          }
+        ],
+        "producer_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "producer_tree": "6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d",
+        "raw_files_sha256": {
+          "candidate-import/result.json": "41f73804435b3b87fdb7c291283835c34912a77783ef939b56b53d1dd73988f2",
+          "candidate-import/stdout.log": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9",
+          "candidate-launch/result.json": "bf89b5709580c6860b66f594fae6d65ec5ebda8753fad11337a340a1b02db7fe",
+          "candidate-launch/stdout.log": "ab6783318bc9f57f5b7337a7610f97a4c062037ce4c9e8a534694066e4a9c3f2",
+          "candidate-pf-default/result.json": "a46bb634bee8f61a24a4d294d9fbb632f34e5cf53a3123c8d5d6a9bf5763eb87",
+          "candidate-pf-default/stdout.log": "a9e664a03d2b8c6841d1ce59f3653caecc2f5facf6f54b2f1d2418403dd3bef9",
+          "candidate-pf-return/result.json": "49372249a57a1e599202521b538e238a021e13c0746430d2b72b0a1c4505a93b",
+          "candidate-pf-return/stdout.log": "4b77b1b3259df93b9386075eafa1c37d455fe06297593bf234b0064e16ea5c6d",
+          "candidate-runtime.json": "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af",
+          "development-fidelity-source.json": "b0db0ea128dc03630f8054e5ec72ba8e52adb91e87493e6cc39f0ab1f6b8309a",
+          "input-identities.json": "dd9b57c7c70fb1d7a77c9a0f488fc84747dd697ada40ec8fd7a655a0be895344",
+          "original-artifact.json": "1d2956624b7c7447fd9adc688a250226a5b4f8c498da84eeb24a09d75851ea6c",
+          "original-owner-canvas.txt": "10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276",
+          "original-run.json": "a2cfde534720c4d49b98e50056b7c950733ab196fc73ab179eeaa5d9a8eb11a1",
+          "parity.json": "d22c016d551e9e712b9529b5acd592bad200ba109b60a100d8c1ffe0313d3810",
+          "reference-import/result.json": "40515ab4b631ab82d5d7541f65c13d798e9c025223d2ef9c672d306169ee589d",
+          "reference-import/stdout.log": "f1074b9d661c137d3115d540b6eddb0627f3f9b232d40c51d99c6ba1a6520304",
+          "reference-launch/result.json": "dc6f4f95731b6dfa43d0ff0256107d8b212ab31ad29660b8d364e38daa9b7da8",
+          "reference-launch/stdout.log": "69dcca619d17586c19b67d297fe798bb29b26b8a104c211540bbd91e82151cc0",
+          "reference-original-apply/result.json": "592505435a33595116e466572af9db6c61b0dd8c46625fdd5188486a7cfdccda",
+          "reference-original-apply/stdout.log": "6e0d81501ff310914b2b603c47017d29d571c05131b1bed3c4562e36910bf257",
+          "reference-pf-return/result.json": "23461eb9c6090270338b9d25cdd4d5e1dc56fec3f8be2c5a9b2ff5ea9e20efa6",
+          "reference-pf-return/stdout.log": "6d2f3e50c7cb12bfe7cd38bd95adf236bdeef3a89bf254b8dcf439e2ba23f37d",
+          "reference-runtime/GODOT-CPP-DEPENDENCY.json": "d27724d8bb6ceb358925633450209a2d0953c2064b905c160c54c05bf9f99514",
+          "reference-runtime/PUBPRES-RUNTIME.json": "a0c3f7c969a46b82f8d63ea3d1b5e6442ec6cc9f57015dc8364391f95b02cc92",
+          "reference-runtime/candidate-provenance.json": "9fdda78eb1fdf980c74216f8eab5d537304dc61af7a1c55cc0e54c75c9908225",
+          "reference-staging.json": "991563a70ac59ad8ed08a9f4216502b7d19185ae29ecad984e4014fbdc7ab533"
+        },
+        "recorded_quantity": "29325255",
+        "recorded_ticks": [
+          0,
+          60,
+          120,
+          300
+        ],
+        "reference_commit": "27d41d8b8512bab6220be3e6ae707499a44ba84c",
+        "reference_tree": "9bbcecd916194401354f71018fdb64ea80dc0d9f",
+        "schema": "cumulative-010a-development-water-fidelity-v1",
+        "scope": "Exact recorded original owner-canvas trajectories under both direct Fast Lip and PF-return conditions, complete reviewed configurations and source-derived cumulative catalogue. No hidden-state, PF advancement, vehicle forcing, other-map, performance or owner-acceptance claim. Original strict comparison remains FAIL.",
+        "source_proof_sha256": "b0db0ea128dc03630f8054e5ec72ba8e52adb91e87493e6cc39f0ab1f6b8309a",
+        "status": "PASS",
+        "strict_comparison_pass": false,
+        "strict_errors": [],
+        "strict_modes": {
+          "launch": {
+            "equality": {
+              "config": false,
+              "launch": false,
+              "trajectory": true
+            }
+          },
+          "pf-return": {
+            "equality": {
+              "config": false,
+              "launch": false,
+              "trajectory": true
+            }
+          }
+        },
+        "three_added_readbacks": {
+          "workbench_pressure_bulk": {
+            "source": "alias of the existing pressure_bulk_transport=false",
+            "value": false
+          },
+          "workbench_pressure_large_repair": {
+            "source": "the same original/current 1<<28 budget exceeds the new 4Mi readback threshold",
+            "value": true
+          },
+          "workbench_pressure_voyages": {
+            "source": "new optional checkpoint admission is inactive; original did not contain this capability",
+            "value": false
+          }
+        }
+      }
+    },
+    "final_source_execution_evidence": "final9c-water/"
   }
 }

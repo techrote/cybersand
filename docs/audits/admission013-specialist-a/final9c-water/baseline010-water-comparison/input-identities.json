@@ -1,0 +1,47 @@
+{
+  "sources": {
+    "reference": {
+      "commit": "27d41d8b8512bab6220be3e6ae707499a44ba84c",
+      "tree": "9bbcecd916194401354f71018fdb64ea80dc0d9f",
+      "runtime_files": {
+        "cybersand_native.windows.x86_64.dll": {
+          "sha256": "b5b34a7f2c598e025995dd37021952204030975b28a165aa8a0e9f1c6cd15514",
+          "bytes": 7020032,
+          "materialized": true
+        },
+        "libcybersand_native.linux.x86_64.so": {
+          "sha256": "e65189380c4a2031b3c6bb84e2b1c730e7e87cf802a08f165e238e72a3915c58",
+          "bytes": 132,
+          "materialized": false
+        }
+      },
+      "source_delta": [],
+      "runtime_identity_scope": "Files on disk; loaded-module/source coverage is a separate delivery gate.",
+      "fixture_checkout_sha256": "10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276",
+      "fixture_checkout_kind": "exact"
+    },
+    "candidate": {
+      "commit": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "tree": "980d1f12379312a9f14872667d22daf296bf085d",
+      "runtime_files": {
+        "cybersand_native.windows.x86_64.dll": {
+          "sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+          "bytes": 10042880,
+          "materialized": true
+        },
+        "libcybersand_native.linux.x86_64.so": {
+          "sha256": "dbf9a6bc71c47937464b7df7b1961c1b6aa6e7eda030a224efc9933ebf0eb223",
+          "bytes": 132,
+          "materialized": false
+        }
+      },
+      "source_delta": [],
+      "runtime_identity_scope": "Files on disk; loaded-module/source coverage is a separate delivery gate.",
+      "fixture_checkout_sha256": "10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276",
+      "fixture_checkout_kind": "exact"
+    }
+  },
+  "fixture_sha256": "10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276",
+  "probe_sha256": "04b4cf48d45a23f1d58874a52a553296cc9b7824d6d5ba5977a52cdf4b319aa1",
+  "godot_file_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+}

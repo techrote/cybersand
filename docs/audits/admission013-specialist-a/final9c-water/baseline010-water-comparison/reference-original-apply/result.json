@@ -1,0 +1,20 @@
+{
+  "label": "reference-original-apply",
+  "lane": "reference",
+  "mode": "",
+  "command": [
+    "D:\\a\\_temp\\godot\\Godot_v4.7-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "D:\\a\\cybersand\\cybersand\\build\\baseline010-water-reference\\original-922\\godot",
+    "--script",
+    "res://tests/test_wave_fast_lip_workbench_apply.gd",
+    "--"
+  ],
+  "pass": true,
+  "returncode": 0,
+  "timed_out": false,
+  "owned_process_tree": true,
+  "stdout_sha256": "6e0d81501ff310914b2b603c47017d29d571c05131b1bed3c4562e36910bf257",
+  "elapsed_seconds": 10.468000000000018
+}

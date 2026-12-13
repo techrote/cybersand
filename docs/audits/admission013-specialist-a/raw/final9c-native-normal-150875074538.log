@@ -1,0 +1,1231 @@
+﻿2026-12-13T01:17:02.6470194Z Current runner version: '2.338.2'
+2026-12-13T01:17:02.6491707Z ##[group]Runner Image Provisioner
+2026-12-13T01:17:02.6492468Z Hosted Compute Agent
+2026-12-13T01:17:02.6493025Z Version: 20261111.635
+2026-12-13T01:17:02.6493555Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T01:17:02.6494179Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T01:17:02.6494804Z Worker ID: {b5726d94-179b-4e14-9455-b03dd2bf61e3}
+2026-12-13T01:17:02.6495387Z Region: westus3
+2026-12-13T01:17:02.6495866Z Cloud: Azure
+2026-12-13T01:17:02.6496332Z ##[endgroup]
+2026-12-13T01:17:02.6497482Z ##[group]Operating System
+2026-12-13T01:17:02.6498042Z Ubuntu
+2026-12-13T01:17:02.6498522Z 24.04.5
+2026-12-13T01:17:02.6498975Z LTS
+2026-12-13T01:17:02.6499638Z ##[endgroup]
+2026-12-13T01:17:02.6500131Z ##[group]Runner Image
+2026-12-13T01:17:02.6500695Z Image: ubuntu-24.04
+2026-12-13T01:17:02.6501179Z Version: 20261129.29.1
+2026-12-13T01:17:02.6502274Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T01:17:02.6503530Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T01:17:02.6504352Z ##[endgroup]
+2026-12-13T01:17:02.6505438Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T01:17:02.6507088Z Actions: read
+2026-12-13T01:17:02.6507615Z Contents: read
+2026-12-13T01:17:02.6508068Z Metadata: read
+2026-12-13T01:17:02.6508625Z PullRequests: read
+2026-12-13T01:17:02.6509303Z ##[endgroup]
+2026-12-13T01:17:02.6511146Z Secret source: Actions
+2026-12-13T01:17:02.6511928Z Cache mode: write
+2026-12-13T01:17:02.6512540Z Prepare workflow directory
+2026-12-13T01:17:02.6863887Z Prepare all required actions
+2026-12-13T01:17:02.6923300Z Getting action download info
+2026-12-13T01:17:03.0966227Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-13T01:17:03.2373688Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T01:17:03.5308745Z Complete job name: Native family / native-normal
+2026-12-13T01:17:03.6023803Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-13T01:17:03.6024694Z with:
+2026-12-13T01:17:03.6025080Z   repository: techrote/cybersand
+2026-12-13T01:17:03.6028350Z   token: ***
+2026-12-13T01:17:03.6028732Z   ssh-strict: true
+2026-12-13T01:17:03.6029284Z   ssh-user: git
+2026-12-13T01:17:03.6029675Z   persist-credentials: true
+2026-12-13T01:17:03.6030101Z   clean: true
+2026-12-13T01:17:03.6030489Z   sparse-checkout-cone-mode: true
+2026-12-13T01:17:03.6030941Z   fetch-depth: 1
+2026-12-13T01:17:03.6031332Z   fetch-tags: false
+2026-12-13T01:17:03.6031727Z   show-progress: true
+2026-12-13T01:17:03.6032134Z   lfs: false
+2026-12-13T01:17:03.6032493Z   submodules: false
+2026-12-13T01:17:03.6032891Z   set-safe-directory: true
+2026-12-13T01:17:03.6033484Z env:
+2026-12-13T01:17:03.6033849Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:17:03.6034315Z   CC: gcc-13
+2026-12-13T01:17:03.6034675Z   CXX: g++-13
+2026-12-13T01:17:03.6035035Z ##[endgroup]
+2026-12-13T01:17:03.9419923Z Syncing repository: techrote/cybersand
+2026-12-13T01:17:03.9422514Z ##[group]Getting Git version info
+2026-12-13T01:17:03.9423493Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-13T01:17:03.9424891Z [command]/usr/bin/git version
+2026-12-13T01:17:03.9686535Z git version 2.56.1
+2026-12-13T01:17:03.9690671Z ##[endgroup]
+2026-12-13T01:17:03.9707128Z Temporarily overriding HOME='/home/runner/work/_temp/e2cba602-1981-4c5e-a905-7677c6b0cf6a' before making global git config changes
+2026-12-13T01:17:03.9709052Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T01:17:03.9714084Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-13T01:17:04.0038449Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-13T01:17:04.0042730Z ##[group]Initializing the repository
+2026-12-13T01:17:04.0047574Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-13T01:17:04.0146262Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T01:17:04.0147793Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T01:17:04.0149545Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T01:17:04.0153364Z hint: call:
+2026-12-13T01:17:04.0154416Z hint:
+2026-12-13T01:17:04.0155536Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T01:17:04.0156752Z hint:
+2026-12-13T01:17:04.0157904Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T01:17:04.0159620Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T01:17:04.0161046Z hint:
+2026-12-13T01:17:04.0161884Z hint: 	git branch -m <name>
+2026-12-13T01:17:04.0162757Z hint:
+2026-12-13T01:17:04.0163809Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T01:17:04.0165984Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-13T01:17:04.0169668Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-13T01:17:04.0223221Z ##[endgroup]
+2026-12-13T01:17:04.0224327Z ##[group]Disabling automatic garbage collection
+2026-12-13T01:17:04.0225773Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T01:17:04.0264055Z ##[endgroup]
+2026-12-13T01:17:04.0264724Z ##[group]Setting up auth
+2026-12-13T01:17:04.0270441Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T01:17:04.0309669Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T01:17:04.1135366Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T01:17:04.1175769Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T01:17:04.1386511Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T01:17:04.1432297Z ##[endgroup]
+2026-12-13T01:17:04.1433262Z ##[group]Fetching the repository
+2026-12-13T01:17:04.1442806Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c6daf053171f73159a0633f76bb4b2c80f61bd94:refs/remotes/pull/996/merge
+2026-12-13T01:17:25.4037267Z From https://github.com/techrote/cybersand
+2026-12-13T01:17:25.4038109Z  * [new ref]         c6daf053171f73159a0633f76bb4b2c80f61bd94 -> pull/996/merge
+2026-12-13T01:17:25.4040896Z ##[endgroup]
+2026-12-13T01:17:25.4041514Z ##[group]Determining the checkout info
+2026-12-13T01:17:25.4042617Z ##[endgroup]
+2026-12-13T01:17:25.4048034Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T01:17:25.4116513Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T01:17:25.4154597Z ##[group]Checking out the ref
+2026-12-13T01:17:25.4160073Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/996/merge
+2026-12-13T01:17:26.4510155Z Updating files:  24% (4036/16330)
+2026-12-13T01:17:26.4688334Z Updating files:  25% (4083/16330)
+2026-12-13T01:17:26.5012310Z Updating files:  26% (4246/16330)
+2026-12-13T01:17:26.5793689Z Updating files:  27% (4410/16330)
+2026-12-13T01:17:26.6360278Z Updating files:  28% (4573/16330)
+2026-12-13T01:17:26.6474158Z Updating files:  29% (4736/16330)
+2026-12-13T01:17:26.6584898Z Updating files:  30% (4899/16330)
+2026-12-13T01:17:26.6730125Z Updating files:  31% (5063/16330)
+2026-12-13T01:17:26.7422993Z Updating files:  32% (5226/16330)
+2026-12-13T01:17:26.7726742Z Updating files:  33% (5389/16330)
+2026-12-13T01:17:26.7875162Z Updating files:  34% (5553/16330)
+2026-12-13T01:17:26.8081687Z Updating files:  35% (5716/16330)
+2026-12-13T01:17:26.8203840Z Updating files:  36% (5879/16330)
+2026-12-13T01:17:26.8440342Z Updating files:  37% (6043/16330)
+2026-12-13T01:17:26.8563235Z Updating files:  38% (6206/16330)
+2026-12-13T01:17:26.9183338Z Updating files:  39% (6369/16330)
+2026-12-13T01:17:26.9251140Z Updating files:  40% (6532/16330)
+2026-12-13T01:17:26.9575563Z Updating files:  41% (6696/16330)
+2026-12-13T01:17:26.9803566Z Updating files:  42% (6859/16330)
+2026-12-13T01:17:27.0375954Z Updating files:  43% (7022/16330)
+2026-12-13T01:17:27.1102697Z Updating files:  44% (7186/16330)
+2026-12-13T01:17:27.1515105Z Updating files:  45% (7349/16330)
+2026-12-13T01:17:27.1893428Z Updating files:  46% (7512/16330)
+2026-12-13T01:17:27.2208763Z Updating files:  47% (7676/16330)
+2026-12-13T01:17:27.2329285Z Updating files:  48% (7839/16330)
+2026-12-13T01:17:27.2447890Z Updating files:  49% (8002/16330)
+2026-12-13T01:17:27.2568656Z Updating files:  50% (8165/16330)
+2026-12-13T01:17:27.2840016Z Updating files:  51% (8329/16330)
+2026-12-13T01:17:27.2957340Z Updating files:  52% (8492/16330)
+2026-12-13T01:17:27.3130424Z Updating files:  53% (8655/16330)
+2026-12-13T01:17:27.3212278Z Updating files:  54% (8819/16330)
+2026-12-13T01:17:27.3445976Z Updating files:  55% (8982/16330)
+2026-12-13T01:17:27.3623338Z Updating files:  56% (9145/16330)
+2026-12-13T01:17:27.3855307Z Updating files:  57% (9309/16330)
+2026-12-13T01:17:27.4446033Z Updating files:  58% (9472/16330)
+2026-12-13T01:17:27.5029530Z Updating files:  58% (9605/16330)
+2026-12-13T01:17:27.6446158Z Updating files:  59% (9635/16330)
+2026-12-13T01:17:27.7738997Z Updating files:  60% (9798/16330)
+2026-12-13T01:17:27.9070072Z Updating files:  61% (9962/16330)
+2026-12-13T01:17:27.9263511Z Updating files:  62% (10125/16330)
+2026-12-13T01:17:27.9425419Z Updating files:  63% (10288/16330)
+2026-12-13T01:17:27.9836441Z Updating files:  64% (10452/16330)
+2026-12-13T01:17:28.0321762Z Updating files:  65% (10615/16330)
+2026-12-13T01:17:28.2022150Z Updating files:  66% (10778/16330)
+2026-12-13T01:17:28.3464611Z Updating files:  67% (10942/16330)
+2026-12-13T01:17:28.4030678Z Updating files:  68% (11105/16330)
+2026-12-13T01:17:28.7070840Z Updating files:  69% (11268/16330)
+2026-12-13T01:17:28.7167666Z Updating files:  69% (11392/16330)
+2026-12-13T01:17:28.7286669Z Updating files:  70% (11431/16330)
+2026-12-13T01:17:28.7416151Z Updating files:  71% (11595/16330)
+2026-12-13T01:17:28.7549726Z Updating files:  72% (11758/16330)
+2026-12-13T01:17:28.7691409Z Updating files:  73% (11921/16330)
+2026-12-13T01:17:28.7817207Z Updating files:  74% (12085/16330)
+2026-12-13T01:17:28.7953398Z Updating files:  75% (12248/16330)
+2026-12-13T01:17:28.8055816Z Updating files:  76% (12411/16330)
+2026-12-13T01:17:28.8176245Z Updating files:  77% (12575/16330)
+2026-12-13T01:17:28.8284332Z Updating files:  78% (12738/16330)
+2026-12-13T01:17:28.8396907Z Updating files:  79% (12901/16330)
+2026-12-13T01:17:28.8477508Z Updating files:  80% (13064/16330)
+2026-12-13T01:17:28.8578997Z Updating files:  81% (13228/16330)
+2026-12-13T01:17:28.8703738Z Updating files:  82% (13391/16330)
+2026-12-13T01:17:28.8814962Z Updating files:  83% (13554/16330)
+2026-12-13T01:17:28.9812715Z Updating files:  84% (13718/16330)
+2026-12-13T01:17:28.9967746Z Updating files:  85% (13881/16330)
+2026-12-13T01:17:29.0243374Z Updating files:  86% (14044/16330)
+2026-12-13T01:17:29.0365627Z Updating files:  87% (14208/16330)
+2026-12-13T01:17:29.0471014Z Updating files:  88% (14371/16330)
+2026-12-13T01:17:29.0587651Z Updating files:  89% (14534/16330)
+2026-12-13T01:17:29.0705222Z Updating files:  90% (14697/16330)
+2026-12-13T01:17:29.0892024Z Updating files:  91% (14861/16330)
+2026-12-13T01:17:29.1085775Z Updating files:  92% (15024/16330)
+2026-12-13T01:17:29.1202743Z Updating files:  93% (15187/16330)
+2026-12-13T01:17:29.1313023Z Updating files:  94% (15351/16330)
+2026-12-13T01:17:29.1432444Z Updating files:  95% (15514/16330)
+2026-12-13T01:17:29.1536912Z Updating files:  96% (15677/16330)
+2026-12-13T01:17:29.1637058Z Updating files:  97% (15841/16330)
+2026-12-13T01:17:29.1962285Z Updating files:  98% (16004/16330)
+2026-12-13T01:17:29.2068127Z Updating files:  99% (16167/16330)
+2026-12-13T01:17:29.2068414Z Updating files: 100% (16330/16330)
+2026-12-13T01:17:29.2068755Z Updating files: 100% (16330/16330), done.
+2026-12-13T01:17:29.2719740Z Note: switching to 'refs/remotes/pull/996/merge'.
+2026-12-13T01:17:29.2719974Z 
+2026-12-13T01:17:29.2720150Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T01:17:29.2720539Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T01:17:29.2721114Z state without impacting any branches by switching back to a branch.
+2026-12-13T01:17:29.2721467Z 
+2026-12-13T01:17:29.2721864Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T01:17:29.2722367Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T01:17:29.2722638Z 
+2026-12-13T01:17:29.2722726Z   git switch -c <new-branch-name>
+2026-12-13T01:17:29.2722896Z 
+2026-12-13T01:17:29.2722987Z Or undo this operation with:
+2026-12-13T01:17:29.2723131Z 
+2026-12-13T01:17:29.2723211Z   git switch -
+2026-12-13T01:17:29.2723373Z 
+2026-12-13T01:17:29.2723637Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T01:17:29.2723973Z 
+2026-12-13T01:17:29.2724372Z HEAD is now at c6daf05 Merge 9c098a8f3a95c6c55111f7c0becbc247c8206805 into 05e8049054bc3b7ef8c87a809ffd1c57fcba972e
+2026-12-13T01:17:29.3843747Z ##[endgroup]
+2026-12-13T01:17:29.3846713Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T01:17:29.3849635Z c6daf053171f73159a0633f76bb4b2c80f61bd94
+2026-12-13T01:17:29.4134976Z ##[group]Run set -euo pipefail
+2026-12-13T01:17:29.4135332Z [36;1mset -euo pipefail[0m
+2026-12-13T01:17:29.4135616Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-13T01:17:29.4135883Z [36;1mgcc-13 --version[0m
+2026-12-13T01:17:29.4136087Z [36;1mg++-13 --version[0m
+2026-12-13T01:17:29.4136269Z [36;1mld --version[0m
+2026-12-13T01:17:29.4136476Z [36;1mmake --version[0m
+2026-12-13T01:17:29.4180604Z shell: /usr/bin/bash -e {0}
+2026-12-13T01:17:29.4180833Z env:
+2026-12-13T01:17:29.4181021Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:17:29.4181243Z   CC: gcc-13
+2026-12-13T01:17:29.4181419Z   CXX: g++-13
+2026-12-13T01:17:29.4181594Z ##[endgroup]
+2026-12-13T01:17:29.5217367Z gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-13T01:17:29.5217843Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-13T01:17:29.5218349Z This is free software; see the source for copying conditions.  There is NO
+2026-12-13T01:17:29.5219227Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-13T01:17:29.5219612Z 
+2026-12-13T01:17:29.5253400Z g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-13T01:17:29.5253825Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-13T01:17:29.5254330Z This is free software; see the source for copying conditions.  There is NO
+2026-12-13T01:17:29.5254741Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-13T01:17:29.5254984Z 
+2026-12-13T01:17:29.5291604Z GNU ld (GNU Binutils for Ubuntu) 2.42
+2026-12-13T01:17:29.5292037Z Copyright (C) 2024 Free Software Foundation, Inc.
+2026-12-13T01:17:29.5292552Z This program is free software; you may redistribute it under the terms of
+2026-12-13T01:17:29.5293047Z the GNU General Public License version 3 or (at your option) a later version.
+2026-12-13T01:17:29.5293377Z This program has absolutely no warranty.
+2026-12-13T01:17:29.5318097Z GNU Make 4.3
+2026-12-13T01:17:29.5318396Z Built for x86_64-pc-linux-gnu
+2026-12-13T01:17:29.5318793Z Copyright (C) 1988-2020 Free Software Foundation, Inc.
+2026-12-13T01:17:29.5319413Z License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+2026-12-13T01:17:29.5319808Z This is free software: you are free to change and redistribute it.
+2026-12-13T01:17:29.5320123Z There is NO WARRANTY, to the extent permitted by law.
+2026-12-13T01:17:29.5503381Z ##[group]Run set -euo pipefail
+2026-12-13T01:17:29.5503817Z [36;1mset -euo pipefail[0m
+2026-12-13T01:17:29.5504125Z [36;1mmkdir -p "build/native-parallel/$SUITE"[0m
+2026-12-13T01:17:29.5504500Z [36;1m# Preserve the original first failing command's exit, including 124.[0m
+2026-12-13T01:17:29.5504906Z [36;1m# The inner shell still stops at that command; no retry is introduced.[0m
+2026-12-13T01:17:29.5505210Z [36;1mset +e[0m
+2026-12-13T01:17:29.5505384Z [36;1m([0m
+2026-12-13T01:17:29.5505559Z [36;1m  set -euo pipefail[0m
+2026-12-13T01:17:29.5505895Z [36;1m  echo "source_sha=$GITHUB_SHA suite=$SUITE run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"[0m
+2026-12-13T01:17:29.5506305Z [36;1m  echo "compiler=$(g++-13 --version | head -n 1)"[0m
+2026-12-13T01:17:29.5506589Z [36;1m  python3 tools/ci/run_timed_command.py \[0m
+2026-12-13T01:17:29.5506919Z [36;1m    --policy-key native_suite_seconds --label "native-family-$SUITE" \[0m
+2026-12-13T01:17:29.5507314Z [36;1m    --timeout-seconds "$FAMILY_TIMEOUT_SECONDS" \[0m
+2026-12-13T01:17:29.5507637Z [36;1m    --output-dir "build/native-parallel/$SUITE/family" -- \[0m
+2026-12-13T01:17:29.5508005Z [36;1m    bash tools/ci/run_native_family.sh "$SUITE" "build/native-parallel/$SUITE"[0m
+2026-12-13T01:17:29.5508341Z [36;1m  echo "Native family passed: $SUITE"[0m
+2026-12-13T01:17:29.5508605Z [36;1m) 2>&1 | tee "build/native-parallel/$SUITE/run.log"[0m
+2026-12-13T01:17:29.5508874Z [36;1moriginal_status=("${PIPESTATUS[@]}")[0m
+2026-12-13T01:17:29.5509284Z [36;1mset -e[0m
+2026-12-13T01:17:29.5509599Z [36;1mprintf '%s\n' "${original_status[0]}" > "build/native-parallel/$SUITE/family-exit-code.txt"[0m
+2026-12-13T01:17:29.5510071Z [36;1mprintf '%s\n' "${original_status[1]}" > "build/native-parallel/$SUITE/log-capture-exit-code.txt"[0m
+2026-12-13T01:17:29.5510451Z [36;1mif [ "${original_status[0]}" -ne 0 ]; then[0m
+2026-12-13T01:17:29.5510711Z [36;1m  exit "${original_status[0]}"[0m
+2026-12-13T01:17:29.5510927Z [36;1mfi[0m
+2026-12-13T01:17:29.5511112Z [36;1mexit "${original_status[1]}"[0m
+2026-12-13T01:17:29.5554467Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T01:17:29.5554761Z env:
+2026-12-13T01:17:29.5554952Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:17:29.5555171Z   CC: gcc-13
+2026-12-13T01:17:29.5555342Z   CXX: g++-13
+2026-12-13T01:17:29.5555509Z   SUITE: native-normal
+2026-12-13T01:17:29.5555700Z   FAMILY_TIMEOUT_SECONDS: 19140
+2026-12-13T01:17:29.5555902Z ##[endgroup]
+2026-12-13T01:17:29.6004267Z source_sha=c6daf053171f73159a0633f76bb4b2c80f61bd94 suite=native-normal run=49049202710 attempt=1
+2026-12-13T01:17:29.6011907Z compiler=g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-13T01:33:31.8111905Z gcc-13 -std=c11 -Wall -Wextra -Wpedantic -Inative/include -fsyntax-only native/tests/test_c_header.c
+2026-12-13T01:33:31.8112443Z EXECUTION_TIMING native-normal-c-header-check: passed 0.085s exit=0
+2026-12-13T01:33:31.8115081Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 -DCYBERSAND_PHYSICAL_HASH_ORACLE native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/src/render_snapshot.cpp native/src/c_api.cpp native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pf_renaissance.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_physical_hash_oracle.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp -o build/tests
+2026-12-13T01:33:31.8124523Z native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+2026-12-13T01:33:31.8126220Z native/src/world.cpp:3947:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8127116Z  3947 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+2026-12-13T01:33:31.8127666Z       |                                                             ^~~~~~~~~~
+2026-12-13T01:33:31.8128045Z In file included from native/src/world.cpp:4310:
+2026-12-13T01:33:31.8128943Z native/src/world_megaflora.inc: In member function ‘bool cybersand::World::update_rule_kernel(cybersand::RuleKernel, cybersand::Material, int64_t, int64_t, JobEffects*, const KernelReadCursor&, BotanicalEvaluation*)’:
+2026-12-13T01:33:31.8130173Z native/src/world_megaflora.inc:49:24: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8130669Z    49 |             const auto neighbour=visible_material(offset.x,offset.y);
+2026-12-13T01:33:31.8130986Z       |                        ^~~~~~~~~
+2026-12-13T01:33:31.8131237Z In file included from native/src/world.cpp:4303:
+2026-12-13T01:33:31.8131572Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-13T01:33:31.8131960Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-13T01:33:31.8132227Z       |                ^~~~~~~~~
+2026-12-13T01:33:31.8132673Z native/src/world_megaflora.inc:111:15: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8133232Z   111 |         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+2026-12-13T01:33:31.8133583Z       |               ^~~~~~~~~
+2026-12-13T01:33:31.8133870Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-13T01:33:31.8134257Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-13T01:33:31.8134531Z       |                ^~~~~~~~~
+2026-12-13T01:33:31.8134774Z In file included from native/src/world.cpp:6236:
+2026-12-13T01:33:31.8135281Z native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+2026-12-13T01:33:31.8135891Z native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8136386Z  1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+2026-12-13T01:33:31.8136710Z       |                          ^~~~~~~~
+2026-12-13T01:33:31.8137004Z native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+2026-12-13T01:33:31.8137317Z   996 |     std::size_t position = 0;
+2026-12-13T01:33:31.8137531Z       |                 ^~~~~~~~
+2026-12-13T01:33:31.8137763Z native/src/world_pressure.inc: In lambda function:
+2026-12-13T01:33:31.8138241Z native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8138720Z  1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+2026-12-13T01:33:31.8139027Z       |                    ^~~~~
+2026-12-13T01:33:31.8139570Z native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+2026-12-13T01:33:31.8139944Z  1422 |     std::size_t begin = 0, column_task = 0;
+2026-12-13T01:33:31.8140198Z       |                 ^~~~~
+2026-12-13T01:33:31.8140429Z In file included from native/src/world.cpp:6237:
+2026-12-13T01:33:31.8140717Z native/src/world_pressure_bulk.inc: In lambda function:
+2026-12-13T01:33:31.8141210Z native/src/world_pressure_bulk.inc:572:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8141668Z   572 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+2026-12-13T01:33:31.8141976Z       |                                               ^
+2026-12-13T01:33:31.8142301Z native/src/world_pressure_bulk.inc:394:19: note: shadowed declaration is here
+2026-12-13T01:33:31.8142829Z   394 |         for (auto k = task.count; k-- > 0;) {
+2026-12-13T01:33:31.8143164Z       |                   ^
+2026-12-13T01:33:31.8143678Z native/src/world_pressure_bulk.inc:687:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8144164Z   687 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+2026-12-13T01:33:31.8144470Z       |                                             ~~~~~~~~~^~~~
+2026-12-13T01:33:31.8145003Z native/src/world_pressure_bulk.inc:699:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8145565Z   699 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+2026-12-13T01:33:31.8145921Z       |                                             ~~~~~~~~~~~~~~^~~
+2026-12-13T01:33:31.8146454Z native/src/world_pressure_bulk.inc:743:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8146963Z   743 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+2026-12-13T01:33:31.8147262Z       |                                                 ~~~~~~~~~~~~~~^~~
+2026-12-13T01:33:31.8147775Z native/tests/test_lcb_inertial.cpp: In function ‘void {anonymous}::test_inertial_sparse_serial_seam()’:
+2026-12-13T01:33:31.8148545Z native/tests/test_lcb_inertial.cpp:429:33: warning: loop variable ‘start’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8149346Z   429 |                 for (const auto start : {std::pair{3, 7}, std::pair{-5, -1}}) {
+2026-12-13T01:33:31.8149688Z       |                                 ^~~~~
+2026-12-13T01:33:31.8150027Z native/tests/test_lcb_inertial.cpp:429:33: note: use reference type to prevent copying
+2026-12-13T01:33:31.8150438Z   429 |                 for (const auto start : {std::pair{3, 7}, std::pair{-5, -1}}) {
+2026-12-13T01:33:31.8150733Z       |                                 ^~~~~
+2026-12-13T01:33:31.8150969Z       |                                 &
+2026-12-13T01:33:31.8151476Z native/tests/test_lcb_inertial.cpp: In function ‘uint64_t {anonymous}::check_resting_body_contact(int, int, int, int)’:
+2026-12-13T01:33:31.8152335Z native/tests/test_lcb_inertial.cpp:916:21: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8152891Z   916 |     for (const auto [x, y] : kContactOrigins) {
+2026-12-13T01:33:31.8153169Z       |                     ^~~~~~
+2026-12-13T01:33:31.8153539Z native/tests/test_lcb_inertial.cpp:916:21: note: use reference type to prevent copying
+2026-12-13T01:33:31.8153893Z   916 |     for (const auto [x, y] : kContactOrigins) {
+2026-12-13T01:33:31.8154129Z       |                     ^~~~~~
+2026-12-13T01:33:31.8154331Z       |                     &
+2026-12-13T01:33:31.8154788Z native/tests/test_lcb_inertial.cpp: In function ‘void {anonymous}::test_inertial_body_contact()’:
+2026-12-13T01:33:31.8155589Z native/tests/test_lcb_inertial.cpp:1019:25: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8156260Z  1019 |         for (const auto [dx, dy] : std::array<std::pair<int, int>, 5>{{{0, 1}, {-1, 0}, {1, 0}, {-1, 1}, {1, 1}}}) {
+2026-12-13T01:33:31.8156624Z       |                         ^~~~~~~~
+2026-12-13T01:33:31.8156947Z native/tests/test_lcb_inertial.cpp:1019:25: note: use reference type to prevent copying
+2026-12-13T01:33:31.8157406Z  1019 |         for (const auto [dx, dy] : std::array<std::pair<int, int>, 5>{{{0, 1}, {-1, 0}, {1, 0}, {-1, 1}, {1, 1}}}) {
+2026-12-13T01:33:31.8157755Z       |                         ^~~~~~~~
+2026-12-13T01:33:31.8157967Z       |                         &
+2026-12-13T01:33:31.8158229Z In file included from native/tests/test_water_inertial.cpp:4:
+2026-12-13T01:33:31.8158978Z native/include/cybersand/demo_snapshot.hpp: In function ‘void cybersand::demo::copy_level(cybersand::World&, std::span<unsigned char>)’:
+2026-12-13T01:33:31.8160325Z native/include/cybersand/demo_snapshot.hpp:50:51: warning: conversion from ‘uint16_t’ {aka ‘short unsigned int’} to ‘std::span<unsigned char>::element_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+2026-12-13T01:33:31.8160980Z    50 |             bytes[offset++] = world.stored_state_a(x, y);
+2026-12-13T01:33:31.8161260Z       |                               ~~~~~~~~~~~~~~~~~~~~^~~~~~
+2026-12-13T01:33:31.8161689Z native/tests/test_water_inertial.cpp: In function ‘void {anonymous}::body_contacts()’:
+2026-12-13T01:33:31.8162427Z native/tests/test_water_inertial.cpp:211:54: warning: loop variable ‘normal’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8163086Z   211 |     for (const auto workers:{1U,4U}) for (const auto normal:std::array<std::pair<int,int>,3>{{{0,1},{-1,1},{1,1}}}) {
+2026-12-13T01:33:31.8163517Z       |                                                      ^~~~~~
+2026-12-13T01:33:31.8163885Z native/tests/test_water_inertial.cpp:211:54: note: use reference type to prevent copying
+2026-12-13T01:33:31.8164376Z   211 |     for (const auto workers:{1U,4U}) for (const auto normal:std::array<std::pair<int,int>,3>{{{0,1},{-1,1},{1,1}}}) {
+2026-12-13T01:33:31.8164775Z       |                                                      ^~~~~~
+2026-12-13T01:33:31.8165039Z       |                                                      &
+2026-12-13T01:33:31.8165716Z native/tests/test_water_inertial.cpp:215:25: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8166353Z   215 |         for (const auto [x,y]:std::array<std::pair<int,int>,4>{{{11,11},{27,11},{11,27},{27,27}}}) {
+2026-12-13T01:33:31.8166799Z       |                         ^~~~~
+2026-12-13T01:33:31.8167349Z native/tests/test_water_inertial.cpp:215:25: note: use reference type to prevent copying
+2026-12-13T01:33:31.8167814Z   215 |         for (const auto [x,y]:std::array<std::pair<int,int>,4>{{{11,11},{27,11},{11,27},{27,27}}}) {
+2026-12-13T01:33:31.8168144Z       |                         ^~~~~
+2026-12-13T01:33:31.8168346Z       |                         &
+2026-12-13T01:33:31.8169016Z native/tests/test_water_inertial.cpp:222:29: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8169753Z   222 |             for (const auto [x,y]:std::array<std::pair<int,int>,4>{{{11,11},{27,11},{11,27},{27,27}}})
+2026-12-13T01:33:31.8170100Z       |                             ^~~~~
+2026-12-13T01:33:31.8170428Z native/tests/test_water_inertial.cpp:222:29: note: use reference type to prevent copying
+2026-12-13T01:33:31.8170864Z   222 |             for (const auto [x,y]:std::array<std::pair<int,int>,4>{{{11,11},{27,11},{11,27},{27,27}}})
+2026-12-13T01:33:31.8171188Z       |                             ^~~~~
+2026-12-13T01:33:31.8171403Z       |                             &
+2026-12-13T01:33:31.8171854Z native/tests/test_water_inertial.cpp: In function ‘void {anonymous}::unaligned_and_serial_activity()’:
+2026-12-13T01:33:31.8172687Z native/tests/test_water_inertial.cpp:533:20: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8173456Z   533 |     for(const auto [chunk,block]:std::array<std::pair<int,int>,2>{{{10,3},{34,33}}})
+2026-12-13T01:33:31.8173784Z       |                    ^~~~~~~~~~~~~
+2026-12-13T01:33:31.8174111Z native/tests/test_water_inertial.cpp:533:20: note: use reference type to prevent copying
+2026-12-13T01:33:31.8174544Z   533 |     for(const auto [chunk,block]:std::array<std::pair<int,int>,2>{{{10,3},{34,33}}})
+2026-12-13T01:33:31.8174855Z       |                    ^~~~~~~~~~~~~
+2026-12-13T01:33:31.8175184Z       |                    &
+2026-12-13T01:33:31.8175598Z native/tests/test_water_inertial.cpp: In function ‘void test_water_inertial_carrying()’:
+2026-12-13T01:33:31.8176629Z native/tests/test_water_inertial.cpp:616:24: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8177261Z   616 |         for(const auto [x,y]:std::array<std::pair<int,int>,2>{{{55,40},{10,-24}}}) {
+2026-12-13T01:33:31.8177571Z       |                        ^~~~~
+2026-12-13T01:33:31.8177896Z native/tests/test_water_inertial.cpp:616:24: note: use reference type to prevent copying
+2026-12-13T01:33:31.8178320Z   616 |         for(const auto [x,y]:std::array<std::pair<int,int>,2>{{{55,40},{10,-24}}}) {
+2026-12-13T01:33:31.8178621Z       |                        ^~~~~
+2026-12-13T01:33:31.8178829Z       |                        &
+2026-12-13T01:33:31.8179069Z In file included from native/tests/test_world.cpp:7:
+2026-12-13T01:33:31.8179956Z native/include/cybersand/demo_snapshot.hpp: In function ‘void cybersand::demo::copy_level(cybersand::World&, std::span<unsigned char>)’:
+2026-12-13T01:33:31.8180982Z native/include/cybersand/demo_snapshot.hpp:50:51: warning: conversion from ‘uint16_t’ {aka ‘short unsigned int’} to ‘std::span<unsigned char>::element_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+2026-12-13T01:33:31.8181640Z    50 |             bytes[offset++] = world.stored_state_a(x, y);
+2026-12-13T01:33:31.8181922Z       |                               ~~~~~~~~~~~~~~~~~~~~^~~~~~
+2026-12-13T01:33:31.8182357Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_negative_coordinates()’:
+2026-12-13T01:33:31.8183104Z native/tests/test_world.cpp:90:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8183611Z    90 |     World world({16, 3, 200});
+2026-12-13T01:33:31.8183833Z       |                             ^
+2026-12-13T01:33:31.8184244Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_sand_falls_and_stops()’:
+2026-12-13T01:33:31.8185076Z native/tests/test_world.cpp:141:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8185820Z   141 |     World world({16, 3, 200});
+2026-12-13T01:33:31.8186144Z       |                             ^
+2026-12-13T01:33:31.8186796Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_cross_chunk_fall()’:
+2026-12-13T01:33:31.8188012Z native/tests/test_world.cpp:150:28: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8188811Z   150 |     World world({8, 3, 200});
+2026-12-13T01:33:31.8189229Z       |                            ^
+2026-12-13T01:33:31.8208092Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_sand_sinks_through_water()’:
+2026-12-13T01:33:31.8209345Z native/tests/test_world.cpp:229:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8210235Z   229 |     World world({16, 3, 200});
+2026-12-13T01:33:31.8210522Z       |                             ^
+2026-12-13T01:33:31.8210921Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_smoke_rises()’:
+2026-12-13T01:33:31.8211644Z native/tests/test_world.cpp:453:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8212150Z   453 |     World world({16, 3, 200});
+2026-12-13T01:33:31.8212370Z       |                             ^
+2026-12-13T01:33:31.8212622Z native/tests/test_world.cpp: In lambda function:
+2026-12-13T01:33:31.8213259Z native/tests/test_world.cpp:461:33: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8213770Z   461 |         World world({16, 3, 200});
+2026-12-13T01:33:31.8213998Z       |                                 ^
+2026-12-13T01:33:31.8214615Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_smoke_buoyantly_displaces_water_and_sand()’:
+2026-12-13T01:33:31.8215481Z native/tests/test_world.cpp:481:31: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8215981Z   481 |     World blocked({16, 3, 200});
+2026-12-13T01:33:31.8216214Z       |                               ^
+2026-12-13T01:33:31.8216686Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_smoke_lifetime_culling_and_fire_exclusion()’:
+2026-12-13T01:33:31.8217446Z native/tests/test_world.cpp:563:33: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8217943Z   563 |     World lifetimes({16, 3, 200});
+2026-12-13T01:33:31.8218171Z       |                                 ^
+2026-12-13T01:33:31.8218760Z native/tests/test_world.cpp:584:31: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8219521Z   584 |     World no_host({16, 3, 200});
+2026-12-13T01:33:31.8219743Z       |                               ^
+2026-12-13T01:33:31.8220207Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_fire_combustion_and_extinguishing()’:
+2026-12-13T01:33:31.8220956Z native/tests/test_world.cpp:596:34: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8221453Z   596 |     World extinguish({16, 3, 200});
+2026-12-13T01:33:31.8221685Z       |                                  ^
+2026-12-13T01:33:31.8222271Z native/tests/test_world.cpp:612:28: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8222754Z   612 |     World burn({16, 3, 200});
+2026-12-13T01:33:31.8222976Z       |                            ^
+2026-12-13T01:33:31.8223406Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_lava_ice_dust_and_oil_reactions()’:
+2026-12-13T01:33:31.8224158Z native/tests/test_world.cpp:953:34: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8224645Z   953 |     World lava_water({16, 3, 200});
+2026-12-13T01:33:31.8224867Z       |                                  ^
+2026-12-13T01:33:31.8225454Z native/tests/test_world.cpp:967:28: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8225937Z   967 |     World melt({16, 3, 200});
+2026-12-13T01:33:31.8226145Z       |                            ^
+2026-12-13T01:33:31.8226717Z native/tests/test_world.cpp:979:28: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8227199Z   979 |     World dust({16, 3, 200});
+2026-12-13T01:33:31.8227419Z       |                            ^
+2026-12-13T01:33:31.8228012Z native/tests/test_world.cpp:990:27: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8228507Z   990 |     World oil({16, 3, 200});
+2026-12-13T01:33:31.8228721Z       |                           ^
+2026-12-13T01:33:31.8229334Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_acid_corrosion_and_stone_collapse()’:
+2026-12-13T01:33:31.8230111Z native/tests/test_world.cpp:1002:28: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8230639Z  1002 |     World acid({16, 3, 200});
+2026-12-13T01:33:31.8230849Z       |                            ^
+2026-12-13T01:33:31.8231441Z native/tests/test_world.cpp:1016:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8231935Z  1016 |     World stone({16, 3, 200});
+2026-12-13T01:33:31.8232152Z       |                             ^
+2026-12-13T01:33:31.8232681Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_water_displaces_oil()’:
+2026-12-13T01:33:31.8233488Z native/tests/test_world.cpp:1024:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8233974Z  1024 |     World world({16, 3, 200});
+2026-12-13T01:33:31.8234189Z       |                             ^
+2026-12-13T01:33:31.8234607Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_cloner_captures_and_emits()’:
+2026-12-13T01:33:31.8235361Z native/tests/test_world.cpp:1036:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8235851Z  1036 |     World world({16, 3, 200});
+2026-12-13T01:33:31.8236061Z       |                             ^
+2026-12-13T01:33:31.8236468Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_growth_and_seed_germination()’:
+2026-12-13T01:33:31.8237206Z native/tests/test_world.cpp:1147:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8237703Z  1147 |     World plant({32, 3, 200});
+2026-12-13T01:33:31.8237925Z       |                             ^
+2026-12-13T01:33:31.8238535Z native/tests/test_world.cpp:1153:30: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8239040Z  1153 |     World fungus({32, 3, 200});
+2026-12-13T01:33:31.8239360Z       |                              ^
+2026-12-13T01:33:31.8239949Z native/tests/test_world.cpp:1160:28: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8240454Z  1160 |     World seed({32, 3, 200});
+2026-12-13T01:33:31.8240663Z       |                            ^
+2026-12-13T01:33:31.8241101Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_mite_agent_and_rocket_payload()’:
+2026-12-13T01:33:31.8241841Z native/tests/test_world.cpp:1170:28: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8242332Z  1170 |     World mite({32, 3, 200});
+2026-12-13T01:33:31.8242545Z       |                            ^
+2026-12-13T01:33:31.8243130Z native/tests/test_world.cpp:1179:30: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8243616Z  1179 |     World hazard({32, 3, 200});
+2026-12-13T01:33:31.8243852Z       |                              ^
+2026-12-13T01:33:31.8244430Z native/tests/test_world.cpp:1188:30: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8244922Z  1188 |     World rocket({32, 3, 200});
+2026-12-13T01:33:31.8245138Z       |                              ^
+2026-12-13T01:33:31.8245521Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_determinism()’:
+2026-12-13T01:33:31.8246218Z native/tests/test_world.cpp:1245:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8246712Z  1245 |     World first({16, 3, 200});
+2026-12-13T01:33:31.8246923Z       |                             ^
+2026-12-13T01:33:31.8247502Z native/tests/test_world.cpp:1246:30: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8247985Z  1246 |     World second({16, 3, 200});
+2026-12-13T01:33:31.8248203Z       |                              ^
+2026-12-13T01:33:31.8248580Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_sleeping()’:
+2026-12-13T01:33:31.8249342Z native/tests/test_world.cpp:1277:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8250080Z  1277 |     World world({16, 2, 200});
+2026-12-13T01:33:31.8250448Z       |                             ^
+2026-12-13T01:33:31.8250852Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_dirty_rectangles()’:
+2026-12-13T01:33:31.8251580Z native/tests/test_world.cpp:1590:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8252073Z  1590 |     World world({16, 3, 200});
+2026-12-13T01:33:31.8252290Z       |                             ^
+2026-12-13T01:33:31.8252732Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_immutable_render_snapshot_exchange()’:
+2026-12-13T01:33:31.8253484Z native/tests/test_world.cpp:1601:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8253976Z  1601 |     World world({16, 3, 200});
+2026-12-13T01:33:31.8254191Z       |                             ^
+2026-12-13T01:33:31.8254812Z native/tests/test_world.cpp:1658:33: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8255327Z  1658 |     World oversized({16, 3, 200});
+2026-12-13T01:33:31.8255554Z       |                                 ^
+2026-12-13T01:33:31.8256157Z native/tests/test_world.cpp:1671:38: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8256666Z  1671 |     World lifetime_world({16, 3, 200});
+2026-12-13T01:33:31.8256911Z       |                                      ^
+2026-12-13T01:33:31.8257371Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_render_snapshot_concurrent_leases()’:
+2026-12-13T01:33:31.8258118Z native/tests/test_world.cpp:1721:29: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8258612Z  1721 |     World world({32, 3, 200});
+2026-12-13T01:33:31.8258836Z       |                             ^
+2026-12-13T01:33:31.8259463Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_extended_material_families()’:
+2026-12-13T01:33:31.8260198Z native/tests/test_world.cpp:1884:32: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8260697Z  1884 |     World dissolve({16, 3, 200});
+2026-12-13T01:33:31.8260927Z       |                                ^
+2026-12-13T01:33:31.8261513Z native/tests/test_world.cpp:1895:30: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8262009Z  1895 |     World sodium({16, 3, 200});
+2026-12-13T01:33:31.8262233Z       |                              ^
+2026-12-13T01:33:31.8262814Z native/tests/test_world.cpp:1914:36: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8263321Z  1914 |     World dense_liquid({16, 3, 200});
+2026-12-13T01:33:31.8263564Z       |                                    ^
+2026-12-13T01:33:31.8264167Z native/tests/test_world.cpp:1927:35: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8264678Z  1927 |     World electricity({16, 3, 200});
+2026-12-13T01:33:31.8264907Z       |                                   ^
+2026-12-13T01:33:31.8265498Z native/tests/test_world.cpp:1936:30: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8265986Z  1936 |     World curing({16, 3, 200});
+2026-12-13T01:33:31.8266199Z       |                              ^
+2026-12-13T01:33:31.8266772Z native/tests/test_world.cpp:1946:36: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8267271Z  1946 |     World hard_surface({16, 3, 200});
+2026-12-13T01:33:31.8267716Z       |                                    ^
+2026-12-13T01:33:31.8268188Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_themed_combustibles_reuse_bounded_kernel()’:
+2026-12-13T01:33:31.8268945Z native/tests/test_world.cpp:2071:33: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8269660Z  2071 |         World world({16, 3, 200});
+2026-12-13T01:33:31.8269884Z       |                                 ^
+2026-12-13T01:33:31.8270324Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_building_combustibles_ignite()’:
+2026-12-13T01:33:31.8271053Z native/tests/test_world.cpp:2117:33: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8271550Z  2117 |         World world({16, 3, 200});
+2026-12-13T01:33:31.8271770Z       |                                 ^
+2026-12-13T01:33:31.8272225Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_building_pair_reactions_execute()’:
+2026-12-13T01:33:31.8272973Z native/tests/test_world.cpp:2191:37: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8273472Z  2191 |             World world({16, 3, 200});
+2026-12-13T01:33:31.8273708Z       |                                     ^
+2026-12-13T01:33:31.8274160Z native/tests/test_world.cpp: In function ‘void {anonymous}::test_building_inert_controls_stay_inert()’:
+2026-12-13T01:33:31.8274922Z native/tests/test_world.cpp:2242:33: warning: missing initializer for member ‘cybersand::WorldConfig::behaviour_profiles’ [-Wmissing-field-initializers]
+2026-12-13T01:33:31.8275421Z  2242 |         World world({16, 3, 200});
+2026-12-13T01:33:31.8275640Z       |                                 ^
+2026-12-13T01:33:31.8276072Z native/tests/test_world.cpp: In function ‘void test_water_experiment_policy_validation_and_coherence()’:
+2026-12-13T01:33:31.8276925Z native/tests/test_world.cpp:2989:21: warning: loop variable ‘invalid_policy’ creates a copy from type ‘const std::pair<unsigned char, unsigned char>’ [-Wrange-loop-construct]
+2026-12-13T01:33:31.8277489Z  2989 |     for (const auto invalid_policy : {
+2026-12-13T01:33:31.8277739Z       |                     ^~~~~~~~~~~~~~
+2026-12-13T01:33:31.8278050Z native/tests/test_world.cpp:2989:21: note: use reference type to prevent copying
+2026-12-13T01:33:31.8278390Z  2989 |     for (const auto invalid_policy : {
+2026-12-13T01:33:31.8278636Z       |                     ^~~~~~~~~~~~~~
+2026-12-13T01:33:31.8278859Z       |                     &
+2026-12-13T01:33:31.8279436Z native/tests/test_world.cpp: In function ‘void test_absorption_profiles_are_general()’:
+2026-12-13T01:33:31.8280155Z native/tests/test_world.cpp:3549:76: warning: the address of ‘std::array<cybersand::AbsorptionProfile, 4>::_M_elems’ will never be NULL [-Waddress]
+2026-12-13T01:33:31.8280778Z  3549 |     require(cybersand::absorption_profile(Material::Sand, Material::Water) != nullptr,
+2026-12-13T01:33:31.8281193Z       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+2026-12-13T01:33:31.8281560Z In file included from native/include/cybersand/absorption.hpp:23,
+2026-12-13T01:33:31.8281876Z                  from native/tests/test_world.cpp:1:
+2026-12-13T01:33:31.8282376Z /usr/include/c++/13/array:109:55: note: ‘std::array<cybersand::AbsorptionProfile, 4>::_M_elems’ declared here
+2026-12-13T01:33:31.8282837Z   109 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+2026-12-13T01:33:31.8283141Z       |                                                       ^~~~~~~~
+2026-12-13T01:33:31.8284051Z native/tests/test_world.cpp:3551:76: warning: comparing the result of pointer addition ‘(((const cybersand::AbsorptionProfile*)(& cybersand::kAbsorptionProfiles.std::array<cybersand::AbsorptionProfile, 4>::_M_elems)) + 15)’ and NULL [-Waddress]
+2026-12-13T01:33:31.8285078Z  3551 |     require(cybersand::absorption_profile(Material::Sand, Material::Brine) != nullptr,
+2026-12-13T01:33:31.8285569Z       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+2026-12-13T01:33:31.8285998Z native/tests/test_world.cpp: In function ‘void test_absorption_mechanisms()’:
+2026-12-13T01:33:31.8286496Z native/tests/test_world.cpp:3613:29: warning: enumerated and non-enumerated type in conditional expression [-Wextra]
+2026-12-13T01:33:31.8286957Z  3613 |         bed(world, cohesion ? cybersand::kAbsorbCohesion : 0U);
+2026-12-13T01:33:31.8287269Z       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-13T01:33:31.8287687Z native/tests/test_world.cpp:3661:27: warning: enumerated and non-enumerated type in conditional expression [-Wextra]
+2026-12-13T01:33:31.8288130Z  3661 |         bed(world, slurry ? cybersand::kAbsorbSlurry : 0U);
+2026-12-13T01:33:31.8288411Z       |                    ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-13T01:33:31.8288680Z native/tests/test_world.cpp: In lambda function:
+2026-12-13T01:33:31.8289329Z native/tests/test_world.cpp:4246:49: warning: declaration of ‘region’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8289853Z  4246 |     const auto refuses = [&](cybersand::RectI64 region, std::size_t size, const char* message) {
+2026-12-13T01:33:31.8290219Z       |                              ~~~~~~~~~~~~~~~~~~~^~~~~~
+2026-12-13T01:33:31.8290536Z native/tests/test_world.cpp:4224:30: note: shadowed declaration is here
+2026-12-13T01:33:31.8290982Z  4224 |     const cybersand::RectI64 region{-64, -32, 384, 192}; // non-resident chunks on every side
+2026-12-13T01:33:31.8291345Z       |                              ^~~~~~
+2026-12-13T01:33:31.8291615Z native/tests/test_lcb_pressure.cpp: In lambda function:
+2026-12-13T01:33:31.8292133Z native/tests/test_lcb_pressure.cpp:987:14: warning: declaration of ‘config’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8292552Z   987 |         auto config = pressure_config();
+2026-12-13T01:33:31.8292796Z       |              ^~~~~~
+2026-12-13T01:33:31.8293096Z native/tests/test_lcb_pressure.cpp:938:10: note: shadowed declaration is here
+2026-12-13T01:33:31.8293425Z   938 |     auto config = pressure_config();
+2026-12-13T01:33:31.8293648Z       |          ^~~~~~
+2026-12-13T01:33:31.8294065Z native/tests/test_lcb_pressure.cpp:991:14: warning: declaration of ‘world’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8294497Z   991 |         auto world = std::make_unique<World>(config);
+2026-12-13T01:33:31.8294749Z       |              ^~~~~
+2026-12-13T01:33:31.8295023Z native/tests/test_lcb_pressure.cpp:942:11: note: shadowed declaration is here
+2026-12-13T01:33:31.8295333Z   942 |     World world(config);
+2026-12-13T01:33:31.8295537Z       |           ^~~~~
+2026-12-13T01:33:31.8295800Z In file included from native/include/cybersand/default_demo_recipe.hpp:3,
+2026-12-13T01:33:31.8296160Z                  from native/tests/test_pressure_setup_capacity.cpp:1:
+2026-12-13T01:33:31.8296791Z native/include/cybersand/demo_snapshot.hpp: In function ‘void cybersand::demo::copy_level(cybersand::World&, std::span<unsigned char>)’:
+2026-12-13T01:33:31.8297810Z native/include/cybersand/demo_snapshot.hpp:50:51: warning: conversion from ‘uint16_t’ {aka ‘short unsigned int’} to ‘std::span<unsigned char>::element_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+2026-12-13T01:33:31.8298460Z    50 |             bytes[offset++] = world.stored_state_a(x, y);
+2026-12-13T01:33:31.8298745Z       |                               ~~~~~~~~~~~~~~~~~~~~^~~~~~
+2026-12-13T01:33:31.8299054Z In file included from native/tests/test_water_cellular_yield.cpp:5:
+2026-12-13T01:33:31.8299922Z native/include/cybersand/demo_snapshot.hpp: In function ‘void cybersand::demo::copy_level(cybersand::World&, std::span<unsigned char>)’:
+2026-12-13T01:33:31.8301070Z native/include/cybersand/demo_snapshot.hpp:50:51: warning: conversion from ‘uint16_t’ {aka ‘short unsigned int’} to ‘std::span<unsigned char>::element_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+2026-12-13T01:33:31.8301822Z    50 |             bytes[offset++] = world.stored_state_a(x, y);
+2026-12-13T01:33:31.8302100Z       |                               ~~~~~~~~~~~~~~~~~~~~^~~~~~
+2026-12-13T01:33:31.8302570Z native/tests/test_water_cellular_yield.cpp: In function ‘void {anonymous}::admission_and_ingress()’:
+2026-12-13T01:33:31.8303301Z native/tests/test_water_cellular_yield.cpp:93:66: warning: conversion from ‘unsigned int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8303884Z    93 |         require(!world.set_cell_state(8,8,Material::Water,maximum-1U,0) &&
+2026-12-13T01:33:31.8304220Z       |                                                           ~~~~~~~^~~
+2026-12-13T01:33:31.8304687Z native/tests/test_ballistic_water.cpp: In function ‘void test_ballistic_water_persistence_and_parity()’:
+2026-12-13T01:33:31.8305414Z native/tests/test_ballistic_water.cpp:362:90: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8306064Z   362 |             (void)world.launch_ballistic_water(x, 50, centre(x), centre(48), (x % 5 - 2) * 150, -700 - (x % 7) * 40);
+2026-12-13T01:33:31.8306484Z       |                                                                              ~~~~~~~~~~~~^~~~~
+2026-12-13T01:33:31.8307088Z native/tests/test_ballistic_water.cpp:362:102: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8307702Z   362 |             (void)world.launch_ballistic_water(x, 50, centre(x), centre(48), (x % 5 - 2) * 150, -700 - (x % 7) * 40);
+2026-12-13T01:33:31.8308142Z       |                                                                                                 ~~~~~^~~~~~~~~~~~~~
+2026-12-13T01:33:31.8308505Z EXECUTION_TIMING native-normal-build-tests: passed 75.813s exit=0
+2026-12-13T01:33:31.8308835Z [pass] material primitives default-off preservation
+2026-12-13T01:33:31.8309346Z [pass] material primitives atomic configuration ownership
+2026-12-13T01:33:31.8309684Z [pass] material primitives prepared and continuation custody
+2026-12-13T01:33:31.8310085Z MATERIAL_PRIMITIVES workers=1 observed=1 state=5580811215890657587 physical=1033471159732175848
+2026-12-13T01:33:31.8310552Z MATERIAL_PRIMITIVES workers=2 observed=2 state=5580811215890657587 physical=1033471159732175848
+2026-12-13T01:33:31.8311020Z MATERIAL_PRIMITIVES workers=4 observed=4 state=5580811215890657587 physical=1033471159732175848
+2026-12-13T01:33:31.8311403Z [pass] material primitives mixed worker determinism
+2026-12-13T01:33:31.8311728Z [pass] material primitives signal life and lattice life combinations
+2026-12-13T01:33:31.8312056Z [pass] material primitives carry payload conservation
+2026-12-13T01:33:31.8312338Z [pass] material primitives bounded Grow and Clump
+2026-12-13T01:33:31.8312646Z [pass] material primitives wet sleep wake and toggle continuity
+2026-12-13T01:33:31.8312973Z [pass] player material field payloads and signed seams
+2026-12-13T01:33:31.8313288Z [pass] player material field blocking and invalid nonmutation
+2026-12-13T01:33:31.8313603Z [pass] player material field budgets and source snapshot
+2026-12-13T01:33:31.8313892Z [pass] player material field storage refusal
+2026-12-13T01:33:31.8314166Z [pass] player material field distinct spread and squeeze
+2026-12-13T01:33:31.8314471Z [pass] player material field native quantity and worker parity
+2026-12-13T01:33:31.8314775Z [pass] persistent material contacts survive sleep
+2026-12-13T01:33:31.8315051Z [pass] Ice contact boundaries and worker parity
+2026-12-13T01:33:31.8315313Z [pass] inert material contacts still sleep
+2026-12-13T01:33:31.8315562Z [pass] material deadlines pause and unmask
+2026-12-13T01:33:31.8315823Z [pass] Ice neighbor success keeps pending contact
+2026-12-13T01:33:31.8316118Z [pass] material deadlines follow contact removal and reset
+2026-12-13T01:33:31.8316407Z [pass] material deadlines with discovery observer
+2026-12-13T01:33:31.8316803Z [pass] INT-000 sparse schema shadow equivalence
+2026-12-13T01:33:31.8317200Z [pass] flow resting packing, films, barriers and signed seams
+2026-12-13T01:33:31.8317542Z [pass] flow conserved state, temperature, workers and exclusion
+2026-12-13T01:33:31.8317852Z [pass] powder pairs and void-driven rearrangement
+2026-12-13T01:33:31.8318158Z [pass] Mercury lanes, sleeping wakes, seams and worker parity
+2026-12-13T01:33:31.8318442Z [pass] granular sampled support policy
+2026-12-13T01:33:31.8318705Z [pass] physics diagnostic observer and worker parity
+2026-12-13T01:33:31.8318978Z [pass] physics diagnostic isolated controls
+2026-12-13T01:33:31.8319337Z [pass] physics masked source characterisation
+2026-12-13T01:33:31.8319621Z [pass] ACT-004 articulated body identity capacity
+2026-12-13T01:33:31.8319873Z [pass] negative coordinates
+2026-12-13T01:33:31.8320084Z [pass] scheduler geometry
+2026-12-13T01:33:31.8320284Z [pass] sand fall
+2026-12-13T01:33:31.8320465Z [pass] cross chunk
+2026-12-13T01:33:31.8320658Z [pass] cross scheduler core
+2026-12-13T01:33:31.8320870Z [pass] activity sleep and wake
+2026-12-13T01:33:31.8321096Z [pass] serial/phased behavioral parity
+2026-12-13T01:33:31.8321324Z [pass] density swap
+2026-12-13T01:33:31.8321516Z [info] water settled after 209 ticks
+2026-12-13T01:33:31.8321742Z [pass] conserved water
+2026-12-13T01:33:31.8321944Z [pass] Water lateral speed
+2026-12-13T01:33:31.8322147Z [pass] level water surface
+2026-12-13T01:33:31.8322354Z [pass] water single/multiworker parity
+2026-12-13T01:33:31.8322584Z [pass] water storage boundary
+2026-12-13T01:33:31.8322799Z [pass] runtime Water experiment policy
+2026-12-13T01:33:31.8323055Z [pass] odd-lattice Water boundaries and ledgers
+2026-12-13T01:33:31.8323328Z [pass] Water experiment validation and coherence
+2026-12-13T01:33:31.8323612Z [pass] Water coherence gravity and exhaustive merge
+2026-12-13T01:33:31.8323875Z [pass] Water experiment worker parity
+2026-12-13T01:33:31.8324141Z [pass] default Water experiment state-hash correspondence
+2026-12-13T01:33:31.8324422Z [pass] optional temperature movement
+2026-12-13T01:33:31.8324668Z [pass] serialized relocation preserves payload
+2026-12-13T01:33:31.8324924Z [pass] opt-in wet Sand soaks under Water
+2026-12-13T01:33:31.8325202Z [pass] wet Sand spreads sideways a bounded distance and dries
+2026-12-13T01:33:31.8325509Z [pass] absorption profiles are general (Sand + Brine)
+2026-12-13T01:33:31.8325828Z [pass] absorption mechanisms: quench, heat drying, cohesion, slurry
+2026-12-13T01:33:31.8326132Z [pass] behaviour seek/flee and life cycle
+2026-12-13T01:33:31.8326376Z [pass] behaviour carry conserves grains
+2026-12-13T01:33:31.8326608Z [pass] behaviour signal relay
+2026-12-13T01:33:31.8326824Z [pass] behaviour lattice support
+2026-12-13T01:33:31.8327058Z [pass] behaviour profiles validate
+2026-12-13T01:33:31.8327288Z [pass] preallocated hot path
+2026-12-13T01:33:31.8327503Z [pass] chunk capacity
+2026-12-13T01:33:31.8327696Z [pass] smoke
+2026-12-13T01:33:31.8327883Z [pass] smoke density displacement
+2026-12-13T01:33:31.8328123Z [pass] smoke lifecycle and fire exclusion
+2026-12-13T01:33:31.8328359Z [pass] fire and extinguishing
+2026-12-13T01:33:31.8328566Z [pass] hot material reactions
+2026-12-13T01:33:31.8328762Z [pass] acid and stone
+2026-12-13T01:33:31.8328951Z [pass] water/oil density
+2026-12-13T01:33:31.8329273Z [pass] cloner
+2026-12-13T01:33:31.8329499Z [pass] deferred explosion
+2026-12-13T01:33:31.8329713Z [pass] explosion worker parity
+2026-12-13T01:33:31.8329918Z [pass] growth and seed
+2026-12-13T01:33:31.8330107Z [pass] mite and rocket
+2026-12-13T01:33:31.8330307Z [pass] complete material worker parity
+2026-12-13T01:33:31.8330531Z [pass] determinism
+2026-12-13T01:33:31.8330735Z [pass] single/multiworker determinism
+2026-12-13T01:33:31.8330956Z [pass] sleeping
+2026-12-13T01:33:31.8331145Z [pass] issue #1 failed tick stop/reset
+2026-12-13T01:33:31.8331383Z [pass] issue #1 late failure and publication
+2026-12-13T01:33:31.8331622Z [pass] issue #1 C API failure/recovery
+2026-12-13T01:33:31.8331967Z [pass] issue #2 interest resume boundaries
+2026-12-13T01:33:31.8332311Z [pass] issue #2 sleeping region transitions
+2026-12-13T01:33:31.8332596Z [pass] issue #2 conservation and worker determinism
+2026-12-13T01:33:31.8332871Z [pass] issues #1/#2 failed re-entry and recovery
+2026-12-13T01:33:31.8333114Z [pass] dirty rectangles
+2026-12-13T01:33:31.8333317Z [pass] immutable render snapshots
+2026-12-13T01:33:31.8333796Z RENDER_COPY_QUALIFICATION {"assertions":228289,"regions":298,"compared_bytes":11748156,"nonmutation_checks":107,"refusal_checks":18,"failures":0}
+2026-12-13T01:33:31.8334285Z [pass] render copy production qualification
+2026-12-13T01:33:31.8334524Z [pass] concurrent render leases
+2026-12-13T01:33:31.8334732Z [pass] C API and RGBA
+2026-12-13T01:33:31.8334935Z [pass] extended material families
+2026-12-13T01:33:31.8335160Z [pass] Sandspiel material catalog
+2026-12-13T01:33:31.8335380Z [pass] themed static material catalog
+2026-12-13T01:33:31.8335626Z [pass] themed combustible kernels
+2026-12-13T01:33:31.8335856Z [pass] building material catalog
+2026-12-13T01:33:31.8336086Z [pass] building combustibles ignite
+2026-12-13T01:33:31.8336318Z [pass] building pair reactions execute
+2026-12-13T01:33:31.8336556Z [pass] building inert controls stay inert
+2026-12-13T01:33:31.8336831Z [pass] building CYSD1 constructor and snapshot round trip
+2026-12-13T01:33:31.8337109Z [pass] building transport schema bounds
+2026-12-13T01:33:31.8337380Z [pass] building contact boundaries and worker parity
+2026-12-13T01:33:31.8337685Z [info] SHA-256 compression: x86_sha_extensions (dual-path parity)
+2026-12-13T01:33:31.8337993Z [pass] LCB-001 liquid policy SHA-256 known answers
+2026-12-13T01:33:31.8338268Z [pass] LCB-001 liquid policy identity matches source
+2026-12-13T01:33:31.8338558Z [pass] LCB-001 liquid policy catalogue matches descriptors
+2026-12-13T01:33:31.8338833Z [pass] LCB-001 liquid policy wire vectors
+2026-12-13T01:33:31.8339215Z [pass] LCB-001 liquid policy session transcript
+2026-12-13T01:33:31.8339593Z [pass] LCB-001 liquid policy running build admits defaults and qualified candidates
+2026-12-13T01:33:31.8339974Z [pass] LCB-001 liquid policy World construction and refusal
+2026-12-13T01:33:31.8340290Z [pass] LCB-001 liquid policy default behavior and workers
+2026-12-13T01:33:31.8340566Z [pass] LCB-001 liquid policy C API transaction
+2026-12-13T01:33:31.8340853Z IN worker observation: damping=0/16 configured=4 observed=4
+2026-12-13T01:33:31.8341157Z IN worker observation: damping=1/16 configured=4 observed=4
+2026-12-13T01:33:31.8341465Z IN worker observation: damping=16/16 configured=4 observed=4
+2026-12-13T01:33:31.8341748Z [pass] LCB-005 inertial boundary workers
+2026-12-13T01:33:31.8341991Z [pass] LCB-005 inertial reset products
+2026-12-13T01:33:31.8342511Z IN storage 1024: slot=6 align=2 bytes=6291456 owners=2048 worker_ledgers=655360 world=367 total_components=6949231 serialized=12604026 capture_restore_seconds=0.729975
+2026-12-13T01:33:31.8343029Z [pass] LCB-005 inertial storage capture
+2026-12-13T01:33:31.8343278Z [pass] LCB-005 inertial residual motion
+2026-12-13T01:33:31.8343511Z [pass] LCB-005 inertial admission
+2026-12-13T01:33:31.8343746Z [pass] Water IN admission and normalization
+2026-12-13T01:33:31.8344005Z [pass] Water IN coherence and resting contacts
+2026-12-13T01:33:31.8344317Z Water IN carry x=55 y=40 bits=3 workers=1 enabled=1 no_motion=0 pickups=2
+2026-12-13T01:33:31.8344667Z Water IN carry x=55 y=40 bits=3 workers=1 enabled=0 no_motion=0 pickups=0
+2026-12-13T01:33:31.8345000Z Water IN carry x=55 y=40 bits=3 workers=1 enabled=1 no_motion=1 pickups=0
+2026-12-13T01:33:31.8345346Z Water IN carry x=10 y=-24 bits=3 workers=1 enabled=1 no_motion=0 pickups=2
+2026-12-13T01:33:31.8345699Z Water IN carry x=10 y=-24 bits=3 workers=1 enabled=0 no_motion=0 pickups=0
+2026-12-13T01:33:31.8346041Z Water IN carry x=10 y=-24 bits=3 workers=1 enabled=1 no_motion=1 pickups=0
+2026-12-13T01:33:31.8346376Z Water IN carry x=55 y=40 bits=8 workers=1 enabled=1 no_motion=0 pickups=2
+2026-12-13T01:33:31.8346831Z Water IN carry x=55 y=40 bits=8 workers=1 enabled=0 no_motion=0 pickups=0
+2026-12-13T01:33:31.8347268Z Water IN carry x=55 y=40 bits=8 workers=1 enabled=1 no_motion=1 pickups=0
+2026-12-13T01:33:31.8347602Z Water IN carry x=10 y=-24 bits=8 workers=1 enabled=1 no_motion=0 pickups=2
+2026-12-13T01:33:31.8347938Z Water IN carry x=10 y=-24 bits=8 workers=1 enabled=0 no_motion=0 pickups=0
+2026-12-13T01:33:31.8348273Z Water IN carry x=10 y=-24 bits=8 workers=1 enabled=1 no_motion=1 pickups=0
+2026-12-13T01:33:31.8348606Z Water IN carry x=55 y=40 bits=3 workers=4 enabled=1 no_motion=0 pickups=2
+2026-12-13T01:33:31.8348944Z Water IN carry x=55 y=40 bits=3 workers=4 enabled=0 no_motion=0 pickups=0
+2026-12-13T01:33:31.8349457Z Water IN carry x=55 y=40 bits=3 workers=4 enabled=1 no_motion=1 pickups=0
+2026-12-13T01:33:31.8349802Z Water IN carry x=10 y=-24 bits=3 workers=4 enabled=1 no_motion=0 pickups=2
+2026-12-13T01:33:31.8350142Z Water IN carry x=10 y=-24 bits=3 workers=4 enabled=0 no_motion=0 pickups=0
+2026-12-13T01:33:31.8350479Z Water IN carry x=10 y=-24 bits=3 workers=4 enabled=1 no_motion=1 pickups=0
+2026-12-13T01:33:31.8350817Z Water IN carry x=55 y=40 bits=8 workers=4 enabled=1 no_motion=0 pickups=2
+2026-12-13T01:33:31.8351169Z Water IN carry x=55 y=40 bits=8 workers=4 enabled=0 no_motion=0 pickups=0
+2026-12-13T01:33:31.8351502Z Water IN carry x=55 y=40 bits=8 workers=4 enabled=1 no_motion=1 pickups=0
+2026-12-13T01:33:31.8351845Z Water IN carry x=10 y=-24 bits=8 workers=4 enabled=1 no_motion=0 pickups=2
+2026-12-13T01:33:31.8352177Z Water IN carry x=10 y=-24 bits=8 workers=4 enabled=0 no_motion=0 pickups=0
+2026-12-13T01:33:31.8352511Z Water IN carry x=10 y=-24 bits=8 workers=4 enabled=1 no_motion=1 pickups=0
+2026-12-13T01:33:31.8352823Z [pass] Water IN actual carrier and complete footprint
+2026-12-13T01:33:31.8353101Z [pass] Water IN real workers and continuation
+2026-12-13T01:33:31.8353365Z activity:256 targets/job without discovery passed
+2026-12-13T01:33:31.8353664Z activity:optional discovery overflow independent passed
+2026-12-13T01:33:31.8353955Z activity:same-phase shared middle block passed
+2026-12-13T01:33:31.8354236Z activity:unaligned negative seams and serial passed
+2026-12-13T01:33:31.8354772Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-13T01:33:31.8355263Z activity:Current deadlines and diagnostics passed
+2026-12-13T01:33:31.8355573Z [pass] worker activity publication and observer independence
+2026-12-13T01:33:31.8355884Z [pass] Water IN mandatory material hooks and lifecycle
+2026-12-13T01:33:31.8356171Z [pass] Water IN independent arithmetic examples
+2026-12-13T01:33:31.8356449Z [pass] Water IN cadence and powder exchange control
+2026-12-13T01:33:31.8357159Z Water IN storage side=128 slot=6 alignment=2 slot_capacity=16384 array_bytes=98304 owner_bytes=32 job_ledger_bytes=655360 world_members=367 total_components=754063 simultaneous_world_components=1508126 legacy_resident_bytes=131328
+2026-12-13T01:33:31.8358294Z Water IN storage side=1024 slot=6 alignment=2 slot_capacity=1048576 array_bytes=6291456 owner_bytes=2048 job_ledger_bytes=655360 world_members=367 total_components=6949231 simultaneous_world_components=13898462 legacy_resident_bytes=8404992
+2026-12-13T01:33:31.8359609Z Water IN storage side=2048 slot=6 alignment=2 slot_capacity=4194304 array_bytes=25165824 owner_bytes=8192 job_ledger_bytes=655360 world_members=367 total_components=25829743 simultaneous_world_components=51659486 legacy_resident_bytes=33619968
+2026-12-13T01:33:31.8360310Z [pass] Water IN storage pause and capacity
+2026-12-13T01:33:31.8360595Z IN damping tail: numerator=0/16 tick=30 x=65 vx=24 loss=120
+2026-12-13T01:33:31.8360901Z IN damping tail: numerator=1/16 tick=30 x=50 vx=15 loss=129
+2026-12-13T01:33:31.8361201Z IN damping tail: numerator=8/16 tick=30 x=21 vx=0 loss=56
+2026-12-13T01:33:31.8361494Z IN damping tail: numerator=16/16 tick=30 x=20 vx=0 loss=40
+2026-12-13T01:33:31.8361777Z [pass] LCB-005 inertial damping parameters
+2026-12-13T01:33:31.8362155Z [pass] LCB-005 inertial comparison projections
+2026-12-13T01:33:31.8362512Z [pass] LCB-005 inertial contract examples
+2026-12-13T01:33:31.8362761Z [pass] LCB-005 inertial ledgers rest parity
+2026-12-13T01:33:31.8363007Z [pass] LCB-005 inertial no tunnelling
+2026-12-13T01:33:31.8363241Z [pass] LCB-005 inertial lifecycle
+2026-12-13T01:33:31.8363468Z [pass] LCB-005 inertial three families
+2026-12-13T01:33:31.8363697Z [pass] LCB-005 inertial body contact
+2026-12-13T01:33:31.8363940Z [pass] LCB-001 pressure admission and refusal
+2026-12-13T01:33:31.8364192Z [pass] LCB-001 pressure gas ID restore bounds
+2026-12-13T01:33:31.8364462Z [pass] LCB-001 pressure gas ID creation exhaustion
+2026-12-13T01:33:31.8364738Z [pass] LCB-001 pressure gas ID split exhaustion
+2026-12-13T01:33:31.8365009Z [pass] LCB-001 pressure quantity rectangle bounds
+2026-12-13T01:33:31.8365284Z [pass] LCB-001 pressure pending event restore bounds
+2026-12-13T01:33:31.8365566Z [pass] LCB-001 pressure gas single and twin pockets
+2026-12-13T01:33:31.8365830Z [pass] LCB-001 pressure gas unequal merge
+2026-12-13T01:33:31.8366096Z [pass] LCB-001 pressure gas compress, vent and reseal
+2026-12-13T01:33:31.8366352Z [pass] LCB-001 pressure gas split
+2026-12-13T01:33:31.8366629Z [pass] LCB-001 pressure gas in Empty-only and unallocated chunks
+2026-12-13T01:33:31.8366952Z [pass] LCB-001 pressure quantity, motion and worker parity
+2026-12-13T01:33:31.8367261Z [pass] LCB-001 pressure vented two-limb head transmission
+2026-12-13T01:33:31.8367564Z [pass] LCB-001 pressure walls and body masks block head
+2026-12-13T01:33:31.8367860Z [pass] LCB-001 pressure static rest, sleep and remote wake
+2026-12-13T01:33:31.8368145Z [pass] LCB-001 pressure lifecycle state and ledgers
+2026-12-13T01:33:31.8368445Z [pass] LCB-001 pressure physical hash and exact persistence
+2026-12-13T01:33:31.8368737Z [pass] LCB-001 pressure default policy untouched
+2026-12-13T01:33:31.8369033Z [pass] LCB-002 comparison static content and retained authority
+2026-12-13T01:33:31.8369581Z [pass] LCB-002 comparison pressure variant normalization
+2026-12-13T01:33:31.8369884Z [pass] LCB-002 cached incremental heads and continuation
+2026-12-13T01:33:31.8370176Z [pass] LCB-002 native optimization identity and readback
+2026-12-13T01:33:31.8370772Z LCB002_CERTIFICATE_COST_POSITIVE jobs=4 enabled=1 suspend=0 saved=154752 reuse=152256 charge=20368 credit=159744 resets=1 invalid=7271 attempts=2496 coldcells=4096 chunks=4 water=159744
+2026-12-13T01:33:31.8371372Z [pass] LCB-002 deterministic dormant proof-cost admission
+2026-12-13T01:33:31.8371675Z [pass] LCB-002 cached gas invalidation and exact fallback
+2026-12-13T01:33:31.8371985Z [pass] LCB-002 affected gas component discovery and continuation
+2026-12-13T01:33:31.8372319Z [pass] LCB-002 gas component capacity and pair-budget fallback
+2026-12-13T01:33:31.8372821Z LCB002_BODY_COST_NEGATIVE workers=1 saved=182 reuse=156 refmotion=1280 motion=1098 attempts=32 charge=16852 credit=448 reset=4 suspended=4
+2026-12-13T01:33:31.8373489Z LCB002_BODY_COST_NEGATIVE workers=4 saved=182 reuse=156 refmotion=1280 motion=1098 attempts=32 charge=16852 credit=448 reset=4 suspended=4
+2026-12-13T01:33:31.8373978Z [pass] LCB-002 dormant motion and stationary body obligations
+2026-12-13T01:33:31.8374313Z [pass] LCB-002 acceptance remote hydraulic wake and sparse interest
+2026-12-13T01:33:31.8374630Z [pass] LCB-002 acceptance rotating native masks
+2026-12-13T01:33:31.8374939Z [pass] LCB-002 acceptance mandatory obligations and reconstruction
+2026-12-13T01:33:31.8375694Z LCB002_BASIN_DIAGNOSTICS: workers=1 passage_height=1 resident_samples_per_arm=552960 prepared_samples_per_arm=83882 max_head_error=0 status_mismatches=0 positive_net_inflow_ticks=161 maximum_net_inflow=133 tick_sources=0 tick_sinks=0
+2026-12-13T01:33:31.8376817Z LCB002_BASIN_DIAGNOSTICS: workers=1 passage_height=4 resident_samples_per_arm=552960 prepared_samples_per_arm=89142 max_head_error=0 status_mismatches=0 positive_net_inflow_ticks=202 maximum_net_inflow=219 tick_sources=0 tick_sinks=0
+2026-12-13T01:33:31.8378090Z LCB002_BASIN_DIAGNOSTICS: workers=4 passage_height=1 resident_samples_per_arm=552960 prepared_samples_per_arm=83882 max_head_error=0 status_mismatches=0 positive_net_inflow_ticks=161 maximum_net_inflow=133 tick_sources=0 tick_sinks=0
+2026-12-13T01:33:31.8379492Z LCB002_BASIN_DIAGNOSTICS: workers=4 passage_height=4 resident_samples_per_arm=552960 prepared_samples_per_arm=89142 max_head_error=0 status_mismatches=0 positive_net_inflow_ticks=202 maximum_net_inflow=219 tick_sources=0 tick_sinks=0
+2026-12-13T01:33:31.8380217Z [pass] LCB-002 acceptance communicating narrow and broad passages
+2026-12-13T01:33:31.8380549Z [pass] LCB-002 acceptance isolated vent into certified target
+2026-12-13T01:33:31.8380976Z MOVING_GAS_MASK: collapse/split/merge/vent/live; PF0/1/2; configured1/4; masked restore; exact parity
+2026-12-13T01:33:31.8381410Z [pass] LCB-002 moving gas masks retire and preserve exact identities
+2026-12-13T01:33:31.8381777Z [pass] PF renaissance warm fixed-point gas and approximate gas modes
+2026-12-13T01:33:31.8382124Z [pass] LCB-002 P1 wake summaries skip quiet scans and stay exact
+2026-12-13T01:33:31.8382463Z [pass] LCB-001 gas exact hotpath seams, masks and worker parity
+2026-12-13T01:33:31.8382797Z [pass] LCB-002 #201 moving region keeps exact warm pressure caches
+2026-12-13T01:33:31.8383109Z PRESSURE_SETUP_CAPACITY: 85 assertions; 0 failures
+2026-12-13T01:33:31.8383399Z [pass] LCB-003 prepared initial pressure gas capacity
+2026-12-13T01:33:31.8383688Z [pass] LCB-001 liquid policy C API allocation failures
+2026-12-13T01:33:31.8383959Z [pass] LCB-001 W-CY admission and ingress
+2026-12-13T01:33:31.8384214Z [pass] LCB-001 W-CY coherence, viscosity and masks
+2026-12-13T01:33:31.8384478Z [pass] LCB-001 W-CY material hooks
+2026-12-13T01:33:31.8384728Z [pass] LCB-001 W-CY workers, persistence and transport
+2026-12-13T01:33:31.8384991Z [pass] LCB-001 W-CY liveness and cadence
+2026-12-13T01:33:31.8385238Z [pass] LCB-001 Water normalization rounding
+2026-12-13T01:33:31.8385485Z [pass] LCB-001 Water normalization refusals
+2026-12-13T01:33:31.8385743Z [pass] LCB-001 Water normalization final identity
+2026-12-13T01:33:31.8386014Z [pass] LCB-001 Water normalization thermal fields
+2026-12-13T01:33:31.8386276Z [pass] LCB-001 Water normalization arithmetic
+2026-12-13T01:33:31.8386541Z [pass] LCB-001 Water normalization canonical vectors
+2026-12-13T01:33:31.8386880Z 125 receipt assertions passed; host fields remain explicitly qualified
+2026-12-13T01:33:31.8387195Z [pass] LCB-001 native run receipt identity
+2026-12-13T01:33:31.8387451Z [pass] LCB-001 native-issued construction refusals
+2026-12-13T01:33:31.8387707Z [pass] LCB-001 native quantity ledger
+2026-12-13T01:33:31.8388069Z physical hash oracle: 723 direct World comparisons, 48370 oracle-checked production hashes so far
+2026-12-13T01:33:31.8388461Z [pass] WB800-06A exact zero-run physical hash oracle
+2026-12-13T01:33:31.8388738Z [pass] BW-001 ballistic Water defaults unchanged
+2026-12-13T01:33:31.8389010Z [pass] BW-001 ballistic Water upward arc and return
+2026-12-13T01:33:31.8389461Z [pass] BW-001 ballistic Water ceiling wall no tunnel
+2026-12-13T01:33:31.8389750Z [pass] BW-001 ballistic Water surface merge and injection
+2026-12-13T01:33:31.8390032Z [pass] BW-001 ballistic Water families
+2026-12-13T01:33:31.8390277Z [pass] BW-001 ballistic Water capacity mask deferral
+2026-12-13T01:33:31.8390532Z [pass] BW-001 ballistic Water body contact
+2026-12-13T01:33:31.8390785Z [pass] BW-001 ballistic Water persistence and parity
+2026-12-13T01:33:31.8391072Z [pass] BW-001 ballistic Water render overlay and forced age
+2026-12-13T01:33:31.8391360Z [pass] BW-001 ballistic Water run receipt identity
+2026-12-13T01:33:31.8391631Z [pass] BW-001 ballistic Water engulfed parcel column
+2026-12-13T01:33:31.8391915Z [pass] BW-001 ballistic Water retained rebuild inheritance
+2026-12-13T01:33:31.8392208Z WCX-FR family 1 control front 38 release front 42
+2026-12-13T01:33:31.8392484Z WCX-FR family 2 control front 42 release front 44
+2026-12-13T01:33:31.8392743Z WCX-FR family 3 control front 35 release front 41
+2026-12-13T01:33:31.8393240Z WCX-FR family 4 control front 50 release front 42
+2026-12-13T01:33:31.8393505Z [pass] BW-001 ballistic Water face release dam break
+2026-12-13T01:33:31.8393836Z [pass] BW-001 ballistic Water face release pooled pre-pass matches serial
+2026-12-13T01:33:31.8394160Z [pass] IN-B1 signed vertical control and identity
+2026-12-13T01:33:31.8394426Z [pass] IN-B1 signed vertical arc ceiling parity
+2026-12-13T01:33:31.8394689Z [pass] IN-B1 signed vertical support and hybrid
+2026-12-13T01:33:31.8395029Z variant=0 cert_reuses=0 cert_invalidations=0 unknown=38042 wakes=15 gas_samples=179
+2026-12-13T01:33:31.8395452Z variant=1 cert_reuses=0 cert_invalidations=0 unknown=38042 wakes=15 gas_samples=179
+2026-12-13T01:33:31.8395871Z variant=2 cert_reuses=0 cert_invalidations=453619 unknown=38042 wakes=15 gas_samples=179
+2026-12-13T01:33:31.8396220Z WORKBENCH_PRESSURE_HEADS checks=14405631
+2026-12-13T01:33:31.8396528Z [pass] Workbench parallel PressureFlow heads match serial (all variants)
+2026-12-13T01:33:31.8396883Z [pass] Pair reaction tables match the authored resolver
+2026-12-13T01:33:31.8397162Z [pass] Active-core capacity counts distinct cores
+2026-12-13T01:33:31.8397441Z [pass] Hard-surface bits match the display projection
+2026-12-13T01:33:31.8397760Z [pass] Hard-surface collider rectangles match the original builder
+2026-12-13T01:33:31.8398093Z [pass] Bulk stored cell lanes match per-cell stored reads
+2026-12-13T01:33:31.8398416Z [pass] Hard-surface bits respect host and coordinate boundaries
+2026-12-13T01:33:31.8398817Z [info] bit-row positions: 64-bit size_t; original narrowed arithmetic wrong for 0 of 15 offsets
+2026-12-13T01:33:31.8399302Z [pass] Hard-surface bit positions stay exact beyond 2^32
+2026-12-13T01:33:31.8399616Z [pass] Hard-surface invalidation is independent and tile exact
+2026-12-13T01:33:31.8399940Z [pass] Hard-surface invalidation matches across worker counts
+2026-12-13T01:33:31.8400284Z [pass] LCB-002 PressureFlow pocket sealed from open air is atmospheric
+2026-12-13T01:33:31.8400581Z 215 tests passed
+2026-12-13T01:33:31.8400952Z physical hash oracle: 51299 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-13T01:33:31.8401409Z EXECUTION_TIMING native-normal-tests: passed 812.302s exit=0
+2026-12-13T01:33:31.8402465Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O3 -DNDEBUG -flto -DCYBERSAND_BUILD_SHARED -fPIC -shared native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/src/render_snapshot.cpp native/src/c_api.cpp -o build/libcybersand.so
+2026-12-13T01:33:31.8403873Z native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+2026-12-13T01:33:31.8404679Z native/src/world.cpp:3947:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8405244Z  3947 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+2026-12-13T01:33:31.8405606Z       |                                                             ^~~~~~~~~~
+2026-12-13T01:33:31.8405907Z In file included from native/src/world.cpp:4310:
+2026-12-13T01:33:31.8406729Z native/src/world_megaflora.inc: In member function ‘bool cybersand::World::update_rule_kernel(cybersand::RuleKernel, cybersand::Material, int64_t, int64_t, JobEffects*, const KernelReadCursor&, BotanicalEvaluation*)’:
+2026-12-13T01:33:31.8407613Z native/src/world_megaflora.inc:49:24: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8408073Z    49 |             const auto neighbour=visible_material(offset.x,offset.y);
+2026-12-13T01:33:31.8408368Z       |                        ^~~~~~~~~
+2026-12-13T01:33:31.8408613Z In file included from native/src/world.cpp:4303:
+2026-12-13T01:33:31.8408946Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-13T01:33:31.8409525Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-13T01:33:31.8409915Z       |                ^~~~~~~~~
+2026-12-13T01:33:31.8410359Z native/src/world_megaflora.inc:111:15: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8410874Z   111 |         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+2026-12-13T01:33:31.8411204Z       |               ^~~~~~~~~
+2026-12-13T01:33:31.8411486Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-13T01:33:31.8411838Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-13T01:33:31.8412102Z       |                ^~~~~~~~~
+2026-12-13T01:33:31.8412333Z In file included from native/src/world.cpp:6236:
+2026-12-13T01:33:31.8412823Z native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+2026-12-13T01:33:31.8413443Z native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8413945Z  1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+2026-12-13T01:33:31.8414268Z       |                          ^~~~~~~~
+2026-12-13T01:33:31.8414565Z native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+2026-12-13T01:33:31.8414875Z   996 |     std::size_t position = 0;
+2026-12-13T01:33:31.8415093Z       |                 ^~~~~~~~
+2026-12-13T01:33:31.8415329Z native/src/world_pressure.inc: In lambda function:
+2026-12-13T01:33:31.8415806Z native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8416265Z  1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+2026-12-13T01:33:31.8416566Z       |                    ^~~~~
+2026-12-13T01:33:31.8416843Z native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+2026-12-13T01:33:31.8417187Z  1422 |     std::size_t begin = 0, column_task = 0;
+2026-12-13T01:33:31.8417434Z       |                 ^~~~~
+2026-12-13T01:33:31.8417662Z In file included from native/src/world.cpp:6237:
+2026-12-13T01:33:31.8417950Z native/src/world_pressure_bulk.inc: In lambda function:
+2026-12-13T01:33:31.8418430Z native/src/world_pressure_bulk.inc:572:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8418886Z   572 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+2026-12-13T01:33:31.8419284Z       |                                               ^
+2026-12-13T01:33:31.8419600Z native/src/world_pressure_bulk.inc:394:19: note: shadowed declaration is here
+2026-12-13T01:33:31.8419933Z   394 |         for (auto k = task.count; k-- > 0;) {
+2026-12-13T01:33:31.8420169Z       |                   ^
+2026-12-13T01:33:31.8420672Z native/src/world_pressure_bulk.inc:687:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8421169Z   687 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+2026-12-13T01:33:31.8421474Z       |                                             ~~~~~~~~~^~~~
+2026-12-13T01:33:31.8421996Z native/src/world_pressure_bulk.inc:699:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8422528Z   699 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+2026-12-13T01:33:31.8422874Z       |                                             ~~~~~~~~~~~~~~^~~
+2026-12-13T01:33:31.8423387Z native/src/world_pressure_bulk.inc:743:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8423867Z   743 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+2026-12-13T01:33:31.8424166Z       |                                                 ~~~~~~~~~~~~~~^~~
+2026-12-13T01:33:31.8424594Z lto-wrapper: warning: using serial compilation of 23 LTRANS jobs
+2026-12-13T01:33:31.8425131Z lto-wrapper: note: see the ‘-flto’ option documentation for more information
+2026-12-13T01:33:31.8425508Z EXECUTION_TIMING native-normal-shared: passed 38.464s exit=0
+2026-12-13T01:33:31.8426384Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O3 -DNDEBUG -flto native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/bench/benchmark.cpp -o build/benchmark
+2026-12-13T01:33:31.8427552Z native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+2026-12-13T01:33:31.8428325Z native/src/world.cpp:3947:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8428851Z  3947 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+2026-12-13T01:33:31.8429325Z       |                                                             ^~~~~~~~~~
+2026-12-13T01:33:31.8429615Z In file included from native/src/world.cpp:4310:
+2026-12-13T01:33:31.8430418Z native/src/world_megaflora.inc: In member function ‘bool cybersand::World::update_rule_kernel(cybersand::RuleKernel, cybersand::Material, int64_t, int64_t, JobEffects*, const KernelReadCursor&, BotanicalEvaluation*)’:
+2026-12-13T01:33:31.8431290Z native/src/world_megaflora.inc:49:24: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8431752Z    49 |             const auto neighbour=visible_material(offset.x,offset.y);
+2026-12-13T01:33:31.8432039Z       |                        ^~~~~~~~~
+2026-12-13T01:33:31.8432286Z In file included from native/src/world.cpp:4303:
+2026-12-13T01:33:31.8432627Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-13T01:33:31.8432994Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-13T01:33:31.8433276Z       |                ^~~~~~~~~
+2026-12-13T01:33:31.8433720Z native/src/world_megaflora.inc:111:15: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8434228Z   111 |         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+2026-12-13T01:33:31.8434561Z       |               ^~~~~~~~~
+2026-12-13T01:33:31.8434849Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-13T01:33:31.8435206Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-13T01:33:31.8435476Z       |                ^~~~~~~~~
+2026-12-13T01:33:31.8435703Z In file included from native/src/world.cpp:6236:
+2026-12-13T01:33:31.8436182Z native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+2026-12-13T01:33:31.8436778Z native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8437272Z  1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+2026-12-13T01:33:31.8437600Z       |                          ^~~~~~~~
+2026-12-13T01:33:31.8437898Z native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+2026-12-13T01:33:31.8438212Z   996 |     std::size_t position = 0;
+2026-12-13T01:33:31.8438432Z       |                 ^~~~~~~~
+2026-12-13T01:33:31.8438672Z native/src/world_pressure.inc: In lambda function:
+2026-12-13T01:33:31.8439224Z native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8439680Z  1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+2026-12-13T01:33:31.8439979Z       |                    ^~~~~
+2026-12-13T01:33:31.8440255Z native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+2026-12-13T01:33:31.8440584Z  1422 |     std::size_t begin = 0, column_task = 0;
+2026-12-13T01:33:31.8440823Z       |                 ^~~~~
+2026-12-13T01:33:31.8441175Z In file included from native/src/world.cpp:6237:
+2026-12-13T01:33:31.8441577Z native/src/world_pressure_bulk.inc: In lambda function:
+2026-12-13T01:33:31.8442064Z native/src/world_pressure_bulk.inc:572:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+2026-12-13T01:33:31.8442522Z   572 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+2026-12-13T01:33:31.8442833Z       |                                               ^
+2026-12-13T01:33:31.8443147Z native/src/world_pressure_bulk.inc:394:19: note: shadowed declaration is here
+2026-12-13T01:33:31.8443508Z   394 |         for (auto k = task.count; k-- > 0;) {
+2026-12-13T01:33:31.8443748Z       |                   ^
+2026-12-13T01:33:31.8444237Z native/src/world_pressure_bulk.inc:687:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8444727Z   687 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+2026-12-13T01:33:31.8445025Z       |                                             ~~~~~~~~~^~~~
+2026-12-13T01:33:31.8445549Z native/src/world_pressure_bulk.inc:699:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8446089Z   699 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+2026-12-13T01:33:31.8446432Z       |                                             ~~~~~~~~~~~~~~^~~
+2026-12-13T01:33:31.8446950Z native/src/world_pressure_bulk.inc:743:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-13T01:33:31.8447432Z   743 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+2026-12-13T01:33:31.8447731Z       |                                                 ~~~~~~~~~~~~~~^~~
+2026-12-13T01:33:31.8448040Z lto-wrapper: warning: using serial compilation of 18 LTRANS jobs
+2026-12-13T01:33:31.8448474Z lto-wrapper: note: see the ‘-flto’ option documentation for more information
+2026-12-13T01:33:31.8448876Z EXECUTION_TIMING native-normal-build-benchmark: passed 31.999s exit=0
+2026-12-13T01:33:31.8449291Z Cyber Sand native benchmark
+2026-12-13T01:33:31.8449493Z scenario: dense
+2026-12-13T01:33:31.8449675Z backend: phased
+2026-12-13T01:33:31.8449844Z workers: 1
+2026-12-13T01:33:31.8450024Z allocation mode: preallocated
+2026-12-13T01:33:31.8450235Z region: 512x512 cells
+2026-12-13T01:33:31.8450421Z chunk: 128x128 cells
+2026-12-13T01:33:31.8450609Z ticks: 120
+2026-12-13T01:33:31.8450777Z allocated chunks: 36
+2026-12-13T01:33:31.8450972Z resident cell payload: 4727808 bytes
+2026-12-13T01:33:31.8451198Z elapsed: 1247.88 ms
+2026-12-13T01:33:31.8451379Z mean tick: 10.40 ms
+2026-12-13T01:33:31.8451564Z visited cells/tick: 111133
+2026-12-13T01:33:31.8451764Z moves/tick: 103572
+2026-12-13T01:33:31.8451950Z scheduling cores/tick: 72
+2026-12-13T01:33:31.8452156Z phase jobs/tick: 18,18,17,17
+2026-12-13T01:33:31.8452372Z tick-time chunk allocations: 0
+2026-12-13T01:33:31.8452605Z tick-time temperature allocations: 0
+2026-12-13T01:33:31.8452847Z committed deferred events: 0
+2026-12-13T01:33:31.8453054Z final active chunks: 26
+2026-12-13T01:33:31.8453251Z state hash: 0xec0033208eec98bc
+2026-12-13T01:33:31.8453463Z content hash: 0x5407849e33b92696
+2026-12-13T01:33:31.8453739Z EXECUTION_TIMING native-normal-benchmark: passed 1.341s exit=0
+2026-12-13T01:33:31.8454099Z EXECUTION_TIMING native-family-native-normal: passed 961.924s exit=0
+2026-12-13T01:33:31.8454437Z Native family passed: native-normal
+2026-12-13T01:33:31.8503102Z ##[group]Run python3 tools/ci/verify_native_shards.py record \
+2026-12-13T01:33:31.8503488Z [36;1mpython3 tools/ci/verify_native_shards.py record \[0m
+2026-12-13T01:33:31.8503813Z [36;1m  --suite "$SUITE" --outcome "$SUITE_OUTCOME" \[0m
+2026-12-13T01:33:31.8504144Z [36;1m  --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \[0m
+2026-12-13T01:33:31.8504507Z [36;1m  --run-attempt "$GITHUB_RUN_ATTEMPT" --output build/native-parallel[0m
+2026-12-13T01:33:31.8541227Z shell: /usr/bin/bash -e {0}
+2026-12-13T01:33:31.8541584Z env:
+2026-12-13T01:33:31.8541766Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:33:31.8541976Z   CC: gcc-13
+2026-12-13T01:33:31.8542148Z   CXX: g++-13
+2026-12-13T01:33:31.8542319Z   SUITE: native-normal
+2026-12-13T01:33:31.8542511Z   SUITE_OUTCOME: success
+2026-12-13T01:33:31.8542703Z ##[endgroup]
+2026-12-13T01:33:32.1670918Z {
+2026-12-13T01:33:32.1671195Z   "command_outputs": {
+2026-12-13T01:33:32.1671444Z     "commands/benchmark/command.log": {
+2026-12-13T01:33:32.1671778Z       "bytes": 539,
+2026-12-13T01:33:32.1672127Z       "sha256": "f0ba4f2fc8a914357e2a99f91a74076c25d7958fbcfbd4a22cbebe884859e860"
+2026-12-13T01:33:32.1672458Z     },
+2026-12-13T01:33:32.1672664Z     "commands/benchmark/performance.jsonl": {
+2026-12-13T01:33:32.1672910Z       "bytes": 2745,
+2026-12-13T01:33:32.1673195Z       "sha256": "14962a0bdc663d590be9697423258ef6210e518052c7cad528d95e892a36e4b5"
+2026-12-13T01:33:32.1673497Z     },
+2026-12-13T01:33:32.1673678Z     "commands/benchmark/receipt.json": {
+2026-12-13T01:33:32.1673919Z       "bytes": 2104,
+2026-12-13T01:33:32.1674187Z       "sha256": "bf0052748dc2e1b0107b2cbf3b44e620c20778e56808bb8c58303cf119f9cbc8"
+2026-12-13T01:33:32.1674495Z     },
+2026-12-13T01:33:32.1674694Z     "commands/build-benchmark/command.log": {
+2026-12-13T01:33:32.1674939Z       "bytes": 4468,
+2026-12-13T01:33:32.1675220Z       "sha256": "91913693ef402e7c9a9125946140834a45423d4d2605bfb3a54609ee6900db96"
+2026-12-13T01:33:32.1675525Z     },
+2026-12-13T01:33:32.1675736Z     "commands/build-benchmark/performance.jsonl": {
+2026-12-13T01:33:32.1675991Z       "bytes": 2751,
+2026-12-13T01:33:32.1676267Z       "sha256": "06b6486f1b2e0d41d2c0fa3102bf6c95ed46081673159daf4340a8c862a38f40"
+2026-12-13T01:33:32.1676571Z     },
+2026-12-13T01:33:32.1676769Z     "commands/build-benchmark/receipt.json": {
+2026-12-13T01:33:32.1677008Z       "bytes": 2120,
+2026-12-13T01:33:32.1677294Z       "sha256": "7d169d5f3486d3f71fa329a636e5f04fd97007b2e63ee653f21f680559c5944b"
+2026-12-13T01:33:32.1677615Z     },
+2026-12-13T01:33:32.1677802Z     "commands/build-tests/command.log": {
+2026-12-13T01:33:32.1678042Z       "bytes": 30380,
+2026-12-13T01:33:32.1678325Z       "sha256": "5575e0f74a0800c74ffd26e7c62eeffd2c502565f12d82e4714954b9227268e8"
+2026-12-13T01:33:32.1678636Z     },
+2026-12-13T01:33:32.1678834Z     "commands/build-tests/performance.jsonl": {
+2026-12-13T01:33:32.1679256Z       "bytes": 2740,
+2026-12-13T01:33:32.1679864Z       "sha256": "30c0dc53a2245b916681c7a40e075d1a1e732ea1a69d1dbec0214ee14d21db96"
+2026-12-13T01:33:32.1680409Z     },
+2026-12-13T01:33:32.1680716Z     "commands/build-tests/receipt.json": {
+2026-12-13T01:33:32.1681138Z       "bytes": 2105,
+2026-12-13T01:33:32.1681618Z       "sha256": "1a391ee40c433dc5aaedb4870ae992737138cafe7596edeba780f52cf449ff2e"
+2026-12-13T01:33:32.1682087Z     },
+2026-12-13T01:33:32.1682370Z     "commands/c-header-check/command.log": {
+2026-12-13T01:33:32.1682801Z       "bytes": 101,
+2026-12-13T01:33:32.1683231Z       "sha256": "faae0c301255a0637135dc95fc6c41a7d68b97de4d3c5a24e681e89d3c3493a6"
+2026-12-13T01:33:32.1683758Z     },
+2026-12-13T01:33:32.1684063Z     "commands/c-header-check/performance.jsonl": {
+2026-12-13T01:33:32.1684311Z       "bytes": 2749,
+2026-12-13T01:33:32.1684583Z       "sha256": "3e1952643224d0783ef50d9442dad29375eac8a684ff3ed95abaa1195633a56c"
+2026-12-13T01:33:32.1684897Z     },
+2026-12-13T01:33:32.1685093Z     "commands/c-header-check/receipt.json": {
+2026-12-13T01:33:32.1685322Z       "bytes": 2117,
+2026-12-13T01:33:32.1685860Z       "sha256": "2a438ec975136d2c3e68fc4e9131ab5d26cd2f33a57c2b18c4d745e946acaf77"
+2026-12-13T01:33:32.1686204Z     },
+2026-12-13T01:33:32.1686382Z     "commands/shared/command.log": {
+2026-12-13T01:33:32.1686599Z       "bytes": 4538,
+2026-12-13T01:33:32.1686886Z       "sha256": "8780468c4a12baffc4fcb13605db87d429b097344b00801cdea73bd6a5b022e4"
+2026-12-13T01:33:32.1687191Z     },
+2026-12-13T01:33:32.1687375Z     "commands/shared/performance.jsonl": {
+2026-12-13T01:33:32.1687607Z       "bytes": 2741,
+2026-12-13T01:33:32.1688029Z       "sha256": "3cc473aed658eccbb8b2a1db846a92f7cc0b878aec5026d8e3d0d795cc75bbdd"
+2026-12-13T01:33:32.1688349Z     },
+2026-12-13T01:33:32.1688525Z     "commands/shared/receipt.json": {
+2026-12-13T01:33:32.1688745Z       "bytes": 2101,
+2026-12-13T01:33:32.1689032Z       "sha256": "64c0565bf2b6003aa06d7e55baab2658c6d355124353a5054259e922b13c536d"
+2026-12-13T01:33:32.1689653Z     },
+2026-12-13T01:33:32.1689937Z     "commands/tests/command.log": {
+2026-12-13T01:33:32.1690266Z       "bytes": 16597,
+2026-12-13T01:33:32.1690600Z       "sha256": "460b025a49acf2eca2683c738349c7def9f16db915c1452baf41c19d3657378a"
+2026-12-13T01:33:32.1690904Z     },
+2026-12-13T01:33:32.1691083Z     "commands/tests/performance.jsonl": {
+2026-12-13T01:33:32.1691312Z       "bytes": 2745,
+2026-12-13T01:33:32.1691588Z       "sha256": "49f6a73457ded34822070f699e9f0228944af89c30d05e1b8b474139970ef7f8"
+2026-12-13T01:33:32.1691883Z     },
+2026-12-13T01:33:32.1692061Z     "commands/tests/receipt.json": {
+2026-12-13T01:33:32.1692283Z       "bytes": 2100,
+2026-12-13T01:33:32.1692546Z       "sha256": "10c300ac52e9885e46599092ed0e90c9ca5c937d7cd446977d540d7d8995b88f"
+2026-12-13T01:33:32.1692848Z     },
+2026-12-13T01:33:32.1693017Z     "family/command.log": {
+2026-12-13T01:33:32.1693231Z       "bytes": 57012,
+2026-12-13T01:33:32.1693507Z       "sha256": "4998d3621ede25fd9f4a1eaa7b743d519430ac26326eca8ca16773dadf8655e8"
+2026-12-13T01:33:32.1693803Z     },
+2026-12-13T01:33:32.1693975Z     "family/performance.jsonl": {
+2026-12-13T01:33:32.1694189Z       "bytes": 2744,
+2026-12-13T01:33:32.1694456Z       "sha256": "20661d3ef63cedf294310276551f728f11ef5eccde67db2c8d193068e8f4ae63"
+2026-12-13T01:33:32.1694770Z     },
+2026-12-13T01:33:32.1694942Z     "family/receipt.json": {
+2026-12-13T01:33:32.1695146Z       "bytes": 2191,
+2026-12-13T01:33:32.1695420Z       "sha256": "29d7aa45e426a5ec9d836a6db64764ca0b99f5579f2ca3892a30b9d2f5a9be19"
+2026-12-13T01:33:32.1695725Z     }
+2026-12-13T01:33:32.1695882Z   },
+2026-12-13T01:33:32.1696042Z   "errors": [],
+2026-12-13T01:33:32.1696275Z   "event_sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+2026-12-13T01:33:32.1696532Z   "exit_code_sha256": {
+2026-12-13T01:33:32.1696831Z     "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-13T01:33:32.1697263Z     "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-13T01:33:32.1697579Z   },
+2026-12-13T01:33:32.1697738Z   "exit_codes": {
+2026-12-13T01:33:32.1697919Z     "family": 0,
+2026-12-13T01:33:32.1698100Z     "log_capture": 0
+2026-12-13T01:33:32.1698277Z   },
+2026-12-13T01:33:32.1698442Z   "job_outcome": "success",
+2026-12-13T01:33:32.1698643Z   "log_bytes": 57271,
+2026-12-13T01:33:32.1698825Z   "log_present": true,
+2026-12-13T01:33:32.1699312Z   "log_sha256": "3a23febffdfc4d933fc680de59a7e4e40cfe257d8c39f83e55b1f78ecc8cd1b4",
+2026-12-13T01:33:32.1699678Z   "run_attempt": 1,
+2026-12-13T01:33:32.1699877Z   "run_id": 49049202710,
+2026-12-13T01:33:32.1700070Z   "runner_os": "Linux",
+2026-12-13T01:33:32.1700292Z   "schema": "cybersand-native-shard-v2",
+2026-12-13T01:33:32.1700537Z   "scientific_outputs": {},
+2026-12-13T01:33:32.1700741Z   "source_delta_paths": [],
+2026-12-13T01:33:32.1700941Z   "source_fingerprints": {
+2026-12-13T01:33:32.1701263Z     "command_runner": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+2026-12-13T01:33:32.1701748Z     "execution_policy": "cb03373ab659dca1214afa2d1a1783ef19d1ea60dc9c4e84ad0f66ea60c2cd90",
+2026-12-13T01:33:32.1702365Z     "makefile": "d6a7fccb6ad4c9f4a219ed31ce5467b431cc2cc1570c60d336bd7fa87428c105",
+2026-12-13T01:33:32.1702857Z     "native_execution_policy": "2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d",
+2026-12-13T01:33:32.1703341Z     "native_family": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+2026-12-13T01:33:32.1703812Z     "native_watchdog_tests": "3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b",
+2026-12-13T01:33:32.1704303Z     "physics_cli": "ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908",
+2026-12-13T01:33:32.1704911Z     "presentation_domain_header": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+2026-12-13T01:33:32.1705426Z     "presentation_domain_test": "4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a",
+2026-12-13T01:33:32.1705908Z     "test_registry": "f7af44a1e0aaebb189fcc0af5abc7f98d2e845dbb5a7638947b06e3ea21e235d",
+2026-12-13T01:33:32.1706366Z     "verifier": "04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50",
+2026-12-13T01:33:32.1706814Z     "verifier_tests": "ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00",
+2026-12-13T01:33:32.1707281Z     "watchdog_policy": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+2026-12-13T01:33:32.1707716Z     "workflow": "480462e572e4c6ad8d2cd32be341d839e3c8557c3669a90f5a027f75e8ab02cd",
+2026-12-13T01:33:32.1708152Z     "worldgen_inventory": "1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7"
+2026-12-13T01:33:32.1708488Z   },
+2026-12-13T01:33:32.1708699Z   "source_sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+2026-12-13T01:33:32.1709024Z   "source_tree": "980d1f12379312a9f14872667d22daf296bf085d",
+2026-12-13T01:33:32.1709485Z   "suite": "native-normal"
+2026-12-13T01:33:32.1709683Z }
+2026-12-13T01:33:32.1837605Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T01:33:32.1837937Z with:
+2026-12-13T01:33:32.1838148Z   name: native-shard-native-normal-49049202710-1
+2026-12-13T01:33:32.1838633Z   path: build/native-parallel/
+build/physics-cli-validation/
+build/worldgen-showcase-logs/
+build/stage3b-validation-*.json
+
+2026-12-13T01:33:32.1839227Z   if-no-files-found: error
+2026-12-13T01:33:32.1839431Z   retention-days: 90
+2026-12-13T01:33:32.1839620Z   compression-level: 6
+2026-12-13T01:33:32.1839818Z   overwrite: false
+2026-12-13T01:33:32.1840012Z   include-hidden-files: false
+2026-12-13T01:33:32.1840212Z env:
+2026-12-13T01:33:32.1840417Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:33:32.1840650Z   CC: gcc-13
+2026-12-13T01:33:32.1840812Z   CXX: g++-13
+2026-12-13T01:33:32.1840977Z ##[endgroup]
+2026-12-13T01:33:32.3243309Z (node:4490) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T01:33:32.3244130Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T01:33:32.3355034Z With the provided path, there will be 25 files uploaded
+2026-12-13T01:33:32.3359643Z Artifact name is valid!
+2026-12-13T01:33:32.3360006Z Root directory input is valid!
+2026-12-13T01:33:32.6695564Z Beginning upload of artifact content to blob storage
+2026-12-13T01:33:32.7071824Z (node:4490) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T01:33:33.0223594Z Uploaded bytes 56692
+2026-12-13T01:33:33.0835497Z Finished uploading artifact content to blob storage!
+2026-12-13T01:33:33.0836443Z SHA256 digest of uploaded artifact zip is e8f08fccfe6d8a70df0db348d6de38d143411e2e4fef94434487a7ea80e64cee
+2026-12-13T01:33:33.0837283Z Finalizing artifact upload
+2026-12-13T01:33:33.4498756Z Artifact native-shard-native-normal-49049202710-1.zip successfully finalized. Artifact ID 16649702881
+2026-12-13T01:33:33.4500049Z Artifact native-shard-native-normal-49049202710-1 has been successfully uploaded! Final size is 56692 bytes. Artifact ID is 16649702881
+2026-12-13T01:33:33.4505339Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/49049202710/artifacts/16649702881
+2026-12-13T01:33:33.4714140Z Post job cleanup.
+2026-12-13T01:33:33.5447565Z [command]/usr/bin/git version
+2026-12-13T01:33:33.5485616Z git version 2.56.1
+2026-12-13T01:33:33.5519794Z Temporarily overriding HOME='/home/runner/work/_temp/e73b4bb1-3fc1-4e6b-973d-40f5052ab892' before making global git config changes
+2026-12-13T01:33:33.5520698Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T01:33:33.5524234Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-13T01:33:33.5560862Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T01:33:33.5595662Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T01:33:33.5855199Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T01:33:33.5884004Z http.https://github.com/.extraheader
+2026-12-13T01:33:33.5893565Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T01:33:33.5943042Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T01:33:33.6356310Z Cleaning up orphan processes
+2026-12-13T01:33:33.6690509Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
