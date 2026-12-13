@@ -150,6 +150,7 @@ export function installBrowserPanel(win = window, doc = document) {
       <h3>Files and controls</h3>
       <p>Use the Workbench download/import controls for authored starts. Persistent areas has Save &amp; download checkpoint; restore it from the launcher using the matching evaluator.</p>
       <p>F2 returns to the launcher. Click the canvas to restore keyboard focus. Escape leaves fullscreen through the browser.</p>
+      <p>For a fresh session, use F2 and complete the application’s save or exit confirmation, then open the feature again. Complete that exit flow before reloading the browser; a storage-sync request alone is not a saved checkpoint.</p>
       <p class="cybersand-browser-muted">Desktop mouse and keyboard are the target. Touch can activate browser controls; painting and the full tablet workflow remain unqualified.</p>
       <div class="cybersand-browser-actions">
         <button id="cybersand-browser-download" type="button">Download browser details</button>
@@ -224,8 +225,10 @@ export function installBrowserPanel(win = window, doc = document) {
     const state = observedState();
     const storage = storageSummary(state.capabilities, isolated);
     const capabilities = state.capabilities || {};
-    element(panel, '#cybersand-browser-capabilities').textContent = capabilities.native_available === false
-      ? 'The current native runtime is unavailable. Read the startup failure before opening a World.'
+    element(panel, '#cybersand-browser-capabilities').textContent = capabilities.native_available === undefined
+      ? 'Waiting for the application to report its native runtime capabilities.'
+      : capabilities.native_available === false
+        ? 'The current native runtime is unavailable. Read the startup failure before opening a World.'
       : capabilities.rapier_available === false
         ? 'Native materials, Water, painting and authored files · canvas sides up to 2048. Actor and vehicle physics require a qualified Rapier runtime. Mechanical Structures and external executable tools require desktop.'
         : 'Canvas sides up to 2048. Available controls reflect this evaluator; implemented features still need their own browser qualification. Mechanical Structures and external executable tools require desktop.';
