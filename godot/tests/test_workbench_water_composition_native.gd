@@ -907,7 +907,12 @@ func _run() -> void:
 	root.size = Vector2i(1280,800)
 	if graphical:
 		RenderingServer.frame_post_draw.connect(observe_frame)
-		host.fixture_frame_pre_draw.connect(record_stock_draw)
+		if RenderingServer.frame_pre_draw.is_connected(host._guard_palette_material_domain):
+			host.fixture_frame_pre_draw.connect(record_stock_draw)
+		else:
+			# Explicit palette-off without an emission guard keeps the original
+			# observer; no material-domain certificate is active on this path.
+			RenderingServer.frame_pre_draw.connect(record_stock_draw)
 		host.workbench_presentation_submitted.connect(record_atomic_draw)
 	if check(await until(func() -> bool: return host.shared_workbench != null and not host.shared_workbench.applied.is_empty(),90000),
 			"ordinary Workbench startup with real native runtime"):
@@ -941,7 +946,10 @@ func _run() -> void:
 	key(KEY_W,false)
 	if graphical:
 		RenderingServer.frame_post_draw.disconnect(observe_frame)
-		host.fixture_frame_pre_draw.disconnect(record_stock_draw)
+		if host.fixture_frame_pre_draw.is_connected(record_stock_draw):
+			host.fixture_frame_pre_draw.disconnect(record_stock_draw)
+		else:
+			RenderingServer.frame_pre_draw.disconnect(record_stock_draw)
 		host.workbench_presentation_submitted.disconnect(record_atomic_draw)
 	var inputs: Dictionary = {}
 	for path: String in [get_script().resource_path,"res://scripts/main.gd","res://scripts/simulation_worker.gd",
