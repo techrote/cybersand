@@ -1,8 +1,8 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 5,
-  "purpose": "Qualify exact-source log transport on Linux and Windows with like-for-like path and handle metadata guards, original-byte replay and full case-contract preservation",
+  "revision": 6,
+  "purpose": "Qualify exact-source lossless log transport with a verified source-replacement injection on genuine Linux and Windows hosts",
   "full_regression_qualification": false,
-  "reason": "Preserve original Windows failure150962986182 and diagnostic checkout/control failure150965656995. Actual diagnostic shows differing ctime meanings for the same stable file. Retain all path and handle fields with separate snapshots; replay uses the original110-second packaging allowance.",
+  "reason": "Retain failed Windows control job150969046249. Its old hook could compare a resolved source against an unresolved temporary path. The test-only correction proves replacement execution and changed file identity before requiring the unchanged production refusal. Production helper and all original deadlines and size limits are unchanged.",
   "experiment": "artifact-transport"
 }

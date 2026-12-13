@@ -273,25 +273,43 @@ class ChunkTests(unittest.TestCase):
         self.assertEqual(facts["current_path"]["st_size"], len(self.log))
 
     def test_actual_replacement_between_path_stat_and_open_is_rejected(self):
-        path = self.source / "nested/case.log"
-        before = path.stat()
-        replacement = self.base / "replacement.log"
-        replacement.write_bytes(self.log)
-        os.utime(replacement, ns=(before.st_atime_ns, before.st_mtime_ns))
-        original_open = Path.open
-        replaced = False
-        def replace_before_open(current, *args, **kwargs):
-            nonlocal replaced
-            if current == path and not replaced:
-                replaced = True
-                os.replace(replacement, path)
-            return original_open(current, *args, **kwargs)
-        with mock.patch.object(Path, "open", new=replace_before_open):
-            with self.assertRaisesRegex(ValueError, "path and handle identities differ"):
-                self.pack()
-        self.assertTrue(replaced)
-        self.assertFalse(self.transport.exists())
-        self.assertEqual(path.read_bytes(), self.log)
+        # Production resolves its root. Windows TEMP may contain an 8.3 alias;
+        # the lexical-parent variant exercises this matching issue on any OS.
+        for root in (self.source, self.source / ".." / self.source.name):
+            with self.subTest(root=str(root)):
+                path = root / "nested/case.log"
+                canonical = path.resolve()
+                before = canonical.stat()
+                replacement = self.base / "replacement.log"
+                replacement.write_bytes(self.log)
+                os.utime(replacement, ns=(before.st_atime_ns, before.st_mtime_ns))
+                original_open = Path.open
+                replaced, caught, observed = False, None, []
+                def replace_before_open(current, *args, **kwargs):
+                    nonlocal replaced
+                    if current.name == path.name and len(observed) < 8:
+                        observed.append({"current": str(current), "canonical": str(current.resolve()),
+                                         "matches_raw_target": current == path})
+                    if current.resolve() == canonical and not replaced:
+                        os.replace(replacement, current)
+                        replaced = True
+                    return original_open(current, *args, **kwargs)
+                try:
+                    with mock.patch.object(Path, "open", new=replace_before_open):
+                        self.pack(root=root)
+                except ValueError as error:
+                    caught = error
+                finally:
+                    diagnostic = {"raw_target": str(path), "canonical_target": str(canonical),
+                                  "replaced": replaced, "observed": observed,
+                                  "refusal": str(caught) if caught is not None else None}
+                    print("replacement_hook_diagnostic=" + json.dumps(diagnostic, sort_keys=True))
+                self.assertTrue(replaced, "Replacement injection did not execute: " + json.dumps(diagnostic))
+                self.assertFalse(os.path.samestat(before, canonical.stat()), "Replacement must change file identity")
+                self.assertIsInstance(caught, ValueError, "Actual source replacement was not refused")
+                self.assertRegex(str(caught), "path and handle identities differ")
+                self.assertFalse(self.transport.exists())
+                self.assertEqual(path.read_bytes(), self.log)
 
     def test_same_size_content_mutation_with_restored_mtime_is_rejected(self):
         path = self.source / "nested/case.log"
