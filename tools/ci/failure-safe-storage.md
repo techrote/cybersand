@@ -3,9 +3,9 @@ title: Failure-safe recording and observation exports
 status: Current
 document-kind: guide
 scope: Recorder, MicroScenario capture and Tower observation file transactions in the post-976 candidate
-canonical-for: [failure-safe-recording-and-observation-storage]
+canonical-for: []
 last-reviewed: 2026-12-13
-related-documents: [gameplay-recording.md, microscenarios.md, experiment-tower.md, current-and-historical-validation.md]
+related-documents: [../../docs/operations/gameplay-recording.md, ../../docs/operations/microscenarios.md, ../../docs/operations/experiment-tower.md, ../../docs/operations/current-and-historical-validation.md]
 ---
 
 # Failure-safe recording and observation exports
