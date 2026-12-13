@@ -26,6 +26,9 @@ var native_size: Vector2i = NATIVE_SIZE
 var render_enabled: bool = true
 var bake_requests: int = 0
 var _configured: bool = false
+var _palette_driver_contract: String = ""
+var _prepared_palette: Shader
+var _prepared_palette_identity: Dictionary = {}
 
 var cell_image: Image
 var cell_texture: ImageTexture
@@ -33,15 +36,17 @@ var _material_rect: TextureRect
 var _material: ShaderMaterial
 
 func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATERIAL_SURFACE_SIZE,
-		backing_size: Vector2i = NATIVE_SIZE) -> bool:
+		backing_size: Vector2i = NATIVE_SIZE, palette_driver: String = "") -> bool:
 	if backing_size.x < 8 or backing_size.y < 8 or backing_size.x > 2048 or backing_size.y > 2048:
 		return _reject("Material backing dimensions must be within 8..2048 cells on each axis")
 	if (authored_size.x < 8 or authored_size.y < 8
 			or authored_size.x > backing_size.x or authored_size.y > backing_size.y):
 		return _reject("Material surface dimensions must be within the admitted backing")
 	if _configured:
-		return id == layer_id and frozen == static_bake and authored_size == material_surface_size and backing_size == native_size
+		return id == layer_id and frozen == static_bake and authored_size == material_surface_size \
+			and backing_size == native_size and palette_driver == _palette_driver_contract
 	_configured = true
+	_palette_driver_contract = palette_driver
 	layer_id = id
 	static_bake = frozen
 	material_surface_size = authored_size
@@ -72,7 +77,19 @@ func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATER
 	add_child(_material_rect)
 
 	_material = ShaderMaterial.new()
-	_material.shader = CyberPaletteShader.for_current_renderer(load("res://shaders/material_palette.gdshader"))
+	# Default callers retain the exact existing renderer/resource selection.
+	# Workbench Web may explicitly pass its already frozen all-family contract.
+	if palette_driver.is_empty():
+		_material.shader = CyberPaletteShader.for_current_renderer(load("res://shaders/material_palette.gdshader"))
+	else:
+		_material.shader = CyberPaletteShader.palette_for_driver(load("res://shaders/material_palette.gdshader"), palette_driver)
+	_prepared_palette = _material.shader
+	if not palette_driver.is_empty():
+		_prepared_palette_identity = {"requested_driver":palette_driver,
+			"effective_driver":palette_driver,
+			"actual_driver":RenderingServer.get_current_rendering_driver_name(),
+			"palette":CyberPaletteShader.provenance(_prepared_palette),
+			"scope":"Palette bytes measured once at preparation; bound_now checks retained material and shader objects without per-frame hashing."}
 	_material_rect.material = _material
 	_material.set_shader_parameter("world_size_px", Vector2(native_size))
 	_material.set_shader_parameter("view_size_px", Vector2(material_surface_size))
@@ -164,6 +181,13 @@ func set_render_enabled(enabled: bool) -> void:
 	render_enabled = enabled and not static_bake
 	# Pausing before the first draw must still bake the latest admitted packet.
 	render_target_update_mode = SubViewport.UPDATE_ALWAYS if render_enabled else SubViewport.UPDATE_ONCE
+
+func palette_contract_observation() -> Dictionary:
+	var result: Dictionary = _prepared_palette_identity.duplicate(true)
+	result["bound_now"] = _material != null and _material_rect != null \
+		and _material_rect.material == _material and _material.shader == _prepared_palette
+	return result
+
 
 func diagnostics() -> Dictionary:
 	return {

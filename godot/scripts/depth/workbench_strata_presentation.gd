@@ -50,13 +50,16 @@ var _original_modulate: Color = Color.WHITE
 var _overlay_modulates: Dictionary = {}
 var _enabled: bool = false
 var _prepared: bool = false
+var _palette_driver_contract: String = ""
 var _content := Rect2()
 var _origin := Vector2.ZERO
 var _view_size := Vector2.ONE
 var _rejected_packets: int = 0
 var _optics = OpticalRenderer.new()
 
-func prepare(authored_extent: Vector2i) -> bool:
+func prepare(authored_extent: Vector2i, palette_driver: String = "") -> bool:
+	if _prepared and palette_driver != _palette_driver_contract:
+		return _reject("Prepared Strata surfaces cannot change palette contract")
 	if _prepared:
 		return _accept() if extent == authored_extent else _reject("Prepared Strata surfaces cannot change extent")
 	if authored_extent.x < 512 or authored_extent.y < 512 or authored_extent.x > 2048 or authored_extent.y > 2048:
@@ -64,6 +67,7 @@ func prepare(authored_extent: Vector2i) -> bool:
 	if authored_extent.x % 64 != 0 or authored_extent.y % 64 != 0:
 		return _reject("Strata presentation dimensions must be multiples of 64")
 	extent = authored_extent
+	_palette_driver_contract = palette_driver
 	name = "WorkbenchStrataPresentation"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	show_behind_parent = true
@@ -82,7 +86,7 @@ func prepare(authored_extent: Vector2i) -> bool:
 	haze_shader.code = HAZE_SHADER
 	for id: String in REAR_IDS:
 		var surface := Surface.new()
-		if not surface.configure(id, true, extent, extent):
+		if not surface.configure(id, true, extent, extent, _palette_driver_contract):
 			surface.free()
 			return _reject("Could not prepare native material presentation for " + id)
 		surface.name = "StrataSurface_" + id
@@ -345,6 +349,13 @@ func effective_visible(id: String) -> bool:
 	var solo: String = str(presentation.get("solo", ""))
 	if not solo.is_empty() and solo != id: return false
 	return str(presentation.get("mode", "stack")) != "flat" or str(presentation.get("active", "play")) == id
+
+func palette_contract_observation() -> Dictionary:
+	var planes := {}
+	for id: String in REAR_IDS:
+		if _surfaces.has(id): planes[id] = _surfaces[id].palette_contract_observation()
+	return {"requested_driver":_palette_driver_contract,"planes":planes}
+
 
 func diagnostics() -> Dictionary:
 	var layers := {}
