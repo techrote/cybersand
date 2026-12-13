@@ -1,0 +1,100 @@
+name: Documentation completion 002 isolated qualification
+on:
+  push:
+    branches: [qualification/documentation-factual-completion-002]
+    paths: ['.github/workflows/documentation-factual-completion-002.yml']
+permissions:
+  contents: read
+jobs:
+  documentation-retrieval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE_HEAD: 377f6b807d91bb8eeab2dcf59fffed7513282f5c
+      SOURCE_TREE: 5dbc10a34c8a435162bbd7697bc9449b14f4b066
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact documentation PR source (no runtime materialization)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 377f6b807d91bb8eeab2dcf59fffed7513282f5c
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+      - name: Verify exact source
+        id: source
+        shell: bash
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$SOURCE_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test -z "$(git status --porcelain)"
+          mkdir -p "$RUNNER_TEMP/documentation-completion"
+          printf 'source=%s\ntree=%s\n' "$SOURCE_HEAD" "$SOURCE_TREE" > "$RUNNER_TEMP/documentation-completion/source.txt"
+          git --version >> "$RUNNER_TEMP/documentation-completion/source.txt"
+          python3 --version >> "$RUNNER_TEMP/documentation-completion/source.txt"
+      - name: Repository documentation consistency and historical integrity
+        if: steps.source.outcome == 'success'
+        run: python3 tools/ci/check_docs.py --json "$RUNNER_TEMP/documentation-completion/check-docs.json"
+      - name: Focused knowledge, custody and historical-isolation tests
+        if: always() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -eo pipefail
+          python3 -m unittest tools.ci.test_knowledge_retrieval tools.ci.test_evidence_custody tools.ci.test_knowledge_evaluation tools.ci.test_ultima_knowledge_adversarial -v 2>&1 | tee "$RUNNER_TEMP/documentation-completion/knowledge-tests.log"
+          python3 tools/ci/test_historical_retrieval.py 2>&1 | tee "$RUNNER_TEMP/documentation-completion/history-tests.log"
+      - name: Full paired evaluation of six existing development populations
+        if: always() && steps.source.outcome == 'success'
+        run: python3 tools/docs/evaluate_knowledge.py --output "$RUNNER_TEMP/documentation-completion/paired" --contexts
+      - name: Post-megamerge ten-question full corpus evaluation
+        if: always() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -eu
+          python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-post-megamerge-001.json --output "$RUNNER_TEMP/documentation-completion/postmerge-lexical.json"
+          python3 tools/docs/knowledge_retrieval.py --queries docs/reference/retrieval-questions-post-megamerge-001.json --output "$RUNNER_TEMP/documentation-completion/postmerge-reference.json" --contexts
+          python3 - "$RUNNER_TEMP/documentation-completion/postmerge-reference.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding='utf-8') as stream:
+              result = json.load(stream)
+          for row in result['results']:
+              print(row['id'], 'canonical_rank=', row['canonical_rank'], 'top=', row['hits'][0]['path'] if row['hits'] else '<none>')
+          if result['summary']['historical_authority_violations']:
+              raise SystemExit(1)
+          PY
+      - name: Retained independent twelve-question holdout, unchanged seal
+        if: always() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -eu
+          for method in lexical reference; do
+            python3 tools/docs/evaluate_holdout.py --root . --fixture tools/docs/fixtures/ultima_post976_holdout.json --expected-fixture-sha256 95f15c971eb640442de1248470d1bc010743e2b470ed4efa7cb3dfe6dd127bad --method "$method" --output "$RUNNER_TEMP/documentation-completion/holdout-$method.json" --contexts
+          done
+      - name: Historical rejected optimization and current source authority
+        if: always() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -eu
+          python3 tools/docs/knowledge_retrieval.py --historical --query "Why was gas-cache 533 rejected despite a passing larger replay?" --output "$RUNNER_TEMP/documentation-completion/rejected-gas-cache.json"
+          python3 tools/docs/knowledge_retrieval.py --query "How do I distinguish current executable source, owner acceptance and historical evidence before reusing qualification?" --output "$RUNNER_TEMP/documentation-completion/source-authority.json"
+      - name: Exercise admitted immutable evidence custody
+        if: always() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/documentation-completion"
+          python3 tools/docs/evidence_custody.py --create --commit "$SOURCE_HEAD" --path tools/docs/retrieval_policy.py --manifest "$out/custody.json"
+          python3 tools/docs/evidence_custody.py --verify --expected-commit "$SOURCE_HEAD" --manifest "$out/custody.json"
+          python3 tools/docs/evidence_custody.py --extract tools/docs/retrieval_policy.py --expected-commit "$SOURCE_HEAD" --manifest "$out/custody.json" --output "$out/recovered-policy.py"
+          cmp tools/docs/retrieval_policy.py "$out/recovered-policy.py"
+          sha256sum "$out/recovered-policy.py"
+          test -z "$(git status --porcelain)"
+      - name: Retain complete source-bound results
+        if: always() && steps.source.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: documentation-factual-completion-002
+          path: ${{ runner.temp }}/documentation-completion/
+          if-no-files-found: error
+          retention-days: 90
