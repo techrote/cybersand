@@ -231,9 +231,9 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
         scope:'Cumulative elapsed-counter differences over the same start/end window, retaining turns omitted by last-turn subsampling. Not CPU utilization, GPU time, or an additive wall-time partition.'};
       const flowSamples=samples.filter(value=>value.wave_flow?.completed_tick===value.native?.tick&&
         Number.isInteger(value.wave_flow?.workers_observed));
-      condition.wave_flow_task_claimants={bound_samples:flowSamples.length,total_samples:samples.length,
+      condition.native_task_claimants_via_wave_status={bound_samples:flowSamples.length,total_samples:samples.length,
         observed_counts:[...new Set(flowSamples.map(value=>value.wave_flow.workers_observed))].sort((a,b)=>a-b),
-        scope:'Native Wave Flow task claimant counts only where completed_tick matches the native snapshot tick; not worker efficiency, simultaneous concurrency, or allocated browser Worker count.'};
+        scope:'Maximum number of distinct actual task claimants in any one material or Wave dispatch of the completed native tick, exposed through Wave Flow status and bound to the matching snapshot tick. Not Wave-Flow-only participation, worker efficiency, simultaneous concurrency, or allocated browser Worker count.'};
       check('workload-'+fixture.name+'-overview-kept-during-observation',
         samples.every(value=>cameraControl(value)?.selected===2)&&cameraControl(ended)?.selected===2);
       check('workload-'+fixture.name+'-actual-native-progress',nativeTicks>0&&wallMs>=8000&&
