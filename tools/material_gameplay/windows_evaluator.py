@@ -173,6 +173,39 @@ def validate_application(record: dict, evidence: Path, source: str, native_sha: 
             "interventions": len(events), "frames": len(frames), "checks": record["checks"]}
 
 
+def validate_persistence(record: dict, profile: Path, evidence: Path, mode: str,
+                         prior: dict | None = None) -> dict:
+    require(mode in ("write", "reopen") and record.get("checks", 0) > 0
+            and record.get("failures") == [] and record.get("display") != "headless",
+            "Actual graphical persistence process did not complete")
+    observations = record.get("observations", [])
+    require(len(observations) == 1, "Expected exactly one persistence observation")
+    result = observations[0]
+    require(result.get("persistence_mode") == mode
+            and result.get("save_name") == "mig002-qualification-quarry"
+            and result.get("native_region") == [438, 330, 118, 5]
+            and result.get("save_preserved") is True and result.get("old_intervention_refused") is True,
+            "Persistence witness population or owner fence differs")
+    fields = ("save_sha256", "initial_shelf_sha256", "edited_shelf_sha256", "restored_shelf_sha256")
+    require(all(isinstance(result.get(key), str) and re.fullmatch(r"[0-9a-f]{64}", result[key])
+                for key in fields), "Invalid persistence digest")
+    require(result["initial_shelf_sha256"] == result["restored_shelf_sha256"]
+            and result["initial_shelf_sha256"] != result["edited_shelf_sha256"],
+            "Reset must restore the original native region, distinct from the edit")
+    if mode == "reopen":
+        require(prior is not None and all(result[key] == prior.get(key) for key in fields),
+                "Fresh process does not match the actual producer receipt")
+    else:
+        require(prior is None, "Writer cannot consume a prior save")
+    matches = list(profile.rglob("setup-mig002-qualification-quarry.json"))
+    require(len(matches) == 1 and sha(matches[0]) == result["save_sha256"],
+            "Actual isolated authored save bytes differ from process receipt")
+    retained = evidence / "saved-authored-start.json"
+    shutil.copyfile(matches[0], retained)
+    require(sha(retained) == result["save_sha256"], "Retained authored save copy differs")
+    return result
+
+
 def validate_owner_preparation(record: dict, evidence: Path, package: Path, source: str,
                                manifest_sha: str, console_sha: str) -> None:
     require(record.get("schema") == "cybersand-material-gameplay-owner-preparation-v1"
@@ -223,7 +256,10 @@ the ordinary Workbench. Import output and its result are retained under the
 owner-preparation folder. A failed import prevents GUI launch.
 Open Materials Lab, choose Gameplay lab, select an environment and
 Load. Starts are paused. Read the question and suggested interventions, then
-use the ordinary Play/Pause and laboratory intervention buttons. Water controls
+use the ordinary Play/Pause and laboratory intervention buttons. Reload / reset
+reconstructs the initial geometry; use ordinary named Save start / Load start
+for authored edits. A saved start does not capture evolved live state.
+Water controls
 remain available and use the application's accepted defaults.
 
 Cinderwater Foundry needs several thousand native ticks for its long cooling
@@ -261,7 +297,7 @@ def build_and_qualify(args) -> dict:
         "application_source": args.expected_source, "application_tree": git("rev-parse", "HEAD^{tree}"),
         "request": selection, "run_id": os.environ.get("GITHUB_RUN_ID"),
         "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
-        "scope": "One exact-source Windows laboratory evaluator, gallery guards and one complete representative scene",
+        "scope": "One exact-source Windows laboratory evaluator, gallery guards, representative scene and paired authored persistence processes",
         "native_rebuild": False, "runtime_publication": False, "complete_registry_claim": False,
         "owner_physical_acceptance": False, "merge_authorized": False, "cases": [], "errors": [],
     }
@@ -393,19 +429,34 @@ def build_and_qualify(args) -> dict:
                 "res://tests/material_gameplay_gallery_guards.gd"), 600, True, "MIG001_GALLERY_GUARDS "),
             ("mig001-saltworks-observation", ("--rendering-driver", "opengl3_angle", "--script",
                 "res://tests/material_gameplay_application_observation.gd"), 1200, True, "MIG001_APPLICATION_RESULT "),
+            ("mig002-persistence-write", ("--rendering-driver", "opengl3_angle", "--script",
+                "res://tests/material_gameplay_persistence.gd"), 300, True, "MIG002_PERSISTENCE_RESULT "),
+            ("mig002-persistence-reopen", ("--rendering-driver", "opengl3_angle", "--script",
+                "res://tests/material_gameplay_persistence.gd"), 300, True, "MIG002_PERSISTENCE_RESULT "),
         ]
+        persistence_profile = output / "persistence-profile"
+        producer = None
         for name, flags, timeout, graphical, marker in cases:
             location = evidence / name
             location.mkdir()
             case = runner.Case(name, flags, timeout, 1.0, requires_display=graphical)
             env = dict(os.environ)
             for key in list(env):
-                if key.startswith(("MIG001_", "CYBERSAND_", "MATERIAL_RENAISSANCE_")):
+                if key.startswith(("MIG001_", "MIG002_", "CYBERSAND_", "MATERIAL_RENAISSANCE_")):
                     del env[key]
             env.update(MIG001_SOURCE=args.expected_source, MIG001_WORKERS="1",
                        MIG001_SCENES=SCENE, MIG001_PREVIEW_ONLY="0", MIG001_OUTPUT=str(location),
                        CYBERSAND_SOURCE_REVISION=args.expected_source,
                        CYBERSAND_SOURCE_TREE=report["application_tree"])
+            mode = name.removeprefix("mig002-persistence-") if name.startswith("mig002-persistence-") else None
+            if mode:
+                env = runner.isolated_engine_environment(persistence_profile, env)
+                env["MIG002_PERSISTENCE_MODE"] = mode
+                if mode == "reopen":
+                    require(producer is not None, "Fresh reader requires successful producer process")
+                    env.update(MIG002_EXPECTED_SAVE_SHA=producer["save_sha256"],
+                               MIG002_EXPECTED_INITIAL_SHA=producer["initial_shelf_sha256"],
+                               MIG002_EXPECTED_EDITED_SHA=producer["edited_shelf_sha256"])
             process, failed = runner.run_case(str(packaged_console), case, location, "laboratory-only",
                                              env=env, observe_process_tree=True)
             row = {"name": name, "process": process}
@@ -425,6 +476,11 @@ def build_and_qualify(args) -> dict:
                 if name == "mig001-saltworks-observation":
                     row["physical_observation"] = validate_application(readback, location, args.expected_source,
                                                                        declarations["native"]["sha256"])
+                if mode:
+                    require(row["terminal"].get("mode") == mode, "Persistence process mode differs")
+                    row["persistence"] = validate_persistence(readback, persistence_profile, location, mode, producer)
+                    if mode == "write":
+                        producer = row["persistence"]
             extra = verify_files(extracted, sealed)
             # Generated resources are recorded separately; none can replace a
             # sealed source file. The distributable ZIP remains the exact input.

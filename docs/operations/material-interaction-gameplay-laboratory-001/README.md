@@ -291,6 +291,15 @@ Inspect the original archive's own FINAL.json for the inner product identity and
 actual screenshots. Do not substitute an archive listing for a framebuffer or
 a native observation.
 
+The bounded paired [persistence fixture](../../../godot/tests/material_gameplay_persistence.gd)
+uses the actual ordinary launcher, gallery, native PAINT, named Save start and
+Load start. The writer removes the quarry shelf and saves, reloads the original
+recipe and replaces it with Saltworks; a separate fresh application process
+opens the saved edited quarry. Both verify bounded native cell readbacks and
+exact save-file preservation, including after a further gallery reset. The
+paired processes share an explicitly isolated user profile, never the owner's
+files. These are authored-start witnesses, not live-state serialization.
+
 The new lifecycle and persistence witnesses must pass on the resulting source
 before any promotion. No mainline admission or owner hardware acceptance is
 claimed.
