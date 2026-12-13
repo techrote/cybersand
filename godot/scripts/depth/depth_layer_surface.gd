@@ -29,6 +29,13 @@ var _configured: bool = false
 var _palette_driver_contract: String = ""
 var _prepared_palette: Shader
 var _prepared_palette_identity: Dictionary = {}
+# Web Workbench's frozen, tightly packed full-plane transport only. Desktop
+# and generic patch publication retain the original implementation.
+var _web_exact_packets: int = 0
+var _web_exact_uploads_avoided: int = 0
+var _web_exact_bytes_avoided: int = 0
+var _web_exact_last_cpu_us: int = 0
+var _web_exact_total_cpu_us: int = 0
 
 var cell_image: Image
 var cell_texture: ImageTexture
@@ -120,12 +127,19 @@ func freeze_material_time(value: float) -> bool:
 	_material.set_shader_parameter("presentation_time_override", value)
 	return true
 
-func apply_packet(packet: Dictionary) -> bool:
+func apply_packet(packet: Dictionary, exact_static_full: bool = false) -> bool:
 	var error: String = _validate_packet(packet)
 	if not error.is_empty():
 		return _reject(error)
 	var rectangles: PackedInt32Array = packet["rectangles"]
 	var cells: PackedByteArray = packet["cells"]
+	# The generic validator has already checked bounds, serial/generation and
+	# full-refresh coverage. Only a complete, tightly packed frozen plane can
+	# take this path; partial or padded publications retain the old transaction.
+	if exact_static_full and static_bake and bool(packet.get("full_refresh", false)) \
+			and rectangles.size() == META_STRIDE and rectangles[4] == 0 \
+			and rectangles[5] == native_size.x * 2 and cells.size() == native_size.x * native_size.y * 2:
+		return _apply_exact_static_full_packet(packet, cells)
 	var images: Array[Image] = []
 	var locations: Array[Vector2i] = []
 	var compacted_bytes: int = 0
@@ -165,6 +179,50 @@ func apply_packet(packet: Dictionary) -> bool:
 		# ImageTexture.update uploads the complete backing image.
 		uploaded_bytes += native_size.x * native_size.y * 2
 		copied_patch_bytes += compacted_bytes
+	if static_bake and not images.is_empty():
+		bake_requests += 1
+	_accept_packet_identity(packet)
+	return true
+
+func _apply_exact_static_full_packet(packet: Dictionary, cells: PackedByteArray) -> bool:
+	var started: int = Time.get_ticks_usec()
+	# Exact full-byte comparison, including the condition channel. No hash,
+	# material-ID-only test, resolution reduction or approximate dirty mask.
+	var changed: bool = cell_image.get_data() != cells
+	var first: bool = accepted_packets == 0
+	if changed:
+		# A complete publication needs neither a compacted subimage nor a blit
+		# into the old atlas. Keep the existing immutable upload snapshot rule.
+		var fresh: Image = Image.create_from_data(native_size.x, native_size.y, false, Image.FORMAT_RG8, cells)
+		if fresh == null or fresh.is_empty():
+			return _reject("Image construction rejected an otherwise bounded full plane")
+		cell_texture.update(fresh.duplicate())
+		cell_image = fresh
+		upload_count += 1
+		uploaded_bytes += cells.size()
+		copied_patch_bytes += cells.size()
+	else:
+		_web_exact_uploads_avoided += 1
+		_web_exact_bytes_avoided += cells.size()
+	# The Workbench normally retains the same private source texture. Preserve
+	# correctness even if a caller has explicitly rebound the surface.
+	var rebound: bool = _material_rect.texture != cell_texture \
+		or _material.get_shader_parameter("current_world_texture") != cell_texture \
+		or _material.get_shader_parameter("previous_world_texture") != cell_texture
+	if changed or rebound:
+		set_source_texture(cell_texture)
+	# The first accepted packet must still bake, even if it matches the
+	# initial zero atlas. Never pretend an unrendered viewport is ready.
+	if first or changed or rebound:
+		render_target_update_mode = SubViewport.UPDATE_ONCE
+		bake_requests += 1
+	_accept_packet_identity(packet)
+	_web_exact_packets += 1
+	_web_exact_last_cpu_us = Time.get_ticks_usec() - started
+	_web_exact_total_cpu_us += _web_exact_last_cpu_us
+	return true
+
+func _accept_packet_identity(packet: Dictionary) -> void:
 	var incoming_generation: int = int(packet["reset_generation"])
 	if incoming_generation != reset_generation:
 		last_serial = -1
@@ -173,9 +231,15 @@ func apply_packet(packet: Dictionary) -> bool:
 	last_serial = maxi(last_serial, int(packet.get("serial", 0)))
 	accepted_packets += 1
 	last_rejection = ""
-	if static_bake and not images.is_empty():
-		bake_requests += 1
-	return true
+
+func web_static_transport_observation() -> Dictionary:
+	return {"exact_full_packets":_web_exact_packets,
+		"exact_uploads_avoided":_web_exact_uploads_avoided,
+		"exact_bytes_avoided":_web_exact_bytes_avoided,
+		"last_full_packet_cpu_us":_web_exact_last_cpu_us,
+		"total_full_packet_cpu_us":_web_exact_total_cpu_us,
+		"full_uploads":upload_count,"full_uploaded_bytes":uploaded_bytes,
+		"bake_requests":bake_requests,"viewport_update_mode":render_target_update_mode}
 
 func set_render_enabled(enabled: bool) -> void:
 	render_enabled = enabled and not static_bake
