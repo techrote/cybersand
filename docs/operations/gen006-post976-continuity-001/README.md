@@ -62,28 +62,267 @@ or artifact are removed or relabelled by this mission.
 
 ## Current-source qualification and delivery
 
-First published implementation: `c266ab7bde5d1f5c8bb7d358fb113465a235acd7`,
-tree `ff639d640f2613a71270eca82ca5c45242ccbc83`. Its tree equals the local
-integration checkpoint `eec1835cadfe4bd32e357e1ee2feaea3b81611a8`.
-All 228 current native input hashes must match retained runtime provenance;
-selected Rapier production provenance and actual bytes must also verify.
-Application commit, native build/source commit and package identity are
-recorded separately. A GDScript change does not relabel the retained runtime.
+Selected, graphically qualified application:
+`02baf75fdc982d4e7d1d1d1921a09c0d1c323385`, tree
+`ace384483acff689899c1e2507bfcd0c8ea66b69`. Later delivery-workflow and evidence
+documentation changes retain this frozen product identity. Application,
+native build/source and workflow identities are recorded separately.
 
-The isolated workflow `gen006-post976-continuity.yml` executes pinned Godot
-4.7 on GitHub-hosted Linux and Windows, the scoped expedition campaign,
-independent restart, repeated circuits, source-durable process interruption,
-paired Waterworks preparations and explicitly bounded legacy/adverse
-sentinels. It leaves the original full RAMCACHE population intact and does
-not claim that the smaller sentinel population reruns it. The Windows kit
-is built only after successful current graphical qualification and is
-published only after actual execution from a fresh extracted archive.
+Both complete scoped application campaigns passed in
+[run 49072088333](https://github.com/techrote/cybersand/actions/runs/49072088333).
+The encompassing workflow retains its actual failed disposition: the Windows
+application steps succeeded, then a Microsoft licence-document download at
+an obsolete URL returned HTTP 404. This delivery failure is not relabelled as
+a green workflow or an application failure.
 
-Original command logs, process IDs, timestamps, source/runtime hashes,
-framebuffers, storage frontiers and measured performance are retained by the
-workflow artifacts. Final observed outcomes, immutable run/artifact links and
-any precise unexecuted duration or predicate are recorded on PR #1004; this
-source record is not itself an executable pass.
+| Original evidence | Linux | Windows |
+| --- | --- | --- |
+| Artifact | [16658453116](https://github.com/techrote/cybersand/actions/runs/49072088333/artifacts/16658453116) | [16659346750](https://github.com/techrote/cybersand/actions/runs/49072088333/artifacts/16659346750) |
+| ZIP bytes | 30,075,969 | 33,409,283 |
+| ZIP SHA256 | `ef74fd69933ae30970fc058190a3acb5fa2303aaf29c3db327da28ee450725ed` | `8bd6417c47cbc5ae90bf42e6f11eb9afd465b60d3702073a67242e7ffba7173a` |
+| Core expedition assertions | 3,345 | 3,355 |
+| Legacy/adverse/live/recovery assertions | 1,982 | 1,982 |
+| Total reported assertions | **5,327** | **5,337** |
+| Clean zero-exit engine processes | 20 | 20 |
+| Additional intentional source-durable process death | 1 | 1 |
+| Original evidence hashes independently checked | 348 | 348 |
+| Complete native area references independently authenticated | 130 | 130 |
+
+The Windows count includes ten additional checks from legitimate bounded
+catch-up operations; both platforms complete the same required population.
+Each core ledger contains 1,999 source inputs, each sentinel ledger 2,000.
+All 228 native input hashes match the retained runtime provenance, with
+selected Rapier provenance and actual runtime bytes checked independently.
+This reuses an authenticated native build; it does not claim a new build.
+
+| Scoped predicate | Actual outcome on both platforms |
+| --- | --- |
+| Ordinary entry and default | Real launcher selects expedition and separate legacy route. |
+| Seven authored areas | Complete writer and fresh-process reopen circuits; native, physical, authored and clock identities retained. |
+| Persistence | Recognisable terrain/material edits, durable publication, exit, distinct-process reopen and subsequent travel pass. |
+| Legacy compatibility | Four HOT and four WARM samples, live edits, writer/reopen and original three-area clock pass. |
+| Failure/refusal | Real failed preparation read, retry cooldown, restoration/retry, allocation refusal and active-world progression pass. |
+| Resource ownership | Bounded private reservation, cancellation, current-world authority, retirement and strict joined-owner exit pass. |
+| Live travel | Nine arrivals while Play remains requested; native/material/render progression, saved Wall marker and fresh-process reopen pass. |
+| Storage recovery | Existing resident-storage failure/reopen sequence and actual seven-area recovery publication/reopen pass. |
+| Profile separation | Exact legacy/expedition identities, different default directories and refusal of incompatible profile ownership pass. |
+
+The seven-area recovery correction admits the exact expedition fence under a
+32 KiB conservative estimate while retaining the existing **16 KiB serialized
+limit**, item/type/depth limits and legacy estimator. The actual seven-area
+publication/reopen case passed 36 checks, preserving the other six records
+and refusing an oversized fence.
+
+### Completed fixed endurance population
+
+Both platforms completed the recovered donor's entire fixed expedition
+endurance workload: two additional reciprocal circuit/reversal sequences,
+120 additional native future ticks, all seven native/accounted frontiers at
+game tick 144, four alternating matched Waterworks pairs, an actual new
+source-durable edit followed by externally forced process termination, and
+fresh-process validation with subsequent travel. Each endurance writer made
+52 actual arrivals. Writer durations were 136.164 seconds on Linux and
+274.328 seconds on Windows.
+
+**No predicate remains pending in that fixed workload.** It specifies no
+hours-long wall-clock soak, so no such pass or invented remaining duration is
+claimed. The broader legacy campaign was deliberately not repeated: its
+30 HOT and 30 WARM samples at both one and four workers, 30-sample cold donor
+and successor comparisons, nine writeback-death boundaries and eighteen
+fresh restores remain historical evidence for their own sources. The current
+four-HOT/four-WARM sentinel does not replace that population.
+
+### Retained failed current-source checkpoint
+
+[Run 49071123921](https://github.com/techrote/cybersand/actions/runs/49071123921)
+on `94acb2024ac7315453e9f1228206ae44789eb7c3` failed strict writer exit after
+the seven-area edits. The direct test fixture had not consumed the normal
+launcher's one-shot initial intent; returning to the launcher started a
+second expedition. The fixture now explicitly consumes its own initial
+intent before constructing its scene. The actual attached-launcher,
+joined-native/preparation-owner, zero-exit and clean-log predicates remain
+unchanged. No product shutdown bypass or increased deadline was introduced.
+The original failed artifacts remain retained. Separate local signal-killed
+experiments also retain failed/incomplete dispositions; their cause was not
+established.
+
+### Qualified-source portable renewal
+
+The packaging-only workflow
+[49074433771](https://github.com/techrote/cybersand/actions/runs/49074433771),
+at workflow revision `ec7b1b579ee07beb59c4fe9bab123279e47605f6`, checks out the
+actual frozen application `02baf75f`, authenticates the original Windows
+archive and both complete evidence/source ledgers, and restores only six
+authenticated original generated-import descriptors. The current official
+Microsoft download URLs return the exact unchanged pinned licence bytes.
+The existing runtime stager, licence checks, package checks and extracted
+application gate remain unchanged.
+
+**The renewal and actual extracted execution passed.** The installed Windows
+launcher passed 17 checks, the seven-area mutation/travel writer 598 and the
+fresh-process reopener 243: **858 reported checks**, plus successful actual
+project import. All four measured processes exited zero. Writer PID 7556
+and reopener PID 4704 are distinct. Execution used the bundled engine and
+project under `D:\a\_temp\GEN006 Fresh Installation`; it did not execute the
+source checkout's project. All 2,420 original payload files remained unchanged
+at pristine extraction, after every process and after the complete sequence.
+
+| Published delivery | Identity |
+| --- | --- |
+| Portable artifact | [16659618068](https://github.com/techrote/cybersand/actions/runs/49074433771/artifacts/16659618068) |
+| Outer artifact ZIP | 120,659,987 bytes; SHA256 `1d5737c7685d272dd700f525055aae68f634b9ecc562a361c0c947e010f0b7f0` |
+| Owner evaluator inside artifact | `CyberSand-GEN006-Post976-DRAFT.zip`, 120,944,748 bytes |
+| Owner evaluator SHA256 | `670a42acddc39cd4a21b9584a5e91eaf4c5c2dfdd98fb27f34a94fdb372e043c` |
+| Embedded and independent manifest SHA256 | `1c843fd460a91690ff358ee9a50f5e264a832f9e21ea23c69d59c29af5fca07b` |
+| Renewal/extracted evidence | [16659353990](https://github.com/techrote/cybersand/actions/runs/49074433771/artifacts/16659353990), 38,322,121 bytes; SHA256 `9f203115fda210b884a5d49386c02708cfba99eb1a6bf18092ec6d61f9feafe0` |
+
+The kit includes Godot 4.7, the authenticated native/Rapier runtimes, signed
+licensed VC runtime, notices, original compact qualification evidence, owner
+guide and four ordinary launchers. Open **Open CyberSand.cmd** and choose
+**Persistent expedition**, or use **Open Persistent Expedition.cmd** directly.
+**Open Persistent Areas.cmd** retains the separate legacy profile, and
+**Open Workbench.cmd** retains ordinary Workbench access. No Python/compiler
+installation is required to explore. Both saves remain under this extracted
+kit's `userdata` directory; keep that directory with the evaluator.
+
+Independent readback of the published originals authenticated all 2,420
+payload hashes, 2,262 committed archive blobs, three materialized LFS objects,
+all 228 native inputs, 126 byte-exact included original qualification files,
+49 extracted-smoke evidence hashes and fourteen complete native container
+references. The installed writer made eighteen arrivals and its fresh
+reopener eight; both retain all seven exact 24-tick frontiers. Six payload
+custody observations remained unchanged. The executed renewal workflow
+also matches the independently reviewed workflow bytes.
+
+The frozen archive retains the owner-guide text present at its qualified
+application commit. The current linked guide additionally clarifies that
+only a new profile starts in A; reopening restores the saved active area.
+That documentation clarification changes no application or observer input.
+The original failed workflow and successful renewal keep their separate
+identities and dispositions. Successful delivery does not imply owner
+playfeel acceptance, broad Workbench qualification or mainline admission.
+
+## Measured preparation and resource behaviour
+
+These are observations from the original source-bound artifacts. Linux used
+Mesa llvmpipe; Windows used ANGLE over Microsoft Basic Render Driver on an
+AMD EPYC 7763 host. Absolute differences between these hosts are not an
+operating-system comparison or owner-GPU prediction.
+
+### Controlled Waterworks preparation
+
+Four pairs per platform alternate arm order at identical native/clock
+frontiers, game tick 144 and zero arrival debt, under the same 512 MiB cache
+budget. Both arms start with one active HOT area and Waterworks COLD. The
+prepared arm reuses its exact native handle, changes arrival deserializations
+from one to zero and synchronous publications from two to one; both execute
+zero arrival simulation ticks.
+
+| Median measurement | Linux | Windows |
+| --- | ---: | ---: |
+| COLD arrival | 1,831.129 ms | 3,337.280 ms |
+| Prepared HOT arrival | 832.136 ms | 1,519.981 ms |
+| Arrival reduction | **54.56%** | **54.45%** |
+| Preparation beforehand | 383.889 ms | 676.384 ms |
+| Per-pair preparation plus arrival | 1,210.410 ms | 2,232.579 ms |
+| Continuous preparation-start to arrival completion, including intervening gaps | 1,486.712 ms | 2,755.793 ms |
+
+This demonstrates useful work before arrival at a constant cache budget.
+Preparation still has a real cost. Arrival times above end at the controller's
+completed acknowledgment. Separate post-ack frame observations are upper
+bounds on a later observed frame, not exact first-visible-frame timestamps.
+Four pairs do not establish a population prediction-accuracy rate or reduced
+total CPU work.
+
+Thirty matched storage-validation pairs reread and hash all checkpoint bytes
+in both arms: 420 reads / 2,056,608,120 bytes per platform. Reusing semantic
+validation only for exact previously admitted unchanged records reduces the
+median from 445.049 to 109.172 ms on Linux (4.08 times) and from 587.330 to
+150.954 ms on Windows (3.89 times). Changed records and fresh reopening retain
+full validation. This is a store microbenchmark, not whole-travel latency or
+the separate legacy thirty-sample campaign.
+
+### Live travel, reversals and unsuccessful predictions
+
+The live route is A → B → A → C → B → F → B → A → B → A. Every request
+occurs with Play requested; source and destination observations show actual
+native and render progression around the existing bounded handoff. The
+material digest changes, the painted Wall survives, a distinct process
+reopens the durable state, and subsequent B → A travel succeeds.
+
+| Measurement | Linux | Windows |
+| --- | ---: | ---: |
+| Live arrival range | 1.948–3.021 s | 4.228–6.992 s |
+| Live arrival median | 2.697 s | 5.389 s |
+| Saved live game frontier | 200 ticks | 334 ticks |
+| Prediction requests / completed / cancelled | 9 / 5 / 4 | 10 / 7 / 3 |
+| Arrival hits / missed deadlines | 2 / 2 | 4 / 1 |
+| Speculative native ticks | 8 | 17 |
+| Active-world ticks during prediction intervals | 80 | 156 |
+
+These counters have different denominators; no combined accuracy percentage
+is inferred. The adverse fixture's failed read makes zero private-world
+allocations. After restoration, Linux completes 16 private ticks while the
+active world advances 30 ticks in 521.777 ms; Windows completes six private
+ticks while the active world advances 61 in 1,061.355 ms. An intentional
+1 MiB preflight refuses B/C/G without new requests or allocations while the
+active A advances another 131 ticks.
+
+### Memory and responsiveness limits
+
+The largest observed normal cache-plus-reservation snapshot is approximately
+453.606 MiB, below the 512 MiB retained budget. At most one private preparation
+reservation is observed, and final evidence snapshots have none pending.
+The separately bounded essential-publication reserve is 840 MiB for the
+expedition and 360 MiB for legacy; these are admission envelopes, not observed
+consumption. The existing 512 MiB disk-profile cap remains unchanged.
+
+| Process | Linux peak RSS | Windows peak working set |
+| --- | ---: | ---: |
+| Baseline expedition writer | 1,147.219 MiB | 809.336 MiB |
+| Fixed endurance writer | 975.684 MiB | 807.426 MiB |
+| Live-travel writer | 875.871 MiB | 777.723 MiB |
+| Adverse preparation fixture | 856.602 MiB | 717.918 MiB |
+
+The retained cache budget is **not a process-memory ceiling**. Windows's
+reported `os_peak_rss_bytes` comes from `PeakWorkingSetSize`, not private
+committed memory; it is not directly equivalent to Linux RSS.
+
+Linux observed maximum frame intervals of 80.145 ms during live travel,
+78.855 ms for controlled HOT arrival and 60.553 ms during controlled
+preparation, plus an initial bootstrap/opening hitch of **6.207 seconds**.
+Windows observed 360.821 ms live, 392.391 ms during live prediction,
+332.801 ms controlled HOT, 113.158 ms controlled preparation and a reviewed
+695.709 ms opening/bootstrap maximum. These measurements do not support
+instant travel or consistently smooth rendering. Owner Windows 11/TITAN RTX
+evaluation remains independent.
+
+## Actual visual evidence
+
+The original Linux artifact's `gen006-expedition-linux/` directory contains
+the following unmodified 1280 × 720 fresh-process-reopen captures under
+`world-continuity-expedition/`. Writer PID 3729 and reopener PID 3950 are
+independent processes. The captures show the retained 0.40-second frontier
+and actual authored differences, not generated illustrations.
+
+| Environment | Reopened capture |
+| --- | --- |
+| A · Industrial fire | `area-a-65.png` |
+| B · Waterworks | `area-b-53.png` |
+| C · Foundry gallery | `area-c-55.png` |
+| D · Mountain quarry | `area-d-57.png` |
+| E · Forest valley | `area-e-59.png` |
+| F · Coastal settlement | `area-f-61.png` |
+| G · Chemical laboratory | `area-g-63.png` |
+
+The clearest retained edit is Forest valley's bridge: `area-e-18.png` is
+intact, `area-e-36.png` shows the writer's cut, and `area-e-59.png` retains it
+after fresh-process reopening. Live-industrial initial/final/reopened
+captures separately show actual native material evolution and the saved
+Wall marker. The coastal centre mark is evidence of retained editing, not
+proof that a full flood barrier opened. The owner guide explains dragging
+through a gate's whole thickness. Both 1280 × 720 and 1920 × 1080 field-notes
+dialogs were inspected for readable content, scrolling and accessible close.
 
 ## Owner route and limits
 
@@ -100,3 +339,18 @@ transfer, stitched cross-area fluid flow, a new solver, larger canvases or
 runtime migration. Hosted software-rendered timings are separate from owner
 Windows 11/TITAN RTX performance. No automatic admission or merge follows a
 successful scoped run.
+
+Seven-area recovery coverage includes planning and actual healthy-G
+publication/reopen. A full seven-area failed-native-owner UI campaign was
+not executed; the existing failed-owner path retains separate legacy
+qualification. Production writeback callers queue the bounded snapshot ID
+and build the complete fence on the I/O owner. The optional internal
+caller-supplied-full-fence overload retains its legacy conservative bound
+and is not claimed as an independently qualified expedition API.
+
+Historical donor dispositions remain review recommendations: #745 is the
+accepted legacy foundation; #785 is supporting history; #942 is the
+historical advanced donor whose useful increment is now recovered in #1004.
+Their original source identities, failures, portable records and endurance
+evidence remain intact. This mission does not close, merge or delete those
+historical branches/PRs; repository housekeeping owns that reconciliation.

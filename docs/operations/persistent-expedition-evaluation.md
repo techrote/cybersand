@@ -25,9 +25,10 @@ This is not continuous actor movement between a single stitched canvas.
 
 ## Enter, travel and find the field notes
 
-Open the normal CyberSand launcher and choose **Persistent expedition**. It
-opens A · Industrial fire. The separate **Persistent areas** entry opens the
-accepted three-area experience. No script or developer command is needed.
+Open the normal CyberSand launcher and choose **Persistent expedition**. A
+new expedition starts in A · Industrial fire. Returning to an existing profile
+restores its saved active area. The separate **Persistent areas** entry opens
+the accepted three-area experience. No script or developer command is needed.
 
 Use the named area buttons above the canvas to travel. **Route / field notes**
 shows the connected route, all destinations, practical interventions and the
