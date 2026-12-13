@@ -1,4 +1,4 @@
-import {pacingControl} from './workbench_navigation.mjs';
+import {pacingControl,waitForPacingControl} from './workbench_navigation.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
@@ -16,6 +16,7 @@ export async function runBrowserShellScenario({page, report, output, deadline,
     input_scope: 'Ordinary browser controls, embedded pacing popup, fullscreen gesture, viewport resize, download and keyboard focus. No privileged World mutations.'};
   await page.waitForFunction(() => window.CyberSandBrowser?.schema === 'cybersand-web-browser-tools-v1', null, limit(30000));
   await setPaused(true);
+  const disclosureSequence=await page.evaluate(()=>window.cybersand.observation_clock.sequence);
   // The current Workbench groups this control under Tools & settings / Details.
   // Keep ordinary popup/focus predicates intact after revealing its actual page.
   const pacingShown = state => !!pacingControl(state);
@@ -32,6 +33,7 @@ export async function runBrowserShellScenario({page, report, output, deadline,
       await advanceControl(/^Details$/); openedPacingDetails = true;
     }
   }
+  await waitForPacingControl({page,deadline,afterSequence:disclosureSequence});
   const before = await snapshot('browser-shell-before');
   const originalViewport = page.viewportSize();
   const initialGeometry = await page.locator('canvas').boundingBox();

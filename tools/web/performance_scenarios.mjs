@@ -1,4 +1,4 @@
-import {pacingControl} from './workbench_navigation.mjs';
+import {pacingControl,waitForPacingControl} from './workbench_navigation.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -110,6 +110,7 @@ export async function runPerformanceScenario({page,report,output,deadline,clickC
       if(!shown(await current())){await controlFrame(/^Details$/);details=true;}
     }
     try{
+      await waitForPacingControl({page,deadline:remaining,afterSequence:state.observation_clock.sequence});
       // Current grouped Workbench control, selected via the ordinary popup.
       // Native step counts, authored bytes and timing predicates remain exact.
       const before=(await current()).input_focus.embedded_window_count;
