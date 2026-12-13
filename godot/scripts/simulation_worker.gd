@@ -2301,7 +2301,7 @@ func advance_synchronous() -> bool:
 		return false
 	_synchronous_turn_active = true
 	var started_usec := Time.get_ticks_usec()
-	_worker_loop(true)
+	_run_owner_loop(true)
 	_synchronous_turn_last_usec = Time.get_ticks_usec() - started_usec
 	_synchronous_turn_max_usec = maxi(_synchronous_turn_max_usec,_synchronous_turn_last_usec)
 	_synchronous_turn_total_usec += _synchronous_turn_last_usec
@@ -4793,7 +4793,13 @@ func _apply_emissions(local_emissions: Array, local_cell_emissions: Array) -> vo
 
 	_consume_art()
 
-func _worker_loop(single_turn: bool = false) -> void:
+func _worker_loop() -> void:
+	# Keep the existing zero-argument desktop Thread entry/override contract.
+	# Browser turns share the body without changing this established hook.
+	_run_owner_loop(false)
+
+
+func _run_owner_loop(single_turn: bool) -> void:
 	var next_tick_usec: int = Time.get_ticks_usec()
 	var lockstep_hold_start_usec: int = _synchronous_lockstep_hold_start_usec if single_turn else -1
 	var lockstep_hold_timed_out: bool = _synchronous_lockstep_hold_timed_out if single_turn else false
