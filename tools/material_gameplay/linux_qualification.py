@@ -72,6 +72,15 @@ def main() -> int:
                                    output, 1200)
         report["import"] = imported
         require(imported["status"] == "pass" and imported["joined"], "Exact-source Godot import failed")
+        report["parser_preflight"] = []
+        for script in ("scripts/material_audition_controller.gd", "tests/material_gameplay_gallery_guards.gd",
+                       "tests/material_gameplay_persistence.gd"):
+            parsed = qualify.execute("parse-" + Path(script).stem,
+                                     [str(binary), "--headless", "--path", "godot", "--check-only",
+                                      "--script", "res://" + script], output, 120)
+            report["parser_preflight"].append(parsed)
+            write(output / "FINAL.json", report)
+            require(parsed["status"] == "pass" and parsed["joined"], "Pinned Godot parser failed: " + script)
         runtime = report["runtime"]["provenance"]["native"]["runtime_sha256"]
         cases = (
             ("gallery-guards", "material_gameplay_gallery_guards.gd", 600, "MIG001_GALLERY_GUARDS "),

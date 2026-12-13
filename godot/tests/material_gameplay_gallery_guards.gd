@@ -24,7 +24,21 @@ func run() -> void:
 		var serial := int(host.pending_microscenario_apply.get("serial",0))
 		if check(loaded.get("ok",false),"gallery load admitted") and await laboratory_installed("mig001_flooded_quarry",previous,serial):
 			bench._materials_lab_window.hide()
-			bench.material_audition.material_gameplay_state()
+			var admitted: Dictionary = bench.material_audition.material_gameplay_state()
+			var receipt: Dictionary = admitted.get("last_load",{})
+			check(admitted.get("scene_id","")=="mig001_flooded_quarry" \
+				and receipt.get("status","")=="completed" \
+				and int(receipt.get("previous_generation",-1))==previous \
+				and int(receipt.get("request_serial",-1))==serial \
+				and int(receipt.get("generation",-1))==int(worker.paint_state().generation) \
+				and int(receipt.get("generation",-1))==int(host.latest_snapshot.physics_world_generation), \
+				"gallery binding acknowledges exactly the admitted serial and generation")
+			var refused: Dictionary = bench.material_audition.request_material_audition_demo("mig001_nonexistent_recipe")
+			var retained: Dictionary = bench.material_audition.material_gameplay_state()
+			check(not refused.get("ok",false) and retained.get("scene_id","")==admitted.get("scene_id","") \
+				and retained.get("last_load",{})==receipt \
+				and int(retained.get("generation",-1))==int(admitted.get("generation",-1)), \
+				"immediate recipe refusal preserves the healthy acknowledged gallery binding")
 			var first: Dictionary = bench.material_audition.request_material_gameplay_intervention("mig001_flooded_quarry",0)
 			if check(first.get("ok",false),"first ordinary intervention accepted") and await until(settled,"first intervention completed"):
 				var completed: Dictionary = bench.material_audition.material_gameplay_state().last_intervention.duplicate(true)

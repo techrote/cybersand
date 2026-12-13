@@ -424,6 +424,24 @@ def build_and_qualify(args) -> dict:
         runner.execution_policy.ROOT = extracted
         runner.execution_policy.POLICY_PATH = extracted / "godot/tests/support/ci_execution_policy.json"
         packaged_console = extracted / console.name
+        # A successful editor import alone does not establish that every script
+        # in the extracted Workbench dependency chain can actually compile.
+        report["parser_preflight"] = []
+        for script in ("scripts/material_audition_controller.gd", "tests/material_gameplay_gallery_guards.gd",
+                       "tests/material_gameplay_persistence.gd"):
+            parser_log = evidence / ("parse-" + Path(script).stem + ".log")
+            command = [str(packaged_console), "--headless", "--path", str(extracted / "godot"),
+                       "--check-only", "--script", "res://" + script]
+            with parser_log.open("wb") as log:
+                parsed = subprocess.run(command, cwd=extracted, stdout=log, stderr=subprocess.STDOUT,
+                                        env=runner.isolated_engine_environment(output / "parser-profile"), timeout=120)
+            raw = parser_log.read_text(encoding="utf-8", errors="replace")
+            diagnostics = [line for line in raw.splitlines() if re.match(r"\s*(SCRIPT ERROR:|ERROR:|FATAL:)", line)]
+            row = {"script": script, "returncode": parsed.returncode, "log_sha256": sha(parser_log),
+                   "diagnostics": diagnostics, "command": command}
+            report["parser_preflight"].append(row)
+            write(evidence / "FINAL.json", report)
+            require(parsed.returncode == 0 and not diagnostics, "Extracted pinned Godot parser failed: " + script)
         cases = [
             ("mig001-gallery-guards", ("--rendering-driver", "opengl3_angle", "--script",
                 "res://tests/material_gameplay_gallery_guards.gd"), 600, True, "MIG001_GALLERY_GUARDS "),

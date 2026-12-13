@@ -15,7 +15,7 @@ var _next_action_token := 0
 func bind(workbench: Control) -> void:
 	_owner = weakref(workbench)
 
-func note_load(scene_id: String,result: Dictionary) -> void:
+func note_load(scene_id: String,result: Dictionary,previous_generation: int) -> void:
 	if not result.get("ok",false): return
 	var bench: Variant = _owner.get_ref() if _owner != null else null
 	if bench == null or not is_instance_valid(bench.host) or bench.host.simulation_worker == null: return
@@ -23,7 +23,7 @@ func note_load(scene_id: String,result: Dictionary) -> void:
 	# generation actually changes. Admission alone is not a completed reset.
 	if not Scenes.has_scene(scene_id): return
 	_pending_load = {"scene_id":scene_id,
-		"previous_generation":int(bench.host.simulation_worker.paint_state().get("generation",-1)),
+		"previous_generation":previous_generation,
 		"request_serial":int(bench.host.pending_microscenario_apply.get("serial",-1))}
 	_last_load = {"scene_id":scene_id,"status":"pending","request_serial":_pending_load.request_serial}
 
@@ -31,15 +31,24 @@ func state() -> Dictionary:
 	var bench: Variant = _owner.get_ref() if _owner != null else null
 	if bench == null or not is_instance_valid(bench.host) or bench.host.simulation_worker == null:
 		return {"ok":false,"status":"unavailable","error":"Open this gallery from the ordinary Workbench."}
-	var native: Dictionary = bench.host.simulation_worker.paint_state()
-	var generation := int(native.get("generation",-1))
+	# Restore the worker's declared Boolean/Dictionary contract at the dynamic
+	# Workbench boundary; no Variant inference participates in acknowledgement.
+	var worker: CyberSimulationWorker = bench.host.simulation_worker
+	var native: Dictionary = worker.paint_state()
+	var generation: int = int(native.get("generation",-1))
 	if not _pending_load.is_empty() and bench.host.pending_microscenario_apply.is_empty() \
-		and (not bench.busy() or bench.host.simulation_worker.has_failed()):
-		var context: Dictionary = bench.host.latest_snapshot.lab_context if bench.host.latest_snapshot != null else {}
-		var acknowledged := generation > int(_pending_load.previous_generation) \
+		and (not bool(bench.busy()) or worker.has_failed()):
+		var snapshot: CyberSimulationSnapshot = bench.host.latest_snapshot
+		var context: Dictionary = snapshot.lab_context if snapshot != null else {}
+		var acknowledged: bool = snapshot != null \
+			and int(_pending_load.previous_generation) >= 0 \
+			and generation > int(_pending_load.previous_generation) \
+			and snapshot.physics_world_generation == generation \
+			and int(_pending_load.request_serial) > 0 \
 			and bool(context.get("scenario_request_applied",false)) \
 			and int(context.get("scenario_request_serial",-1)) == int(_pending_load.request_serial) \
-			and not bench.host.simulation_worker.has_failed()
+			and not worker.has_failed() \
+			and str(bench.host.microscenario_error).is_empty()
 		_last_load = _pending_load.duplicate(true)
 		_last_load["generation"] = generation
 		_last_load["status"] = "completed" if acknowledged else "refused"

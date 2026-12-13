@@ -56,8 +56,12 @@ func request_material_audition_demo(scene_id: String) -> Dictionary:
 	if owner == null: return {"ok":false,"error":"The Workbench has closed."}
 	# Resolve an earlier acknowledgement before admitting another replacement.
 	_gameplay.state()
+	# Capture the old World before admitting a replacement; the native worker
+	# may publish its new generation before the synchronous admission returns.
+	var worker: CyberSimulationWorker = _worker()
+	var previous_generation: int = int(worker.paint_state().get("generation",-1)) if worker != null else -1
 	var result: Dictionary = owner.load_material_audition_demo(scene_id)
-	_gameplay.note_load(scene_id,result)
+	_gameplay.note_load(scene_id,result,previous_generation)
 	return result
 
 func material_gameplay_state() -> Dictionary:
