@@ -1,0 +1,430 @@
+﻿2026-12-13T00:14:19.5982003Z Current runner version: '2.338.2'
+2026-12-13T00:14:19.6015001Z ##[group]Runner Image Provisioner
+2026-12-13T00:14:19.6016088Z Hosted Compute Agent
+2026-12-13T00:14:19.6016877Z Version: 20261111.635
+2026-12-13T00:14:19.6017928Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T00:14:19.6018941Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T00:14:19.6019867Z Worker ID: {88c94ed6-cf68-4f99-b2f1-92be2e613a40}
+2026-12-13T00:14:19.6020922Z Region: centralus
+2026-12-13T00:14:19.6021632Z Cloud: Azure
+2026-12-13T00:14:19.6022427Z ##[endgroup]
+2026-12-13T00:14:19.6024621Z ##[group]Operating System
+2026-12-13T00:14:19.6025453Z Ubuntu
+2026-12-13T00:14:19.6026222Z 24.04.5
+2026-12-13T00:14:19.6026901Z LTS
+2026-12-13T00:14:19.6027659Z ##[endgroup]
+2026-12-13T00:14:19.6028454Z ##[group]Runner Image
+2026-12-13T00:14:19.6029250Z Image: ubuntu-24.04
+2026-12-13T00:14:19.6030079Z Version: 20261129.29.1
+2026-12-13T00:14:19.6031658Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T00:14:19.6034045Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T00:14:19.6035253Z ##[endgroup]
+2026-12-13T00:14:19.6036996Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T00:14:19.6040341Z Actions: read
+2026-12-13T00:14:19.6041133Z Contents: read
+2026-12-13T00:14:19.6041865Z Metadata: read
+2026-12-13T00:14:19.6042866Z PullRequests: read
+2026-12-13T00:14:19.6043649Z ##[endgroup]
+2026-12-13T00:14:19.6046830Z Secret source: Actions
+2026-12-13T00:14:19.6048171Z Cache mode: write
+2026-12-13T00:14:19.6049177Z Prepare workflow directory
+2026-12-13T00:14:19.6492002Z Prepare all required actions
+2026-12-13T00:14:19.6596025Z Getting action download info
+2026-12-13T00:14:19.9909706Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-13T00:14:20.2576199Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T00:14:20.5119127Z Complete job name: Native family / presentation-domain
+2026-12-13T00:14:20.5962926Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-13T00:14:20.5964129Z with:
+2026-12-13T00:14:20.5964767Z   repository: techrote/cybersand
+2026-12-13T00:14:20.5969085Z   token: ***
+2026-12-13T00:14:20.5969699Z   ssh-strict: true
+2026-12-13T00:14:20.5970274Z   ssh-user: git
+2026-12-13T00:14:20.5970856Z   persist-credentials: true
+2026-12-13T00:14:20.5971534Z   clean: true
+2026-12-13T00:14:20.5972101Z   sparse-checkout-cone-mode: true
+2026-12-13T00:14:20.5972932Z   fetch-depth: 1
+2026-12-13T00:14:20.5973547Z   fetch-tags: false
+2026-12-13T00:14:20.5974188Z   show-progress: true
+2026-12-13T00:14:20.5974785Z   lfs: false
+2026-12-13T00:14:20.5975314Z   submodules: false
+2026-12-13T00:14:20.5975903Z   set-safe-directory: true
+2026-12-13T00:14:20.5976719Z env:
+2026-12-13T00:14:20.5977260Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T00:14:20.5977932Z   CC: gcc-13
+2026-12-13T00:14:20.5978478Z   CXX: g++-13
+2026-12-13T00:14:20.5979135Z ##[endgroup]
+2026-12-13T00:14:20.9271249Z Syncing repository: techrote/cybersand
+2026-12-13T00:14:20.9274268Z ##[group]Getting Git version info
+2026-12-13T00:14:20.9275499Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-13T00:14:20.9276848Z [command]/usr/bin/git version
+2026-12-13T00:14:20.9358794Z git version 2.56.1
+2026-12-13T00:14:20.9378734Z ##[endgroup]
+2026-12-13T00:14:20.9400643Z Temporarily overriding HOME='/home/runner/work/_temp/12b9c451-9873-49ba-b58a-46d5072cfeae' before making global git config changes
+2026-12-13T00:14:20.9403307Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T00:14:20.9405477Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-13T00:14:20.9453237Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-13T00:14:20.9459109Z ##[group]Initializing the repository
+2026-12-13T00:14:20.9464265Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-13T00:14:20.9659468Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T00:14:20.9662398Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T00:14:20.9664422Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T00:14:20.9665855Z hint: call:
+2026-12-13T00:14:20.9666745Z hint:
+2026-12-13T00:14:20.9667688Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T00:14:20.9668856Z hint:
+2026-12-13T00:14:20.9669908Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T00:14:20.9671493Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T00:14:20.9672998Z hint:
+2026-12-13T00:14:20.9673782Z hint: 	git branch -m <name>
+2026-12-13T00:14:20.9674742Z hint:
+2026-12-13T00:14:20.9675934Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T00:14:20.9677767Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-13T00:14:20.9680683Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-13T00:14:20.9735582Z ##[endgroup]
+2026-12-13T00:14:20.9737144Z ##[group]Disabling automatic garbage collection
+2026-12-13T00:14:20.9739720Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T00:14:20.9776256Z ##[endgroup]
+2026-12-13T00:14:20.9777832Z ##[group]Setting up auth
+2026-12-13T00:14:20.9782026Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T00:14:20.9823433Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T00:14:21.0231611Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T00:14:21.0268561Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T00:14:21.0469191Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T00:14:21.0514890Z ##[endgroup]
+2026-12-13T00:14:21.0516241Z ##[group]Fetching the repository
+2026-12-13T00:14:21.0530161Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +08087e3617c3d9f0a6044410794313fd36c71b4c:refs/remotes/pull/990/merge
+2026-12-13T00:14:43.7895307Z From https://github.com/techrote/cybersand
+2026-12-13T00:14:43.7896332Z  * [new ref]         08087e3617c3d9f0a6044410794313fd36c71b4c -> pull/990/merge
+2026-12-13T00:14:43.7898854Z ##[endgroup]
+2026-12-13T00:14:43.7899933Z ##[group]Determining the checkout info
+2026-12-13T00:14:43.7900657Z ##[endgroup]
+2026-12-13T00:14:43.7908580Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T00:14:43.7976946Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T00:14:43.8009727Z ##[group]Checking out the ref
+2026-12-13T00:14:43.8014223Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/990/merge
+2026-12-13T00:14:44.9300908Z Updating files:  19% (3195/16330)
+2026-12-13T00:14:45.0519251Z Updating files:  20% (3266/16330)
+2026-12-13T00:14:45.1167061Z Updating files:  21% (3430/16330)
+2026-12-13T00:14:45.1947630Z Updating files:  22% (3593/16330)
+2026-12-13T00:14:45.2191990Z Updating files:  23% (3756/16330)
+2026-12-13T00:14:45.2720796Z Updating files:  24% (3920/16330)
+2026-12-13T00:14:45.2963616Z Updating files:  25% (4083/16330)
+2026-12-13T00:14:45.3451432Z Updating files:  26% (4246/16330)
+2026-12-13T00:14:45.4688985Z Updating files:  27% (4410/16330)
+2026-12-13T00:14:45.5574000Z Updating files:  28% (4573/16330)
+2026-12-13T00:14:45.5718148Z Updating files:  29% (4736/16330)
+2026-12-13T00:14:45.5853626Z Updating files:  30% (4899/16330)
+2026-12-13T00:14:45.6049388Z Updating files:  31% (5063/16330)
+2026-12-13T00:14:45.7162120Z Updating files:  32% (5226/16330)
+2026-12-13T00:14:45.7604584Z Updating files:  33% (5389/16330)
+2026-12-13T00:14:45.7766568Z Updating files:  34% (5553/16330)
+2026-12-13T00:14:45.8048471Z Updating files:  35% (5716/16330)
+2026-12-13T00:14:45.8196434Z Updating files:  36% (5879/16330)
+2026-12-13T00:14:45.8221797Z Updating files:  37% (6043/16330)
+2026-12-13T00:14:45.8551058Z Updating files:  37% (6053/16330)
+2026-12-13T00:14:45.8709660Z Updating files:  38% (6206/16330)
+2026-12-13T00:14:45.9623895Z Updating files:  39% (6369/16330)
+2026-12-13T00:14:45.9685510Z Updating files:  40% (6532/16330)
+2026-12-13T00:14:46.0147888Z Updating files:  41% (6696/16330)
+2026-12-13T00:14:46.0480494Z Updating files:  42% (6859/16330)
+2026-12-13T00:14:46.1403311Z Updating files:  43% (7022/16330)
+2026-12-13T00:14:46.2583427Z Updating files:  44% (7186/16330)
+2026-12-13T00:14:46.3185127Z Updating files:  45% (7349/16330)
+2026-12-13T00:14:46.3712072Z Updating files:  46% (7512/16330)
+2026-12-13T00:14:46.4181819Z Updating files:  47% (7676/16330)
+2026-12-13T00:14:46.4320465Z Updating files:  48% (7839/16330)
+2026-12-13T00:14:46.4460017Z Updating files:  49% (8002/16330)
+2026-12-13T00:14:46.4602109Z Updating files:  50% (8165/16330)
+2026-12-13T00:14:46.4967270Z Updating files:  51% (8329/16330)
+2026-12-13T00:14:46.5111525Z Updating files:  52% (8492/16330)
+2026-12-13T00:14:46.5344068Z Updating files:  53% (8655/16330)
+2026-12-13T00:14:46.5435124Z Updating files:  54% (8819/16330)
+2026-12-13T00:14:46.5750009Z Updating files:  55% (8982/16330)
+2026-12-13T00:14:46.6003818Z Updating files:  56% (9145/16330)
+2026-12-13T00:14:46.6326774Z Updating files:  57% (9309/16330)
+2026-12-13T00:14:46.8042165Z Updating files:  58% (9472/16330)
+2026-12-13T00:14:46.8240919Z Updating files:  59% (9635/16330)
+2026-12-13T00:14:47.0260912Z Updating files:  59% (9640/16330)
+2026-12-13T00:14:47.2265020Z Updating files:  60% (9798/16330)
+2026-12-13T00:14:47.4310524Z Updating files:  61% (9962/16330)
+2026-12-13T00:14:47.4529956Z Updating files:  62% (10125/16330)
+2026-12-13T00:14:47.4757517Z Updating files:  63% (10288/16330)
+2026-12-13T00:14:47.5311951Z Updating files:  64% (10452/16330)
+2026-12-13T00:14:47.5960189Z Updating files:  65% (10615/16330)
+2026-12-13T00:14:47.8468053Z Updating files:  66% (10778/16330)
+2026-12-13T00:14:47.8599297Z Updating files:  66% (10885/16330)
+2026-12-13T00:14:48.0734560Z Updating files:  67% (10942/16330)
+2026-12-13T00:14:48.1507637Z Updating files:  68% (11105/16330)
+2026-12-13T00:14:48.2867155Z Updating files:  69% (11268/16330)
+2026-12-13T00:14:48.2988245Z Updating files:  70% (11431/16330)
+2026-12-13T00:14:48.3136870Z Updating files:  71% (11595/16330)
+2026-12-13T00:14:48.3295514Z Updating files:  72% (11758/16330)
+2026-12-13T00:14:48.3459520Z Updating files:  73% (11921/16330)
+2026-12-13T00:14:48.3638977Z Updating files:  74% (12085/16330)
+2026-12-13T00:14:48.3813084Z Updating files:  75% (12248/16330)
+2026-12-13T00:14:48.3927888Z Updating files:  76% (12411/16330)
+2026-12-13T00:14:48.4066459Z Updating files:  77% (12575/16330)
+2026-12-13T00:14:48.4184665Z Updating files:  78% (12738/16330)
+2026-12-13T00:14:48.4312002Z Updating files:  79% (12901/16330)
+2026-12-13T00:14:48.4390815Z Updating files:  80% (13064/16330)
+2026-12-13T00:14:48.4499208Z Updating files:  81% (13228/16330)
+2026-12-13T00:14:48.4640861Z Updating files:  82% (13391/16330)
+2026-12-13T00:14:48.4766344Z Updating files:  83% (13554/16330)
+2026-12-13T00:14:48.5597217Z Updating files:  84% (13718/16330)
+2026-12-13T00:14:48.5781453Z Updating files:  85% (13881/16330)
+2026-12-13T00:14:48.6200274Z Updating files:  86% (14044/16330)
+2026-12-13T00:14:48.6340682Z Updating files:  87% (14208/16330)
+2026-12-13T00:14:48.6464269Z Updating files:  88% (14371/16330)
+2026-12-13T00:14:48.6594249Z Updating files:  89% (14534/16330)
+2026-12-13T00:14:48.6727257Z Updating files:  90% (14697/16330)
+2026-12-13T00:14:48.6974042Z Updating files:  91% (14861/16330)
+2026-12-13T00:14:48.7227732Z Updating files:  92% (15024/16330)
+2026-12-13T00:14:48.7362738Z Updating files:  93% (15187/16330)
+2026-12-13T00:14:48.7486532Z Updating files:  94% (15351/16330)
+2026-12-13T00:14:48.7625883Z Updating files:  95% (15514/16330)
+2026-12-13T00:14:48.7743046Z Updating files:  96% (15677/16330)
+2026-12-13T00:14:48.7853926Z Updating files:  97% (15841/16330)
+2026-12-13T00:14:48.8210647Z Updating files:  98% (16004/16330)
+2026-12-13T00:14:48.8287212Z Updating files:  98% (16085/16330)
+2026-12-13T00:14:48.8408866Z Updating files:  99% (16167/16330)
+2026-12-13T00:14:48.8409812Z Updating files: 100% (16330/16330)
+2026-12-13T00:14:48.8410412Z Updating files: 100% (16330/16330), done.
+2026-12-13T00:14:48.8744023Z Note: switching to 'refs/remotes/pull/990/merge'.
+2026-12-13T00:14:48.8744567Z 
+2026-12-13T00:14:48.8745849Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T00:14:48.8746536Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T00:14:48.8747264Z state without impacting any branches by switching back to a branch.
+2026-12-13T00:14:48.8747696Z 
+2026-12-13T00:14:48.8748494Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T00:14:48.8749031Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T00:14:48.8749305Z 
+2026-12-13T00:14:48.8749511Z   git switch -c <new-branch-name>
+2026-12-13T00:14:48.8749796Z 
+2026-12-13T00:14:48.8749935Z Or undo this operation with:
+2026-12-13T00:14:48.8750162Z 
+2026-12-13T00:14:48.8750281Z   git switch -
+2026-12-13T00:14:48.8750480Z 
+2026-12-13T00:14:48.8750734Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T00:14:48.8751083Z 
+2026-12-13T00:14:48.8751466Z HEAD is now at 08087e3 Merge a9edbee99d3619c029d5c2604d055d0e9b1490bb into 05e8049054bc3b7ef8c87a809ffd1c57fcba972e
+2026-12-13T00:14:48.9934098Z ##[endgroup]
+2026-12-13T00:14:48.9976366Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T00:14:49.0008908Z 08087e3617c3d9f0a6044410794313fd36c71b4c
+2026-12-13T00:14:49.0270343Z ##[group]Run set -euo pipefail
+2026-12-13T00:14:49.0270796Z [36;1mset -euo pipefail[0m
+2026-12-13T00:14:49.0271318Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-13T00:14:49.0271723Z [36;1mgcc-13 --version[0m
+2026-12-13T00:14:49.0272106Z [36;1mg++-13 --version[0m
+2026-12-13T00:14:49.0272420Z [36;1mld --version[0m
+2026-12-13T00:14:49.0273227Z [36;1mmake --version[0m
+2026-12-13T00:14:49.0308318Z shell: /usr/bin/bash -e {0}
+2026-12-13T00:14:49.0308786Z env:
+2026-12-13T00:14:49.0309098Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T00:14:49.0309455Z   CC: gcc-13
+2026-12-13T00:14:49.0309785Z   CXX: g++-13
+2026-12-13T00:14:49.0310070Z ##[endgroup]
+2026-12-13T00:14:49.0906638Z gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-13T00:14:49.1131752Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-13T00:14:49.1132747Z This is free software; see the source for copying conditions.  There is NO
+2026-12-13T00:14:49.1133841Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-13T00:14:49.1134321Z 
+2026-12-13T00:14:49.1134787Z g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-13T00:14:49.1135486Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-13T00:14:49.1136040Z This is free software; see the source for copying conditions.  There is NO
+2026-12-13T00:14:49.1136857Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-13T00:14:49.1137196Z 
+2026-12-13T00:14:49.1245414Z GNU ld (GNU Binutils for Ubuntu) 2.42
+2026-12-13T00:14:49.1246193Z Copyright (C) 2024 Free Software Foundation, Inc.
+2026-12-13T00:14:49.1246999Z This program is free software; you may redistribute it under the terms of
+2026-12-13T00:14:49.1247906Z the GNU General Public License version 3 or (at your option) a later version.
+2026-12-13T00:14:49.1248405Z This program has absolutely no warranty.
+2026-12-13T00:14:49.1269619Z GNU Make 4.3
+2026-12-13T00:14:49.1270346Z Built for x86_64-pc-linux-gnu
+2026-12-13T00:14:49.1270999Z Copyright (C) 1988-2020 Free Software Foundation, Inc.
+2026-12-13T00:14:49.1271827Z License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+2026-12-13T00:14:49.1272786Z This is free software: you are free to change and redistribute it.
+2026-12-13T00:14:49.1273490Z There is NO WARRANTY, to the extent permitted by law.
+2026-12-13T00:14:49.1346614Z ##[group]Run set -euo pipefail
+2026-12-13T00:14:49.1347075Z [36;1mset -euo pipefail[0m
+2026-12-13T00:14:49.1347523Z [36;1mmkdir -p "build/native-parallel/$SUITE"[0m
+2026-12-13T00:14:49.1348040Z [36;1m# Preserve the original first failing command's exit, including 124.[0m
+2026-12-13T00:14:49.1348603Z [36;1m# The inner shell still stops at that command; no retry is introduced.[0m
+2026-12-13T00:14:49.1349068Z [36;1mset +e[0m
+2026-12-13T00:14:49.1349359Z [36;1m([0m
+2026-12-13T00:14:49.1349677Z [36;1m  set -euo pipefail[0m
+2026-12-13T00:14:49.1350210Z [36;1m  echo "source_sha=$GITHUB_SHA suite=$SUITE run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"[0m
+2026-12-13T00:14:49.1350809Z [36;1m  echo "compiler=$(g++-13 --version | head -n 1)"[0m
+2026-12-13T00:14:49.1351254Z [36;1m  python3 tools/ci/run_timed_command.py \[0m
+2026-12-13T00:14:49.1351756Z [36;1m    --policy-key native_suite_seconds --label "native-family-$SUITE" \[0m
+2026-12-13T00:14:49.1352404Z [36;1m    --timeout-seconds "$FAMILY_TIMEOUT_SECONDS" \[0m
+2026-12-13T00:14:49.1353066Z [36;1m    --output-dir "build/native-parallel/$SUITE/family" -- \[0m
+2026-12-13T00:14:49.1353637Z [36;1m    bash tools/ci/run_native_family.sh "$SUITE" "build/native-parallel/$SUITE"[0m
+2026-12-13T00:14:49.1354137Z [36;1m  echo "Native family passed: $SUITE"[0m
+2026-12-13T00:14:49.1354541Z [36;1m) 2>&1 | tee "build/native-parallel/$SUITE/run.log"[0m
+2026-12-13T00:14:49.1355403Z [36;1moriginal_status=("${PIPESTATUS[@]}")[0m
+2026-12-13T00:14:49.1355774Z [36;1mset -e[0m
+2026-12-13T00:14:49.1356267Z [36;1mprintf '%s\n' "${original_status[0]}" > "build/native-parallel/$SUITE/family-exit-code.txt"[0m
+2026-12-13T00:14:49.1356938Z [36;1mprintf '%s\n' "${original_status[1]}" > "build/native-parallel/$SUITE/log-capture-exit-code.txt"[0m
+2026-12-13T00:14:49.1357473Z [36;1mif [ "${original_status[0]}" -ne 0 ]; then[0m
+2026-12-13T00:14:49.1357918Z [36;1m  exit "${original_status[0]}"[0m
+2026-12-13T00:14:49.1358289Z [36;1mfi[0m
+2026-12-13T00:14:49.1358596Z [36;1mexit "${original_status[1]}"[0m
+2026-12-13T00:14:49.1390912Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T00:14:49.1391496Z env:
+2026-12-13T00:14:49.1391851Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T00:14:49.1392223Z   CC: gcc-13
+2026-12-13T00:14:49.1392642Z   CXX: g++-13
+2026-12-13T00:14:49.1392984Z   SUITE: presentation-domain
+2026-12-13T00:14:49.1393368Z   FAMILY_TIMEOUT_SECONDS: 7880
+2026-12-13T00:14:49.1393705Z ##[endgroup]
+2026-12-13T00:14:49.1490368Z source_sha=08087e3617c3d9f0a6044410794313fd36c71b4c suite=presentation-domain run=49039099976 attempt=1
+2026-12-13T00:14:49.1501676Z compiler=g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-13T00:14:59.1975813Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -Werror -pthread native/tests/test_presentation_material_domain.cpp -o build/test_presentation_material_domain
+2026-12-13T00:14:59.1976713Z ./build/test_presentation_material_domain
+2026-12-13T00:14:59.1977464Z MATERIAL_DOMAIN checks=66354 failures=0 full_2048x1024_scan_p50_ms=2.366447 p95_ms=2.483075
+2026-12-13T00:14:59.1978127Z EXECUTION_TIMING presentation-domain-presentation-domain-test: passed 2.680s exit=0
+2026-12-13T00:14:59.1979258Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined native/tests/test_presentation_material_domain.cpp -o build/test_presentation_material_domain_sanitized
+2026-12-13T00:14:59.1980442Z UBSAN_OPTIONS=halt_on_error=1 ./build/test_presentation_material_domain_sanitized
+2026-12-13T00:14:59.1981248Z MATERIAL_DOMAIN checks=66354 failures=0 full_2048x1024_scan_p50_ms=10.526940 p95_ms=14.949405
+2026-12-13T00:14:59.1981920Z EXECUTION_TIMING presentation-domain-presentation-domain-sanitize: passed 4.056s exit=0
+2026-12-13T00:14:59.1982766Z EXECUTION_TIMING native-family-presentation-domain: passed 8.942s exit=0
+2026-12-13T00:14:59.2054961Z Native family passed: presentation-domain
+2026-12-13T00:14:59.3316040Z ##[group]Run python3 tools/ci/verify_native_shards.py record \
+2026-12-13T00:14:59.3316673Z [36;1mpython3 tools/ci/verify_native_shards.py record \[0m
+2026-12-13T00:14:59.3317156Z [36;1m  --suite "$SUITE" --outcome "$SUITE_OUTCOME" \[0m
+2026-12-13T00:14:59.3317634Z [36;1m  --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \[0m
+2026-12-13T00:14:59.3318164Z [36;1m  --run-attempt "$GITHUB_RUN_ATTEMPT" --output build/native-parallel[0m
+2026-12-13T00:14:59.3346193Z shell: /usr/bin/bash -e {0}
+2026-12-13T00:14:59.3346604Z env:
+2026-12-13T00:14:59.3346952Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T00:14:59.3347302Z   CC: gcc-13
+2026-12-13T00:14:59.3347681Z   CXX: g++-13
+2026-12-13T00:14:59.3348042Z   SUITE: presentation-domain
+2026-12-13T00:14:59.3348388Z   SUITE_OUTCOME: success
+2026-12-13T00:14:59.3348721Z ##[endgroup]
+2026-12-13T00:15:00.4018983Z {
+2026-12-13T00:15:00.4019473Z   "command_outputs": {
+2026-12-13T00:15:00.4020237Z     "commands/presentation-domain-sanitize/command.log": {
+2026-12-13T00:15:00.4020694Z       "bytes": 431,
+2026-12-13T00:15:00.4021210Z       "sha256": "1d79de355cf881d165c6f786e84832681edaf747f11f2a9fe41a28ad44bb1d5d"
+2026-12-13T00:15:00.4021661Z     },
+2026-12-13T00:15:00.4022038Z     "commands/presentation-domain-sanitize/performance.jsonl": {
+2026-12-13T00:15:00.4022629Z       "bytes": 2762,
+2026-12-13T00:15:00.4023081Z       "sha256": "607b5da241dfbfe0763fbd7bc92902897de9ba0efea06cbeb0c241b16b64e74d"
+2026-12-13T00:15:00.4023581Z     },
+2026-12-13T00:15:00.4023928Z     "commands/presentation-domain-sanitize/receipt.json": {
+2026-12-13T00:15:00.4024351Z       "bytes": 2250,
+2026-12-13T00:15:00.4024802Z       "sha256": "31628b8f751f8fb5ed1ac4794899f6f03965af8612a491c3917f7ea2804fa4bb"
+2026-12-13T00:15:00.4025231Z     },
+2026-12-13T00:15:00.4025569Z     "commands/presentation-domain-test/command.log": {
+2026-12-13T00:15:00.4025936Z       "bytes": 334,
+2026-12-13T00:15:00.4026331Z       "sha256": "8c2edfb417aa165007564d7db93dcc482fdc38ef698fe2f1769005b0c0d60d11"
+2026-12-13T00:15:00.4026819Z     },
+2026-12-13T00:15:00.4027186Z     "commands/presentation-domain-test/performance.jsonl": {
+2026-12-13T00:15:00.4027593Z       "bytes": 2764,
+2026-12-13T00:15:00.4027988Z       "sha256": "59177ced3d42779ed431cbb589ecc5ab253a19f618d3b8eca3b85edecbbaaa8d"
+2026-12-13T00:15:00.4028409Z     },
+2026-12-13T00:15:00.4028784Z     "commands/presentation-domain-test/receipt.json": {
+2026-12-13T00:15:00.4029147Z       "bytes": 2142,
+2026-12-13T00:15:00.4029545Z       "sha256": "e0d1910f2a46b8732316510f6649bdf20cfc3d134c4ea7df63dcf01d2390417e"
+2026-12-13T00:15:00.4029988Z     },
+2026-12-13T00:15:00.4030261Z     "family/command.log": {
+2026-12-13T00:15:00.4030638Z       "bytes": 937,
+2026-12-13T00:15:00.4031034Z       "sha256": "b513b89af2e7ae7dbe8a2e3911ed3e832d33aeeb41c0e233b42b0435cfe1a4d0"
+2026-12-13T00:15:00.4031469Z     },
+2026-12-13T00:15:00.4031762Z     "family/performance.jsonl": {
+2026-12-13T00:15:00.4032083Z       "bytes": 2747,
+2026-12-13T00:15:00.4032685Z       "sha256": "dbf1afd2ffad08d92fad011c5c382c49360f6452a1c453423163d2399390c4a7"
+2026-12-13T00:15:00.4033156Z     },
+2026-12-13T00:15:00.4033423Z     "family/receipt.json": {
+2026-12-13T00:15:00.4033769Z       "bytes": 2206,
+2026-12-13T00:15:00.4034171Z       "sha256": "201cc0b131ce2e5dbfa2559debf838b7a16a5552227a03fb4c687df1a40534b1"
+2026-12-13T00:15:00.4034694Z     }
+2026-12-13T00:15:00.4034954Z   },
+2026-12-13T00:15:00.4035209Z   "errors": [],
+2026-12-13T00:15:00.4035579Z   "event_sha": "08087e3617c3d9f0a6044410794313fd36c71b4c",
+2026-12-13T00:15:00.4035959Z   "exit_code_sha256": {
+2026-12-13T00:15:00.4036676Z     "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-13T00:15:00.4037266Z     "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-13T00:15:00.4037715Z   },
+2026-12-13T00:15:00.4037995Z   "exit_codes": {
+2026-12-13T00:15:00.4038316Z     "family": 0,
+2026-12-13T00:15:00.4038624Z     "log_capture": 0
+2026-12-13T00:15:00.4038915Z   },
+2026-12-13T00:15:00.4039319Z   "job_outcome": "success",
+2026-12-13T00:15:00.4039642Z   "log_bytes": 1212,
+2026-12-13T00:15:00.4039959Z   "log_present": true,
+2026-12-13T00:15:00.4040386Z   "log_sha256": "444ffb4bb741bbe8d5cdf199c8e1fa8ae6da3f7540e3c1b187cdcdcc9038102a",
+2026-12-13T00:15:00.4040877Z   "run_attempt": 1,
+2026-12-13T00:15:00.4041160Z   "run_id": 49039099976,
+2026-12-13T00:15:00.4041470Z   "runner_os": "Linux",
+2026-12-13T00:15:00.4041863Z   "schema": "cybersand-native-shard-v2",
+2026-12-13T00:15:00.4042196Z   "scientific_outputs": {},
+2026-12-13T00:15:00.4042712Z   "source_delta_paths": [],
+2026-12-13T00:15:00.4043164Z   "source_fingerprints": {
+2026-12-13T00:15:00.4043621Z     "command_runner": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+2026-12-13T00:15:00.4044276Z     "execution_policy": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+2026-12-13T00:15:00.4044882Z     "makefile": "d6a7fccb6ad4c9f4a219ed31ce5467b431cc2cc1570c60d336bd7fa87428c105",
+2026-12-13T00:15:00.4045549Z     "native_execution_policy": "2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d",
+2026-12-13T00:15:00.4046315Z     "native_family": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+2026-12-13T00:15:00.4046980Z     "native_watchdog_tests": "3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b",
+2026-12-13T00:15:00.4047779Z     "physics_cli": "ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908",
+2026-12-13T00:15:00.4048431Z     "presentation_domain_header": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+2026-12-13T00:15:00.4049114Z     "presentation_domain_test": "4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a",
+2026-12-13T00:15:00.4049793Z     "test_registry": "f7af44a1e0aaebb189fcc0af5abc7f98d2e845dbb5a7638947b06e3ea21e235d",
+2026-12-13T00:15:00.4050396Z     "verifier": "04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50",
+2026-12-13T00:15:00.4051019Z     "verifier_tests": "ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00",
+2026-12-13T00:15:00.4051643Z     "watchdog_policy": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+2026-12-13T00:15:00.4052245Z     "workflow": "480462e572e4c6ad8d2cd32be341d839e3c8557c3669a90f5a027f75e8ab02cd",
+2026-12-13T00:15:00.4053318Z     "worldgen_inventory": "1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7"
+2026-12-13T00:15:00.4053774Z   },
+2026-12-13T00:15:00.4054454Z   "source_sha": "08087e3617c3d9f0a6044410794313fd36c71b4c",
+2026-12-13T00:15:00.4054899Z   "source_tree": "160492eaec86b328453b2e96c35defc6a6161390",
+2026-12-13T00:15:00.4055316Z   "suite": "presentation-domain"
+2026-12-13T00:15:00.4055634Z }
+2026-12-13T00:15:00.4244451Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T00:15:00.4244945Z with:
+2026-12-13T00:15:00.4245302Z   name: native-shard-presentation-domain-49039099976-1
+2026-12-13T00:15:00.4246110Z   path: build/native-parallel/
+build/physics-cli-validation/
+build/worldgen-showcase-logs/
+build/stage3b-validation-*.json
+
+2026-12-13T00:15:00.4246760Z   if-no-files-found: error
+2026-12-13T00:15:00.4247086Z   retention-days: 90
+2026-12-13T00:15:00.4247405Z   compression-level: 6
+2026-12-13T00:15:00.4247713Z   overwrite: false
+2026-12-13T00:15:00.4248059Z   include-hidden-files: false
+2026-12-13T00:15:00.4248378Z env:
+2026-12-13T00:15:00.4248656Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T00:15:00.4249024Z   CC: gcc-13
+2026-12-13T00:15:00.4249309Z   CXX: g++-13
+2026-12-13T00:15:00.4249668Z ##[endgroup]
+2026-12-13T00:15:00.8276422Z (node:2515) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T00:15:00.8277431Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T00:15:00.8417720Z With the provided path, there will be 13 files uploaded
+2026-12-13T00:15:00.8418729Z Artifact name is valid!
+2026-12-13T00:15:00.8419281Z Root directory input is valid!
+2026-12-13T00:15:01.3213219Z Beginning upload of artifact content to blob storage
+2026-12-13T00:15:01.3801943Z (node:2515) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T00:15:01.5108636Z Uploaded bytes 12877
+2026-12-13T00:15:01.5538501Z Finished uploading artifact content to blob storage!
+2026-12-13T00:15:01.5539462Z SHA256 digest of uploaded artifact zip is d7295082cdd9d73c97d532a88190820f14f4d89050860888e87684ee83f5026d
+2026-12-13T00:15:01.5540687Z Finalizing artifact upload
+2026-12-13T00:15:01.8784442Z Artifact native-shard-presentation-domain-49039099976-1.zip successfully finalized. Artifact ID 16647060503
+2026-12-13T00:15:01.8786012Z Artifact native-shard-presentation-domain-49039099976-1 has been successfully uploaded! Final size is 12877 bytes. Artifact ID is 16647060503
+2026-12-13T00:15:01.8791670Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/49039099976/artifacts/16647060503
+2026-12-13T00:15:01.9727461Z Post job cleanup.
+2026-12-13T00:15:02.0599107Z [command]/usr/bin/git version
+2026-12-13T00:15:02.0640039Z git version 2.56.1
+2026-12-13T00:15:02.0675228Z Temporarily overriding HOME='/home/runner/work/_temp/0d22374a-77bd-4e8e-8335-7b68b155b02d' before making global git config changes
+2026-12-13T00:15:02.0676946Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T00:15:02.0680491Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-13T00:15:02.0729494Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T00:15:02.0765609Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T00:15:02.1049670Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T00:15:02.1084233Z http.https://github.com/.extraheader
+2026-12-13T00:15:02.1095882Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T00:15:02.1143594Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T00:15:02.1536864Z Cleaning up orphan processes
+2026-12-13T00:15:02.1921708Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

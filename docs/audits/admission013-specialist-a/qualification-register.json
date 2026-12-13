@@ -1,0 +1,2455 @@
+{
+  "schema": "cybersand-admission013-native-wave-qualification-register-v2",
+  "last_observed_utc": "2026-12-13T00:16:19Z",
+  "status": "QUALIFICATION_IN_PROGRESS_NOT_ADMISSION",
+  "repository": "techrote/cybersand",
+  "authority": {
+    "pr": 976,
+    "head": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+    "tree": "b8afbb6a3d2531737982215ae5995cb86deddb48",
+    "source_metadata_parent": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+    "combined_code_tree": "160492eaec86b328453b2e96c35defc6a6161390"
+  },
+  "original_failures": {
+    "wave_run": 49026069612,
+    "native_run": 49026069578,
+    "original_head": "144405449fbf9c6d500a44c4413e7097238f512d",
+    "preserved": true,
+    "jobs": {
+      "wave": [
+        {
+          "id": 150798749890,
+          "name": "Wave Flow tsan",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 49026069612,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run concurrent, conservation and C ABI regressions",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Retain original source and sanitizer results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 150798750085,
+          "name": "Wave Flow normal",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 49026069612,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run concurrent, conservation and C ABI regressions",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Retain original source and sanitizer results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 150798750102,
+          "name": "Windows Wave Flow correctness",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 49026069612,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Allow the original retained evidence paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Build and execute source-matched MSVC native suite",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Build complete tick comparison executable",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Measure matched complete native ticks including negative results",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Retain Windows native evidence and available measurements",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 150798750115,
+          "name": "Wave Flow asan-ubsan",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 49026069612,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run concurrent, conservation and C ABI regressions",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Retain original source and sanitizer results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 150798750792,
+          "name": "Paired default-off Water against accepted main",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 49026069612,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "native": [
+        {
+          "id": 150798749008,
+          "name": "Native evidence and provider policy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Derive complete family and hosted job allowances",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Check hosted provider and evidence failure controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Preserve Native policy check results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 150798750918,
+          "name": "ready validation scope",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 150799213314,
+          "name": "Native family / presentation-domain",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150799213318,
+          "name": "Native family / worldgen",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150799213324,
+          "name": "Native family / soliding-asan",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150799213342,
+          "name": "Native family / asan-ubsan",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150799213351,
+          "name": "Native family / native-normal",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150799213360,
+          "name": "Native family / tsan",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150799213374,
+          "name": "Native family / soliding-normal",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150809666741,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 49026069578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out exact verifier source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Download all original family evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify complete exact-source Native qualification",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 4
+            },
+            {
+              "name": "Retain Native aggregate proof and failures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Retain advisory history across comparable native runs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Publish native execution performance observations",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Check out exact verifier source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "corrections": {
+    "prepared": {
+      "tip": "2a20689367b686054a93f213b583784aab8e32ad",
+      "tree": "0311b33cc0e2cdcdd7a59c7aadf0ebdfc96de166",
+      "changes": [
+        "CYPS6 save/restore assertions and exact resumed continuation while retaining unsupported refusals",
+        "Pure compile-time material membership rather than sanitizer-invalid global pointer constant expression; runtime lookup assertions preserved"
+      ]
+    },
+    "godot_wave_b2": {
+      "commit": "7ee29245b7153198b0708765711c5c137aedd6e2",
+      "tree": "3c5ad895df7dc8e0bf16dd5fc93815ea8c61b712",
+      "classification": "apparatus",
+      "contract": {
+        "diagnostic_b2_hash": 2,
+        "diagnostic_b2_format": 2,
+        "ballistic_pressure_hash": 4,
+        "ballistic_pressure_format": 4,
+        "wave_hash": 6,
+        "wave_format": 6,
+        "actual_material_primitives_hash": 8,
+        "actual_material_primitives_format": 0
+      },
+      "widened_version_ranges": false
+    },
+    "m5_original_context": {
+      "commit": "c4f3ddce6c768fcc2c3325aabe1ece6a378d8022",
+      "tree": "51d368cf2a6e3b8f2ad212aad6be17bcd2ee5947",
+      "classification": "apparatus",
+      "original_generator_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+      "immutable_inputs_per_engine": 405,
+      "engines": [
+        "Full",
+        "Compact",
+        "Debris"
+      ],
+      "total_process_cases": 1215,
+      "intervals": 120,
+      "segments": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "workers": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "scientific_negative_outcomes_retained": true
+    },
+    "native_corner": {
+      "commit": "567b0f7924fdae5a5600a0c1de0509304aeab65c",
+      "local_equivalent": "233c9866833fdd8c8284d975fc701918664eb63e",
+      "tree": "b35568a49ffe52d44388a16ed271ac76ff2317c1",
+      "classification": "narrow_product_repair",
+      "effect": "Admit same-owner raster-corner ambiguity only after existing authenticated all-owner physical narrowphase proves one unique contact.",
+      "retained_refusals": [
+        "static raster ties",
+        "distinct-owner raster ties",
+        "simultaneous physical contacts",
+        "identity mismatch",
+        "initial penetration"
+      ],
+      "unchanged": [
+        "impulses",
+        "quantization",
+        "energy guards",
+        "storage guards",
+        "receipt guards",
+        "capacity limits"
+      ],
+      "independently_reviewed_by": [
+        "principal",
+        "specialist_c"
+      ],
+      "both_runtimes_rebuilt": true
+    }
+  },
+  "producer_authentication": {
+    "run": 49037959067,
+    "source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+    "tree": "6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d",
+    "status": "SUCCESS",
+    "reports": [
+      {
+        "all_executable_formats_authenticated": true,
+        "all_runtime_members_authenticated": true,
+        "archive_bytes": 19724501,
+        "artifact_id": 16644259581,
+        "artifact_name": "baseline010-runtime-linux-49037959067-1",
+        "compiled_inputs_count": 299,
+        "complete_compiled_inputs_equal": true,
+        "complete_definition_inputs_equal": true,
+        "consumer_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+        "consumer_tree": "160492eaec86b328453b2e96c35defc6a6161390",
+        "custody": {
+          "accepted_runtime_publication": false,
+          "build_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+          "candidate_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "candidate_tree": "160492eaec86b328453b2e96c35defc6a6161390",
+          "inputs": 239,
+          "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+          "ok": true
+        },
+        "inspector_context": {
+          "GITHUB_EVENT_NAME": "pull_request",
+          "GITHUB_REF": "refs/pull/991/merge",
+          "GITHUB_REPOSITORY": "techrote/cybersand",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49041874468",
+          "GITHUB_SHA": "8a3308ee7aab5ab9603c158a2eb6ba9459ff3560",
+          "GITHUB_WORKFLOW_REF": "techrote/cybersand/.github/workflows/admission013-runtime-inspection.yml@refs/pull/991/merge"
+        },
+        "native_candidate_manifest_sha256": "2f63eab97a4a868a124e5558f3a70cae67fd6aa36cd7c4d54b0ca77f4afe73fc",
+        "native_definition_inputs_count": 52,
+        "native_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+        "native_input_custody_sha256": "a1c5959abee9a8ce7a5c7f0ce3d89e4c1389328e591f95617b1fa31aef9db185",
+        "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+        "native_source_inputs_count": 228,
+        "platform": "linux",
+        "producer_attempt": 1,
+        "producer_run": 49037959067,
+        "producer_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "producer_tree": "6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d",
+        "runtime_manifest_sha256": "2840b9bee6bc19e610125161c0d4d7b39454cf393361b31ecee90c45025c2547",
+        "runtime_publication_performed": false,
+        "runtime_relabelled": false,
+        "status": "PASS",
+        "swarm_cli_sha256": "2d1b09c3d49fcdecbcabe467df6cb07e19b885454602f719d43f5ba0805521aa",
+        "target_os_execution_performed": false,
+        "zip_sha256": "95fb3ce11eb1f28c9326d8d7a53c85e29a01233fe984f4f3aabe2e50c5c9a0c4"
+      },
+      {
+        "all_executable_formats_authenticated": true,
+        "all_runtime_members_authenticated": true,
+        "archive_bytes": 21554526,
+        "artifact_id": 16645495940,
+        "artifact_name": "baseline010-runtime-windows-49037959067-1",
+        "compiled_inputs_count": 299,
+        "complete_compiled_inputs_equal": true,
+        "complete_definition_inputs_equal": true,
+        "consumer_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+        "consumer_tree": "160492eaec86b328453b2e96c35defc6a6161390",
+        "custody": {
+          "accepted_runtime_publication": false,
+          "build_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+          "candidate_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "candidate_tree": "160492eaec86b328453b2e96c35defc6a6161390",
+          "inputs": 239,
+          "native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+          "ok": true
+        },
+        "inspector_context": {
+          "GITHUB_EVENT_NAME": "pull_request",
+          "GITHUB_REF": "refs/pull/991/merge",
+          "GITHUB_REPOSITORY": "techrote/cybersand",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49041874468",
+          "GITHUB_SHA": "8a3308ee7aab5ab9603c158a2eb6ba9459ff3560",
+          "GITHUB_WORKFLOW_REF": "techrote/cybersand/.github/workflows/admission013-runtime-inspection.yml@refs/pull/991/merge"
+        },
+        "native_candidate_manifest_sha256": "046d6e5606c26fb38d0dd9ac9941d28480048fbce43a3d1e661fa9b16b5c35e0",
+        "native_definition_inputs_count": 52,
+        "native_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+        "native_input_custody_sha256": "17f5329afdcb54f9d850fdbbe40cf40b75040f131807e2b6e8475a3e4b5eb470",
+        "native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+        "native_source_inputs_count": 228,
+        "platform": "windows",
+        "producer_attempt": 1,
+        "producer_run": 49037959067,
+        "producer_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "producer_tree": "6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d",
+        "runtime_manifest_sha256": "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af",
+        "runtime_publication_performed": false,
+        "runtime_relabelled": false,
+        "status": "PASS",
+        "swarm_cli_sha256": "c5d08823456262ecede8fb4ab56002163a249050d6e5f4aab64027c173a06b8b",
+        "target_os_execution_performed": false,
+        "zip_sha256": "edd88cfad29dcd5af634808fcb137cbc422a10f2b18340e866046d26309e8d2e"
+      }
+    ],
+    "inspection": {
+      "run": 49041874468,
+      "job": 150849967732,
+      "head": "96824e559e73bc35b6376537d99b0e04e2feceb1",
+      "actual_workflow_commit": "8a3308ee7aab5ab9603c158a2eb6ba9459ff3560",
+      "artifact_id": 16645796134,
+      "artifact_bytes": 375395,
+      "artifact_sha256": "38e0bda3a0651f0fe9ac53f9feba57ba2901be40782e8eedb82ce0b0af00a3d8",
+      "status": "SUCCESS",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "whole_original_archives_verified": true,
+      "all_members_verified": true,
+      "all_299_compiled_inputs_equal": true,
+      "all_52_definition_inputs_equal": true,
+      "local_windows_zip_verification_claimed": false
+    }
+  },
+  "current_qualification": {
+    "wave": {
+      "run": 49039100099,
+      "head_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+      "tree": "160492eaec86b328453b2e96c35defc6a6161390",
+      "status": "SUCCESS",
+      "test_count_each": 34,
+      "jobs": [
+        {
+          "platform": "windows",
+          "id": 150840951952,
+          "status": "SUCCESS"
+        },
+        {
+          "platform": "asan-ubsan",
+          "id": 150840952161,
+          "status": "SUCCESS"
+        },
+        {
+          "platform": "normal",
+          "id": 150840952220,
+          "status": "SUCCESS"
+        },
+        {
+          "platform": "tsan",
+          "id": 150840952250,
+          "status": "SUCCESS"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16645597435,
+          "name": "wave-native-tsan-49039100099-1",
+          "size_in_bytes": 4122,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645597435",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645597435/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:44:05Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-12T23:44:05Z",
+          "digest": "sha256:526a538c8c58c2a6c0a7ac85b39d3c36774a3849086165a67113b65e5be8e428",
+          "workflow_run": {
+            "id": 49039100099,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16645381722,
+          "name": "wave-native-asan-ubsan-49039100099-1",
+          "size_in_bytes": 4512,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645381722",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645381722/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:39:29Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-12T23:39:29Z",
+          "digest": "sha256:205a40fe0d4fec9d449797e17fd88504b5f129905a60d3109988f1da367bd534",
+          "workflow_run": {
+            "id": 49039100099,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16644703629,
+          "name": "wave-native-windows-correctness-49039100099-1",
+          "size_in_bytes": 2947,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16644703629",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16644703629/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:31:22Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-12T23:31:22Z",
+          "digest": "sha256:b81af17ba676b26ee9e877aa0371896a6c239e1cb13d1f17dba9ac7c227f5dd8",
+          "workflow_run": {
+            "id": 49039100099,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16644609889,
+          "name": "wave-native-normal-49039100099-1",
+          "size_in_bytes": 4065,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16644609889",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16644609889/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:36:26Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-12T23:36:26Z",
+          "digest": "sha256:5beb9aaacde0cd0424e9610f77bc923ffca22124fdad4b77f7b55a1cffb7d181",
+          "workflow_run": {
+            "id": 49039100099,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        }
+      ]
+    },
+    "native": {
+      "run": 49039099976,
+      "pr_head_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+      "actual_execution_commit": "08087e3617c3d9f0a6044410794313fd36c71b4c",
+      "actual_execution_tree": "160492eaec86b328453b2e96c35defc6a6161390",
+      "tree_equal_to_pr_head": true,
+      "status": "SEVEN_FAMILIES_SUCCESS_AGGREGATE_PENDING",
+      "required_families": 7,
+      "aggregate_required": true,
+      "jobs": [
+        {
+          "id": 150840952150,
+          "name": "Native evidence and provider policy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150840953308,
+          "name": "ready validation scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 150845926535,
+          "name": "Native family / worldgen",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150845926551,
+          "name": "Native family / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150845926580,
+          "name": "Native family / native-normal",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150845926582,
+          "name": "Native family / presentation-domain",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150845926600,
+          "name": "Native family / soliding-asan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150845926603,
+          "name": "Native family / tsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150845926609,
+          "name": "Native family / soliding-normal",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150858914348,
+          "name": "native",
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16647060503,
+          "name": "native-shard-presentation-domain-49039099976-1",
+          "size_in_bytes": 12877,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16647060503",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16647060503/zip",
+          "expired": false,
+          "created_at": "2026-12-13T00:15:01Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-13T00:15:01Z",
+          "digest": "sha256:d7295082cdd9d73c97d532a88190820f14f4d89050860888e87684ee83f5026d",
+          "workflow_run": {
+            "id": 49039099976,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16646950727,
+          "name": "native-shard-worldgen-49039099976-1",
+          "size_in_bytes": 182084,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16646950727",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16646950727/zip",
+          "expired": false,
+          "created_at": "2026-12-13T00:15:24Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-13T00:15:24Z",
+          "digest": "sha256:17ecb7c3fe2b31f9a911dd267feee5342f695ae110d7994e04326b53021c8fe0",
+          "workflow_run": {
+            "id": 49039099976,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16646178950,
+          "name": "native-shard-tsan-49039099976-1",
+          "size_in_bytes": 38510,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16646178950",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16646178950/zip",
+          "expired": false,
+          "created_at": "2026-12-13T00:09:33Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-13T00:09:33Z",
+          "digest": "sha256:768a1bcb190a05167438fc63c52c96cb6eb7fb2399583a3cf7bdaf7d3261d760",
+          "workflow_run": {
+            "id": 49039099976,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16646008522,
+          "name": "native-shard-soliding-asan-49039099976-1",
+          "size_in_bytes": 22867,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16646008522",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16646008522/zip",
+          "expired": false,
+          "created_at": "2026-12-13T00:14:25Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-13T00:14:25Z",
+          "digest": "sha256:bad935f8245ce8615d26b982467903957de8ce28444adf39d1fddfa4aac56f42",
+          "workflow_run": {
+            "id": 49039099976,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16645913615,
+          "name": "native-shard-soliding-normal-49039099976-1",
+          "size_in_bytes": 85762,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645913615",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645913615/zip",
+          "expired": false,
+          "created_at": "2026-12-13T00:12:25Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-13T00:12:25Z",
+          "digest": "sha256:ed4dcc9e809de304ced4cd95d47ee364d1bc42802f8dbcbb24db53c9b48da231",
+          "workflow_run": {
+            "id": 49039099976,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16645811128,
+          "name": "native-shard-native-normal-49039099976-1",
+          "size_in_bytes": 56637,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645811128",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645811128/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:50:00Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-12T23:50:00Z",
+          "digest": "sha256:c2f27e1ae492ea1762a03a8d820617c6785f1ad0038dcc0ff643691a12c6d63f",
+          "workflow_run": {
+            "id": 49039099976,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16645659712,
+          "name": "native-shard-asan-ubsan-49039099976-1",
+          "size_in_bytes": 40798,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645659712",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16645659712/zip",
+          "expired": false,
+          "created_at": "2026-12-13T00:08:34Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-13T00:08:34Z",
+          "digest": "sha256:6561d6b049b07c4cde3c817b8a8d386d4d08090a6b7e4d584711b36fc288e00d",
+          "workflow_run": {
+            "id": 49039099976,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        },
+        {
+          "id": 16644843077,
+          "name": "native-policy-49039099976-1",
+          "size_in_bytes": 18635,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16644843077",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16644843077/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:31:46Z",
+          "expires_at": "2027-03-12T23:15:51Z",
+          "updated_at": "2026-12-12T23:31:46Z",
+          "digest": "sha256:bc8965481d78bdb72deff203fb8ade5d89fd7242e7ac578bde00687108b0867e",
+          "workflow_run": {
+            "id": 49039099976,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-combined-a9edbee9",
+            "head_sha": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+          }
+        }
+      ]
+    }
+  },
+  "prepared_qualification": {
+    "native": {
+      "run": 49035796542,
+      "pr_head": "2a20689367b686054a93f213b583784aab8e32ad",
+      "actual_execution_commit": "c1267b4a385345997f71d044e2e6d57417897eb2",
+      "actual_execution_tree": "0311b33cc0e2cdcdd7a59c7aadf0ebdfc96de166",
+      "tree_equals_pr_head": true,
+      "status": "SUCCESS",
+      "jobs": [
+        {
+          "id": 150830217363,
+          "name": "Native evidence and provider policy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Derive complete family and hosted job allowances",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Check hosted provider and evidence failure controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Preserve Native policy check results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 150830218592,
+          "name": "ready validation scope",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 150830614474,
+          "name": "Native family / soliding-normal",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150830614511,
+          "name": "Native family / worldgen",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150830614520,
+          "name": "Native family / soliding-asan",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150830614539,
+          "name": "Native family / tsan",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150830614551,
+          "name": "Native family / presentation-domain",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150830614562,
+          "name": "Native family / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150830614665,
+          "name": "Native family / native-normal",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record compiler, linker and exact source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Execute complete test family with shared watchdogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain original family outcome and source fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve original family logs and scientific outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Check out source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 150838649648,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796542,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out exact verifier source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Download all original family evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify complete exact-source Native qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Retain Native aggregate proof and failures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Retain advisory history across comparable native runs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Publish native execution performance observations",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Check out exact verifier source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16644215375,
+          "name": "native-shard-worldgen-49035796542-1",
+          "size_in_bytes": 182129,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16644215375",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16644215375/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:05:30Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T23:05:30Z",
+          "digest": "sha256:7be702f7955ab7cc129e7d7f2a3ff769c2b6c16e4212281098fbc09e1f4444a8",
+          "workflow_run": {
+            "id": 49035796542,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16643831583,
+          "name": "native-shard-tsan-49035796542-1",
+          "size_in_bytes": 38515,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643831583",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643831583/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:08:43Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T23:08:43Z",
+          "digest": "sha256:5de51e69fe19e2dd3e73d27a5b85dc9028654c3eb35bea1cccb5d97e8b3f7ee3",
+          "workflow_run": {
+            "id": 49035796542,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16643816304,
+          "name": "native-shard-native-normal-49035796542-1",
+          "size_in_bytes": 56717,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643816304",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643816304/zip",
+          "expired": false,
+          "created_at": "2026-12-12T23:00:44Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T23:00:44Z",
+          "digest": "sha256:934b22abba1c68e792b13ca16b6c2336a14af1d16e9f6b4630f1a2ca79320866",
+          "workflow_run": {
+            "id": 49035796542,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16643381541,
+          "name": "native-shard-soliding-normal-49035796542-1",
+          "size_in_bytes": 85723,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643381541",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643381541/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:45:30Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:45:30Z",
+          "digest": "sha256:74f1d5dc52a591c3ae834b91050d579939a72dcb6cba6f94005e33037a85b249",
+          "workflow_run": {
+            "id": 49035796542,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16643371748,
+          "name": "native-shard-presentation-domain-49035796542-1",
+          "size_in_bytes": 12856,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643371748",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643371748/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:46:10Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:46:10Z",
+          "digest": "sha256:794c06444d8c0fa1ea8852a990c196f19aaf5f1e6fd36711573938523b18393d",
+          "workflow_run": {
+            "id": 49035796542,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16642778672,
+          "name": "native-shard-soliding-asan-49035796542-1",
+          "size_in_bytes": 22851,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642778672",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642778672/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:57:52Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:57:52Z",
+          "digest": "sha256:005fdeb310fcc8ace79abc084fc94dfa0bd1daadb5459dbc526e098faaea7177",
+          "workflow_run": {
+            "id": 49035796542,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16642454913,
+          "name": "native-shard-asan-ubsan-49035796542-1",
+          "size_in_bytes": 40784,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642454913",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642454913/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:59:47Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:59:47Z",
+          "digest": "sha256:c2eb93a0ea6d39798769f9ef78b12876aacde01c08b4a434d79f0ce6024dc618",
+          "workflow_run": {
+            "id": 49035796542,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16642124041,
+          "name": "native-policy-49035796542-1",
+          "size_in_bytes": 18626,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642124041",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642124041/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:42:59Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:42:59Z",
+          "digest": "sha256:80378366bcee90879791ffe86f3b167acb2cc0c0c57e89ef01f801f7de42c8ae",
+          "workflow_run": {
+            "id": 49035796542,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        }
+      ]
+    },
+    "wave": {
+      "run": 49035796578,
+      "status": "SUCCESS",
+      "test_count_each": 34,
+      "jobs": [
+        {
+          "id": 150830216722,
+          "name": "Windows Wave Flow correctness",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Allow the original retained evidence paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Build and execute source-matched MSVC native suite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Build complete tick comparison executable",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Measure matched complete native ticks including negative results",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Retain Windows native evidence and available measurements",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 150830216883,
+          "name": "Wave Flow tsan",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run concurrent, conservation and C ABI regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Retain original source and sanitizer results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 150830216928,
+          "name": "Wave Flow normal",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run concurrent, conservation and C ABI regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Retain original source and sanitizer results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 150830217115,
+          "name": "Wave Flow asan-ubsan",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 49035796578,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run concurrent, conservation and C ABI regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Retain original source and sanitizer results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 150830218244,
+          "name": "Paired default-off Water against accepted main",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 49035796578,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16643222706,
+          "name": "wave-native-tsan-49035796578-1",
+          "size_in_bytes": 4083,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643222706",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643222706/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:47:41Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:47:41Z",
+          "digest": "sha256:ed95c8a5cda7095650296fc51f4600cc528795ad39ff12e94c6209acf1fea095",
+          "workflow_run": {
+            "id": 49035796578,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16643032692,
+          "name": "wave-native-normal-49035796578-1",
+          "size_in_bytes": 4058,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643032692",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16643032692/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:43:37Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:43:37Z",
+          "digest": "sha256:e9e6282f947013efacfc996d3e97fee43c5d2ad4c9d606636c7834ea09bfdf50",
+          "workflow_run": {
+            "id": 49035796578,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16642787950,
+          "name": "wave-native-windows-correctness-49035796578-1",
+          "size_in_bytes": 2948,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642787950",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642787950/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:43:56Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:43:56Z",
+          "digest": "sha256:8798cf4c6de6df4449b762e96ba75f83eb343f16b9f08e459867389d863d47ad",
+          "workflow_run": {
+            "id": 49035796578,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        },
+        {
+          "id": 16642374540,
+          "name": "wave-native-asan-ubsan-49035796578-1",
+          "size_in_bytes": 4513,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642374540",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16642374540/zip",
+          "expired": false,
+          "created_at": "2026-12-12T22:47:17Z",
+          "expires_at": "2027-03-12T22:41:44Z",
+          "updated_at": "2026-12-12T22:47:17Z",
+          "digest": "sha256:7c04bdb8db68895b55042b06142d38441d08fb63cb9a2a64f91a3767197afa4b",
+          "workflow_run": {
+            "id": 49035796578,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "admission/013-native-prepared",
+            "head_sha": "2a20689367b686054a93f213b583784aab8e32ad"
+          }
+        }
+      ]
+    }
+  },
+  "local_additional_witnesses": {
+    "claim_scope": "Local witnesses are distinct from hosted final-source qualification. Diagnostic GCC14 results are not relabelled as genuine GCC13 producer execution.",
+    "diagnostic_runtime": {
+      "native_sha256_prefix": "bfe22e0b",
+      "source": "233c9866833fdd8c8284d975fc701918664eb63e",
+      "tree": "b35568a49ffe52d44388a16ed271ac76ff2317c1",
+      "full_m5_context": {
+        "apparatus_cases": 1215,
+        "passed": 1215,
+        "failed": 0,
+        "scientific_acceptance_claimed": false,
+        "raw_log_bytes": 1400628300,
+        "lossless_gzip_bytes": 40067208,
+        "all_restored_raw_hashes_verified": true,
+        "summary_sha256": "839c8372ebd33984db1b4d35a7a00f53be569d5a47f2ffe352b1615912eb9b45",
+        "qualification_register_sha256": "9b88d2169d10de0c0060dd4f533e6f73dabbc2d9c8ae957e63c039b0a4fea3de",
+        "full": {
+          "complete_120_intervals": 324,
+          "preparation_not_qualified": 81
+        },
+        "compact": {
+          "complete": 75,
+          "preparation_failures": 25,
+          "unsupported_refusals": 297,
+          "capacity_refusals": 8,
+          "refusals_preserve_source": true
+        },
+        "debris": {
+          "complete_corrected_law": 260,
+          "preparation_observed": 64,
+          "rotation_unrepresentable_refusals": 81
+        },
+        "evidence_location": "/workspace/scratch/698cb9f42565/m5-original-local-013",
+        "raw_evidence_retained_separately_by_principal": true
+      },
+      "native_contact_checks": 1460,
+      "actual_world_contact_protocol_checks": 2472106,
+      "related_original_population": {
+        "contact_erasure_checks": 1449,
+        "dynamic_native_boundary_checks": 363,
+        "compact_forward_contact_checks": 8292,
+        "native_contact_support_checks": 20542,
+        "reciprocal_impact_checks": 6660
+      }
+    },
+    "genuine_linux_producer_runtime": {
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "compiler": "GCC13.3.0",
+      "godot_version": "4.7.0",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "reciprocal_script_sha256": "97be17ffe88cdb0925f42c6523eb5a7d27cc4004bfc5543d64e7ec90667db8cf",
+      "script_equals_combined_source": true,
+      "compiled_inputs_equal_count": 299,
+      "definition_inputs_equal_count": 52,
+      "original_trajectories": 18,
+      "intervals_each": 80,
+      "total_trajectory_intervals": 1440,
+      "separate_final_cell_refusal_controls": 6,
+      "checks": 8557,
+      "failures": 0,
+      "positive_contact_in_each_trajectory": true,
+      "raw_log_bytes": 2466974,
+      "raw_log_sha256": "97c8a136ed275ae3c69d85d458732be9e6a50cf7eaa4e68b5d81e3db07adf1e2",
+      "inputs_receipt_sha256": "94d78488c2aac434248e8dfec465d590d1c397affcf6d282245892243db291e8",
+      "evidence_location": "/workspace/scratch/698cb9f42565/evidence/runtime010-authentication/linux"
+    }
+  },
+  "deferred_unregistered_diagnostic": {
+    "source": "native/tests/test_marine_pressure_bulk.cpp",
+    "registered_in_original_native_workflow": false,
+    "temporary_probe_change_reverted": true,
+    "admission_product_change": false,
+    "result": "MARINE_PRESSURE_BULK FAILED after4075: B2 carrier did not follow authoritative relocation",
+    "cause_observed": "World::relocate_stored_cell / move_cell relocates payload without pressure-fall sidecar",
+    "disposition": "Principal explicitly deferred this dormant, unregistered diagnostic to subsequent owner backlog; no admission pass credit is claimed.",
+    "patch_sha256": "33003e9beea8188048dfcb2956d0177e8340f2ea73f037b5c4dfafe29e2296d4",
+    "log_sha256": "1add46b6f96f30b56c721c8f3c781b872352020331d9ab8d618e4a497cf650b1",
+    "probe_binary_sha256": "93e87bfaef5789668aa447e4ac60fd226cf9c9d41c18aa057f5dbb9a0d5ce999"
+  },
+  "reuse_selection_review": {
+    "source": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+    "checks": {
+      "request_mode_reuse": true,
+      "armed": true,
+      "producer": true,
+      "pins": true,
+      "all18_cases_unchanged": true,
+      "previous_producer_unchanged": true,
+      "backend_unchanged": true,
+      "s3_rows_preserved": true,
+      "all_old_selection_fields_unchanged": true,
+      "selected_rows": true
+    },
+    "changedReq": [
+      "mode",
+      "deliver",
+      "canonical_registry",
+      "disposition",
+      "publish_runtime",
+      "producer"
+    ],
+    "changedSel": [
+      "platforms",
+      "scope",
+      "historical_development_010a_s3_selection"
+    ]
+  },
+  "publisher": {
+    "run": 49042530208,
+    "source": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+    "status": "IN_PROGRESS",
+    "linux_runtime_reuse_job": 150855146722,
+    "linux_runtime_reuse_status": "SUCCESS"
+  },
+  "retirement_controller": {
+    "pr": 992,
+    "head": "947b20532c0ccbb43e8f9b74177c1f7f2da4a230",
+    "tree": "a41ea2e43a58d721dbd9818ae3ec980de0d9ab80",
+    "run": 49044317875,
+    "job": 150857882881,
+    "status": "QUEUED",
+    "fixed_allowed_runs": [
+      49035796714,
+      49036246458,
+      49036338234,
+      49036872303,
+      49036941371,
+      49037455550
+    ],
+    "native_988_run_preserved": 49036941293,
+    "cancellation_is_not_pass_credit": true
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "cybersand-admission013-specialist-a-file-manifest-v1",
+  "files": [
+    {
+      "path": "docs/audits/admission013-specialist-a/qualification-register.json",
+      "characters": 87087
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/original-failure-job-150798749890.log",
+      "characters": 28807
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/original-failure-job-150798750085.log",
+      "characters": 29262
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/original-failure-job-150798750102.log",
+      "characters": 28080
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/original-failure-job-150798750115.log",
+      "characters": 33536
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/original-failure-job-150799213342.log",
+      "characters": 88272
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/original-failure-job-150809666741.log",
+      "characters": 169358
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-native-job-150830614474.log",
+      "characters": 55642
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-native-job-150830614511.log",
+      "characters": 225168
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-native-job-150830614520.log",
+      "characters": 51529
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-native-job-150830614539.log",
+      "characters": 95217
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-native-job-150830614551.log",
+      "characters": 31708
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-native-job-150830614562.log",
+      "characters": 112485
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-native-job-150830614665.log",
+      "characters": 112527
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-native-aggregate-150838649648.log",
+      "characters": 173672
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-wave-job-150830216722.log",
+      "characters": 28598
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-wave-job-150830216883.log",
+      "characters": 28477
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-wave-job-150830216928.log",
+      "characters": 28691
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/prepared-wave-job-150830217115.log",
+      "characters": 33339
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-native-job-150845926535.log",
+      "characters": 225672
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-native-job-150845926551.log",
+      "characters": 112679
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-native-job-150845926580.log",
+      "characters": 112393
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-native-job-150845926582.log",
+      "characters": 32154
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-native-job-150845926600.log",
+      "characters": 51401
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-native-job-150845926603.log",
+      "characters": 95465
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-native-job-150845926609.log",
+      "characters": 55387
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-wave-job-150840951952.log",
+      "characters": 28590
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-wave-job-150840952161.log",
+      "characters": 33332
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-wave-job-150840952220.log",
+      "characters": 28369
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/combined-wave-job-150840952250.log",
+      "characters": 28975
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/runtime-inspection-job-150849967732.log",
+      "characters": 240661
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/original-windows-producer-job-150839151358.log",
+      "characters": 241046
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/reused-linux-runtime-job-150855146722.log",
+      "characters": 234052
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/runtime-inspection-reports.json",
+      "characters": 4879
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/runtime-manifest-pins.json",
+      "characters": 163
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/pre-retirement-full-job-census.json",
+      "characters": 1857914
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/README.md",
+      "characters": 1989
+    }
+  ],
+  "binary_or_source_duplicates": false
+}

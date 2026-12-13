@@ -1,0 +1,355 @@
+﻿2026-12-12T22:41:48.5716016Z Current runner version: '2.338.2'
+2026-12-12T22:41:48.5736265Z ##[group]Runner Image Provisioner
+2026-12-12T22:41:48.5737031Z Hosted Compute Agent
+2026-12-12T22:41:48.5737529Z Version: 20261111.635
+2026-12-12T22:41:48.5738055Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T22:41:48.5738733Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T22:41:48.5739358Z Worker ID: {28af6295-aaa4-446d-abc8-ebfb722bbbaa}
+2026-12-12T22:41:48.5739967Z Region: westus2
+2026-12-12T22:41:48.5740513Z Cloud: Azure
+2026-12-12T22:41:48.5740961Z ##[endgroup]
+2026-12-12T22:41:48.5742424Z ##[group]Operating System
+2026-12-12T22:41:48.5742966Z Ubuntu
+2026-12-12T22:41:48.5743466Z 24.04.5
+2026-12-12T22:41:48.5743930Z LTS
+2026-12-12T22:41:48.5744708Z ##[endgroup]
+2026-12-12T22:41:48.5745242Z ##[group]Runner Image
+2026-12-12T22:41:48.5745779Z Image: ubuntu-24.04
+2026-12-12T22:41:48.5746241Z Version: 20261129.29.1
+2026-12-12T22:41:48.5747369Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T22:41:48.5748646Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T22:41:48.5749430Z ##[endgroup]
+2026-12-12T22:41:48.5750395Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T22:41:48.5751970Z Contents: read
+2026-12-12T22:41:48.5752519Z Metadata: read
+2026-12-12T22:41:48.5753041Z ##[endgroup]
+2026-12-12T22:41:48.5754910Z Secret source: Actions
+2026-12-12T22:41:48.5755738Z Cache mode: write
+2026-12-12T22:41:48.5756350Z Prepare workflow directory
+2026-12-12T22:41:48.6018292Z Prepare all required actions
+2026-12-12T22:41:48.6075689Z Getting action download info
+2026-12-12T22:41:49.0421893Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-12T22:41:49.1396263Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T22:41:49.4139546Z Complete job name: Wave Flow normal
+2026-12-12T22:41:49.4848416Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-12T22:41:49.4849294Z with:
+2026-12-12T22:41:49.4849700Z   ref: 2a20689367b686054a93f213b583784aab8e32ad
+2026-12-12T22:41:49.4850220Z   persist-credentials: false
+2026-12-12T22:41:49.4850670Z   repository: techrote/cybersand
+2026-12-12T22:41:49.4853891Z   token: ***
+2026-12-12T22:41:49.4854638Z   ssh-strict: true
+2026-12-12T22:41:49.4855038Z   ssh-user: git
+2026-12-12T22:41:49.4855405Z   clean: true
+2026-12-12T22:41:49.4855801Z   sparse-checkout-cone-mode: true
+2026-12-12T22:41:49.4856267Z   fetch-depth: 1
+2026-12-12T22:41:49.4856646Z   fetch-tags: false
+2026-12-12T22:41:49.4857047Z   show-progress: true
+2026-12-12T22:41:49.4857445Z   lfs: false
+2026-12-12T22:41:49.4857806Z   submodules: false
+2026-12-12T22:41:49.4858199Z   set-safe-directory: true
+2026-12-12T22:41:49.4858859Z ##[endgroup]
+2026-12-12T22:41:49.8706282Z Syncing repository: techrote/cybersand
+2026-12-12T22:41:49.8708028Z ##[group]Getting Git version info
+2026-12-12T22:41:49.8708653Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-12T22:41:49.8709618Z [command]/usr/bin/git version
+2026-12-12T22:41:49.8974179Z git version 2.56.1
+2026-12-12T22:41:49.8994912Z ##[endgroup]
+2026-12-12T22:41:49.9007379Z Temporarily overriding HOME='/home/runner/work/_temp/eb0f341f-603f-42d1-883d-6f1cfe2858b0' before making global git config changes
+2026-12-12T22:41:49.9010313Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T22:41:49.9017933Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-12T22:41:49.9089211Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-12T22:41:49.9090967Z ##[group]Initializing the repository
+2026-12-12T22:41:49.9091934Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-12T22:41:49.9217015Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T22:41:49.9220573Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T22:41:49.9221932Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T22:41:49.9223003Z hint: call:
+2026-12-12T22:41:49.9223613Z hint:
+2026-12-12T22:41:49.9224949Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T22:41:49.9225903Z hint:
+2026-12-12T22:41:49.9226776Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T22:41:49.9228203Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T22:41:49.9229363Z hint:
+2026-12-12T22:41:49.9230002Z hint: 	git branch -m <name>
+2026-12-12T22:41:49.9230704Z hint:
+2026-12-12T22:41:49.9231559Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T22:41:49.9232930Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-12T22:41:49.9235627Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-12T22:41:49.9285836Z ##[endgroup]
+2026-12-12T22:41:49.9287122Z ##[group]Disabling automatic garbage collection
+2026-12-12T22:41:49.9289989Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T22:41:49.9328658Z ##[endgroup]
+2026-12-12T22:41:49.9329376Z ##[group]Setting up auth
+2026-12-12T22:41:49.9336440Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T22:41:49.9375161Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T22:41:49.9735055Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T22:41:49.9773566Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T22:41:49.9981126Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T22:41:50.0025523Z ##[endgroup]
+2026-12-12T22:41:50.0026529Z ##[group]Fetching the repository
+2026-12-12T22:41:50.0036814Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 2a20689367b686054a93f213b583784aab8e32ad
+2026-12-12T22:42:11.9181045Z From https://github.com/techrote/cybersand
+2026-12-12T22:42:11.9182281Z  * branch            2a20689367b686054a93f213b583784aab8e32ad -> FETCH_HEAD
+2026-12-12T22:42:11.9186317Z ##[endgroup]
+2026-12-12T22:42:11.9188640Z ##[group]Determining the checkout info
+2026-12-12T22:42:11.9189246Z ##[endgroup]
+2026-12-12T22:42:11.9193483Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T22:42:11.9259180Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T22:42:11.9294545Z ##[group]Checking out the ref
+2026-12-12T22:42:11.9298441Z [command]/usr/bin/git checkout --progress --force 2a20689367b686054a93f213b583784aab8e32ad
+2026-12-12T22:42:12.9587419Z Updating files:  24% (4048/16317)
+2026-12-12T22:42:12.9764852Z Updating files:  25% (4080/16317)
+2026-12-12T22:42:13.0078279Z Updating files:  26% (4243/16317)
+2026-12-12T22:42:13.0847185Z Updating files:  27% (4406/16317)
+2026-12-12T22:42:13.1439060Z Updating files:  28% (4569/16317)
+2026-12-12T22:42:13.1553873Z Updating files:  29% (4732/16317)
+2026-12-12T22:42:13.1662144Z Updating files:  30% (4896/16317)
+2026-12-12T22:42:13.1804065Z Updating files:  31% (5059/16317)
+2026-12-12T22:42:13.2493573Z Updating files:  32% (5222/16317)
+2026-12-12T22:42:13.2793752Z Updating files:  33% (5385/16317)
+2026-12-12T22:42:13.2941087Z Updating files:  34% (5548/16317)
+2026-12-12T22:42:13.3159133Z Updating files:  35% (5711/16317)
+2026-12-12T22:42:13.3269072Z Updating files:  36% (5875/16317)
+2026-12-12T22:42:13.3502164Z Updating files:  37% (6038/16317)
+2026-12-12T22:42:13.3621932Z Updating files:  38% (6201/16317)
+2026-12-12T22:42:13.4235349Z Updating files:  39% (6364/16317)
+2026-12-12T22:42:13.4300760Z Updating files:  40% (6527/16317)
+2026-12-12T22:42:13.4620936Z Updating files:  41% (6690/16317)
+2026-12-12T22:42:13.4849588Z Updating files:  42% (6854/16317)
+2026-12-12T22:42:13.5442661Z Updating files:  43% (7017/16317)
+2026-12-12T22:42:13.6160886Z Updating files:  44% (7180/16317)
+2026-12-12T22:42:13.6555431Z Updating files:  45% (7343/16317)
+2026-12-12T22:42:13.6910367Z Updating files:  46% (7506/16317)
+2026-12-12T22:42:13.7222864Z Updating files:  47% (7669/16317)
+2026-12-12T22:42:13.7342212Z Updating files:  48% (7833/16317)
+2026-12-12T22:42:13.7460138Z Updating files:  49% (7996/16317)
+2026-12-12T22:42:13.7580621Z Updating files:  50% (8159/16317)
+2026-12-12T22:42:13.7844579Z Updating files:  51% (8322/16317)
+2026-12-12T22:42:13.7963700Z Updating files:  52% (8485/16317)
+2026-12-12T22:42:13.8136307Z Updating files:  53% (8649/16317)
+2026-12-12T22:42:13.8219801Z Updating files:  54% (8812/16317)
+2026-12-12T22:42:13.8452410Z Updating files:  55% (8975/16317)
+2026-12-12T22:42:13.8627630Z Updating files:  56% (9138/16317)
+2026-12-12T22:42:13.8858297Z Updating files:  57% (9301/16317)
+2026-12-12T22:42:13.9549625Z Updating files:  58% (9464/16317)
+2026-12-12T22:42:14.0022292Z Updating files:  58% (9599/16317)
+2026-12-12T22:42:14.1440688Z Updating files:  59% (9628/16317)
+2026-12-12T22:42:14.2719781Z Updating files:  60% (9791/16317)
+2026-12-12T22:42:14.4009911Z Updating files:  61% (9954/16317)
+2026-12-12T22:42:14.4166102Z Updating files:  62% (10117/16317)
+2026-12-12T22:42:14.4326730Z Updating files:  63% (10280/16317)
+2026-12-12T22:42:14.4729827Z Updating files:  64% (10443/16317)
+2026-12-12T22:42:14.5211973Z Updating files:  65% (10607/16317)
+2026-12-12T22:42:14.6887728Z Updating files:  66% (10770/16317)
+2026-12-12T22:42:14.8298384Z Updating files:  67% (10933/16317)
+2026-12-12T22:42:14.8864859Z Updating files:  68% (11096/16317)
+2026-12-12T22:42:14.9511402Z Updating files:  69% (11259/16317)
+2026-12-12T22:42:14.9604120Z Updating files:  69% (11385/16317)
+2026-12-12T22:42:14.9716780Z Updating files:  70% (11422/16317)
+2026-12-12T22:42:14.9886782Z Updating files:  71% (11586/16317)
+2026-12-12T22:42:15.0039846Z Updating files:  72% (11749/16317)
+2026-12-12T22:42:15.0183629Z Updating files:  73% (11912/16317)
+2026-12-12T22:42:15.0305389Z Updating files:  74% (12075/16317)
+2026-12-12T22:42:15.0431741Z Updating files:  75% (12238/16317)
+2026-12-12T22:42:15.0533789Z Updating files:  76% (12401/16317)
+2026-12-12T22:42:15.0661299Z Updating files:  77% (12565/16317)
+2026-12-12T22:42:15.0768052Z Updating files:  78% (12728/16317)
+2026-12-12T22:42:15.0880903Z Updating files:  79% (12891/16317)
+2026-12-12T22:42:15.0958529Z Updating files:  80% (13054/16317)
+2026-12-12T22:42:15.1055676Z Updating files:  81% (13217/16317)
+2026-12-12T22:42:15.1194485Z Updating files:  82% (13380/16317)
+2026-12-12T22:42:15.1863740Z Updating files:  83% (13544/16317)
+2026-12-12T22:42:15.1997633Z Updating files:  84% (13707/16317)
+2026-12-12T22:42:15.2162987Z Updating files:  85% (13870/16317)
+2026-12-12T22:42:15.2437589Z Updating files:  86% (14033/16317)
+2026-12-12T22:42:15.2561995Z Updating files:  87% (14196/16317)
+2026-12-12T22:42:15.2666534Z Updating files:  88% (14359/16317)
+2026-12-12T22:42:15.2781725Z Updating files:  89% (14523/16317)
+2026-12-12T22:42:15.2899059Z Updating files:  90% (14686/16317)
+2026-12-12T22:42:15.3086769Z Updating files:  91% (14849/16317)
+2026-12-12T22:42:15.3281293Z Updating files:  92% (15012/16317)
+2026-12-12T22:42:15.3392138Z Updating files:  93% (15175/16317)
+2026-12-12T22:42:15.3500600Z Updating files:  94% (15338/16317)
+2026-12-12T22:42:15.3622829Z Updating files:  95% (15502/16317)
+2026-12-12T22:42:15.3723358Z Updating files:  96% (15665/16317)
+2026-12-12T22:42:15.3826687Z Updating files:  97% (15828/16317)
+2026-12-12T22:42:15.4139083Z Updating files:  98% (15991/16317)
+2026-12-12T22:42:15.4244561Z Updating files:  99% (16154/16317)
+2026-12-12T22:42:15.4244938Z Updating files: 100% (16317/16317)
+2026-12-12T22:42:15.4245599Z Updating files: 100% (16317/16317), done.
+2026-12-12T22:42:15.4648694Z Note: switching to '2a20689367b686054a93f213b583784aab8e32ad'.
+2026-12-12T22:42:15.4649136Z 
+2026-12-12T22:42:15.4649477Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T22:42:15.4650042Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T22:42:15.4650826Z state without impacting any branches by switching back to a branch.
+2026-12-12T22:42:15.4651343Z 
+2026-12-12T22:42:15.4651942Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T22:42:15.4652463Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T22:42:15.4652768Z 
+2026-12-12T22:42:15.4652906Z   git switch -c <new-branch-name>
+2026-12-12T22:42:15.4653119Z 
+2026-12-12T22:42:15.4653252Z Or undo this operation with:
+2026-12-12T22:42:15.4653451Z 
+2026-12-12T22:42:15.4653568Z   git switch -
+2026-12-12T22:42:15.4653717Z 
+2026-12-12T22:42:15.4654007Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T22:42:15.4654512Z 
+2026-12-12T22:42:15.4654862Z HEAD is now at 2a20689 test(native): retain absorption predicates under GCC sanitizer instrumentation
+2026-12-12T22:42:15.5656288Z ##[endgroup]
+2026-12-12T22:42:15.5703214Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T22:42:15.5734617Z 2a20689367b686054a93f213b583784aab8e32ad
+2026-12-12T22:42:15.5751335Z ##[group]Removing auth
+2026-12-12T22:42:15.5752124Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T22:42:15.5784963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T22:42:15.6015063Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T22:42:15.6043486Z http.https://github.com/.extraheader
+2026-12-12T22:42:15.6050554Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T22:42:15.6251092Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T22:42:15.6487526Z ##[endgroup]
+2026-12-12T22:42:15.6757174Z ##[group]Run set -euo pipefail
+2026-12-12T22:42:15.6757497Z [36;1mset -euo pipefail[0m
+2026-12-12T22:42:15.6757727Z [36;1mmkdir -p build/wave-evidence[0m
+2026-12-12T22:42:15.6758042Z [36;1mgit rev-parse HEAD HEAD^{tree} > build/wave-evidence/source.txt[0m
+2026-12-12T22:42:15.6758402Z [36;1mg++-13 --version > build/wave-evidence/compiler.txt[0m
+2026-12-12T22:42:15.6758689Z [36;1mlscpu > build/wave-evidence/cpu.txt[0m
+2026-12-12T22:42:15.6759048Z [36;1mpython3 tools/wave_mt/test_matrix.py 2>&1 | tee build/wave-evidence/apparatus.log[0m
+2026-12-12T22:42:15.6759390Z [36;1mcase "$WAVE_MODE" in[0m
+2026-12-12T22:42:15.6759626Z [36;1m  normal) target=wave-flow-test ;;[0m
+2026-12-12T22:42:15.6759904Z [36;1m  asan-ubsan) target=wave-flow-sanitize ;;[0m
+2026-12-12T22:42:15.6760186Z [36;1m  tsan) target=wave-flow-thread-sanitize ;;[0m
+2026-12-12T22:42:15.6760431Z [36;1mesac[0m
+2026-12-12T22:42:15.6760782Z [36;1mtimeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" \[0m
+2026-12-12T22:42:15.6761197Z [36;1m  make CXX=g++-13 "$target" 2>&1 | tee build/wave-evidence/native.log[0m
+2026-12-12T22:42:15.6803447Z shell: /usr/bin/bash -e {0}
+2026-12-12T22:42:15.6803667Z env:
+2026-12-12T22:42:15.6803829Z   WAVE_MODE: normal
+2026-12-12T22:42:15.6804005Z ##[endgroup]
+2026-12-12T22:42:15.9110783Z .........
+2026-12-12T22:42:15.9111082Z ----------------------------------------------------------------------
+2026-12-12T22:42:15.9111413Z Ran 9 tests in 0.061s
+2026-12-12T22:42:15.9111541Z 
+2026-12-12T22:42:15.9111613Z OK
+2026-12-12T22:42:15.9856334Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread -DCYBERSAND_PHYSICAL_HASH_ORACLE native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/src/render_snapshot.cpp native/src/c_api.cpp native/tests/test_wave_flow.cpp -o build/test_wave_flow
+2026-12-12T22:42:18.7354689Z native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+2026-12-12T22:42:18.7355619Z native/src/world.cpp:3947:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+2026-12-12T22:42:18.7356181Z  3947 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+2026-12-12T22:42:18.7356528Z       |                                                             ^~~~~~~~~~
+2026-12-12T22:42:18.8073968Z In file included from native/src/world.cpp:4310:
+2026-12-12T22:42:18.8075540Z native/src/world_megaflora.inc: In member function ‘bool cybersand::World::update_rule_kernel(cybersand::RuleKernel, cybersand::Material, int64_t, int64_t, JobEffects*, const KernelReadCursor&, BotanicalEvaluation*)’:
+2026-12-12T22:42:18.8076521Z native/src/world_megaflora.inc:49:24: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-12T22:42:18.8077022Z    49 |             const auto neighbour=visible_material(offset.x,offset.y);
+2026-12-12T22:42:18.8077310Z       |                        ^~~~~~~~~
+2026-12-12T22:42:18.8077557Z In file included from native/src/world.cpp:4303:
+2026-12-12T22:42:18.8077910Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-12T22:42:18.8078287Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-12T22:42:18.8078553Z       |                ^~~~~~~~~
+2026-12-12T22:42:18.8088204Z native/src/world_megaflora.inc:111:15: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-12T22:42:18.8088928Z   111 |         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+2026-12-12T22:42:18.8089262Z       |               ^~~~~~~~~
+2026-12-12T22:42:18.8089558Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-12T22:42:18.8089917Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-12T22:42:18.8090523Z       |                ^~~~~~~~~
+2026-12-12T22:42:18.9812578Z In file included from native/src/world.cpp:6236:
+2026-12-12T22:42:18.9813824Z native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+2026-12-12T22:42:18.9815000Z native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+2026-12-12T22:42:18.9815705Z  1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+2026-12-12T22:42:18.9816049Z       |                          ^~~~~~~~
+2026-12-12T22:42:18.9816356Z native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+2026-12-12T22:42:18.9816708Z   996 |     std::size_t position = 0;
+2026-12-12T22:42:18.9816922Z       |                 ^~~~~~~~
+2026-12-12T22:42:18.9918195Z native/src/world_pressure.inc: In lambda function:
+2026-12-12T22:42:18.9919122Z native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+2026-12-12T22:42:18.9919831Z  1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+2026-12-12T22:42:18.9920136Z       |                    ^~~~~
+2026-12-12T22:42:18.9920534Z native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+2026-12-12T22:42:18.9921009Z  1422 |     std::size_t begin = 0, column_task = 0;
+2026-12-12T22:42:18.9921352Z       |                 ^~~~~
+2026-12-12T22:42:19.1122425Z In file included from native/src/world.cpp:6237:
+2026-12-12T22:42:19.1122954Z native/src/world_pressure_bulk.inc: In lambda function:
+2026-12-12T22:42:19.1124092Z native/src/world_pressure_bulk.inc:572:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+2026-12-12T22:42:19.1125344Z   572 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+2026-12-12T22:42:19.1125661Z       |                                               ^
+2026-12-12T22:42:19.1126009Z native/src/world_pressure_bulk.inc:394:19: note: shadowed declaration is here
+2026-12-12T22:42:19.1126368Z   394 |         for (auto k = task.count; k-- > 0;) {
+2026-12-12T22:42:19.1126606Z       |                   ^
+2026-12-12T22:42:19.1171898Z native/src/world_pressure_bulk.inc:687:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-12T22:42:19.1172549Z   687 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+2026-12-12T22:42:19.1172849Z       |                                             ~~~~~~~~~^~~~
+2026-12-12T22:42:19.1176093Z native/src/world_pressure_bulk.inc:699:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-12T22:42:19.1177062Z   699 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+2026-12-12T22:42:19.1177695Z       |                                             ~~~~~~~~~~~~~~^~~
+2026-12-12T22:42:19.1185481Z native/src/world_pressure_bulk.inc:743:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-12T22:42:19.1186199Z   743 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+2026-12-12T22:42:19.1186493Z       |                                                 ~~~~~~~~~~~~~~^~~
+2026-12-12T22:43:09.6787736Z ./build/test_wave_flow
+2026-12-12T22:43:09.9968937Z PASS disabled default and typed refusal
+2026-12-12T22:43:10.0791426Z PASS coherent Water edits refuse before zero-mass normalization
+2026-12-12T22:43:12.8891594Z PASS dam break conserves and spreads
+2026-12-12T22:43:15.5311787Z PASS worker counts are cell identical
+2026-12-12T22:43:19.1003453Z PASS waves propagate and interfere
+2026-12-12T22:43:19.1390506Z PASS quiet water sleeps and wakes
+2026-12-12T22:43:21.9876886Z PASS sealed passage equalises
+2026-12-12T22:43:22.2447711Z PASS bodies block water and receive contacts
+2026-12-12T22:43:22.5374203Z PASS other materials still interact
+2026-12-12T22:43:22.5845859Z PASS documented Water-owned chemistry is disabled
+2026-12-12T22:43:22.7109148Z PASS ledger population follows spreading
+2026-12-12T22:43:22.8574966Z PASS chunk capacity is an explicit outcome
+2026-12-12T22:43:23.6328822Z PASS tiny drops cross sleep and chunk boundaries
+2026-12-12T22:43:23.6887612Z PASS erasing support reactivates a dormant film
+2026-12-12T22:43:24.2498063Z PASS region pause freezes cells and reentry resumes
+2026-12-12T22:43:28.3691745Z PASS fixed-seed edits masks and seams conserve
+2026-12-12T22:43:28.4973978Z PASS physical identity names Wave and substeps
+2026-12-12T22:43:28.5577097Z PASS paused flux is retained and edits retire faces
+2026-12-12T22:43:28.6597189Z PASS region boundary flux freezes while source falls
+2026-12-12T22:43:29.2070921Z PASS C API construction and overfill are lossless
+2026-12-12T22:43:30.9633404Z PASS extreme legal overfill conserves and remains editable
+2026-12-12T22:43:31.0333512Z PASS coordinate extrema refuse before mutation
+2026-12-12T22:43:31.3176440Z PASS distant positive masks preserve Wave transport
+2026-12-12T22:43:31.6013568Z PASS distant negative masks preserve Wave transport
+2026-12-12T22:43:31.8458565Z PASS mask overlap at signed bounds preserves bodies
+2026-12-12T22:43:31.9285084Z PASS sparse mask bounds follow clear move and reconfigure
+2026-12-12T22:43:31.9935040Z PASS tall extreme column preserves head sign
+2026-12-12T22:43:34.7514955Z PASS disturbed water reaches exact rest
+2026-12-12T22:43:35.4829750Z PASS films level and rest
+2026-12-12T22:43:35.7065929Z PASS supported film uses an adhesion threshold
+2026-12-12T22:43:35.8513985Z PASS state hash binds retained momentum
+2026-12-12T22:43:35.9163536Z PASS prepared uint16 payload and quantity are lossless
+2026-12-12T22:43:36.0568881Z PASS slosh short ripples and shallow front
+2026-12-12T22:43:36.4024161Z PASS slosh admission identity and worker parity
+2026-12-12T22:43:36.4024786Z WAVE_FLOW: 34 tests; 0 failures (34 registered)
+2026-12-12T22:43:36.4119163Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T22:43:36.4119487Z with:
+2026-12-12T22:43:36.4119676Z   name: wave-native-normal-49035796578-1
+2026-12-12T22:43:36.4119913Z   path: build/wave-evidence/
+2026-12-12T22:43:36.4120120Z   if-no-files-found: error
+2026-12-12T22:43:36.4120315Z   retention-days: 90
+2026-12-12T22:43:36.4120505Z   compression-level: 6
+2026-12-12T22:43:36.4120706Z   overwrite: false
+2026-12-12T22:43:36.4120893Z   include-hidden-files: false
+2026-12-12T22:43:36.4121115Z ##[endgroup]
+2026-12-12T22:43:36.5526924Z (node:2547) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T22:43:36.5527697Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T22:43:36.5595227Z With the provided path, there will be 5 files uploaded
+2026-12-12T22:43:36.5615024Z Artifact name is valid!
+2026-12-12T22:43:36.5615535Z Root directory input is valid!
+2026-12-12T22:43:36.9262053Z Beginning upload of artifact content to blob storage
+2026-12-12T22:43:36.9518197Z (node:2547) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T22:43:37.2124102Z Uploaded bytes 4058
+2026-12-12T22:43:37.2867945Z Finished uploading artifact content to blob storage!
+2026-12-12T22:43:37.2868608Z SHA256 digest of uploaded artifact zip is e9e6282f947013efacfc996d3e97fee43c5d2ad4c9d606636c7834ea09bfdf50
+2026-12-12T22:43:37.2869439Z Finalizing artifact upload
+2026-12-12T22:43:37.6518287Z Artifact wave-native-normal-49035796578-1.zip successfully finalized. Artifact ID 16643032692
+2026-12-12T22:43:37.6519076Z Artifact wave-native-normal-49035796578-1 has been successfully uploaded! Final size is 4058 bytes. Artifact ID is 16643032692
+2026-12-12T22:43:37.6523687Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/49035796578/artifacts/16643032692
+2026-12-12T22:43:37.6914423Z Post job cleanup.
+2026-12-12T22:43:37.7610921Z [command]/usr/bin/git version
+2026-12-12T22:43:37.7647481Z git version 2.56.1
+2026-12-12T22:43:37.7677282Z Temporarily overriding HOME='/home/runner/work/_temp/7e1258ce-1eaf-4e1d-a19b-9d7c3c91961d' before making global git config changes
+2026-12-12T22:43:37.7678301Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T22:43:37.7681126Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-12T22:43:37.7717707Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T22:43:37.7748756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T22:43:37.8008377Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T22:43:37.8046752Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T22:43:37.8456023Z Cleaning up orphan processes
+2026-12-12T22:43:37.8779814Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

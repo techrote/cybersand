@@ -1,0 +1,352 @@
+﻿2026-12-12T23:29:13.3147361Z Current runner version: '2.338.2'
+2026-12-12T23:29:13.3173881Z ##[group]Runner Image Provisioner
+2026-12-12T23:29:13.3174745Z Hosted Compute Agent
+2026-12-12T23:29:13.3175315Z Version: 20261207.648
+2026-12-12T23:29:13.3175905Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-12T23:29:13.3176581Z Build Date: 2026-12-07T12:11:09Z
+2026-12-12T23:29:13.3177230Z Worker ID: {c04dbbeb-7903-49f6-b223-2534479b9a30}
+2026-12-12T23:29:13.3177871Z Region: northcentralus
+2026-12-12T23:29:13.3178420Z Cloud: Azure
+2026-12-12T23:29:13.3178905Z ##[endgroup]
+2026-12-12T23:29:13.3180083Z ##[group]Operating System
+2026-12-12T23:29:13.3180690Z Microsoft Windows Server 2022
+2026-12-12T23:29:13.3181261Z 10.0.20348
+2026-12-12T23:29:13.3181728Z Datacenter
+2026-12-12T23:29:13.3182191Z ##[endgroup]
+2026-12-12T23:29:13.3182656Z ##[group]Runner Image
+2026-12-12T23:29:13.3183174Z Image: windows-2022
+2026-12-12T23:29:13.3183688Z Version: 20261207.389.1
+2026-12-12T23:29:13.3185087Z Included Software: https://github.com/actions/runner-images/blob/win22/20261207.389/images/windows/Windows2022-Readme.md
+2026-12-12T23:29:13.3186546Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261207.389
+2026-12-12T23:29:13.3187439Z ##[endgroup]
+2026-12-12T23:29:13.3188533Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T23:29:13.3190414Z Contents: read
+2026-12-12T23:29:13.3190918Z Metadata: read
+2026-12-12T23:29:13.3191438Z ##[endgroup]
+2026-12-12T23:29:13.3193412Z Secret source: Actions
+2026-12-12T23:29:13.3194248Z Cache mode: write
+2026-12-12T23:29:13.3194924Z Prepare workflow directory
+2026-12-12T23:29:13.3538882Z Prepare all required actions
+2026-12-12T23:29:13.3609783Z Getting action download info
+2026-12-12T23:29:13.6895187Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-12T23:29:13.7850019Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-12T23:29:13.9111033Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T23:29:14.2285542Z Complete job name: Windows Wave Flow correctness
+2026-12-12T23:29:14.3766388Z ##[group]Run git config --global core.longpaths true
+2026-12-12T23:29:14.3767760Z [36;1mgit config --global core.longpaths true[0m
+2026-12-12T23:29:14.4275031Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T23:29:14.4276350Z ##[endgroup]
+2026-12-12T23:29:15.2615675Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-12T23:29:15.2617430Z with:
+2026-12-12T23:29:15.2618403Z   ref: a9edbee99d3619c029d5c2604d055d0e9b1490bb
+2026-12-12T23:29:15.2619663Z   persist-credentials: false
+2026-12-12T23:29:15.2620761Z   repository: techrote/cybersand
+2026-12-12T23:29:15.2628956Z   token: ***
+2026-12-12T23:29:15.2629847Z   ssh-strict: true
+2026-12-12T23:29:15.2630882Z   ssh-user: git
+2026-12-12T23:29:15.2631736Z   clean: true
+2026-12-12T23:29:15.2632654Z   sparse-checkout-cone-mode: true
+2026-12-12T23:29:15.2633748Z   fetch-depth: 1
+2026-12-12T23:29:15.2634632Z   fetch-tags: false
+2026-12-12T23:29:15.2635515Z   show-progress: true
+2026-12-12T23:29:15.2636449Z   lfs: false
+2026-12-12T23:29:15.2637294Z   submodules: false
+2026-12-12T23:29:15.2638192Z   set-safe-directory: true
+2026-12-12T23:29:15.2639178Z ##[endgroup]
+2026-12-12T23:29:15.4039264Z Syncing repository: techrote/cybersand
+2026-12-12T23:29:15.4042189Z ##[group]Getting Git version info
+2026-12-12T23:29:15.4043460Z Working directory is 'D:\a\cybersand\cybersand'
+2026-12-12T23:29:15.4715344Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T23:29:15.4988263Z git version 2.56.1.windows.2
+2026-12-12T23:29:15.5025828Z ##[endgroup]
+2026-12-12T23:29:15.5039212Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\6ff21fa6-3a22-4132-94cf-2098fe8a5e42\.gitconfig'
+2026-12-12T23:29:15.5059288Z Temporarily overriding HOME='D:\a\_temp\6ff21fa6-3a22-4132-94cf-2098fe8a5e42' before making global git config changes
+2026-12-12T23:29:15.5061954Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T23:29:15.5069675Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\cybersand\cybersand
+2026-12-12T23:29:15.5348443Z Deleting the contents of 'D:\a\cybersand\cybersand'
+2026-12-12T23:29:15.5353506Z ##[group]Initializing the repository
+2026-12-12T23:29:15.5362345Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\cybersand\cybersand
+2026-12-12T23:29:15.6077803Z Initialized empty Git repository in D:/a/cybersand/cybersand/.git/
+2026-12-12T23:29:15.6121686Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/techrote/cybersand
+2026-12-12T23:29:15.6715703Z ##[endgroup]
+2026-12-12T23:29:15.6717889Z ##[group]Disabling automatic garbage collection
+2026-12-12T23:29:15.6726216Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-12T23:29:15.7014181Z ##[endgroup]
+2026-12-12T23:29:15.7015672Z ##[group]Setting up auth
+2026-12-12T23:29:15.7026666Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T23:29:15.7315206Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T23:29:17.0654729Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T23:29:17.0945516Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T23:29:17.5612375Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-12T23:29:17.5902622Z ##[endgroup]
+2026-12-12T23:29:17.5903232Z ##[group]Fetching the repository
+2026-12-12T23:29:17.5921637Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin a9edbee99d3619c029d5c2604d055d0e9b1490bb
+2026-12-12T23:29:37.0206912Z From https://github.com/techrote/cybersand
+2026-12-12T23:29:37.0210502Z  * branch            a9edbee99d3619c029d5c2604d055d0e9b1490bb -> FETCH_HEAD
+2026-12-12T23:29:37.0240091Z ##[endgroup]
+2026-12-12T23:29:37.0240645Z ##[group]Determining the checkout info
+2026-12-12T23:29:37.0242514Z ##[endgroup]
+2026-12-12T23:29:37.0253288Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-12T23:29:37.0666674Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-12T23:29:37.0952515Z ##[group]Checking out the ref
+2026-12-12T23:29:37.0962599Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force a9edbee99d3619c029d5c2604d055d0e9b1490bb
+2026-12-12T23:29:38.2609654Z Updating files:  16% (2688/16330)
+2026-12-12T23:29:38.4167006Z Updating files:  17% (2777/16330)
+2026-12-12T23:29:38.8078395Z Updating files:  18% (2940/16330)
+2026-12-12T23:29:39.1597997Z Updating files:  19% (3103/16330)
+2026-12-12T23:29:39.8252248Z Updating files:  19% (3156/16330)
+2026-12-12T23:29:40.1636832Z Updating files:  20% (3266/16330)
+2026-12-12T23:29:40.2028095Z Updating files:  20% (3330/16330)
+2026-12-12T23:29:40.3471942Z Updating files:  21% (3430/16330)
+2026-12-12T23:29:40.9596898Z Updating files:  22% (3593/16330)
+2026-12-12T23:29:41.0030822Z Updating files:  23% (3756/16330)
+2026-12-12T23:29:41.0972945Z Updating files:  24% (3920/16330)
+2026-12-12T23:29:41.1410487Z Updating files:  25% (4083/16330)
+2026-12-12T23:29:41.1791065Z Updating files:  26% (4246/16330)
+2026-12-12T23:29:41.2333789Z Updating files:  26% (4273/16330)
+2026-12-12T23:29:41.4431652Z Updating files:  27% (4410/16330)
+2026-12-12T23:29:41.6104293Z Updating files:  28% (4573/16330)
+2026-12-12T23:29:41.6420979Z Updating files:  29% (4736/16330)
+2026-12-12T23:29:41.6735933Z Updating files:  30% (4899/16330)
+2026-12-12T23:29:41.7121577Z Updating files:  31% (5063/16330)
+2026-12-12T23:29:42.1722711Z Updating files:  32% (5226/16330)
+2026-12-12T23:29:42.2052568Z Updating files:  32% (5326/16330)
+2026-12-12T23:29:42.2786993Z Updating files:  33% (5389/16330)
+2026-12-12T23:29:42.3145042Z Updating files:  34% (5553/16330)
+2026-12-12T23:29:42.3609438Z Updating files:  35% (5716/16330)
+2026-12-12T23:29:42.3930019Z Updating files:  36% (5879/16330)
+2026-12-12T23:29:42.4440845Z Updating files:  37% (6043/16330)
+2026-12-12T23:29:42.4756756Z Updating files:  38% (6206/16330)
+2026-12-12T23:29:42.5909310Z Updating files:  39% (6369/16330)
+2026-12-12T23:29:42.6115420Z Updating files:  40% (6532/16330)
+2026-12-12T23:29:42.6991596Z Updating files:  41% (6696/16330)
+2026-12-12T23:29:42.7661892Z Updating files:  42% (6859/16330)
+2026-12-12T23:29:42.9316227Z Updating files:  43% (7022/16330)
+2026-12-12T23:29:43.1402910Z Updating files:  44% (7186/16330)
+2026-12-12T23:29:43.1750564Z Updating files:  45% (7349/16330)
+2026-12-12T23:29:43.6277211Z Updating files:  45% (7376/16330)
+2026-12-12T23:29:43.7016089Z Updating files:  46% (7512/16330)
+2026-12-12T23:29:43.7729685Z Updating files:  47% (7676/16330)
+2026-12-12T23:29:43.8122161Z Updating files:  48% (7839/16330)
+2026-12-12T23:29:43.8495880Z Updating files:  49% (8002/16330)
+2026-12-12T23:29:43.8858704Z Updating files:  50% (8165/16330)
+2026-12-12T23:29:43.9446427Z Updating files:  51% (8329/16330)
+2026-12-12T23:29:43.9761449Z Updating files:  52% (8492/16330)
+2026-12-12T23:29:44.0189884Z Updating files:  53% (8655/16330)
+2026-12-12T23:29:44.0444736Z Updating files:  54% (8819/16330)
+2026-12-12T23:29:44.0981214Z Updating files:  55% (8982/16330)
+2026-12-12T23:29:44.1412745Z Updating files:  56% (9145/16330)
+2026-12-12T23:29:44.1757642Z Updating files:  57% (9309/16330)
+2026-12-12T23:29:44.1947252Z Updating files:  57% (9423/16330)
+2026-12-12T23:29:44.4264033Z Updating files:  58% (9472/16330)
+2026-12-12T23:29:45.1124108Z Updating files:  59% (9635/16330)
+2026-12-12T23:29:45.1902064Z Updating files:  60% (9798/16330)
+2026-12-12T23:29:45.3510137Z Updating files:  60% (9878/16330)
+2026-12-12T23:29:45.6071525Z Updating files:  61% (9962/16330)
+2026-12-12T23:29:45.6519508Z Updating files:  62% (10125/16330)
+2026-12-12T23:29:45.6967658Z Updating files:  63% (10288/16330)
+2026-12-12T23:29:45.8459416Z Updating files:  64% (10452/16330)
+2026-12-12T23:29:46.0266687Z Updating files:  65% (10615/16330)
+2026-12-12T23:29:46.1833822Z Updating files:  66% (10778/16330)
+2026-12-12T23:29:47.0446720Z Updating files:  66% (10819/16330)
+2026-12-12T23:29:47.1773533Z Updating files:  67% (10942/16330)
+2026-12-12T23:29:48.1792327Z Updating files:  67% (10968/16330)
+2026-12-12T23:29:48.2218168Z Updating files:  67% (11042/16330)
+2026-12-12T23:29:48.3937046Z Updating files:  68% (11105/16330)
+2026-12-12T23:29:50.0264474Z Updating files:  69% (11268/16330)
+2026-12-12T23:29:50.0444459Z Updating files:  69% (11392/16330)
+2026-12-12T23:29:50.0743462Z Updating files:  70% (11431/16330)
+2026-12-12T23:29:50.1046496Z Updating files:  71% (11595/16330)
+2026-12-12T23:29:50.1358594Z Updating files:  72% (11758/16330)
+2026-12-12T23:29:50.1673127Z Updating files:  73% (11921/16330)
+2026-12-12T23:29:50.1846842Z Updating files:  74% (12085/16330)
+2026-12-12T23:29:50.1947842Z Updating files:  74% (12193/16330)
+2026-12-12T23:29:50.2261270Z Updating files:  75% (12248/16330)
+2026-12-12T23:29:50.2515417Z Updating files:  76% (12411/16330)
+2026-12-12T23:29:50.2800455Z Updating files:  77% (12575/16330)
+2026-12-12T23:29:50.3047754Z Updating files:  78% (12738/16330)
+2026-12-12T23:29:50.3311174Z Updating files:  79% (12901/16330)
+2026-12-12T23:29:50.3501622Z Updating files:  80% (13064/16330)
+2026-12-12T23:29:50.3742460Z Updating files:  81% (13228/16330)
+2026-12-12T23:29:50.8925365Z Updating files:  82% (13391/16330)
+2026-12-12T23:29:50.9213109Z Updating files:  83% (13554/16330)
+2026-12-12T23:29:50.9550404Z Updating files:  84% (13718/16330)
+2026-12-12T23:29:50.9891220Z Updating files:  85% (13881/16330)
+2026-12-12T23:29:51.0565945Z Updating files:  86% (14044/16330)
+2026-12-12T23:29:51.0863197Z Updating files:  87% (14208/16330)
+2026-12-12T23:29:51.1118767Z Updating files:  88% (14371/16330)
+2026-12-12T23:29:51.1400659Z Updating files:  89% (14534/16330)
+2026-12-12T23:29:51.1665666Z Updating files:  90% (14697/16330)
+2026-12-12T23:29:51.1932077Z Updating files:  91% (14861/16330)
+2026-12-12T23:29:51.2221966Z Updating files:  91% (14934/16330)
+2026-12-12T23:29:51.2785967Z Updating files:  92% (15024/16330)
+2026-12-12T23:29:51.3081014Z Updating files:  93% (15187/16330)
+2026-12-12T23:29:51.3356995Z Updating files:  94% (15351/16330)
+2026-12-12T23:29:51.3649922Z Updating files:  95% (15514/16330)
+2026-12-12T23:29:51.3916207Z Updating files:  96% (15677/16330)
+2026-12-12T23:29:51.4173226Z Updating files:  97% (15841/16330)
+2026-12-12T23:29:51.4793642Z Updating files:  98% (16004/16330)
+2026-12-12T23:29:51.5063182Z Updating files:  99% (16167/16330)
+2026-12-12T23:29:51.5063702Z Updating files: 100% (16330/16330)
+2026-12-12T23:29:51.5064071Z Updating files: 100% (16330/16330), done.
+2026-12-12T23:29:51.5361384Z Note: switching to 'a9edbee99d3619c029d5c2604d055d0e9b1490bb'.
+2026-12-12T23:29:51.5361982Z 
+2026-12-12T23:29:51.5362371Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T23:29:51.5363142Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T23:29:51.5363812Z state without impacting any branches by switching back to a branch.
+2026-12-12T23:29:51.5364247Z 
+2026-12-12T23:29:51.5364481Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T23:29:51.5365059Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T23:29:51.5365545Z 
+2026-12-12T23:29:51.5365719Z   git switch -c <new-branch-name>
+2026-12-12T23:29:51.5365888Z 
+2026-12-12T23:29:51.5366022Z Or undo this operation with:
+2026-12-12T23:29:51.5366166Z 
+2026-12-12T23:29:51.5366305Z   git switch -
+2026-12-12T23:29:51.5366463Z 
+2026-12-12T23:29:51.5366665Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T23:29:51.5366985Z 
+2026-12-12T23:29:51.5367228Z HEAD is now at a9edbee Complete admission013 fixture reconciliation and full hosted scheduling
+2026-12-12T23:29:52.0251709Z ##[endgroup]
+2026-12-12T23:29:52.0640686Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-12T23:29:52.0951675Z a9edbee99d3619c029d5c2604d055d0e9b1490bb
+2026-12-12T23:29:52.0988259Z ##[group]Removing auth
+2026-12-12T23:29:52.0997452Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T23:29:52.1286707Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T23:29:52.6039184Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T23:29:52.6290756Z http.https://github.com/.extraheader
+2026-12-12T23:29:52.6326702Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T23:29:52.6619683Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T23:29:53.2080314Z ##[endgroup]
+2026-12-12T23:29:53.2432196Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-12T23:29:53.2432707Z with:
+2026-12-12T23:29:53.2433186Z   python-version: 3.12
+2026-12-12T23:29:53.2433483Z   check-latest: false
+2026-12-12T23:29:53.2435913Z   token: ***
+2026-12-12T23:29:53.2436291Z   update-environment: true
+2026-12-12T23:29:53.2436595Z   allow-prereleases: false
+2026-12-12T23:29:53.2436922Z   freethreaded: false
+2026-12-12T23:29:53.2437214Z ##[endgroup]
+2026-12-12T23:29:53.4030256Z ##[group]Installed versions
+2026-12-12T23:29:53.5733014Z (node:6688) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T23:29:53.5734001Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T23:29:53.5735207Z Successfully set up CPython (3.12.10)
+2026-12-12T23:29:53.5736441Z ##[endgroup]
+2026-12-12T23:29:53.5995201Z ##[group]Run @echo on
+2026-12-12T23:29:53.5995737Z [36;1m@echo on[0m
+2026-12-12T23:29:53.5996832Z [36;1mfor /f "tokens=*" %%I in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%%I"[0m
+2026-12-12T23:29:53.5997869Z [36;1mif not defined VS_ROOT exit /b 1[0m
+2026-12-12T23:29:53.5998279Z [36;1mcall "%VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat"[0m
+2026-12-12T23:29:53.5998662Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-12T23:29:53.5999067Z [36;1mif not exist build\wave-evidence mkdir build\wave-evidence[0m
+2026-12-12T23:29:53.5999570Z [36;1mgit rev-parse HEAD "HEAD^{tree}" > build\wave-evidence\source.txt[0m
+2026-12-12T23:29:53.5999983Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-12T23:29:53.6000367Z [36;1mcl /Bv > build\wave-evidence\compiler.txt 2>&1[0m
+2026-12-12T23:29:53.6001725Z [36;1mcl /nologo /std:c++20 /EHsc /W4 /I native\include /O2 /DNDEBUG native\src\world.cpp native\src\material_rules.cpp native\src\scheduler_geometry.cpp native\src\settled_world_discovery.cpp native\src\render_snapshot.cpp native\src\c_api.cpp native\tests\test_wave_flow.cpp /Fe:build\test_wave_flow.exe > build\wave-evidence\build-tests.log 2>&1[0m
+2026-12-12T23:29:53.6003093Z [36;1mif errorlevel 1 (type build\wave-evidence\build-tests.log & exit /b 1)[0m
+2026-12-12T23:29:53.6003609Z [36;1mbuild\test_wave_flow.exe > build\wave-evidence\native.log 2>&1[0m
+2026-12-12T23:29:53.6004109Z [36;1mif errorlevel 1 (type build\wave-evidence\native.log & exit /b 1)[0m
+2026-12-12T23:29:53.6004542Z [36;1mtype build\wave-evidence\native.log[0m
+2026-12-12T23:29:53.6025767Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+2026-12-12T23:29:53.6026144Z env:
+2026-12-12T23:29:53.6026512Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T23:29:53.6027017Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-12T23:29:53.6027506Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T23:29:53.6027942Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T23:29:53.6028373Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T23:29:53.6028732Z ##[endgroup]
+2026-12-12T23:29:53.6149205Z 
+2026-12-12T23:29:53.6150831Z D:\a\cybersand\cybersand>for /F "tokens=*" %I in ('"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%I" 
+2026-12-12T23:29:54.0490411Z 
+2026-12-12T23:29:54.0491212Z D:\a\cybersand\cybersand>set "VS_ROOT=C:\Program Files\Microsoft Visual Studio\2022\Enterprise" 
+2026-12-12T23:29:54.0495327Z 
+2026-12-12T23:29:54.0496310Z D:\a\cybersand\cybersand>if not defined VS_ROOT exit /b 1 
+2026-12-12T23:29:54.0498861Z 
+2026-12-12T23:29:54.0500402Z D:\a\cybersand\cybersand>call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" 
+2026-12-12T23:29:54.2459359Z **********************************************************************
+2026-12-12T23:29:54.2460785Z ** Visual Studio 2022 Developer Command Prompt v17.14.45
+2026-12-12T23:29:54.2462814Z ** Copyright (c) 2025 Microsoft Corporation
+2026-12-12T23:29:54.2463466Z **********************************************************************
+2026-12-12T23:29:56.1303564Z [vcvarsall.bat] Environment initialized for: 'x64'
+2026-12-12T23:31:22.1825102Z PASS disabled default and typed refusal
+2026-12-12T23:31:22.1826025Z PASS coherent Water edits refuse before zero-mass normalization
+2026-12-12T23:31:22.1826704Z PASS dam break conserves and spreads
+2026-12-12T23:31:22.1827254Z PASS worker counts are cell identical
+2026-12-12T23:31:22.1827794Z PASS waves propagate and interfere
+2026-12-12T23:31:22.1828164Z PASS quiet water sleeps and wakes
+2026-12-12T23:31:22.1831079Z PASS sealed passage equalises
+2026-12-12T23:31:22.1832093Z PASS bodies block water and receive contacts
+2026-12-12T23:31:22.1832699Z PASS other materials still interact
+2026-12-12T23:31:22.1833673Z PASS documented Water-owned chemistry is disabled
+2026-12-12T23:31:22.1834330Z PASS ledger population follows spreading
+2026-12-12T23:31:22.1834879Z PASS chunk capacity is an explicit outcome
+2026-12-12T23:31:22.1835461Z PASS tiny drops cross sleep and chunk boundaries
+2026-12-12T23:31:22.1835939Z PASS erasing support reactivates a dormant film
+2026-12-12T23:31:22.1836397Z PASS region pause freezes cells and reentry resumes
+2026-12-12T23:31:22.1836819Z PASS fixed-seed edits masks and seams conserve
+2026-12-12T23:31:22.1837191Z PASS physical identity names Wave and substeps
+2026-12-12T23:31:22.1837569Z PASS paused flux is retained and edits retire faces
+2026-12-12T23:31:22.1837965Z PASS region boundary flux freezes while source falls
+2026-12-12T23:31:22.1838359Z PASS C API construction and overfill are lossless
+2026-12-12T23:31:22.1838769Z PASS extreme legal overfill conserves and remains editable
+2026-12-12T23:31:22.1839196Z PASS coordinate extrema refuse before mutation
+2026-12-12T23:31:22.1839586Z PASS distant positive masks preserve Wave transport
+2026-12-12T23:31:22.1840024Z PASS distant negative masks preserve Wave transport
+2026-12-12T23:31:22.1840392Z PASS mask overlap at signed bounds preserves bodies
+2026-12-12T23:31:22.1840799Z PASS sparse mask bounds follow clear move and reconfigure
+2026-12-12T23:31:22.1841184Z PASS tall extreme column preserves head sign
+2026-12-12T23:31:22.1841510Z PASS disturbed water reaches exact rest
+2026-12-12T23:31:22.1841872Z PASS films level and rest
+2026-12-12T23:31:22.1842178Z PASS supported film uses an adhesion threshold
+2026-12-12T23:31:22.1842562Z PASS state hash binds retained momentum
+2026-12-12T23:31:22.1842960Z PASS prepared uint16 payload and quantity are lossless
+2026-12-12T23:31:22.1843460Z PASS slosh short ripples and shallow front
+2026-12-12T23:31:22.1843950Z PASS slosh admission identity and worker parity
+2026-12-12T23:31:22.1844517Z WAVE_FLOW: 34 tests; 0 failures (34 registered)
+2026-12-12T23:31:22.2054270Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T23:31:22.2054788Z with:
+2026-12-12T23:31:22.2055124Z   name: wave-native-windows-correctness-49039100099-1
+2026-12-12T23:31:22.2055509Z   path: build/wave-evidence/
+2026-12-12T23:31:22.2055817Z   if-no-files-found: error
+2026-12-12T23:31:22.2056102Z   retention-days: 90
+2026-12-12T23:31:22.2056358Z   compression-level: 6
+2026-12-12T23:31:22.2056642Z   overwrite: false
+2026-12-12T23:31:22.2056942Z   include-hidden-files: false
+2026-12-12T23:31:22.2057234Z env:
+2026-12-12T23:31:22.2057549Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T23:31:22.2058040Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-12T23:31:22.2058551Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T23:31:22.2059010Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T23:31:22.2059547Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T23:31:22.2059911Z ##[endgroup]
+2026-12-12T23:31:22.3835568Z (node:1468) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T23:31:22.3836305Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T23:31:22.3905253Z With the provided path, there will be 4 files uploaded
+2026-12-12T23:31:22.3910089Z Artifact name is valid!
+2026-12-12T23:31:22.3911689Z Root directory input is valid!
+2026-12-12T23:31:22.6492050Z Beginning upload of artifact content to blob storage
+2026-12-12T23:31:22.6731459Z (node:1468) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T23:31:22.7845208Z Uploaded bytes 2947
+2026-12-12T23:31:22.8181517Z Finished uploading artifact content to blob storage!
+2026-12-12T23:31:22.8182373Z SHA256 digest of uploaded artifact zip is b81af17ba676b26ee9e877aa0371896a6c239e1cb13d1f17dba9ac7c227f5dd8
+2026-12-12T23:31:22.8183947Z Finalizing artifact upload
+2026-12-12T23:31:23.1302138Z Artifact wave-native-windows-correctness-49039100099-1.zip successfully finalized. Artifact ID 16644703629
+2026-12-12T23:31:23.1303142Z Artifact wave-native-windows-correctness-49039100099-1 has been successfully uploaded! Final size is 2947 bytes. Artifact ID is 16644703629
+2026-12-12T23:31:23.1311107Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/49039100099/artifacts/16644703629
+2026-12-12T23:31:23.1630426Z Post job cleanup.
+2026-12-12T23:31:23.3022838Z (node:2888) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T23:31:23.3023905Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T23:31:23.3308207Z Post job cleanup.
+2026-12-12T23:31:23.5435918Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T23:31:23.5705691Z git version 2.56.1.windows.2
+2026-12-12T23:31:23.5762710Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\2c368c6f-8db4-409f-9526-079a6bc57b00\.gitconfig'
+2026-12-12T23:31:23.5784467Z Temporarily overriding HOME='D:\a\_temp\2c368c6f-8db4-409f-9526-079a6bc57b00' before making global git config changes
+2026-12-12T23:31:23.5785771Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T23:31:23.5795582Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\cybersand\cybersand
+2026-12-12T23:31:23.6094254Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T23:31:23.6383459Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T23:31:24.0773446Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T23:31:24.1056749Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T23:31:24.5938254Z Cleaning up orphan processes
+2026-12-12T23:31:24.6626923Z Terminate orphan process: pid (6956) (vctip)
+2026-12-12T23:31:24.6698268Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
