@@ -1,8 +1,9 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 6,
-  "purpose": "Qualify exact-source lossless log transport with a verified source-replacement injection on genuine Linux and Windows hosts",
+  "revision": 7,
+  "purpose": "Reconcile and renew the bounded current-main infrastructure admission controls",
   "full_regression_qualification": false,
-  "reason": "Retain failed Windows control job150969046249. Its old hook could compare a resolved source against an unresolved temporary path. The test-only correction proves replacement execution and changed file identity before requiring the unchanged production refusal. Production helper and all original deadlines and size limits are unchanged.",
-  "experiment": "artifact-transport"
+  "reason": "Preserve every current-main regression contract and the admitted evaluator lifecycle predicates. Prior matched transfer and original-size transport receipts remain bound to their original sources; no full campaign is requested by this experiment.",
+  "experiment": "current-main-admission",
+  "reference_source": "bd060b2c8da15a69c1f00b68fdb26e88c92591c5"
 }

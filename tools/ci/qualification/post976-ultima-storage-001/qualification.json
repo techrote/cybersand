@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "mission": "ULTIMA-POST976-FAILURE-SAFE-INFRASTRUCTURE-001",
+  "record_date": "2026-12-13",
+  "authority": "historical-non-authoritative",
+  "disposition": "Implementation candidate / Draft / HOLD; no automatic merge",
+  "qualified_product": {
+    "foundation_commit": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "foundation_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
+    "published_commit": "947d8fe5b095e6704432335bcefe52ec7c846972",
+    "local_equivalent_commit": "11443eb06e0be91258de64d2571b0f6867c45d71",
+    "tree": "ff78b442a92d6f9a2cf7a7484067320c5d90a4ee",
+    "binding": "Linux reports retain the local commit; hosted Windows checked out the published commit. Both identify the same executable product tree. This later evidence-only commit is not itself an execution source."
+  },
+  "preserved_native_and_retry_contract": {
+    "source_head": "11443eb06e0be91258de64d2571b0f6867c45d71",
+    "foundation": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "native_source_inputs_count": 228,
+    "native_source_inputs_match": true,
+    "mismatches": [],
+    "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+    "native_source_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+    "retry_section_bytes": 1525,
+    "retry_section_sha256": "8b0e818fd5165f8c90fd2bcdd1f17ba7760c1cb825cf403f8367d5479aadaf24",
+    "retry_section_unchanged": true,
+    "native_replacement_blob": "23740d55e151aca1fbcf71bb840465458521f330",
+    "identity_receipt": {
+      "path": "principal/runtime-identity.json",
+      "bytes": 13216,
+      "sha256": "4ec9e8747acedb654d0d1450e4c099b40835af0164c383422cbc700a44c536f3"
+    },
+    "comparison_receipt": {
+      "path": "principal/validation/storage-final-unchanged-native-and-retry.json",
+      "bytes": 591,
+      "sha256": "e60c855890968e8b97cf9fdb6ba344f1438cc8a46452b15181c5992b128aae01"
+    },
+    "launch_helper_blob": "aa76b5b9e39365a5b7a8e545e61aefaa634783bc",
+    "rejected_donor_helper_blob": "03edc5850b3b73316f343b63958935708ad9527a",
+    "retry_windows_errors": [
+      5,
+      32,
+      33
+    ],
+    "retry_waits_ms": [
+      5,
+      10,
+      20,
+      40
+    ],
+    "maximum_native_attempts": 5,
+    "native_rebuild_performed": false
+  },
+  "causal_control": {
+    "evidence_class": "real Linux OS file-size limit after a valid initial manifest",
+    "fault": "RLIMIT_FSIZE=128 with SIGXFSZ ignored",
+    "baseline_source": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "baseline_receipt": {
+      "path": "recorder-baseline/report.json",
+      "bytes": 5131,
+      "sha256": "4face8fbc7cfb1cb1892b4d252882349e031a2bf46c5f62a518f5898b5c65d79"
+    },
+    "baseline_normal_control_passed": true,
+    "baseline_failure": {
+      "before_bytes": 5824,
+      "before_sha256": "a5d318c3a85a0eaa1aecd85f079d234befe3b01d4d98eff8baeb81b6d2acd551",
+      "after_bytes": 128,
+      "after_sha256": "1755d9495c98632d20fb9da9e2abfafae386e9bbcee8047865d0e9c63eb8339a",
+      "after_json_disposition": "invalid",
+      "final_frame_bytes": 128,
+      "incorrect_written_frames": 1
+    },
+    "final_candidate": {
+      "source": "11443eb06e0be91258de64d2571b0f6867c45d71",
+      "before_bytes": 5829,
+      "after_bytes": 5829,
+      "before_sha256": "42113acf3ee65e8fe06de965e5b61b45cbde3fede90d150352d86280eccc5a9b",
+      "after_sha256": "42113acf3ee65e8fe06de965e5b61b45cbde3fede90d150352d86280eccc5a9b",
+      "json_disposition": "recording",
+      "final_frame_exists": false,
+      "written_frames": 0,
+      "reported_failure": "recording output was not committed: Save refused; this save did not replace the previous file. The staged file is incomplete; check free space and write permissions."
+    },
+    "comparison_limit": "Separate disposable sessions have different paths/timing and manifest lengths; preservation is exact within each before/after pair."
+  },
+  "linux": {
+    "platform": "linux",
+    "source": "11443eb06e0be91258de64d2571b0f6867c45d71",
+    "summary": {
+      "path": "final-storage/summary.json",
+      "bytes": 8406,
+      "sha256": "48aafcd08e3d0535723ea81d5c6815ab4c415eafa2bfa3dfaa043a974424a8a5"
+    },
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "runtime_sha256": {
+      "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    },
+    "campaigns": [
+      {
+        "runner": "recorder",
+        "cases": 7,
+        "status": "passed",
+        "inputs_unchanged": true,
+        "receipt": {
+          "path": "final-storage/recorder/report.json",
+          "bytes": 18389,
+          "sha256": "9c7bc4fc3bf3d6a00a119a0760a5e2397c78ba16a17e33a85335a3e4311dacd5"
+        }
+      },
+      {
+        "runner": "capture",
+        "cases": 6,
+        "status": "passed",
+        "inputs_unchanged": true,
+        "receipt": {
+          "path": "final-storage/capture/report.json",
+          "bytes": 12831,
+          "sha256": "32800bb345ce9a28eab70c641ba7b75c0ae4793d45418046a2b95b23e3cadd40"
+        }
+      },
+      {
+        "runner": "tower",
+        "cases": 6,
+        "status": "passed",
+        "inputs_unchanged": true,
+        "receipt": {
+          "path": "final-storage/tower/report.json",
+          "bytes": 30774,
+          "sha256": "5d2920081a3004b26210c9f1d9cac54cbe51f5e58e016366a6a510a9fd671704"
+        }
+      }
+    ],
+    "preservation_witnesses": [
+      {
+        "consumer": "recorder",
+        "fault": "short-write",
+        "before_sha256": "42113acf3ee65e8fe06de965e5b61b45cbde3fede90d150352d86280eccc5a9b",
+        "after_sha256": "42113acf3ee65e8fe06de965e5b61b45cbde3fede90d150352d86280eccc5a9b",
+        "before_bytes": 5829,
+        "after_bytes": 5829,
+        "json_valid": true,
+        "old_json_disposition": "recording",
+        "retained_staging": []
+      },
+      {
+        "consumer": "recorder",
+        "fault": "interrupted-final-manifest",
+        "before_sha256": "54601e3cc53d963c0970bf1f4e4021bf85e0873ed2eedbdf1f052de6878d62e3",
+        "after_sha256": "54601e3cc53d963c0970bf1f4e4021bf85e0873ed2eedbdf1f052de6878d62e3",
+        "before_bytes": 5844,
+        "after_bytes": 5844,
+        "json_valid": true,
+        "old_json_disposition": "recording",
+        "retained_staging": [
+          {
+            "path": "final-storage/recorder/interrupted-final-manifest/output/session/recording.json.e4dbec77bf7047dec7939cc0351e8c4b.tmp",
+            "sha256": "228b2350b4c7b6ffd53fa5016bcedaadcfe8f18650950372a4f8d19786efbc66",
+            "bytes": 5853
+          }
+        ]
+      },
+      {
+        "consumer": "capture",
+        "kind": "controller",
+        "fault": "RLIMIT_FSIZE-buffered-tail-SIGXFSZ-ignored",
+        "before_sha256": "12707fb4e1b3e5f03fe799bafd91504edf867e302824dbfe0a0a05bb1828c6b1",
+        "after_sha256": "12707fb4e1b3e5f03fe799bafd91504edf867e302824dbfe0a0a05bb1828c6b1",
+        "before_bytes": 851,
+        "after_bytes": 851,
+        "json_valid": true,
+        "subsequent_success": true,
+        "subsequent_sha256": "beeee068d7a8ecfb113342345a179c1987a7b7fb3a7977f81f8d2716208b8c20"
+      },
+      {
+        "consumer": "capture",
+        "kind": "controller",
+        "fault": "directory-permission-denied",
+        "before_sha256": "12707fb4e1b3e5f03fe799bafd91504edf867e302824dbfe0a0a05bb1828c6b1",
+        "after_sha256": "12707fb4e1b3e5f03fe799bafd91504edf867e302824dbfe0a0a05bb1828c6b1",
+        "before_bytes": 851,
+        "after_bytes": 851,
+        "json_valid": true,
+        "subsequent_success": true,
+        "subsequent_sha256": "beeee068d7a8ecfb113342345a179c1987a7b7fb3a7977f81f8d2716208b8c20"
+      },
+      {
+        "consumer": "capture",
+        "kind": "cli",
+        "fault": "RLIMIT_FSIZE-buffered-tail-SIGXFSZ-ignored",
+        "before_sha256": "fef44cc0cee8a2f0d98fc8ecb85bc3a8e6978183924fcdb625e16f5d66b0c042",
+        "after_sha256": "fef44cc0cee8a2f0d98fc8ecb85bc3a8e6978183924fcdb625e16f5d66b0c042",
+        "before_bytes": 14241,
+        "after_bytes": 14241,
+        "json_valid": true,
+        "subsequent_success": true,
+        "subsequent_sha256": "57b3a2535ef13efe96dbd83df4d70a539cce0704320d527e17bfe16de4ea8634"
+      },
+      {
+        "consumer": "capture",
+        "kind": "cli",
+        "fault": "directory-permission-denied",
+        "before_sha256": "9c109737ab4396616ec3412e30e9be8030cc056abf1a9de9051525291ac617c8",
+        "after_sha256": "9c109737ab4396616ec3412e30e9be8030cc056abf1a9de9051525291ac617c8",
+        "before_bytes": 14247,
+        "after_bytes": 14247,
+        "json_valid": true,
+        "subsequent_success": true,
+        "subsequent_sha256": "e29417484cd0fe1b9f79d5c6b1d618a6ecac853602db84221cacf9951314f443"
+      },
+      {
+        "consumer": "tower",
+        "kind": "ordinary",
+        "fault": "RLIMIT_FSIZE-buffered-tail-SIGXFSZ-ignored",
+        "before_sha256": "cfb15c568c59b7eb5518d750b07827a99b06a40ac82b6e98bed1489c9071129a",
+        "after_sha256": "cfb15c568c59b7eb5518d750b07827a99b06a40ac82b6e98bed1489c9071129a",
+        "before_bytes": 374,
+        "after_bytes": 374,
+        "json_valid": true,
+        "subsequent_success": true,
+        "subsequent_sha256": "2ba28ad26d82e1341796da5fa91749c8c13e324d93160c5a7ca62ab9c2d3a6c4"
+      },
+      {
+        "consumer": "tower",
+        "kind": "ordinary",
+        "fault": "directory-permission-denied",
+        "before_sha256": "a8478d37584f1fe1698bdab1701f5a0214aef2db0fd15f90554663564e0d77a3",
+        "after_sha256": "a8478d37584f1fe1698bdab1701f5a0214aef2db0fd15f90554663564e0d77a3",
+        "before_bytes": 374,
+        "after_bytes": 374,
+        "json_valid": true,
+        "subsequent_success": true,
+        "subsequent_sha256": "21bf447f0118206b2a5d321a4976fe4617ba5440c85b3e60ddfa6028c1ff5614"
+      },
+      {
+        "consumer": "tower",
+        "kind": "water-blind",
+        "fault": "RLIMIT_FSIZE-buffered-tail-SIGXFSZ-ignored",
+        "before_sha256": "2a598250f4dedee946a924ccfc879d869c43f6429b38357e7f679a93b1b32e46",
+        "after_sha256": "2a598250f4dedee946a924ccfc879d869c43f6429b38357e7f679a93b1b32e46",
+        "before_bytes": 2722484,
+        "after_bytes": 2722484,
+        "json_valid": true,
+        "subsequent_success": true,
+        "subsequent_sha256": "6f3d0fdf68c18d9049b30a97ab29a09ce1943ef7419ad58a9e0e1a96c3b2d1d2"
+      },
+      {
+        "consumer": "tower",
+        "kind": "water-blind",
+        "fault": "directory-permission-denied",
+        "before_sha256": "17fe3336f30d4fb528f013617226363dbeed1670e1646b01e13595e2a57bd0ac",
+        "after_sha256": "17fe3336f30d4fb528f013617226363dbeed1670e1646b01e13595e2a57bd0ac",
+        "before_bytes": 2722484,
+        "after_bytes": 2722484,
+        "json_valid": true,
+        "subsequent_success": true,
+        "subsequent_sha256": "0804c09f6eddd248f9572cc3e8588872869a66eb3bda360e1aa0d3d7bcbe69ac"
+      }
+    ],
+    "all_preservation_hashes_and_lengths_match": true,
+    "not_executed": [
+      "Windows filesystem sharing semantics",
+      "Power-loss durability",
+      "Browser persistence"
+    ]
+  },
+  "windows": {
+    "platform": "windows-2022 GitHub-hosted",
+    "product_sha": "947d8fe5b095e6704432335bcefe52ec7c846972",
+    "carrier_sha": "a09292421ec74451a04a43269056a980b6a07289",
+    "run_id": 49070635778,
+    "job_id": 150943144417,
+    "run_url": "https://github.com/techrote/cybersand/actions/runs/49070635778/job/150943144417",
+    "artifact": {
+      "id": 16658062912,
+      "url": "https://github.com/techrote/cybersand/actions/runs/49070635778/artifacts/16658062912",
+      "zip_sha256": "45366c7ba5e42a0bcdefb872f37ac75ac76a356ad43a64d7765fcb56d8f5bc15",
+      "zip_bytes": 441143,
+      "files": 121
+    },
+    "independent_authentication": {
+      "path": "windows/independent-authentication.json",
+      "bytes": 6013,
+      "sha256": "8f5787841fb1a5db66975dd1d4d4a3b2542face6c8cafb131d233e0ab4be4c6e"
+    },
+    "qualification": {
+      "path": "windows/unpacked/qualification.json",
+      "bytes": 17085,
+      "sha256": "483dcf8a8b8b694ecfd8078d069293571f8857dc2da5b5dbdcf0236b15e6a0ad"
+    },
+    "completed": true,
+    "passed": true,
+    "campaigns": {
+      "capture": 4,
+      "recorder": 5,
+      "tower": 4
+    },
+    "assertions": {
+      "test_gameplay_recorder.gd": 203,
+      "test_workbench_file_transaction.gd": 218
+    },
+    "engine": {
+      "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+      "archive_size": 83764371,
+      "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "executed_engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "process_role": "direct engine; not console wrapper",
+      "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "runtime": [
+      {
+        "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "inputs_matched": 228,
+        "provenance": "godot/addons/cybersand_native/runtime-provenance.json",
+        "sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+        "size": 10042880,
+        "source_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb"
+      },
+      {
+        "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "inputs_matched": 17,
+        "provenance": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "size": 9985536,
+        "source_commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52"
+      }
+    ],
+    "source_custody": {
+      "committed_inputs_verified": 2840,
+      "exact_git_blob_matches": 2835,
+      "declared_checkout_transformations": [
+        {
+          "checkout_sha256": "92e882fde97bb8dcdddda47fe7452b64c6c327692e1d889018308cdb37610983",
+          "git_blob_sha256": "f57902b03cab67ed29e8e4696ff9630dd90800256fde3d97e5bc5f9ba6cf2c71",
+          "path": "tools/ci/actor_results_collector.ps1",
+          "rule": "committed .gitattributes eol=crlf"
+        },
+        {
+          "checkout_sha256": "a7d88a2309c66a699114a51f99f9a6b2127eb727615ae3c0b121ca83d5f260ee",
+          "git_blob_sha256": "a8085ba53a456b14fa08e6b10bbf1a3c03c6242f43525894ed9bffec264b39f7",
+          "path": "tools/ci/check_windows_package_modules.ps1",
+          "rule": "committed .gitattributes eol=crlf"
+        },
+        {
+          "checkout_sha256": "8b953e58bdd909a47c0f5ce9966c5843bfc0af2dc7b90436676d51c7062910d7",
+          "git_blob_sha256": "1195f51010a12ef91177b2f1c4de01e96265084a0c0ad1771db9520b9ae9d8ef",
+          "path": "tools/ci/stage_windows_vc_runtime.ps1",
+          "rule": "committed .gitattributes eol=crlf"
+        },
+        {
+          "checkout_sha256": "249cfb8e47e19b3ec61a982e5aa181a822030c9b414f849b9c398f5716f4c438",
+          "git_blob_sha256": "3e2888dd6c0c6851e8425313eefc5a62beab3a036a5eff35f9a3dbd71d314f40",
+          "path": "tools/ci/test_gen006_packaged_smoke.ps1",
+          "rule": "committed .gitattributes eol=crlf"
+        },
+        {
+          "checkout_sha256": "67ead5824c52117ebcf01d4e92198e21ef3a40bb01d53356ee726fb630645a82",
+          "git_blob_sha256": "100e3ca75c3e57607c87a82d09322b4d9d79f20c3130dcb42d1a130da25e8b3c",
+          "path": "tools/ci/test_gen006_ramcache_packaged_smoke.ps1",
+          "rule": "committed .gitattributes eol=crlf"
+        }
+      ],
+      "qualification": "2835 inputs match raw Git bytes; five PowerShell inputs match the CRLF checkout required by committed .gitattributes. They are not claimed raw-byte-identical to LF Git blobs."
+    },
+    "raw_logs_hash_verified": 25,
+    "receipt_sha256": {
+      "capture/report.json": "604e92abcf3347b9a2bade4dfde93eeeedf9bcd15554716de9d5535fd1dc9e6a",
+      "engine.json": "ddc2ec868140ebd160b9b62ec6a5a81295f283a9ea03b96e0e5069d3cce2ce56",
+      "qualification.json": "483dcf8a8b8b694ecfd8078d069293571f8857dc2da5b5dbdcf0236b15e6a0ad",
+      "recorder/report.json": "45542d889f7251ef44fdba304ff0f0078ca2abcfc89ccfcdc3db7c1c16e20e94",
+      "runtime.json": "71e9f3abc328f4e83a47c38c310440dff009133be5fa4120c0ea181b172df145",
+      "source.json": "efe8978107f148ffdd89805ed0dbe80fda209f4400fa42081e21dab16f5a6de7",
+      "tower/report.json": "f988e08cde99455e21868241dad8fc4a569c6621fc3731acec23bba0451f5445"
+    },
+    "preservation_witnesses": [
+      {
+        "consumer": "recorder",
+        "fault": "locked-manifest",
+        "before_sha256": "d062bd3bc6a40223c6898a63a2799d9ce7667e9028434ed4f44981b7661fa869",
+        "after_sha256": "d062bd3bc6a40223c6898a63a2799d9ce7667e9028434ed4f44981b7661fa869",
+        "before_bytes": 5852,
+        "after_bytes": 5852,
+        "json_valid": true,
+        "old_json_disposition": "recording",
+        "subsequent_fresh_session_success": true,
+        "retained_staging": [],
+        "lock": {
+          "desired_access": 2147483648,
+          "share_mode": 1,
+          "delete_access_probe_error": 32
+        },
+        "refusal": "recording manifest was not committed: Save refused; this save did not replace the previous file. Atomic material baseline replacement failed (Windows error 5)"
+      },
+      {
+        "consumer": "recorder",
+        "fault": "interrupted-final-manifest",
+        "before_sha256": "18387eb8ae7faea906b802b626c7ba6bd80f8952ce503244acfeccaf96eb63e5",
+        "after_sha256": "18387eb8ae7faea906b802b626c7ba6bd80f8952ce503244acfeccaf96eb63e5",
+        "before_bytes": 5863,
+        "after_bytes": 5863,
+        "json_valid": true,
+        "old_json_disposition": "recording",
+        "subsequent_fresh_session_success": true,
+        "retained_staging": [
+          {
+            "filename": "recording.json.32580319d462aadeb8938b20ba347b71.tmp",
+            "sha256": "3d96327889ce7eb704a6917dac052c6b2f662484ce6f25f08f3dbbb9c53cfe1d",
+            "bytes": 5874
+          }
+        ]
+      },
+      {
+        "consumer": "capture",
+        "kind": "controller",
+        "fault": "locked-target",
+        "before_sha256": "12707fb4e1b3e5f03fe799bafd91504edf867e302824dbfe0a0a05bb1828c6b1",
+        "after_sha256": "12707fb4e1b3e5f03fe799bafd91504edf867e302824dbfe0a0a05bb1828c6b1",
+        "before_bytes": 851,
+        "after_bytes": 851,
+        "subsequent_success": true,
+        "subsequent_sha256": "beeee068d7a8ecfb113342345a179c1987a7b7fb3a7977f81f8d2716208b8c20",
+        "lock": {
+          "desired_access": 2147483648,
+          "share_mode": 1,
+          "delete_access_probe_error": 32
+        },
+        "refusal": "MicroScenario capture: Save refused; this save did not replace the previous file. Atomic material baseline replacement failed (Windows error 5)"
+      },
+      {
+        "consumer": "capture",
+        "kind": "cli",
+        "fault": "locked-target",
+        "before_sha256": "f9249a8005f16924aae85077e772a1e7918c7df6a841a36b73ec49f6b7cb0185",
+        "after_sha256": "f9249a8005f16924aae85077e772a1e7918c7df6a841a36b73ec49f6b7cb0185",
+        "before_bytes": 14237,
+        "after_bytes": 14237,
+        "subsequent_success": true,
+        "subsequent_sha256": "e4b2a62ea989ad9bed48a3a86d0d438a8cbad0df8bed473912978ac26ebfcc78",
+        "lock": {
+          "desired_access": 2147483648,
+          "share_mode": 1,
+          "delete_access_probe_error": 32
+        },
+        "refusal": "MICROSCENARIO_ERROR: MicroScenario capture: Save refused; this save did not replace the previous file. Atomic material baseline replacement failed (Windows error 5)"
+      },
+      {
+        "consumer": "tower",
+        "kind": "ordinary",
+        "fault": "locked-target",
+        "before_sha256": "27b740adbd4578b76ee0686b133338d53e1af9dbca65a411ff2b0adf47fd538c",
+        "after_sha256": "27b740adbd4578b76ee0686b133338d53e1af9dbca65a411ff2b0adf47fd538c",
+        "before_bytes": 376,
+        "after_bytes": 376,
+        "subsequent_success": true,
+        "subsequent_sha256": "e59bb076a9580848a28dd778c61d3af7a9448a8ce25cb168eec6e87ae6230ef4",
+        "lock": {
+          "desired_access": 2147483648,
+          "share_mode": 1,
+          "delete_access_probe_error": 32
+        },
+        "refusal": "Observation export refused \u00b7 Save refused; this save did not replace the previous file. Atomic material baseline replacement failed (Windows error 5)"
+      },
+      {
+        "consumer": "tower",
+        "kind": "water-blind",
+        "fault": "locked-target",
+        "before_sha256": "55d0db71c5edbb95e2aab07a3edb2aaf3b3fc5eba7cbb8a961734b18da4067e5",
+        "after_sha256": "55d0db71c5edbb95e2aab07a3edb2aaf3b3fc5eba7cbb8a961734b18da4067e5",
+        "before_bytes": 2746633,
+        "after_bytes": 2746633,
+        "subsequent_success": true,
+        "subsequent_sha256": "a7d61e18894912120a3ee94c7fb2af6f83861828b6a47077df4221e4662bda2e",
+        "lock": {
+          "desired_access": 2147483648,
+          "share_mode": 1,
+          "delete_access_probe_error": 32
+        },
+        "refusal": "Observation export refused \u00b7 Save refused; this save did not replace the previous file. Atomic material baseline replacement failed (Windows error 5)"
+      }
+    ],
+    "all_preservation_hashes_and_lengths_match": true,
+    "not_executed": [
+      "Linux resource-limit/permission failure cases on Windows",
+      "Real transient lock release within the bounded retry window",
+      "Browser persistence"
+    ]
+  },
+  "prior_linux_evidence": {
+    "summary": {
+      "path": "independent-storage-summary.json",
+      "bytes": 9113,
+      "sha256": "7c839e1c6af12a2ede9806f241a088d0e890b6b20592afed31d7abedc7c0e1c9"
+    },
+    "scope": "Retained prior populations; not relabelled as the frozen final Linux source execution.",
+    "authored_saves": {
+      "source_head": "6e2bbe1037cd773dcd17c319513eb7ad95f12665",
+      "cases": 13,
+      "status": "passed",
+      "receipt": {
+        "path": "workbench-current-prepared/report.json",
+        "bytes": 62643,
+        "sha256": "8fc9d34094731bd162f06571fbdf485e95db1f4ffc4b575732dfc60b3a29b42f"
+      }
+    },
+    "transaction_boundaries": {
+      "source_head": "6e2bbe1037cd773dcd17c319513eb7ad95f12665",
+      "assertions": 227,
+      "failures": 0,
+      "evidence_class": "injected and real native boundaries; Windows delay sequences are injected",
+      "log": {
+        "path": "workbench-current-prepared/injected-and-native-boundaries.log",
+        "bytes": 9903,
+        "sha256": "690f84c682f216fe35d00aaa6700b2e3382d018de8053c7a0a9a90b0c2b60111"
+      }
+    },
+    "recorder_regression": {
+      "source_head": null,
+      "source_attribution": "Prior independent local execution; raw log does not contain a source commit. Never promoted to the final frozen Linux execution.",
+      "assertions": 203,
+      "failures": 0,
+      "log": {
+        "path": "current-consumer-regressions/test_gameplay_recorder.log",
+        "bytes": 310,
+        "sha256": "74cf7b0df99ccc0a0385cd6d0a2b191638ac8b6d1e5875afa8ad88dc7d178ea2"
+      }
+    },
+    "scene_controls": [
+      {
+        "test": "test_water_feel_controller",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 7.621526309998444,
+        "engine_errors": false,
+        "log_sha256": "ececb88b2ddcda73486d5d908b7f269193236a590c7bf675840016c3fe60c23d",
+        "source_head": "44cd93e8e9f8274bbc5995d8359ceacc07763ede"
+      },
+      {
+        "test": "test_microscenario_controllers",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 7.804128053001477,
+        "engine_errors": false,
+        "log_sha256": "7c4c327a2f1af017dc1def0a35a4de4f23e0414ec79f2ef09cb60e7b2ff21061",
+        "source_head": "44cd93e8e9f8274bbc5995d8359ceacc07763ede"
+      }
+    ],
+    "rejected_preparation_attempts": [
+      "First added runners could not read material_baseline_file.cpp until exact tracked source was hydrated; no product execution or pass inferred.",
+      "First full-scene controls lacked main.tscn in sparse checkout: Water control refused load; MicroScenario caller timed out after120 seconds. Fresh correctly materialized source passed both in under8 seconds without changing tests or time predicates."
+    ]
+  },
+  "mandatory_validation": {
+    "storage_source": "11443eb06e0be91258de64d2571b0f6867c45d71",
+    "check_docs": {
+      "path": "principal/validation/storage-11443-check_docs.json",
+      "bytes": 470,
+      "sha256": "e57a237abadbdcef5337da22f5dfedb35abe78abfb7e5e6ebdcaa90837f574be"
+    },
+    "check_repository": {
+      "path": "principal/validation/storage-11443-check_repository.json",
+      "bytes": 2624,
+      "sha256": "4045fee92cc98df2584a397163d4cdf8ff13eff9499664df06bc3604ee3d6d26"
+    },
+    "check_m11_consistency": {
+      "path": "principal/validation/storage-11443-check_m11_consistency.json",
+      "bytes": 308,
+      "sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d"
+    },
+    "status": "passed",
+    "qualification": "Repository identity is not runtime execution; M11 verifies18 retained records and28 hashes against its audited historical commit."
+  },
+  "limitations": [
+    "Per-file transactions; not a whole-frame or whole-recording atomic commit. Complete earlier payloads may remain in an incomplete session after a later payload fails.",
+    "A final manifest that remains marked recording is not a complete recording; no automatic session resume or interrupted-stage recovery is introduced.",
+    "No fsync/hardware-cache or power-loss durability, hostile multiwriter isolation or complete simulation replay claim.",
+    "Real Windows persistent target lock/refusal and later unlocked success were exercised; real transient release inside the retry window was not. Exact delay/attempt boundaries are injected tests on both platforms.",
+    "Headless actual consumers, callback and native CLI are distinct from graphical/physical owner acceptance. Clipboard success is not inferred when the host capability is absent.",
+    "Browser IDBFS and browser download/export transport were not exercised.",
+    "Direct Windows engine identity is explicit; no observed console-wrapper orphan defect is claimed."
+  ],
+  "raw_evidence_custody": "Original reports/logs and failed attempts are retained in the principal mission evidence archive. Paths here are relative to that archive; Windows hosted artifact and report hashes are separately bound. No raw evidence collections are imported into the repository."
+}

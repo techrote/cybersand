@@ -6,7 +6,7 @@ on:
       experiment:
         description: Bounded experiment to execute; neither choice is full qualification
         type: choice
-        options: [schedule-and-transfer, artifact-transport, windows-signature-diagnostic]
+        options: [schedule-and-transfer, artifact-transport, windows-signature-diagnostic, current-main-admission]
         default: schedule-and-transfer
   push:
     branches: [maintenance/ci-performance-infrastructure-001]
@@ -62,7 +62,7 @@ jobs:
           assert request['schema'] == 'cybersand-ci-infrastructure-request-v1'
           assert request['full_regression_qualification'] is False
           experiment = os.environ['REQUESTED_EXPERIMENT'] or request.get('experiment', 'schedule-and-transfer')
-          assert experiment in ('schedule-and-transfer', 'artifact-transport', 'windows-signature-diagnostic')
+          assert experiment in ('schedule-and-transfer', 'artifact-transport', 'windows-signature-diagnostic', 'current-main-admission')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
               output.write('experiment=' + experiment + '\n')
           PY
@@ -79,17 +79,54 @@ jobs:
           python tools/ci/check_ci_provider_policy.py
           python tools/ci/check_ci_scheduling_policy.py --output build/ci-infrastructure/controls/workflow-policy.json
       - name: Compare matched authenticated artifact transfers
+        if: steps.experiment.outputs.experiment != 'current-main-admission'
         timeout-minutes: 21
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python tools/ci/artifact_transfer_probe.py --output build/ci-infrastructure/transfers
       - name: Prove preservation of the original complete case contracts
+        if: steps.experiment.outputs.experiment != 'current-main-admission'
         timeout-minutes: 3
         shell: bash
         run: |
           set -euo pipefail
           python tools/ci/godot_job_plan.py --output build/ci-infrastructure/execution-plan.json
           python tools/ci/godot_coverage_contract.py --before build/ci-infrastructure/transfers/reference-plan.json --after build/ci-infrastructure/execution-plan.json --expected-before-source 2098e050f3222287516aea546788e7e70efbaed4 --expected-after-source "$GITHUB_SHA" --reference-976 --output build/ci-infrastructure/coverage-preservation.json
+      - name: Prove complete current-main case contracts and evaluator receipt controls
+        if: steps.experiment.outputs.experiment == 'current-main-admission'
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/ci-infrastructure/controls
+          python tools/ci/verify_checkout_history.py --source-sha "$GITHUB_SHA" --output build/ci-infrastructure/current-source-history.json
+          baseline="$(python - <<'PY'
+          import json, re
+          from pathlib import Path
+          request = json.loads(Path('.github/ci-infrastructure-request.json').read_text())
+          assert request['experiment'] == 'current-main-admission'
+          source = request['reference_source']
+          assert re.fullmatch(r'[0-9a-f]{40}', source)
+          print(source)
+          PY
+          )"
+          test "$(git rev-parse "$baseline^{commit}")" = "$baseline"
+          git merge-base --is-ancestor "$baseline" "$GITHUB_SHA"
+          baseline_checkout="$RUNNER_TEMP/ci-infrastructure-admission-baseline"
+          destination="$PWD/build/ci-infrastructure"
+          GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$baseline_checkout" "$baseline"
+          trap 'git worktree remove --force "$baseline_checkout"' EXIT
+          (cd "$baseline_checkout" && env -u GITHUB_OUTPUT python tools/ci/godot_job_plan.py --output "$destination/before-plan.json")
+          env -u GITHUB_OUTPUT python tools/ci/godot_job_plan.py --output "$destination/execution-plan.json"
+          python tools/ci/godot_coverage_contract.py --before "$destination/before-plan.json" --after "$destination/execution-plan.json" --expected-before-source "$baseline" --expected-after-source "$GITHUB_SHA" --output "$destination/current-main-coverage-preservation.json"
+          python tools/ci/test_evaluator_lifecycle_contract.py 2>&1 | tee "$destination/controls/evaluator-lifecycle-contract.log"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('build/ci-infrastructure/current-main-coverage-preservation.json').read_text())
+          assert report['status'] == 'preserved'
+          print(json.dumps({platform: {k: v for k, v in result.items() if k != 'mapping'} for platform, result in report['platforms'].items()}, sort_keys=True))
+          PY
       - name: Retain control failures and matched measurement receipts
         if: always()
         timeout-minutes: 5
@@ -99,6 +136,11 @@ jobs:
           path: build/ci-infrastructure/
           if-no-files-found: error
           retention-days: 90
+
+  evaluator-renewal:
+    needs: controls
+    if: needs.controls.outputs.experiment == 'current-main-admission'
+    uses: ./.github/workflows/salvage-evaluator-lifecycle.yml
 
   linux-probe:
     needs: controls
