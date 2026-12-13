@@ -1,0 +1,145 @@
+{
+  "source_commit": "1c7edc2b1a369d47d47bbea4a9a23eb7d13ab1d5",
+  "model_blob": "a2cc724d3024efd937d92bc4238db4e358d48bd2",
+  "execution": "JavaScript isolate; exact fetched module function bodies",
+  "classification": "SYNTHETIC_ONLY",
+  "runtime": "NOT_RUN",
+  "results": [
+    {
+      "name": "one space one lease; successor not removed by stale release",
+      "result": "PASS"
+    },
+    {
+      "name": "four segments, one semantic tick, one effect consumption",
+      "result": "PASS"
+    },
+    {
+      "name": "ordinary one segment remains possible",
+      "result": "PASS"
+    },
+    {
+      "name": "sixteen segment cap",
+      "result": "PASS"
+    },
+    {
+      "name": "unequal adaptive partitions",
+      "result": "PASS"
+    },
+    {
+      "name": "stale generation before dispatch",
+      "result": "PASS"
+    },
+    {
+      "name": "unready terrain and native gate do not consume effects",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong native tick and turn refuse",
+      "result": "PASS"
+    },
+    {
+      "name": "stale geometry/body generation refuse",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate begin and pending step refuse",
+      "result": "PASS"
+    },
+    {
+      "name": "bad actual completed-step count quarantines",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong segment identity quarantines",
+      "result": "PASS"
+    },
+    {
+      "name": "late or mismatched native ACK cannot resume",
+      "result": "PASS"
+    },
+    {
+      "name": "native refusal quarantines, no semantic progress",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong pose digest quarantines",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate ACK cannot advance time",
+      "result": "PASS"
+    },
+    {
+      "name": "capture and roster mutation blocked mid-interval",
+      "result": "PASS"
+    },
+    {
+      "name": "publication copied and mutation only at frontier",
+      "result": "PASS"
+    },
+    {
+      "name": "duration overshoot rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "no retry after partial dispatch",
+      "result": "PASS"
+    },
+    {
+      "name": "old permit lease cannot replay next turn",
+      "result": "PASS"
+    },
+    {
+      "name": "native promotion custody and terrain before activation",
+      "result": "PASS"
+    },
+    {
+      "name": "geometry revision stale/refused",
+      "result": "PASS"
+    },
+    {
+      "name": "reabsorption freeze then native return then retirement",
+      "result": "PASS"
+    },
+    {
+      "name": "COM shift preserves storage-origin velocity",
+      "result": "PASS"
+    },
+    {
+      "name": "off-centre moment sign, mirror, centered",
+      "result": "PASS"
+    },
+    {
+      "name": "motion ACK is not completed native tick",
+      "result": "PASS"
+    },
+    {
+      "name": "completion with stale actor sample refuses after mutation",
+      "result": "PASS"
+    },
+    {
+      "name": "native completion wrong tick quarantines",
+      "result": "PASS"
+    },
+    {
+      "name": "post-dispatch unplanned receipt is not a safe refusal",
+      "result": "PASS"
+    },
+    {
+      "name": "proven reversible recovery consumes no extra solver time",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong recovery proof or additional solver step quarantines",
+      "result": "PASS"
+    },
+    {
+      "name": "monotonic native lease permits gaps but rejects older unspent IDs",
+      "result": "PASS"
+    },
+    {
+      "name": "identity key ordering does not alter value identity",
+      "result": "PASS"
+    }
+  ]
+}
