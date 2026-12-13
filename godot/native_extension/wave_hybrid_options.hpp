@@ -7,7 +7,9 @@
 #include "cybersand/world.hpp"
 #include <godot_cpp/variant/dictionary.hpp>
 
-inline void apply_wave_hybrid_options(const godot::Dictionary& options, bool workbench, cybersand::WorldConfig* config) {
+// Config is a WorldConfig pointer or an owning smart pointer to one.
+template <class ConfigPointer>
+void apply_wave_hybrid_options(const godot::Dictionary& options, bool workbench, ConfigPointer& config) {
     using godot::Variant;
     // WAVEFLOW-HYBRID-HYDRODYNAMICS-004 (#1015): explicit opt-in hybrid
     // transport. Requires Waterwall spill (its falling-Water classification);
