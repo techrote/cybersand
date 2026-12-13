@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 160
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         case: [test_art_owner_evaluator_early_close, test_art_owner_evaluator_sessions, test_art_owner_evaluator_transition_close]
     env:
@@ -96,6 +97,7 @@ jobs:
     timeout-minutes: 160
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         case: [test_art_owner_evaluator_early_close, test_art_owner_evaluator_sessions, test_art_owner_evaluator_transition_close]
     defaults:
