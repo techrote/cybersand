@@ -1,0 +1,14 @@
+{
+  "schema": "cybersand-material-gameplay-windows-request-v1",
+  "mission": "MATERIAL-INTERACTION-AND-GAMEPLAY-LABORATORY-001",
+  "request_id": "mig001-windows-evaluator-001",
+  "branch": "research/material-interaction-gameplay-laboratory-001",
+  "source_selection": "exact-event-head",
+  "representative_scene": "mig001_saltworks_reservoir",
+  "required_completed_tick": 1200,
+  "disposition": "Experimental / Draft / HOLD",
+  "native_rebuild": false,
+  "runtime_publication": false,
+  "complete_registry_claim": false,
+  "owner_physical_acceptance": false
+}

@@ -1,0 +1,55 @@
+# Material gameplay Windows evaluator
+
+This is a bounded, optional Windows delivery instrument for
+MATERIAL-INTERACTION-AND-GAMEPLAY-LABORATORY-001. It preserves the admitted native
+and Rapier publication records and qualifies the new application source through
+the laboratory's own actual application controls.
+
+## Trigger and scope
+
+The workflow has one Windows job, restricted to
+research/material-interaction-gameplay-laboratory-001. A push runs it only when
+.github/material-gameplay-laboratory-windows-request.json changes. Routine scene,
+evidence and documentation commits do not trigger another execution. Its explicit
+manual trigger remains restricted to the same branch. The request is bound to
+the actual event SHA, repository, workflow ref and run/attempt.
+
+The job materializes three existing Windows LFS objects, validates the pinned
+Godot 4.7 archive and licensed dependencies, and invokes existing retained-runtime
+and publication validators. It does not build native code, alter the publication
+records, use another programme's branch context or run a full regression registry.
+
+## Package and execution
+
+The existing committed-archive, platform staging, generator-profile and VC
+runtime helpers assemble the source project. Existing reviewed Rapier import
+omissions are recorded; no broad source-file integrity exemption is added.
+The package includes an owner-click verifier and ordinary Workbench launcher,
+the complete Godot project, laboratory guide/assets, selected native/backend
+libraries and original producer provenance.
+
+A sealed application ZIP is extracted independently to a path containing spaces,
+without a Godot cache. The actual owner launcher runs its explicit preparation-only
+mode there: verify the payload, import with the bundled console engine, retain
+both original output streams and the exit/result receipt, then verify the payload
+again. Normal owner launch performs that same preparation before opening the GUI;
+an import failure prevents GUI launch. CI requires a cold-cache receipt and never
+uses a separate preimport command to qualify this owner path.
+
+The laboratory gallery cancellation/no-effect guards and the complete Saltworks
+Reservoir application sequence through at least tick 1200 with all three
+ordinary PAINT interventions then run from that same extraction. The unchanged process runner retains errors,
+timeouts, exit identity, child-process observations and actual screenshot data.
+The inner observation drivers retain their own native-progress limits.
+
+The distributable ZIP remains byte-for-byte the executed input. Fresh Windows
+evidence is delivered beside it in the same workflow artifact. FINAL.json binds
+the archive hash, source, runtime, actual completed progress and outcome.
+Generated import/cache files in the extracted execution are recorded separately;
+every sealed payload file must remain unchanged. A constructed ZIP is retained
+on a later observation failure for inspection, and its presence never implies
+qualification.
+
+The result is Experimental / Draft / HOLD. It does not grant owner physical
+acceptance, complete-registry qualification, mainline promotion or merge approval.
+It preserves the ordinary Water controls and application defaults.

@@ -1,0 +1,77 @@
+name: Material gameplay laboratory Windows evaluator (Draft HOLD)
+
+on:
+  push:
+    branches: [research/material-interaction-gameplay-laboratory-001]
+    paths: [.github/material-gameplay-laboratory-windows-request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: material-gameplay-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  laboratory-evaluator:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/research/material-interaction-gameplay-laboratory-001'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Preserve committed source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate this explicit laboratory request
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'CI provider policy refused the request' }
+          python tools/material_gameplay/windows_evaluator.py check-request --expected-source $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Laboratory source/request binding failed' }
+          python -m unittest discover -s tools/material_gameplay -p test_windows_evaluator.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Laboratory package evidence checks failed' }
+      - name: Materialize only unchanged Windows application payloads
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --output build/material-gameplay-lfs --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Committed Windows payload materialization failed' }
+      - name: Obtain pinned engine and existing licensed dependencies
+        run: |
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/material-gameplay-godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned Windows engine download failed' }
+          & tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/material-gameplay-dependencies"
+          if (-not (Test-Path "$env:RUNNER_TEMP/material-gameplay-dependencies/vc/vc-runtime-provenance.json")) { throw 'Authenticated licensed dependencies unavailable' }
+      - name: Assemble and execute the exact extracted laboratory
+        run: |
+          python tools/material_gameplay/windows_evaluator.py build-and-qualify --expected-source $env:GITHUB_SHA --engine-archive "$env:RUNNER_TEMP/material-gameplay-godot.zip" --dependencies "$env:RUNNER_TEMP/material-gameplay-dependencies" --output build/material-gameplay-windows
+          if ($LASTEXITCODE -ne 0) { throw 'Laboratory Windows observation failed; retained evidence is not acceptance' }
+      - name: Preserve actual Windows result and reviewable evaluator
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-gameplay-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/material-gameplay-windows/product/
+            build/material-gameplay-windows/evidence/
+            build/material-gameplay-lfs/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 3
