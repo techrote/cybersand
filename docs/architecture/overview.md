@@ -6,10 +6,15 @@ status: Current
 scope: Current execution paths and authority map; routes to the contracts that govern changes
 keywords: [architecture, native authority, Godot, Rapier, desktop, Web]
 related-documents: [module-boundaries.md, data-ownership-and-lifetimes.md, simulation-tick-and-threading.md, ../reference/status-and-roadmap.md]
-last-reviewed: 2026-10-20
+last-reviewed: 2026-12-13
 ---
 
 # Architecture overview
+
+**Admitted source checkpoint — 13 December 2026:** [#976](https://github.com/techrote/cybersand/pull/976) and four later independent merges are recorded in [current status](../reference/status-and-roadmap.md). Core native material and Water sources are unchanged across those leaves at inspected main `bd060b2c8da15a69c1f00b68fdb26e88c92591c5`. Native Material is byte-sized; the definition table has 198 slots including reserved ID 10, and the retained Cell representation is eight bytes. See [definitions](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/native/include/cybersand/material.hpp#L307-L310) and [catalogue convergence](../operations/material-convergence-002/README.md). The terrain-rectangle presentation and ballistic parcel limits are separate resources. Compatibility renderer, desktop worker ownership, main-thread Rapier and Web's distinct synchronous controller retain separate contracts.
+
+Transactional recording and observation publication (#1003) extends storage failure handling, not mutable authority or exact replay. The optional evaluator ownership correction (#1010) follows ordinary launcher/session owners and retires their workers; it does not alter the native World. See [recording](../operations/gameplay-recording.md) and [operator guide](../operations/getting-started-and-advanced-features.md).
+
 
 ## Which simulation actually runs?
 

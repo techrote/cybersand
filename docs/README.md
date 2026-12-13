@@ -20,7 +20,9 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 | Architecture and ownership | [Architecture overview](architecture/overview.md), [ownership and lifetimes](architecture/data-ownership-and-lifetimes.md) |
 | Water controls and defaults | [Water Lab](operations/workbench-water-lab.md), [configuration reference](reference/configuration-reference.md) |
 | Current implementation and limitations | [Status and roadmap](reference/status-and-roadmap.md), [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) |
-| Agent onboarding and retrieval | [AGENTS.md](../AGENTS.md), [handover](operations/cybersand-codex-development-handover.md), [retrieval index](reference/retrieval-index.md) |
+| Agent onboarding and retrieval | [AGENTS.md](../AGENTS.md), [handover](operations/cybersand-codex-development-handover.md), [retrieval index](reference/retrieval-index.md), [source-bound knowledge tools](../tools/docs/README.md) |
+| Independent development and admission | [Repository workflow](operations/github-development-and-release.md), [live portfolio](https://github.com/techrote/cybersand/issues/997) |
+| Recording and transactional observations | [Gameplay recording](operations/gameplay-recording.md), [MicroScenarios](operations/microscenarios.md), [Experiment Tower](operations/experiment-tower.md) |
 | Exact admission and Windows delivery | [Final admission record](operations/final-repository-admission-013.md), [final Windows artifact](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385) |
 | Historical research and donor evidence | [Engineering history](history/engineering/README.md), [010A overlay](operations/cumulative-development-baseline-010a/feature-register.md), [009 register](operations/cumulative-feature-reconciliation-009/feature-register.md) |
 

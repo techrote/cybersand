@@ -20,6 +20,26 @@ is a source-bound input to independent salvage, not proof every donor is complet
 The [current operator guide](../operations/getting-started-and-advanced-features.md)
 separates accessible features from deferred correctness and unverified routes.
 
+## Independent admission snapshot — 13 December 2026
+
+Main was inspected at [`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`](https://github.com/techrote/cybersand/commit/bd060b2c8da15a69c1f00b68fdb26e88c92591c5), after #976 and four independent merges. Refresh live GitHub before changing implementation or acceptance decisions.
+
+| Scope | Current disposition |
+| --- | --- |
+| [#1002](https://github.com/techrote/cybersand/pull/1002) | Admitted curved paused Taper Line eraser preview; no new paint semantics. |
+| [#1003](https://github.com/techrote/cybersand/pull/1003) | Admitted transactional recorder, MicroScenario capture and Tower observation safety; not complete replay. |
+| [#1008](https://github.com/techrote/cybersand/pull/1008) | Admitted retrieval, evidence custody and evaluation tools; unchanged lexical default, mixed independent holdout ranking. |
+| [#1010](https://github.com/techrote/cybersand/pull/1010) | Admitted optional evaluator ordinary-session ownership and teardown; not a new production executable. |
+| [#1009](https://github.com/techrote/cybersand/pull/1009) | Open Draft/HOLD CI consolidation; use admitted workflows until merged. |
+| [#1005](https://github.com/techrote/cybersand/pull/1005), [#1006](https://github.com/techrote/cybersand/pull/1006), [#1004](https://github.com/techrote/cybersand/pull/1004) | Owner assessment pending at inspection; no inferred acceptance of playthrough corrections, native STRATA hierarchy or seven-area expedition. |
+| Water, vehicles, M5 | Wave and PressureFlow profiles retained; bulk/PF gas limits and adverse controls remain. M5 opt-in experimental; vehicle inclusion does not establish physical correctness. [#983](https://github.com/techrote/cybersand/issues/983), [#975](https://github.com/techrote/cybersand/issues/975). |
+| Material catalogue | Schema 5, 198 slots including reserved ID 10; eight-byte Cell. Material capability and research admission are separate. |
+| Browser and flight | Existing controllers and flyer model; full Web/Desktop convergence and atmospheric recovery remain separate work. |
+
+The original #976 evaluator corresponds to head `5e974afa9631dfd48d84cf657226230af219c56d`, not this later source. Source merges alone do not establish new executable publication or owner acceptance.
+
+Use the [operator guide](../operations/getting-started-and-advanced-features.md), [repository workflow](../operations/github-development-and-release.md) and [knowledge tools](../../tools/docs/README.md). Original negative experiments and qualification history remain intact.
+
 ## Cumulative development baseline 010A — one usable development product
 
 [010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. The later #976 composite admission and normal merge completed; this paragraph records the pre-merge 010A mandate.

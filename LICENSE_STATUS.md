@@ -1,7 +1,7 @@
 # CyberSand licensing status
 
 No public license has been selected for original CyberSand source, assets, or
-documentation. The private repository is therefore not a grant of permission
+documentation. Public repository visibility is not a grant of permission
 to redistribute, sublicense, or publish that original work.
 
 This does not alter the licenses of third-party components. Their copyright,

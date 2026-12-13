@@ -15,6 +15,16 @@ This update confers no new implementation, default-promotion or merge authority.
 Issue-specific historical gates below still apply within their named programmes;
 they do not prohibit already-admitted implementation or create a new active work order.
 
+## Source-bound knowledge and evidence
+
+The admitted #1008 [knowledge tools](tools/docs/README.md) complement the unchanged lexical default. From an actual source checkout:
+
+```sh
+python3 tools/docs/knowledge_retrieval.py --query "What is the current Water solver and profile contract?" --k 5
+```
+
+Review authority, exact source identity, claim scope and unavailable-source markers; follow returned exact permitted source routes with `--source EXACT_TARGET`. Use `--historical` separately. A high lexical score does not authorize implementation or establish answer sufficiency. The [retained evaluation](tools/docs/qualification/post976-ultima-001/README.md) includes worse independent holdout top-1 and MRR for the reference adapter. Use evidence custody with an independently supplied full commit and explicit paths, not a mutable branch or a copied manifest source identity.
+
 ## Historical isolation
 
 `docs/history/` and `docs/audits/` are historical evidence, not current instructions.

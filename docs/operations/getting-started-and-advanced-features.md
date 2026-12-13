@@ -10,8 +10,9 @@ related-documents: [../reference/status-and-roadmap.md, final-repository-admissi
 
 # Getting started and advanced features
 
-This guide describes desktop source at `521cf16d94e16e49811fd4707556b96fcc642c36` (13 December 2026).
-It is a **source-inspected**, not newly executed or screenshot-verified, guide.
+This guide describes admitted desktop source at [`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`](https://github.com/techrote/cybersand/commit/bd060b2c8da15a69c1f00b68fdb26e88c92591c5) (13 December 2026). The linked #976 evaluator predates independent admissions #1002, #1003, #1008 and #1010. Instructions marked as later corrections describe main, not that older package.
+
+This is a **source-inspected** guide with prior qualification routes, not a newly executed or screenshot-verified walkthrough.
 The owner has accepted the cumulative development baseline with defects;
 see [#983](https://github.com/techrote/cybersand/issues/983) and the [completed admission record](final-repository-admission-013.md).
 Do not infer Web parity or universal physical correctness.
@@ -40,6 +41,9 @@ writeback before leaving. A refused exit keeps the session available for recover
 [Navigation source](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/feature_navigation.gd).
 
 ## Create, edit and inspect
+
+For a first session, choose **New blank**, a paintable material and **Brush**. Paint a small patch of Wall and a little Water above it, then Play to observe movement. Pause before replacing or shaping the scene. Use Restore start to return to the authored arrangement. Material behaviour depends on the selected native/fallback backend and applied settings.
+
 
 - **New blank** or **New from generator…** installs an authored canvas.
   Save existing work before replacing it. Choose materials and paint with
@@ -98,6 +102,20 @@ Sources: [Water Lab tabs and save scope](https://github.com/techrote/cybersand/b
 [solver selector and profile controls](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_spray_panel.gd#L209-L252),
 [capacity and gas/transport tooltips](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_spray_panel.gd#L345-L385).
 
+## Materials Lab and palette navigation
+
+The paint selector presents native paintable materials as names plus IDs, with separators for Industrial & energetic, Programmable matter, Living flora, Living critters and Experimental laboratory. Brush radius zero paints one cell; [ and ] adjust the width. The 198-slot definition table is not the filtered paint list.
+
+Open **Materials Lab…** in Workbench, or the standalone launcher entry. Search **Find a material by name or number…**, then select a material. The tabs are **Inspect**, **Edit copy**, **Reactions**, **Try originals**, **Compare edits**, and **Current scene**. Use **Show technical details and reaction data** in Inspect. Edit copy and Compare edits are isolated candidate operations, not changes to compiled production definitions. The standalone Lab has no live Workbench scene. In an owned Workbench, Current scene exposes **Apply draft**, **Revert configuration** and a native transaction receipt; actual owner and capability determine support or refusal. Save a named profile separately.
+
+Source: [palette construction](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/shared_workbench.gd#L448-L461), [Lab tabs](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/material_lab_panel.gd#L153-L203), [audition controls](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/material_lab_audition_panel.gd#L71-L110). See [Materials Lab guide](materials-lab-authoring.md).
+
+### Taper Line preview and application
+
+Left-drag draws a directed taper. Paused right-drag erases the sampled curved stroke, rather than a tapered line. The #1002 correction on main also previews that curved eraser geometry and suppresses the extra straight line; the #976 package predates the correction. Running Brush/Eraser use their live-stroke path. A preview is not an edit receipt. Compare scalar and supported native authoring using the [shape contract](../systems/paint-editor-bounded-shapes.md); not every paint operation selects native execution.
+
+Source: [overlay](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/workbench_paint_editor_overlay.gd#L86-L120), [#1002](https://github.com/techrote/cybersand/pull/1002).
+
 ## STRATA and generated worlds
 
 Open **Strata Theatre…** in ordinary Workbench (distinct from the launcher depth
@@ -117,6 +135,9 @@ See [STRATA authoring](../systems/strata-authoring.md),
 
 ## Mechanics, vehicles and destructible matter
 
+The ordinary Structures panel is distinct from the standalone Physics Workshop and experimental M5 Destruction Workshop. Open **Structures / Mechanics…**, choose a specimen and **Load scene · Structures off**, then deliberately **Enable Structures in this World**. Use Play / Pause, Single native interval and Inspect first body. **Ownership / timing details** exposes diagnostics. **End mechanics / Restore start…** requests a guarded transition. The standalone mechanical-consumer workshop has a **Physics Workshop** button opening the Rapier synthesis scene; no ordinary launcher entry for that workshop or M5 is asserted here. Source: [Structures panel](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/workbench_mechanical_controller.gd#L91-L158), [consumer workshop](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/mechanical_consumer_workshop.gd#L127-L147).
+
+
 | Feature | Route and present limitation |
 | --- | --- |
 | Shared mechanics | Workbench **Structures / Mechanics…**; use the [mechanical guide](cumulative-mechanical-owner-evaluation.md) for the selected Mechanical authoring canvas and scenario controls. Source admission is not physical qualification for every assembly. |
@@ -131,6 +152,12 @@ works. A refusal is not success; preserve its reason and the actual state.
 See the [owner evaluation](https://github.com/techrote/cybersand/issues/983),
 [mechanical consumers](../architecture/mechanical-consumers.md) and
 [launcher scene map](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/feature_launcher.gd#L5-L18).
+
+### Flight and persistent navigation
+
+The admitted launcher includes **4LY Flight Lab**, Player Playground and the Workbench flyer fleet. The existing PixelFlyers model contains bounded thrust, lumped and surface-force modes; the helper returns forces and does not own bodies or native cells. This does not establish the omitted atmospheric/Wind Lab recovery or all aircraft controls. Consult [player controls](../systems/player-control-playground.md) and [flight model source](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/pixelflyers/flight_model.gd#L1-L16).
+
+For travel, choose **Persistent areas — experimental three-area Workbench** in the launcher. Use the destination buttons, **Details / limits**, **RAM cache…**, **Pay catch-up debt**, **Save all areas**, **Retry safely** and **Save & Menu**. Strict durability is the default. Deferred writeback is explicit and may lose RAM-only changes after a crash. The seven-area GEN006 expedition [#1004](https://github.com/techrote/cybersand/pull/1004) is not admitted at this inspection. See [RAMCACHE guide](persistent-area-ramcache-evaluation.md) and [panel source](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/persistent_areas_panel.gd#L71-L103).
 
 ## Save, restore and leave a World
 
@@ -152,6 +179,18 @@ ordinary M5 access; these are not claimed fixed. If a process refuses, retain
 the exact visible reason and source/artifact identity, and do not force a new
 operation on a quarantined owner. Use F2 for the guarded navigation route.
 
+### Record and export observations
+
+**Start Recording / F10** captures simulation-state observations from a fixed camera ROI; **Stop Recording / F10** requests finalization. Wait for final status before treating a session as complete. The bounded writer may drop capture attempts rather than block simulation. Find its path in the tooltip/stdout under `user://recordings/`. It is not screen recording or exact replay.
+
+On main, #1003 adds transactional per-file writes, exclusive new-session directories, refusal of unsafe explicit names, and acknowledgement only after required payloads commit. MicroScenario capture and Tower observations preserve prior target bytes on refusal. An interrupted recording may retain earlier committed payloads. See [recording contract](gameplay-recording.md), [MicroScenarios](microscenarios.md) and [Experiment Tower](experiment-tower.md). The launcher entry **Materials sandbox / Experiment Tower — F9** exposes that separate laboratory. The original #976 evaluator predates #1003.
+
+### Read performance without confusing FPS and simulation rate
+
+Read the Workbench performance strip: render FPS/frame ms, backend and completed tick Hz, tick and worker-step ms, Water identity, render exchange, snapshot copy, upload and requested/capacity workers. Open **Details** to sample observed worker participation. Paused/preparing reports zero; a fresh owner starts a fresh sample. FPS is not completed physics Hz and requested workers are not observed concurrency.
+
+Source: [performance strip](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/godot/scripts/shared_workbench.gd#L1627-L1666). Match canvas, profile, warmup and worker count for comparisons; pathological stress tests are not ordinary gameplay acceptance.
+
 ## Implementation boundaries and evidence
 
 | Area | Current source or qualification boundary |
@@ -169,10 +208,6 @@ assessment and planned features are different evidence classes.
 
 ## Remaining documentation verification
 
-The route labels above were read from the fixed source and corroborated with
-existing guides; no application was run in this pass. The exact packaged launcher
-filename, physical input behaviour, complete Physics Workshop and Materials Lab
-control sequence, every STRATA example name, individual material behaviour,
-vehicle sub-panel labels and final persistence/diagnostic UX require a real
-application walkthrough. Do not fabricate screenshots or claim these have been
-verified. No pending #983 correction or donor-salvage result is described as shipped.
+The route labels above were inspected against fixed source; no fresh application was run in this documentation pass. The exact portable launcher filename, physical input and display behaviour, full workshop navigation, complete STRATA example walkthrough, individual material interactions and vehicle sub-panels still require executable confirmation. No new screenshot is claimed. Previously published showcase images are historical illustrations, not evidence of this main revision.
+
+The dated [status and roadmap](../reference/status-and-roadmap.md) separates mainline and experimental work. Use [repository development and release](github-development-and-release.md) and [source-bound knowledge tools](../../tools/docs/README.md) for technical validation.

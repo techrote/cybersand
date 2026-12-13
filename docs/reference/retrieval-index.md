@@ -22,6 +22,14 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | What is current native architecture, catalogue size and host boundary? | [Architecture overview](../architecture/overview.md), [implementation boundaries](../operations/getting-started-and-advanced-features.md#implementation-boundaries-and-evidence) |
 | Which former branches must I continue today? | [Post-merge status](status-and-roadmap.md), [development handover](../operations/cybersand-codex-development-handover.md) |
 
+| Which post-976 feature PRs are actually admitted, and which are pending? | [Dated admission snapshot](status-and-roadmap.md#independent-admission-snapshot--13-december-2026), [live portfolio](https://github.com/techrote/cybersand/issues/997) |
+| Where are current material identities and Materials Lab controls? | [Materials Lab guide](../operations/materials-lab-authoring.md), [operator route](../operations/getting-started-and-advanced-features.md#materials-lab-and-palette-navigation) |
+| Why is curved Taper Line erase preview distinct? | [Shape contract](../systems/paint-editor-bounded-shapes.md), [operator route](../operations/getting-started-and-advanced-features.md#taper-line-preview-and-application) |
+| How does transactional recording differ from authored save and replay? | [Recording contract](../operations/gameplay-recording.md), [save scope](level-saves-and-replay.md) |
+| How do I read completed native Hz, FPS and worker participation? | [Performance route](../operations/getting-started-and-advanced-features.md#read-performance-without-confusing-fps-and-simulation-rate) |
+| How do I retrieve current contracts and pin exact evidence? | [Knowledge tools](../../tools/docs/README.md), [retained mixed evaluation](../../tools/docs/qualification/post976-ultima-001/README.md) |
+| What is incremental admission and scoped qualification policy? | [Repository workflow](../operations/github-development-and-release.md), [live portfolio](https://github.com/techrote/cybersand/issues/997) |
+
 Earlier questions below retain their original programme/source context. Their
 expected facts describe that checkpoint, not the present main head. The
 [additive post-merge question set](retrieval-questions-post-megamerge-001.json)

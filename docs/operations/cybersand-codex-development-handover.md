@@ -10,6 +10,9 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+**Current entry point:** refresh admitted main and the assigned independent PR. The [current status](../reference/status-and-roadmap.md), [repository workflow](github-development-and-release.md) and [knowledge tools](../../tools/docs/README.md) supersede old cumulative work-order assumptions. Use the [operator guide](getting-started-and-advanced-features.md) for present feature routes. Original records below retain evidence and conditional historical directions, not a new mandate to resume their branches.
+
+
 **Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.
 
 For new work, read the assigned current brief, inspect actual main/branch and

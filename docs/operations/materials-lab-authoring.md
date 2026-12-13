@@ -4,20 +4,22 @@ status: Current
 document-kind: runbook
 scope: Accepted Materials Lab v1 plus Draft/HOLD scene-local material audition; native inspection, isolated authoring and explicitly admitted current-World configuration
 canonical-for: [materials-lab-v1-ui, materials-lab-candidate-presets, materials-lab-native-experiments]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-13
 related-documents: [../MATERIAL_LAB.md, material-catalogue-shadow.md, microscenario-reference-pack.md, ../architecture/material-authoring-catalogue-plan.md, ../systems/intermaterial-interactions.md, ../audits/2026-11-11-materials-lab-v1.md]
 ---
 
 # Materials Lab v1
 
-**Material Renaissance successor:** the [Draft/HOLD portfolio](../systems/material-renaissance.md)
+**Admitted catalogue — 13 December 2026:** schema 5, 198 definition slots (IDs 0–197, including reserved/invalid ID 10), retaining the eight-byte Cell. See [material convergence](material-convergence-002/README.md) and [current definition table](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/native/include/cybersand/material.hpp#L307-L310). The following 161-slot candidate references describe earlier checkpoints, not current native allocation.
+
+**Historical Material Renaissance successor:** the [Draft/HOLD portfolio](../systems/material-renaissance.md)
 extends the accepted #768 foundation to161 allocated IDs, with isolated powder161
 and four additional generic viscosity consumers. Current-source examples live
 under `materials/catalogue/fixtures/renaissance`; original exports remain
 unchanged historical refusal controls. Source identities are reconciled explicitly.
 
 **Materials Lab v1 merged in [PR #562](https://github.com/techrote/cybersand/pull/562).**
-This branch adds the **MAT-AUDITION-LIVE-001 Draft/HOLD candidate** described below.
+The following MAT-AUDITION-LIVE-001 candidate description retains its original evidence scope. Admitted main exposes the Current scene tab and its bounded audition route; inspect actual owner and capability readback.
 Its source-qualified native and platform evidence is separate from v1 acceptance;
 the [definitive decision packet](../audits/material-audition-live-20261124/decision-packet.md)
 records completed Linux/Windows and exact portable-evaluator qualification.
@@ -41,8 +43,7 @@ desktop work area on the owning screen. A desktop too small for the existing
 
 The Lab uses the accepted [catalogue compiler](material-catalogue-shadow.md).
 It does not replace native production definitions, the simulation worker, the
-Workbench or World. The Renaissance candidate has161 slots, including invalid reserved ID10.
-The synthetic powder at161 exists only inside an external candidate build.
+Workbench or World. The earlier Renaissance candidate had 161 slots, including reserved ID 10. Its isolated synthetic powder definition test is not a new production ID assignment in the current 198-slot catalogue.
 
 The tabs are **Inspect**, **Edit copy**, **Reactions**, **Try originals**
 (unchanged built-in materials), **Compare edits** (your copy against the
@@ -55,7 +56,7 @@ the full reference information.
 
 ## Current-scene audition candidate — 24 November 2026
 
-**Draft/HOLD.** Open the ordinary Workbench, then **Materials Lab… → Current
+**Original candidate scope; current UI route inspected on admitted main.** Open the ordinary Workbench, then **Materials Lab… → Current
 scene**. The material browser selects the material for this tab too. A Lab
 opened directly from the launcher has no current Workbench owner; its current
 scene controls remain unavailable while inspection and isolated experiments work.
