@@ -1,0 +1,171 @@
+name: Admission013 focused Windows Water fixture
+on:
+  push:
+    branches: [qualification/admission013-water-focused-10b7379]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission013-water-focused-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  windows_water:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Preserve source bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 10b73791605d174435101761bf69d1bb2cb4a6ff
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49037959067
+          name: baseline010-runtime-windows-49037959067-1
+          path: build/focused-runtime
+      - name: Authenticate original Godot and materialize exact committed backend
+        shell: pwsh
+        run: |
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Exact LFS inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Committed source materialization failed' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/admission013-water-focused/engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+      - name: Authenticate genuine producer and run original complete fixtures
+        shell: pwsh
+        run: |
+          @'
+          import dataclasses, hashlib, json, os, shutil, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          out = root / "build/admission013-water-focused"
+          out.mkdir(parents=True, exist_ok=True)
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+          assert source == "10b73791605d174435101761bf69d1bb2cb4a6ff"
+          assert tree == "b1d22cc7e825278dad9f53bda57741f223311335"
+          sys.path.insert(0, str(root / "tools/development_baseline010"))
+          import common as c
+          runtime = root / "build/focused-runtime"
+          receipt = c.verify_runtime(runtime, same_run=False)
+          requested = c.request(root)["producer"]
+          assert str(requested["run_id"]) == "49037959067"
+          assert str(requested["run_attempt"]) == "1"
+          assert receipt["platform"] == "windows"
+          assert receipt["source_commit"] == requested["source_commit"]
+          assert c.sha(runtime / c.NAME) == requested["manifest_sha256"]["windows"] == "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af"
+          assert receipt["build_context"] == {
+              "repository": "techrote/cybersand", "branch": c.BRANCH, "workflow": c.WORKFLOW,
+              "run_id": "49037959067", "run_attempt": "1",
+              "url": "https://github.com/techrote/cybersand/actions/runs/49037959067"
+          }
+          sys.path.insert(0, str(root / "tools/rapier_production"))
+          import runtime_publication
+          backend_record = json.loads((root / runtime_publication.PROVENANCE["backend"]["windows"]).read_text())
+          backend_proof = runtime_publication.verify_backend_provenance(root, backend_record, "windows")
+          overlays = {
+              "godot/addons/cybersand_native/bin/" + c.EXTENSIONS["windows"]: runtime / receipt["native_file"],
+              "godot/tools/" + c.CLI_PATHS["windows"]: runtime / receipt["cli_file"],
+          }
+          for name, path in overlays.items():
+              target = root / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(path, target)
+              assert c.sha(target) == c.sha(path)
+          shutil.copyfile(runtime / c.NAME, out / c.NAME)
+          for name in ("godot/addons/cybersand_native/runtime-provenance.json", "godot/tools/swarm004-runtime.json", "godot/tools/swarm004-runtime.windows.json"):
+              original = root / name
+              if original.exists():
+                  target = out / "retained-source-records" / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(original, target)
+          join = {
+              "schema": "cybersand-admission013-focused-runtime-join-v1",
+              "application_source": source, "application_tree": tree,
+              "producer_source": receipt["source_commit"], "producer_tree": receipt["source_tree"],
+              "producer_manifest_sha256": c.sha(runtime / c.NAME),
+              "producer_build_context": receipt["build_context"],
+              "compiled_inputs_equal": True, "definition_inputs_equal": True,
+              "source_inputs": c.source(root),
+              "native_sha256": receipt["native_sha256"], "cli_sha256": receipt["cli_sha256"],
+              "backend_verification": backend_proof,
+              "purpose": "Focused fixture qualification only; canonical publication is separate."
+          }
+          c.write(out / "runtime-join.json", join)
+          os.environ["CYBERSAND_SOURCE_REVISION"] = source
+          sys.path.insert(0, str(root / "tools/ci"))
+          import run_godot_regressions as r
+          names = [
+              "test_workbench_water_composition_native",
+              "test_workbench_continuous_actor_pick",
+              "test_workbench_retained_water_hold_native",
+          ]
+          discovered = r.discover_cases(platform="win32")
+          cases = [next(case for case in discovered if case.name == name) for name in names]
+          assert len({case.name for case in cases}) == 3
+          assert all(case.requires_display for case in cases)
+          inputs_before = r.tested_inputs(root)
+          godot_paths = [root / name for name in subprocess.check_output(["git", "ls-files", "--", "godot"], text=True).splitlines() if Path(name).suffix in {".gd", ".gdshader", ".tscn", ".tres"}]
+          fixture_before = {str(path.relative_to(root)): c.sha(path) for path in godot_paths}
+          results = []
+          register = {
+              "schema": "cybersand-admission013-water-focused-v1", "source_commit": source, "source_tree": tree,
+              "runner_api": "tools/ci/run_godot_regressions.py::run_case",
+              "population": [dataclasses.asdict(case) for case in cases],
+              "ordering": "Full Water composition is first graphical process, followed by both inherited fixtures.",
+              "startup_deadline_ms": 90000, "original_case_watchdogs": True,
+              "godot_bin": os.environ["GODOT_BIN"], "results": results,
+              "complete": False, "status": "running"
+          }
+          c.write(out / "register.json", register)
+          import_case = r.Case("import", ("--editor", "--quit"), r.execution_policy.watchdog_seconds("godot_import_seconds"), 3.0)
+          record, failed = r.run_case(os.environ["GODOT_BIN"], import_case, out, "preflight")
+          results.append(record)
+          c.write(out / "register.json", register)
+          if failed:
+              register.update(status="failed", reason="original_import_failed")
+              c.write(out / "register.json", register)
+              raise SystemExit(1)
+          suite_failed = False
+          for case in cases:
+              record, failed = r.run_case(os.environ["GODOT_BIN"], case, out, "case")
+              results.append(record)
+              suite_failed |= failed
+              c.write(out / "register.json", register)
+          assert inputs_before == r.tested_inputs(root), "Regression input drift"
+          fixture_after = {str(path.relative_to(root)): c.sha(path) for path in godot_paths}
+          assert fixture_before == fixture_after, "Godot source drift"
+          c.verify_runtime(runtime, same_run=False)
+          register.update(complete=True, status="failed" if suite_failed else "passed", inputs_sha256=inputs_before, godot_source_sha256=fixture_before)
+          c.write(out / "register.json", register)
+          print(json.dumps({"source": source, "status": register["status"], "cases": names}, sort_keys=True), flush=True)
+          raise SystemExit(int(suite_failed))
+          
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw 'Original focused fixture population failed; retain full evidence' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: admission013-water-focused-windows-10b7379-${{ github.run_id }}
+          path: build/admission013-water-focused/
+          if-no-files-found: warn
+          retention-days: 90
