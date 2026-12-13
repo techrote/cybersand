@@ -1,0 +1,117 @@
+name: Web post976 controlled presentation diagnosis
+
+on:
+  workflow_dispatch:
+    inputs:
+      producer_run:
+        description: Existing source-built package workflow run
+        required: true
+        default: '49083345394'
+      source_commit:
+        description: Exact sealed application commit
+        required: true
+        default: '8348b17e96b527ea0e69ad2e79a33d39b8c95454'
+      source_tree:
+        description: Exact sealed application tree
+        required: true
+        default: '5b83e977a32106ce3b4f1249ab60e389704b3d2d'
+      profile:
+        type: choice
+        description: Existing package profile
+        options: [compat, threaded]
+        default: compat
+      effects:
+        type: choice
+        description: Require controls only for a source that actually contains them
+        options: [auto, required, none]
+        default: auto
+  push:
+    branches: [renaissance/web-desktop-post976-001]
+    paths:
+      - .github/workflows/web-render-diagnostic-post976.yml
+      - tools/web/render_diagnostic.mjs
+      - tools/web_render_diagnostics.py
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: web-render-diagnostic-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  presentation:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-render-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: original-headless-swiftshader
+            driver: swiftshader
+            headed: 'false'
+          - label: headed-swiftshader
+            driver: swiftshader
+            headed: 'true'
+          - label: headed-mesa-gl
+            driver: mesa-gl
+            headed: 'true'
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PACKAGE_RUN: ${{ inputs.producer_run || '49083345394' }}
+      PACKAGE_COMMIT: ${{ inputs.source_commit || '8348b17e96b527ea0e69ad2e79a33d39b8c95454' }}
+      PACKAGE_TREE: ${{ inputs.source_tree || '5b83e977a32106ce3b4f1249ab60e389704b3d2d' }}
+      PACKAGE_PROFILE: ${{ inputs.profile || 'compat' }}
+      EFFECTS: ${{ inputs.effects || 'auto' }}
+      DIAGNOSTIC_DRIVER: ${{ matrix.driver }}
+      DIAGNOSTIC_HEADED: ${{ matrix.headed }}
+      DIAGNOSTIC_LABEL: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          # The application comes from its authenticated immutable artifact.
+          # This checkout supplies only the independently identified harness.
+          sparse-checkout: tools
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Install pinned real Chromium and hosted display dependencies
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PACKAGE_RUN }}
+          name: cybersand-web-post976-${{ env.PACKAGE_PROFILE }}-${{ env.PACKAGE_COMMIT }}
+          path: downloaded
+      - name: Diagnose the unchanged package with separate source and harness identities
+        run: |
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$PACKAGE_PROFILE.zip" extracted
+          python3 - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          command = ["python3", "tools/web_render_diagnostics.py",
+                     "--directory", str(Path("extracted") / ("CyberSand-Web-" + os.environ["PACKAGE_PROFILE"])),
+                     "--output", str(Path("evidence") / os.environ["DIAGNOSTIC_LABEL"]),
+                     "--expected-commit", os.environ["PACKAGE_COMMIT"],
+                     "--expected-tree", os.environ["PACKAGE_TREE"],
+                     "--driver", os.environ["DIAGNOSTIC_DRIVER"],
+                     "--effects", os.environ["EFFECTS"], "--timeout-seconds", "480"]
+          if os.environ["DIAGNOSTIC_HEADED"] == "true":
+              command += ["--headed"]
+              command = ["xvfb-run", "-a", "-s", "-screen 0 1920x1200x24"] + command
+          raise SystemExit(subprocess.call(command))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-render-diagnostic-${{ matrix.label }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: warn
