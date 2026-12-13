@@ -99,6 +99,24 @@ class DevelopmentFidelityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assessment.reviewed_main_successor(base + b"\n", successor)
 
+
+    def test_exact_admission013_canonical_pose_successor_and_adverse_controls(self):
+        path = assessment.review()["application_source_successor"]["path"]
+        base = assessment.committed(ROOT, SOURCE, (path,))[path]
+        actual = assessment.committed(ROOT, "37e41ca564ab738f78ed84ed5100939b227b21fa", (path,))[path]
+        self.assertEqual(assessment.digest(actual), assessment.POSE_SUCCESSOR_SHA256)
+        self.assertEqual(assessment.reviewed_main_successor(base, actual)["selected"],
+                         "canonical-rigid-pose-comparison-v1")
+        for changed in (
+            actual + b"\n",
+            actual.replace(b"Transform2D(pose.get_rotation(),pose.origin)",
+                           b"Transform2D(0.0,pose.origin)", 1),
+            actual.replace(b"initial.bodies[slot].generation != member.generation", b"false", 1),
+            actual.replace(b"strata_presentation_handoff", b"unreviewed_handoff", 1),
+        ):
+            with self.subTest(sha=assessment.digest(changed)), self.assertRaises(ValueError):
+                assessment.reviewed_main_successor(base, changed)
+
     def test_unknown_missing_duplicate_json_and_raw_population_refuse(self):
         for name, mutation in (
             ("missing raw", lambda f: f.pop("reference-original-apply/stdout.log")),
