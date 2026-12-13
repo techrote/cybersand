@@ -269,9 +269,17 @@ The [runtime capacity and payload review](../audits/web-desktop-post976-001/runt
 contains measured first-producer payload sizes, source-backed transient owner
 counts and the retained Firefox limitation. A guarded PCK exclusion removes
 standalone test entrypoints and editor-only dependents while preserving the full
-source editor stage and production fixtures. Its pinned-editor export/readback
-preflight passed; final source-built package savings and real browser use remain
-the next producer's obligation.
+source editor stage and production fixtures. The authentic source-built
+`18774dc3abb1bae198ba62cac64d0b311a5e282e` packages from
+[run 49088230143](https://github.com/techrote/cybersand/actions/runs/49088230143)
+now establish PCK sizes of 19,001,716 bytes versus 26,966,440 on source f7:
+7,964,724 bytes smaller (29.54%). All 2,041 PCK entries, required runtime fixtures,
+2,195 application inputs and 231 matched native/editor inputs were independently
+checked. Owner ZIPs are 24,287,924 bytes (compatibility) and 24,318,600 (threaded).
+This qualifies that producer's packaging change. Its reference Chromium startup
+still failed the original Workbench screenshot deadline; Linux Firefox refused
+WebGL2 before native admission. Neither outcome is a browser functionality pass,
+and the later selected product retains its own source/build obligation.
 
 F9's previously reachable Boating Lab entry now refuses missing Rapier while
 retaining the current World. Ordinary Water Lab remains accessible. A direct

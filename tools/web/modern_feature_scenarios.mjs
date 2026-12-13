@@ -72,7 +72,7 @@ function largestPoseDisplacement(before,after,identity) {
  * The host harness owns browser/process custody, source seals and console gates.
  */
 export async function runModernFeatureScenarios({page,report,output,deadline,
-  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase,materialOnly=false}) {
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase,materialOnly=false,generatorOnly=false}) {
   const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit = maximum => ({timeout:Math.min(deadline(),maximum)});
   const current = () => page.evaluate(()=>window.cybersand);
@@ -80,7 +80,7 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   const phase=phases.mark;
   report.modern_features ||= [];
   report.modern_scenario={schema:'cybersand-modern-feature-ui-v1',
-    feature_scope:materialOnly?'material-audition-only':'generator-strata-material-audition',
+    feature_scope:generatorOnly?'cellular-native-generator-only':materialOnly?'material-audition-only':'generator-strata-material-audition',
     sha256:scenarioSourceSha256,
     input_scope:'Ordinary mouse, keyboard, browser file chooser and download; page evaluation reads telemetry only'};
 
@@ -237,6 +237,7 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     check('modern-generated-world-simulates',generatedRun.native.tick>generatedTick+8&&!generatedRun.native.failed);
     report.modern_features.push({feature:'GEN-007 Deepworks',status:'passed',source:generated.generated_map,
       scope:'Native preview, source-qualified 512 installation and actual simulation; no broader Gentek parity claim'});
+    if(generatorOnly){phases.finish();return;}
 
     // Keep a portable four-plane authored start, edit only the rear native plane,
     // advance the actual Play owner, then reopen the exact downloaded scene.
@@ -705,7 +706,7 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
  * first route, so a later feature failure preserves its completed evidence.
  */
 export async function runAdvancedFeatureScenarios({page,report,output,deadline,
-  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase,waveVisualOnly=false}) {
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase,waveVisualOnly=false,cellularArtOnly=false}) {
   const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
   const current=()=>page.evaluate(()=>window.cybersand);
@@ -713,6 +714,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   const phase=phases.mark;
   report.modern_features ||= [];
   report.advanced_scenario={schema:'cybersand-advanced-feature-ui-v1',
+    feature_scope:cellularArtOnly?'cellular-direct-json-and-offline-art-only':waveVisualOnly?'water-visual-only':'full-original-advanced-route',
     sha256:scenarioSourceSha256,
     input_scope:'Ordinary mouse, keyboard, browser chooser and downloads; read-only telemetry'};
 
@@ -876,6 +878,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     return;
   }
 
+  if(!cellularArtOnly){
   phase('advanced-gentek-composition');
   await setPaused(true);await clickControl(/^New from generator/);
   await waitState(()=>window.cybersand.controls.some(row=>row.text==='Architectural Generator…'&&!row.disabled));
@@ -1039,8 +1042,10 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   report.modern_features.push({feature:'Ambient inhabitants',status:'passed',
     scope:'Ordinary Oil/Water garden loading, three physical actors, explicit Ambient controller selection readback, accepted policy commands and actual Rapier progression; specific material preference behavior remains covered by separate native controls',
     controller_status:status?.text,maximum_body_displacement:displacement});
+  }
 
   phase('advanced-local-art-native-authoring');
+  await clickControl(/^Tools & settings$/);
   const priorArtGeneration=(await current()).native.generation;
   await clickControl(/^New blank$/);
   await page.waitForFunction(before=>window.cybersand.workbench.ready&&

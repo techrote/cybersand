@@ -3,7 +3,7 @@ title: Web worker profiles and reference tests
 document-kind: runbook
 canonical-for: [web-worker-profiles, worker-reference-benchmark]
 status: Current
-scope: Compatibility/threaded Web build and hosting, fixed worker policy, synchronous ownership, and reference-test interpretation
+scope: Current Web recovery delivery routing and historical controller worker, hosting, and reference-test records
 last-reviewed: 2026-12-13
 related-documents: [github-development-and-release.md, rapier-2d-migration-runbook.md, ../architecture/simulation-tick-and-threading.md, ../reference/configuration-reference.md, ../reference/validation-evidence.md]
 ---
@@ -23,12 +23,23 @@ native/browser evidence in the [validation ledger](../reference/validation-evide
 and historical timing/failure records in the
 [performance archive](../audits/2026-09-08-performance-history.md).
 
-## Current profiles
+## Current recovery delivery
 
-[build_web.py](../../tools/build_web.py) stages the same native solver, assets,
-and Web controller with matching thread/no-thread Godot templates and Rapier
-WASM. [CyberNativeCellWorld::create_world](../../godot/native_extension/cyber_native_cell_world.cpp)
-resolves worker policy at world construction.
+Use the [Web/Desktop renaissance runbook](web-desktop-post976-001.md#build-evaluate-and-prepare-a-host)
+for current source builds, exact dependency pins, portable Windows/Python preview
+launchers, feature restrictions and source-bound qualification results. Its
+cellular-only evaluator builds the current native World and excludes Rapier.
+
+The sections below describe the earlier Rapier-assisted controller and owner
+workspace. Their commands, output paths, Performance menu and parity URL are
+historical interface records; they do not establish current evaluator support.
+
+## Historical controller profiles
+
+The earlier build staged the native solver, assets and Web controller with
+matching thread/no-thread Godot templates and Rapier WASM. Its native
+[World constructor](../../godot/native_extension/cyber_native_cell_world.cpp)
+resolved worker policy at world construction.
 
 | Profile | Cellular workers | Output | Ownership |
 |---|---|---|---|
@@ -46,9 +57,11 @@ Web diagnostics use `navigator.hardwareConcurrency` for the browser's reported
 logical count; the no-thread C runtime's fixed 1 is not physical-core detection.
 Neither Auto nor the reference benchmark tunes a running pool from timings.
 
-## Build and preview
+## Historical workspace build and preview
 
-From `C:/kybersand`:
+These commands refer to the earlier `C:/kybersand` owner workspace. For the
+current evaluator's source build and extracted-package launchers, use the
+[current recovery instructions](web-desktop-post976-001.md#build-evaluate-and-prepare-a-host).
 
 ```powershell
 .\dev.cmd web --profile threaded
@@ -77,9 +90,11 @@ Local delivery is a separate explicit workflow after acceptance:
 compatibility uses `C:/cybersand/web`. Documenting this command does not execute
 delivery or remote publication.
 
-## Reference benchmark and parity checks
+<a id="reference-benchmark-and-parity-checks"></a>
 
-Open Web **Performance**:
+## Historical controller benchmark and parity checks
+
+The earlier controller's Web **Performance** panel provided:
 
 - **Benchmark:** supported actual worker counts from requested 1, 2, 4, 6;
   deterministic 480×480 and 960×960 Sand/Water worlds; ten warmup ticks then
@@ -112,16 +127,16 @@ four-demo probe: 30 ticks each, 120 exported-level hashes. It is also
 Neither this nor the performance hash comparison proves complete replay state,
 Rapier trajectory equivalence, or all-platform equality.
 
-## Acceptance and unresolved limits
+## Historical acceptance and retained limits
 
-Use the [local validation procedure](local-build-and-validation.md) and the
-host guide at `C:/kybersand/docs/BROWSER_VALIDATION.md`, then verify
+The earlier acceptance procedure used the [local validation procedure](local-build-and-validation.md) and the
+host guide at `C:/kybersand/docs/BROWSER_VALIDATION.md` to verify
 both profiles: actual worker count, native exception rejection, render patches,
 input/menu/pause/reset, level import and replacement-world lifecycle. Physics
 Pit has separate [Rapier acceptance](rapier-2d-migration-runbook.md).
 
 Historical tests exposed a stall with 12 prewarmed pthreads; a later four-worker
-export used 24, and current Auto exports use 32. The preserved record does not
+export used 24, and later Auto exports used 32. The preserved record does not
 establish the minimum safe pool or robustness on every low-core device.
 Retest replacement, import, benchmark cancellation, and pool release whenever
 sizing changes. Browser/device coverage, complete replay, and production
