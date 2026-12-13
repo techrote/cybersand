@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Already-validated authored/capture JSON documents only. Keep validation and
+# Already-validated authored/capture documents and recorder frames. Keep validation and
 # directory/naming policy in each owning format. This helper establishes one
 # complete closed staging file, then reuses the accepted native sibling-file
 # replacement primitive. It does not serialize live simulation state or promise
@@ -100,6 +100,11 @@ static func _refused(io: FileOperations, phase: String, reason: String,
 
 static func write_text(path: String, text: String, byte_limit: int,
 		io: FileOperations = null) -> Dictionary:
+	return write_bytes(path, text.to_utf8_buffer(), byte_limit, io)
+
+
+static func write_bytes(path: String, bytes: PackedByteArray, byte_limit: int,
+		io: FileOperations = null) -> Dictionary:
 	if io == null: io = FileOperations.new()
 	var target := ProjectSettings.globalize_path(path)
 	var embedded_nul := false
@@ -109,7 +114,6 @@ static func write_text(path: String, text: String, byte_limit: int,
 			or target.ends_with("/") or target.ends_with("\\"):
 		return _refused(io, "validate", "Choose an absolute file path with a file name.")
 	target = target.simplify_path()
-	var bytes := text.to_utf8_buffer()
 	if byte_limit <= 0 or bytes.is_empty() or bytes.size() > byte_limit:
 		return _refused(io, "validate", "The document exceeds its bounded file budget or is empty.")
 	var bridge := io.replacement_bridge()
