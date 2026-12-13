@@ -35,8 +35,46 @@ func _coalescer_control() -> void:
 	check(Districts._rectangles(cells,4,Vector2i.ZERO,1).has("error"),"coalescer refuses overflow, no partial result")
 	check(Districts._rectangles(PackedByteArray([58]),4,Vector2i.ZERO,8).has("error"),"coalescer rejects partial raster")
 
+func _chunk_assembly_control() -> void:
+	for side: int in [128,256,384,512]:
+		var count: int = side/128
+		var chunks: Array[PackedByteArray] = []
+		for index: int in count*count:
+			var chunk := PackedByteArray()
+			chunk.resize(16384)
+			for row: int in 128:
+				for column: int in 128:
+					chunk[row*128+column] = (index*97+row*11+column*3)%256
+			chunks.append(chunk)
+		var original := chunks.duplicate(true)
+		# Independent whole-raster coordinate oracle: do not stitch reference rows.
+		var expected := PackedByteArray()
+		expected.resize(side*side)
+		for y: int in side:
+			for x: int in side:
+				var index: int = (y/128)*count+x/128
+				expected[y*side+x] = (index*97+(y%128)*11+(x%128)*3)%256
+		var actual := Districts._stitch_chunks(chunks,side)
+		check(actual==expected,"packed chunk assembly equals global-coordinate raster "+str(side))
+		check(chunks==original,"packed chunk assembly preserves input buffers "+str(side))
+		chunks.pop_back()
+		check(Districts._stitch_chunks(chunks,side).is_empty(),"packed chunk assembly refuses missing chunk "+str(side))
+		chunks.append(PackedByteArray([58]))
+		check(Districts._stitch_chunks(chunks,side).is_empty(),"packed chunk assembly refuses short chunk "+str(side))
+		var oversized := PackedByteArray()
+		oversized.resize(16385)
+		chunks[-1] = oversized
+		check(Districts._stitch_chunks(chunks,side).is_empty(),"packed chunk assembly refuses oversized chunk "+str(side))
+		chunks = original.duplicate(true)
+		chunks.append(original[0])
+		check(Districts._stitch_chunks(chunks,side).is_empty(),"packed chunk assembly refuses extra chunk "+str(side))
+	var empty: Array[PackedByteArray] = []
+	for side: int in [-128,0,127,129,513,640]:
+		check(Districts._stitch_chunks(empty,side).is_empty(),"packed chunk assembly refuses unsupported side "+str(side))
+
 func _initialize() -> void:
 	_coalescer_control()
+	_chunk_assembly_control()
 	check(Legacy.ids().size()==11 and Districts.ids().size()==6,"original eleven plus six distinct native families")
 	for id: String in Districts.ids():
 		var options := Districts.defaults(id)
