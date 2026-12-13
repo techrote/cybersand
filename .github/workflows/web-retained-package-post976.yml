@@ -6,19 +6,19 @@ on:
       producer_run:
         description: Authenticated source-built package run
         required: true
-        default: '49091691362'
+        default: '49092524625'
       source_commit:
         description: Exact immutable application source
         required: true
-        default: '1cb04daed541814f667dff8a730240cf87c95362'
+        default: 'ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6'
       source_tree:
         description: Exact immutable application tree
         required: true
-        default: '0fce6249f6a892150c3ce7beefc74b5c70199e54'
+        default: 'bda52c051fbcb2952f5a2b49269972c431fefaf7'
       cases:
         description: Comma-separated ordinary UI cases; each runs independently
         required: true
-        default: 'workbench'
+        default: 'persistence,persistent-backup,persistence-adversarial,cellular-strata'
       presentation:
         type: choice
         description: Explicit ordinary launcher presentation
@@ -42,23 +42,23 @@ concurrency:
 jobs:
   chromium:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-requalify]')
-    name: Early 1cb presentation (${{ matrix.browser }}, ${{ matrix.profile }})
+    name: Retained application (${{ matrix.browser }}, ${{ matrix.profile }})
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
-        profile: [compat]
+        profile: [compat, threaded]
         browser: [chromium]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
-      PACKAGE_RUN: ${{ inputs.producer_run || '49091691362' }}
-      PACKAGE_COMMIT: ${{ inputs.source_commit || '1cb04daed541814f667dff8a730240cf87c95362' }}
-      PACKAGE_TREE: ${{ inputs.source_tree || '0fce6249f6a892150c3ce7beefc74b5c70199e54' }}
+      PACKAGE_RUN: ${{ inputs.producer_run || '49092524625' }}
+      PACKAGE_COMMIT: ${{ inputs.source_commit || 'ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6' }}
+      PACKAGE_TREE: ${{ inputs.source_tree || 'bda52c051fbcb2952f5a2b49269972c431fefaf7' }}
       PACKAGE_PROFILE: ${{ matrix.profile }}
       BROWSER: ${{ matrix.browser }}
       PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
-      CASE_NAMES: ${{ inputs.cases || 'workbench' }}
+      CASE_NAMES: ${{ inputs.cases || 'persistence,persistent-backup,persistence-adversarial,cellular-strata' }}
     steps:
       - name: Preserve source paths and bytes
         run: |
@@ -170,23 +170,23 @@ jobs:
 
   firefox-windows:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-requalify]')
-    name: Early 1cb presentation (${{ matrix.browser }}, ${{ matrix.profile }})
+    name: Retained application (${{ matrix.browser }}, ${{ matrix.profile }})
     runs-on: windows-2022
     timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
-        profile: [compat]
+        profile: [compat, threaded]
         browser: [firefox]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
-      PACKAGE_RUN: ${{ inputs.producer_run || '49091691362' }}
-      PACKAGE_COMMIT: ${{ inputs.source_commit || '1cb04daed541814f667dff8a730240cf87c95362' }}
-      PACKAGE_TREE: ${{ inputs.source_tree || '0fce6249f6a892150c3ce7beefc74b5c70199e54' }}
+      PACKAGE_RUN: ${{ inputs.producer_run || '49092524625' }}
+      PACKAGE_COMMIT: ${{ inputs.source_commit || 'ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6' }}
+      PACKAGE_TREE: ${{ inputs.source_tree || 'bda52c051fbcb2952f5a2b49269972c431fefaf7' }}
       PACKAGE_PROFILE: ${{ matrix.profile }}
       BROWSER: ${{ matrix.browser }}
       PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
-      CASE_NAMES: ${{ inputs.cases || 'workbench' }}
+      CASE_NAMES: ${{ inputs.cases || 'persistence,persistent-backup,persistence-adversarial,cellular-strata' }}
     steps:
       - name: Preserve source paths and bytes
         run: |
