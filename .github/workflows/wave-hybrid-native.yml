@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     strategy:
+      max-parallel: 3
       fail-fast: false
       matrix:
         target: [wave-hybrid-test, wave-hybrid-sanitize, wave-hybrid-thread-sanitize]
