@@ -38,6 +38,7 @@ def analyze(path: Path, artifact_id: int, expected_digest: str, run_id: int) -> 
             raise ValueError("Artifact producer run differs from supplied authenticated identity")
         prefix = qualifications[0].removesuffix("QUALIFICATION.json")
         output = {"schema": "cybersand-owner-refinement-observation-summary-v1", "artifact_id": artifact_id,
+                  "analysis_tool_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   "artifact_sha256": digest, "run_id": run_id, "source": qualification["source_commit"],
                   "source_tree": qualification["source_tree"], "native_sha256": qualification["native_sha256"],
                   "platform": qualification["platform"], "population": qualification["population"],
@@ -53,6 +54,7 @@ def analyze(path: Path, artifact_id: int, expected_digest: str, run_id: int) -> 
             water = [name for name in names if name.rsplit("/", 1)[-1].startswith("coupled-water-") and name.endswith(".json")]
             cadence = directory + "workshop-cadence.json"
             boat = directory + "owner-boats-graphical.json"
+            amphibian = directory + "amphibian.json"
             if water:
                 data = json.loads(archive.read(water[0]))
                 if data["source"] != output["source"] or data["native_sha256"] != output["native_sha256"]:
@@ -70,6 +72,14 @@ def analyze(path: Path, artifact_id: int, expected_digest: str, run_id: int) -> 
                            actual_fixed_delta=data["actual_fixed_delta"], physical_seconds=data["physical_seconds_advanced"],
                            drawn_frames_per_second=data["achieved_draws_per_second"], ticks=data["coupled_completed"],
                            wall_seconds=data["elapsed_seconds"])
+            elif amphibian in names:
+                data = json.loads(archive.read(amphibian))
+                if data["source_revision"] != output["source"] or data["native_sha256"] != output["native_sha256"]:
+                    raise ValueError("Amphibian comparator source/runtime differs from staged source")
+                row.update(kind="amphibian-comparator", profile=data["request"], workers=1,
+                           actual_fixed_delta=data["dt"], wet_intervals=data["wet_intervals"],
+                           supported_float_intervals=data["supported_float_intervals"], late=data["late"],
+                           failure_interval=data["failure_interval"], neutral_acceptance_claimed=False)
             elif boat in names:
                 data = json.loads(archive.read(boat))
                 if data["source_revision"] != output["source"] or data["native_sha256"] != output["native_sha256"]:
@@ -108,6 +118,8 @@ def analyze(path: Path, artifact_id: int, expected_digest: str, run_id: int) -> 
         output["interpretation"] = [
             "A successful population means complete actual execution, source correspondence and conserved contracts, not owner physical/performance acceptance.",
             "Water headless Hz is unthrottled coupled capacity; ordinary cadence Hz and actual draw counts are separate measurements.",
+            "Water stage means exclude the first180 warm-up intervals; achieved Hz measures all900 intervals and need not equal the reciprocal of the later mean.",
+            "Amphibian completion and floating support preserve the owner's traversal comparator; they do not assert the boat neutral-idle acceptance thresholds.",
             "Long Coast phases measure the authored start harbour plus neutral/forward/coast inputs, not the entire voyage.",
             "Long Coast native timing uses distinct completion identities when present, otherwise the older observer's coarser native tick. Other stage costs are frame-sampled last-completed readbacks, not exhaustive per-interval CPU totals.",
             "worker_step_ms can describe a coupling/status publication without a new native tick. frame_ms is main-loop delta, not pure render or GPU duration; upload_ms is CPU upload work.",

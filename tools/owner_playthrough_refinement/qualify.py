@@ -81,13 +81,19 @@ def cases(population: str = "gameplay") -> list[dict]:
                                             f"--profile={profile}", f"--workers={workers}"] + (["--slow"] if slow else [])})
         return result
     if population == "boats-timing":
-        return [{"name": f"long-coast-r{repeat}-w{workers}-{'graphical' if graphical else 'headless'}",
+        comparators = [{"name": "amphibian-" + label, "script": "observe_owner_playthrough_amphibian.gd",
+                        "marker": "OWNER_AMPHIBIAN_COMPARATOR", "minimum": 7 if spray else 6,
+                        "observation_only": True,
+                        "env": {"CYBERSAND_OWNER_AMPHIBIAN_WATER": label,
+                                **({"CYBERSAND_OWNER_AMPHIBIAN_SPRAY": spray} if spray else {})}}
+                       for label, spray in (("current", ""), ("wave", ""), ("wave-boating", "full"))]
+        return [*comparators, *[{"name": f"long-coast-r{repeat}-w{workers}-{'graphical' if graphical else 'headless'}",
                  "script": "observe_owner_playthrough_boats_graphical.gd",
                  "marker": "PIXELBOATS_WORKBENCH_RESULT", "minimum": 55 if graphical else 33,
                  "graphical": graphical, "boat_route": True, "timeout": 900,
                  "env": {"CYBERSAND_OWNER_BOAT_SCENE": "long_coast", "CYBERSAND_OWNER_BOAT_WORKERS": str(workers)}}
                 for repeat, worker_order in enumerate(((1, 4), (4, 1)), start=1)
-                for workers in worker_order for graphical in (False, True)]
+                for workers in worker_order for graphical in (False, True)]]
     equipment = ["--pixeltanks-mechanogenesis", "--pixeltanks-world=open_sandbox",
                  "--pixeltanks-canvas=1024x512", "--pixeltanks-vehicle=excavator"]
     return [
@@ -123,8 +129,12 @@ def cases(population: str = "gameplay") -> list[dict]:
          "marker": "OWNER_EQUIPMENT_CONTROLS", "minimum": 210, "args": equipment, "graphical": True},
         {"name": "loaded-workyard", "script": "pixeltanks/test_owner_loaded_work.gd",
          "marker": "OWNER_LOADED_WORK", "minimum": 22, "graphical": True, "required_images": 11, "timeout": 900},
+        {"name": "ordinary-workshop-loaded-work", "script": "pixeltanks/test_owner_workshop_work.gd",
+         "marker": "OWNER_UI_WORK", "minimum": 12, "graphical": True, "required_images": 6, "timeout": 900,
+         "args": ["--pixeltanks-mechanogenesis", "--pixeltanks-world=owner_workyard",
+                  "--pixeltanks-canvas=1024x512", "--pixeltanks-vehicle=excavator"]},
         {"name": "native-contact-boundaries", "script": "pixeltanks/test_owner_contact_boundaries.gd",
-         "marker": "OWNER_CONTACT_BOUNDARIES", "minimum": 10},
+         "marker": "OWNER_CONTACT_BOUNDARIES", "minimum": 12},
         {"name": "suspension-reach", "script": "pixeltanks/test_owner_suspension_reach.gd",
          "marker": "OWNER_SUSPENSION_REACH", "minimum": 11},
         {"name": "amphibian-wet-brake", "script": "pixeltanks/test_owner_brake_water.gd",
@@ -134,9 +144,9 @@ def cases(population: str = "gameplay") -> list[dict]:
         {"name": "frame-restore", "script": "pixeltanks/test_mechanogenesis_frame_restore.gd",
          "marker": "MECHANOGENESIS_FRAME_RESTORE", "minimum": 1},
         {"name": "flotation-readback", "script": "test_owner_playthrough_flotation_readback.gd",
-         "marker": "OWNER_PLAYTHROUGH_FLOTATION_READBACK", "minimum": 22},
+         "marker": "OWNER_PLAYTHROUGH_FLOTATION_READBACK", "minimum": 23},
         {"name": "flotation-ordinary-controls", "script": "test_owner_playthrough_flotation_ui.gd",
-         "marker": "PIXELBOATS_WORKBENCH_RESULT", "minimum": 17, "graphical": True},
+         "marker": "PIXELBOATS_WORKBENCH_RESULT", "minimum": 19, "graphical": True},
         *[{"name": "neutral-control-" + vessel, "script": "observe_owner_playthrough_boats_graphical.gd",
            "marker": "PIXELBOATS_WORKBENCH_RESULT", "minimum": 64, "graphical": True,
            "extra_marker": "OWNER_NEUTRAL_FLOTATION", "extra_minimum": 9,
@@ -204,12 +214,14 @@ def main() -> int:
                    CYBERSAND_SOURCE_REVISION=source, CYBERSAND_SOURCE_TREE=tree, MECHANOGENESIS_SOURCE_SHA=source,
                    CYBERSAND_OWNER_TANKS_OUTPUT=str(captures), CYBERSAND_PRODUCTION_CAPTURE=str(captures),
                    CYBERSAND_OWNER_WATER_OUTPUT=str(captures), CYBERSAND_PIXELBOATS_OUTPUT=str(captures),
+                   CYBERSAND_OWNER_AMPHIBIAN_OUTPUT=str(captures / "amphibian.json"),
                    CYBERSAND_M5_SOURCE=source, CYBERSAND_M5_OWNER_EVIDENCE=str(captures),
                    CYBERSAND_M5_RECUT_GALLERY_CAPTURE=str(captures),
                    CYBERSAND_VEHICLE_EVIDENCE=str(captures))
         env.update(case.get("env", {}))
         env[rendering_profile.VARIABLE] = rendering_profile.COMPACT_POLICY
         row = {"name": name, "status": "RUNNING", "command": command, "graphical": graphical,
+               "observation_only": case.get("observation_only", args.population != "gameplay"),
                "deadline_seconds": case.get("timeout", 600)}
         report["cases"].append(row)
         save()
@@ -237,6 +249,13 @@ def main() -> int:
             c.require(not any(token in text for token in ("SCRIPT ERROR:", "Parse Error:", "FATAL:")), "Actual child emitted a script/fatal error")
             if "marker" in case:
                 receipt = terminal(text, case["marker"], case["minimum"])
+                if case["marker"] in ("OWNER_PLAYTHROUGH_M5_RESULT", "OWNER_PLAYTHROUGH_M5_RECUT_SUPPORT_RESULT"):
+                    evidence_name = receipt["case"] if case["marker"] == "OWNER_PLAYTHROUGH_M5_RESULT" else "recut-owned-support"
+                    observed = json.loads((captures / (evidence_name + ".json")).read_text(encoding="utf-8"))
+                    rapier_name = "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if os.name == "nt" else "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+                    c.require(observed.get("source_id") == source and observed.get("runtime_sha256") == report["native_sha256"] and
+                              observed.get("rapier_sha256") == c.sha(package / "godot/addons/godot-rapier2d/bin" / rapier_name),
+                              "M5 per-case source or selected host runtime hash differs from immutable application")
                 if case.get("boat_route"): boat_route(receipt, captures, case)
                 c.write(location / "terminal.json", receipt)
                 row["terminal_sha256"] = c.sha(location / "terminal.json")

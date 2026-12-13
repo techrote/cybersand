@@ -10,6 +10,7 @@ var case_name: String = "tower"
 var output_dir: String = ""
 var require_corrected: bool = false
 var recut_delay: int = 300
+var rendered_physics_step: int = -1
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
@@ -19,8 +20,13 @@ func _initialize() -> void:
 	output_dir = OS.get_environment("CYBERSAND_M5_OWNER_EVIDENCE")
 	run.call_deferred()
 
-func observe(label: String) -> Dictionary:
+func refresh_view() -> void:
 	workshop._present()
+	if not workshop._stopped and workshop._frame.get("ok",false):
+		rendered_physics_step = workshop._owner._manual_step_count
+
+func observe(label: String) -> Dictionary:
+	refresh_view()
 	var owner: RefCounted = workshop._owner
 	var status: Dictionary = owner.m5_status()
 	var full: Array = []
@@ -64,7 +70,7 @@ func capture(label: String) -> void:
 	if case_name=="recut" and not workshop._compact_cut_target.is_empty():
 		workshop._set_renaissance_view(4)
 		workshop._notice.text = previous_notice
-	workshop._present()
+	refresh_view()
 	await process_frame
 	await process_frame
 	await RenderingServer.frame_post_draw
@@ -73,7 +79,9 @@ func capture(label: String) -> void:
 	if image != null:
 		var path: String = output_dir.path_join(case_name+"-"+label+".png")
 		report.get_or_add("screenshots",[]).append({"path":path,"saved":image.save_png(path)==OK,
-			"tick":workshop._world.get_tick_index(),"physics_step":workshop._owner._manual_step_count,"zoom":workshop._view_zoom})
+			"tick":workshop._world.get_tick_index(),"physics_step":workshop._owner._manual_step_count,
+			"rendered_native_tick":workshop._frame.get("tick",-1),"rendered_physics_step":rendered_physics_step,
+			"partial_failure_view":workshop._stopped,"zoom":workshop._view_zoom})
 	if workshop._view_zoom!=previous_zoom:
 		workshop._set_renaissance_view(previous_zoom)
 		workshop._notice.text = previous_notice
@@ -82,16 +90,29 @@ func intervals(count: int, label: String) -> bool:
 	var tick_before: int = workshop._world.get_tick_index()
 	var physics_before: int = workshop._owner._manual_step_count
 	var started: int = Time.get_ticks_usec()
+	var progression_usec: int = 0
+	var presentation_usec: int = 0
 	report.inputs.append({"control":"Single interval","repeat":count,"label":label,"tick":tick_before})
 	var accepted: bool = true
 	for i: int in range(count):
-		if not workshop._step():
+		var step_started: int = Time.get_ticks_usec()
+		var advanced: bool = workshop._step()
+		progression_usec += Time.get_ticks_usec()-step_started
+		if not advanced:
 			accepted = false
 			break
+		if case_name=="tower":
+			# A HOLD intentionally freezes presentation at its last accepted
+			# snapshot. Publish each accepted interval during this synchronous
+			# replay so that view cannot misleadingly remain at authored tick1.
+			var present_started: int = Time.get_ticks_usec()
+			refresh_view()
+			presentation_usec += Time.get_ticks_usec()-present_started
 	report.get_or_add("interval_timings",[]).append({"label":label,"requested_intervals":count,
 		"native_ticks":workshop._world.get_tick_index()-tick_before,
 		"actual_physics_steps":workshop._owner._manual_step_count-physics_before,
-		"wall_usec":Time.get_ticks_usec()-started,"segments_per_interval":workshop._segments,
+		"wall_usec":progression_usec,"elapsed_usec":Time.get_ticks_usec()-started,
+		"presentation_prepare_usec":presentation_usec,"segments_per_interval":workshop._segments,
 		"accepted":accepted,"scope":"Synchronous native and mechanical progression; presentation capture excluded"})
 	return accepted
 
@@ -161,8 +182,12 @@ func run() -> void:
 	report["case"] = case_name
 	report["engine"] = Engine.get_version_info()
 	report["source_id"] = OS.get_environment("CYBERSAND_M5_SOURCE")
-	report["runtime_sha256"] = FileAccess.get_sha256("res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so")
-	report["rapier_sha256"] = FileAccess.get_sha256("res://addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so")
+	var native_library: String = "res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+	var rapier_library: String = "res://addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if OS.get_name()=="Windows" else "res://addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+	report["native_library"] = native_library
+	report["rapier_library"] = rapier_library
+	report["runtime_sha256"] = FileAccess.get_sha256(native_library)
+	report["rapier_sha256"] = FileAccess.get_sha256(rapier_library)
 	report["script_sha256"] = FileAccess.get_sha256("res://tests/test_owner_playthrough_m5.gd")
 	report["recipe"] = workshop._gallery_recipe.duplicate(true)
 	report["display"] = DisplayServer.get_name()

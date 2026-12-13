@@ -1096,5 +1096,296 @@
       "conserved_inventory": 2672,
       "executed_bytes_match_source": "add57507f677662f1f3d8cf2d53b0ef825757280"
     }
+  },
+  "ordinary_ui_source": "48dcbd44fa62cc00c7f919bbe0513e6aeae83c3a",
+  "ordinary_ui_qualification": {
+    "ui-work-exact": {
+      "source": "48dcbd44fa62cc00c7f919bbe0513e6aeae83c3a",
+      "checks": 12,
+      "failures": [],
+      "turns": 5497,
+      "captured": 128,
+      "final_cargo": 0,
+      "initial_sand": 2672,
+      "final_sand": 2672,
+      "peak_pitch": 0.134752675890923,
+      "dt": 0.0166666666666667,
+      "fixture_sha256": "2f99b0411b180b2759b0f4f342f7c68cf51719b166f379b7dbf79ebcb1177688",
+      "sources_sha256": {
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "c63187812060545467abdf25f1d55a0892b29eef53424a5a6b39c77664935a8c",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "a6b3e47a976a9edd7172da24470b2293a6a2788a71368d430a6043bf33f0d89d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "cc39f8cca0c396d3107fc669e469a32947b81e50090a96f9d664ebcc64b1aaf3",
+        "scripts/pixeltanks/pixeltanks_workshop.gd": "15a449acac1474ceb17c1f0aa2abec40786483217682a77aa3d87930113867fb",
+        "track_lab/models/raycast_track.gd": "b2eac0f8952a8f51d6bcd0c35b225b54b7f150a68ea9656ddb91f66b51ea8cb0"
+      },
+      "terminal_refusal": {},
+      "owner_physically_qualified": false,
+      "execution": "Actual Workshop mouse/physical-key inputs; production input reader and pose presets; offline fixed coupled clock, no pose/cargo injection.",
+      "executed_bytes_match_source": "48dcbd44fa62cc00c7f919bbe0513e6aeae83c3a",
+      "all_recorded_source_hashes_match": true,
+      "peak_pitch_degrees": 7.720759606644168,
+      "screenshot_count": 0
+    },
+    "ui-work-graphical": {
+      "source": "3557bbaf9-workshop-work-fixture",
+      "checks": 12,
+      "failures": [],
+      "turns": 5497,
+      "captured": 128,
+      "final_cargo": 0,
+      "initial_sand": 2672,
+      "final_sand": 2672,
+      "peak_pitch": 0.134752675890923,
+      "dt": 0.0166666666666667,
+      "fixture_sha256": "2f99b0411b180b2759b0f4f342f7c68cf51719b166f379b7dbf79ebcb1177688",
+      "sources_sha256": {
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "c63187812060545467abdf25f1d55a0892b29eef53424a5a6b39c77664935a8c",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "a6b3e47a976a9edd7172da24470b2293a6a2788a71368d430a6043bf33f0d89d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "cc39f8cca0c396d3107fc669e469a32947b81e50090a96f9d664ebcc64b1aaf3",
+        "scripts/pixeltanks/pixeltanks_workshop.gd": "15a449acac1474ceb17c1f0aa2abec40786483217682a77aa3d87930113867fb",
+        "track_lab/models/raycast_track.gd": "b2eac0f8952a8f51d6bcd0c35b225b54b7f150a68ea9656ddb91f66b51ea8cb0"
+      },
+      "terminal_refusal": {},
+      "owner_physically_qualified": false,
+      "execution": "Actual Workshop mouse/physical-key inputs; production input reader and pose presets; offline fixed coupled clock, no pose/cargo injection.",
+      "executed_bytes_match_source": "48dcbd44fa62cc00c7f919bbe0513e6aeae83c3a",
+      "all_recorded_source_hashes_match": true,
+      "peak_pitch_degrees": 7.720759606644168,
+      "screenshot_count": 6
+    }
+  },
+  "ordinary_ui_evidence_archive": {
+    "path": "pixeltanks-owner-ui-evidence.tar.gz",
+    "bytes": 1373775,
+    "sha256": "c1dc2e77cb920f7f48f09585298a75fabb3b77cf53cbfa77ae3a7094be64161b",
+    "manifest_sha256": "e0ba2460df1e19f468be5efa5802704a4bfe4911809d1318be7fe868f36c93d8",
+    "file_count": 20,
+    "recorded_source_note": "The recorded source label predates the fixture commit; all five recorded product hashes and the exact fixture hash were verified against ordinary_ui_source. Original reports are unchanged.",
+    "timing_limit": "Offline fixed 1/60 coupled clock with sparse rendering; screenshots and elapsed timings do not establish target-machine real-time performance."
+  },
+  "rejected_final_contact_trials": {
+    "finite_wheel": {
+      "selected": false,
+      "turns": 2400,
+      "maximum_x": 146.858306884766,
+      "peak_pitch": 0.381731450557709,
+      "outcome": "blocked at first bank; no hard hull-contact turns"
+    },
+    "soil_velocity": {
+      "selected": false,
+      "matched_seed_sha256": "df6f2e12bb27d4f0b7e7c3628e08effc44ac181394a470b8080380536200e350",
+      "turns": 960,
+      "late_hold_shear_moves_before": 335,
+      "late_hold_shear_moves_after": 419,
+      "restart_distance_before": 9.65887451171875,
+      "restart_distance_after": 1.41770935058594,
+      "outcome": "candidate worsened shear and restart; old native velocity seam retained"
+    }
+  },
+  "boundary_override_qualification": {
+    "schema": 1,
+    "date": "2026-12-13",
+    "status": "experimental_draft_hold",
+    "source": "a0be34727d595740b952f7475aa3261e809c10dd",
+    "change": "Explicitly overwrite the intended boundary specimen damping and assert the admitted runtime definition; no production physics or factory Mammoth changes.",
+    "preserved_predicates": "All ten original physical/native checks retained, plus one actual admitted-definition check per direction; minimum12.",
+    "source_dependencies_match_published_candidate": "a3d2189347485cd9ba6aef2a9c72ba1394f9de83",
+    "fixture_sha256": "f650bcf892b3067913cf7025e77d07ab25051035b93dcf50103026467f22349e",
+    "native_producer": {
+      "source": "a3d2189347485cd9ba6aef2a9c72ba1394f9de83",
+      "run_id": "49073734840",
+      "artifact_id": "16659234739",
+      "artifact_sha256": "66466add3334f3e64a2612467d6e1c1ed1fc6d35046e70ea21b3619fa42d8aca",
+      "binary_sha256": "b33836eff856ab6a36237f2008cd04cc2e73ced97a35c1d96ebfaa47f6a0bc85",
+      "runtime_manifest_sha256": "84e45c4528cefcb2ed3801dcdb01dd6d7a2261a2e9557933161a6a36572666cd"
+    },
+    "hosted_linux_evidence": {
+      "artifact_id": "16660456180",
+      "archive_sha256": "d0db8baee7474402ceffa8f5babaa30014eb337a09531793299e91fe0f1b49bc",
+      "relative_log": "owner-application-controls/native-contact-boundaries/godot.log"
+    },
+    "hosted_original_damping26": {
+      "cases": [
+        {
+          "boundary_seen": false,
+          "direction": 1.0,
+          "first_failure": {},
+          "maximum_moves": 0,
+          "pitch": 1.43196439743042,
+          "position": "(413.5695, 327.736)",
+          "turns": 2400
+        },
+        {
+          "boundary_seen": true,
+          "direction": -1.0,
+          "first_failure": {},
+          "maximum_moves": 0,
+          "pitch": 0.000434532819781452,
+          "position": "(34.00397, 341.7886)",
+          "turns": 480
+        }
+      ],
+      "checks": 10,
+      "failures": [
+        "actual native pressure pad narrows at world boundary",
+        "real chassis reaches the colliding boundary",
+        "chassis remains upright against physical wall"
+      ],
+      "owner_physically_qualified": false,
+      "source": "a3d2189347485cd9ba6aef2a9c72ba1394f9de83"
+    },
+    "local_pinned_original_damping26": {
+      "cases": [
+        {
+          "boundary_seen": true,
+          "direction": 1.0,
+          "first_failure": {},
+          "maximum_moves": 0,
+          "pitch": -6.10019051237032e-05,
+          "position": "(989.9995, 341.7923)",
+          "turns": 2400
+        },
+        {
+          "boundary_seen": true,
+          "direction": -1.0,
+          "first_failure": {},
+          "maximum_moves": 0,
+          "pitch": 0.000489204481709749,
+          "position": "(34.00413, 341.8361)",
+          "turns": 480
+        }
+      ],
+      "checks": 10,
+      "failures": [],
+      "owner_physically_qualified": false,
+      "source": "a3d2189347485cd9ba6aef2a9c72ba1394f9de83"
+    },
+    "local_pinned_corrected_damping40": {
+      "cases": [
+        {
+          "boundary_seen": true,
+          "definition": {
+            "articulation_limit": 0.65,
+            "ballast_capacity": 16.0,
+            "chassis_mass": 12.0,
+            "chassis_size": [
+              60.0,
+              16.0
+            ],
+            "description": "Heavy transport and loading experiments",
+            "drive_response": 8.0,
+            "drive_slew": 35.0,
+            "drive_torque": 4600.0,
+            "equipment": {
+              "kind": "none"
+            },
+            "fidelity": "selected virtual traction",
+            "gravity": 156.0,
+            "id": "mammoth",
+            "initial_ballast_mass": 4.0,
+            "name": "MAMMOTH",
+            "projected_wheel_radius": true,
+            "pump_multiplier": 2.0,
+            "schema_version": 1,
+            "section_count": 1,
+            "section_gap": 8.0,
+            "spring_damping": 40.0,
+            "spring_stiffness": 190.0,
+            "support_span_ratio": 1.0,
+            "suspension_rest": 10.0,
+            "suspension_travel": 14.0,
+            "target_speed": 29.0,
+            "tint": [
+              0.800000011920929,
+              0.579999983310699,
+              0.319999992847443,
+              1.0
+            ],
+            "track_architecture": "raycast_virtual",
+            "track_inertia": 180.0,
+            "traction": 0.95,
+            "traction_stiffness": 34.0,
+            "unweight_multiplier": 0.2,
+            "wheel_count": 4,
+            "wheel_mass": 0.8,
+            "wheel_radius": 6.0
+          },
+          "direction": 1.0,
+          "first_failure": {},
+          "maximum_moves": 0,
+          "pitch": 0.00027612765552476,
+          "position": "(989.9976, 341.8011)",
+          "turns": 2400
+        },
+        {
+          "boundary_seen": true,
+          "definition": {
+            "articulation_limit": 0.65,
+            "ballast_capacity": 16.0,
+            "chassis_mass": 12.0,
+            "chassis_size": [
+              60.0,
+              16.0
+            ],
+            "description": "Heavy transport and loading experiments",
+            "drive_response": 8.0,
+            "drive_slew": 35.0,
+            "drive_torque": 4600.0,
+            "equipment": {
+              "kind": "none"
+            },
+            "fidelity": "selected virtual traction",
+            "gravity": 156.0,
+            "id": "mammoth",
+            "initial_ballast_mass": 4.0,
+            "name": "MAMMOTH",
+            "projected_wheel_radius": true,
+            "pump_multiplier": 2.0,
+            "schema_version": 1,
+            "section_count": 1,
+            "section_gap": 8.0,
+            "spring_damping": 40.0,
+            "spring_stiffness": 190.0,
+            "support_span_ratio": 1.0,
+            "suspension_rest": 10.0,
+            "suspension_travel": 14.0,
+            "target_speed": 29.0,
+            "tint": [
+              0.800000011920929,
+              0.579999983310699,
+              0.319999992847443,
+              1.0
+            ],
+            "track_architecture": "raycast_virtual",
+            "track_inertia": 180.0,
+            "traction": 0.95,
+            "traction_stiffness": 34.0,
+            "unweight_multiplier": 0.2,
+            "wheel_count": 4,
+            "wheel_mass": 0.8,
+            "wheel_radius": 6.0
+          },
+          "direction": -1.0,
+          "first_failure": {},
+          "maximum_moves": 0,
+          "pitch": 0.000455501140095294,
+          "position": "(34.00404, 341.7968)",
+          "turns": 480
+        }
+      ],
+      "checks": 12,
+      "failures": [],
+      "fixture_sha256": "f650bcf892b3067913cf7025e77d07ab25051035b93dcf50103026467f22349e",
+      "owner_physically_qualified": false,
+      "source": "a3d2189347485cd9ba6aef2a9c72ba1394f9de83-boundary-override"
+    },
+    "limitation": "Original damping26 passes locally on the same pinned binary but fails the hosted stair route. This host/run-sensitive physical failure remains open; the fixture correction is not a default Mammoth climbing fix. Hosted qualification of the intended40 specimen is pending.",
+    "owner_physically_qualified": false
+  },
+  "boundary_override_evidence_archive": {
+    "path": "pixeltanks-owner-boundary-override-evidence.tar.gz",
+    "bytes": 5625,
+    "sha256": "a767ab3663a783ff96570125b52cea99ebaa5aacbaf2dd3b5c21c7a878a2618f",
+    "manifest_sha256": "ca86d9e24bd1a8410440bddf2f46234ba81299c3455449c4fcea04c909ea5c90"
   }
 }

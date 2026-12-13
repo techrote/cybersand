@@ -4,8 +4,10 @@ Status: **Experimental / Draft / HOLD for owner evaluation**. This checkpoint
 addresses the tank and engineering feedback in [issue #983](https://github.com/techrote/cybersand/issues/983).
 It delivers independently qualified control corrections and a bounded full-size
 Excavator load cycle. The original Scout/Mammoth climbing and drop backlog remains
-under evaluation. No owner hardware acceptance
-or mainline promotion is claimed.
+unresolved, with the failed intervals retained. No owner hardware acceptance
+or mainline promotion is claimed. Start with the
+[ordinary Workshop owner guide](owner-playthrough-refinement-001-pixeltanks-owner-guide.md)
+for the latest literal mouse-and-keyboard route.
 
 ## Delivered control correction
 
@@ -94,6 +96,18 @@ worsened its subsequent stair-route landing. No blanket geometry or motor-rating
 change is justified by those results. Candidate recipes and receipts remain in
 the evidence archive for follow-up rather than being relabelled as passes.
 
+Two final bounded investigations were also rejected. A finite circular-contact
+trial completed 2,400 Mammoth turns without a native refusal but remained blocked
+at x=146.86, peak pitch 0.382 rad, with no hard hull-contact turns. A separate
+soil-slip probe reopened the same real native/Rapier continuation at turn 720,
+then held the brake for 600 turns and attempted 360 turns of restart. Replacing
+the native contact's solver velocity with completed-pose transport velocity
+increased late-hold shear moves from 335 to 419 and reduced restart travel from
+9.66 to 1.42 cells. The measured transport was not zero, so this did not establish
+a spurious stationary-shear correction. Neither candidate was selected. Their
+reports, the matched continuation and unapplied patches accompany the final UI
+evidence; native capacities and the original soil policy remain unchanged.
+
 ## Short owner check
 
 Open **PixelTanks** from the ordinary launcher. Select **Excavator**, **Open
@@ -109,6 +123,7 @@ Mammoth and Centipede separately, and apply the same approach speed. Keep failur
 in the report. Rebuild original Suspension Laboratory for the stair ascent and
 ledge landing. Use **Carry pose** before evaluating an excavator travel attempt;
 record bucket load, support state, brake state and whether terrain assist was used.
+Pose buttons enter Equipment mode; press Tab back to Drive before travelling.
 
 ## Issue disposition at this checkpoint
 
@@ -116,8 +131,8 @@ record bucket load, support state, brake state and whether terrain assist was us
 | --- | --- |
 | Visible equipment-mode brake latch | **Corrected** in source; headless and graphical execution qualified. Owner physical evaluation pending. |
 | Configurable support-foot friction | **Corrected** in source; actual foot materials and persistence qualified. This alone does not establish loaded stability. |
-| Stair contact glitches, rear snagging, distributed bearing and granular climbing | **Unresolved / reproduced**; first failing intervals retained; per-vehicle contact candidates under evaluation. |
-| Pitching, grounding and loaded excavation/deposition stability | **Improved** for the full-size Excavator: actual 137-cell lift, haul and deposit qualified below. Full bucket capacity, steep grades and other chassis remain unresolved. |
+| Stair contact glitches, rear snagging, distributed bearing and granular climbing | **Improved narrowly / unresolved overall**: unreachable suspension reactions and World-edge pressure-pad refusal are corrected. Original Scout/Mammoth bank and ledge failures remain; unqualified contact candidates were not selected. |
+| Pitching, grounding and loaded excavation/deposition stability | **Improved** for the full-size Excavator: the latest ordinary UI route collects, lifts, returns and deposits 128 cells in 5,497 turns, peak pitch 7.72 degrees. Full bucket capacity, steep grades and other chassis remain unresolved. |
 | Centipede climbing and Amphibian Water behavior | **Preserved comparator requirement**; no Water law or native soil profile promoted by the controls change. |
 | Winches, supports and all vehicle configurations | **Retained**; the correction invokes existing physical controls and leaves their force/custody owners intact. |
 
@@ -208,13 +223,13 @@ Markers are `OWNER_LOADED_WORK` (11 headless / 22 graphical),
 regressions also passed: controls 208, frame restore 537, ballast 241, support feet
 47, surface frames 70 and Amphibian 33 checks.
 
-For ordinary evaluation choose **Excavator / Owner Workyard / 1024 × 512**, build,
-choose Carry and approach the borrow face near x=200. H latches the brake; O
-deploys the feet. Choose Cut and use M to collect. Choose Carry and wait for the
-finite powered lift, stow the feet with O, release H deliberately and reverse to
-the receiver near x=100. Latch and deploy again, choose Place and use N to
-deposit. Watch bucket count, actual load balance, feet contact and the visible
-brake indication through the cycle.
+For ordinary evaluation use the
+[literal Workshop sequence](owner-playthrough-refinement-001-pixeltanks-owner-guide.md).
+It enables the actual Precision drive control and explicitly switches from
+Equipment back to Drive after each Carry pose before moving the chassis. The
+semantic replay in this section directly supplied bounded drive and actuator
+inputs; its 137-cell result is historical evidence for that fixture and source,
+not the result of the later literal UI sequence.
 
 This qualifies a useful ordinary load, not the full 512-cell ceiling. Trials
 requesting larger loads reached the authored bank's geometric limit at 183 cells;
@@ -258,6 +273,104 @@ qualified real Excavator work cycle was rerun after this correction and passes
 11 headless / 22 graphical checks with **129 cells fully delivered in 4,076 turns**,
 peak pitch **8.03 degrees**, and complete 2,672-cell World-plus-cargo inventory.
 The 137-cell result above describes the prior source, not this latest run.
+
+## Ordinary Workshop work cycle
+
+Source `48dcbd44fa62cc00c7f919bbe0513e6aeae83c3a` adds
+`test_owner_workshop_work.gd`, which opens the ordinary Workshop and operates its
+real buttons and physical keyboard events. Its mouse clicks reach the visible
+Precision drive and Carry/Cut/Place buttons; H, Tab, O, A/D and M/N reach the
+production input reader. The actual UI uses drive magnitude 0.25 and pose-axis
+magnitude 0.4. The test does not substitute the faster semantic-input fixture's
+drive or actuator commands.
+
+The route exposed an important usability detail: every pose button enters
+Equipment mode, where A/D operate the stick. **Tab back to Drive after Carry
+before approaching or reversing.** The owner guide includes this step explicitly.
+
+The committed graphical fixture completes **12 checks with zero failures**:
+**128 native cells fully delivered in 5,497 coupled turns**, peak absolute pitch
+**7.72 degrees**, and all **2,672 cells** returned to World with zero cargo
+remaining. Every turn completes the one-to-one native/Rapier clock and checks the
+unchanged native material budgets and conservation receipts. The report records
+every button/key event, run-length encoded production inputs, six observed
+phases, exact fixture/product hashes and any terminal refusal. Its five recorded
+product hashes and fixture hash match this committed source. The separate
+headless replay gives the same physical outcome.
+
+Six full Workshop screenshots show the empty carry pose, deployed feet, collected
+load, loaded lift, loaded return and completed deposit. The loaded carry and final
+deposit were visually inspected: the arm lifts the real load, the machine stays
+upright, the latch remains visible and the final pile exists in World. Deployed
+feet can lift the tracks clear; zero wheel contacts with two touching support
+feet is valid supported work.
+
+This qualification uses a fixed offline 1/60 coupled clock and only renders at
+recorded intervals. The screenshots' rendered-FPS and semantic-throughput values
+therefore do not measure ordinary real-time performance. The graphical backend
+is llvmpipe. Physical owner acceptance and target-machine performance remain
+separate checks. The 129-cell / 4,076-turn replay above remains a separately
+labelled semantic-input case, not a contradictory measurement of this UI route.
+
+Run the exact ordinary Workshop case with the compact launch arguments:
+
+```sh
+CYBERSAND_OWNER_TANKS_OUTPUT=/absolute/evidence/directory \
+MECHANOGENESIS_SOURCE_SHA=$(git rev-parse HEAD) \
+/path/to/Godot_v4.7-stable_linux.x86_64 --headless --path godot \
+  --script res://tests/pixeltanks/test_owner_workshop_work.gd -- \
+  --pixeltanks-mechanogenesis --pixeltanks-world=owner_workyard \
+  --pixeltanks-canvas=1024x512 --pixeltanks-vehicle=excavator
+```
+
+The marker is `OWNER_UI_WORK`, minimum **12 checks**. A graphical run produces
+`ui-work.json` and six `ui-work-*.png` frames. The compact arguments are required
+before scene construction so this fixture cannot accidentally allocate the large
+default Expedition. The companion UI evidence archive includes the exact fixture,
+both reports, logs, screenshots and a hash manifest. This case does not qualify
+the full bucket ceiling, steep loaded travel, Scout/Mammoth granular climbing or
+their abrupt cliff landings.
+
+## Hosted boundary qualification correction
+
+The candidate-three hosted Linux run
+[`49073734840`](https://github.com/techrote/cybersand/actions/runs/49073734840),
+source `a3d2189347485cd9ba6aef2a9c72ba1394f9de83`, retained a real failed boundary
+case. Its rightward Mammoth completed all 2,400 native/Rapier turns without a
+material refusal, but overturned on the original Suspension Laboratory before
+reaching the wall: final x=413.57, pitch 1.432 rad. Arrival, narrowed-pad observation
+and final uprightness therefore failed. The leftward wall case passed. This is a
+physical stair-route failure, not evidence of another native crop refusal.
+
+Inspection found that the fixture requested damping 40 with `Dictionary.merge`
+but omitted its overwrite argument. Mammoth already has damping 26, so that value
+was silently retained. The new full-span/projected-radius fields did apply.
+Source `a0be34727d595740b952f7475aa3261e809c10dd` explicitly applies the intended
+boundary specimen and checks its admitted runtime definition: damping **40**,
+support span ratio **1.0**, projected radius enabled and unchanged drive rating
+**4,600**. It records the complete admitted definition and fixture hash. All ten
+original conservation, capacity, crop, turn-completion, arrival and uprightness
+predicates remain; the two admitted-definition checks bring the total to **12**.
+
+The exact hosted native binary, SHA-256
+`b33836eff856ab6a36237f2008cd04cc2e73ced97a35c1d96ebfaa47f6a0bc85`, was authenticated
+against producer artifact `16659234739` and replayed locally with the pinned
+Godot engine. The corrected specimen passes 12 checks over 2,880 turns: right
+x=989.9976 / pitch 0.000276 rad and left x=34.00404 / pitch 0.000456 rad, with both
+native pads narrowing and no terminal refusal. The original damping-26 fixture
+also passes on this local host with those same binary bytes. The hosted overturn
+is therefore preserved as a host/run-sensitive outcome; it was not reproduced
+locally merely by replacing the native binary. Hosted Linux and Windows must
+qualify the corrected specimen before publication.
+
+This correction changes the authored qualification specimen, not the factory
+Mammoth or production physics. The original damping-26 stair failure remains
+open. The reach fixture's historical Mammoth population also retained damping
+26, as its recorded definition shows; its witness population and reach predicates
+are unchanged. The boundary follow-up evidence archive retains the exact hosted
+failure, original and corrected fixtures, local before/after logs, source hashes
+and native producer identity. Earlier ten-check edge results remain historical
+observations for their recorded source and host.
 
 Repeat with the pinned runtime:
 

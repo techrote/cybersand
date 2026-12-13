@@ -188,6 +188,79 @@ void same_owner_raster_corner_has_one_physical_contact() {
     check(duplicate.valid&&duplicate.hit&&!(selected.fraction<duplicate.fraction_lower)&&
         !(duplicate.fraction<selected.fraction_lower),"actual simultaneous physical owners remain ambiguous");
 }
+void owner_tower_contact_rounding_uses_an_admissible_neighbor() {
+    // Actual authored mixed tower after the physical-prefix correction:
+    // native tick83, selected Rapier step331, compact0 versus native183,166.
+    // Retain the failed nearest result; the energy certificate must not change.
+    const contact::Pose first{183.40835571289062,156.2842559814453,.44592878222465515};
+    const contact::Pose last{183.40780639648438,156.90164184570312,.4451577961444855};
+    const std::array<Rect,1> rectangles{{{1,1,7,7}}};
+    const MassProperties mass{49,4.5,4.5,400.1666564941406};
+    const contact::Vec center{183.5,166.5},local{4.5,4.5};
+    const auto com=contact::to_world(contact::frame(last),local);
+    std::uint32_t budget=65536;
+    const auto hit=native_contact::sweep(first,last,local,rectangles,center,budget);
+    check(hit.valid&&hit.hit&&hit.fraction>.92&&hit.fraction<.93,"tower next interval has authenticated oblique compact contact");
+    const native_contact::Velocity body{.9821975827217102,147.9615020751953,-.18428190052509308};
+    const std::array<int,7> qx{{-162,-20,-7,0,0,0,66}};
+    std::array<contact::Vec,7> before{};
+    for(std::size_t i=0;i<before.size();++i)before[i]={qx[i]*(60.0/256.0),8247.0/64.0};
+    const auto response=native_contact::chain_response_axes(mass,body,com,center,hit.normal,{0,1},before);
+    check(response.valid&&response.active_constraints==7&&response.energy_after<response.energy_before,
+        "tower analytic unilateral response dissipates energy");
+    const auto quantized=native_contact::quantize_chain_response(mass,body,com,center,hit.normal,{0,1},before,
+        std::span(response.native_velocities.data(),before.size()));
+    check(!quantized.nearest_energy.admissible&&
+        quantized.nearest_energy.unrounded_after>quantized.nearest_energy.before+.5,
+        "tower nearest lattice impulse still fails the original energy certificate");
+    check(quantized.outcome==native_contact::QuantizationOutcome::Accepted&&
+        quantized.selected_candidate==2&&quantized.candidates==5,
+        "tower finite containing-cell alternatives choose admissible floor-x ceil-y");
+    check(quantized.energy.admissible&&quantized.energy.unrounded_after<quantized.energy.before&&
+        quantized.energy.after<=quantized.energy.before+quantized.energy.backend_rounding_bound+
+            quantized.energy.numerical_bound,"tower admitted actual rounded contact retains the unchanged energy bound");
+    double ix=0,iy=0;
+    for(std::size_t i=0;i<before.size();++i) {
+        const auto v=quantized.velocities[i];const auto encoded=quantized.encoded[i];
+        ix+=v.x-before[i].x;iy+=v.y-before[i].y;
+        check(v.y==8261.0/64.0&&v.x==encoded.x*(60.0/256.0)&&
+            v.y==(15*encoded.y+encoded.residual)*(1.0/64.0),"tower chain keeps one actual representable axial velocity");
+        check(v.x>=std::floor(response.native_velocities[i].x*(256.0/60.0))*(60.0/256.0)&&
+            v.x<=std::ceil(response.native_velocities[i].x*(256.0/60.0))*(60.0/256.0)&&
+            v.y>=std::floor(response.native_velocities[i].y*64.0)*(1.0/64.0)&&
+            v.y<=std::ceil(response.native_velocities[i].y*64.0)*(1.0/64.0),
+            "admissible native velocity stays within its original adjacent lattice cell");
+    }
+    const double unit=std::numeric_limits<double>::epsilon();
+    check(std::abs(mass.mass*(quantized.unrounded.x-body.x)+ix)<=8*unit*(mass.mass*std::abs(body.x)+std::abs(ix))&&
+        std::abs(mass.mass*(quantized.unrounded.y-body.y)+iy)<=8*unit*(mass.mass*std::abs(body.y)+std::abs(iy)),
+        "admissible quantization exchanges its exact native linear impulse reciprocally");
+    const double torque=(center.x-com.x)*iy-(center.y-com.y)*ix;
+    check(std::abs(mass.inertia*(quantized.unrounded.angular-body.angular)+torque)<=
+        8*unit*(mass.inertia*std::abs(body.angular)+std::abs(torque)),
+        "admissible quantization exchanges native angular impulse at the contact center");
+
+    const std::array<contact::Vec,1> zero{{{0,0}}},desired{{{5,0}}};
+    const auto ordinary=native_contact::quantize_chain_response({1,0,0,1},{10,0,0},{0,0},{0,0},
+        {1,0},{1,0},zero,desired);
+    check(ordinary.outcome==native_contact::QuantizationOutcome::Accepted&&ordinary.selected_candidate==0&&
+        ordinary.candidates==1,"already admissible nearest response remains unchanged");
+    const std::array<contact::Vec,1> invented{{{.1,.1}}};
+    const auto injection=native_contact::quantize_chain_response({1,0,0,1},{0,0,0},{0,0},{0,0},
+        {1,0},{1,0},zero,invented);
+    check(injection.outcome==native_contact::QuantizationOutcome::Energy&&injection.candidates==5,
+        "all energy-adding adjacent velocities still refuse without an energy floor");
+    const std::array<contact::Vec,2> pair{{{0,0},{0,0}}},tensile{{{0,0},{0,-.5}}};
+    const auto tension=native_contact::quantize_chain_response({1,0,0,1},{0,0,0},{0,0},{0,0},
+        {0,1},{0,1},pair,tensile);
+    check(tension.outcome==native_contact::QuantizationOutcome::ChainTension,
+        "neighbour rounding never admits a tensile chain");
+    const std::array<contact::Vec,1> outside{{{481,0}}};
+    const auto capacity=native_contact::quantize_chain_response({1,0,0,1},{1000,0,0},{0,0},{0,0},
+        {1,0},{1,0},zero,outside);
+    check(capacity.outcome==native_contact::QuantizationOutcome::Capacity&&capacity.candidates==0,
+        "adjacent search retains the original persistent speed capacity");
+}
 }
 int main() {
     using native_contact::sweep;
@@ -255,6 +328,7 @@ int main() {
     rotating_translating_contact_advances_without_a_distance_epsilon();
     fixed_angle_relative_sweeps_use_linear_intervals();
     same_owner_raster_corner_has_one_physical_contact();
+    owner_tower_contact_rounding_uses_an_admissible_neighbor();
     std::printf("ObjectShard native contact: %d checks, %d failures; case0291 entry %.17g lower %.17g probes %u normal %.17g,%.17g\n",
         checks,failures,historical.fraction,historical.fraction_lower,historical.probes,historical.normal.x,historical.normal.y);
     return failures?1:0;

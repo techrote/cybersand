@@ -247,6 +247,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     shard_occupancy_.reserve(std::min<std::size_t>(region.area(), config_.limits.max_total_area * 4U));
     // Native motion has its own fixed4096 claim ceiling. Full-body storage
     // area is not a reason to reserve a larger contact sidecar.
+    protected_contact_sweeps_.reserve(kProtectedMotionClaimCapacity);
     protected_motion_claims_.reserve(kProtectedMotionClaimCapacity);
     protected_motion_serial_scratch_.reserve(kProtectedMotionClaimCapacity);
     protected_motion_relocations_.reserve(kProtectedMotionClaimCapacity);
@@ -2376,8 +2377,9 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
     return result;
 }
 
-Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_t& probes,
-        std::span<const ProtectedContactOwner> owners) {
+Outcome Coordinator::inspect_protected_contact(std::size_t claim_index,std::uint32_t& probes,
+        std::span<const ProtectedContactOwner> owners,ProtectedContactSweep& result) {
+    result={};result.claim_index=static_cast<std::uint32_t>(claim_index);
     const auto& initial=protected_motion_claims_[claim_index];
     const auto wb=config_.world_bounds;
     const auto at=static_cast<std::size_t>(initial.y-wb.y)*wb.width+static_cast<std::size_t>(initial.x-wb.x);
@@ -2439,6 +2441,26 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
     }
     if(!(hit.fraction<other_contact_lower))
         return refuse(Outcome::Unsupported,"simultaneous_contact_requires_coupled_response");
+    result.owner_index=static_cast<std::uint32_t>(selected_owner-owners.data());
+    result.shape_index=hit.shape_index;result.fraction=hit.fraction;result.fraction_lower=hit.fraction_lower;
+    result.normal_x=hit.normal.x;result.normal_y=hit.normal.y;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::plan_protected_contact(const ProtectedContactSweep& sweep,std::uint32_t& probes,
+        std::span<const ProtectedContactOwner> owners) {
+    const auto& initial=protected_motion_claims_[sweep.claim_index];
+    const auto wb=config_.world_bounds;
+    const auto* selected_owner=&owners[sweep.owner_index];
+    const auto refuse=[&](Outcome outcome,const char* predicate) {
+        auto& d=motion_diagnostic_;d.valid=true;d.stage="protected_motion_claim";d.predicate=predicate;
+        d.source_x=initial.x;d.source_y=initial.y;d.precommit_refusal=true;
+        d.relocation_probes=probes;d.planned_relocations=static_cast<std::uint32_t>(relocations_.size());
+        d.shard=selected_owner->after.shard;d.before=selected_owner->before;d.attempted=selected_owner->after;
+        return outcome;
+    };
+    const native_contact::SweptContact hit{true,true,false,false,sweep.fraction,sweep.fraction_lower,
+        {sweep.normal_x,sweep.normal_y},0,sweep.shape_index};
     const auto& owner=*selected_owner;const auto& analytic=owner.mass;
     const auto contact_rect=owner.shapes[hit.shape_index];
     const auto final_frame=contact::frame(contact_pose(owner.after));
@@ -2563,53 +2585,27 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
     const auto response=native_contact::chain_response_axes(mass,{before.vx,before.vy,before.angular_velocity},com,center,
         hit.normal,chain_axis,std::span(velocities.data(),selected_count));
     if(!response.valid) return refuse(Outcome::Unsupported,"contact_unilateral_chain_response_invalid");
-    struct QuantizedVelocity {std::int32_t x{},y{};std::int8_t residual{};};
-    std::array<QuantizedVelocity,maximum_chain> next_velocities{};
-    double impulse_x=0,impulse_y=0,quantization=0,projection_angular_change=0;
-    std::array<contact::Vec,maximum_chain> actual_velocities{};
-    for(std::size_t i=0;i<selected_count;++i) {
-        const auto v=velocities[i];
-        const double desired_x=response.native_velocities[i].x,desired_y=response.native_velocities[i].y;
-        const double scaled_x=desired_x*(256.0/60.0),scaled_y=desired_y*64.0;
-        // The open half-unit rounding cells are exactly the velocities whose
-        // rounded lattice values fit the persistent speed cap. Check before
-        // llround so finite extreme solver values cannot trigger its domain
-        // error or acquire platform-dependent integer conversion behavior.
-        if(!(scaled_x>-2048.5&&scaled_x<2048.5&&scaled_y>-30720.5&&scaled_y<30720.5))
-            return refuse(Outcome::Unsupported,"contact_velocity_capacity");
-        const auto qx=std::llround(scaled_x);
-        const auto vy15=std::llround(scaled_y);
-        const auto qy=std::llround(static_cast<double>(vy15)/15.0);
-        const auto residual=static_cast<std::int8_t>(vy15-qy*15);
-        if(qx < -2048 || qx>2048 || qy < -2048 || qy>2048 || vy15 < -30720 || vy15>30720)
-            return refuse(Outcome::Unsupported,"contact_velocity_capacity");
-        next_velocities[i]={static_cast<std::int32_t>(qx),static_cast<std::int32_t>(qy),residual};
-        const double actual_x=static_cast<double>(qx)*(60.0/256.0),actual_y=static_cast<double>(vy15)*(1.0/64.0);
-        actual_velocities[i]={actual_x,actual_y};
-        projection_angular_change+=selected_dx*actual_y-selected_dy*actual_x;
-        impulse_x+=actual_x-v.x;impulse_y+=actual_y-v.y;
-        quantization=std::max(quantization,contact::magnitude(actual_x-desired_x,actual_y-desired_y));
+    const auto quantized=native_contact::quantize_chain_response(mass,
+        {before.vx,before.vy,before.angular_velocity},com,center,hit.normal,chain_axis,
+        std::span(velocities.data(),selected_count),std::span(response.native_velocities.data(),selected_count));
+    using Quantization=native_contact::QuantizationOutcome;
+    switch(quantized.outcome) {
+        case Quantization::Accepted:break;
+        case Quantization::Capacity:return refuse(Outcome::Unsupported,"contact_velocity_capacity");
+        case Quantization::ChainTension:return refuse(Outcome::Unsupported,"contact_quantization_requires_tension");
+        case Quantization::BodyTension:return refuse(Outcome::Unsupported,"contact_quantization_requires_tensile_body_impulse");
+        case Quantization::Energy:return refuse(Outcome::Unsupported,"contact_quantization_adds_energy");
+        default:return refuse(Outcome::Unsupported,"contact_quantization_invalid");
     }
-    if(selected_count>1) {
-        double suffix_impulse=0;
-        for(std::size_t i=selected_count;i>0;--i) {
-            suffix_impulse+=(actual_velocities[i-1].x-velocities[i-1].x)*chain_axis.x+
-                (actual_velocities[i-1].y-velocities[i-1].y)*chain_axis.y;
-            if(suffix_impulse<0) return refuse(Outcome::Unsupported,"contact_quantization_requires_tension");
-        }
-    }
-    if(impulse_x*hit.normal.x+impulse_y*hit.normal.y<0)
-        return refuse(Outcome::Unsupported,"contact_quantization_requires_tensile_body_impulse");
-    const double torque=(center.x-com.x)*impulse_y-(center.y-com.y)*impulse_x;
-    const native_contact::Velocity unrounded{before.vx-impulse_x/mass.mass,
-        before.vy-impulse_y/mass.mass,before.angular_velocity-torque/mass.inertia};
+    const auto& next_velocities=quantized.encoded;
+    const auto impulse_x=quantized.impulse.x,impulse_y=quantized.impulse.y,torque=quantized.torque;
+    double projection_angular_change=0;
+    for(std::size_t i=0;i<selected_count;++i)
+        projection_angular_change+=selected_dx*quantized.velocities[i].y-selected_dy*quantized.velocities[i].x;
     auto after=before;
-    after.vx=static_cast<float>(unrounded.x);after.vy=static_cast<float>(unrounded.y);
-    after.angular_velocity=static_cast<float>(unrounded.angular);after.sleeping=false;
-    const auto energy=native_contact::energy_check(mass,{before.vx,before.vy,before.angular_velocity},
-        unrounded,{after.vx,after.vy,after.angular_velocity},
-        std::span(velocities.data(),selected_count),std::span(actual_velocities.data(),selected_count));
-    if(!energy.admissible) return refuse(Outcome::Unsupported,"contact_quantization_adds_energy");
+    after.vx=quantized.rigid.x;after.vy=quantized.rigid.y;
+    after.angular_velocity=quantized.rigid.angular;after.sleeping=false;
+    const auto& energy=quantized.energy;
     const bool first_response=response_index==protected_motion_response_count_;
     const double repeated_body_energy=first_response ? 0 :
         .5*mass.mass*(before.vx*before.vx+before.vy*before.vy)+.5*mass.inertia*before.angular_velocity*before.angular_velocity;
@@ -2627,11 +2623,13 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
     }
     accumulated.impulse_x+=impulse_x;accumulated.impulse_y+=impulse_y;
     accumulated.angular_impulse+=torque;accumulated.energy_before+=energy.before-repeated_body_energy;
-    accumulated.energy_after+=energy.after-repeated_body_energy;accumulated.quantization_error=std::max(accumulated.quantization_error,quantization);
+    accumulated.energy_after+=energy.after-repeated_body_energy;accumulated.quantization_error=std::max(accumulated.quantization_error,quantized.maximum_error);
     accumulated.backend_rounding_energy_bound+=energy.backend_rounding_bound;
     accumulated.numerical_energy_bound+=energy.numerical_bound;
     accumulated.projection_angular_change+=projection_angular_change;
     accumulated.solver_constraints+=response.active_constraints;accumulated.solver_additions+=response.additions;
+    accumulated.quantization_candidates+=quantized.candidates;
+    accumulated.quantization_fallbacks+=quantized.selected_candidate!=0;
     accumulated.solver_residual=std::max(accumulated.solver_residual,response.maximum_constraint_residual);
     accumulated.solver_residual_bound=std::max(accumulated.solver_residual_bound,response.constraint_roundoff_bound);
     // Tail-first moves make every destination genuinely Empty at its commit.
@@ -2713,6 +2711,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     clear_marks(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_);
     relocations_.clear();
     protected_motion_relocations_.clear();
+    protected_contact_sweeps_.clear();
     protected_motion_response_count_=0;
     // Mechanical displacement is not a lodging authority. Never move World
     // material into a pocket's capture column: doing so could manufacture an
@@ -2785,13 +2784,31 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 return reject(Outcome::Stale,"protected_motion_claim","contact_compact_geometry",0,true);
         }
         // Every live carrier participates in the swept broad phase, including
-        // contacts whose endpoint masks no longer overlap. Raster body IDs do
-        // not choose which finite mass receives the impulse.
+        // contacts whose endpoint masks no longer overlap. Inspect once using
+        // the same probe budget, then plan the earliest physical contacts first.
+        // Row order can otherwise move a later carrier into the earlier contact's
+        // required chain path (issue983, tower84/335, serial2 before serial9).
+        // The cache is derived only from this immutable completed pose cohort;
+        // it has the existing4096 claim ceiling and owns no material or time.
+        const auto owners=std::span(contact_owners.data(),contact_owner_count);
         for(std::size_t index=0;index<protected_motion_claims_.size();++index) {
-            const auto serial=protected_motion_claims_[index].serial;
+            ProtectedContactSweep sweep;
+            const auto result=inspect_protected_contact(index,probes,owners,sweep);
+            if(result!=Outcome::Accepted)return result;
+            if(sweep.owner_index==UINT32_MAX)continue;
+            if(protected_contact_sweeps_.size()==protected_contact_sweeps_.capacity())
+                return reject(Outcome::Capacity,"protected_motion_claim","contact_sweep_cache_capacity",0,true);
+            protected_contact_sweeps_.push_back(sweep);
+        }
+        std::sort(protected_contact_sweeps_.begin(),protected_contact_sweeps_.end(),
+            [](const auto& a,const auto& b) {
+                return a.fraction<b.fraction||(a.fraction==b.fraction&&a.claim_index<b.claim_index);
+            });
+        for(const auto& sweep:protected_contact_sweeps_) {
+            const auto serial=protected_motion_claims_[sweep.claim_index].serial;
             if(std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
                 [&](const auto& move){return move.claim.serial==serial;}))continue;
-            const auto result=plan_protected_contact(index,probes,std::span(contact_owners.data(),contact_owner_count));
+            const auto result=plan_protected_contact(sweep,probes,owners);
             if(result!=Outcome::Accepted)return result;
         }
     }
@@ -2810,11 +2827,11 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         if (claim!=protected_motion_claims_.end() && claim->x==x && claim->y==y) {
             const bool planned=std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
                 [&](const auto& move){return move.claim.serial==claim->serial;});
-            if(!planned) {
-                const auto result=plan_protected_contact(static_cast<std::size_t>(claim-protected_motion_claims_.begin()),probes,
-                    std::span(contact_owners.data(),contact_owner_count));
-                if(result!=Outcome::Accepted) return result;
-            }
+            // Every protected carrier was inspected above against this exact
+            // cohort. A remaining masked claim cannot acquire a second sweep or
+            // a storage-only relocation after the physical plan was ordered.
+            if(!planned)return reject(Outcome::DestinationUnavailable,"protected_motion_claim",
+                "protected_claim_without_physical_contact",at,true);
             continue;
         }
         // Most occupied raster cells are empty native space or retained hard
@@ -4258,6 +4275,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         pending_->terrain.capacity()*sizeof(TerrainReceipt)+pending_->fragment_fences.capacity()*sizeof(PocketFence)+terrain_scratch_.capacity()+
         reserved_destinations_.capacity()+ingress_exclusion_.capacity()+relocations_.capacity()*sizeof(Relocation)+
         vacated_destinations_.capacity()*sizeof(std::uint32_t)+
+        protected_contact_sweeps_.capacity()*sizeof(ProtectedContactSweep)+
         protected_motion_claims_.capacity()*sizeof(ProtectedMotionClaim)+
         protected_motion_serial_scratch_.capacity()*sizeof(std::uint64_t)+
         protected_motion_relocations_.capacity()*sizeof(ProtectedMotionRelocation)+

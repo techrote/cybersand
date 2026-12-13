@@ -50,11 +50,39 @@ retains cell183,171 after checking its complete path against every actual owner
 shape and native storage. Receipts retain both proposed and accepted destinations.
 This removes that penetration, but the same actual mixed route subsequently
 reaches a distinct `contact_quantization_adds_energy` refusal at tick83,
-physics step331, against a compact body at native cell183,166. **Tower gameplay
-remains unresolved.** Energy and ownership safeguards still refuse the interval.
-Both first failing receipts are retained; Export diagnostics now reports actual
-partial mechanical/native consumed time instead of defaulting absent top-level
-fields to zero.
+physics step331, against a compact body at native cell183,166. Its analytic
+contact response dissipates energy, but independent nearest rounding adds about
+0.578 energy units. The corrected quantization first retains an admissible nearest
+result, otherwise checks the four adjacent floor/ceil velocity choices with the
+same energy, speed, compressive-impulse and reciprocal-momentum guards. The exact
+recorded interval passes without relaxing those guards.
+
+The next refusal at tick84 / physics step335 was a contact-order defect. Two
+native carriers touch the same compact body at fractions0.169537 and0.934148 of
+the actual completed physical segment. Row order planned the later carrier
+first, blocking the earlier carrier's otherwise clear leftward chain. The
+coordinator now inspects the exact immutable pose cohort once and plans contacts
+in ascending measured contact fraction, retaining row order for exact ties.
+Its derived cache is bounded by the existing4096-claim limit and is included in
+the storage accounting. The existing chain, probe, custody and energy limits
+remain unchanged. A reduced value-world regression distinguishes the clear
+chain from a genuinely blocked control; actual Godot crosses that interval.
+
+The same actual mixed route then stops at tick85 / physics step339 with
+`contact_chain_destination_unavailable` at native cell182,170 after two planned
+relocations. **Tower gameplay remains unresolved.** Every earlier failing receipt
+and this next interval are retained. Export diagnostics reports actual partial
+mechanical/native consumed time and the separately published view frontier.
+Local exact-contact, full coordinator and independent active-set regressions
+pass; they do not turn this continuing gameplay refusal into a successful route.
+
+A separate bounded alternative-placement prototype was evaluated and rejected.
+It crossed that339 interval but stopped at85/340: carrier183,171 had both
+outward cardinal paths obstructed by full body2. The full actual Tower route
+therefore remained incomplete. Its exact patch, first interval and geometry
+calculation are retained in `m5-tower-placement-rejected-local` evidence; none
+of that prototype is in the product. A coupled coherent/native/coherent response
+would need its own physical qualification.
 
 **Recut Workshop.** Choose Cut selected, then Release compact. Resume and pause
 while the released beam is falling, contacting the floor, or fully resting.

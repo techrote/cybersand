@@ -109,7 +109,8 @@ func observe_case(model: StringName, hydro: String, pump_ticks: int = 0) -> void
 	check(world.get_wave_flow_status().water_quantity == start_water,"closed Water conserved: "+str(model)+" / "+hydro)
 	var result := {"vessel":str(model),"model":hydro,"pump_ticks":pump_ticks,"workers":selected_workers,
 		"dt":DT,"water_solver_request":selected_water_solver,"spray":selected_spray,"ticks":session.tick,"elapsed_usec":Time.get_ticks_usec()-started,"water_start":start_water,
-		"water_end":world.get_wave_flow_status().water_quantity,"water_config":world.get_wave_flow_status(),"late_count":late_count,
+		"water_end":world.get_wave_flow_status().water_quantity,"water_config":world.get_wave_flow_status(),
+		"water_driver":world.get_water_driver(),"late_count":late_count,
 		"late_mean_buoyancy_and_weight":force_sums/maxi(1,late_count),"late_y_range":y_range,
 		"late_pitch_range":pitch_range,"late_peak_abs_vertical_speed":speed_peak,"failure_interval":failure_interval,"trace":trace}
 	rows.append(result)

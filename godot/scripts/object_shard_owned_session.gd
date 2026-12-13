@@ -1550,6 +1550,16 @@ func request_m5_micro_split(slot: int, local_index: int, stop_after: String = ""
 		return {"accepted":false,"reason":"micro_split_exact_occupied_cell_required"}
 	if (not expected_source.is_empty() and expected_source != rows[slot].observation) or (not expected_atom.is_empty() and expected_atom != selected):
 		return {"accepted":false,"reason":"micro_split_stale_selection"}
+	# Capacity is already impossible at this completed native frontier. Report
+	# that stable reason before inspecting transient contact-cache partners from
+	# an immediately preceding retirement. Native admission still repeats its
+	# own capacity and complete contact/custody checks for every possible cut.
+	var free_slots: int = 0
+	for row: Dictionary in rows:
+		if not row.get("active",false) and not row.get("retirement_pending",false):
+			free_slots += 1
+	if free_slots < 2:
+		return {"accepted":false,"reason":"Capacity","free_slots":free_slots,"required_free_slots":2}
 	var prepared: Dictionary = _m5_split_operation("micro_split_prepare",{"micro_slot":slot,
 		"local_index":local_index,"source":rows[slot].observation.duplicate(true),"atom":selected})
 	if not prepared.get("accepted",false):

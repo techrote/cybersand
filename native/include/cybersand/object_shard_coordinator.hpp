@@ -102,6 +102,7 @@ struct ProtectedMotionResponse {
     std::uint32_t compact_slot{UINT32_MAX};
     MicrofragmentObservation compact_before{},compact_after{};
     std::uint32_t solver_constraints{},solver_additions{};
+    std::uint32_t quantization_candidates{},quantization_fallbacks{};
     double solver_residual{},solver_residual_bound{};
 };
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
@@ -598,6 +599,11 @@ private:
         std::uint64_t sequence, std::uint64_t material_revision,
         std::span<const WorldEditTarget> targets, ShardAction action,
         EditSelection selection, bool support_withdrawal);
+    struct ProtectedContactSweep {
+        std::uint32_t claim_index{},owner_index{UINT32_MAX},shape_index{UINT32_MAX};
+        double fraction{1},fraction_lower{1},normal_x{},normal_y{};
+    };
+    std::vector<ProtectedContactSweep> protected_contact_sweeps_;
     std::vector<ProtectedMotionClaim> protected_motion_claims_;
     std::vector<std::uint64_t> protected_motion_serial_scratch_;
     std::vector<ProtectedMotionRelocation> protected_motion_relocations_;
@@ -825,7 +831,9 @@ private:
         std::uint32_t compact_slot{UINT32_MAX};
         MicrofragmentObservation compact{};
     };
-    [[nodiscard]] Outcome plan_protected_contact(std::size_t claim_index,std::uint32_t& probes,
+    [[nodiscard]] Outcome inspect_protected_contact(std::size_t claim_index,std::uint32_t& probes,
+        std::span<const ProtectedContactOwner> owners,ProtectedContactSweep& sweep);
+    [[nodiscard]] Outcome plan_protected_contact(const ProtectedContactSweep& sweep,std::uint32_t& probes,
         std::span<const ProtectedContactOwner> owners);
     void automatic_ingress(bool transfer = true);
     void refresh_ingress_fences();

@@ -13,6 +13,7 @@ var _world_sprite: Sprite2D
 var _overlay: Node2D
 var _sprites: Dictionary = {}
 var _frame: Dictionary = {}
+var _last_published_physics_step: int = -1
 var _extent := Vector2i(256,256)
 var _origin := Vector2(36,264)
 var _scale: float = 2.5
@@ -311,6 +312,7 @@ func _retire_world() -> bool:
 		sprite.free()
 	_sprites.clear()
 	_frame.clear()
+	_last_published_physics_step = -1
 	if is_instance_valid(_world_sprite):
 		_world_sprite.texture = null
 	return true
@@ -350,6 +352,24 @@ func _stop(message: String) -> void:
 		_notice.text = message + " Create a new world to continue."
 
 
+func _interval_refusal_detail(result: Dictionary) -> String:
+	var controller: Dictionary = result.get("status",result)
+	var native_receipt: Dictionary = controller.get("last_native_receipt",{})
+	var rejected: Dictionary = native_receipt.get("native_result",{})
+	var diagnostic: Dictionary = rejected.get("motion_diagnostic",{})
+	var predicate: String = str(diagnostic.get("predicate",""))
+	var description: String = ""
+	match predicate:
+		"claim_already_penetrated": description = "native debris already intersects owned geometry"
+		"contact_quantization_adds_energy": description = "the representable contact impulse would add energy"
+		"contact_chain_destination_unavailable": description = "the debris contact chain has no qualified destination"
+		"simultaneous_contact_requires_coupled_response": description = "simultaneous body contacts need an unqualified coupled response"
+		"contact_velocity_capacity": description = "the contact exceeds the retained native velocity limit"
+	if not description.is_empty():
+		return description+" ["+predicate+"]"
+	return predicate if not predicate.is_empty() and predicate!="none" else str(result.get("reason","unknown"))
+
+
 func _step(commands: Array[Dictionary] = []) -> bool:
 	if _stopped or _owner == null:
 		return false
@@ -378,11 +398,16 @@ func _step(commands: Array[Dictionary] = []) -> bool:
 		# copies during ordinary successful gameplay.
 		if _terminal_interval_failure.is_empty():
 			_terminal_interval_failure = _last_interval_observation.duplicate(true)
+			_terminal_interval_failure["last_published_native_tick"] = _frame.get("tick",-1)
+			_terminal_interval_failure["last_published_physics_step"] = _last_published_physics_step
+			_terminal_interval_failure["refusal_detail"] = _interval_refusal_detail(result)
 			_terminal_interval_failure["receipt"] = result.duplicate(true)
 			_terminal_interval_failure["commands"] = commands.duplicate(true)
 			_terminal_interval_failure["material_owner"] = _owner.material_diagnostics()
 			print("OBJECT_SHARD_TERMINAL_INTERVAL ",JSON.stringify(_terminal_interval_failure))
-		_stop("Mechanical continuation held: " + str(result.get("reason","unknown")))
+		_stop("Mechanical continuation held: %s. Native tick %d; physical step %d. View: last accepted tick %d / step %d. Export diagnostics retains the failed interval." % [
+			_interval_refusal_detail(result),_world.get_tick_index(),_owner._manual_step_count,
+			int(_frame.get("tick",-1)),_last_published_physics_step])
 		return false
 	_intervals += 1
 	return true
@@ -542,6 +567,7 @@ func _present() -> void:
 	_frame = _owner.material_snapshot(true)
 	if not _frame.get("ok",false):
 		return
+	_last_published_physics_step = _owner._manual_step_count
 	var pixels: PackedByteArray = _frame.world_rgba
 	var image := Image.create_from_data(_extent.x,_extent.y,false,Image.FORMAT_RGBA8,pixels)
 	if _world_sprite.texture == null or _world_sprite.texture.get_size() != Vector2(_extent):

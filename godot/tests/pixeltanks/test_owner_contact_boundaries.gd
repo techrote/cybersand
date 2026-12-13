@@ -14,9 +14,14 @@ func _run()->void:
 	for direction:float in [1.0,-1.0]:
 		var runtime:Node=Runtime.new();root.add_child(runtime)
 		var definition:Dictionary=Definitions.entry("mammoth","raycast_virtual")
-		definition.merge({"support_span_ratio":1.0,"projected_wheel_radius":true,"spring_damping":40.0})
+		# The original Dictionary.merge default silently kept Mammoth damping 26.
+		# Apply the authored boundary specimen explicitly and verify the admitted
+		# runtime values; never mistake a rejected override for this candidate.
+		definition.merge({"support_span_ratio":1.0,"projected_wheel_radius":true,"spring_damping":40.0},true)
 		check(runtime.configure({"definition":definition,"environment":"suspension","extent":Vector2i(1024,512),"workers":1}),"bounded wider support definition admits")
 		if not runtime.active():runtime.free();continue
+		var admitted:Dictionary=runtime.vehicle.definition
+		check(is_equal_approx(float(admitted.spring_damping),40.0) and is_equal_approx(float(admitted.support_span_ratio),1.0) and bool(admitted.projected_wheel_radius) and is_equal_approx(float(admitted.drive_torque),4600.0),"actual boundary specimen admits intended damping and unchanged drive rating")
 		var turns:int=2400 if direction>0 else 480
 		var boundary_seen:bool=false
 		var first_failure:Dictionary={}
@@ -40,7 +45,7 @@ func _run()->void:
 		check(boundary_seen,"actual native pressure pad narrows at world boundary")
 		check(final.position.x>985.0 if direction>0 else final.position.x<38.0,"real chassis reaches the colliding boundary")
 		check(absf(float(final.vehicle.rotation))<0.1,"chassis remains upright against physical wall")
-		cases.append({"direction":direction,"turns":runtime.tick,"position":final.position,"pitch":final.vehicle.rotation,"boundary_seen":boundary_seen,"maximum_moves":maximum_moves,"first_failure":first_failure})
+		cases.append({"direction":direction,"definition":Definitions.portable(admitted),"turns":runtime.tick,"position":final.position,"pitch":final.vehicle.rotation,"boundary_seen":boundary_seen,"maximum_moves":maximum_moves,"first_failure":first_failure})
 		runtime.close();runtime.free();await process_frame
-	print("OWNER_CONTACT_BOUNDARIES "+JSON.stringify({"checks":checks,"failures":failures,"cases":cases,"source":OS.get_environment("MECHANOGENESIS_SOURCE_SHA"),"owner_physically_qualified":false}))
+	print("OWNER_CONTACT_BOUNDARIES "+JSON.stringify({"checks":checks,"failures":failures,"cases":cases,"source":OS.get_environment("MECHANOGENESIS_SOURCE_SHA"),"fixture_sha256":FileAccess.get_sha256(get_script().resource_path),"owner_physically_qualified":false}))
 	quit(0 if failures.is_empty() else 1)

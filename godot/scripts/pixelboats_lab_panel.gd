@@ -648,11 +648,14 @@ func refresh(context: Dictionary) -> void:
 			["full_buoyancy_reserve","Full-immersion lift minus current effective weight"],
 			["required_submerged_fraction","Required submerged fraction / above 1 cannot float neutrally"],
 			["hull_water_relative_velocity","Hull velocity relative to sampled Water"],
+			["hull_mean_draft","Mean immersed hull depth / cells"],
+			["hull_length","Measured hull length / cells"],["hull_depth","Measured hull depth / cells"],
 			["fluid_gravity","Displaced-fluid gravity / unaffected by Pump"],["coupled_delta","Actual coupled interval / seconds"]]:
 			var value: Variant = flotation.get(str(pair[0]))
 			lines.append(str(pair[1])+": "+("%.6f" % float(value) if str(pair[0])=="coupled_delta" else _value(value)))
 		if bool(flotation.get("overloaded",false)):
 			lines.append("Current weight exceeds full displacement. Release Pump or reduce carried mass to recover flotation reserve.")
+		lines.append("Mean immersed depth is wet hull area divided by hull length. It excludes equipment and is distinct from maximum keel depth on waves or the authored-waterline position reference.")
 		lines.append("Assembly readings exclude terrain contact, tether forces and legacy overlap/parcel impulses.")
 	var flood_reading: Dictionary = state.get("flooding",{})
 	lines.append("Aft / fore compartment Water quanta: "+_value(flood_reading.get("compartment_quantities")))

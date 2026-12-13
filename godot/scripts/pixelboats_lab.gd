@@ -26,7 +26,8 @@ const MARINE_CSV_FIELDS := ["vessel_model","water_solver","hydro_model","depth",
 	"external_water_quantity","owned_water_quantity","combined_water_quantity",
 	"coupled_delta","gravity_multiplier","assembly_com_x","assembly_com_y","displaced_mass","full_displacement_mass",
 	"assembly_buoyancy_force_x","assembly_buoyancy_force_y","assembly_resistance_force_x","assembly_resistance_force_y",
-	"full_buoyancy_reserve","required_submerged_fraction","water_relative_vx","water_relative_vy"]
+	"full_buoyancy_reserve","required_submerged_fraction","water_relative_vx","water_relative_vy",
+	"hull_mean_draft","hull_length","hull_depth"]
 
 var _running := false
 var _preset := ""
@@ -246,7 +247,7 @@ func observe(telemetry: Dictionary, context: Dictionary) -> void:
 		row.assembly_com_y = assembly_com.y
 	var flotation: Dictionary = telemetry.get("flotation",{})
 	if bool(flotation.get("available",false)):
-		for key: String in ["displaced_mass","full_displacement_mass","full_buoyancy_reserve","required_submerged_fraction"]:
+		for key: String in ["displaced_mass","full_displacement_mass","full_buoyancy_reserve","required_submerged_fraction","hull_mean_draft","hull_length","hull_depth"]:
 			_finite_number(row,key,flotation.get(key))
 		for item: Array in [["buoyancy_force","assembly_buoyancy_force_x","assembly_buoyancy_force_y"],["resistance_force","assembly_resistance_force_x","assembly_resistance_force_y"],["hull_water_relative_velocity","water_relative_vx","water_relative_vy"]]:
 			var vector: Variant = flotation.get(item[0])

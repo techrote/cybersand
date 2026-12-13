@@ -101,8 +101,11 @@ diagnostic improvement; the reported neutral heave remains a separate defect.
 **World / vessel → Neutral flotation / original Water** is an additional authored
 control. It retains the Mechanical Basin's real geometry and vessel owners but
 selects original FreeMass Water and disables impact spray. This matches the
-successful ordinary Amphibian's transport family; the boat retains its existing
-ballistic substrate, with no active spray. Existing Wave boating starts, solver
+successful ordinary Amphibian's default transport family; the boat retains its existing
+ballistic substrate, with no active spray. The owner also reports successful
+Amphibian traversal under selected Wave Flow, Fast Lip and PressureFlow controls.
+The independently recorded default run is one positive control; this configuration
+difference does not explain the full owner comparison. Existing Wave boating starts, solver
 choices, Fast Lip controls and Water Lab placement are unchanged.
 
 Select Inlet Runner or Floating Engineering Platform, create the world and press
@@ -187,8 +190,55 @@ Increasing drag, using a signed normal viscous term, and adding a bounded
 free-surface radiation term were investigated in separate native prototypes.
 Although some reduced heave, uncommanded drift remained or became worse. These
 force changes were rejected and are not part of the proposed correction.
+A separate same-binary wake isolation kept both vessels at 1200 actual native/
+Rapier turns. Suppressing the approximate hull-to-Water wake pass changed its
+observed face count to zero, but v2 late heave worsened: Inlet 9.58 → 13.68 cells,
+Platform 11.14 → 13.82 cells. The diagnostic binary was development-only
+`7723fd8a064284f07e2d0a832bba9c29d25bcd53c8b6d8b5d7cee33c7a1af740`.
+Wake suppression was rejected and the exact foundation runtime restored.
+
+An initial-draft control also used real construction followed by unchanged
+native/Rapier ownership: it placed the authored starting hull one cell above
+the waterline instead of ten. It did not move any body after construction.
+Both retained force models still had roughly 10–11 cells of late heave on both
+vessels. The initial drop therefore does not explain the persistent failure by
+itself. No start-pose or wake change is included in the proposed correction.
+
 The default Wave cause therefore remains unresolved; the explicitly labelled
 original-Water control is the independently qualified usable starting point.
+
+## Matched ordinary Amphibian comparator
+
+`observe_owner_playthrough_amphibian.gd` retains the actual Machinery runtime,
+Amphibian, virtual raycast tracks and authored amphibious route. It executes
+180 neutral intervals, 1020 driving intervals and 600 released intervals at
+1/60 second. `CYBERSAND_OWNER_AMPHIBIAN_WATER` selects `current`, `wave`,
+`wave-boating`, `fast-lip` or `pressure-flow`; the latter two expose retained
+profiles for observation, not new solver work. `wave-boating` explicitly stages
+the boating round count of two. `CYBERSAND_OWNER_AMPHIBIAN_SPRAY=full` stages the
+same actual impact settings as boating; omitting it preserves the tank default.
+Output uses `CYBERSAND_OWNER_AMPHIBIAN_OUTPUT` and records the exact native hash,
+actual settings, native/physical counts, receipts and any failing interval.
+
+Foundation-runtime observations all completed 1800 actual native/Rapier turns,
+conserved 9,720,600 Water quanta, and demonstrated supported flotation after
+driven Water entry. The final 240 intervals of the released period measured:
+
+| Amphibian Water control | Late vertical range | Peak vertical speed | Pitch range | Terrain contacts |
+| --- | ---: | ---: | ---: | ---: |
+| Original Water, ordinary settings | 0.4390 cells | 2.658 cells/s | 0.04427 rad | 0 |
+| Gameplay Wave, ordinary settings | 7.0223 cells | 19.099 cells/s | 0.22901 rad | 0 |
+| Same Wave, boating impact spray enabled | 3.1327 cells | 12.319 cells/s | 0.22234 rad | 0 |
+
+Both Wave observations retain the owner's positive traversal comparison while
+also showing that stricter neutral stability is a separate acceptance target.
+Their native Wave parameter and construction bundles match the boat observer;
+both report two rounds. Boat/tank geometry, initial route, supported entry and
+native volume quadrature remain real differences. The successful original-Water
+control alone cannot explain the broader owner observations. No tank sampler,
+force law or hull geometry was changed by this comparison. Six or seven
+completion/conservation checks pass per route; that marker does not assert the
+fixed boat neutral-stability criteria.
 
 ## Matched Long Coast timing command
 
@@ -235,3 +285,16 @@ including scheduling, rendering and any waits, while `upload_ms` measures CPU
 upload work. Neither is a GPU timer. Use matched physical/native tick counts
 and phase elapsed wall time to characterize actual progression, and compare
 worker counts only with the same scene, route, representation and host class.
+
+
+### Measured draft and the position reference
+
+The Lab and CSV now expose `hull_mean_draft`, `hull_length` and `hull_depth`
+from the current native hull receipt. Mean immersed depth is native wet hull
+area divided by the full longitudinal hull span. It excludes attached equipment
+and is explicitly distinguished from maximum keel depth on waves. The retained
+`depth` field is hull-origin position relative to the authored Water line; it is
+not relabelled as a measured local draft. These are read-only observations.
+
+The extended readback/CSV contract passes 23 actual native/Rapier checks, including
+comparison against the hull-only native dimensions and wet area.

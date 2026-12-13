@@ -1,0 +1,278 @@
+{
+  "actual_target_os_execution": true,
+  "build_context": {
+    "branch": "renaissance/owner-playthrough-refinement-001",
+    "repository": "techrote/cybersand",
+    "run_attempt": "1",
+    "run_id": "49072655952",
+    "url": "https://github.com/techrote/cybersand/actions/runs/49072655952",
+    "workflow": ".github/workflows/owner-playthrough-refinement-001.yml"
+  },
+  "cli_sha256": "2d1b09c3d49fcdecbcabe467df6cb07e19b885454602f719d43f5ba0805521aa",
+  "consumer_source": "3d4225da7ed6e0a593ef71a0b155155ed03d6438",
+  "full_scientific_programme_qualification": false,
+  "linux_runtime_floor": {
+    "binaries": [
+      {
+        "file": "libcybersand_native.linux.x86_64.so",
+        "maximum_imported_versions": {
+          "CXXABI": "1.3.9",
+          "GLIBC": "2.33",
+          "GLIBCXX": "3.4.30"
+        },
+        "passed": true,
+        "sha256": "367a59857056b3925fa0281e01133cbc973cb8af7139a7233cba094bad0b0e56",
+        "symbol_table": "libcybersand_native.linux.x86_64.so.objdump-T.log",
+        "symbol_table_sha256": "23fc203f0e7e453cf1dd1373827c8133c760680c0cca3c2ebbd0df6e114dc089"
+      },
+      {
+        "file": "gentek_reciprocal",
+        "maximum_imported_versions": {
+          "CXXABI": "1.3.9",
+          "GLIBC": "2.34",
+          "GLIBCXX": "3.4.29"
+        },
+        "passed": true,
+        "sha256": "2d1b09c3d49fcdecbcabe467df6cb07e19b885454602f719d43f5ba0805521aa",
+        "symbol_table": "gentek_reciprocal.objdump-T.log",
+        "symbol_table_sha256": "096f2e134308f3ffa4ee19777432fc5989d1919060a137544dea0920f47d833c"
+      }
+    ],
+    "ceilings": {
+      "CXXABI": "1.3.9",
+      "GLIBC": "2.34",
+      "GLIBCXX": "3.4.30"
+    },
+    "errors": [],
+    "passed": true
+  },
+  "native_sha256": "367a59857056b3925fa0281e01133cbc973cb8af7139a7233cba094bad0b0e56",
+  "platform": "linux",
+  "producer_source": "3d4225da7ed6e0a593ef71a0b155155ed03d6438",
+  "results": [
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_assembly"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.06410883200010176,
+      "log_sha256": "0c258c58df459de04238ebfc9cd96e34f4257611f84f9e36d81bd5fe87e118ef",
+      "name": "test_assembly",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_custody_hash"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.015948197000170694,
+      "log_sha256": "5171ef9d205704640130146ca53d005b0f225e08d6249ce0c388c765ed84c15c",
+      "name": "test_custody_hash",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_epoch_clear_certificate"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 23.26889032600002,
+      "log_sha256": "f12ba423470462f0cf0bcd956379a44e893d01dc55cea72e50994816a02e96d4",
+      "name": "test_epoch_clear_certificate",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_m5_native_world_owner"
+      ],
+      "deadline_seconds": 1200,
+      "elapsed_seconds": 46.94086074500001,
+      "log_sha256": "3ec6234c31472b7b9256dd78d2a3e86f84f9e90d5ebeef1efaedb97d08200171",
+      "name": "test_m5_native_world_owner",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_object_shard_coordinator"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 5.077093649000062,
+      "log_sha256": "4e9100a210df6c74d4f288caf19c60b02d9b9d709037e37c4355ae8d2d4f1988",
+      "name": "test_object_shard_coordinator",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_object_shard_native_contact"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.00795880999999099,
+      "log_sha256": "0aa0b5579bfaa6839ff35dd14c5ce26e541256dc1590d299ea22f8ce076af7e5",
+      "name": "test_object_shard_native_contact",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_reciprocal"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 1.7188313100000414,
+      "log_sha256": "065f4711e173cac4d7896f89d929f7c8b3cea81a13bee91fc42fb8a5a6135eb9",
+      "name": "test_reciprocal",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_reciprocal_mosaic"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.46541599800002587,
+      "log_sha256": "29ea812a7429424c370b12e2b9c18550fd981cf0bb399c6d850f5db2cfaae818",
+      "name": "test_reciprocal_mosaic",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_support_wake_graph"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.0037010589999226795,
+      "log_sha256": "ea4e4420a83738e5eeeb40986fe27207be7410f717e8f23293c4d8ab5a1b3764",
+      "name": "test_support_wake_graph",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_swarm005"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.46533746099999007,
+      "log_sha256": "b526e3bdf1a2174df24074b7e198d0c5a7d6e4f0690050cb8bd9998820281cf5",
+      "name": "test_swarm005",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_swarm006_admission"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.03218811400006416,
+      "log_sha256": "f94b6ceeb23c7de16c0d7cf8922a847a8cc1afc6572852a7a8831d805ebf7207",
+      "name": "test_swarm006_admission",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_swarm006_recovery"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 1.317999152000084,
+      "log_sha256": "1472aec7691b2b90968761e2bea26ab3dfc81df277a96ee664c7c9d695be7f83",
+      "name": "test_swarm006_recovery",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_swarm006_source"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.16468094199990446,
+      "log_sha256": "4ef155394821bb507e5cdd03ab5da9e7aad34183a0dc6f1c6f56aadf2f97758f",
+      "name": "test_swarm006_source",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/tests/test_workbench_authoring_patch"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.21470400900011555,
+      "log_sha256": "c9dc4e86a69cba7a7861fba056726e761290597ba35b11c2322b76a561502223",
+      "name": "test_workbench_authoring_patch",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "native/experiments/gentek_swarm/test_reciprocal_io.py",
+        "--binary",
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/cli/gentek_reciprocal",
+        "-v"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 0.5152103210000405,
+      "log_sha256": "ab83b6eb584831f46af221aa5a99c92dbd409da5d4f1470ee24ac379e25f3065",
+      "name": "v1-v2-request",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "tools/swarm005/test_v3_request.py",
+        "--exe",
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/cli/gentek_reciprocal",
+        "--output",
+        "/home/runner/work/cybersand/cybersand/build/owner-native-controls/v3"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 2.519250452000051,
+      "log_sha256": "28533d52d2550c18047a8272934e57b55670ce699573937097289d1d62c22c32",
+      "name": "v3-request",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "tools/swarm006/test_v4_request.py",
+        "--exe",
+        "/home/runner/work/cybersand/cybersand/build/owner-runtime/cli/gentek_reciprocal",
+        "--output",
+        "/home/runner/work/cybersand/cybersand/build/owner-native-controls/v4",
+        "--source",
+        "3d4225da7ed6e0a593ef71a0b155155ed03d6438"
+      ],
+      "deadline_seconds": 180,
+      "elapsed_seconds": 5.425933167000039,
+      "log_sha256": "b4d4cdf09a6e3c475ae505efb66e660a04d3e0123692ce9f3dcfee62601a774c",
+      "name": "v4-request",
+      "passed": true,
+      "returncode": 0,
+      "timed_out": false
+    }
+  ],
+  "runtime_manifest_sha256": "e37b9c0a245b341cdad63889327ff20c93dd5cab7a90430329c1db1a0722e350",
+  "sanitizers": [],
+  "schema": "cybersand-development-baseline010-native-controls-v1",
+  "status": "PASS"
+}

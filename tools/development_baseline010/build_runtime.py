@@ -114,6 +114,12 @@ def build(platform: str, output: Path, evidence: Path) -> dict:
                 "native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp", test_source,
                 "-o", str(output / "tests" / (logical + suffix))])
             tests.append(logical)
+        for logical, test_source in (("test_m5_native_contact_science", "native_contact_science.cpp"),
+                                     ("test_m5_native_chain_axes_science", "native_chain_axes_science.cpp")):
+            run("owner-" + logical, [*flags, "-O2", *(["-static"] if platform == "windows" else []),
+                "tools/objectshard_m5/native_debris/" + test_source,
+                "-o", str(output / "tests" / (logical + suffix))])
+            tests.append(logical)
     native_file = output / "native" / c.EXTENSIONS[platform]
     cli_file = output / "cli" / c.CLI_PATHS[platform]
     c.require(c.source() == before, "Source changed during compilation")

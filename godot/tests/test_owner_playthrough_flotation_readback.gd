@@ -23,6 +23,9 @@ func run() -> void:
 		check(is_equal_approx(float(measured.full_displacement_area),555.0) and is_equal_approx(float(measured.full_displacement_mass),11.1),"capacity includes actual compound hull and attached geometry")
 		check(absf(float(initial.attached_mass)-5.37)<0.00001 and absf(float(measured.effective_weight)-837.72)<0.001,"whole-assembly weight includes separately owned equipment mass")
 		check(is_equal_approx(float(measured.coupled_delta),session.bridge.fixed_delta()) and is_equal_approx(float(measured.fluid_gravity),156.0),"force conversion uses the actual coupled interval and fluid gravity")
+		check(absf(float(measured.hull_length)-49.0)<0.001 and absf(float(measured.hull_depth)-12.0)<0.001 \
+			and absf(float(measured.hull_mean_draft)*float(measured.hull_length)-float(rig._hydro_observation.wet_area))<0.001,
+			"mean draft observes the actual hull alone, with native dimensions and wet area")
 		var summed := Vector2.ZERO
 		for row: Dictionary in world.workbench_coupling_results().rows:
 			summed += Vector2(row.hydromechanics.buoyancy_impulse)/DT
@@ -30,10 +33,10 @@ func run() -> void:
 		var recorder: RefCounted = preload("res://scripts/pixelboats_lab.gd").new()
 		recorder.observe(initial,{"physics_tick":session.tick,"native_tick":world.get_tick_index(),"physics_delta":DT})
 		var recorded: Dictionary = recorder.snapshot().history[0]
-		check(is_equal_approx(float(recorded.full_displacement_mass),11.1) and is_equal_approx(float(recorded.coupled_delta),DT),"session history retains full-assembly capacity and actual timestep")
+		check(is_equal_approx(float(recorded.full_displacement_mass),11.1) and is_equal_approx(float(recorded.coupled_delta),DT) and is_equal_approx(float(recorded.hull_mean_draft),float(measured.hull_mean_draft)),"session history retains full-assembly capacity, measured hull draft and actual timestep")
 		check(is_equal_approx(float(recorded.assembly_buoyancy_force_y),Vector2(measured.buoyancy_force).y) and is_equal_approx(float(recorded.assembly_com_x),Vector2(initial.assembly_center_of_mass).x),"history retains measured whole-assembly lift and COM")
 		var csv_path := "user://owner-flotation-readback.csv"
-		check(recorder.export_csv(csv_path) and FileAccess.get_file_as_string(csv_path).contains("required_submerged_fraction"),"ordinary CSV export includes flotation diagnosis")
+		check(recorder.export_csv(csv_path) and FileAccess.get_file_as_string(csv_path).contains("required_submerged_fraction") and FileAccess.get_file_as_string(csv_path).contains("hull_mean_draft"),"ordinary CSV export includes flotation diagnosis and measured draft")
 		var native_hash: String = world.get_physical_state_hash()
 		var observation: Dictionary = session.observation(0).duplicate(true)
 		check(rig.pixelboat_state()==initial and native_hash==world.get_physical_state_hash() and observation==session.observation(0),"repeated diagnostic reads do not change Water, motion or control state")

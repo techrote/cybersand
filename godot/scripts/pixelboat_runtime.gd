@@ -429,6 +429,9 @@ func _flotation_readback(attached_mass: float) -> Dictionary:
 	var pose: Transform2D = equipment._pose(0)
 	var velocity: Vector2 = PhysicsServer2D.body_get_state(rig._parts[0].get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 	var relative: Vector2 = velocity-Vector2(rig._hydro_observation.get("mean_flow",Vector2.ZERO))
+	var hull_length: float = float(rig._hydro_observation.get("hull_length",0.0))
+	var hull_depth: float = float(rig._hydro_observation.get("hull_depth",0.0))
+	var hull_wet_area: float = float(rig._hydro_observation.get("wet_area",0.0))
 	result.merge({"available":true,"reason":"","displaced_area":displaced,"full_displacement_area":area,
 		"displaced_mass":displaced*water_density_value,"full_displacement_mass":area*water_density_value,
 		"center_of_buoyancy":center/displaced if displaced>0.0 else pose.origin,
@@ -437,6 +440,9 @@ func _flotation_readback(attached_mass: float) -> Dictionary:
 		"required_submerged_fraction":weight/capacity if capacity>0.0 else INF,
 		"supported_weight_fraction":-buoyancy.y/(coupled_delta*weight) if weight>0.0 else 0.0,
 		"hull_water_relative_velocity":relative,"overloaded":weight>capacity,
+		"hull_length":hull_length if hull_length>0.0 else null,"hull_depth":hull_depth if hull_depth>0.0 else null,
+		"hull_mean_draft":hull_wet_area/hull_length if hull_length>0.0 else null,
+		"draft_scope":"native hull wet area / full longitudinal span; mean immersed section depth, not maximum keel depth or authored-waterline offset",
 		"scope":"attached native hull and equipment; excludes contact, tether, legacy overlap and parcel forces"},true)
 	return result
 

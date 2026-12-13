@@ -27,9 +27,12 @@ func cut_at(value: Dictionary, position: Vector2i) -> int:
 
 func run() -> void:
 	var value: Dictionary = fixture(0,1,156.0)
+	var native_library: String = "res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+	var rapier_library: String = "res://addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if OS.get_name()=="Windows" else "res://addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
 	var record: Dictionary = {"schema":"cybersand.owner-recut-owned-support.v1","generations":[],"contact_history":[],
 		"source_id":OS.get_environment("CYBERSAND_M5_SOURCE"),"engine":Engine.get_version_info(),
-		"runtime_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"),
+		"native_library":native_library,"rapier_library":rapier_library,
+		"runtime_sha256":FileAccess.get_sha256(native_library),"rapier_sha256":FileAccess.get_sha256(rapier_library),
 		"script_sha256":FileAccess.get_sha256("res://tests/test_owner_playthrough_m5_recut_support.gd")}
 	if value.valid:
 		author_support_rect(value,Rect2i(18,212,40,6))

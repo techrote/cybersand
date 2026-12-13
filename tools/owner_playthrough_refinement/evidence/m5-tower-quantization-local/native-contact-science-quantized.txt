@@ -1,0 +1,2 @@
+{"case":"independent-separating-chain","body_after":-4.5,"native_after":[-4.5,10]}
+{"case":"definitive004-independent-unilateral-contact-science-v1","status":"PASS","oracle":"exhaustive_contiguous_active_sets_not_PAVA","cases":51840,"checks":1202838}

@@ -67,6 +67,14 @@ def main() -> int:
         elif logical == "test_m5_native_world_owner":
             rows = [json.loads(line) for line in text.splitlines() if line.startswith('{"case":"renaissance-native-owner-total"')]
             valid = len(rows) == 1 and rows[0].get("status") == "PASS" and rows[0].get("checks", 0) > 0
+        elif logical in ("test_m5_native_contact_science", "test_m5_native_chain_axes_science"):
+            key, count, oracle = ("definitive004-independent-unilateral-contact-science-v1", 51840,
+                                  "exhaustive_contiguous_active_sets_not_PAVA") if logical == "test_m5_native_contact_science" else (
+                                  "definitive004-oblique-chain-science-v1", 38881,
+                                  "exhaustive_active_subsets_dense_pivoted_jacobian")
+            rows = [json.loads(line) for line in text.splitlines() if line.startswith('{"case":"' + key + '"')]
+            valid = len(rows) == 1 and rows[0].get("status") == "PASS" and rows[0].get("cases") == count and \
+                rows[0].get("oracle") == oracle and rows[0].get("checks", 0) >= count
         elif logical == "test_support_wake_graph":
             valid = len(re.findall(r"^M5_SUPPORT_WAKE_GRAPH [1-9][0-9]* checks PASS$", text, re.MULTILINE)) == 1
         else:
