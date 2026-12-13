@@ -107,7 +107,27 @@ async function condition(name,requestedViewport){
     save();await capture(name);
   }catch(error){item.status='incomplete';item.error=String(error);save();throw error;}
 }
+let effectDetailsOpened=false;
+async function controlFrame(pattern){
+  const before=await clickVisible(pattern);
+  await waitState(sequence=>window.cybersand?.observation_clock?.sequence>sequence,
+    before.observation_clock.sequence,30000);
+  if(!sameOwner(await state()))throw new Error('Control navigation changed the native fixture');
+}
+async function openEffectControls(){
+  await controlFrame(/^Tools & settings$/);
+  const current=await state();
+  if(!current.controls?.some(item=>item.path?.endsWith('/BrowserPhysicsBudget'))){
+    await controlFrame(/^Details$/);effectDetailsOpened=true;
+  }
+}
+async function closeEffectControls(){
+  if(effectDetailsOpened){await controlFrame(/^Details$/);effectDetailsOpened=false;}
+  await controlFrame(/^Paint & save$/);
+}
 async function setEffects(glow,vapour){
+  await openEffectControls();
+  try{
   for(const [key,wanted,label] of [['glow_enabled',glow,/^Glow$/],['vapour_trail_enabled',vapour,/^Vapour trails$/]]){
     const before=await state();if(!sameOwner(before))throw new Error('Fixture changed before effect control');
     if(before[key]===wanted)continue;
@@ -116,6 +136,7 @@ async function setEffects(glow,vapour){
       {key,wanted,sequence:before.observation_clock.sequence},60000);
     if(!sameOwner(await state()))throw new Error('Effect control changed native fixture');
   }
+  }finally{await closeEffectControls();}
 }
 try{
   if(report.playwright_version!=='1.56.1')throw new Error('This diagnostic requires the pinned Playwright1.56.1 package');
@@ -166,9 +187,16 @@ try{
     throw new Error('Ordinary route did not produce the requested paused empty 512-square fixture');
   report.fixture={...fixture,source:'Ordinary Development Workbench blank start, no private native probes or direct native calls',original_effects:originalEffects};save();
   await condition('01-original-1600x1000',[1600,1000]);
-  const controls=(await state()).controls||[];
-  const effectsAvailable=[/^Glow$/,/^Vapour trails$/].every(pattern=>controls.some(item=>pattern.test(item.text)&&!item.disabled));
-  report.effects_controls={available:effectsAvailable,scope:effectsAvailable?'Actual visible Web Workbench checkboxes':'This sealed source does not expose ordinary Workbench effect controls; no hidden mutation was attempted.'};save();
+  let effectsAvailable=false;
+  if(effects!=='none'){
+    await openEffectControls();
+    try{
+      const controls=(await state()).controls||[];
+      effectsAvailable=[/^Glow$/,/^Vapour trails$/].every(pattern=>controls.some(item=>pattern.test(item.text)&&!item.disabled));
+    }finally{await closeEffectControls();}
+  }
+  report.effects_controls={available:effectsAvailable,navigation:effects==='none'?'not-requested':'Tools & settings / Details, then restored Paint & save',
+    scope:effectsAvailable?'Actual ordinary Web Workbench checkboxes; all measured conditions restore the baseline Paint & save panel':'No ordinary effect controls observed in this sealed source after applicable tab/Details navigation; no hidden mutation was attempted.'};save();
   if(effects==='required'&&!effectsAvailable)throw new Error('Requested effect experiment lacks actual ordinary controls in this source');
   if(effects!=='none'&&effectsAvailable){
     try{

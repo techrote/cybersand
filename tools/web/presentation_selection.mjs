@@ -12,7 +12,7 @@ export async function selectPresentation({page,requested='reference',deadline,cl
   };
   if(!PRESENTATIONS.includes(requested))throw new Error('Unknown presentation contract: '+requested);
   const before=await page.evaluate(()=>window.cybersand);
-  const control=before.controls?.find(item=>item.path?.endsWith('/BrowserPresentationRoute')&&item.type==='OptionButton');
+  const control=before.controls?.find(item=>item.path?.endsWith('/BrowserPresentationRoute')&&Array.isArray(item.options));
   if(!control){
     if(requested!=='reference')throw new Error('This application source has no ordinary experimental presentation selector');
     return record({requested,status:'source-fixed-reference',
