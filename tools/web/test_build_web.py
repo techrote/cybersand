@@ -116,6 +116,41 @@ class SourceCommitTests(unittest.TestCase):
 
 
 class ProjectStagingTests(unittest.TestCase):
+    def test_export_excludes_editor_entrypoints_and_literal_dependents_only(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            stage = Path(folder)
+            files = {
+                "tests/test_architectural_generator.gd": "extends SceneTree\n",
+                "tests/fixtures/editor_only.gd": 'extends "res://tests/test_architectural_generator.gd"\n',
+                "tools/qualify_gentek80_workbench.gd": 'extends "res://tests/fixtures/editor_only.gd"\n',
+                "tests/support/web_owner_controls.gd": "extends RefCounted\n",
+                "tests/fixtures/persistent_area_native_fixture.gd": "extends RefCounted\n",
+                "scripts/web_residency_probe.gd": 'extends RefCounted\nconst Fixture = preload("res://tests/fixtures/persistent_area_native_fixture.gd")\n',
+                "tools/world_art_render_rig.gd": "extends Node\n",
+                "scripts/batch_lab/batch_lab_panel.gd": 'extends Window\nconst Rig = preload("res://tools/world_art_render_rig.gd")\n',
+            }
+            for name, content in files.items():
+                path = stage / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content)
+            self.assertEqual(build.web_export_exclusions(stage), [
+                "tests/test_*", "tests/fixtures/editor_only.gd",
+                "tools/qualify_gentek80_workbench.gd"])
+            self.assertEqual({name: (stage / name).read_text() for name in files}, files,
+                             "Export filtering must not remove source-stage tests")
+
+    def test_runtime_dependency_on_an_excluded_test_refuses_export(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            stage = Path(folder)
+            (stage / "tests/support").mkdir(parents=True)
+            (stage / "scripts").mkdir()
+            (stage / "tests/test_required.gd").write_text("extends RefCounted\n")
+            support = stage / "tests/support/runtime.gd"
+            support.write_text('extends "res://tests/test_required.gd"\n')
+            (stage / "scripts/runtime.gd").write_text('extends "res://tests/support/runtime.gd"\n')
+            with self.assertRaisesRegex(RuntimeError, "Browser runtime depends.*scripts/runtime.gd"):
+                build.web_export_exclusions(stage)
+
     def test_isolated_goblin_shell_precedes_engine_and_preserves_normal_entry(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
