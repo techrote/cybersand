@@ -34,8 +34,8 @@ not promoted product defaults. Output is set by
 Workbench and authored scene, then records 720 neutral physical intervals,
 90 intervals holding W and 180 intervals after releasing all keys. It captures
 real post-draw framebuffers and copied native, mechanical and graphical timings.
-Select a scene with `CYBERSAND_OWNER_BOAT_SCENE` (`mechanical_basin` or
-`long_coast`), a vessel/model with the variables above, native workers with
+Select a scene with `CYBERSAND_OWNER_BOAT_SCENE` (`mechanical_basin`,
+`neutral_flotation` or `long_coast`), a vessel/model with the variables above, native workers with
 `CYBERSAND_OWNER_BOAT_WORKERS`, and an output directory with
 `CYBERSAND_PIXELBOATS_OUTPUT`. `CYBERSAND_SOURCE_REVISION` binds each output to
 its qualification source; the exact native runtime SHA-256 is also recorded.
@@ -95,3 +95,113 @@ fresh versus unsampled observations, all attached geometry, true load, actual
 coupled delta, summed native lift, read-only state, Pump and intentional release,
 ordinary cargo release, and exact closed Water conservation. This qualifies the
 diagnostic improvement; the reported neutral heave remains a separate defect.
+
+## Explicit calm control and owner route
+
+**World / vessel → Neutral flotation / original Water** is an additional authored
+control. It retains the Mechanical Basin's real geometry and vessel owners but
+selects original FreeMass Water and disables impact spray. This matches the
+successful ordinary Amphibian's transport family; the boat retains its existing
+ballistic substrate, with no active spray. Existing Wave boating starts, solver
+choices, Fast Lip controls and Water Lab placement are unchanged.
+
+Select Inlet Runner or Floating Engineering Platform, create the world and press
+P. Let it settle without motor, Pump, Unweight or Brace. Open F9 → Measurements to
+compare whole-assembly weight and full displacement reserve. F9 → Experiments →
+Neutral Flotation records 1200 actual physical intervals at neutral weight and
+zero added ballast. Restore the authored start before each comparison; a wet or
+actively depth-assisted vessel is refused with a specific reason. The recorder
+now exports assembly COM, displacement, lift/resistance, flotation reserve,
+Water-relative velocity and actual coupled delta to CSV.
+
+The matched native baseline comparison used 1200 real native/Rapier intervals,
+with the final 240 intervals used for the motion range below. Both versions kept
+the same mass, geometry and physical delta and conserved all 18,500,760 Water
+quanta. The table is a Water/coupling comparison, not a default Wave repair.
+
+| Vessel, original hull model | Gameplay Wave + spray: late vertical range | Original Water, spray off: late vertical range |
+| --- | ---: | ---: |
+| Inlet Runner | 9.342 cells | 0.008 cells |
+| Floating Engineering Platform | 11.058 cells | 0.274 cells |
+
+Real graphical runs of the new authored control completed 720 neutral intervals,
+90 intervals of W and 180 release intervals. Inlet advanced 20.36 cells under W;
+Platform advanced 18.09 cells. Both remained afloat, the surface was visually
+quiet, and the whole Water ledger stayed exact. These runs completed 54 and 55
+checks with no failures and saved 11 framebuffers each. They used the integrated
+M5-development native runtime `8e26cbd4ca7e7fb4c57059706d1d6e6db74a2db0f228fd7c20fe5ab6aa39475d`;
+the earlier matched headless comparison used foundation runtime
+`e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885`.
+The actual runtime identity is recorded in every artifact.
+
+The expanded readback/CSV regression passes 22 checks. The ordinary Lab UI and
+Neutral Flotation preset and ordinary scene picker pass 17 additional headless checks; a separate real
+framebuffer confirms the selectable Measurements section. These numbers qualify
+those controls and their observations. Default gameplay Wave neutral heave and
+uncommanded drift remain unresolved pending a successful physical correction.
+
+## Physical neutral qualification
+
+Set `CYBERSAND_OWNER_REQUIRE_NEUTRAL=1` on the ordinary Workbench observer to
+require physical stability. The observer reads the existing production callback
+after each actual Rapier completion and session commit. It leaves the base
+callback intact and supplies no poses, forces, Water values or controls. This
+additional sampling is off for the matched Long Coast performance population.
+
+The same preregistered limits apply to both vessels and all operating systems:
+720 or more consecutive completed intervals, actual delta 1/60 second, unchanged
+dry mass and exact native Water quantity, no motor/steering/weight or trim
+assistance, and a final window of 240 intervals with partial native immersion,
+upward buoyancy, no terrain contacts and hull origin within 12 cells of the
+initial waterline. Average native hydrostatic support must be between 0.5 and
+1.5 times effective weight. That window must have at most 1.5 cells of vertical
+travel, peak vertical speed 4 cells per physical second, pitch range 0.08 radians,
+and total neutral horizontal drift at most 10 cells.
+
+Initial actual foundation-runtime results for these unchanged physical bounds:
+
+| Authored route / vessel | Late heave range | Peak vertical speed | Pitch range | Neutral drift | Physical result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Original Water control / Inlet Runner | 0.0372 cells | 1.212 cells/s | 0.00162 rad | 2.731 cells | Pass |
+| Original Water control / Engineering Platform | 0.3614 cells | 2.129 cells/s | 0.00736 rad | 4.593 cells | Pass |
+| Existing Wave Mechanical Basin / Inlet Runner | 9.461 cells | 17.289 cells/s | 0.49982 rad | 42.003 cells | Fail |
+
+The Wave comparison remains an explicit negative control: it completes the
+runtime and conserves Water while failing five physical criteria. Its drift
+also reaches terrain contact. It is not accepted by a completion-only pass.
+The structured `OWNER_NEUTRAL_FLOTATION` marker carries `passed`, `ok`, `checks`,
+`failures`, each measured range and the fixed limits. The complete JSON retains
+every completed neutral interval. With the flag, expected minimum route totals
+are 42 headless checks or 64 graphical checks; selecting the Platform adds one.
+Existing observations and timing routes without this flag remain distinct from
+physical neutral qualification.
+
+Increasing drag, using a signed normal viscous term, and adding a bounded
+free-surface radiation term were investigated in separate native prototypes.
+Although some reduced heave, uncommanded drift remained or became worse. These
+force changes were rejected and are not part of the proposed correction.
+The default Wave cause therefore remains unresolved; the explicitly labelled
+original-Water control is the independently qualified usable starting point.
+
+## Matched Long Coast timing command
+
+Run the same command on isolated, equivalent hosts with `WORKERS=1` and `4`:
+
+```sh
+CYBERSAND_OWNER_BOAT_SCENE=long_coast \
+CYBERSAND_OWNER_BOAT_VESSEL=pixelboat_motor \
+CYBERSAND_OWNER_BOAT_WORKERS="$WORKERS" \
+CYBERSAND_SOURCE_REVISION="$SOURCE_REVISION" \
+CYBERSAND_PIXELBOATS_OUTPUT="$OUTPUT" \
+"$GODOT" --path godot \
+  --script tests/observe_owner_playthrough_boats_graphical.gd \
+  --rendering-method gl_compatibility --audio-driver Dummy
+```
+
+The graphical invocation needs an actual display (Xvfb is sufficient for software
+rendering). A matched `--headless` invocation exercises the same native/mechanical
+route without graphical captures. Expected terminal marker:
+`PIXELBOATS_WORKBENCH_RESULT`, with `passed: true` and an empty `failures` array.
+The corresponding `owner-boats-graphical.json` carries requested and observed
+workers, actual native/Rapier/presentation measurements and physical progression.
+Do not compare differently loaded shared-host runs as a regression ratio.

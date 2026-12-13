@@ -1,0 +1,297 @@
+{
+  "actual_windows_execution": true,
+  "errors": [],
+  "immutable_package_unchanged": true,
+  "launcher_working_directory": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+  "package_directory": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction",
+  "package_manifest_sha256": "98b0e6d1d005b486c2bb87f9d84476019279091d53abf0ebbb4274c9333d8a61",
+  "physical_acceptance": false,
+  "processes": [
+    {
+      "command": [
+        "powershell.exe",
+        "-NoLogo",
+        "-NoProfile",
+        "-Command",
+        "$PSVersionTable.PSVersion.ToString()"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 2.875,
+      "name": "powershell-version",
+      "pid": 6232,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "77e0835006faa25b8ace2c12b7a70e4b8bcb541926759c691a3b89f7547eda05",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction\\003VERIFY.bat"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 7.6720000000000255,
+      "name": "initial-verify",
+      "pid": 5468,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "606624ac5271640c0b407ecdcb4df5467bb36d8215fdfe5ea3eeb34ebb86b11e",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction\\000PLAY.bat",
+        "-Smoke"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 90.219,
+      "name": "ordinary-candidate",
+      "pid": 7136,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e70d341eb73c808a73cd56d80190d8b7f5fc278956bfcb11c35f890a55808d4f",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction\\007CLAUDE-FAST-LIP.bat",
+        "-Smoke"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 17.42199999999997,
+      "name": "ordinary-claude-fast-lip",
+      "pid": 6992,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "42feddf9d468ac4708797d5d4d5ff9f1298aabb4bc7eb874346c1cca673b259e",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction\\008NATIVE-PAINT.bat",
+        "-Smoke"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 17.64100000000002,
+      "name": "ordinary-native-slices",
+      "pid": 1476,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "42feddf9d468ac4708797d5d4d5ff9f1298aabb4bc7eb874346c1cca673b259e",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction\\010PIXELTANKS.bat",
+        "-Smoke"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 8.702999999999975,
+      "name": "ordinary-pixeltanks",
+      "pid": 3792,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "42feddf9d468ac4708797d5d4d5ff9f1298aabb4bc7eb874346c1cca673b259e",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction\\011PIXELBOATS.bat",
+        "-Smoke"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 17.843000000000018,
+      "name": "ordinary-pixelboats",
+      "pid": 3508,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "42feddf9d468ac4708797d5d4d5ff9f1298aabb4bc7eb874346c1cca673b259e",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoLogo",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction\\Launch.ps1",
+        "-SelectProfile",
+        "-Smoke"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 17.859999999999957,
+      "name": "configure",
+      "pid": 1252,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1c8d5ff5e8294ea0003d68660db2cb08a82ccbb55591f2cb76f9099790781a41",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoLogo",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "D:\\a\\cybersand\\cybersand\\tools\\ci\\check_windows_package_modules.ps1",
+        "-Package",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction",
+        "-Evidence",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\launcher-qualification\\loaded-modules.json"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 1.5310000000000628,
+      "name": "loaded-modules",
+      "pid": 1908,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4388a9a9de50d293f80eaf7af3d69a6860c0f90d319a8a0e644125773f9b8857",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Independent Windows extraction\\003VERIFY.bat"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\owner-delivery\\Unrelated launcher caller",
+      "elapsed_seconds": 5.968999999999937,
+      "name": "final-verify",
+      "pid": 2376,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "606624ac5271640c0b407ecdcb4df5467bb36d8215fdfe5ea3eeb34ebb86b11e",
+      "timed_out": false
+    }
+  ],
+  "rendering_observations": {
+    "candidate": {
+      "file": "ordinary-candidate.ready.json",
+      "observations": [
+        {
+          "absent_families": 30,
+          "active": true,
+          "exact_absent_families": 31,
+          "path": "/material_publication",
+          "policy": "baseline010-compact",
+          "program_construction": "compact-v1",
+          "program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+          "reason": "exact_current_previous_domain"
+        }
+      ],
+      "sha256": "2b63fb36b1c46d3421ff57b2c20529b9c1c72b391a2ad848d84f62f0a1be6ad7"
+    },
+    "claude-fast-lip": {
+      "file": "ordinary-claude-fast-lip.ready.json",
+      "observations": [
+        {
+          "absent_families": 30,
+          "active": true,
+          "exact_absent_families": 31,
+          "path": "/material_publication",
+          "policy": "baseline010-compact",
+          "program_construction": "compact-v1",
+          "program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+          "reason": "exact_current_previous_domain"
+        }
+      ],
+      "sha256": "67387caa0d4cb676c54259bcf1b72acfc6a8723485795e12c6ee8721d9588ead"
+    },
+    "native-slices": {
+      "file": "ordinary-native-slices.ready.json",
+      "observations": [
+        {
+          "absent_families": 30,
+          "active": true,
+          "exact_absent_families": 31,
+          "path": "/material_publication",
+          "policy": "baseline010-compact",
+          "program_construction": "compact-v1",
+          "program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+          "reason": "exact_current_previous_domain"
+        }
+      ],
+      "sha256": "4d1e0f9674568f9a79cbc2c08052a37c3fa8af09c3e09b5a438a088fe464fb05"
+    },
+    "pixelboats": {
+      "file": "ordinary-pixelboats.ready.json",
+      "observations": [
+        {
+          "absent_families": 30,
+          "active": true,
+          "exact_absent_families": 31,
+          "path": "/material_publication",
+          "policy": "baseline010-compact",
+          "program_construction": "compact-v1",
+          "program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+          "reason": "exact_current_previous_domain"
+        }
+      ],
+      "sha256": "d0b17ade7c916c450f946b7fdd82c080d91d8bf61c73520c270c239d323e502e"
+    }
+  },
+  "rendering_profile": {
+    "admitted_exact_absent_family_masks": [
+      31,
+      30,
+      7
+    ],
+    "all_masks_enabled": false,
+    "allowed_absent_family_masks": [
+      30,
+      7
+    ],
+    "canonical_shader_unchanged": true,
+    "cold_startup_and_operation_deadlines_unchanged": true,
+    "compact_program30_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+    "environment": {
+      "CYBERSAND_PALETTE_MATERIAL_DOMAIN": "baseline010-compact"
+    },
+    "historical_default_masks": [
+      31,
+      7
+    ],
+    "historical_source_default": "measured",
+    "performance_acceptance": false,
+    "program_construction": "compact-v1",
+    "reversal_profiles": {
+      "palette-baseline010": "baseline010",
+      "palette-conservative": "baseline010-conservative",
+      "palette-full": "0",
+      "palette-measured": ""
+    },
+    "schema": "cybersand-development-baseline010-rendering-profile-v3",
+    "scope": "Main-owned material-domain certificate; independent tank renderer is not covered",
+    "selected_program_for_exact_domain": {
+      "30": 30,
+      "31": 30,
+      "7": 7
+    }
+  },
+  "schema": "cybersand-development-baseline010-windows-launcher-v1",
+  "source_commit": "5762135ffc1d67aa1acfec59e7bc6c63334d9324",
+  "source_tree": "6bd99cf9f37fbf9edbf682d45daea16fa247c721",
+  "status": "PASS"
+}

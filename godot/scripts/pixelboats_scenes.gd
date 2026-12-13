@@ -68,7 +68,7 @@ static func _legacy_create(id: String, policy: PackedInt32Array) -> Dictionary:
 static func _box(edits: Array, x0: int, y0: int, x1: int, y1: int, material: int) -> void:
 	if x1 > x0 and y1 > y0: edits.append([x0,y0,x1-x0,y1-y0,material])
 
-const MODERN := ["mechanical_basin","wave_lab","constraint_lab","flooding_lab","channel_run","long_coast","archipelago","coastal_trench","reef_passage","cargo_route"]
+const MODERN := ["neutral_flotation","mechanical_basin","wave_lab","constraint_lab","flooding_lab","channel_run","long_coast","archipelago","coastal_trench","reef_passage","cargo_route"]
 
 static func create(id: String, policy: PackedInt32Array, extent: Vector2i = Vector2i.ZERO) -> Dictionary:
 	if Config.item(Config.SCENES,id).is_empty(): return {}

@@ -112,7 +112,7 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	_chassis.center_of_mass_mode = RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM
 	_set_mass_properties()
 	var count: int = int(definition.wheel_count)
-	var span: float = Vector2(definition.chassis_size).x * 0.72
+	var span: float = _support_span()
 	for index: int in range(count):
 		var mount := Vector2(lerpf(-span * 0.5, span * 0.5, float(index) / float(count - 1)), Vector2(definition.chassis_size).y * 0.25)
 		_mounts.append(mount)
@@ -137,6 +137,10 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	refresh_observation()
 	queue_redraw()
 	return OK
+
+func _support_span() -> float:
+	var ratio: float = float(definition.get("support_span_ratio", 0.72)) if str(definition.track_architecture)=="raycast_virtual" else 0.72
+	return Vector2(definition.chassis_size).x * ratio
 
 func _make_body(size: Vector2, body_mass: float, origin: Vector2, circle: bool) -> RigidBody2D:
 	var body := RigidBody2D.new()
@@ -476,7 +480,7 @@ func _contact(from: Vector2, to: Vector2, material_probe: Callable) -> Dictionar
 					chosen["velocity"] = Vector2.ZERO
 	if chosen.is_empty(): return chosen
 	chosen["normal"] = Vector2(chosen.normal).normalized()
-	if str(definition.track_architecture) == "raycast_virtual" and str(chosen.get("source", "")) == "cellular" and (bool(chosen.get("displaceable", false)) or int(chosen.get("material_id", -1)) in [56, 103, 105, 109]) and bool(definition.get("footprint_normals", true)):
+	if str(definition.track_architecture) == "raycast_virtual" and str(chosen.get("source", "")) == "cellular" and (bool(definition.get("rigid_footprint_normals",false)) or bool(chosen.get("displaceable", false)) or int(chosen.get("material_id", -1)) in [56, 103, 105, 109]) and bool(definition.get("footprint_normals", true)):
 		_refine_native_surface_frame(chosen, material_probe, from, to)
 	var friction: Variant = chosen.get("friction", 1.0)
 	chosen["friction"] = clampf(float(friction), 0.01, 2.0) if typeof(friction) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(friction)) else 1.0
@@ -495,7 +499,7 @@ func _refine_native_surface_frame(hit: Dictionary, material_probe: Callable, fro
 	# needs the same estimate after native pressure relocation; no material
 	# parameter or native ownership is changed here.
 	if Vector2(hit.normal).dot(Vector2.UP) < RaycastTrack.MIN_UP_DOT: return
-	var width: float = clampf(Vector2(definition.chassis_size).x * 0.72 / int(definition.wheel_count), 4.0, 12.0)
+	var width: float = clampf(_support_span() / int(definition.wheel_count), 4.0, 12.0)
 	var point: Vector2 = hit.position
 	var shoulders := PackedVector2Array()
 	for side: float in [-0.5, 0.5]:
@@ -568,7 +572,8 @@ func _configure_raycast_track() -> void:
 	_raycast_rows.clear()
 	_raycast_track.configure(self, _chassis, {
 		"wheel_count": int(definition.wheel_count),
-		"mount_span": Vector2(definition.chassis_size).x * 0.72,
+		"mount_span": _support_span(),
+		"projected_wheel_radius": bool(definition.get("projected_wheel_radius",false)),
 		"chassis_size": Vector2(definition.chassis_size),
 		"radius": float(definition.wheel_radius),
 		"travel": float(definition.suspension_travel),
@@ -625,7 +630,7 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 		var mount: Vector2 = pose * _mounts[index]
 		_wheel_rows[index] = {
 			"mount": mount, "point": point, "normal": normal,
-			"center": point + normal * radius if bool(a.geometric_contact) else mount + pose.y.normalized() * travel,
+			"center": mount + pose.y.normalized() * float(a.extension) if bool(definition.get("projected_wheel_radius",false)) else (point + normal * radius if bool(a.geometric_contact) else mount + pose.y.normalized() * travel),
 			"contact": bool(a.contact), "normal_load": load,
 			"spring_force": float(a.spring_force) + float(b.spring_force),
 			"damping_force": float(a.damping_force) + float(b.damping_force),
@@ -789,6 +794,18 @@ func _assembly_mass() -> float:
 	for body: RigidBody2D in assembly_bodies(): total += body.mass
 	return total
 
+func assembly_center_of_mass() -> Vector2:
+	# Include real tools, native cargo mass and mechanically attached payloads.
+	# The older center_of_mass field remains the chassis-only measurement.
+	var weighted := Vector2.ZERO
+	var total: float = 0.0
+	for body: RigidBody2D in assembly_bodies():
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+		var local_com: Vector2 = direct.center_of_mass_local if direct != null else body.center_of_mass
+		weighted += (_pose(body) * local_com) * body.mass
+		total += body.mass
+	return weighted / total if total > 0.0 else Vector2.ZERO
+
 func _locomotion_mass() -> float:
 	# A hinged vehicle overrides assembly_bodies() to expose both sections.
 	# Its front controller must not count the separately supported rear mass
@@ -824,6 +841,7 @@ func refresh_observation() -> Dictionary:
 		"surface_height_samples": _surface_height_samples, "native_contact_query_limit": _mounts.size() * 5,
 		"acceleration_estimate": _acceleration, "mass": _assembly_mass(),
 		"chassis_mass": _chassis.mass, "center_of_mass": pose * _chassis.center_of_mass,
+		"assembly_center_of_mass": assembly_center_of_mass(),
 		"chassis_inertia": _chassis.inertia, "ballast_mass": ballast_mass, "trim": trim,
 		"initial_ballast_mass": float(definition.get("initial_ballast_mass", 0.0)),
 		"ride_offset": ride_offset, "brake_latched": brake_latched, "effective_gravity_multiplier": effective_gravity_multiplier,
@@ -1104,6 +1122,11 @@ func _draw() -> void:
 				var point: Vector2 = local_from_world * Vector2(row.point)
 				draw_circle(point, 1.3, Color(0.96, 0.84, 0.26))
 				draw_line(point, point + Vector2(row.normal) * minf(18.0, float(row.normal_load) * 0.025), Color(0.45, 0.95, 0.58), 1.0)
+	if show_overlay and _observation.has("assembly_center_of_mass"):
+		var com: Vector2 = local_from_world * Vector2(_observation.assembly_center_of_mass)
+		draw_circle(com, 1.4, Color(0.3,0.9,1.0))
+		draw_line(com-Vector2(3,0), com+Vector2(3,0), Color(0.3,0.9,1.0), 0.8)
+		draw_line(com-Vector2(0,3), com+Vector2(0,3), Color(0.3,0.9,1.0), 0.8)
 	if _linked_track != null:
 		for link: RigidBody2D in _linked_track.links():
 			var index: int = _bodies.find(link)
@@ -1143,7 +1166,7 @@ func apply_water_drive(input: Dictionary, delta: float, receipt: Dictionary) -> 
 	var wet: float = float(wet_value)
 	var setting: Dictionary = definition.water_propulsor
 	var drive: float = _finite_axis(input.get("drive", 0.0))
-	var brake: bool = bool(input.get("brake", false))
+	var brake: bool = brake_latched or bool(input.get("brake", false))
 	var pose: Transform2D = _pose(_chassis)
 	var axis: Vector2 = pose.x.normalized()
 	var relative_speed: float = (_velocity(_chassis) - Vector2(flow)).dot(axis)

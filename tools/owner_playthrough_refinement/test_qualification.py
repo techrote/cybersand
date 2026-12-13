@@ -24,6 +24,7 @@ class QualificationBoundaries(unittest.TestCase):
         for text in ['', valid + '\n' + valid,
                      'CASE ' + json.dumps({'checks': 207, 'failures': [], 'ok': True}),
                      'CASE ' + json.dumps({'checks': 208, 'failures': [], 'ok': False}),
+                     'CASE ' + json.dumps({'checks': 208, 'failures': [], 'passed': False}),
                      'CASE ' + json.dumps({'checks': 208, 'failures': ['actual failed claim'], 'ok': True})]:
             with self.subTest(text=text), self.assertRaises(ValueError):
                 qualify.terminal(text, 'CASE', 208)

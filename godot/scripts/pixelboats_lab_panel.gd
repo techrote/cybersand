@@ -446,6 +446,11 @@ func start_experiment() -> void:
 	var session: Variant = owner.wb.host.physical_actor_session
 	if session == null: return
 	var item: Dictionary = Laboratory.PRESETS[preset.selected]
+	if str(item.id)=="neutral_flotation":
+		var state: Dictionary = _rig().pixelboat_state()
+		if float(state.get("water_mass",0.0))>0.0 or bool(state.get("flood_settings",{}).get("depth_hold",false)) or bool(state.get("parameters",{}).get("level_trim",false)):
+			_message = "Neutral flotation needs a dry unassisted start. Restore world start or empty the tanks and turn off Depth hold and Level trim first."
+			return
 	stop_experiment()
 	if not laboratory.start(str(item.id),int(session.tick)):
 		_message = "Experiment was refused."
@@ -644,7 +649,8 @@ func refresh(context: Dictionary) -> void:
 			["required_submerged_fraction","Required submerged fraction / above 1 cannot float neutrally"],
 			["hull_water_relative_velocity","Hull velocity relative to sampled Water"],
 			["fluid_gravity","Displaced-fluid gravity / unaffected by Pump"],["coupled_delta","Actual coupled interval / seconds"]]:
-			lines.append(str(pair[1])+": "+_value(flotation.get(str(pair[0]))))
+			var value: Variant = flotation.get(str(pair[0]))
+			lines.append(str(pair[1])+": "+("%.6f" % float(value) if str(pair[0])=="coupled_delta" else _value(value)))
 		if bool(flotation.get("overloaded",false)):
 			lines.append("Current weight exceeds full displacement. Release Pump or reduce carried mass to recover flotation reserve.")
 		lines.append("Assembly readings exclude terrain contact, tether forces and legacy overlap/parcel impulses.")

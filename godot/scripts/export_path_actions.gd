@@ -21,6 +21,7 @@ func _init() -> void:
 	path_field.editable = false
 	path_field.selecting_enabled = true
 	path_field.context_menu_enabled = true
+	path_field.add_theme_color_override("font_uneditable_color", Color(0.84, 0.9, 0.92))
 	path_field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	path_field.tooltip_text = "Select and copy the complete path, or use Copy path."
 	add_child(path_field)

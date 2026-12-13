@@ -715,6 +715,10 @@ func _process(delta: float) -> void:
 		float(v.get("motor_torque",0.0)),float(v.get("normal_load_estimate",0.0)),
 		state.body_count,state.collider_count,int(runtime.world.get_worker_threads()),state.step_ms,state.native_ms,state.physics_ms,state.collider_ms,
 		int(totals.get("moved",0)),int(totals.get("collected",0)),int(totals.get("released",0))]
+	var assembly_com: Vector2 = v.get("assembly_center_of_mass",v.get("center_of_mass",state.position))
+	_telemetry.text += "\n\n[b]Actual load balance[/b]\nassembly COM %.2f, %.2f\nCOM from chassis %.2f, %.2f\nbucket mass %.2f\nCyan overlay cross includes tools and cargo." % [
+		assembly_com.x,assembly_com.y,assembly_com.x-state.position.x,assembly_com.y-state.position.y,
+		float(e.get("bucket_mass_estimate",0.0))]
 	var tether: Dictionary = e.get("tether",{})
 	_telemetry.text += "\n\n[b]Equipment / "+str(e.get("kind","none"))+"[/b]\njoints %d | bucket %d cells\nwinch %.1f / %.1f length\nterrain tools %.2f ms | crop %.2f ms\nGodot allocated %.1f MiB" % [int(v.get("joint_count",0))+int(e.get("joint_count",0)),int(e.get("bucket_cells",0)),float(tether.get("tension",0.0)),float(tether.get("length",0.0)),state.material_ms,state.crop_ms,state.memory_static_bytes/1048576.0]
 	for actuator: Dictionary in e.get("actuators",[]):

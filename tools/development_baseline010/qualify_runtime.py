@@ -62,6 +62,11 @@ def main() -> int:
                 len(re.findall(r"^EPOCH_CERTIFICATE PASS checks=[1-9][0-9]*$", text, re.MULTILINE)) == 1
         elif logical == "test_object_shard_coordinator":
             valid = len(re.findall(r"^ObjectShard coordinator: [1-9][0-9]* checks, 0 failures$", text, re.MULTILINE)) == 1
+        elif logical == "test_object_shard_native_contact":
+            valid = len(re.findall(r"^ObjectShard native contact: [1-9][0-9]* checks, 0 failures; case0291 entry .+$", text, re.MULTILINE)) == 1
+        elif logical == "test_m5_native_world_owner":
+            rows = [json.loads(line) for line in text.splitlines() if line.startswith('{"case":"renaissance-native-owner-total"')]
+            valid = len(rows) == 1 and rows[0].get("status") == "PASS" and rows[0].get("checks", 0) > 0
         elif logical == "test_support_wake_graph":
             valid = len(re.findall(r"^M5_SUPPORT_WAKE_GRAPH [1-9][0-9]* checks PASS$", text, re.MULTILINE)) == 1
         else:
@@ -79,7 +84,8 @@ def main() -> int:
         binary = runtime / name
         if platform == "linux":
             binary.chmod(binary.stat().st_mode | 0o111)
-        run(logical, [str(binary)], logical, 600 if logical == "test_epoch_clear_certificate" else 180)
+        deadline = 1200 if logical == "test_m5_native_world_owner" else 600 if logical == "test_epoch_clear_certificate" else 180
+        run(logical, [str(binary)], logical, deadline)
     cli = runtime / receipt["cli_file"]
     if platform == "linux":
         cli.chmod(cli.stat().st_mode | 0o111)

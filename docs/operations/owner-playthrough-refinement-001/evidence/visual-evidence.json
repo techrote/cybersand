@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "engine": "Godot4.7stable",
+  "renderer": "Linux Compatibility X11 llvmpipe",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "captures": [
+    {
+      "file": "launcher-before.png",
+      "sha256": "cb4c9286827e6e9c9d92bbe799ec437d4d9068b7bf2ca7a9b286a74038a495e9",
+      "phase": "before",
+      "application_source_reference": "521cf16d94e16e49811fd4707556b96fcc642c36"
+    },
+    {
+      "file": "export-before.png",
+      "sha256": "ca25cba8ef6b7f6ed018f5ea51ca4e0443cd69b36de710ab9a177b098e6763d7",
+      "phase": "before",
+      "application_source_reference": "521cf16d94e16e49811fd4707556b96fcc642c36"
+    },
+    {
+      "file": "launcher-after.png",
+      "sha256": "03c04404724d2dc5a627a66115a8661b66571d0622d99c3bd1cf8d38aab7e3ae",
+      "phase": "after",
+      "application_source_reference": "5762135ffc1d67aa1acfec59e7bc6c63334d9324",
+      "authenticated_actions_run": 49069821409,
+      "artifact_id": 16657652734,
+      "native_sha256": "c25eb982e5a7e57678e1a8380620f3cf2cd56e619199099e41d87b7463facf4b"
+    },
+    {
+      "file": "export-after.png",
+      "sha256": "74e8bda7b185674b7642fd96b3b8d22596100d4bd57a3bd442c076626da36d45",
+      "phase": "after",
+      "application_source_reference": "5762135ffc1d67aa1acfec59e7bc6c63334d9324",
+      "authenticated_actions_run": 49069821409,
+      "artifact_id": 16657652734,
+      "native_sha256": "c25eb982e5a7e57678e1a8380620f3cf2cd56e619199099e41d87b7463facf4b"
+    }
+  ],
+  "note": "Actual unedited framebuffer captures. Before uses foundation application521cf16 with only the standalone observer copied in; its original execution log is retained. After images are extracted byte-for-byte from authenticated Actions artifact16657652734 on source5762135; the complete source/tree/runtime receipt is first-linux-qualification.json. These usability captures do not establish physical gameplay acceptance."
+}

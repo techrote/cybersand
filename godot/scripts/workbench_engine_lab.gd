@@ -312,6 +312,7 @@ func _save_workers() -> void:
 		_status.text = "Worker setting was not saved. " + str(saved.get("error",""))
 		return
 	_status.text = "Native workers saved. Return to the launcher and open a new Workbench to apply; the current worker is unchanged."
+	preload("res://scripts/export_path_actions.gd").show_for(_status,WORKER_PATH)
 
 func reset_baseline() -> void:
 	# Restore may follow an explicit return to the ordinary range. Keep the

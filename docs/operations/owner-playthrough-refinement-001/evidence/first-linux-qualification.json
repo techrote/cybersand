@@ -1,0 +1,312 @@
+{
+  "actual_target_os_execution": true,
+  "cases": [
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--editor",
+        "--import",
+        "--quit"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 9.615981896999983,
+      "graphical": false,
+      "log_sha256": "f48bfbe36b82d8514dcedd0a8d2a96558ff0748c78426e124a3c8ad877ef42e6",
+      "name": "import",
+      "process_id": 5621,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-method",
+        "gl_compatibility",
+        "--script",
+        "res://tests/test_owner_playthrough_m5.gd",
+        "--",
+        "--case=footing",
+        "--require-corrected"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 7.670050599999996,
+      "graphical": true,
+      "log_sha256": "5613d273652aa30afe37ae0ada0b162cff0c86a94c9bbbaa44eaf2e63400a2e4",
+      "name": "loaded-masonry-footing",
+      "process_id": 5669,
+      "returncode": 0,
+      "screenshots_sha256": {
+        "footing-after.png": "c0ccc18323d0b4fe09acc88215b18989106243ac09ab41fd5736f7cecfec52d0",
+        "footing-before.png": "c30aac58364711f8f84493c77272bd5ef564111e169ba4abc083435733fc4b1e",
+        "footing-loaded-before-removal.png": "a893ad4437f620982118921b9ad1d18838eecd6fd5e71580b6b3b1886b69df8b"
+      },
+      "status": "PASS",
+      "terminal_sha256": "7a0213d7c0aaea8b654f4484849b417b49e0461cba8063d94eb4eff1e2a12aed"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-method",
+        "gl_compatibility",
+        "--script",
+        "res://tests/test_owner_playthrough_m5.gd",
+        "--",
+        "--case=acid",
+        "--require-corrected"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 8.122205961999981,
+      "graphical": true,
+      "log_sha256": "6f15c20affef38f73ebfa862468860bb17bbeffe7626661f397f57874f86f331",
+      "name": "supported-acid-undercut",
+      "process_id": 5741,
+      "returncode": 0,
+      "screenshots_sha256": {
+        "acid-acid-1.png": "776ca32fd03d835f7735586012593b40b8f0962755dc708c62b958de374696df",
+        "acid-acid-12.png": "b279aa8aece27d9a76bce1957ec813d527a531601aaf6e62469cd8e5536e6e62",
+        "acid-acid-120.png": "bf2c4b9025a6563bd09c6a0931a41c3b969b7fb3c8441568dce29fff7f60213b",
+        "acid-acid-180.png": "754030bdbca211f9b12e13e64415945d8f59a095af2a80123dc6380fda9c531d",
+        "acid-acid-24.png": "058f1af882487037c8e743d9433daefe96afdc4ced384d2143008e12703c4af2",
+        "acid-acid-240.png": "075fb1e649a454d32b31f4d708b64bf7746f6ad882a994842928c3a12df00f11",
+        "acid-acid-3.png": "7f8fca2d950f9844d944a940c66850ce316fbba4a7db03b00bd94d5f9d905f3e",
+        "acid-acid-300.png": "f30cb504ba174f35b293eaeb7d1684b99b4b36d72d8588c8478ceee125fce233",
+        "acid-acid-36.png": "fc5ca79d63244f4eb53d3c3c022278e7fff82bcbc0b9ddb210853dabcfa9f820",
+        "acid-acid-360.png": "cd115593889f6f884cebd7e3c86acc6dae8434879d0a5d25ec1cf512bc618d53",
+        "acid-acid-48.png": "aa315047b94b85c4893813cc49f4fe0a48db5ab243177b5283a80914d2ed9e11",
+        "acid-acid-6.png": "b2886f4a615dffa970d40c9f5ecfdcdc76c5ffaeb2cda551d25f5a463c18ec70",
+        "acid-acid-60.png": "8cf59398280e09fd75f89303f05e9319095229e09cf56387d83bbef7a3ef00e3",
+        "acid-after.png": "663253ca6ea8fda8169865efbad4870d7d55d33e19f2a712564d2fd9506ae91a",
+        "acid-before-acid.png": "f197fdfe935b92199aefb19cbedd68d963dcb895b0d20ae6d021c6154e956f5a",
+        "acid-before.png": "dac57fdedd4f75b4c43b623f4b3ecbcd938ffaf1016c0878c60a08b3019c99c4"
+      },
+      "status": "PASS",
+      "terminal_sha256": "d75f0ab6c64d2d8a50fe28606b1b4157a38059b8cc8a4a018c2699f43394f4cc"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/test_workbench_session_navigation.gd"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 7.961229935999995,
+      "graphical": false,
+      "log_sha256": "67ae3a932cd4a60da5189d5ffacc67caed8752bc93d13bf53f3cc800552b4f05",
+      "name": "navigation",
+      "process_id": 5815,
+      "returncode": 0,
+      "status": "PASS",
+      "terminal_sha256": "7a052712401bce7bf7df85e02a1c10fddc3d058382c67333315566c2adc8e8bb"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-method",
+        "gl_compatibility",
+        "--script",
+        "res://tests/test_owner_playthrough_usability.gd"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 33.83407310200002,
+      "graphical": true,
+      "log_sha256": "ab412c8959d8cb76a72486da34d823e01722534b819e43e9eef29f23f652ba6e",
+      "name": "ordinary-usability",
+      "process_id": 5863,
+      "returncode": 0,
+      "screenshots_sha256": {
+        "destruction-export.png": "74e8bda7b185674b7642fd96b3b8d22596100d4bd57a3bd442c076626da36d45",
+        "launcher.png": "03c04404724d2dc5a627a66115a8661b66571d0622d99c3bd1cf8d38aab7e3ae",
+        "workbench-to-destruction.png": "97bde187b30f90f1746f1eb2fdf5c0d1a4e192c37d9b0825d68cbeb6d70536ef",
+        "workbench-tools-path.png": "d3a9f4b43bb5b65beea4860fc82cc19b68b4e56129db48187c4ac8e07d1d6218"
+      },
+      "status": "PASS",
+      "terminal_sha256": "0082c5941a80b42c783af381eee7742044034d358bb38c65c604baa94b96c923"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/pixeltanks/test_owner_equipment_controls.gd",
+        "--",
+        "--pixeltanks-mechanogenesis",
+        "--pixeltanks-world=open_sandbox",
+        "--pixeltanks-canvas=1024x512",
+        "--pixeltanks-vehicle=excavator"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 3.0172843510000007,
+      "graphical": false,
+      "log_sha256": "baaa06f19f7db12fbc324bb98525653c9d06d3d973e0e4468e864351131dfc63",
+      "name": "equipment-controls",
+      "process_id": 5959,
+      "returncode": 0,
+      "status": "PASS",
+      "terminal_sha256": "0db3803ded0b152e17ba3be5b307ece9d3924af134f90b8914f84723af2a0824"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-method",
+        "gl_compatibility",
+        "--script",
+        "res://tests/pixeltanks/test_owner_equipment_controls.gd",
+        "--",
+        "--pixeltanks-mechanogenesis",
+        "--pixeltanks-world=open_sandbox",
+        "--pixeltanks-canvas=1024x512",
+        "--pixeltanks-vehicle=excavator"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 5.01006329400002,
+      "graphical": true,
+      "log_sha256": "d0fcdf6bd728230a81b0402bda9ad57e91880d6ee65b8581670cb6b6aa966472",
+      "name": "equipment-visible",
+      "process_id": 6008,
+      "returncode": 0,
+      "screenshots_sha256": {
+        "equipment-brake-released.png": "d80947442f53ca24d6ea5c00fda6026c0c03a1a0aa9e6e28376826796c17f5e1",
+        "equipment-latched-supports.png": "a5ae04953615b0876c98043e5b7b29cfb95a9b62efdba3e0625edc35c9d32226"
+      },
+      "status": "PASS",
+      "terminal_sha256": "5aaddaf2ce9f5910b8bbd183b39386ad81462d14c8b799c525bfd864844f1d65"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/pixeltanks/equipment_outriggers.gd"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 2.806525886000003,
+      "graphical": false,
+      "log_sha256": "ac8c49c6a315135d63ec73c218b27616ea071065d2508dcfd89dda64f1c0fa7e",
+      "name": "loaded-supports",
+      "process_id": 6093,
+      "returncode": 0,
+      "status": "PASS",
+      "terminal_sha256": "6523020e742af6d5b99c59284f3177d79e0e797277e462721624e9064535632f"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/pixeltanks/test_mechanogenesis_frame_restore.gd"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 5.8605992459999925,
+      "graphical": false,
+      "log_sha256": "a9be35bfac2373dce963f41ccafaa91891e4bfda693bb4a66c673aaec168188f",
+      "name": "frame-restore",
+      "process_id": 6111,
+      "returncode": 0,
+      "status": "PASS",
+      "terminal_sha256": "c28a644a24a5faac51c0a217258abe9c025f9a1b1174b40e4ad38fbfe4e834d1"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--headless",
+        "--script",
+        "res://tests/test_owner_playthrough_flotation_readback.gd"
+      ],
+      "deadline_seconds": 600,
+      "elapsed_seconds": 3.2890456419999907,
+      "error": "ValueError: Missing or duplicate terminal receipt: OWNER_PLAYTHROUGH_FLOTATION_READBACK",
+      "graphical": false,
+      "log_sha256": "95eadfe488b5de6fa770182283730b0eeacbe31033eee3712be76b92df4e7ade",
+      "name": "flotation-readback",
+      "process_id": 6171,
+      "returncode": 0,
+      "status": "FAIL"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/build/owner-source/godot",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-method",
+        "gl_compatibility",
+        "--script",
+        "res://tests/test_cumulative_vehicle_water_controls.gd"
+      ],
+      "deadline_seconds": 900,
+      "elapsed_seconds": 56.76004461399998,
+      "graphical": true,
+      "log_sha256": "30303720a42e0473245e961fbdddd71608332fcdb41bbcf1498eaf77fafd808e",
+      "name": "retained-water-controls",
+      "process_id": 6193,
+      "returncode": 0,
+      "screenshots_sha256": {},
+      "status": "PASS",
+      "terminal_sha256": "befa207bce17b968d6919265367e26d5f0cda77ac81f430c60e4c6811a7299f8"
+    }
+  ],
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "entire_issue_983_closed": false,
+  "errors": [
+    "flotation-readback: ValueError: Missing or duplicate terminal receipt: OWNER_PLAYTHROUGH_FLOTATION_READBACK"
+  ],
+  "native_sha256": "c25eb982e5a7e57678e1a8380620f3cf2cd56e619199099e41d87b7463facf4b",
+  "owner_physical_acceptance": false,
+  "platform": "linux",
+  "producer": {
+    "branch": "renaissance/owner-playthrough-refinement-001",
+    "repository": "techrote/cybersand",
+    "run_attempt": "1",
+    "run_id": "49069821409",
+    "url": "https://github.com/techrote/cybersand/actions/runs/49069821409",
+    "workflow": ".github/workflows/owner-playthrough-refinement-001.yml"
+  },
+  "runtime_manifest_sha256": "b2f303f2e665e79c351e77d5f520da1cb44b64287bfb812f48b3092a6f75f5a5",
+  "schema": "cybersand-owner-playthrough-refinement-v1",
+  "source_commit": "5762135ffc1d67aa1acfec59e7bc6c63334d9324",
+  "source_tree": "6bd99cf9f37fbf9edbf682d45daea16fa247c721",
+  "status": "FAIL"
+}

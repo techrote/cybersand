@@ -51,6 +51,7 @@ SOURCES = (
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
     "docs/operations/owner-playthrough-refinement-001.md",
+    "docs/operations/owner-playthrough-refinement-001/evidence",
     "docs/operations/owner-playthrough-m5.md",
     "docs/checkpoints/owner-playthrough-refinement-001-pixeltanks.md",
     "docs/operations/pixelboats-owner-playthrough-refinement-001.md",

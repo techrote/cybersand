@@ -779,6 +779,7 @@ func _run_operation(requested_future_ticks: int) -> void:
 		await _finish("Cancelled after preserving the active area's durable checkpoint.")
 		return
 	if operation.kind in ["save","exit"]:
+		if operation.kind == "save": preload("res://scripts/export_path_actions.gd").show_for(panel._message,profile_path,true)
 		if operation.kind == "exit":
 			await _finish_exit()
 		else:
@@ -877,6 +878,7 @@ func _run_cached_operation(requested_future_ticks: int) -> void:
 		if not saved.get("ok",false):
 			await _fail(str(saved.error),bool(saved.get("quarantined",false)))
 			return
+		if operation.kind == "save": preload("res://scripts/export_path_actions.gd").show_for(panel._message,profile_path,true)
 		if operation.kind == "exit":
 			await _finish_exit()
 			return

@@ -80,6 +80,116 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+  observations-linux:
+    name: Isolated Linux ${{ matrix.population }} observations
+    needs: runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        population: [water-timing, boats-timing]
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: owner-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-runtime
+      - name: Authenticate original engine and retained backend
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          includes="$(python tools/development_baseline010/package.py required-lfs --platform linux)"
+          git lfs pull --include="$includes" --exclude=''
+          curl -fL --retry 3 --max-time 300 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/development_baseline010/prepare_engine.py --archive "$RUNNER_TEMP/godot.zip" --evidence build/owner-engine.json
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Stage identical application and runtime on an isolated observation host
+        run: python tools/development_baseline010/package.py stage --runtime build/owner-runtime --output build/owner-source
+      - name: Observe matched ordinary workloads in forward and reverse worker order
+        run: >-
+          xvfb-run -a -s '-screen 0 1920x1080x24'
+          python tools/owner_playthrough_refinement/qualify.py
+          --godot "$GODOT_BIN" --package build/owner-source --runtime build/owner-runtime
+          --population ${{ matrix.population }} --output build/owner-observations
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: owner-Linux-${{ matrix.population }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/owner-engine.json
+            build/owner-observations/
+          if-no-files-found: warn
+          retention-days: 90
+
+  observations-windows:
+    name: Isolated Windows ${{ matrix.population }} observations
+    needs: runtime
+    runs-on: windows-2022
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        population: [water-timing, boats-timing]
+    steps:
+      - name: Preserve exact source bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: owner-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/owner-runtime
+      - name: Authenticate original Windows engine and retained backend
+        shell: pwsh
+        run: |
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Committed payload inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained backend materialization failed' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/owner-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+      - name: Stage identical application and runtime on an isolated observation host
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/owner-runtime --output build/owner-source
+          if ($LASTEXITCODE -ne 0) { throw 'Observation source/runtime join failed' }
+      - name: Observe matched ordinary workloads in forward and reverse worker order
+        shell: pwsh
+        run: |
+          python tools/owner_playthrough_refinement/qualify.py --godot "$env:GODOT_BIN" --package build/owner-source --runtime build/owner-runtime --population ${{ matrix.population }} --output build/owner-observations
+          if ($LASTEXITCODE -ne 0) { throw 'Observation population incomplete; retained failed evidence is authoritative' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: owner-Windows-${{ matrix.population }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/owner-engine.json
+            build/owner-observations/
+          if-no-files-found: warn
+          retention-days: 90
   linux:
     needs: runtime
     runs-on: ubuntu-24.04

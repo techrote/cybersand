@@ -27,6 +27,13 @@ func run() -> void:
 		for row: Dictionary in world.workbench_coupling_results().rows:
 			summed += Vector2(row.hydromechanics.buoyancy_impulse)/DT
 		check(Vector2(measured.buoyancy_force).distance_to(summed)<0.001,"displayed lift sums actual native per-body receipts")
+		var recorder: RefCounted = preload("res://scripts/pixelboats_lab.gd").new()
+		recorder.observe(initial,{"physics_tick":session.tick,"native_tick":world.get_tick_index(),"physics_delta":DT})
+		var recorded: Dictionary = recorder.snapshot().history[0]
+		check(is_equal_approx(float(recorded.full_displacement_mass),11.1) and is_equal_approx(float(recorded.coupled_delta),DT),"session history retains full-assembly capacity and actual timestep")
+		check(is_equal_approx(float(recorded.assembly_buoyancy_force_y),Vector2(measured.buoyancy_force).y) and is_equal_approx(float(recorded.assembly_com_x),Vector2(initial.assembly_center_of_mass).x),"history retains measured whole-assembly lift and COM")
+		var csv_path := "user://owner-flotation-readback.csv"
+		check(recorder.export_csv(csv_path) and FileAccess.get_file_as_string(csv_path).contains("required_submerged_fraction"),"ordinary CSV export includes flotation diagnosis")
 		var native_hash: String = world.get_physical_state_hash()
 		var observation: Dictionary = session.observation(0).duplicate(true)
 		check(rig.pixelboat_state()==initial and native_hash==world.get_physical_state_hash() and observation==session.observation(0),"repeated diagnostic reads do not change Water, motion or control state")
@@ -49,5 +56,5 @@ func run() -> void:
 		session.close()
 		session.free()
 	host.free()
-	print("OWNER_PLAYTHROUGH_FLOTATION_READBACK: %d checks, %d failures" % [checks,failures])
+	print("OWNER_PLAYTHROUGH_FLOTATION_READBACK ",JSON.stringify({"checks":checks,"failures":failures,"ok":failures==0}))
 	quit(1 if failures else 0)

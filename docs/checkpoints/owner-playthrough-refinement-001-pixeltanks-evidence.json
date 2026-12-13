@@ -64,18 +64,408 @@
       "path": "unselected-geometry.patch",
       "bytes": 13269,
       "sha256": "64cf289781a80045004bcd6e8716c21b944d30887aae4cab9afe8bb8029094c2"
+    },
+    {
+      "path": "loaded-before-graphical/loaded.json",
+      "bytes": 70275,
+      "sha256": "af3be36d45267abcdbdf478daebec23ca99775de6770584cddc06693d24b0b29"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-approach.png",
+      "bytes": 9953,
+      "sha256": "9e4ce934a8d9f705eee7baccfca619ba13cc6e4b475ee122c83d6fe66a03d25f"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-carry_settle.png",
+      "bytes": 9315,
+      "sha256": "b543f0535c46553e58d84979e3528e78be44cef8f5f8a57f7da46333937b9782"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-collect.png",
+      "bytes": 9638,
+      "sha256": "7fb7d047c428c69adddcacf3224b93f641be399208543d369e3d104ddc4c74d9"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-deploy_supports.png",
+      "bytes": 9437,
+      "sha256": "d26c25257b9cde4ddaa721aaf3938fcc648a54ad1339cafe1506b7a0a84bb660"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-deposit.png",
+      "bytes": 9861,
+      "sha256": "897aeb74d3859edd71802ca66fbdd4d2a57fc6ad82de756a6cd61e0dd6a2d72b"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-loaded_hold.png",
+      "bytes": 9855,
+      "sha256": "f850a6564d1114b8ac8a48efc8e4e56e72139ae41661d04febb2bd1546b48ea9"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-loaded_lift.png",
+      "bytes": 9803,
+      "sha256": "609322af7f8bc67ff689c25ec3517c3a66242985953d28cbfd9996888036350c"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-loaded_return.png",
+      "bytes": 11927,
+      "sha256": "0a4380f2ca4deee50729c36e30b7d9c9aaac5dba2439497d7378723d56631d3b"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-place_pose.png",
+      "bytes": 9832,
+      "sha256": "b29b5745530a2f98f26acd9622359b6bae978c516373844034be09e517e7e724"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-settled_delivery.png",
+      "bytes": 9966,
+      "sha256": "96fa9f7bf81742d62dad2b0b9d4530f3becaf2cb537c524cb919821fda476699"
+    },
+    {
+      "path": "loaded-before-graphical/workyard-stow_supports.png",
+      "bytes": 11458,
+      "sha256": "cfc1917076469cb7032c40f928482acb279502a6773c91a23a343c3d699587e5"
+    },
+    {
+      "path": "loaded-after-graphical/loaded.json",
+      "bytes": 66588,
+      "sha256": "eeda9a78bba05df937610e21cc8e04a635542983de8fa99adfa3a292adae2681"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-approach.png",
+      "bytes": 9693,
+      "sha256": "2a91e2bca5235fbf9679f4ca6b7fc877b9089a3409a3f86d4901b54b9c3a991b"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-carry_settle.png",
+      "bytes": 9267,
+      "sha256": "d1d3b53ff7812d6ac8838d8cdfacbb9658c21ed0bafa180a5cb521f749b9af85"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-collect.png",
+      "bytes": 9692,
+      "sha256": "09aaf9dc7e2a85fc28dcaff41745dd4e8592a32bea3289e321012c10f952224c"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-deploy_supports.png",
+      "bytes": 9192,
+      "sha256": "2fa2741c9653551d937caa6965b270ab10ef17ff52d42420e52d8b2e0324a9af"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-deposit.png",
+      "bytes": 9623,
+      "sha256": "043048d467e1709bacf694b1f58672a1d4a668ce2e31d5b37b804b1e8b72db8c"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-loaded_hold.png",
+      "bytes": 9316,
+      "sha256": "df3b0653c7b2ade12ccd5d3e3a87155797821991de0c5eff9f6af09ef629c541"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-loaded_lift.png",
+      "bytes": 9413,
+      "sha256": "2a95b9acb5717460dcba92ec037bae5b7f261268a9b864eb58ba3272d53d9f73"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-loaded_return.png",
+      "bytes": 9971,
+      "sha256": "97e3fd78ad0af6f3d3edf5d4998e9dffaf7cf5d65c1f79ef4b3bd5d58794931e"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-place_pose.png",
+      "bytes": 9686,
+      "sha256": "e614e5df61eb71fb32ea49b1a581cec7b87517da0725758df43218922041262b"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-settled_delivery.png",
+      "bytes": 9424,
+      "sha256": "1db73dff0e5e2cf291acefcad0419ad133db99c7b16686fd6270751110b20e8d"
+    },
+    {
+      "path": "loaded-after-graphical/workyard-stow_supports.png",
+      "bytes": 9943,
+      "sha256": "bf85c4a482ed27a8c0b4e2d177af30c38944ec973f16206621856b1f37b55768"
+    },
+    {
+      "path": "loaded-input-final/loaded.json",
+      "bytes": 75636,
+      "sha256": "244e37b607c0fda2b9a75081a56e0907d340f3fc3f93418db1a7c58e7cf7fafa"
+    },
+    {
+      "path": "loaded-input-final-graphical/loaded.json",
+      "bytes": 76745,
+      "sha256": "fe551a85821453bda06a82f23abe376e1bf54110fd068a5c109dbc6c2417f350"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-approach.png",
+      "bytes": 9693,
+      "sha256": "2a91e2bca5235fbf9679f4ca6b7fc877b9089a3409a3f86d4901b54b9c3a991b"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-carry_settle.png",
+      "bytes": 9267,
+      "sha256": "d1d3b53ff7812d6ac8838d8cdfacbb9658c21ed0bafa180a5cb521f749b9af85"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-collect.png",
+      "bytes": 9692,
+      "sha256": "09aaf9dc7e2a85fc28dcaff41745dd4e8592a32bea3289e321012c10f952224c"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-deploy_supports.png",
+      "bytes": 9192,
+      "sha256": "2fa2741c9653551d937caa6965b270ab10ef17ff52d42420e52d8b2e0324a9af"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-deposit.png",
+      "bytes": 9623,
+      "sha256": "043048d467e1709bacf694b1f58672a1d4a668ce2e31d5b37b804b1e8b72db8c"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-loaded_hold.png",
+      "bytes": 9316,
+      "sha256": "df3b0653c7b2ade12ccd5d3e3a87155797821991de0c5eff9f6af09ef629c541"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-loaded_lift.png",
+      "bytes": 9413,
+      "sha256": "2a95b9acb5717460dcba92ec037bae5b7f261268a9b864eb58ba3272d53d9f73"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-loaded_return.png",
+      "bytes": 9971,
+      "sha256": "97e3fd78ad0af6f3d3edf5d4998e9dffaf7cf5d65c1f79ef4b3bd5d58794931e"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-place_pose.png",
+      "bytes": 9686,
+      "sha256": "e614e5df61eb71fb32ea49b1a581cec7b87517da0725758df43218922041262b"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-settled_delivery.png",
+      "bytes": 9424,
+      "sha256": "1db73dff0e5e2cf291acefcad0419ad133db99c7b16686fd6270751110b20e8d"
+    },
+    {
+      "path": "loaded-input-final-graphical/workyard-stow_supports.png",
+      "bytes": 9943,
+      "sha256": "bf85c4a482ed27a8c0b4e2d177af30c38944ec973f16206621856b1f37b55768"
+    },
+    {
+      "path": "test_owner_contact_boundaries.log",
+      "bytes": 673,
+      "sha256": "4195eac23975ff85206fd908b3d05b760a5b4726158e035cef08e5e0bef513ea"
+    },
+    {
+      "path": "test_owner_brake_water.log",
+      "bytes": 3224,
+      "sha256": "8eac168f73dd951601452c33ab49ce704e1aec1ca8dff9ed9ff49455b0655c9c"
+    },
+    {
+      "path": "regression-test_mechanogenesis_frame_restore.log",
+      "bytes": 21053,
+      "sha256": "0c9a183ebcf7f4af69bef7505a8de5d1f9f6c430f775f2053eb637c6a40ae69e"
+    },
+    {
+      "path": "regression-test_mechanogenesis_ballast.log",
+      "bytes": 4170,
+      "sha256": "6c0237d03217145e5e2248de57c390f658ca33cdd460d1d3ba6051e6416da9cd"
+    },
+    {
+      "path": "regression-equipment_outriggers.log",
+      "bytes": 60422,
+      "sha256": "207003b537247da5831be061082ef87fe616010de09bbcb0285b809054f47eff"
+    },
+    {
+      "path": "regression-test_mechanogenesis_surface_frames.log",
+      "bytes": 5612,
+      "sha256": "1840f2ec81e97c60508c62584f4cebb8958254b6cd97f39e9cd6563dd08e1b16"
+    },
+    {
+      "path": "regression-test_amphibian.log",
+      "bytes": 3534,
+      "sha256": "ef4474921bca80ba69517808f8c73825750582fbf56089dd537f88f25c55ec70"
+    },
+    {
+      "path": "mammoth-speed1.0-candidate/routes.json",
+      "bytes": 92934,
+      "sha256": "2ba0ac3b9c4ac09c5aaac91c1c783773b6e0b20174d155d265cc9d93f3075eb9"
+    },
+    {
+      "path": "loaded-before-fixture.gd",
+      "bytes": 11753,
+      "sha256": "88ea8fae94223626815391bfbc2f29082ec389e30b3374c22c9c27c13fb438f9"
     }
   ],
   "controls-exact": {
     "checks": 208,
     "failures": [],
-    "source": null,
-    "sources_sha256": {}
+    "source": "5e46b5178792d3232a2dbb29a4541bf756cb1e66",
+    "sources_sha256": {
+      "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "df842608f4b6ce26ff73944d14f3cd25b0ad28171ea39d93341486e363cda325",
+      "scripts/pixeltanks/pixeltanks_equipment.gd": "b0af50e519344e21950adc3d55734589c8175517307e407657994ab3faea2e9e",
+      "scripts/pixeltanks/pixeltanks_vehicle.gd": "4fa92a50542cd171019474011af66516e28f077192599573bc3aa2df67a5f5ea",
+      "scripts/pixeltanks/pixeltanks_workshop.gd": "d586b23287e204f899bbff8b0047c0af80b6f7adf11c52d5739a28a5014cb3fe",
+      "tests/pixeltanks/test_owner_equipment_controls.gd": "7299a54ced5c29f650a553077a98fd82b6026505ffa82fdc0a019360bb303176"
+    }
   },
   "controls-exact-graphical": {
     "checks": 210,
     "failures": [],
-    "source": null,
-    "sources_sha256": {}
+    "source": "5e46b5178792d3232a2dbb29a4541bf756cb1e66",
+    "sources_sha256": {
+      "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "df842608f4b6ce26ff73944d14f3cd25b0ad28171ea39d93341486e363cda325",
+      "scripts/pixeltanks/pixeltanks_equipment.gd": "b0af50e519344e21950adc3d55734589c8175517307e407657994ab3faea2e9e",
+      "scripts/pixeltanks/pixeltanks_vehicle.gd": "4fa92a50542cd171019474011af66516e28f077192599573bc3aa2df67a5f5ea",
+      "scripts/pixeltanks/pixeltanks_workshop.gd": "d586b23287e204f899bbff8b0047c0af80b6f7adf11c52d5739a28a5014cb3fe",
+      "tests/pixeltanks/test_owner_equipment_controls.gd": "7299a54ced5c29f650a553077a98fd82b6026505ffa82fdc0a019360bb303176"
+    }
+  },
+  "physical_source": "8a1973590ed0623bc63bb8efbce1f1f91573ca67",
+  "physical_comparison_note": "Foundation product plus identical constructor-authored Owner Workyard fixture, versus Excavator-only physical source. The first baseline fixture labels failed final World delivery as conservation; final World 2545 + native cargo127 = initial2672, so no material loss occurred. Final fixture separates those two assertions and records exact input runs.",
+  "physical_qualification": {
+    "loaded-before-graphical": {
+      "source": "521cf16d94e16e49811fd4707556b96fcc642c36+identical-workyard-fixture",
+      "checks": 21,
+      "failures": [
+        "loaded return reaches receiver",
+        "deposits all actual cargo",
+        "complete World cargo conservation",
+        "actual loaded route stays below twenty degrees pitch",
+        "actual collected load lifts clear of the cutting face"
+      ],
+      "turns": 5345,
+      "captured": 130,
+      "peak_pitch": 0.706920742988586,
+      "initial_sand": 2672,
+      "final_sand": 2545,
+      "final_cargo": null,
+      "conserved_inventory": null,
+      "maximum_work_ratio": 0.436604335578791,
+      "maximum_track_force_ratio": 1.0,
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "sources_sha256": {
+        "scripts/machinery_lab/equipment.gd": "370c8b593028512ce16bdea8f46120af8e732c03905e628a3d5a0826e3912c9e",
+        "scripts/machinery_lab/machinery_runtime.gd": "be618c350cdd94c01e8c3a032840a91973e072eaf8537bd7f772d61f5b2f8216",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "0a667da2b3253c5a1637a7ed34029ea2cb00083c3e83fca46cc3f20d4456b537",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "f6d00639a929b3ad4ecf6402b00e897e2c84211740dba8e771b75b31f6fafdbe",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "e83c62eb64c9ca9b744550f0ce7e75ee873e4d274b4b80a0f97974c83d7faf8d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "84512cdddc5fc6cec225adf2d43cc1e7105255658c4bad95b2571a671213a8c9",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "60d837600ca2d9a88e6674d4cb761b37705e99cbae787fb40313f4644508a3cc",
+        "tests/pixeltanks/test_owner_loaded_work.gd": "7f1983c490690bd7f91e4b13248d49f2f1bd41c71c3442144d635417be3ea74b",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "peak_pitch_degrees": 40.50357502349836
+    },
+    "loaded-after-graphical": {
+      "source": "8463a9fc3+balanced-excavator-candidate",
+      "checks": 21,
+      "failures": [],
+      "turns": 4040,
+      "captured": 137,
+      "peak_pitch": 0.113955073058605,
+      "initial_sand": 2672,
+      "final_sand": 2672,
+      "final_cargo": null,
+      "conserved_inventory": null,
+      "maximum_work_ratio": 0.455832449891015,
+      "maximum_track_force_ratio": 1.0,
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "sources_sha256": {
+        "scripts/machinery_lab/equipment.gd": "370c8b593028512ce16bdea8f46120af8e732c03905e628a3d5a0826e3912c9e",
+        "scripts/machinery_lab/machinery_runtime.gd": "be618c350cdd94c01e8c3a032840a91973e072eaf8537bd7f772d61f5b2f8216",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "b0af50e519344e21950adc3d55734589c8175517307e407657994ab3faea2e9e",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "f6d00639a929b3ad4ecf6402b00e897e2c84211740dba8e771b75b31f6fafdbe",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "c63187812060545467abdf25f1d55a0892b29eef53424a5a6b39c77664935a8c",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "a6b3e47a976a9edd7172da24470b2293a6a2788a71368d430a6043bf33f0d89d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "cc39f8cca0c396d3107fc669e469a32947b81e50090a96f9d664ebcc64b1aaf3",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "60d837600ca2d9a88e6674d4cb761b37705e99cbae787fb40313f4644508a3cc",
+        "tests/pixeltanks/test_owner_loaded_work.gd": "7f1983c490690bd7f91e4b13248d49f2f1bd41c71c3442144d635417be3ea74b",
+        "track_lab/models/raycast_track.gd": "39c7a0bd7fc432262842857089294f9339e5a2f0d330bd5e451d5fa94dafb818"
+      },
+      "peak_pitch_degrees": 6.529144740363019
+    },
+    "loaded-input-final": {
+      "source": "refinement-tanks-precommit",
+      "checks": 11,
+      "failures": [],
+      "turns": 4040,
+      "captured": 137,
+      "peak_pitch": 0.113955073058605,
+      "initial_sand": 2672,
+      "final_sand": 2672,
+      "final_cargo": 0,
+      "conserved_inventory": 2672,
+      "maximum_work_ratio": 0.455832449891015,
+      "maximum_track_force_ratio": 1.0,
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "sources_sha256": {
+        "scripts/machinery_lab/equipment.gd": "370c8b593028512ce16bdea8f46120af8e732c03905e628a3d5a0826e3912c9e",
+        "scripts/machinery_lab/machinery_runtime.gd": "be618c350cdd94c01e8c3a032840a91973e072eaf8537bd7f772d61f5b2f8216",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "b0af50e519344e21950adc3d55734589c8175517307e407657994ab3faea2e9e",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "f6d00639a929b3ad4ecf6402b00e897e2c84211740dba8e771b75b31f6fafdbe",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "c63187812060545467abdf25f1d55a0892b29eef53424a5a6b39c77664935a8c",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "a6b3e47a976a9edd7172da24470b2293a6a2788a71368d430a6043bf33f0d89d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "cc39f8cca0c396d3107fc669e469a32947b81e50090a96f9d664ebcc64b1aaf3",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "60d837600ca2d9a88e6674d4cb761b37705e99cbae787fb40313f4644508a3cc",
+        "tests/pixeltanks/test_owner_loaded_work.gd": "88ea8fae94223626815391bfbc2f29082ec389e30b3374c22c9c27c13fb438f9",
+        "track_lab/models/raycast_track.gd": "39c7a0bd7fc432262842857089294f9339e5a2f0d330bd5e451d5fa94dafb818"
+      },
+      "peak_pitch_degrees": 6.529144740363019,
+      "executed_bytes_match_source": "8a1973590ed0623bc63bb8efbce1f1f91573ca67",
+      "all_recorded_source_hashes_match": true
+    },
+    "loaded-input-final-graphical": {
+      "source": "refinement-tanks-precommit",
+      "checks": 22,
+      "failures": [],
+      "turns": 4040,
+      "captured": 137,
+      "peak_pitch": 0.113955073058605,
+      "initial_sand": 2672,
+      "final_sand": 2672,
+      "final_cargo": 0,
+      "conserved_inventory": 2672,
+      "maximum_work_ratio": 0.455832449891015,
+      "maximum_track_force_ratio": 1.0,
+      "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "sources_sha256": {
+        "scripts/machinery_lab/equipment.gd": "370c8b593028512ce16bdea8f46120af8e732c03905e628a3d5a0826e3912c9e",
+        "scripts/machinery_lab/machinery_runtime.gd": "be618c350cdd94c01e8c3a032840a91973e072eaf8537bd7f772d61f5b2f8216",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "b0af50e519344e21950adc3d55734589c8175517307e407657994ab3faea2e9e",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "f6d00639a929b3ad4ecf6402b00e897e2c84211740dba8e771b75b31f6fafdbe",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "c63187812060545467abdf25f1d55a0892b29eef53424a5a6b39c77664935a8c",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "a6b3e47a976a9edd7172da24470b2293a6a2788a71368d430a6043bf33f0d89d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "cc39f8cca0c396d3107fc669e469a32947b81e50090a96f9d664ebcc64b1aaf3",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "60d837600ca2d9a88e6674d4cb761b37705e99cbae787fb40313f4644508a3cc",
+        "tests/pixeltanks/test_owner_loaded_work.gd": "88ea8fae94223626815391bfbc2f29082ec389e30b3374c22c9c27c13fb438f9",
+        "track_lab/models/raycast_track.gd": "39c7a0bd7fc432262842857089294f9339e5a2f0d330bd5e451d5fa94dafb818"
+      },
+      "peak_pitch_degrees": 6.529144740363019,
+      "executed_bytes_match_source": "8a1973590ed0623bc63bb8efbce1f1f91573ca67",
+      "all_recorded_source_hashes_match": true
+    }
+  },
+  "retained_regressions": {
+    "owner_contact_boundaries": {
+      "checks": 10,
+      "actual_turns": 2880,
+      "failures": []
+    },
+    "owner_brake_water": {
+      "checks": 9,
+      "actual_turns": 1440,
+      "failures": []
+    },
+    "equipment_controls": 208,
+    "frame_restore": 537,
+    "ballast": 241,
+    "outriggers": 47,
+    "surface_frames": 70,
+    "amphibian": 33
   }
 }

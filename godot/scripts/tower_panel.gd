@@ -61,9 +61,10 @@ func setup(controller: Control) -> void:
 	visible = false
 
 func _save_water_policy() -> void:
-	host.water_lab_save_profile()
+	var saved: bool = host.water_lab_save_profile()
 	water_save_status.text=host.water_policy_save_status
 	water_save_status.visible=true
+	if saved: preload("res://scripts/export_path_actions.gd").show_for(water_save_status,host.WATER_POLICY_PATH)
 
 func refresh(active: bool, floor_index: int, context: Dictionary) -> void:
 	visible = active

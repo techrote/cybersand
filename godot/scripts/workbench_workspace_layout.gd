@@ -635,6 +635,7 @@ func save_preferences() -> bool:
 	if _preferences_blocked(): return false
 	var result := Preferences.save(preferences())
 	_show_preferences_message(result.message, not result.ok)
+	if result.ok: preload("res://scripts/export_path_actions.gd").show_for(wb._status,Preferences.PATH)
 	return result.ok
 
 

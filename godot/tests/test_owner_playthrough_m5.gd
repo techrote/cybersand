@@ -30,7 +30,10 @@ func observe(label: String) -> Dictionary:
 			"rotation":shard.rotation,"mass":shard.mass,"structural":shard.structural,"islands":shard.islands,
 			"velocity":[shard.vx,shard.vy,shard.angular_velocity],"sleeping":bool(PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING)),
 			"gravity_scale":node.gravity_scale,"linear_damp":node.linear_damp,"angular_damp":node.angular_damp,
-			"contact_count":direct.get_contact_count() if direct != null else -1})
+			"contact_count":direct.get_contact_count() if direct != null else -1,
+			"actual_gravity":[direct.total_gravity.x,direct.total_gravity.y] if direct != null else [],
+			"actual_linear_damp":direct.total_linear_damp if direct != null else -1.0,
+			"actual_angular_damp":direct.total_angular_damp if direct != null else -1.0})
 	var row: Dictionary = {"label":label,"tick":workshop._world.get_tick_index(),
 		"physics_step":owner._manual_step_count,"full":full,"compact":status.get("microfragments",[]),
 		"motion_active":status.get("motion_active",0),"pending":status.get("pending",false),

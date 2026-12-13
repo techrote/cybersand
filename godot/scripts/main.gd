@@ -1924,7 +1924,13 @@ func tower_observation() -> void:
 			if blind_export.get("ok",false):
 				report["blind"]=blind_export.metadata
 	var file: FileAccess = FileAccess.open("user://tower-observation.json",FileAccess.WRITE)
-	if file != null: file.store_string(JSON.stringify(report,"  "))
+	if file != null:
+		file.store_string(JSON.stringify(report,"  "))
+		file.flush()
+		var write_error := file.get_error()
+		file.close()
+		if write_error == OK and is_instance_valid(tower_panel):
+			preload("res://scripts/export_path_actions.gd").show_for(tower_panel.water_save_status,"user://tower-observation.json")
 	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD): DisplayServer.clipboard_set(JSON.stringify(report,"  "))
 
 func _water_end_blind_session() -> void:

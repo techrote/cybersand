@@ -45,6 +45,7 @@ BUILD_FILES = (
     "native/tests/test_workbench_authoring_patch.cpp",
     "native/tests/test_epoch_clear_certificate.cpp", "Makefile",
     "native/tests/test_object_shard_coordinator.cpp",
+    "native/tests/test_object_shard_native_contact.cpp",
     "native/tests/test_object_shard_domain_cache.inc",
     "native/tests/test_object_shard_m5_dynamic.inc",
     "native/tests/test_object_shard_microfragment.inc",

@@ -39,10 +39,17 @@ change damping, native Acid rules, solver speed or presentation speed.
 release native at the initial paused frontier. The baseline reproduces a terminal
 mixed-continuation refusal at native tick83, after physics step328→329. Its first
 native predicate is `protected_motion_claim / claim_already_penetrated` at native
-cell183,172 against full body2. The first failed interval, consumed time and full
-native receipt now remain in Export diagnostics, including after later inspection.
-This first corrective delivery records the failure; continued mixed contact is
-still under investigation.
+cell183,172 against full body2. Exact contact occurred at swept fraction0.43004556,
+before the raster's proposed last-clear cell. The corrected native contact path
+retains cell183,171 after checking its complete path against every actual owner
+shape and native storage. Receipts retain both proposed and accepted destinations.
+This removes that penetration, but the same actual mixed route subsequently
+reaches a distinct `contact_quantization_adds_energy` refusal at tick83,
+physics step331, against a compact body at native cell183,166. **Tower gameplay
+remains unresolved.** Energy and ownership safeguards still refuse the interval.
+Both first failing receipts are retained; Export diagnostics now reports actual
+partial mechanical/native consumed time instead of defaulting absent top-level
+fields to zero.
 
 **Recut Workshop.** The actual resting/contacting baseline reaches
 `micro_split_actual_contact_free_source_required`. Its explicit no-contact and

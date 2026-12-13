@@ -26,6 +26,8 @@ var policy_context: String = "Showing built-in settings; no running game has bee
 var _revision: int = 0
 var _job_revision: int = 0
 var _job_op: String = ""
+var _job_written_path := ""
+var _job_written_directory := false
 var _job_reaction_slot: int = -1
 var _reaction_input_revision: int = 0
 var _job_reaction_input_revision: int = -1
@@ -691,6 +693,8 @@ func _start_job(request: Dictionary) -> void:
 		return
 	_job_revision = _revision
 	_job_op = str(request.op)
+	_job_written_directory = request.has("output_dir")
+	_job_written_path = str(request.get("output_dir","")) if _job_written_directory else (str(request.get("path","")) if _job_op in ["export","export_world_case"] else "")
 	_job_world_revision = world_panel.revision
 	_job_reaction_slot = _reaction_picker.get_selected_id() if request.has("diagnostic") and _reaction_picker.selected >= 0 else -1
 	_job_reaction_input_revision = _reaction_input_revision
@@ -894,6 +898,9 @@ func _backend_completed(result: Dictionary) -> void:
 		_reaction_report.text += "\n\nCHANGES ACROSS PRODUCTION + CANDIDATE PAIRS\n" + JSON.stringify(result.receipt.get("observed",{}).get("comparison",{}),"\t")
 		if _job_reaction_input_revision != _reaction_input_revision: _retire_reaction_diagnostic()
 	_status.text = "%s completed. %s" % [_job_op,candidate_state]
+	if not _job_written_path.is_empty():
+		var exists := DirAccess.dir_exists_absolute(_job_written_path) if _job_written_directory else FileAccess.file_exists(_job_written_path)
+		if exists: preload("res://scripts/export_path_actions.gd").show_for(_status,_job_written_path,_job_written_directory)
 	_refresh_candidate(_job_reaction_slot if result.has("receipt") else -1)
 	if world_result:
 		_tabs.current_tab = 4

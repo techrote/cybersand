@@ -12,6 +12,7 @@ var selected_model := "wet-surface-v1"
 var selected_workers := 1
 var selected_spray := ""
 var selected_ticks := 1200
+var selected_water_solver := "wave"
 var rows: Array[Dictionary] = []
 
 func actor(mass: float = 1.0, position: Vector2 = Vector2(168,287), angle: float = 0.0) -> Dictionary:
@@ -21,6 +22,8 @@ func actor(mass: float = 1.0, position: Vector2 = Vector2(168,287), angle: float
 	value.workbench_control = Registry.default_control(str(selected_vessel))
 	value.workbench_control.source = "human"
 	value.workbench_options.hydromechanics = Maritime.hydro(selected_vessel) if selected_model == "maritime-v2" else Boat.hydro_defaults(selected_vessel)
+	var drag_text := OS.get_environment("CYBERSAND_OWNER_BOAT_DRAG")
+	if not drag_text.is_empty(): value.workbench_options.hydromechanics.drag = float(drag_text)
 	return value
 
 func prepare(sample: Dictionary, wave: bool = true) -> bool:
@@ -33,12 +36,17 @@ func prepare(sample: Dictionary, wave: bool = true) -> bool:
 	var options: Dictionary = ClassDB.class_call_static(&"CyberNativeCellWorld",&"gameplay_water_options")
 	options.merge({"workbench_extent":BASIN,"workbench_response":"LA-SELECTIVE","workbench_sample":sample,
 		"region":PackedInt32Array([0,0,BASIN.x,BASIN.y]),"intent":"exploratory","definition_hash":checked.hash,
-		"initial_bodies":generic,"workbench_worker_threads":selected_workers,"workbench_wave_flow":wave,"workbench_wave_substeps":2,"workbench_ballistic":true},true)
+		"initial_bodies":generic,"workbench_worker_threads":selected_workers,"workbench_wave_flow":wave and selected_water_solver == "wave","workbench_wave_substeps":2,"workbench_ballistic":true},true)
+	if selected_water_solver != "wave":
+		for key: String in options.keys():
+			if key.begins_with("workbench_wave_") and key != "workbench_wave_flow": options.erase(key)
 	var recipe := Scenes.create("mechanical_basin",bridge.default_liquid_policy(),BASIN)
 	var cells: PackedInt32Array = Setup.rectangles(recipe).runs
 	var token: int = bridge.prepare_liquid_world(world,cells,checked.transport.packed,
 		PackedInt32Array(checked.definition.water_semantics),PackedInt32Array(),bridge.default_liquid_policy(),options)
-	if token <= 0 or not bridge.commit_liquid_world(world,token): return false
+	if token <= 0 or not bridge.commit_liquid_world(world,token):
+		printerr("OWNER_FLOTATION_PREPARATION_REFUSAL: ",bridge.get_last_error())
+		return false
 	if not selected_spray.is_empty():
 		var settings := {"enabled":selected_spray != "disabled","launch_scale":1.4,"threshold":0.25,"budget":96,
 			"upward_bias":0.65,"reaction_gain":0.0,"jet_enabled":false,"submerged_lift":selected_spray != "impact-only"}
@@ -57,9 +65,14 @@ func observe_case(model: StringName, hydro: String, pump_ticks: int = 0) -> void
 	var pitch_range := Vector2(INF,-INF)
 	var speed_peak := 0.0
 	var late_count := 0
+	var failure_interval := {}
 	for tick: int in selected_ticks:
 		var action := {"move":Vector2.ZERO,"boat":{"pump":tick < pump_ticks},"effort":1.0}
-		if not step_action(action): break
+		if not step_action(action):
+			failure_interval = {"physical_tick":session.tick,"native_tick":world.get_tick_index(),
+				"observation":session.observation(0),"native_packet":world.workbench_coupling_results(),
+				"physics_application":session.bridge.last_application.duplicate(true)}
+			break
 		var observation: Dictionary = session.observation(0)
 		var loading: Dictionary = session._rigs[0].pixelboat_state()
 		var packet: Dictionary = world.workbench_coupling_results()
@@ -95,10 +108,10 @@ func observe_case(model: StringName, hydro: String, pump_ticks: int = 0) -> void
 	check(session.tick == selected_ticks,"complete real neutral-flotation intervals: "+str(model)+" / "+hydro)
 	check(world.get_wave_flow_status().water_quantity == start_water,"closed Water conserved: "+str(model)+" / "+hydro)
 	var result := {"vessel":str(model),"model":hydro,"pump_ticks":pump_ticks,"workers":selected_workers,
-		"dt":DT,"spray":selected_spray,"ticks":session.tick,"elapsed_usec":Time.get_ticks_usec()-started,"water_start":start_water,
+		"dt":DT,"water_solver_request":selected_water_solver,"spray":selected_spray,"ticks":session.tick,"elapsed_usec":Time.get_ticks_usec()-started,"water_start":start_water,
 		"water_end":world.get_wave_flow_status().water_quantity,"water_config":world.get_wave_flow_status(),"late_count":late_count,
 		"late_mean_buoyancy_and_weight":force_sums/maxi(1,late_count),"late_y_range":y_range,
-		"late_pitch_range":pitch_range,"late_peak_abs_vertical_speed":speed_peak,"trace":trace}
+		"late_pitch_range":pitch_range,"late_peak_abs_vertical_speed":speed_peak,"failure_interval":failure_interval,"trace":trace}
 	rows.append(result)
 	print("OWNER_FLOTATION_CASE ",JSON.stringify(plain({"vessel":model,"model":hydro,"pump_ticks":pump_ticks,
 		"late_mean_buoyancy_and_weight":result.late_mean_buoyancy_and_weight,"late_y_range":y_range,
@@ -112,6 +125,12 @@ func run() -> void:
 	bridge = ClassDB.instantiate(&"CyberDemoBridge")
 	host = Node2D.new()
 	root.add_child(host)
+	var water_solver := OS.get_environment("CYBERSAND_OWNER_BOAT_SOLVER")
+	if not water_solver.is_empty(): selected_water_solver = water_solver
+	if not check(selected_water_solver in ["wave","current"],"this matched observer supports Wave and Current Water only"):
+		host.free()
+		quit(1)
+		return
 	selected_spray = OS.get_environment("CYBERSAND_OWNER_BOAT_SPRAY")
 	if selected_spray.is_empty(): selected_spray = "full"
 	var ticks_text := OS.get_environment("CYBERSAND_OWNER_BOAT_TICKS")
@@ -136,6 +155,8 @@ func run() -> void:
 		DirAccess.make_dir_recursive_absolute(output.get_base_dir())
 		var file := FileAccess.open(output,FileAccess.WRITE)
 		if check(file != null,"observation output writable"):
+			result.checks = checks
+			result.failures = failures
 			file.store_string(JSON.stringify(plain(result),"  ")+"\n")
 	print("OWNER_PLAYTHROUGH_FLOTATION: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)

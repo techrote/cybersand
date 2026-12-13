@@ -2,8 +2,9 @@
 
 Status: **Experimental / Draft / HOLD for owner evaluation**. This checkpoint
 addresses the tank and engineering feedback in [issue #983](https://github.com/techrote/cybersand/issues/983).
-It is an independently useful control correction; the original climbing and
-loaded stability backlog is still being evaluated. No owner hardware acceptance
+It delivers independently qualified control corrections and a bounded full-size
+Excavator load cycle. The original Scout/Mammoth climbing and drop backlog remains
+under evaluation. No owner hardware acceptance
 or mainline promotion is claimed.
 
 ## Delivered control correction
@@ -116,10 +117,107 @@ record bucket load, support state, brake state and whether terrain assist was us
 | Visible equipment-mode brake latch | **Corrected** in source; headless and graphical execution qualified. Owner physical evaluation pending. |
 | Configurable support-foot friction | **Corrected** in source; actual foot materials and persistence qualified. This alone does not establish loaded stability. |
 | Stair contact glitches, rear snagging, distributed bearing and granular climbing | **Unresolved / reproduced**; first failing intervals retained; per-vehicle contact candidates under evaluation. |
-| Pitching, grounding and loaded excavation/deposition stability | **Unresolved**; candidate support geometry must be matched against travel, drop and real cargo work. |
+| Pitching, grounding and loaded excavation/deposition stability | **Improved** for the full-size Excavator: actual 137-cell lift, haul and deposit qualified below. Full bucket capacity, steep grades and other chassis remain unresolved. |
 | Centipede climbing and Amphibian Water behavior | **Preserved comparator requirement**; no Water law or native soil profile promoted by the controls change. |
 | Winches, supports and all vehicle configurations | **Retained**; the correction invokes existing physical controls and leaves their force/custody owners intact. |
 
 See the [cumulative tank checkpoint](cumulative-development-baseline-010c-pixeltanks.md)
 for the retained original regression corpus and the explicitly failed Bearing V4
 held-load restart. That failure is not closed by this control correction.
+
+## Qualified loaded-work correction
+
+Source `8a1973590ed0623bc63bb8efbce1f1f91573ca67` selects the correction only for the ordinary full-size
+**Excavator** in the selected virtual-track architecture. Its support stations
+cover the chassis footprint, the wheel radius projects along the actual support
+normal, finite pad normals also handle hard pixel steps, and damping is 40. A
+real two-unit rear counterweight places the loaded assembly within its bearing
+span. The cyan overlay cross and **Actual load balance** telemetry now include
+all real tools and native cargo in the assembly centre of mass.
+
+The original boom reached its finite torque limit with the collected load and
+could not attain its Carry pose. Widening the support geometry alone made the
+loaded route worse; geometry plus counterweight stabilized it but still did not
+lift the cargo. The selected hydraulic ratio supplies twice the stall torque at
+half actuator speed, with the **same 345,600 rated positive power**. Track drive
+torque and speed, the 512-cell native bucket ceiling and native material custody
+remain unchanged. Front Loader and Precision Excavator retain their independently
+authored definitions. No terrain-bearing profile or Water policy is promoted.
+
+The new ordinary **Owner Workyard** course contains a firm receiver, a reachable
+native borrow bank, a small ascending/descending stair route and a loose bearing
+bed. It appears in the regular environment menu. The original laboratories and
+their harder cliff drops are retained. The loaded regression starts from this
+constructor-authored course, uses actual bounded equipment inputs and native
+cargo, then lifts, holds, stows supports, reverses to the receiver and deposits.
+No chassis freeze, pose assignment, direct cargo injection or post-start terrain
+painting supplies the outcome.
+
+| Matched real work cycle | Foundation plus identical new course | Selected Excavator |
+| --- | ---: | ---: |
+| Collected native cells | 130 | 137 |
+| Coupled turns | 5,345; return/deposit timeouts reached | 4,040; complete delivery |
+| Peak absolute pitch | 40.50 degrees | 6.53 degrees |
+| Cargo remaining after deposit attempt | 127 | 0 |
+| Final World plus cargo inventory | 2,672 | 2,672 |
+| Actual load lift and return | Failed; lowered arm dragged and chassis pitched | Passed; lifted clear and returned upright |
+
+Before/after graphical frames were visually inspected, including the loaded
+return and delivered pile. Eleven phase-boundary frames per graphical run make
+the sequence reviewable. These are actual Godot frames on llvmpipe, not rendered
+illustrations or evidence of owner-GPU frame rate. The earlier baseline fixture's
+label `complete World cargo conservation` actually tested final delivery to World;
+it failed because 127 cells remained in native cargo. The final fixture separately
+checks delivery and complete World-plus-cargo conservation and records exact
+operator-input runs. No loss is inferred from that failed-delivery label.
+
+The final fixture passed **11 checks headless and 22 graphical checks**, both with
+the same 137-cell / 4,040-turn result. Its recorded ten source hashes match this
+committed implementation byte for byte. The report retains source/native/Rapier
+hashes, fixed timestep, input runs, actuator load/work, station contacts, actual
+combined COM, phase observations and the first terminal native refusal. Its peak
+positive work-bound/budget ratio was 0.456 and track-force/rating ratio was 1.0.
+
+A real World-edge continuation exposed a native pressure pad extending beyond
+the prepared region despite its support witness remaining inside World. The
+pressure footprint is now symmetrically reduced only where necessary, keeping
+the witness and rigid reaction unchanged. Outside primary contacts still meet
+the native refusal fence. An actual 2,880-turn replay reaches both walls and
+passes ten checks; the original failing turn 2,065 remains retained in the probe
+archive. No generation, material, capacity or lifecycle gate is relaxed.
+
+The persistent brake also now reaches the Amphibian's existing wet propulsor. An
+actual 1,440-turn Water run confirms that continuing to hold drive while latched
+brakes Water-relative motion, and deliberate release restores powered travel.
+That case passes nine checks and retains the ordinary FreeMass Water policy.
+
+Run the three new cases with the same pinned runtime:
+
+```sh
+/path/to/Godot_v4.7-stable_linux.x86_64 --headless --path godot \
+  --script res://tests/pixeltanks/test_owner_loaded_work.gd
+/path/to/Godot_v4.7-stable_linux.x86_64 --headless --path godot \
+  --script res://tests/pixeltanks/test_owner_contact_boundaries.gd
+/path/to/Godot_v4.7-stable_linux.x86_64 --headless --path godot \
+  --script res://tests/pixeltanks/test_owner_brake_water.gd
+```
+
+Markers are `OWNER_LOADED_WORK` (11 headless / 22 graphical),
+`OWNER_CONTACT_BOUNDARIES` (10), and `OWNER_BRAKE_WATER` (9). Set
+`CYBERSAND_OWNER_TANKS_OUTPUT` for the loaded report/screenshots. Existing
+regressions also passed: controls 208, frame restore 537, ballast 241, support feet
+47, surface frames 70 and Amphibian 33 checks.
+
+For ordinary evaluation choose **Excavator / Owner Workyard / 1024 × 512**, build,
+choose Carry and approach the borrow face near x=200. H latches the brake; O
+deploys the feet. Choose Cut and use M to collect. Choose Carry and wait for the
+finite powered lift, stow the feet with O, release H deliberately and reverse to
+the receiver near x=100. Latch and deploy again, choose Place and use N to
+deposit. Watch bucket count, actual load balance, feet contact and the visible
+brake indication through the cycle.
+
+This qualifies a useful ordinary load, not the full 512-cell ceiling. Trials
+requesting larger loads reached the authored bank's geometric limit at 183 cells;
+that does not qualify a full bucket. Steep loaded travel, the original abrupt
+cliff drop, universal rear-snag correction and Scout/Mammoth's second granular
+bank remain unresolved. Owner physical acceptance remains HOLD.

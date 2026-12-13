@@ -360,11 +360,14 @@ func _step(commands: Array[Dictionary] = []) -> bool:
 	var native_tick_before: int = _world.get_tick_index()
 	var physics_step_before: int = _owner._manual_step_count
 	var result: Dictionary = _owner.run_material_interval(_segments,commands)
+	# Partial failures retain the mechanical controller's actual time receipt
+	# inside status; a missing top-level value must not report zero progress.
+	var interval_status: Dictionary = result.get("status",result)
 	_last_interval_observation = {"accepted":bool(result.get("accepted",false)),
 		"native_tick_before":native_tick_before,"native_tick_after":_world.get_tick_index(),
 		"physics_step_before":physics_step_before,"physics_step_after":_owner._manual_step_count,
-		"segments_requested":_segments,"consumed_delta":result.get("consumed_delta",0.0),
-		"native_consumed_delta":result.get("native_consumed_delta",0.0),
+		"segments_requested":_segments,"consumed_delta":interval_status.get("consumed_delta",0.0),
+		"native_consumed_delta":interval_status.get("native_consumed_delta",0.0),
 		"reason":result.get("reason","")}
 	if _diagnostics_enabled:
 		_last_interval_usec = Time.get_ticks_usec() - started

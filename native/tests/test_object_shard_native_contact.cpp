@@ -1,4 +1,5 @@
 #include "cybersand/object_shard_native_contact.hpp"
+#include "../../tools/objectshard_m5/native_debris/owner_contact.hpp"
 #include <cstdio>
 
 using namespace cybersand::object_shard;
@@ -36,6 +37,28 @@ long double projected_gap(contact::Pose before,contact::Pose after,contact::Vec 
         gap=std::max(gap,std::max(low_a-high_b,low_b-high_a));
     }
     return gap;
+}
+
+void owner_tower_physical_hit_precedes_raster_last_clear_cell() {
+    // Foundation521cf16: tower2 compact + tower6 native; first failed interval
+    //83, native serial37. The previous raster placement was183,172 although
+    //exact physical contact occurred at centre y172.360 before that cell.
+    const contact::Pose body{175.48583984375,170.6243133544922,.16129623353481293};
+    const std::array<Rect,1> shapes{{{1,1,7,7}}};
+    const contact::Vec com{4.5,4.5},start{183.5,171.5};
+    std::uint32_t budget=65536;
+    const auto hit=native_contact::sweep(body,{body.x,body.y-2,body.angle},com,shapes,start,budget);
+    check(hit.valid&&hit.hit&&hit.fraction>.42&&hit.fraction<.44,"owner tower recorded first physical contact");
+    check(projected_gap(body,body,com,shapes[0],{183.5,172.5},0)<0,"independent vertices reproduce penetrated raster destination");
+    using m5_debris::Pos;
+    const auto retained=m5_debris::world_v2::clear_owner_prefix({183,171},{183,172},[&](Pos candidate) {
+        const auto path=native_contact::sweep(body,{body.x-(candidate.x-183),body.y-(candidate.y-171),body.angle},
+            com,shapes,start,budget);
+        return path.valid&&!path.hit;
+    });
+    check(retained&&*retained==Pos{183,171},"physical prefix keeps the exact last nonpenetrating carrier");
+    check(projected_gap(body,body,com,shapes[0],{183.5,171.5},0)>0,"independent vertices certify retained placement");
+    check(!m5_debris::world_v2::clear_owner_prefix({0,0},{100,0},[](Pos){return true;}),"prefix work cannot exceed native displacement capacity");
 }
 
 void rotating_translating_contact_advances_without_a_distance_epsilon() {
@@ -228,6 +251,7 @@ int main() {
     check(rounded_energy.admissible,"correctly rounded backend energy bounded explicitly");
     auto fake=native_contact::energy_check({1,0,0,1},raw,{raw.x+.000001,raw.y,raw.angular},rounded,zero,zero);
     check(!fake.admissible,"genuine quantized impulse injection rejected despite rounded target");
+    owner_tower_physical_hit_precedes_raster_last_clear_cell();
     rotating_translating_contact_advances_without_a_distance_epsilon();
     fixed_angle_relative_sweeps_use_linear_intervals();
     same_owner_raster_corner_has_one_physical_contact();

@@ -784,6 +784,7 @@ func record_observation(verdict: String, note: String, output_dir: String = "") 
 func _record_from_ui(verdict: String) -> void:
 	var result: Dictionary = record_observation(verdict, _notes.text)
 	_notice.text = ("Saved " + verdict + ": " + str(result.path)) if result.get("ok", false) else str(result.get("reason", "Observation failed"))
+	if result.get("ok",false): preload("res://scripts/export_path_actions.gd").show_for(_notice,str(result.path))
 	_update_status()
 
 func _update_status(force: bool = false) -> void:
