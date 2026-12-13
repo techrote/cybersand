@@ -170,6 +170,18 @@ def main() -> int:
     if not sys.platform.startswith("linux") and sys.platform != "win32":
         parser.error("this OS-fault runner supports only Linux and Windows")
     engine, project, evidence = args.godot.resolve(), args.project.resolve(), args.evidence.resolve()
+    engine_selection = {"requested":str(engine),"role":"self","resolved":str(engine)}
+    if sys.platform == "win32":
+        # A console launcher can exit while its engine child keeps writing.
+        # Reuse the existing pinned-name resolver and launch the actual engine
+        # directly so Popen.kill() targets the verified writer process itself.
+        from rapier_child_memory import resolve_windows_engine
+        binding = resolve_windows_engine(engine)
+        if binding.get("status") != "ok":
+            parser.error("Recorder interruption requires the pinned official Windows engine filename and readable bytes")
+        engine = Path(binding["expected_image"]).resolve()
+        engine_selection = {"requested":str(args.godot.resolve()),"role":"self","resolved":str(engine),
+                            "supplied_role":binding["role"],"resolved_sha256":binding["expected_sha256"]}
     evidence.mkdir(parents=True, exist_ok=False)
     paths = ["scripts/gameplay_recorder.gd", "scripts/workbench_file_transaction.gd",
              "tests/gameplay_recorder_fault_child.gd"]
@@ -185,13 +197,14 @@ def main() -> int:
     report = {"schema":2,"scope":"actual disposable storage faults; no GPU, power-loss or physical acceptance",
               "platform":sys.platform,"engine_version":version,
               "source_head":subprocess.check_output(["git","-C",str(project.parent),"rev-parse","HEAD"],text=True).strip(),
-              "engine_sha256":digest(engine),"inputs":source_inputs,
+              "engine_sha256":digest(engine),"engine_selection":engine_selection,"inputs":source_inputs,
               "runtime_sha256":{p:digest(project / p) for p in runtime_paths},
               "runner_sha256":digest(Path(__file__)),"cases":[],"passed":False,
               "status":"running","completed":False}
     lock_helper = Path(__file__).with_name("run_workbench_save_qualification.py")
     if sys.platform == "win32":
         report["windows_lock_helper_sha256"] = digest(lock_helper)
+        report["windows_engine_resolver_sha256"] = digest(Path(__file__).with_name("rapier_child_memory.py"))
     try:
         report["cases"].append(run_case(engine,project,evidence / "normal","none"))
         faults = ["locked-manifest"] if sys.platform == "win32" else ["short-write", "initial-write"]
