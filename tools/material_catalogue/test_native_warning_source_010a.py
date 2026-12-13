@@ -12,12 +12,18 @@ import compatibility as guard
 
 class NativeWarningSource010ATests(unittest.TestCase):
     def test_all_86_prior_records_and_exact_single_successor_are_retained(self):
-        self.assertEqual(len(optimization.TRANSITIONS), 87)
-        prefix = json.dumps(optimization.TRANSITIONS[:86], sort_keys=True,
+        # Freeze the complete 010A prefix; later named admissions have their own
+        # exact source, mission-order and scope guards.
+        retained = tuple(entry for entry in optimization.TRANSITIONS
+                         if optimization.MISSION_ORDER[entry["mission"]] <=
+                         optimization.MISSION_ORDER[optimization.DEVELOPMENT_BASELINE_MISSION])
+        self.assertEqual(len(retained), 87)
+        self.assertEqual(optimization.TRANSITIONS[:87], retained)
+        prefix = json.dumps(retained[:86], sort_keys=True,
                             separators=(",", ":")).encode()
         self.assertEqual(hashlib.sha256(prefix).hexdigest(),
                          "0a08d24a9e68211dd5bf33182e7b37220379b9c78ed400ceef8ced8b0c9d354a")
-        self.assertEqual(optimization.TRANSITIONS[86:], ({
+        self.assertEqual(retained[86:], ({
             "path": "native/src/world.cpp",
             "source_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
             "from_lf_sha256": "0fc7f7d50468eb50f4c9142118897eea3ee6b9a5cf5f1c764304445f04d70572",
