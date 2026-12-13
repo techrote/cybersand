@@ -217,6 +217,21 @@ static func _rectangles(cells: PackedByteArray, side: int, origin: Vector2i, bud
 	if rows.is_empty(): return {"error":"Native district returned no visible material."}
 	return {"rows":rows}
 
+# Bounded row-major assembly; native chunk ordering and bytes are unchanged.
+static func _stitch_chunks(chunks: Array[PackedByteArray], side: int) -> PackedByteArray:
+	if side < 128 or side > 512 or side % 128 != 0: return PackedByteArray()
+	var count := side / 128
+	if chunks.size() != count * count: return PackedByteArray()
+	for chunk: PackedByteArray in chunks:
+		if chunk.size() != 16384: return PackedByteArray()
+	var cells := PackedByteArray()
+	for cy: int in count:
+		for yy: int in 128:
+			var offset := yy * 128
+			for cx: int in count:
+				cells.append_array(chunks[cy * count + cx].slice(offset,offset+128))
+	return cells
+
 static func _native_region(region: Dictionary, options: Dictionary, budget: int) -> Dictionary:
 	var compiled := _compile_region(region,options)
 	if compiled.has("error"): return compiled
@@ -228,8 +243,7 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 	var configure_us := Time.get_ticks_usec()-began
 	var side: int = int(region.side)
 	var count: int = side/128
-	var cells := PackedByteArray()
-	cells.resize(side*side)
+	var chunks: Array[PackedByteArray] = []
 	var chunk_receipts: Array = []
 	var operations := 0
 	var native_us := 0
@@ -246,8 +260,11 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 				return {"error":"Incomplete native GEN-007 chunk or receipt."}
 			chunk_receipts.append(str(packet.receipt_hash))
 			operations += int(packet.get("operations",0))
-			for yy: int in 128:
-				for xx: int in 128: cells[(cy*128+yy)*side+cx*128+xx] = chunk[yy*128+xx]
+			chunks.append(chunk)
+	var copy_start := Time.get_ticks_usec()
+	var cells := _stitch_chunks(chunks,side)
+	var chunk_copy_us := Time.get_ticks_usec()-copy_start
+	if cells.size() != side*side: return {"error":"Native chunk assembly refused incomplete rectangle."}
 	var raster_us := Time.get_ticks_usec()-began
 	began = Time.get_ticks_usec()
 	var origin := Vector2i(int(region.origin[0]),int(region.origin[1]))
@@ -260,7 +277,7 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 		"chunk_receipts":chunk_receipts,"operations":operations,
 		"rectangles":packed.rows.size(),"ordered_rectangle_sha256":JSON.stringify(packed.rows).sha256_text()}
 	return {"rows":packed.rows,"manifest":manifest,"timing":{"configure_us":configure_us,
-		"native_execution_us":native_us,"raster_and_copy_us":raster_us,"rectangle_planning_us":coalesce_us}}
+		"native_execution_us":native_us,"chunk_copy_us":chunk_copy_us,"raster_and_copy_us":raster_us,"rectangle_planning_us":coalesce_us}}
 
 static func _build_play(id: String, planned: Dictionary, layers: Dictionary) -> void:
 	var o: Dictionary = planned.options
