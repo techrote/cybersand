@@ -46,6 +46,11 @@ class BrowserShellTests(unittest.TestCase):
             self.assertEqual(public["source_commit"], "a" * 40)
             self.assertFalse(public["source_dirty"])
             self.assertFalse(receipt["service_worker"])
+            script = html.split("/* CYBERSAND_STARTUP_BEGIN */\n")[1].split("\n/* CYBERSAND_STARTUP_END */")[0]
+            self.assertEqual(script, (shell.SHELL_ROOT / "browser_startup.js").read_text())
+            self.assertEqual(receipt["inputs"]["browser_startup.js"],
+                             hashlib.sha256(script.encode("utf-8")).hexdigest())
+            self.assertLess(html.index("new Engine("), html.index("/* CYBERSAND_STARTUP_BEGIN */"))
             for asset in receipt["assets"]:
                 self.assertTrue((root / asset).is_file())
                 self.assertIn(asset, html)
