@@ -199,6 +199,7 @@ def main() -> int:
               "source_head":subprocess.check_output(["git","-C",str(project.parent),"rev-parse","HEAD"],text=True).strip(),
               "engine_sha256":digest(engine),"engine_selection":engine_selection,"inputs":source_inputs,
               "runtime_sha256":{p:digest(project / p) for p in runtime_paths},
+              "not_executed":["Linux resource-limit short-write and initial-write failures"] if sys.platform == "win32" else ["Windows sharing-lock execution"],
               "runner_sha256":digest(Path(__file__)),"cases":[],"passed":False,
               "status":"running","completed":False}
     lock_helper = Path(__file__).with_name("run_workbench_save_qualification.py")

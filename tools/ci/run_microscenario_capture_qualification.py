@@ -11,12 +11,15 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
 import tempfile
 
-from run_workbench_save_qualification import ERRORS, require, sha, windows_lock
+from run_workbench_save_qualification import require, sha, windows_lock
+
+ENGINE_ERRORS = re.compile(r"SCRIPT ERROR|Parse Error|Failed to load script|Invalid call|Invalid access|^ERROR:|Error loading extension|GDExtension dynamic library not found", re.MULTILINE)
 
 
 class Runner:
@@ -53,7 +56,7 @@ class Runner:
         text = result.stdout + result.stderr
         label = f"{self.sequence}-{kind}-{value}.log"
         (self.evidence / label).write_text(text, encoding="utf-8")
-        require(not ERRORS.search(text), "Capture caller had a script error; inspect " + label)
+        require(not ENGINE_ERRORS.search(text), "Capture caller had an engine/script error; inspect " + label)
         if kind == "controller":
             marker = "MICROSCENARIO_CAPTURE_RESULT "
             rows = [json.loads(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
@@ -163,10 +166,14 @@ def main():
     before = {path:sha(root / path) for path in inputs}
     native = ("godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll" if sys.platform == "win32" else
               "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so")
+    rapier = ("godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if sys.platform == "win32" else
+              "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so")
     report = {"schema":"microscenario-capture-qualification-v1", "authority":"historical-non-authoritative",
               "source_head":subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip(),
               "platform":sys.platform, "engine_version":version, "engine_sha256":sha(runner.engine),
               "input_sha256":before, "native_runtime_sha256":sha(root / native),
+              "runtime_sha256":{path:sha(root / path) for path in (native, rapier)},
+              "not_executed":["Linux resource-limit and directory-permission failures"] if sys.platform == "win32" else ["Windows sharing-lock execution"],
               "status":"running", "completed":False, "cases":runner.rows,
               "limits":["Headless controller method and native CLI, not fresh graphical/browser observation",
                         "No physics acceptance or power-loss/storage durability claim",
