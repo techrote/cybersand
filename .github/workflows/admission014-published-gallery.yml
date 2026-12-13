@@ -48,6 +48,9 @@ jobs:
           git lfs install --local
           $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
           if ($LASTEXITCODE -ne 0) { throw 'Exact LFS inventory failed' }
+          # The package inventory deliberately excludes producer-overlaid native/CLI paths.
+          # The committed CLI is part of this source checkout, not an application-package overlay.
+          $Includes = "$Includes,godot/tools/gentek_reciprocal.exe"
           git lfs pull --include="$Includes" --exclude=''
           if ($LASTEXITCODE -ne 0) { throw 'Committed runtime materialization failed' }
           curl.exe --fail --location --retry 3 --max-time 1200 --output "$env:RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
@@ -56,7 +59,7 @@ jobs:
         shell: pwsh
         run: |
           @'
-          import hashlib, json, os, platform, subprocess, sys
+          import hashlib, json, os, platform, re, shutil, subprocess, sys
           from pathlib import Path
           root = Path.cwd()
           out = root / "build/admission014-gallery"
@@ -77,6 +80,30 @@ jobs:
           assert c.sha(runtime / c.NAME) == "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af"
           assert len(producer["compiled_inputs_sha256"]) == 299
           assert len(producer["native_definition_inputs_sha256"]) == 52
+          # Hydrate the published native DLL from the verified original artifact,
+          # not a new build or an unverified LFS download. Prove exact committed identity.
+          native_path = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+          cli_path = "godot/tools/gentek_reciprocal.exe"
+          rapier_path = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+          def pointer(relative):
+              raw = subprocess.check_output(["git", "show", "HEAD:" + relative])
+              match = re.fullmatch(rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n", raw)
+              if match is None:
+                  raise RuntimeError("Noncanonical committed LFS pointer: " + relative)
+              return match[1].decode(), int(match[2])
+          def authenticate(relative, file):
+              expected_hash, expected_size = pointer(relative)
+              assert file.is_file() and file.stat().st_size == expected_size and c.sha(file) == expected_hash, relative
+              return {"path": relative, "sha256": expected_hash, "bytes": expected_size}
+          original_native = runtime / producer["native_file"]
+          original_proof = authenticate(native_path, original_native)
+          assert original_proof["sha256"] == producer["native_sha256"]
+          shutil.copyfile(original_native, root / native_path)
+          materialized = [authenticate(relative, root / relative) for relative in (native_path, cli_path, rapier_path)]
+          c.write(out / "materialization.json", {"source_commit": source, "source_tree": tree,
+              "producer_manifest_sha256": c.sha(runtime / c.NAME), "runtime_relabelled": False,
+              "native_origin": "original producer artifact 16645495940", "files": materialized})
+          print(json.dumps({"exact_committed_materialization": materialized}), flush=True)
           sys.path.insert(0, str(root / "tools/ci"))
           import run_windows_godot_regressions as w
           import run_godot_regressions as r
