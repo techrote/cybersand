@@ -14,6 +14,22 @@
       "characters": 2181
     },
     {
+      "path": "docs/audits/admission013-specialist-a/final-native-execution-commit.json",
+      "characters": 2844
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final-native-soliding-normal-readback.json",
+      "characters": 4454
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final-native-soliding-normal-receipt.json",
+      "characters": 5032
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/final-runtime-reuse-readback.json",
+      "characters": 2403
+    },
+    {
       "path": "docs/audits/admission013-specialist-a/final-wave-artifact-readback.json",
       "characters": 49413
     },
@@ -26,6 +42,10 @@
       "characters": 8961
     },
     {
+      "path": "docs/audits/admission013-specialist-a/live-continuation.md",
+      "characters": 5268
+    },
+    {
       "path": "docs/audits/admission013-specialist-a/ordinary-retirement-report.json",
       "characters": 8356
     },
@@ -35,7 +55,7 @@
     },
     {
       "path": "docs/audits/admission013-specialist-a/qualification-register.json",
-      "characters": 177256
+      "characters": 242282
     },
     {
       "path": "docs/audits/admission013-specialist-a/raw/combined-native-aggregate-150858914348.log",
@@ -88,6 +108,22 @@
     {
       "path": "docs/audits/admission013-specialist-a/raw/failed-retirement-controller-150857882881.log",
       "characters": 23746
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-native-policy-150873905660.log",
+      "characters": 28399
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-native-soliding-normal-150875074541.log",
+      "characters": 55635
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-runtime-linux-150874769835.log",
+      "characters": 236004
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-runtime-windows-150874769840.log",
+      "characters": 236022
     },
     {
       "path": "docs/audits/admission013-specialist-a/raw/final9c-wave-job-150873903637.log",
@@ -199,7 +235,7 @@
     },
     {
       "path": "docs/audits/admission013-specialist-a/README.md",
-      "characters": 3709
+      "characters": 4073
     },
     {
       "path": "docs/audits/admission013-specialist-a/runtime-inspection-reports.json",
@@ -384,5 +420,5 @@
   ],
   "binary_or_source_duplicates": false,
   "self_excluded_from_file_rows": true,
-  "last_observed_utc": "2026-12-13T01:17:24Z"
+  "last_observed_utc": "2026-12-13T01:27:05Z"
 }

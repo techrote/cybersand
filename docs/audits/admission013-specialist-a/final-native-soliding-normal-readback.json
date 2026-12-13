@@ -1,0 +1,114 @@
+{
+  "id": 16649586163,
+  "name": "native-shard-soliding-normal-49049202710-1",
+  "bytes": 85748,
+  "sha256": "8fb5b50a9b62cdb591bf05e7ed475c070eeb93c9561f18a9dbed94bfbf1d0398",
+  "crc_verified": true,
+  "files": [
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-benchmark-smoke/command.log",
+      "bytes": 2449,
+      "sha256": "e2f2a7b84694d78e174cfdb736e153af269b9da12262e5bfdf9f8f5cb49730fc"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-benchmark-smoke/performance.jsonl",
+      "bytes": 3387,
+      "sha256": "79e89d4d14b1c0408bdaaacdff178b3db38cad3630198b15784a913e7a3048df"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-benchmark-smoke/receipt.json",
+      "bytes": 2139,
+      "sha256": "90f4ba34a0f8ec307bbe8188a49cfff7fb259a49cae38be7dcd0a80b3943150a"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-stage3-cost-smoke/command.log",
+      "bytes": 6842,
+      "sha256": "1f703b3c574adbcf2a2001ce2be70d1fd851993d325377e6373c2c3111d237e2"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-stage3-cost-smoke/performance.jsonl",
+      "bytes": 3465,
+      "sha256": "c00117bd8a292fbb60722aa603d36dc8593e622fa987180ad25919a3f6f3da49"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-stage3-cost-smoke/receipt.json",
+      "bytes": 2143,
+      "sha256": "7a26016ad5fece002315ee4736706665218e0e92f3b30f1b5726a5709788f964"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-stage3b-validation-apparatus-test/command.log",
+      "bytes": 604,
+      "sha256": "277b290c048b59e25a3cdf41d72d95bba1de3bebfd3051ba27b6e4bdbd3c3f53"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-stage3b-validation-apparatus-test/performance.jsonl",
+      "bytes": 2770,
+      "sha256": "9419bbb59cf9b6d05b8b69c6345cbbd96851bfa8dfb53114b8816795783586e4"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-stage3b-validation-apparatus-test/receipt.json",
+      "bytes": 2175,
+      "sha256": "548058a387adfa644df6d5d19d6f0af9570e8de8a8ea386031c7d566d3f02b8b"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-test/command.log",
+      "bytes": 8189,
+      "sha256": "4e02cca274752f59814d02eb1ff66b0a64a4a400e864538761fca3a1209be0c3"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-test/performance.jsonl",
+      "bytes": 2742,
+      "sha256": "433a3d3b6f0dc3dd2a3f6c945444aeb5b508c5c914f204fc5416b3f09b94cefa"
+    },
+    {
+      "name": "native-parallel/soliding-normal/commands/soliding-test/receipt.json",
+      "bytes": 2118,
+      "sha256": "7bc5cdd66eae34dbdb2570a2d3b5b8386e75286b7f86f9f204d2442285d8c24b"
+    },
+    {
+      "name": "native-parallel/soliding-normal/family/command.log",
+      "bytes": 18415,
+      "sha256": "762ba78c61cf6636ccd9a1ef8b5d5ab7339d617455485f2ec84e2482cc5f5b71"
+    },
+    {
+      "name": "native-parallel/soliding-normal/family/performance.jsonl",
+      "bytes": 4089,
+      "sha256": "e1d51b94b6227d06b8236b005354b680d24e8b7ef69702ac803552bff20079b8"
+    },
+    {
+      "name": "native-parallel/soliding-normal/family/receipt.json",
+      "bytes": 2201,
+      "sha256": "bfe4962055c2d13b9d88c7fc261f9dda9b467a7accaf01987a88a5b96e35b72f"
+    },
+    {
+      "name": "native-parallel/soliding-normal/family-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "native-parallel/soliding-normal/log-capture-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "native-parallel/soliding-normal/receipt.json",
+      "bytes": 5032,
+      "sha256": "4fed1c2e223d9ebce3647428a38a58b7e8210dc47d56b25d78ff73d5f20a07ac"
+    },
+    {
+      "name": "native-parallel/soliding-normal/run.log",
+      "bytes": 18679,
+      "sha256": "3934da4c43a032471caad68f0499f8748d08f17571f31291f19d6f31061dba67"
+    },
+    {
+      "name": "stage3b-validation-plan-smoke.json",
+      "bytes": 331774,
+      "sha256": "272dd33d85f21b325e10ddbe7af923a0abb6615648fbc0ec01a9bf1eb9cc4fc1"
+    },
+    {
+      "name": "stage3b-validation-synthetic-smoke.json",
+      "bytes": 873588,
+      "sha256": "627fa711e4fa8d49d9229e9a3450f4c3bf6b3faac42441dcc406f20ed89f8a85"
+    }
+  ]
+}

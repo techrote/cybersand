@@ -1,0 +1,309 @@
+﻿2026-12-13T01:08:16.8174702Z Current runner version: '2.338.2'
+2026-12-13T01:08:16.8193619Z ##[group]Runner Image Provisioner
+2026-12-13T01:08:16.8194357Z Hosted Compute Agent
+2026-12-13T01:08:16.8194787Z Version: 20261111.635
+2026-12-13T01:08:16.8195230Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T01:08:16.8195751Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T01:08:16.8196228Z Worker ID: {ad5e2970-8b9d-468a-af6d-6b42a946f8e1}
+2026-12-13T01:08:16.8196740Z Region: us-west-2
+2026-12-13T01:08:16.8197194Z Cloud: AWS
+2026-12-13T01:08:16.8197554Z ##[endgroup]
+2026-12-13T01:08:16.8198676Z ##[group]Operating System
+2026-12-13T01:08:16.8199106Z Ubuntu
+2026-12-13T01:08:16.8199508Z 24.04.5
+2026-12-13T01:08:16.8199884Z LTS
+2026-12-13T01:08:16.8200228Z ##[endgroup]
+2026-12-13T01:08:16.8200842Z ##[group]Runner Image
+2026-12-13T01:08:16.8201280Z Image: ubuntu-24.04
+2026-12-13T01:08:16.8201676Z Version: 20261129.29.1
+2026-12-13T01:08:16.8202596Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T01:08:16.8203676Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T01:08:16.8204339Z ##[endgroup]
+2026-12-13T01:08:16.8205269Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T01:08:16.8207005Z Actions: read
+2026-12-13T01:08:16.8207405Z Contents: read
+2026-12-13T01:08:16.8207847Z Metadata: read
+2026-12-13T01:08:16.8208240Z PullRequests: read
+2026-12-13T01:08:16.8208692Z ##[endgroup]
+2026-12-13T01:08:16.8210196Z Secret source: Actions
+2026-12-13T01:08:16.8211134Z Cache mode: write
+2026-12-13T01:08:16.8211778Z Prepare workflow directory
+2026-12-13T01:08:16.8479226Z Prepare all required actions
+2026-12-13T01:08:16.8531268Z Getting action download info
+2026-12-13T01:08:17.2938142Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-13T01:08:18.8067568Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T01:08:19.1543900Z Complete job name: Native evidence and provider policy
+2026-12-13T01:08:19.2156948Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-13T01:08:19.2157866Z with:
+2026-12-13T01:08:19.2158298Z   repository: techrote/cybersand
+2026-12-13T01:08:19.2161844Z   token: ***
+2026-12-13T01:08:19.2162327Z   ssh-strict: true
+2026-12-13T01:08:19.2162729Z   ssh-user: git
+2026-12-13T01:08:19.2163228Z   persist-credentials: true
+2026-12-13T01:08:19.2163677Z   clean: true
+2026-12-13T01:08:19.2164099Z   sparse-checkout-cone-mode: true
+2026-12-13T01:08:19.2164600Z   fetch-depth: 1
+2026-12-13T01:08:19.2165009Z   fetch-tags: false
+2026-12-13T01:08:19.2165439Z   show-progress: true
+2026-12-13T01:08:19.2165855Z   lfs: false
+2026-12-13T01:08:19.2166238Z   submodules: false
+2026-12-13T01:08:19.2166724Z   set-safe-directory: true
+2026-12-13T01:08:19.2167332Z env:
+2026-12-13T01:08:19.2167745Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:08:19.2168238Z ##[endgroup]
+2026-12-13T01:08:22.8205649Z Syncing repository: techrote/cybersand
+2026-12-13T01:08:22.8207147Z ##[group]Getting Git version info
+2026-12-13T01:08:22.8207591Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-13T01:08:22.8208197Z [command]/usr/bin/git version
+2026-12-13T01:08:23.0735077Z git version 2.56.1
+2026-12-13T01:08:23.0748569Z ##[endgroup]
+2026-12-13T01:08:23.0759483Z Temporarily overriding HOME='/home/runner/work/_temp/27e13a7b-38f3-470e-aa0a-32960e18b336' before making global git config changes
+2026-12-13T01:08:23.0760364Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T01:08:23.0764013Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-13T01:08:23.0814568Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-13T01:08:23.0817091Z ##[group]Initializing the repository
+2026-12-13T01:08:23.0820767Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-13T01:08:23.2074144Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T01:08:23.2074926Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T01:08:23.2075478Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T01:08:23.2075926Z hint: call:
+2026-12-13T01:08:23.2076171Z hint:
+2026-12-13T01:08:23.2076561Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T01:08:23.2076900Z hint:
+2026-12-13T01:08:23.2077260Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T01:08:23.2077726Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T01:08:23.2078100Z hint:
+2026-12-13T01:08:23.2078383Z hint: 	git branch -m <name>
+2026-12-13T01:08:23.2078673Z hint:
+2026-12-13T01:08:23.2079045Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T01:08:23.2089759Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-13T01:08:23.2103471Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-13T01:08:23.2150287Z ##[endgroup]
+2026-12-13T01:08:23.2151169Z ##[group]Disabling automatic garbage collection
+2026-12-13T01:08:23.2153627Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T01:08:23.2180776Z ##[endgroup]
+2026-12-13T01:08:23.2181456Z ##[group]Setting up auth
+2026-12-13T01:08:23.2186682Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T01:08:23.2217611Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T01:08:23.6616711Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T01:08:23.6643846Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T01:08:23.6793952Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T01:08:23.6825380Z ##[endgroup]
+2026-12-13T01:08:23.6825880Z ##[group]Fetching the repository
+2026-12-13T01:08:23.6840713Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c6daf053171f73159a0633f76bb4b2c80f61bd94:refs/remotes/pull/996/merge
+2026-12-13T01:08:42.7934358Z From https://github.com/techrote/cybersand
+2026-12-13T01:08:42.7934918Z  * [new ref]         c6daf053171f73159a0633f76bb4b2c80f61bd94 -> pull/996/merge
+2026-12-13T01:08:42.7962971Z ##[endgroup]
+2026-12-13T01:08:42.7963735Z ##[group]Determining the checkout info
+2026-12-13T01:08:42.7964391Z ##[endgroup]
+2026-12-13T01:08:42.7964870Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T01:08:42.8005166Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T01:08:42.8029358Z ##[group]Checking out the ref
+2026-12-13T01:08:42.8032804Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/996/merge
+2026-12-13T01:08:43.8329262Z Updating files:  21% (3528/16330)
+2026-12-13T01:08:43.8974028Z Updating files:  22% (3593/16330)
+2026-12-13T01:08:43.9157171Z Updating files:  23% (3756/16330)
+2026-12-13T01:08:43.9566403Z Updating files:  24% (3920/16330)
+2026-12-13T01:08:43.9741715Z Updating files:  25% (4083/16330)
+2026-12-13T01:08:44.0113516Z Updating files:  26% (4246/16330)
+2026-12-13T01:08:44.1090336Z Updating files:  27% (4410/16330)
+2026-12-13T01:08:44.1775443Z Updating files:  28% (4573/16330)
+2026-12-13T01:08:44.1885953Z Updating files:  29% (4736/16330)
+2026-12-13T01:08:44.1994623Z Updating files:  30% (4899/16330)
+2026-12-13T01:08:44.2142951Z Updating files:  31% (5063/16330)
+2026-12-13T01:08:44.3006604Z Updating files:  32% (5226/16330)
+2026-12-13T01:08:44.3319096Z Updating files:  33% (5389/16330)
+2026-12-13T01:08:44.3457282Z Updating files:  34% (5553/16330)
+2026-12-13T01:08:44.3672769Z Updating files:  35% (5716/16330)
+2026-12-13T01:08:44.3783350Z Updating files:  36% (5879/16330)
+2026-12-13T01:08:44.4028372Z Updating files:  37% (6043/16330)
+2026-12-13T01:08:44.4139350Z Updating files:  38% (6206/16330)
+2026-12-13T01:08:44.4855477Z Updating files:  39% (6369/16330)
+2026-12-13T01:08:44.4900133Z Updating files:  40% (6532/16330)
+2026-12-13T01:08:44.5261740Z Updating files:  41% (6696/16330)
+2026-12-13T01:08:44.5516965Z Updating files:  42% (6859/16330)
+2026-12-13T01:08:44.6225188Z Updating files:  43% (7022/16330)
+2026-12-13T01:08:44.7142697Z Updating files:  44% (7186/16330)
+2026-12-13T01:08:44.7609409Z Updating files:  45% (7349/16330)
+2026-12-13T01:08:44.8008303Z Updating files:  46% (7512/16330)
+2026-12-13T01:08:44.8185127Z Updating files:  47% (7676/16330)
+2026-12-13T01:08:44.8361924Z Updating files:  47% (7726/16330)
+2026-12-13T01:08:44.8466610Z Updating files:  48% (7839/16330)
+2026-12-13T01:08:44.8559173Z Updating files:  49% (8002/16330)
+2026-12-13T01:08:44.8662895Z Updating files:  50% (8165/16330)
+2026-12-13T01:08:44.8949653Z Updating files:  51% (8329/16330)
+2026-12-13T01:08:44.9058271Z Updating files:  52% (8492/16330)
+2026-12-13T01:08:44.9227623Z Updating files:  53% (8655/16330)
+2026-12-13T01:08:44.9290311Z Updating files:  54% (8819/16330)
+2026-12-13T01:08:44.9528256Z Updating files:  55% (8982/16330)
+2026-12-13T01:08:44.9701584Z Updating files:  56% (9145/16330)
+2026-12-13T01:08:44.9943657Z Updating files:  57% (9309/16330)
+2026-12-13T01:08:45.1286057Z Updating files:  58% (9472/16330)
+2026-12-13T01:08:45.2967463Z Updating files:  59% (9635/16330)
+2026-12-13T01:08:45.4528965Z Updating files:  60% (9798/16330)
+2026-12-13T01:08:45.6107816Z Updating files:  61% (9962/16330)
+2026-12-13T01:08:45.6275274Z Updating files:  62% (10125/16330)
+2026-12-13T01:08:45.6450227Z Updating files:  63% (10288/16330)
+2026-12-13T01:08:45.6899891Z Updating files:  64% (10452/16330)
+2026-12-13T01:08:45.7435565Z Updating files:  65% (10615/16330)
+2026-12-13T01:08:45.8216944Z Updating files:  66% (10778/16330)
+2026-12-13T01:08:45.9516018Z Updating files:  66% (10821/16330)
+2026-12-13T01:08:46.1224114Z Updating files:  67% (10942/16330)
+2026-12-13T01:08:46.1846886Z Updating files:  68% (11105/16330)
+2026-12-13T01:08:46.5258281Z Updating files:  69% (11268/16330)
+2026-12-13T01:08:46.5349798Z Updating files:  70% (11431/16330)
+2026-12-13T01:08:46.5462477Z Updating files:  71% (11595/16330)
+2026-12-13T01:08:46.5581372Z Updating files:  72% (11758/16330)
+2026-12-13T01:08:46.5704911Z Updating files:  73% (11921/16330)
+2026-12-13T01:08:46.5811040Z Updating files:  74% (12085/16330)
+2026-12-13T01:08:46.5929326Z Updating files:  75% (12248/16330)
+2026-12-13T01:08:46.6010700Z Updating files:  76% (12411/16330)
+2026-12-13T01:08:46.6110883Z Updating files:  77% (12575/16330)
+2026-12-13T01:08:46.6198202Z Updating files:  78% (12738/16330)
+2026-12-13T01:08:46.6290611Z Updating files:  79% (12901/16330)
+2026-12-13T01:08:46.6348254Z Updating files:  80% (13064/16330)
+2026-12-13T01:08:46.6427614Z Updating files:  81% (13228/16330)
+2026-12-13T01:08:46.6530194Z Updating files:  82% (13391/16330)
+2026-12-13T01:08:46.6622544Z Updating files:  83% (13554/16330)
+2026-12-13T01:08:46.6746975Z Updating files:  84% (13718/16330)
+2026-12-13T01:08:46.6884906Z Updating files:  85% (13881/16330)
+2026-12-13T01:08:46.7183074Z Updating files:  86% (14044/16330)
+2026-12-13T01:08:46.7288048Z Updating files:  87% (14208/16330)
+2026-12-13T01:08:46.7372684Z Updating files:  88% (14371/16330)
+2026-12-13T01:08:46.7469089Z Updating files:  89% (14534/16330)
+2026-12-13T01:08:46.7564690Z Updating files:  90% (14697/16330)
+2026-12-13T01:08:46.7757388Z Updating files:  91% (14861/16330)
+2026-12-13T01:08:46.7949102Z Updating files:  92% (15024/16330)
+2026-12-13T01:08:46.8050087Z Updating files:  93% (15187/16330)
+2026-12-13T01:08:46.8140287Z Updating files:  94% (15351/16330)
+2026-12-13T01:08:46.8182793Z Updating files:  95% (15514/16330)
+2026-12-13T01:08:46.8244127Z Updating files:  95% (15586/16330)
+2026-12-13T01:08:46.8326850Z Updating files:  96% (15677/16330)
+2026-12-13T01:08:46.8406298Z Updating files:  97% (15841/16330)
+2026-12-13T01:08:46.8717024Z Updating files:  98% (16004/16330)
+2026-12-13T01:08:46.8805148Z Updating files:  99% (16167/16330)
+2026-12-13T01:08:46.8805762Z Updating files: 100% (16330/16330)
+2026-12-13T01:08:46.8996403Z Updating files: 100% (16330/16330), done.
+2026-12-13T01:08:46.8996856Z Note: switching to 'refs/remotes/pull/996/merge'.
+2026-12-13T01:08:46.8997279Z 
+2026-12-13T01:08:46.8997478Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T01:08:46.8998023Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T01:08:46.8998766Z state without impacting any branches by switching back to a branch.
+2026-12-13T01:08:46.8999092Z 
+2026-12-13T01:08:46.8999333Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T01:08:46.8999954Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T01:08:46.9000240Z 
+2026-12-13T01:08:46.9000416Z   git switch -c <new-branch-name>
+2026-12-13T01:08:46.9000825Z 
+2026-12-13T01:08:46.9000976Z Or undo this operation with:
+2026-12-13T01:08:46.9001199Z 
+2026-12-13T01:08:46.9001319Z   git switch -
+2026-12-13T01:08:46.9001495Z 
+2026-12-13T01:08:46.9001811Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T01:08:46.9002162Z 
+2026-12-13T01:08:46.9002548Z HEAD is now at c6daf05 Merge 9c098a8f3a95c6c55111f7c0becbc247c8206805 into 05e8049054bc3b7ef8c87a809ffd1c57fcba972e
+2026-12-13T01:08:46.9697474Z ##[endgroup]
+2026-12-13T01:08:46.9729031Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T01:08:46.9754943Z c6daf053171f73159a0633f76bb4b2c80f61bd94
+2026-12-13T01:08:46.9924653Z ##[group]Run set -euo pipefail
+2026-12-13T01:08:46.9925093Z [36;1mset -euo pipefail[0m
+2026-12-13T01:08:46.9925489Z [36;1mpython3 tools/ci/run_timed_command.py --policy-key operation_seconds \[0m
+2026-12-13T01:08:46.9926008Z [36;1m  --label native-budget-plan --output-dir build/native-policy/budget-command -- \[0m
+2026-12-13T01:08:46.9926553Z [36;1m  python3 tools/ci/native_execution_policy.py matrix --output build/native-policy/matrix.json[0m
+2026-12-13T01:08:46.9927056Z [36;1mprintf 'matrix=%s\n' "$(cat build/native-policy/matrix.json)" >> "$GITHUB_OUTPUT"[0m
+2026-12-13T01:08:46.9927575Z [36;1mpython3 tools/ci/native_execution_policy.py inventory --output build/native-policy/budgets.json[0m
+2026-12-13T01:08:47.3624122Z shell: /usr/bin/bash -e {0}
+2026-12-13T01:08:47.3624652Z env:
+2026-12-13T01:08:47.3624884Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:08:47.3625127Z ##[endgroup]
+2026-12-13T01:08:48.3967248Z {"include":[{"suite":"tsan","job_minutes":180,"family_seconds":7880},{"suite":"native-normal","job_minutes":350,"family_seconds":19140},{"suite":"asan-ubsan","job_minutes":180,"family_seconds":7880},{"suite":"worldgen","job_minutes":333,"family_seconds":18120},{"suite":"soliding-normal","job_minutes":284,"family_seconds":15160},{"suite":"soliding-asan","job_minutes":223,"family_seconds":11520},{"suite":"presentation-domain","job_minutes":180,"family_seconds":7880}]}
+2026-12-13T01:08:48.3969922Z EXECUTION_TIMING native-budget-plan: passed 0.075s exit=0
+2026-12-13T01:08:48.4300257Z {"schema":"native-execution-budgets-v1","execution_policy":{"schema_version":1,"policy_id":"github-hosted-complete-execution-v1","scale":1.0,"watchdogs":{"main_ack_seconds":600.0,"graphical_case_seconds":1200.0,"godot_import_seconds":1200.0,"operation_seconds":300.0,"complex_fixture_seconds":3600.0,"hosted_job_minutes":180.0,"diagnostic_capture_seconds":30.0,"terminate_grace_seconds":10.0,"native_suite_seconds":7200.0,"native_compile_seconds":3600.0,"native_case_seconds":3600.0,"dependency_prepare_seconds":1200.0,"aggregate_headroom_seconds":600.0,"ordinary_case_seconds":1200.0,"godot_job_minutes":360.0,"godot_setup_seconds":4200.0,"godot_metadata_seconds":900.0},"advisories":{"warning_ratio":1.5,"prominent_ratio":2.0,"rolling_window":10,"minimum_baseline_samples":3,"drift_window":5,"drift_ratio":1.2},"path":"godot/tests/support/ci_execution_policy.json","sha256":"9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"},"physics_invocations":158,"physics_dispatch_workers":8,"physics_dispatch_waves":20,"families":{"tsan":{"commands":[{"label":"build-tests-tsan","policy_key":"native_compile_seconds","command":["make","build/tests_tsan"],"timeout_seconds":3600},{"label":"tests-tsan","policy_key":"native_case_seconds","command":["env","TSAN_OPTIONS=halt_on_error=1","./build/tests_tsan"],"timeout_seconds":3600}],"family_timeout_seconds":7880,"hosted_job_minutes":180},"native-normal":{"commands":[{"label":"c-header-check","policy_key":"operation_seconds","command":["make","c-header-check"],"timeout_seconds":300},{"label":"build-tests","policy_key":"native_compile_seconds","command":["make","build/tests"],"timeout_seconds":3600},{"label":"tests","policy_key":"native_case_seconds","command":["./build/tests"],"timeout_seconds":3600},{"label":"shared","policy_key":"native_compile_seconds","command":["make","shared"],"timeout_seconds":3600},{"label":"build-benchmark","policy_key":"native_compile_seconds","command":["make","build/benchmark"],"timeout_seconds":3600},{"label":"benchmark","policy_key":"native_case_seconds","command":["./build/benchmark"],"timeout_seconds":3600}],"family_timeout_seconds":19140,"hosted_job_minutes":350},"asan-ubsan":{"commands":[{"label":"build-tests-sanitized","policy_key":"native_compile_seconds","command":["make","build/tests_sanitized"],"timeout_seconds":3600},{"label":"tests-sanitized","policy_key":"native_case_seconds","command":["env","ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1","UBSAN_OPTIONS=halt_on_error=1","./build/tests_sanitized"],"timeout_seconds":3600}],"family_timeout_seconds":7880,"hosted_job_minutes":180},"worldgen":{"commands":[{"label":"physics-characterisation-sanitize","policy_key":"native_case_seconds","command":["env","ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1","UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1","make","physics-characterisation-sanitize"],"timeout_seconds":10200},{"label":"worldgen-test","policy_key":"native_case_seconds","command":["/usr/bin/time","-v","make","-j2","--output-sync=target","worldgen-test"],"timeout_seconds":3600},{"label":"worldgen-sanitize","policy_key":"native_case_seconds","command":["env","ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1","UBSAN_OPTIONS=halt_on_error=1","/usr/bin/time","-v","make","-j2","--output-sync=target","worldgen-sanitize"],"timeout_seconds":3600}],"family_timeout_seconds":18120,"hosted_job_minutes":333},"soliding-normal":{"commands":[{"label":"soliding-test","policy_key":"native_case_seconds","command":["make","soliding-test"],"timeout_seconds":3600},{"label":"soliding-benchmark-smoke","policy_key":"native_case_seconds","command":["make","soliding-benchmark-smoke"],"timeout_seconds":3600},{"label":"soliding-stage3b-validation-apparatus-test","policy_key":"native_case_seconds","command":["make","soliding-stage3b-validation-apparatus-test"],"timeout_seconds":3600},{"label":"soliding-stage3-cost-smoke","policy_key":"native_case_seconds","command":["make","soliding-stage3-cost-smoke"],"timeout_seconds":3600}],"family_timeout_seconds":15160,"hosted_job_minutes":284},"soliding-asan":{"commands":[{"label":"build-settled-regions-sanitized","policy_key":"native_compile_seconds","command":["/usr/bin/time","-v","make","build/test_settled_regions_sanitized"],"timeout_seconds":3600},{"label":"build-soliding-sanitized","policy_key":"native_compile_seconds","command":["make","build/test_soliding_lifecycle_sanitized","build/test_settled_discovery_sanitized","build/test_settled_regions_sanitized","build/test_settled_world_discovery_sanitized","build/test_stage3b_runtime_storage_sanitized","build/test_stage3b_bounded_spatial_index_sanitized","build/test_stage3b_sparse_mutation_witness_sanitized","build/test_stage3b_sparse_activity_deadline_sanitized"],"timeout_seconds":3600},{"label":"soliding-sanitize","policy_key":"native_case_seconds","command":["env","ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1","UBSAN_OPTIONS=halt_on_error=1","make","soliding-sanitize"],"timeout_seconds":3600}],"family_timeout_seconds":11520,"hosted_job_minutes":223},"presentation-domain":{"commands":[{"label":"presentation-domain-test","policy_key":"native_case_seconds","command":["make","presentation-domain-test"],"timeout_seconds":3600},{"label":"presentation-domain-sanitize","policy_key":"native_case_seconds","command":["env","ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1","UBSAN_OPTIONS=halt_on_error=1","make","presentation-domain-sanitize"],"timeout_seconds":3600}],"family_timeout_seconds":7880,"hosted_job_minutes":180}}}
+2026-12-13T01:08:48.4379527Z ##[group]Run set -euo pipefail
+2026-12-13T01:08:48.4379889Z [36;1mset -euo pipefail[0m
+2026-12-13T01:08:48.4380377Z [36;1mfor check in check_ci_provider_policy test_ci_provider_policy test_native_shards test_worldgen_build_inventory test_native_watchdogs; do[0m
+2026-12-13T01:08:48.4381237Z [36;1m  python3 tools/ci/run_timed_command.py --policy-key operation_seconds \[0m
+2026-12-13T01:08:48.4381689Z [36;1m    --label "$check" --output-dir "build/native-policy/$check" -- \[0m
+2026-12-13T01:08:48.4382030Z [36;1m    python3 "tools/ci/$check.py"[0m
+2026-12-13T01:08:48.4382292Z [36;1mdone[0m
+2026-12-13T01:08:48.4408509Z shell: /usr/bin/bash -e {0}
+2026-12-13T01:08:48.4408779Z env:
+2026-12-13T01:08:48.4409005Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:08:48.4409259Z ##[endgroup]
+2026-12-13T01:08:49.6016058Z {
+2026-12-13T01:08:49.6016570Z   "status": "passed",
+2026-12-13T01:08:49.6017449Z   "scope": "active CI provider and runner routing",
+2026-12-13T01:08:49.6018208Z   "errors": [],
+2026-12-13T01:08:49.6018659Z   "policy": {
+2026-12-13T01:08:49.6019125Z     "routine_provider": "GitHub-hosted Actions",
+2026-12-13T01:08:49.6019961Z     "external_provider_config": "forbidden unless policy is explicitly changed",
+2026-12-13T01:08:49.6020967Z     "runner_indirection": "forbidden"
+2026-12-13T01:08:49.6021275Z   }
+2026-12-13T01:08:49.6021548Z }
+2026-12-13T01:08:49.6021881Z EXECUTION_TIMING check_ci_provider_policy: passed 0.218s exit=0
+2026-12-13T01:08:50.7671910Z ......
+2026-12-13T01:08:50.7672534Z ----------------------------------------------------------------------
+2026-12-13T01:08:50.7673612Z Ran 6 tests in 0.002s
+2026-12-13T01:08:50.7673903Z 
+2026-12-13T01:08:50.7674056Z OK
+2026-12-13T01:08:50.7674577Z EXECUTION_TIMING test_ci_provider_policy: passed 0.217s exit=0
+2026-12-13T01:08:57.5031539Z .......................................................
+2026-12-13T01:08:57.5032316Z ----------------------------------------------------------------------
+2026-12-13T01:08:57.5033012Z Ran 55 tests in 5.545s
+2026-12-13T01:08:57.5033352Z 
+2026-12-13T01:08:57.5033551Z OK
+2026-12-13T01:08:57.5034061Z EXECUTION_TIMING test_native_shards: passed 5.773s exit=0
+2026-12-13T01:09:16.6009611Z .......................
+2026-12-13T01:09:16.6010046Z ----------------------------------------------------------------------
+2026-12-13T01:09:16.6010790Z Ran 23 tests in 18.040s
+2026-12-13T01:09:16.6011018Z 
+2026-12-13T01:09:16.6011099Z OK
+2026-12-13T01:09:16.6011373Z EXECUTION_TIMING test_worldgen_build_inventory: passed 18.159s exit=0
+2026-12-13T01:09:26.1267082Z .........................
+2026-12-13T01:09:26.1267608Z ----------------------------------------------------------------------
+2026-12-13T01:09:26.1268003Z Ran 25 tests in 8.486s
+2026-12-13T01:09:26.1268143Z 
+2026-12-13T01:09:26.1268236Z OK
+2026-12-13T01:09:26.1268514Z EXECUTION_TIMING test_native_watchdogs: passed 8.590s exit=0
+2026-12-13T01:09:26.1402018Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T01:09:26.1402370Z with:
+2026-12-13T01:09:26.1402594Z   name: native-policy-49049202710-1
+2026-12-13T01:09:26.1402873Z   path: build/native-policy/
+2026-12-13T01:09:26.1403165Z   if-no-files-found: error
+2026-12-13T01:09:26.1403435Z   retention-days: 90
+2026-12-13T01:09:26.1403774Z   compression-level: 6
+2026-12-13T01:09:26.1403999Z   overwrite: false
+2026-12-13T01:09:26.1404227Z   include-hidden-files: false
+2026-12-13T01:09:26.1404473Z env:
+2026-12-13T01:09:26.1404673Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-13T01:09:26.1404928Z ##[endgroup]
+2026-12-13T01:09:26.2668761Z (node:4063) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T01:09:26.2669323Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T01:09:26.2749484Z With the provided path, there will be 20 files uploaded
+2026-12-13T01:09:26.2753315Z Artifact name is valid!
+2026-12-13T01:09:26.2753765Z Root directory input is valid!
+2026-12-13T01:09:26.7859926Z Beginning upload of artifact content to blob storage
+2026-12-13T01:09:26.8142074Z (node:4063) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T01:09:27.2316120Z Uploaded bytes 18617
+2026-12-13T01:09:27.3187387Z Finished uploading artifact content to blob storage!
+2026-12-13T01:09:27.3188039Z SHA256 digest of uploaded artifact zip is 6f0a94ad50c64749cfb3d6339fa97dd5b078730054554e14f4ae24e3f18c3064
+2026-12-13T01:09:27.3188645Z Finalizing artifact upload
+2026-12-13T01:09:27.7013060Z Artifact native-policy-49049202710-1.zip successfully finalized. Artifact ID 16648796108
+2026-12-13T01:09:27.7013787Z Artifact native-policy-49049202710-1 has been successfully uploaded! Final size is 18617 bytes. Artifact ID is 16648796108
+2026-12-13T01:09:27.7016463Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/49049202710/artifacts/16648796108
+2026-12-13T01:09:27.7199219Z Post job cleanup.
+2026-12-13T01:09:27.7871903Z [command]/usr/bin/git version
+2026-12-13T01:09:27.7891215Z git version 2.56.1
+2026-12-13T01:09:27.7915680Z Temporarily overriding HOME='/home/runner/work/_temp/7136bcbe-77f8-4a7b-a7f8-5086fa2b172d' before making global git config changes
+2026-12-13T01:09:27.7916720Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T01:09:27.7919686Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-13T01:09:27.7947938Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T01:09:27.7972589Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T01:09:27.8172981Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T01:09:27.8191715Z http.https://github.com/.extraheader
+2026-12-13T01:09:27.8204242Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T01:09:27.8224981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T01:09:27.8550415Z Evaluate and set job outputs
+2026-12-13T01:09:27.8559652Z Set output 'matrix'
+2026-12-13T01:09:27.8562330Z Cleaning up orphan processes
+2026-12-13T01:09:27.8833132Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

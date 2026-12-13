@@ -1,0 +1,113 @@
+{
+  "command_outputs": {
+    "commands/soliding-benchmark-smoke/command.log": {
+      "bytes": 2449,
+      "sha256": "e2f2a7b84694d78e174cfdb736e153af269b9da12262e5bfdf9f8f5cb49730fc"
+    },
+    "commands/soliding-benchmark-smoke/performance.jsonl": {
+      "bytes": 3387,
+      "sha256": "79e89d4d14b1c0408bdaaacdff178b3db38cad3630198b15784a913e7a3048df"
+    },
+    "commands/soliding-benchmark-smoke/receipt.json": {
+      "bytes": 2139,
+      "sha256": "90f4ba34a0f8ec307bbe8188a49cfff7fb259a49cae38be7dcd0a80b3943150a"
+    },
+    "commands/soliding-stage3-cost-smoke/command.log": {
+      "bytes": 6842,
+      "sha256": "1f703b3c574adbcf2a2001ce2be70d1fd851993d325377e6373c2c3111d237e2"
+    },
+    "commands/soliding-stage3-cost-smoke/performance.jsonl": {
+      "bytes": 3465,
+      "sha256": "c00117bd8a292fbb60722aa603d36dc8593e622fa987180ad25919a3f6f3da49"
+    },
+    "commands/soliding-stage3-cost-smoke/receipt.json": {
+      "bytes": 2143,
+      "sha256": "7a26016ad5fece002315ee4736706665218e0e92f3b30f1b5726a5709788f964"
+    },
+    "commands/soliding-stage3b-validation-apparatus-test/command.log": {
+      "bytes": 604,
+      "sha256": "277b290c048b59e25a3cdf41d72d95bba1de3bebfd3051ba27b6e4bdbd3c3f53"
+    },
+    "commands/soliding-stage3b-validation-apparatus-test/performance.jsonl": {
+      "bytes": 2770,
+      "sha256": "9419bbb59cf9b6d05b8b69c6345cbbd96851bfa8dfb53114b8816795783586e4"
+    },
+    "commands/soliding-stage3b-validation-apparatus-test/receipt.json": {
+      "bytes": 2175,
+      "sha256": "548058a387adfa644df6d5d19d6f0af9570e8de8a8ea386031c7d566d3f02b8b"
+    },
+    "commands/soliding-test/command.log": {
+      "bytes": 8189,
+      "sha256": "4e02cca274752f59814d02eb1ff66b0a64a4a400e864538761fca3a1209be0c3"
+    },
+    "commands/soliding-test/performance.jsonl": {
+      "bytes": 2742,
+      "sha256": "433a3d3b6f0dc3dd2a3f6c945444aeb5b508c5c914f204fc5416b3f09b94cefa"
+    },
+    "commands/soliding-test/receipt.json": {
+      "bytes": 2118,
+      "sha256": "7bc5cdd66eae34dbdb2570a2d3b5b8386e75286b7f86f9f204d2442285d8c24b"
+    },
+    "family/command.log": {
+      "bytes": 18415,
+      "sha256": "762ba78c61cf6636ccd9a1ef8b5d5ab7339d617455485f2ec84e2482cc5f5b71"
+    },
+    "family/performance.jsonl": {
+      "bytes": 4089,
+      "sha256": "e1d51b94b6227d06b8236b005354b680d24e8b7ef69702ac803552bff20079b8"
+    },
+    "family/receipt.json": {
+      "bytes": 2201,
+      "sha256": "bfe4962055c2d13b9d88c7fc261f9dda9b467a7accaf01987a88a5b96e35b72f"
+    }
+  },
+  "errors": [],
+  "event_sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+  "exit_code_sha256": {
+    "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "exit_codes": {
+    "family": 0,
+    "log_capture": 0
+  },
+  "job_outcome": "success",
+  "log_bytes": 18679,
+  "log_present": true,
+  "log_sha256": "3934da4c43a032471caad68f0499f8748d08f17571f31291f19d6f31061dba67",
+  "run_attempt": 1,
+  "run_id": 49049202710,
+  "runner_os": "Linux",
+  "schema": "cybersand-native-shard-v2",
+  "scientific_outputs": {
+    "stage3b-validation-plan-smoke.json": {
+      "bytes": 331774,
+      "sha256": "272dd33d85f21b325e10ddbe7af923a0abb6615648fbc0ec01a9bf1eb9cc4fc1"
+    },
+    "stage3b-validation-synthetic-smoke.json": {
+      "bytes": 873588,
+      "sha256": "627fa711e4fa8d49d9229e9a3450f4c3bf6b3faac42441dcc406f20ed89f8a85"
+    }
+  },
+  "source_delta_paths": [],
+  "source_fingerprints": {
+    "command_runner": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+    "execution_policy": "cb03373ab659dca1214afa2d1a1783ef19d1ea60dc9c4e84ad0f66ea60c2cd90",
+    "makefile": "d6a7fccb6ad4c9f4a219ed31ce5467b431cc2cc1570c60d336bd7fa87428c105",
+    "native_execution_policy": "2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d",
+    "native_family": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+    "native_watchdog_tests": "3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b",
+    "physics_cli": "ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908",
+    "presentation_domain_header": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+    "presentation_domain_test": "4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a",
+    "test_registry": "f7af44a1e0aaebb189fcc0af5abc7f98d2e845dbb5a7638947b06e3ea21e235d",
+    "verifier": "04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50",
+    "verifier_tests": "ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00",
+    "watchdog_policy": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+    "workflow": "480462e572e4c6ad8d2cd32be341d839e3c8557c3669a90f5a027f75e8ab02cd",
+    "worldgen_inventory": "1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7"
+  },
+  "source_sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+  "source_tree": "980d1f12379312a9f14872667d22daf296bf085d",
+  "suite": "soliding-normal"
+}

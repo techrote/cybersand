@@ -1,0 +1,40 @@
+{
+  "sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+  "node_id": "C_kwDOUHiL-9oAKGM2ZGFmMDUzMTcxZjczMTU5YTA2MzNmNzZiYjRiMmM4MGY2MWJkOTQ",
+  "url": "https://api.github.com/repos/techrote/cybersand/git/commits/c6daf053171f73159a0633f76bb4b2c80f61bd94",
+  "html_url": "https://github.com/techrote/cybersand/commit/c6daf053171f73159a0633f76bb4b2c80f61bd94",
+  "author": {
+    "name": "tom",
+    "email": "261801702+techrote@users.noreply.github.com",
+    "date": "2026-12-13T01:05:28Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-13T01:05:28Z"
+  },
+  "tree": {
+    "sha": "980d1f12379312a9f14872667d22daf296bf085d",
+    "url": "https://api.github.com/repos/techrote/cybersand/git/trees/980d1f12379312a9f14872667d22daf296bf085d"
+  },
+  "message": "Merge 9c098a8f3a95c6c55111f7c0becbc247c8206805 into 05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "parents": [
+    {
+      "sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/commits/05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "html_url": "https://github.com/techrote/cybersand/commit/05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+    },
+    {
+      "sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/commits/9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "html_url": "https://github.com/techrote/cybersand/commit/9c098a8f3a95c6c55111f7c0becbc247c8206805"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHe9YCRC1aQ7uu5UhlAAAMM4QAF2FP0vhYFUScUk/6Lx0fxRv\ncBDjCl+69WOL+pM0UKZ+3Mstc2NW3Sp11/DKfwVrLCYZDNl0W0RkKQxIVnfzOY2e\ncWzhyRY8wWizvJ3/cCXb4LLVFLBqDpE9ucLzQ+ZQ9CRE1reptu+I/q0WOAIkg52r\nrOpYRzqm/3VpBlrmBi6c6Nxuus7hZXZJ3oNH8QfUcvG6bb8vMr2N9gJJPbMB/SF9\nLao8QhG/3JaUbe1aAlgot177Khp4kXn/s5JFEfIUA7TMRqTbEWcOTjHiwAYswFkE\nzIHi0QVVnff4afKi0jivutindu0+dHY0UrGlWfH1diSzomJ3SeSFqjRMEYBxSvkh\nHr2WfI+1HE26A1t7siCiNM4UyH+5fmxbqFGQpw6fVqJv9U6uHXFsW5sWIOywgWKj\nv6GLmvrxhZslcoeoLy/BqvXB5B2TQ7xPiVjOBCwLHNUBBRTO8QUyBCnhJUnAA7og\n7zSGYlVLgIRuMj4uDQppP80MSiBgAVR0KYncojFoWxRzuEEZdnCiCgMQ8AuDwbc/\nulwtsBjMfp/CIqmZwqhc2r58r8vkskAb8hIV/8w7x80I+vEVgx3RjJGWn2GnDDa6\nBZDGyg8zYdm1AIubOEdsyzMAXH8mAQStNE2ST4JusahGeZ9KWWadpv6NAc0ZnbaG\nDToYApC8O8KakZ7o4sLE\n=Bdpa\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 980d1f12379312a9f14872667d22daf296bf085d\nparent 05e8049054bc3b7ef8c87a809ffd1c57fcba972e\nparent 9c098a8f3a95c6c55111f7c0becbc247c8206805\nauthor tom <261801702+techrote@users.noreply.github.com> 1797123928 +0000\ncommitter GitHub <noreply@github.com> 1797123928 +0000\n\nMerge 9c098a8f3a95c6c55111f7c0becbc247c8206805 into 05e8049054bc3b7ef8c87a809ffd1c57fcba972e\n",
+    "verified_at": "2026-12-13T01:05:29Z"
+  }
+}
