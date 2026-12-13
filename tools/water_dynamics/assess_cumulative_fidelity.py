@@ -35,6 +35,33 @@ RUNTIME_SHA256 = "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681
 ENGINE_SHA256 = "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
 PROBE_SHA256 = "04b4cf48d45a23f1d58874a52a553296cc9b7824d6d5ba5977a52cdf4b319aa1"
 RAPIER_SHA256 = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+# Exact admission-013 successors, independently authenticated and source-reviewed.
+# The historical producer/review above remain valid; all other bytes refuse.
+SUCCESSOR_PRODUCER = "5f588bd3814366ba01bdc3ed602711acd4841ceb"
+SUCCESSOR_PRODUCER_TREE = "6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d"
+SUCCESSOR_RUNTIME_SHA256 = "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af"
+SUCCESSOR_INPUT_DELTA = {
+    "godot/native_extension/object_shard_m5_native_boundary.inc": {
+        "before": "a85d3d420c90b025f2bda1d538dddbca59ded8e9911bf86cec29382327fcddd1",
+        "after": "e11d75fdb375d477b73f3c46ec1a53a57e9ce14c1bd05015873570a81e4e388a"
+    },
+    "tools/objectshard_m5/native_debris/owner_contact.hpp": {
+        "before": "242c3cc3cbf4040d839b2cff56a9367adc47fcd4079365e872904e6ae9ede1de",
+        "after": "b70e10c7841715c0a8c9e39303d36247f5cbdf4a6d2c639abceb4cfc0c6883e2"
+    },
+    "tools/objectshard_m5/native_debris/owner_contact_qualification.inc": {
+        "before": "bdd93a8467072bc914fed95466ce152a612368b51727dcaa0e0db057c5bb3d95",
+        "after": "1cfca1d2fdf8cc531e8d6aa1cd681306781042a1ac67d96c7f982fb65b9387b8"
+    },
+    "tools/objectshard_m5/native_debris/world_lane.hpp": {
+        "before": "86b590fa6875711815f4385e4db41cf96647f3c7c21f2249a72c6a3b6db48680",
+        "after": "33012d389d27f6ae334de532a89f7e9e9809f82b522c42316ab6a9d5855ce9a0"
+    }
+}
+POSE_SUCCESSOR_SHA256 = "56ecd2282fccb2f2ec58a3cc03e24505c7f672e56be5e1483ade00278e6391ce"
+POSE_SUCCESSOR_GIT_BLOB = "9c579d002ec2e172825c08b323978b3ce38ad625"
+POSE_BEFORE = "\t\tif initialized and (initial.display_poses[slot] != pose or initial.bodies[slot].instance_id != member.instance_id \\\n"
+POSE_AFTER = "\t\t# pack_sample() records a canonical rigid basis reconstructed from the\n\t\t# actual server angle. Compare that same representation exactly; raw\n\t\t# PhysicsServer bases can differ by a float ULP after reconstruction.\n\t\t# The published owner pose below remains the unmodified server readback.\n\t\tif initialized and (initial.display_poses[slot] != Transform2D(pose.get_rotation(),pose.origin) \\\n\t\t\t\tor initial.bodies[slot].instance_id != member.instance_id \\\n"
 LABELS = (
     "reference-import", "candidate-import", "reference-original-apply",
     "reference-launch", "candidate-launch", "candidate-pf-return",
@@ -202,7 +229,7 @@ def derive_catalogue(blobs: Mapping[str, bytes]) -> dict:
 
 
 def reviewed_main_successor(base: bytes, current: bytes) -> dict:
-    """Admit only the separately reviewed two-helper STRATA ownership repair."""
+    """Admit only exact reviewed STRATA and canonical-pose source successors."""
     boundary = review()["application_source_successor"]
     require(boundary["kind"] == "strata-palette-owner-handoff-v1" and
             boundary["path"] == "godot/scripts/main.gd" and
@@ -217,19 +244,33 @@ def reviewed_main_successor(base: bytes, current: bytes) -> dict:
     require(digest(expected) == boundary["after_sha256"] and
             hashlib.sha1(b"blob " + str(len(expected)).encode() + b"\0" + expected).hexdigest() == boundary["after_git_blob"],
             "STRATA source successor is not the exact reviewed blob")
-    require(current in (base, expected), "Unknown Main source outside the bounded STRATA repair")
-    return {"path": boundary["path"], "before_sha256": boundary["before_sha256"],
+    require(expected.decode().count(POSE_BEFORE) == 1, "Canonical-pose predecessor anchor differs")
+    pose_successor = expected.decode().replace(POSE_BEFORE, POSE_AFTER, 1).encode()
+    require(digest(pose_successor) == POSE_SUCCESSOR_SHA256 and
+            hashlib.sha1(b"blob " + str(len(pose_successor)).encode() + b"\0" + pose_successor).hexdigest() == POSE_SUCCESSOR_GIT_BLOB,
+            "Canonical-pose successor is not the exact reviewed blob")
+    require(current in (base, expected, pose_successor), "Unknown Main source outside the bounded reviewed repairs")
+    result = {"path": boundary["path"], "before_sha256": boundary["before_sha256"],
             "reviewed_successor_sha256": boundary["after_sha256"], "actual_sha256": digest(current),
             "selected": "original-q3" if current == base else boundary["kind"],
             "scope": boundary["scope"]}
+    if current == pose_successor:
+        result.update(selected="canonical-rigid-pose-comparison-v1",
+                      canonical_pose_successor_sha256=POSE_SUCCESSOR_SHA256,
+                      scope="Exact STRATA handoff followed only by the reviewed canonical rigid-basis comparison; raw owner pose and all Water methods remain unchanged.")
+    return result
 
 
 def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_commit: str,
                  candidate_tree: str) -> dict:
     approved = review(); pins = approved["source_sha256"]
-    require(digest(files["candidate-runtime.json"]) == RUNTIME_SHA256, "Candidate producer receipt changed")
+    runtime_sha = digest(files["candidate-runtime.json"])
+    producers = {RUNTIME_SHA256: (PRODUCER, PRODUCER_TREE),
+                 SUCCESSOR_RUNTIME_SHA256: (SUCCESSOR_PRODUCER, SUCCESSOR_PRODUCER_TREE)}
+    require(runtime_sha in producers, "Candidate producer receipt changed")
+    producer, producer_tree = producers[runtime_sha]
     runtime = payload(files["candidate-runtime.json"])
-    require(runtime["source_commit"] == PRODUCER and runtime["source_tree"] == PRODUCER_TREE and
+    require(runtime["source_commit"] == producer and runtime["source_tree"] == producer_tree and
             runtime["status"] == "PASS" and runtime["platform"] == "windows", "Wrong genuine Windows producer")
     reference_runtime = payload(files["reference-runtime/PUBPRES-RUNTIME.json"])
     reference_provenance = payload(files["reference-runtime/candidate-provenance.json"])
@@ -243,7 +284,7 @@ def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_com
             reference_runtime["toolchain_drift_allowed"] is False, "Original runtime build failed or changed")
     compiled = runtime["compiled_inputs_sha256"]; definition = runtime["native_definition_inputs_sha256"]
     require(len(compiled) == 299 and len(definition) == 52, "Frozen producer input population changed")
-    identities = {"reference": strict.REFERENCE_SHA, "baseline": BASELINE, "candidate": candidate_commit, "producer": PRODUCER}
+    identities = {"reference": strict.REFERENCE_SHA, "baseline": BASELINE, "candidate": candidate_commit, "producer": producer}
     source_files, identities_record = {}, {}
     app_boundary = approved["application_source_successor"]
     original_main = committed(source_root, app_boundary["base_source_commit"], (app_boundary["path"],))[app_boundary["path"]]
@@ -252,7 +293,7 @@ def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_com
         tree = git(source_root, "rev-parse", commit + "^{tree}").decode().strip()
         if label == "candidate": require(tree == candidate_tree, "Qualified candidate tree mismatch")
         if label == "reference": require(tree == strict.REFERENCE_TREE, "Original tree mismatch")
-        if label == "producer": require(tree == PRODUCER_TREE, "Producer tree mismatch")
+        if label == "producer": require(tree == producer_tree, "Producer tree mismatch")
         paths = set(pins.get(label, {}))
         if label in ("candidate", "producer"): paths.update(compiled); paths.update(definition)
         if label == "reference": paths.update(original_inputs)
@@ -271,6 +312,19 @@ def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_com
             require(digest(blobs[strict.FIXTURE]) == strict.FIXTURE_SHA256, "Committed owner fixture changed")
         identities_record[label] = {"commit": commit, "tree": tree,
                                     "files_sha256": {path: digest(raw) for path, raw in blobs.items()}}
+    producer_delta = None
+    if producer == SUCCESSOR_PRODUCER:
+        require(git(source_root, "rev-parse", PRODUCER + "^{tree}").decode().strip() == PRODUCER_TREE,
+                "Historical producer tree changed")
+        input_paths = set(compiled) | set(definition)
+        predecessor = committed(source_root, PRODUCER, input_paths)
+        producer_delta = {}
+        for path in sorted(input_paths):
+            before = predecessor[path].replace(b"\r\n", b"\n")
+            after = source_files["producer"][path].replace(b"\r\n", b"\n")
+            if before != after:
+                producer_delta[path] = {"before": digest(before), "after": digest(after)}
+        require(producer_delta == SUCCESSOR_INPUT_DELTA, "Unreviewed producer input delta")
     for path in pins["baseline"]:
         require(source_files["baseline"][path] == source_files["candidate"][path], "The mandated cumulative catalogue was changed")
     catalogues = {label: derive_catalogue(source_files[label]) for label in ("reference", "candidate")}
@@ -293,8 +347,8 @@ def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_com
             "Historical repair budget differs")
     policy = "native/include/cybersand/liquid_solver_policy.hpp"
     require(source_files["reference"][policy] == source_files["candidate"][policy], "Policy implementation changed")
-    return {"schema": SOURCE_SCHEMA, "review_sha256": REVIEW_SHA256, "sources": identities_record,
-            "runtime_manifest_sha256": RUNTIME_SHA256, "original_runtime_manifest_sha256": original.MEMBERS["PUBPRES-RUNTIME.json"],
+    proof = {"schema": SOURCE_SCHEMA, "review_sha256": REVIEW_SHA256, "sources": identities_record,
+            "runtime_manifest_sha256": runtime_sha, "original_runtime_manifest_sha256": original.MEMBERS["PUBPRES-RUNTIME.json"],
             "compiled_input_counts": {"candidate": 299, "definition": 52, "reference": 116},
             "application_source_review": app_review,
             "catalogues": catalogues,
@@ -303,6 +357,11 @@ def source_proof(files: Mapping[str, bytes], *, source_root: Path, candidate_com
                 "workbench_pressure_large_repair": {"value": True, "source": "the same original/current 1<<28 budget exceeds the new 4Mi readback threshold"},
                 "workbench_pressure_voyages": {"value": False, "source": "new optional checkpoint admission is inactive; original did not contain this capability"}},
             "whole_catalogue_inherited_from_0622": True}
+    if producer_delta is not None:
+        proof["producer_successor_review"] = {"predecessor_commit": PRODUCER,
+            "predecessor_tree": PRODUCER_TREE, "exact_input_delta": producer_delta,
+            "scope": "Previously reviewed same-owner raster-corner contact qualification; no Water solver/catalogue input changed."}
+    return proof
 
 
 def marker(log: str, prefix: str) -> object:
@@ -341,7 +400,7 @@ def assess_files(files: Mapping[str, bytes], *, source_root: Path, candidate_com
     runtime = payload(files["candidate-runtime.json"])
     require(equal(staging["candidate"], {"source_commit": candidate_commit, "source_tree": candidate_tree,
                 "native_sha256": runtime["native_sha256"], "cli_sha256": runtime["cli_sha256"],
-                "runtime_manifest_sha256": RUNTIME_SHA256, "rapier_sha256": RAPIER_SHA256}), "Candidate source/runtime join changed")
+                "runtime_manifest_sha256": proof["runtime_manifest_sha256"], "rapier_sha256": RAPIER_SHA256}), "Candidate source/runtime join changed")
     original_lfs = {}
     pointers = committed(source_root, strict.REFERENCE_SHA, (original.RAPIER, original.CLI))
     for path, pointer in pointers.items():
@@ -435,7 +494,7 @@ def assess_files(files: Mapping[str, bytes], *, source_root: Path, candidate_com
         process_records.append({"label": label, "returncode": 0, "timed_out": False, "stdout_sha256": digest(raw)})
     return {"schema": SCHEMA, "status": "PASS", "errors": [], "candidate_commit": candidate_commit, "candidate_tree": candidate_tree,
             "reference_commit": strict.REFERENCE_SHA, "reference_tree": strict.REFERENCE_TREE,
-            "producer_commit": PRODUCER, "producer_tree": PRODUCER_TREE,
+            "producer_commit": proof["sources"]["producer"]["commit"], "producer_tree": proof["sources"]["producer"]["tree"],
             "strict_comparison_pass": False, "strict_modes": parity["modes"], "strict_errors": [],
             "owner_physical_acceptance": False, "process_count": 8, "processes": process_records,
             "source_proof_sha256": digest(files["development-fidelity-source.json"]),
