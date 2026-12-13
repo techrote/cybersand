@@ -1,0 +1,180 @@
+{
+  "adverse_register": [],
+  "disposition": "Source-matched portable Windows evaluator suitable for Draft/HOLD owner assessment; no full gameplay qualification or merge approval.",
+  "evidence_files": {
+    "artifact-api.json": {
+      "bytes": 880,
+      "sha256": "988034cff47b358c11b00bc7d82265eb02ef00ff08d778410f71f11f209b9bd8"
+    },
+    "audit.json": {
+      "bytes": 8655,
+      "sha256": "7f29522c0bc3155b5c95826da9dac73845d11f322cc0b08bbbc5639007f50601"
+    },
+    "complete-member-ledger.json": {
+      "bytes": 402117,
+      "sha256": "8060fd406df295d6b9a72ee136020b250772d3766de95900cfb4908e0828de81"
+    },
+    "delivery-audit-job.log": {
+      "bytes": 86015,
+      "sha256": "0d6e9b69ad34da47c15bc2d70d9bdce6028318cc85912f72a81e4c904cbfb3b8"
+    },
+    "fresh-native-provenance.json": {
+      "bytes": 88664,
+      "sha256": "ceb831f914cc0149e224fc4e8ec49ae2f3c747d25a61b91aed452a000090fa37"
+    },
+    "native-candidate.json": {
+      "bytes": 28854,
+      "sha256": "5e03a64c2316b105af59b3128f34564e57950115825904cd836df923aa719db8"
+    },
+    "package-manifest.json": {
+      "bytes": 339806,
+      "sha256": "a7294aaa2fcada517166becc377d5449dbfb28bfd672fa9bda7e44a4d2d732bf"
+    },
+    "portable-archive-sidecar.json": {
+      "bytes": 230,
+      "sha256": "d336fd08517c70392a1d06de72e91e0dd50f5cd2f1a4d156cca3ed3ddcdf61eb"
+    },
+    "summary.json": {
+      "bytes": 715,
+      "sha256": "5b8956b17cebc2df3ec48e7ec4c2c8932cfd6553cd29463cdbf3dba0d96f6c76"
+    },
+    "vc-runtime-provenance.json": {
+      "bytes": 3143,
+      "sha256": "4d082a8abd359e3f3ce2a72e3d4d1288fe9ddd7576e0ca3e61aaa070fb87d5fe"
+    },
+    "verified-native-inputs.json": {
+      "bytes": 28900,
+      "sha256": "fb5788f8a3e57ed0843638bb24b507163db0d37ebcfde192ddf0781b796bb698"
+    },
+    "verified-package-source-map.json": {
+      "bytes": 303104,
+      "sha256": "e0b8e102551ffd95d34397c6698566c472a76b97c583b23d823d26f8177b606a"
+    }
+  },
+  "gameplay_qualification_complete": false,
+  "hosted_audit": {
+    "adverse_count": 0,
+    "audit_sha256": "7f29522c0bc3155b5c95826da9dac73845d11f322cc0b08bbbc5639007f50601",
+    "checks_passed": 47,
+    "evidence_artifact_id": 16674702439,
+    "job_id": 151070921884,
+    "run_id": 49111131016,
+    "workflow_commit": "f87937f7f48ca3a6e14b793181b5d3a241e6d923"
+  },
+  "merge_approved": false,
+  "passed_review_checks": 19,
+  "physical_windows_acceptance": false,
+  "portable": {
+    "download_url": "https://github.com/techrote/cybersand/actions/runs/49109616496/artifacts/16674462019",
+    "expanded_bytes": 244454971,
+    "generated_command_launchers": 16,
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "inner_archive": {
+      "member": "CyberSand-PixelFlyers-ae8e0fe99842-Windows.zip",
+      "sha256": "b499d40b60762cfd8f60b85a2a255afcf0415d92754481084827d570b2db87ba",
+      "size": 103218986
+    },
+    "manifest_members": 2539,
+    "members": 2540,
+    "native_sha256": "301f179a6ac90282115ce3ef919bca4240b0a47a236e1a063b40e8a1553fb78f",
+    "outer_artifact": {
+      "artifact_id": 16674462019,
+      "sha256": "9c5e896ad98f195e01f4e08d3b476f707b5ecf661fbe83c509d90862233abcc4",
+      "size": 103219628
+    },
+    "source_and_fixed_dependency_members": 2520,
+    "vc_runtime_version": "14.44.35211.0"
+  },
+  "review_checks": [
+    {
+      "check": "Audit identity matches independent hosted terminal",
+      "status": "pass"
+    },
+    {
+      "check": "All 47 hosted checks are explicit passes without adverse entries",
+      "status": "pass"
+    },
+    {
+      "check": "Summary and full audit agree on result and frozen source",
+      "status": "pass"
+    },
+    {
+      "check": "Package and audit workflow identities remain distinct",
+      "status": "pass"
+    },
+    {
+      "check": "Outer artifact custody matches exact uploaded candidate",
+      "status": "pass"
+    },
+    {
+      "check": "Inner archive sidecar and hosted digest agree",
+      "status": "pass"
+    },
+    {
+      "check": "Manifest declares exact source and retains Draft HOLD",
+      "status": "pass"
+    },
+    {
+      "check": "Every ledger member is accounted for by the manifest",
+      "status": "pass"
+    },
+    {
+      "check": "Every 2520-entry source map identity agrees with the ledger",
+      "status": "pass"
+    },
+    {
+      "check": "Remaining members are exactly 16 launchers plus four generated records/runtime",
+      "status": "pass"
+    },
+    {
+      "check": "Restored portable ZIP directory matches all member names and sizes",
+      "status": "pass"
+    },
+    {
+      "check": "Four actual embedded manifests match the audited records and ledger",
+      "status": "pass"
+    },
+    {
+      "check": "Actual owner guide and PowerShell entrypoints match the member ledger",
+      "status": "pass"
+    },
+    {
+      "check": "Complete native input and builder records are internally consistent",
+      "status": "pass"
+    },
+    {
+      "check": "Fresh native candidate and provenance retain exact source and output identity",
+      "status": "pass"
+    },
+    {
+      "check": "Fresh native record does not claim inherited qualification",
+      "status": "pass"
+    },
+    {
+      "check": "Critical runtime and license ledger identities match independent pins",
+      "status": "pass"
+    },
+    {
+      "check": "VC runtime receipt belongs to the package run and signed release DLL",
+      "status": "pass"
+    },
+    {
+      "check": "Actual hosted job terminal matches the restored summary exactly",
+      "status": "pass"
+    }
+  ],
+  "reviewed_at_utc": "2026-12-13T12:51:00.096251+00:00",
+  "reviewer": "Specialist B /root/aircraft",
+  "schema": "pixelflyers-independent-delivery-record-review-v1",
+  "scope_and_limits": [
+    "This review independently checked the completed hosted audit, summary, complete file ledger, native/source maps, receipt identities, actual portable ZIP central directory, four embedded manifests and small owner entrypoint files.",
+    "Full ZIP CRC and all member hashing were performed by hosted run 49111131016. This follow-up did not repeat the full 103 MB archive hash, all binary hashes, the Git checkout or an engine launch.",
+    "The earlier frozen-recipe source review and completed hosted audit establish exact source custody; the follow-up checks record consistency and restored delivery identity.",
+    "Actual Windows Authenticode success is recorded by the unchanged Windows stager; this environment did not repeat certificate verification.",
+    "The fresh godot-cpp static library c9aee076eab380ffd9a03e14a75ef09c99fd2861f259db03b81b7da4e7c9ccd3 is not claimed byte-identical to the retained historical M11 archive.",
+    "Gameplay failures, experimental aircraft/material limits and owner physical acceptance remain separate. This review does not supersede or reclassify any application qualification result."
+  ],
+  "source_commit": "ae8e0fe99842be0162051645bd6e3809d9cc5853",
+  "source_tree": "6043923cec7a0a11595ce01b38688612365bf2dd",
+  "status": "review_pass"
+}

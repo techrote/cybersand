@@ -5,179 +5,271 @@ document-kind: guide
 scope: Integrated experimental aircraft recovery, exact donor selection, shared ownership, qualification and delivery status
 canonical-for: [pixelflyers-post976-recovery]
 last-reviewed: 2026-12-13
-related-documents: [../pixelflyers-post976-owner-guide.md, atmosphere.md, ../../research/pixelflyers/post976-recovery-intake.md, ../../architecture/workbench-mechanical-material.md, ../../architecture/data-ownership-and-lifetimes.md]
+related-documents: [../pixelflyers-post976-owner-guide.md, atmosphere.md, delivery.md, ../../research/pixelflyers/post976-recovery-intake.md, ../../architecture/workbench-mechanical-material.md, ../../architecture/data-ownership-and-lifetimes.md]
 ---
 
 # PixelFlyers post-976 atmospheric and aircraft recovery
 
-**Current experimental implementation / Draft / HOLD.** The owner commissioned
-this independent recovery on 13 December 2026, based on admitted main
-`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`, tree
-`2ee4cac36d80d55e6b7292f6ae6b0187cdc51da3`. The assigned branch is
-`renaissance/pixelflyers-post976-atmospheric-recovery-001`. Neither passing
-component tests nor a new evaluator authorizes merging or changing defaults.
-Coordination belongs to [portfolio #997](https://github.com/techrote/cybersand/issues/997).
+**Delivered for assessment; Experimental / Draft / HOLD. Do not merge.**
 
-## Exact recovery and design choices
+[Implementation PR #1013](https://github.com/techrote/cybersand/pull/1013) recovers
+the substantial atmospheric aircraft subsystem on admitted main
+`bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (tree
+`2ee4cac36d80d55e6b7292f6ae6b0187cdc51da3`). Exactly three actual specialists
+owned atmosphere, aircraft and Workbench/qualification, with shared-file
+integration supervised separately. The original mission began at 10:40 UTC on
+13 December 2026 and has a four-hour ceiling.
 
-The admitted PixelFlyers directory contained only `flight_model.gd`. The selected
-recovery restores the existing modular aircraft, atmosphere, payload, physical
-structure, camera, instrumentation and laboratory implementation, with narrow
-adapters into current actors and Workbench. See the
-[donor and adverse-result register](../../research/pixelflyers/post976-recovery-intake.md)
-for exact checkpoints and genuinely executed historical campaigns. The stable
-b0 atmosphere is the comparison reference; latest `9d65055` modules contribute
-reviewed source and retain their failed/inconclusive endurance outcomes.
+The **frozen application and evaluator source** is
+`ae8e0fe99842be0162051645bd6e3809d9cc5853`, tree
+`6043923cec7a0a11595ce01b38688612365bf2dd`. Subsequent commits contain scoped
+qualification workflows and evidence documentation, not changes to this
+application. The [delivery register](delivery.md) gives the verified portable
+ZIP, direct download, complete source identities and continuation priorities.
+
+Both hosted platforms completed **36 of 37 application processes**. The sole
+application failure is the unchanged Pelican damage-attitude threshold.
+Windows native-pad takeoff/landing, rendered galleries, native Lab/input and
+continuous ordinary-input recording passed. Linux standalone native suites
+passed in normal and ASan/UBSan modes. The independent portable archive audit
+passed **47 checks**. These scoped results do not establish owner hardware
+acceptance, severe-storm endurance or complete aircraft-system admission.
+
+## Exact donor recovery and scope
+
+The admitted PixelFlyers directory contained only `flight_model.gd`. Recovery
+restores twenty PixelFlyers modules plus seven atmospheric components, with
+aircraft structure, propulsion, payload, progressive damage, instrumentation,
+camera and laboratory integration. It uses current shared actors and the
+material Workbench.
+
+The [donor and adverse-result register](../../research/pixelflyers/post976-recovery-intake.md)
+identifies the original branches, exact commits and historical campaigns.
+The requested checkpoint is `a76dcbf993a14251582c9fc86a59ad205bfa5019`.
+The stable comparison is `b0acff0546d80acf076e965ea610720314e5f2bc`;
+reviewed closure modules are selected from
+`9d65055d4f515b40e05c8f0c385404a5360da72d`. Latest-head status was not treated
+as proof of the strongest working application.
+
+Historical run 47592741517 passed the original Linux application, Windows build
+and Windows evaluator, while both later endurance jobs failed and runtime
+publication was skipped. The seven historical Windows timeouts were dependency
+parse failures before flight, not seven measured trajectories. The recovered
+runner imports a fresh project before scripting and reports startup failure
+without consuming all route deadlines. Historical Storm Corridor continuity
+failure and Alpine Soaring inconclusiveness remain separate open results.
 
 Arcadelander and ordinary STRATA selection remain as admitted. Advanced aircraft
-require explicit selection. The dedicated PixelFlyers launcher starts the
-compact paused AEROLAB with Wisp; this is a local entry-point choice, not a
-replacement of STRATA defaults. The normal Workbench exposes **Flight & Wind
-Lab**, alongside accessible Water controls. The [owner guide](../pixelflyers-post976-owner-guide.md)
-is the control and assessment authority.
+require explicit selection. The dedicated **Start PixelFlyers.cmd** entry opens
+the compact paused 512 by 512 AEROLAB with Wisp; it does not change another
+entry point's default. Flight & Wind Lab is accessible from ordinary Workbench
+quick actions and Commands. Water Lab, Controls and Stop / Cancel remain
+accessible when the control shelf is collapsed. The
+[owner operation guide](../pixelflyers-post976-owner-guide.md) documents ordinary
+controls and snapshot semantics.
 
-The recovered donor offered an 8192 by 2048 canvas. Current native admission
-rejects it. This recovery retains seven admitted dimensions and the
-8,388,608-cell ceiling. The historical sixteen-million-cell option is deliberately
-excluded rather than changing current native admission. Reversing that choice
-requires its own memory/capacity evidence; flight recovery does not justify it.
+Ten aircraft have different propulsion, loading and aerodynamic arrangements:
+Wisp, Albatross, Kestrel, Stratus, Helix, Atlas-Air, Nimbus, Pelican, Icarus and
+Zephyr. Most fixed-wing entries have authored initial launch velocity; this is
+an initial condition, not continuing velocity steering or a demonstrated runway
+takeoff. The Lab explicitly separates manual flight from bounded assistance.
+Impact/environmental erosion is an explicit experimental option.
+
+Seventeen authored environments and seventeen repeatable apparatus definitions
+are recovered. Seven canvas dimensions respect the current 8,388,608-cell
+ceiling. The donor's 8192 by 2048 proposal exceeds that limit and is excluded.
+Recovery does not increase native capacity.
 
 ## Physical and native ownership
 
-`physical_actor_session.gd` retains the current session, epoch, native-generation,
-transactional roster, retirement custody and main-thread Rapier ownership. An
-`AircraftRig` is selected through the existing actor catalogue. Its bounded
-forces and torque reach the existing mechanical step; authored environments do
-not drive trajectories through velocity assignment. Aircraft mass, centre of
-mass, inertia and material silhouette derive from the native structural owner.
+`physical_actor_session.gd` retains current session, epoch, native-generation,
+transactional roster, retirement custody and main-thread Rapier ownership.
+`AircraftRig` joins the actor catalogue. Its bounded physical forces and torque
+reach the current mechanical step. Aircraft material geometry supplies mass,
+centre of mass and inertia through the native structural owner.
 
-`workbench_physics_bridge.gd` marks only aircraft with immutable
-`material_geometry` metadata. Cargo/structure changes preserve the COM-relative
-mapping of the compound body. Aircraft admit up to 128 rectangles per body;
-ordinary bodies retain their original eight-shape lane and the total
-32,768-rectangle bound remains unchanged. Aircraft material sweeps use a bounded
-128-cell corner-travel envelope and at most half-cell sample spacing. Ordinary
-sweep limits and current boat dynamic-mass/flooding contracts remain separate.
+The physics bridge marks aircraft through immutable `material_geometry`
+metadata. Geometry/cargo reconstruction preserves COM-relative compound mapping.
+Aircraft use a bounded 128-rectangle per-body lane; ordinary actors retain the
+original eight-shape lane and total capacity remains 32,768 rectangles.
+Aircraft material sweeps have a 128-cell corner-travel envelope with at most
+half-cell sample spacing. Existing ordinary sweep and boat mass/flooding
+contracts remain separate. Narrow COM-origin and reconstructed-aircraft wake
+corrections were required for real physical execution.
 
-`simulation_worker.gd` owns payload transfers at its existing exclusive native
-World boundary. Copied requests and receipts carry actor/session/epoch/generation
-identity. Stop cancels a held release request while preserving payload inventory;
-a fresh accepted frame re-arms it. World retirement resets the payload owner.
-Atmosphere advances once per completed mechanical step. Rendering and queries
-cannot advance weather time. See [atmospheric contract and approximations](atmosphere.md).
+The simulation worker performs payload transfers at its existing exclusive
+native World boundary. Copied requests/receipts carry actor, session, epoch and
+generation identity. Stop cancels a held request while preserving its inventory;
+fresh accepted input re-arms release. Retirement resets the owner. World
+material release is a bounded whole-cell transfer, not a claim of conserved
+cargo-flight momentum or a new parcel-fluid solver.
 
-No obsolete Main, SharedWorkbench, native World, simulation worker or renderer is
-wholesale merged. The eight-byte Cell, material identities, Godot 4.7, selected
-Rapier 0.35.2 addon / 0.35.1 crate and existing Water solvers remain the foundation.
+Atmosphere advances once per completed mechanical delta; rendering and sampling
+cannot advance its clock, and pause freezes it. Wind, gusts, local disturbances,
+relative airflow, lift and drag are bounded planar gameplay models. Authored
+thermals, ridge/valley fields and cloud/exhaust proxies do not solve conserved
+gas, heat, terrain-derived meteorology or aircraft wakes. See the
+[atmospheric model and cost contract](atmosphere.md).
+
+No obsolete Main, SharedWorkbench, renderer, simulation worker or native World
+is wholesale merged. Godot 4.7, Rapier addon 0.35.2/crate 0.35.1, native gas/liquid
+architecture, material IDs and the eight-byte Cell remain the foundation.
 Unmerged #1005/#1011/#1012/#1009/#1000/#1006/#1004 changes are not consumed.
 
 ## Independently reviewable persistence prerequisite
 
-Actual ordinary save/reopen exposed two current-code limits: the material codec
-still capped 4M cells while native Workbench admitted 8M, and default JSON rounded
-the weather seconds away from its exact companion clock. [Draft PR #1014](https://github.com/techrote/cybersand/pull/1014)
-isolates exactly three files directly on admitted main, commit
-`bda9db9984d26fcd9982fe864a847af335f84263`. The same reviewed file changes are
-included here. They share existing side 8192 / area 8M constants, retain 1 MiB metadata
-and 16 MiB LE16 planes, enforce absolute area even with a larger caller budget,
-and use full-precision JSON in both length admission and writing. The existing
-atomic container/version/material validation remains unchanged.
+Ordinary save/reopen found that the material codec still capped 4M cells while
+native Workbench admitted 8M. Default JSON precision also rounded weather seconds
+away from its companion clock. [Draft PR #1014](https://github.com/techrote/cybersand/pull/1014)
+isolates exactly three files on admitted main, commit
+`bda9db9984d26fcd9982fe864a847af335f84263`, tree
+`d1fafe6785fd6407c61fbf4b379e9e81903d2ab9`. The same patch is integrated here.
 
-The patch applies independently without aircraft dependencies. Header/material
-checks passed 21 cases and pinned 4.7 reproduced the rounding cause. The rebuilt
-native codec subsequently passed 34 assertions, including complete 16 MiB
-material planes at both 8192 by 1024 and 4096 by 2048. The actual compact flight
-also saved and reopened damaged geometry, cargo, pending removed material and
-shared weather successfully. Earlier memory-killed compilation attempts remain
-recorded. Full native normal/sanitizer and hosted platform qualification are
-separate, still-pending gates at this checkpoint.
-This prerequisite is distinct from #1012's authored-reader helper; no unmerged
-#1012 implementation is consumed. It does not expand the admitted canvas limit.
+The codec uses existing 8192-side/8M-area limits, retains 1 MiB metadata and
+16 MiB LE16 material planes, enforces absolute area even with an oversized caller
+budget, and uses full-precision JSON for length admission and writing. Atomic
+container/version/material validation remains unchanged. This is independent
+of #1012's authored-reader prerequisite.
 
-## Implementation and qualification register
+On integrated application ae8e0fe, both hosted Linux and Windows actually saved
+and reopened 8192 by 1024 and 4096 by 2048 native Worlds, comparing each complete
+16,777,216-byte material plane. The Linux standalone codec passed 262,196 checks
+in each normal and ASan/UBSan mode. These are integrated-source witnesses, not a
+claim that the standalone #1014 head ran the complete aircraft campaign.
 
-This checkpoint distinguishes implementation from executed local qualification,
-hosted package qualification and owner evaluation. The first integrated run
-retains its [19-pass / 10-fail record](../../research/pixelflyers/post976-local-first-pass.json).
-The [corrected application record](../../research/pixelflyers/post976-local-repaired.json)
-and [native/runtime evidence](../../research/pixelflyers/evidence/post976-local-b/README.md)
-identify subsequent source and bytes; they do not rewrite the original results.
+Aircraft snapshots retain material identities, surviving geometry, cargo,
+atmosphere and motion. Fractional World liquid quantities restart from material
+defaults; flow, pressure, heat/reaction timers restart and airborne World parcels
+are not saved. Reopen starts paused and does not retain held control inputs.
+This route is not a complete deterministic replay.
 
-| Capability | Disposition | Executed evidence and remaining boundary |
+## Executed qualification and feature disposition
+
+The complete [Linux record](../../research/pixelflyers/post976-hosted-linux-qualification.md),
+[Windows record](../../research/pixelflyers/post976-hosted-windows-qualification.md)
+and [visual/focus review](../../research/pixelflyers/post976-final-visual-review.md)
+bind execution to source, native bytes, original logs and immutable artifacts.
+The [delivery register](delivery.md) distinguishes application, workflow and
+documentation commits.
+
+| Capability | Disposition | Executed evidence and boundary |
 | --- | --- | --- |
-| Ten differentiated aircraft, structures, mass/COM/inertia | Implemented; component and local owner checks qualified | Native structure, force comparisons and ten-model startup/input integration passed. Complete resulting hosted application qualification remains separate. |
-| Relative airflow, gusts, lift/drag, authored thermals and spatial fields | Implemented; locally qualified in stated scope | Exact 8192-query comparison and 20,032 checks passed. Four-aircraft shared gust operation completed 6000 physical steps without owner faults. Historical sustained-route failures remain open. |
-| Payload carriage, native release and changed mass | Implemented; compact ordinary operation qualified locally | Nimbus emitted actual Water with a closed custody ledger and changed body mass. Unpiloted breached-compartment release also executed. Complete destination cargo delivery is not inferred from release. |
-| Structural damage, debris and changed flight authority | Implemented; partial physical qualification | Actual native wing/tail removal, fragment ownership, material conservation and Fire contact conversion passed. Controlled recovery after an in-flight collision remains unqualified. |
-| Wind Lab, weather controls and input ownership | Implemented; local integration qualified | Panel checks and 303 integration/input assertions passed, including reserved Workbench chords, release-to-rearm and ordinary Ctrl Pump. Rendered discoverability and actual screen capture await hosted execution. |
-| Persistent geometry, cargo, weather and material plane | Implemented; local round trips qualified | Complete principal binary planes passed 34 checks; the actual compact damaged-aircraft save/reopen passed within the 179-check application operation. Full principal running-World reopening is a separate host gate. |
-| Calm departure and controlled landing | Implemented; focused physical witness qualified locally | Stock manual Wisp uses only ordinary P/W keys over an actual native pad. The strengthened gate passed 7154 checks, with measured support impulse, 90 airborne hold steps and 60 settled landing steps; fixed-wing and weather landings remain separate. |
-| Aircraft versus ordinary rigid actor | Implemented; focused physical witness qualified locally | Stock Wisp and selectable passive barrel produced nonzero exact-pair solver impulse, followed by 90 finite physical steps with gravity and aerodynamics enabled. No structural-damage or controlled-recovery claim follows from this encounter. |
-| Pelican Water interaction | Experimental; original adverse result retained | Real flotation, load response and powered Water exit execute. Damaged float sits 8.58 cells deeper, but its 0.16595-radian angle change fails the original greater-than-0.2 threshold. No Water law or assertion was relaxed. |
-| Arcadelander and simpler flight | Preserved; existing local regressions passed | Six current boat/owner/legacy cases passed 1951 checks. The dedicated Arcadelander input/lifecycle process remains a distinct gate; 4LY tests are not substituted for it. |
-| Seventeen authored environments and compact assessment route | Implemented; experimental beyond executed witnesses | Seven admitted canvas sizes remain selectable. Current route arrival, severe-storm continuity and long-route endurance are not established by source recovery or gallery images. |
-| Continuous gameplay, renderer FPS and portable Windows evaluator | Implemented delivery pipeline; unresolved execution gates | Exact-source hosted builds, extracted application tests, independent captures and uncaptured performance measurement remain required. No historical binary is relabelled as the new evaluator. |
-| Reusable reactive/NPC integration | Existing catalogue and bounded policy hooks retained; experimental | Shared actor ownership is recovered. Autonomous route navigation and advanced NPC planning are deferred. |
-| Conserved gas/heat transfer, aircraft wakes, terrain-derived meteorology | Deferred | No competing solver or speculative material coupling introduced. |
+| Ten aircraft and native structure/mass/COM/inertia | Implemented; scoped components and application cases qualified | Ten-model startup/input, force distinctions, actual material geometry and reconstruction execute. All-flight-envelope acceptance remains open. |
+| Relative airflow, gusts, lift/drag and spatial fields | Implemented; scoped physical/numerical qualification | 20,032 atmospheric checks, including 8,192 exact-output donor comparisons; live calm/gust input sequence and coupled operation. Not conserved CFD. |
+| Native payload release and changed mass | Implemented and witnessed | Actual Nimbus Water transfer, stock and mass changes, custody receipts, breached compartments. Full destination cargo mission and continuous momentum conservation are not established. |
+| Structural damage and consequences | Implemented; bounded physical witnesses | Native terrain impact, progressive removal and changed mass/inertia, reconstructed ownership, material conversion and fragment ledgers. The recorded wing cut is a Lab action, not a collision. Its particular cut leaves reported control authority at 1.0. |
+| Ordinary rigid actor contact | Implemented and witnessed | Separate Wisp/barrel encounter: 1,302 checks with gravity/aerodynamics, exact pair impulse and finite continuation. Not an emergency recovery witness. |
+| Manual calm takeoff and landing | Qualified in this scope on both hosts | Stock Wisp, ordinary P/W input over a native pad, 7,127 checks and 790 consecutive physical observations each. Measured ground support, 90 airborne hold steps and 60 settled steps. Fixed-wing/crosswind/damaged-aircraft landings remain open. |
+| Lab, weather controls and ordinary input | Implemented; Windows qualified; Linux follow-up application qualified | Windows native Lab 100 checks. Original bare-Xvfb Linux live attempt failed before input; Openbox follow-up application passed 108 checks, then the unchanged observer rejected its Windows-only display contract. No assertion relaxed. |
+| Persistent geometry, cargo, atmosphere and 8M material planes | Implemented; hosted application round trips qualified | Workbench 277 checks on each host, both principal material-plane reopens and three actual native-world traversals. Snapshot limitations above remain. |
+| Pelican Water interaction | Experimental; retained failure | Real flotation, load response and powered exit run. Damage angle delta 0.172510 rad Linux / 0.169407 rad Windows fails the unchanged greater-than-0.2 requirement; depth increase passes. |
+| Arcadelander and legacy/simple flight | Preserved; scoped current regressions passed | Seven current boat/roster/legacy/Arcadelander processes pass on both hosts. Dedicated Arcadelander input/lifecycle evidence is included. |
+| Environments and route traversal | Recovered; partly qualified | Three bounded force-driven routes pass; six expedition galleries render on Windows. Galleries do not establish sustained-route endurance or safe landing. |
+| Continuous gameplay and portable evaluator | Delivered with retained visual/measurement limits | Windows 163 original frames, Linux 199, managed-X11 196. Brief all-black child-window captures are preserved. Verified ZIP has 47 independent audit checks; owner acceptance remains separate. |
+| Reactive/NPC reuse | Existing catalogue and bounded policy hooks retained | Autonomous navigation and a larger NPC programme are deferred. |
+| Conserved gas/heat, wakes and broad speculative material coupling | Deferred | Existing native material ownership and gas/liquid solvers remain authoritative. |
 
-B's component verification includes 5,735,730 native structural assertions,
-6,019 hydromechanics assertions, 10 compound-capacity cases, 15,615 pinned-engine
-force checks and 4,500 exact legacy force comparisons. These are source-level
-component witnesses and do not qualify takeoff, landing, collisions or owner
-hardware. A's measured isolated atmosphere batches are documented separately;
-they are not renderer FPS or full-application performance.
+### What the numerical and physical witnesses establish
 
-The corrected compact application passed 179 checks with pinned Godot 4.7 and
-native SHA-256 `12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1`.
-This is a local original-O3 build with explicitly recorded GCC 14.2 diagnostic
-drift. In its 512 by 512 mixed material/aircraft World, four aircraft and one
-fragment completed 6000 physical steps (100 simulated seconds) in 104.823486
-wall seconds: 57.2391 semantic steps/second. Rapier step p50/p95/p99 was
-0.199/0.373/1.080 ms; worker step p50/p95/p99 was 3.735/5.568/7.605 ms. The native
-fresh-observation mean was 3.04056 ms across 4984 observed completions, with
-1014 missing native ticks explicitly retained. Godot tracked static allocation
-was 173,540,501 bytes initially and 177,505,201 bytes finally. These are neither
-process RSS nor rendered frame rate; atmospheric cost is measured separately.
+Linux standalone normal plus ASan/UBSan suites passed 10/10: structure
+5,735,730 checks per mode, compound capacity 10, native World admission 24,
+hydromechanics 6,019, material baseline 262,196. This is not complete
+Godot/shared-library sanitizer qualification.
 
-The [ground takeoff and landing record](takeoff-landing.md) retains both the first
-speculative-contact observation and the strengthened resolved-contact check. In
-the final focused trace, the Wisp approached actual positive-impulse touchdown
-at 5.131941 cells/second, then remained settled for 60 physical steps. One earlier
-unobserved step is disclosed; the approach and touchdown are adjacent completed
-steps. No body pose, velocity, sleep, gravity or solver state was written in flight.
+The application population is 28/29 original cases, 7/7 preservation cases and
+1/1 additional rigid-actor encounter on each platform. Actual impact damage
+passed 90 checks. Its focused wall fixture disables gravity/aerodynamics/thrust
+to attribute geometry removal to contact with the authored initial 240-cell/second
+impact velocity and production erosion/reconstruction. The ordinary rigid encounter and calm flight witnesses separately
+exercise active gravity and aerodynamics.
 
-## Source-matched execution and portable delivery
+Workbench's mixed five-body operation completed 6,000 physical steps
+(100 simulated seconds) with finite stable ownership on each host. That is
+not 100 seconds of stable airborne flight. Three native Main/worker/Rapier routes
+reached their boundaries: calibrated manual SKYLINE Kestrel (thrust 210),
+stock-thrust assisted SKYLINE Kestrel (2100, altitude assistance), and STRATOS
+Helix (attitude assistance). Authored initial conditions and assistance are
+retained in their records.
 
-The scoped `pixelflyers-post976.yml` workflow runs only after an explicit request
-file or its workflow changes on this branch. It builds fresh native libraries
-from complete captured source inputs and retained toolchain pins, executes on
-GitHub-hosted Ubuntu 24.04 and Windows 2022, and tests the actual extracted
-portable Windows application. It imports each clean project before scripting and
-rejects parse/script/load errors even when Godot returns zero.
+Both manual Wisp landing traces have 790 consecutive observations, measured
+positive support impulses and maximum clearance 88.566 cells. Pre-touchdown
+speed is 6.156964 cells/second, below the unchanged 16 limit. Linux positive
+touchdown impulse occurs at physical tick 734, Windows at tick 733. These
+are physical contact witnesses, not screenshots substituted for landing.
 
-The original 29 application processes, seven current boat/roster/legacy/Arcadelander
-preservation processes, additional rigid-actor encounter and takeoff/landing,
-native normal/sanitizer population,
-rendered Lab/Water/flight witnesses and continuous ordinary-input recording have
-separate receipts. Render FPS, native progress, physical steps, weather/mechanical
-costs and memory are recorded as distinct quantities. The actual viewport frames
-are timed observations; screenshots or compilation are not landing qualification.
-A verified package remains downloadable as an explicitly named candidate if a
-later independent gameplay gate fails. The Windows-gates evaluator has a distinct
-artifact name; Linux qualification remains a separate gate. No old runtime or historical result is relabelled as new evidence.
+### Prior results remain historical
 
-The archive's `PIXELFLYERS-MANIFEST.json` binds every packaged source/dependency
-file, source commit/tree, new native bytes and original Rapier bytes. A companion
-SHA-256/size record authenticates the ZIP. A second clean extraction runs the
-launcher/import and application witnesses, then rechecks immutable files.
-Original committed runtime provenance is retained until a separately reviewed
-publication, so repository runtime-admission checks may remain adverse while the
-fresh candidate's own source/byte custody is valid. Those are separate claims.
+The first [19-pass / 10-fail integration](../../research/pixelflyers/post976-local-first-pass.json)
+and [repaired local component record](../../research/pixelflyers/post976-local-repaired.json)
+remain available. The final local diagnostic attempt reached 33/37; three
+externally killed cases complete in hosted execution, while Pelican still fails.
+Local native GCC14.2 diagnostic bytes are not relabelled as the hosted GCC13.3
+Linux library or Windows LLVM-MinGW/Clang build. Earlier speculative-contact and strengthened
+local landing records remain in [takeoff and landing](takeoff-landing.md).
 
-## Continuation boundary
+The original no-window-manager Linux Lab failure and the later Windows-only
+observer rejection remain separate. The Openbox follow-up proves actual native
+Lab input/focus at the application level; it does not make the failed wrapper
+exit successful. All-black capture frames remain in the original PNGs and encoded
+videos: original Linux frame 45, managed Linux frames 44/124, Windows frames
+41/118. Their exact timings and hashes are retained in the visual review.
 
-Mission began at 10:40 UTC and must end by 14:40 UTC on 13 December 2026.
-At 13:40, prioritize integration, executable qualification and delivery over new
-features. Retain failed tests, source identities, runner logs and precise remaining
-steps. Do not merge or promote this experimental product automatically. Owner
-Windows 11 / TITAN RTX / Compatibility evaluation remains a separate gate.
+## Practical performance and measurement limits
+
+These are hosted software-rendering measurements at 1920 by 1080, not predictions
+for the owner's Windows 11/TITAN RTX. Windows uses ANGLE/D3D11 with Microsoft Basic
+Render Driver; Linux uses X11/llvmpipe. Uncaptured continuous-reference windows
+exclude PNG readback and precede the captured Nimbus input sequence.
+
+| Separate quantity | Linux, 10.033337 s uncaptured | Windows, 10.080039 s uncaptured |
+| --- | ---: | ---: |
+| Rendered frames per second | 20.233 | 10.020 |
+| Native ticks per second | 20.332 | 28.373 |
+| Mechanical steps per second | 20.233 | 28.075 |
+| Mechanical step median | 0.092 ms | 0.088 ms |
+| Observed native processing median | 5.233 ms | 3.917 ms |
+| Weather update median, excluding spatial queries | 0.005 ms | 0.006 ms |
+| Godot tracked static allocation median | 177,963,730 B | 183,526,105 B |
+
+During capture, Linux render-FPS samples have median 14 and Windows 6.
+PNG/readback medians are 42.774 ms and 105.038 ms respectively; captured FPS is
+not an uncaptured performance result. Timings are observational component
+samples, not an additive frame budget or an exhaustive profile of every tick.
+
+Linux actual process RSS, including startup, has median 996,556,800 B and peak
+1,047,539,712 B. The Windows sampler follows the console wrapper PID; pinned
+Godot starts the GUI engine in another process. Its 4,939,776-byte working set
+therefore does **not** establish engine RSS. Godot tracked static allocation and
+reported render memory remain separate valid counters. Engine/process-tree RSS
+on Windows remains unqualified.
+
+Atmospheric sampling is workload-dependent. For 1/4/16 consumers with nine
+queries each, calm median costs are 0.052/0.204/0.816 ms; storm costs are
+0.421/1.669/6.580 ms, with storm p99 0.466/1.782/7.472 ms. These isolated costs
+include spatial queries and cannot be replaced with the much smaller shared
+weather-update counter. The bounded model is useful, but dense storm fields
+are a real scaling cost. No giant Water ocean is used as the principal flight
+performance criterion.
+
+## Delivery and continuation
+
+The archive contains the pinned engine, fresh native DLL, original Rapier bytes,
+source manifest, actual controls guide and sixteen command launchers including
+**Start PixelFlyers.cmd**, **Verify Package.cmd** and **Collect Diagnostics.cmd**.
+Fresh extraction and ordinary launcher/import completed on hosted Windows.
+The independent audit verifies all 2,540 archive members, 2,539 manifest files,
+2,520 source-map entries, 230 native inputs and three builder inputs.
+
+The Windows campaign remains failed overall because of Pelican; the Linux
+campaign remains failed overall because of Pelican and its original live gate.
+The independently audited candidate remains usable and downloadable for
+assessment. It is not renamed an all-gates-passing release.
+
+Continue with a bounded Pelican physical-response investigation, child-window
+capture readiness/classification, explicit platform-specific evidence contracts
+and correct Windows engine/process-tree RSS. Then qualify representative manual
+fixed-wing, crosswind and actual damaged-aircraft recoveries plus the retained
+severe-storm route before broader admission. Preserve the exact evaluator while
+the owner assesses it; publish a new immutable candidate if application changes
+are necessary. Do not automatically merge.
+
