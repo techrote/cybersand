@@ -120,18 +120,24 @@ stress cases.
 ## Post976 coordination
 
 The live #997 register and successors #998 through #1010 were read at intake.
-None had reached main. Exact unmerged interfaces remain separately owned:
+At launch none had reached main. During the first build, admitted main advanced to
+`bd060b2c8da15a69c1f00b68fdb26e88c92591c5` (tree
+`2ee4cac36d80d55e6b7292f6ae6b0187cdc51da3`) through #1003, #1008, #1002 and
+#1010. This branch consumes that entire admitted delta; the only shared-file
+join is Main's exact 41-line ULTIMA capture change plus the isolated Web adapter.
+No native implementation changed in that admission. Remaining unmerged interfaces
+stay separately owned:
 
 | Successor | Interface relevant to future Web convergence |
 |---|---|
 | #1000 Megaflora | Native botanical change requires rebuilt union and fresh material witnesses |
 | #1001 / #1006 STRATA | Shared packed-row implementation is admitted once; optional hierarchy remains separate |
-| #1002 Taper | Four-line eraser preview correction remains a separate owner-review increment |
-| #1003 / #1008 ULTIMA | Transaction consumers and knowledge tools remain separate; no save-format graft |
+| #1002 Taper | Admitted and consumed from current main; retained original preview tests |
+| #1003 / #1008 ULTIMA | Admitted and consumed from current main; existing transaction and storage contracts preserved |
 | #1004 GEN006 | Predictive residency/seven-area profile remains separate from recovered legacy browser persistence |
 | #1005 owner refinement | Mechanical corrections and save-path usability remain its owner; Web transport is explicit |
 | #1009 CI | Existing provider policy is retained; no broad qualification workflow replacement |
-| #1010 evaluator | Ordinary desktop evaluator ownership remains separate from browser shell lifetime |
+| #1010 evaluator | Admitted and consumed; desktop evaluator ownership remains separate from browser shell lifetime |
 | #998 / #999 docs/material laboratory | Current guides and authored environments may be consumed after actual admission |
 
 ## Build, evaluate and prepare a host
@@ -164,7 +170,10 @@ Public hosting is a subsequent owner decision.
 At initial recovery, the shared local workspace filled and its executor went
 offline during checkout/toolchain preparation. No compile, application or browser
 pass is claimed for those attempts. Source recovery continued through authenticated
-GitHub objects; hosted qualification supplies the executable evidence.
+GitHub objects; hosted qualification supplies the executable evidence. Initial
+hosted run 49083345394 retained a Windows checkout failure on the historical
+Megaflora evidence paths before any preview/application test. The successor sets
+Git long-path support and preserves source bytes before Windows checkout.
 
 Rollback is the scoped Web commit range from the admitted foundation. Browser
 assets, packaging and workflow are independent; shared script changes are limited

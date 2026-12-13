@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "population": "ULTIMA-POST976 independent representative holdout",
+  "purpose": "New source-scoped representative questions. This is not the unavailable original ULTIMA holdout and does not replace or reproduce its scores.",
+  "frozen_before_retrieval": true,
+  "foundation": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "author": "Specialist C (independent qualification)",
+  "questions": [
+    {
+      "id": "U976-C01",
+      "historical": false,
+      "query": "Do ordinary named starting-map saves and CYSD1 level saves restore complete deterministic application replay, including physics bodies and pending commands?",
+      "canonical": [
+        "reference/level-saves-and-replay.md",
+        "architecture/shared-workbench-authoring-data.md"
+      ],
+      "facts": [
+        "Ordinary level/start saves are not a general exact application replay.",
+        "Bounded native or paired continuation codecs have explicit separate ownership and supported domains."
+      ]
+    },
+    {
+      "id": "U976-C02",
+      "historical": false,
+      "query": "Who owns authoritative material cells, native pool work, immutable simulation snapshots and live Godot or Rapier scene objects?",
+      "canonical": [
+        "architecture/data-ownership-and-lifetimes.md",
+        "architecture/overview.md"
+      ],
+      "facts": [
+        "Native C++ owns authoritative cell storage.",
+        "Native pool workers call no Godot APIs; live scene-tree and Rapier objects stay main-thread owned.",
+        "Published snapshots remain immutable while consumers use them."
+      ]
+    },
+    {
+      "id": "U976-C03",
+      "historical": false,
+      "query": "How does a failed authored baseline-file replacement preserve the old save on Windows, and does that promise power-loss durability?",
+      "canonical": [
+        "architecture/shared-workbench-authoring-data.md"
+      ],
+      "facts": [
+        "A unique staged file is validated before a native same-directory replacement.",
+        "The Windows native replacement does not delete the destination first.",
+        "Tested process and I/O failure safety is separate from power-loss durability."
+      ]
+    },
+    {
+      "id": "U976-C04",
+      "historical": false,
+      "query": "How do launcher-opened Workbench and explicit --workbench differ in their current Water defaults, and where can the solver be changed?",
+      "canonical": [
+        "operations/workbench-water-lab.md",
+        "reference/configuration-reference.md"
+      ],
+      "facts": [
+        "Launcher-opened Workbench retains Wave Flow with its existing choices.",
+        "Explicit --workbench uses the accepted PF bulk profile, pour 8, inertia and 32768 ballistic slots.",
+        "Water Lab exposes solver/tuning selection and Apply; loading an ordinary canvas uses the current selection."
+      ]
+    },
+    {
+      "id": "U976-C05",
+      "historical": false,
+      "query": "Does Flatten save the World automatically, and how are Empty edits after an authored baseline kept on Save and reopen?",
+      "canonical": [
+        "architecture/shared-workbench-authoring-data.md"
+      ],
+      "facts": [
+        "Flatten is separate from explicit Save start.",
+        "Ordered acknowledged overlays include Empty edits after the baseline.",
+        "Native acknowledgement and authoring generation fence adoption."
+      ]
+    },
+    {
+      "id": "U976-C06",
+      "historical": false,
+      "query": "What happens after a failed native World tick: automatic rollback and retry, or a quarantined World awaiting an explicit reset or validated replacement?",
+      "canonical": [
+        "reference/status-and-roadmap.md",
+        "architecture/data-ownership-and-lifetimes.md"
+      ],
+      "facts": [
+        "A failed tick is not a transaction.",
+        "The failed World is quarantined until explicit reset or validated replacement; there is no general automatic rollback."
+      ]
+    },
+    {
+      "id": "U976-C07",
+      "historical": false,
+      "query": "What does gameplay recording retain about material render publication and later actor motion, and can the recording be treated as full replay state?",
+      "canonical": [
+        "operations/gameplay-recording.md"
+      ],
+      "facts": [
+        "Recorder output distinguishes material-render identity from later actor sample identity.",
+        "Review bitmap overlays and raw material IDs have separate meanings.",
+        "Recording is review evidence, not a complete deterministic replay save."
+      ]
+    },
+    {
+      "id": "U976-C08",
+      "historical": false,
+      "query": "Does a top-ranked canonical retrieval hit prove the answer correct, and how should source facts and historical authority be checked?",
+      "canonical": [
+        "operations/documentation-maintenance.md",
+        "reference/retrieval-index.md"
+      ],
+      "facts": [
+        "Canonical retrieval hits do not establish answer correctness or sufficiency.",
+        "Executable current source is behavior authority; dated historical evidence retains its own scope.",
+        "Historical authority must remain explicit on retrieved context."
+      ]
+    },
+    {
+      "id": "U976-H01",
+      "historical": true,
+      "query": "In the MAT-003 archaeology readback, which original carrier campaign was actually reacquired, and do its tick samples count as independent process replications?",
+      "canonical": [
+        "history/engineering/families/state.md"
+      ],
+      "facts": [
+        "The new raw-byte readback covered original S2A, not all historical campaigns.",
+        "Within-process tick samples are not independent process replications.",
+        "Broader historical review is distinct from fresh independent artifact reacquisition."
+      ]
+    },
+    {
+      "id": "U976-H02",
+      "historical": true,
+      "query": "Why was PR #533's gas-cache candidate not admissible despite a passing large replay, and did its pre-#522 timings demonstrate a later incremental benefit?",
+      "canonical": [
+        "history/engineering/families/simulation.md"
+      ],
+      "facts": [
+        "A smaller two-room changing-geometry physical-parity counterexample remained failing.",
+        "The large replay pass does not excuse that counterexample.",
+        "The timing baseline preceded #522 and cannot establish a post-#522 incremental benefit."
+      ]
+    },
+    {
+      "id": "U976-H03",
+      "historical": true,
+      "query": "What uncertainty did the historical #456 diagnostics review identify in its GetThreadTimes CPU-to-bridge occupancy classification?",
+      "canonical": [
+        "history/engineering/families/runtime.md"
+      ],
+      "facts": [
+        "Clock quantization/resolution was recorded but not propagated into the final raw occupancy threshold.",
+        "This is a source-verified methodological caveat, not a new claim that every event was misclassified.",
+        "Wall-clock bridge elapsed time is not automatically owner-thread CPU work."
+      ]
+    },
+    {
+      "id": "U976-H04",
+      "historical": true,
+      "query": "Was the original issue #11 repair later removed by a regression, or never integrated, and how does the historical claims programme distinguish implementation from owner acceptance?",
+      "canonical": [
+        "history/engineering/families/governance.md",
+        "history/engineering/families/simulation.md"
+      ],
+      "facts": [
+        "The original #11 repair was never integrated; later adaptation is distinct from a regression.",
+        "Implemented, integrated, verified and owner-accepted are separate claims.",
+        "Historical programme instructions do not grant new implementation authority."
+      ]
+    }
+  ]
+}

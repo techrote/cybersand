@@ -48,6 +48,10 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 15
     steps:
+      - name: Preserve repository paths and bytes on Windows
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Exercise portable previews as ordinary Windows users
         run: |
@@ -163,6 +167,7 @@ jobs:
 
   chromium:
     needs: build
+    if: ${{ always() && !cancelled() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     strategy:
@@ -207,6 +212,7 @@ jobs:
 
   firefox-windows:
     needs: build
+    if: ${{ always() && !cancelled() && needs.build.result != 'skipped' }}
     runs-on: windows-2022
     timeout-minutes: 100
     strategy:
@@ -219,6 +225,10 @@ jobs:
           - profile: compat
             group: features
     steps:
+      - name: Preserve repository paths and bytes on Windows
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           # SHA-256 inputs must retain repository LF bytes on Windows as well.
