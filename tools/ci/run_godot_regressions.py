@@ -208,6 +208,45 @@ def case_diagnostic_error(name: str, output: str, returncode: int | None) -> boo
                            for value in dimensions)):
                 return True
         return False
+    owner_markers = {
+        "test_art_owner_evaluator_sessions": "ART_OWNER_EVALUATOR_SESSIONS",
+        "test_art_owner_evaluator_transition_close": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE",
+        "test_art_owner_evaluator_early_close": "ART_OWNER_EVALUATOR_EARLY_CLOSE",
+    }
+    if name in owner_markers:
+        # The inherited observer may itself request quit(0). Require the actual
+        # fixture coroutine to finish its assertions before admitting that exit.
+        if type(returncode) is not int or returncode != 0 or "SCRIPT ERROR:" in output or "ERROR:" in output:
+            return True
+        marker = owner_markers[name]
+        footers = [line for line in output.splitlines() if line.startswith(marker + ":")]
+        if len(footers) != 1:
+            return True
+        match = re.fullmatch(re.escape(marker) + r": ([1-9][0-9]*) checks, 0 failures", footers[0])
+        if match is None:
+            return True
+        if name == "test_art_owner_evaluator_early_close":
+            return False
+        results = [line[len(marker) + 8:] for line in output.splitlines() if line.startswith(marker + "_RESULT ")]
+        if len(results) != 1:
+            return True
+        try:
+            receipt = loads_json(results[0])
+        except (TypeError, ValueError):
+            return True
+        if (not isinstance(receipt, dict) or type(receipt.get("checks")) is not int
+                or receipt["checks"] != int(match[1]) or type(receipt.get("failures")) is not int
+                or receipt["failures"] != 0 or receipt.get("physical_input_qualified") is not False):
+            return True
+        if name == "test_art_owner_evaluator_sessions":
+            return not (type(receipt.get("workbench_instances")) is int and receipt["workbench_instances"] == 3
+                        and type(receipt.get("native_workers_retired")) is int and receipt["native_workers_retired"] == 3
+                        and receipt.get("owner_observer") == "actual" and receipt.get("routes") == ["menu", "f2"])
+        return not (receipt.get("closing_entries") == ["res://main.tscn", "res://feature_launcher.tscn"]
+                    and receipt.get("stale_owner_callback_refused") is True
+                    and receipt.get("late_scene_injection") == "engine_deferred_observer_only"
+                    and type(receipt.get("pending_worker_was_started")) is bool)
+
     # The owner retired cross-session Art restoration in ART-SESSION-LOG-001.
     # The replacement suite deliberately has no corrupt-profile parser errors;
     # preserve the historical 345-check admission for archived synthetic probes.

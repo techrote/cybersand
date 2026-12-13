@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Shared five-floor recipe, exclusive owner controls, issue 13 transport evidence and current issue 19 Water Feel Lab annex
 canonical-for: [experiment-tower, transport-comparison-procedure]
-last-reviewed: 2026-10-22
+last-reviewed: 2026-12-13
 related-documents: [physics-characterisation.md, water-feel-lab-experiment.md, architecture-programme-water-feel-addendum.md, architecture-programme-prompts/fractional-presentation.md, microscenarios-programme.md, ../systems/granular-interaction-policy.md, ../audits/2026-09-09-issue-13-transport.md, ../audits/2026-09-12-issue-19-water-feel-lab.md]
 ---
 
@@ -110,6 +110,15 @@ shared-host screen does not establish a universal or isolated speedup.
 
 Observation export contains recipe/seed, resolved profile/hash, floor, last tick,
 platform, UTC and up to 256 lab controls; pair it with the source/artifact manifest.
+The export writes `user://tower-observation.json` through the shared verified
+sibling-file transaction. The export button displays a separate success or
+refusal status. A failed write or replacement preserves the previous observation
+and clipboard; clipboard copying is attempted only after file commit, with its
+availability or confirmation reported truthfully. Ordinary and Water/blind report
+fields retain their existing format and authority. The public method returns a
+boolean file outcome, including through the Web controller override; browser
+storage synchronization still requires separate qualification. See the
+[focused storage qualification guide](../../tools/ci/failure-safe-storage.md).
 It is not complete replay: arbitrary brush strokes, player input and OS scheduling
 are not all captured. Scheduled +30/+90 releases are tick-relative; changing floor
 cancels them. Current camera interest can include part of an adjacent floor, so
