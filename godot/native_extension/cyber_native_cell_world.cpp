@@ -33,6 +33,7 @@
 #include <unordered_map>
 
 namespace godot {
+#include "wave_hybrid_options.hpp"
 #include "pixeltanks_water_configuration.inc"
 namespace {
 
@@ -3749,6 +3750,15 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     parameters["body_push"] = config.wave_flow.body_push;
     parameters["body_push_by_mass"] = config.wave_flow.body_push_by_mass;
     out["parameters"] = parameters;
+    // #1015 hybrid transport: actual applied values (enabled 0 = preceding law).
+    {
+        Dictionary hybrid;
+#define CYBERSAND_HYBRID_READBACK(F) hybrid[#F] = config.wave_flow.hybrid.F;
+        hybrid["enabled"] = config.wave_flow.hybrid.enabled;
+        WAVE_HYBRID_FIELDS(CYBERSAND_HYBRID_READBACK)
+#undef CYBERSAND_HYBRID_READBACK
+        out["hybrid"] = hybrid;
+    }
     // WAVE-WATERWALL-001: applied spill configuration and copied counters.
     {
         const auto& s = config.wave_flow.spill;
@@ -3757,6 +3767,7 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
         spill["enabled"] = wave_spill;
         spill["parcels"] = wave_spill && world_->ballistic_water_enabled() && s.launch_budget > 0;
         spill["full_face"] = s.full_face != 0;
+        spill["hybrid"] = config.wave_flow.hybrid.enabled != 0;
         spill["fall"] = s.fall;
         spill["share_shift"] = s.share_shift;
         spill["draw"] = s.draw;

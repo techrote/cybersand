@@ -346,7 +346,8 @@ void World::validate_wave_flow_config() const {
         if (h.coast < 1 || h.coast > 65535 || h.face_shift < 0 || h.face_shift > 8 || h.gravity < 1 || h.gravity > 64 ||
             h.launch < 0 || h.launch > 255 || h.vmax < 16 || h.vmax > 255 || h.carry < 0 || h.carry > 512 ||
             h.drag < 0 || h.drag > 256 || h.receive_shift < 0 || h.receive_shift > 2 ||
-            h.compress < 1 || h.compress > 65535 || h.compress_deep < 1 || h.compress_deep > 65535 || h.share_shift < 0 || h.share_shift > 2)
+            h.compress < 1 || h.compress > 65535 || h.compress_deep < 1 || h.compress_deep > 65535 ||
+            h.deep_flow < 0 || h.deep_flow > 64 || h.share_shift < 0 || h.share_shift > 2)
             throw std::invalid_argument("wave_flow hybrid tuning outside native bounds");
     }
     if (config_.backend != SimulationBackend::PhasedInPlace)
@@ -1488,7 +1489,10 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                                       ? WaveChunk::kGainConfined : std::max(gain_a, gain_b);
                 // A face outside every active band keeps no momentum: coasting
                 // flux with no restoring force would pump energy into the surface.
-                if (code == 0U) { wave.flux[i] = 0; continue; }
+                // Hybrid deep flow: wet faces below the responding band relax toward
+                // hydrostatic balance, so a tall free-standing body can slump.
+                const bool deep_face = code == 0U && hybrid && hyb.deep_flow != 0 && a != 0 && b != 0;
+                if (code == 0U && !deep_face) { wave.flux[i] = 0; continue; }
                 auto head = wave.weight[i] - other->wave->weight[j];
                 if (full_face_hybrid && a != 0 && b != 0) {
                     // A passing curtain exerts no hydrostatic counter-head.
@@ -1653,6 +1657,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                     };
                     if (deep_column(&chunk, i, meta_a) && deep_column(other, j, meta_b)) gain = tuning.deep_gain;
                 }
+                if (deep_face) gain = hyb.deep_flow;
                 auto flux = static_cast<std::int64_t>(previous) - damping + static_cast<std::int64_t>(head) * gain;
                 if (floor_front) {
                     // Accelerate at most one cell of head. Deeper head keeps
@@ -1962,8 +1967,18 @@ void World::wave_reconcile_task(std::size_t task_index) noexcept {
         const auto end_x = std::min(last_x, wave.max_x);
         for (std::int32_t ly = wave.min_y; ly < wave.max_y; ++ly) {
             const auto row = static_cast<std::size_t>(ly) * stride;
+            // A factor is read only through a nonzero face of its own cell, so a
+            // row whose faces are all zero needs none (the apply pass skips it too).
+            std::int32_t boundary = 0;
+            if (begin_x > wave.min_x) boundary = wave.flux[row + static_cast<std::size_t>(begin_x) - 1U];
+            else if (begin_x == 0 && left != nullptr && left->wave->included(size - 1, ly)) boundary = left->wave->flux[row + stride - 1U];
+            if (wave.zero_flux[task.half] && boundary == 0) continue;
             for (auto lx = begin_x; lx < end_x; ++lx) {
                 const auto i = row + static_cast<std::size_t>(lx);
+                std::int32_t left_flux = 0;
+                if (lx > wave.min_x) left_flux = wave.flux[i - 1U];
+                else if (lx == 0 && left != nullptr && left->wave->included(size - 1, ly)) left_flux = left->wave->flux[row + stride - 1U];
+                if (left_flux == 0 && wave.flux[i] == 0) continue;
                 const auto& cell = chunk.cells[i];
                 const auto mass = cell.material_value() == Material::Water ? static_cast<std::int64_t>(cell.state_a_value()) : 0;
                 std::int64_t out = 0;
@@ -1971,9 +1986,6 @@ void World::wave_reconcile_task(std::size_t task_index) noexcept {
                 const bool right_open = lx + 1 < wave.max_x ||
                     (lx + 1 == size && right != nullptr && right->wave->included(0, ly));
                 if (right_open && wave.flux[i] > 0) { out += wave.flux[i]; ++faces; }
-                std::int32_t left_flux = 0;
-                if (lx > wave.min_x) left_flux = wave.flux[i - 1U];
-                else if (lx == 0 && left != nullptr && left->wave->included(size - 1, ly)) left_flux = left->wave->flux[row + stride - 1U];
                 if (left_flux < 0) { out -= left_flux; ++faces; }
                 // Each dithered face can round up by one unit.
                 const auto limit = std::max<std::int64_t>(0, mass - (faces > 1 ? 1 : 0)) << WaveFlowParameters::kFluxShift;
@@ -2008,8 +2020,35 @@ void World::wave_reconcile_task(std::size_t task_index) noexcept {
                 const bool sealed = (meta & WaveChunk::kGainMask) == WaveChunk::kGainConfined;
                 const auto compress = open ? 0 : sealed ? std::int64_t{65535}
                     : surface_band ? static_cast<std::int64_t>(h.compress) : static_cast<std::int64_t>(h.compress_deep);
+                // Credit only outflow the receiving cell can take this round: an
+                // open receiver's own free room bounds what this cell passes on.
+                // The receiver's own onward flow (its far face, away from this
+                // cell) counts too: a moving curtain is throughflow, not a wall.
+                const auto passable = [&](const Chunk* owner, std::size_t k, std::int64_t face, std::int64_t onward) noexcept {
+                    const auto m = owner->wave->meta[k];
+                    const bool recv_open = (m & WaveChunk::kSolid) == 0U &&
+                        ((m & WaveChunk::kWet) == 0U || (m >> WaveChunk::kDepthShift) == WaveChunk::kFalling);
+                    if (!recv_open) return face;
+                    const auto& c = owner->cells[k];
+                    const auto held = c.material_value() == Material::Water ? static_cast<std::int64_t>(c.state_a_value()) : 0;
+                    return std::min(face, (std::max<std::int64_t>(0, state.maximum - held) << WaveFlowParameters::kFluxShift) +
+                                          std::min(std::max<std::int64_t>(0, onward), held << WaveFlowParameters::kFluxShift));
+                };
+                std::int64_t credit = 0;
+                if (right_open && wave.flux[i] > 0) {
+                    // Receiver to the right; its onward face is its own right face.
+                    if (lx + 1 < size) credit += passable(&chunk, i + 1U, wave.flux[i], wave.flux[i + 1U]);
+                    else credit += passable(right, row, wave.flux[i], right->wave->flux[row]);
+                }
+                if (left_flux < 0) {
+                    // Receiver to the left; its onward face is its own left face (leftward = negative).
+                    if (lx > 1) credit += passable(&chunk, i - 1U, -left_flux, -static_cast<std::int64_t>(wave.flux[i - 2U]));
+                    else if (lx == 1) credit += passable(&chunk, i - 1U, -left_flux,
+                        left != nullptr && left->wave->included(size - 1, ly) ? -static_cast<std::int64_t>(left->wave->flux[row + stride - 1U]) : 0);
+                    else credit += passable(left, row + stride - 1U, -left_flux, -static_cast<std::int64_t>(left->wave->flux[row + stride - 2U]));
+                }
                 const auto room = ((std::max<std::int64_t>(0, state.maximum - mass) + compress) << WaveFlowParameters::kFluxShift) +
-                                  ((out * donor) >> 16);
+                                  ((std::min(out, credit) * donor) >> 16);
                 wave.rscale[i] = in <= room ? WaveChunk::kScaleOne : static_cast<std::uint32_t>((room << 16) / in);
             }
         }

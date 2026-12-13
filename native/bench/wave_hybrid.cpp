@@ -122,6 +122,14 @@ Scene make_scene(const std::string& name) {
         s.rects.push_back({102, s.floor - 40, 94, 40, Wt});
         s.probe_a = 98;
         s.bed_left = 4; s.lip = s.width - 4;
+    } else if (name == "canvas") {
+        // Authored Workbench canvas (width height, then x y w h material rows).
+        // Drainage is reported for the upper half of the canvas.
+        std::ifstream in(str("file", "native/bench/data/pf_renaissance/water-silly-adv2-canvas.txt"));
+        require(static_cast<bool>(in >> s.width >> s.height), "canvas header");
+        int x = 0, y = 0, w = 0, h = 0, m = 0;
+        while (in >> x >> y >> w >> h >> m) s.rects.push_back({x, y, w, h, static_cast<Material>(m)});
+        s.ledge = s.height / 2;
     } else {
         throw std::runtime_error("unknown scene " + name);
     }
@@ -379,9 +387,10 @@ int main(int argc, char** argv) {
                                            static_cast<std::int64_t>(total0);
                 std::uint64_t upstream = 0, m32 = 0, m16 = 0, m4 = 0, beyond = 0, below = 0;
                 double pa = 0, pb = 0, left = 0;
-                if (name == "lip" || name == "plug") {
+                if (name == "lip" || name == "plug" || name == "canvas") {
                     const int top = s.ledge; // above the ledge/tank floor
                     upstream = quantity(w, p, 0, 0, name == "lip" ? s.lip : s.width, top);
+                    if (name == "canvas") upstream = quantity(w, p, 0, 0, s.width, s.ledge);
                     if (name == "lip") {
                         m32 = quantity(w, p, 0, 0, s.lip - 32, top);
                         m16 = quantity(w, p, 0, 0, s.lip - 16, top);
@@ -489,6 +498,13 @@ int main(int argc, char** argv) {
             std::snprintf(b, sizeof(b), " level_diff_final=%.2f level_diff_min=%.2f equalise_tick=%lld",
                           probe_series.back(), minimum, first_cross);
             vessel = b;
+        }
+        if (w.wave_flow_enabled()) {
+            const auto d = w.wave_flow_diagnostics();
+            const auto per = [&](std::uint64_t ns) { return static_cast<double>(ns) / 1000.0 / static_cast<double>(std::max<std::uint64_t>(1, d.ticks)); };
+            std::printf("passes_us_per_tick prepare=%.0f column=%.0f flux=%.0f apply+reconcile=%.0f merge=%.0f launch=%.0f solved_chunks_last=%u\n",
+                        per(d.prepare_nanoseconds), per(d.column_nanoseconds), per(d.flux_nanoseconds), per(d.apply_nanoseconds),
+                        per(d.merge_nanoseconds), per(d.launch_nanoseconds), d.last_solved_chunks);
         }
         std::printf("scene=%s variant=%s workers=%lld ticks=%lld half_drain=%.0f ninety_drain=%.0f serr_mean=%.3f serr_peak=%.3f "
                     "lag_up=%d lag_down=%d peak_parcels=%llu peak_parcel_cells=%.1f drift=%lld median_us=%.0f p95_us=%.0f "

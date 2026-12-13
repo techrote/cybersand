@@ -2483,6 +2483,9 @@ func _ready() -> void:
 				defaults.workbench_ballistic = true
 				if OS.get_cmdline_user_args().has("--claude-fast-lip"):
 					defaults.merge(preload("res://scripts/workbench_water_spray_panel.gd").FAST_LIP_DRAIN, true)
+				elif OS.get_cmdline_user_args().has("--wave-hybrid"):
+					# #1015 evaluator: open on the hybrid candidate (native discharge only).
+					defaults.merge(preload("res://scripts/workbench_water_spray_panel.gd").WAVE_HYBRID, true)
 				else:
 					defaults.workbench_wave_flow = false  # PressureFlow Water, not Wave
 			workbench_water_options = defaults

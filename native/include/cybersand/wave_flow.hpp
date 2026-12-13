@@ -178,9 +178,13 @@ struct WaveHybridConfig {
     std::int32_t compress_deep = 65535;
     // A resting wet-wet face draws at most 1/2^n of its donor per round, 0..2.
     std::int32_t share_shift = 1;
+    // Restoring gain for wet faces below the responding band (deep Water), 0..64.
+    // Zero keeps deep Water horizontally still; it then drains only through
+    // the top rows and exposed faces. Pure relaxation: no wave inertia is kept.
+    std::int32_t deep_flow = 4;
     [[nodiscard]] bool operator==(const WaveHybridConfig&) const = default;
 };
-#define WAVE_HYBRID_FIELDS(X) X(coast) X(face_shift) X(gravity) X(launch) X(vmax) X(carry) X(drag) X(receive_shift) X(compress) X(compress_deep) X(share_shift)
+#define WAVE_HYBRID_FIELDS(X) X(coast) X(face_shift) X(gravity) X(launch) X(vmax) X(carry) X(drag) X(receive_shift) X(compress) X(compress_deep) X(share_shift) X(deep_flow)
 
 struct WaveFlowConfig {
     bool enabled = false;

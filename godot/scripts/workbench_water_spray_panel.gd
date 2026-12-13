@@ -114,6 +114,8 @@ const SPILL_SWITCHES := [
 		"Exposed faces throw their Water outward as ballistic parcels that arc, land and rejoin the grid. Needs Waterwall spill and uses the Ballistic Water parcels, so it turns Ballistic Water on. Off = faces drain through the grid only and drop straight."],
 	["workbench_wave_spill_full_face", "Full face", "full_face",
 		"With Ballistic release, exposed rows below the crest can also throw Water outward through the falling sheet."],
+	["workbench_wave_hybrid", "Hybrid transport", "hybrid",
+		"#1015 experiment: bulk Water can move a whole cell per round toward an outlet, falling Water keeps its sideways speed and accelerates, and poured Water leaves the lip with the pool's speed. Drains ledges natively without parcels. Needs Waterwall spill."],
 ]
 const SPILL_SPINS := [
 	["workbench_wave_spill_fall", "Fall speed", 1, 8, 1, 3, "fall", "Cells that unsupported Water falls per solver round."],
@@ -178,7 +180,17 @@ const WATER_PROFILES := [
 	["PF high-inertia waterfalls · pour 16",false,true,16,true],
 	["Wave balanced lip · exploratory",true,false,0,false],
 	["Raw Wave · reference (spill off)",true,false,0,false],
+	["Wave Hybrid · native discharge (#1015)",true,false,0,false],
 ]
+# WAVEFLOW-HYBRID-HYDRODYNAMICS-004 (#1015): gameplay Wave with the hybrid
+# transport and every supplementary release off (no throws, sheet shedding,
+# full-face or parcel conversion). Ballistic Water is off so all discharge is native.
+const WAVE_HYBRID := {
+	"workbench_wave_flow":true,"workbench_wave_spill":true,"workbench_wave_hybrid":true,
+	"workbench_wave_spill_parcels":false,"workbench_wave_spill_full_face":false,
+	"workbench_wave_spill_sheet_rate":0,"workbench_wave_spill_coyote_ticks":0,"workbench_wave_spill_launch_budget":0,
+	"workbench_wave_flux_smoothing":64,"workbench_ballistic":false,
+}
 const MAX_OVER_LEDGE := {
 	"workbench_wave_spill_sheet_rate":64,"workbench_wave_spill_coyote_ticks":4,
 	"workbench_wave_spill_draw":127,"workbench_wave_spill_draw_head":65535,
@@ -543,6 +555,23 @@ func stage_fast_lip_drain() -> void:
 	_wave_notice.text = _fallback_message
 	_sync_studio_solver()
 
+# Stage the #1015 hybrid on top of the gameplay Wave preset.
+func stage_wave_hybrid() -> void:
+	for i: int in WAVE_PRESETS.size():
+		if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
+	for key: String in WAVE_HYBRID:
+		var value: Variant = WAVE_HYBRID[key]
+		host.workbench_water_options[key] = value
+		if _spill_toggles.has(key): _spill_toggles[key].set_pressed_no_signal(bool(value))
+		if _wave_fields.has(key): _wave_fields[key].set_value_no_signal(int(value))
+		if _spill_fields.has(key): _spill_fields[key].set_value_no_signal(int(value))
+	_wave.set_pressed_no_signal(true)
+	_ballistic.set_pressed_no_signal(false)
+	_update_wave_controls()
+	_sync_studio_solver()
+	_fallback_message = "Wave Hybrid staged (native discharge, no parcels). Apply solver / tuning to use it."
+	_wave_notice.text = _fallback_message
+
 func _stage_max_over_ledge() -> void:
 	_stage_spill_bundle(MAX_OVER_LEDGE)
 	_wave_notice.text = "Max over-ledge staged. Apply to use these spill settings."
@@ -561,9 +590,12 @@ func _set_spill(key: String, on: bool) -> void:
 	_spill_toggles[key].set_pressed_no_signal(on)
 	# Ballistic release is a mode of spill: it cannot be requested without it.
 	if key == "workbench_wave_spill" and not on:
-		for dependent: String in ["workbench_wave_spill_parcels","workbench_wave_spill_full_face"]:
+		for dependent: String in ["workbench_wave_spill_parcels","workbench_wave_spill_full_face","workbench_wave_hybrid"]:
 			host.workbench_water_options[dependent] = false
 			_spill_toggles[dependent].set_pressed_no_signal(false)
+	if key == "workbench_wave_hybrid" and on:
+		host.workbench_water_options["workbench_wave_spill"] = true
+		_spill_toggles["workbench_wave_spill"].set_pressed_no_signal(true)
 	if key == "workbench_wave_spill_parcels" and on:
 		host.workbench_water_options["workbench_wave_spill"] = true
 		_spill_toggles["workbench_wave_spill"].set_pressed_no_signal(true)
@@ -976,6 +1008,11 @@ func stage_water_profile(index: int) -> bool:
 			for i: int in WAVE_PRESETS.size():
 				if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
 		var overrides := {}
+		# Only the hybrid profile requests the #1015 transport.
+		host.workbench_water_options["workbench_wave_hybrid"] = false
+		if index == 12:
+			stage_wave_hybrid()
+			return true
 		if index == 10:
 			overrides = {"workbench_wave_coast":128,"workbench_wave_substeps":2,"workbench_wave_spill_launch_speed":384,"workbench_wave_spill_launch_budget":512}
 		for key: String in overrides:
