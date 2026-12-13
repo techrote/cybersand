@@ -129,7 +129,8 @@ jobs:
               "test_web_observation_clock", "test_web_observer_coordinates",
               "test_web_option_navigation", "test_web_capture_identity",
               "test_web_persistent_storage", "test_web_performance_profile",
-              "test_web_synchronous_owner", "test_web_authored_file_transport",
+              "test_web_synchronous_owner", "test_web_synchronous_pacing",
+              "test_web_authored_file_transport",
               "test_web_profile_archive", "test_web_residency_probe"]
           results = []
           for name in cases:

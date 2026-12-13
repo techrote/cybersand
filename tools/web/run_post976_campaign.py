@@ -22,7 +22,8 @@ GROUPS = {
                  ("advanced-tools", ["--skip-core-interaction"]),
                  ("envelopes", ["--skip-core-interaction"]),
                  ("launcher-features", []), ("material-corpus", [])],
-    "performance": [("performance", ["--skip-core-interaction"])],
+    "performance": [("workloads", ["--skip-core-interaction"]),
+                    ("performance", ["--skip-core-interaction"])],
     "native": [("workbench", ["--native-probe-pacing", "bounded"])],
 }
 
@@ -72,7 +73,7 @@ def main() -> int:
     save()
     for index, (scenario, extra) in enumerate(GROUPS[args.group]):
         output = args.output / f"{index + 1:02d}-{scenario}"
-        timeout = 1200 if scenario in ("performance", "material-corpus", "advanced-tools") else 900
+        timeout = 1200 if scenario in ("performance", "workloads", "material-corpus", "advanced-tools") else 900
         case_args = ["--scenario", "workbench" if scenario == "plain-host" else scenario]
         if args.group != "native":
             case_args += ["--skip-native-probe"]
@@ -113,7 +114,7 @@ def main() -> int:
                 result["request_failures"] = report.get("request_failures", [])
                 # Retain useful original observations without interpreting diagnostic throughput as FPS.
                 for key in ("cold_launcher_ms", "launcher_to_workbench_ms", "running_measurement",
-                            "web_performance", "native_probe", "browser_version", "timings"):
+                            "web_performance", "interactive_workloads", "native_probe", "browser_version", "timings"):
                     if key in report:
                         result[key] = report[key]
                 expected_status = "expected-refusal" if scenario == "plain-host" and identity["profile"] == "threaded" else "passed"

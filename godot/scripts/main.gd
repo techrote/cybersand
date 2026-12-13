@@ -1105,6 +1105,15 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 				return false
 			settings[key] = water_options[key]
 	if water_options.has("workbench_worker_threads"):
+		if OS.has_feature("web"):
+			var requested: Variant = water_options.workbench_worker_threads
+			if not preload("res://scripts/workbench_worker_preferences.gd").valid_request(requested):
+				microscenario_error = "Browser native worker request must be a supported whole count."
+				return false
+			var reason: String = preload("res://scripts/web_execution_policy.gd").worker_request_error(int(requested))
+			if not reason.is_empty():
+				microscenario_error = reason
+				return false
 		settings["workbench_worker_threads"] = water_options.workbench_worker_threads
 	# A fresh authored setup may explicitly assign Water to another family.
 	# Its selected law wins on load. Validate retained/live Apply as requested.
@@ -2429,6 +2438,9 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	if OS.has_feature("web") and not simulation_worker.startup_refusal().is_empty():
+		_show_browser_runtime_refusal(simulation_worker.startup_refusal())
+		return
 	if OS.has_feature("web"):
 		preload("res://scripts/web_platform.gd").ensure(get_tree())
 		get_window().gui_embed_subwindows = true
@@ -3106,7 +3118,7 @@ func _physics_process(_delta: float) -> void:
 	if simulation_worker.is_synchronous_owner():
 		# Paused and replacement handshakes progress before physical holds.
 		update_worker_frame_state()
-		simulation_worker.advance_synchronous()
+		simulation_worker.advance_synchronous_paced()
 	if workbench_mechanical_active():
 		workbench_mechanics.physics_tick()
 		return
@@ -10047,9 +10059,7 @@ func web_performance_observation() -> Dictionary:
 		"scope":"Last completed CPU phases can have different ages and overlap; do not sum them into a frame. Upload submission is not GPU completion. Process excludes physics callbacks and browser rendering."}
 
 
-# Opt-in installed-launcher qualification. Ordinary sessions never enter this
-# path. A loaded extension banner alone does not prove Workbench installation.
-
+# Browser callback budget does not change the accepted native time step.
 func set_browser_catchup_budget(steps: int) -> bool:
 	if steps not in [1, 2, 8] or not simulation_worker.is_synchronous_owner(): return false
 	if _browser_previous_catchup_budget < 0:
@@ -10077,3 +10087,32 @@ func install_browser_pacing_control(parent: Container) -> void:
 	pacing.tooltip_text = "Bounds fixed simulation steps between browser display/input frames. Under load, game time may advance slower than wall time; native and physical time steps do not change."
 	pacing.item_selected.connect(func(index: int) -> void: set_browser_catchup_budget(pacing.get_item_id(index)))
 	row.add_child(pacing)
+
+func _show_browser_runtime_refusal(reason: String) -> void:
+	worker_start_error = ERR_INVALID_PARAMETER
+	microscenario_error = reason
+	set_process(false)
+	set_physics_process(false)
+	set_process_input(false)
+	set_process_unhandled_input(false)
+	set_process_unhandled_key_input(false)
+	var panel := PanelContainer.new()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(panel)
+	var margin := MarginContainer.new()
+	for side: String in ["left","top","right","bottom"]: margin.add_theme_constant_override("margin_"+side,32)
+	panel.add_child(margin)
+	var column := VBoxContainer.new()
+	margin.add_child(column)
+	var title := Label.new()
+	title.text = "CyberSand could not initialize this browser runtime"
+	title.add_theme_font_size_override("font_size",24)
+	column.add_child(title)
+	var detail := Label.new()
+	detail.text = reason + "\nReturn to the launcher to choose supported workers. Missing native runtime assets require a complete source-matched package and a browser reload."
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(detail)
+	var back := Button.new()
+	back.text = "Return to launcher"
+	back.pressed.connect(func() -> void: get_node("/root/FeatureNavigation").return_to_launcher())
+	column.add_child(back)

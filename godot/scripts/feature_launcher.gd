@@ -33,8 +33,6 @@ func _ready() -> void:
 	# an ordinary return to this launcher. An already constructed worker keeps
 	# its request; saving the preference never changes the active native pool.
 	preload("res://scripts/workbench_worker_preferences.gd").apply_for_next_session()
-	if OS.has_feature("web") and not OS.has_feature("threads"):
-		ProjectSettings.set_setting("cybersand/native_worker_threads",1)
 	# Keep existing direct-launch arguments compatible with the desktop wrapper.
 	var first_launch: bool = not get_tree().has_meta("cybersand_launch_args_consumed")
 	get_tree().set_meta("cybersand_launch_args_consumed", true)
@@ -114,13 +112,19 @@ func _build_menu() -> void:
 		_label(column,"Authored starts can be saved in this browser or downloaded. Persistent areas provides separate evolved checkpoints. Use the same browser, hostname and port to return to local saves.",16)
 		if not ClassDB.class_exists(&"RapierPhysicsServer2D"):
 			_label(column,"Cellular evaluator: rigid actors, vehicles and mechanical scenes require a source-built Rapier runtime and are unavailable here.",16)
-	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
+	var introduction := "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps."
+	if OS.has_feature("web"):
+		introduction = "Choose a feature. F2 returns here; returning closes the current session. Start in the Workbench to paint, explore materials, select Water solvers and create authored worlds. Disabled entries explain their runtime requirements."
+	_label(column, introduction, 18)
 	_launch_status = Label.new()
 	_launch_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_launch_status.text = launch_error
 	_launch_status.visible = not launch_error.is_empty()
 	column.add_child(_launch_status)
-	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
+	if OS.has_feature("web"): _build_browser_worker_control(column)
+	var workbench_title := "Development workbench — blank canvas, flyer fleet, materials and solver controls"
+	if OS.has_feature("web"): workbench_title = "Development workbench — paint, materials, Water and creative authoring"
+	_button(column, workbench_title, "shared_workbench")
 	_button(column, "PixelTanks — tracked tanks, engineering vehicles, dry and wet terrain", "pixeltanks")
 	_button(column, "Pixelboats — pilot Inlet Runner through simulated waves in the Workbench", "pixelboats")
 	for route: String in BoatConfig.EXPEDITIONS:
@@ -198,6 +202,9 @@ func launch(destination: String) -> bool:
 	# Keep feature and vehicle route metadata in the same scene transaction.
 	# A refused or duplicate click must not poison a later ordinary Workbench.
 	if _launch_pending or _web_launch_pending or not is_inside_tree(): return false
+	if OS.has_feature("web"):
+		var worker_reason: String = preload("res://scripts/web_execution_policy.gd").worker_request_error(int(ProjectSettings.get_setting("cybersand/native_worker_threads",0)))
+		if not worker_reason.is_empty(): return _refuse_launch(worker_reason + " Choose a supported worker request in the launcher.")
 	var reason := capability_refusal(destination)
 	if not reason.is_empty(): return _refuse_launch(reason)
 	if OS.has_feature("web") and destination == "persistent_checkpoint_import":
@@ -330,3 +337,32 @@ func _exit_tree() -> void:
 	var platform := get_tree().root.get_node_or_null("CyberWebPlatform")
 	_disconnect_checkpoint_picker()
 	if platform != null: platform.cancel_file_import()
+
+func _build_browser_worker_control(parent: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	parent.add_child(row)
+	var label := Label.new()
+	label.text = "Native workers for next session"
+	row.add_child(label)
+	var choice := OptionButton.new()
+	var requested := int(ProjectSettings.get_setting("cybersand/native_worker_threads",0))
+	var allowed: Array[int] = preload("res://scripts/web_execution_policy.gd").allowed_worker_requests()
+	for count: int in allowed: choice.add_item("Automatic" if count == 0 else str(count),count)
+	if requested not in allowed:
+		choice.add_item("Unsupported saved request: %d — choose a supported value" % requested,requested)
+		choice.set_item_disabled(choice.item_count-1,true)
+	choice.select(choice.get_item_index(requested))
+	choice.tooltip_text = "The browser pool must accommodate the current owner and a prepared replacement together. Single-threaded builds allow Automatic or 1; threaded builds allow Automatic, 1, 2, 4 or 6."
+	choice.item_selected.connect(func(index: int) -> void:
+		if _launch_pending or _web_launch_pending: return
+		var count := choice.get_item_id(index)
+		var reason: String = preload("res://scripts/web_execution_policy.gd").worker_request_error(count)
+		if not reason.is_empty(): _refuse_launch(reason); return
+		var saved: Dictionary = preload("res://scripts/workbench_worker_preferences.gd").save_request(count)
+		if not saved.get("ok",false): _refuse_launch(str(saved.get("error","Could not save worker request."))); return
+		ProjectSettings.set_setting("cybersand/native_worker_threads",count)
+		WebPlatform.ensure(get_tree()).flush_user_storage()
+		launch_error = ""
+		_launch_status.text = "Native worker request selected for the next session; browser storage synchronization requested."
+		_launch_status.show())
+	row.add_child(choice)

@@ -179,3 +179,40 @@ Rollback is the scoped Web commit range from the admitted foundation. Browser
 assets, packaging and workflow are independent; shared script changes are limited
 to explicit Web adapters and preserve the desktop path. No runtime publication
 pointer, mainline branch, historical donor or hosted site is replaced.
+
+### Current-source recovery checkpoint, 13 December 2026
+
+The first producer, source `8348b17e96b527ea0e69ad2e79a33d39b8c95454`,
+built and packaged both Web profiles in [run 49083345394](https://github.com/techrote/cybersand/actions/runs/49083345394).
+Its contract job passed 51 Python and 14 Node tests. The source-built Linux
+editor passed all ten selected adapter scripts (370 predicates). These results
+qualify the named build and adapter surfaces, **not actual browser behavior**.
+The original Windows preview job failed during long-path checkout before tests.
+With the explicit Windows checkout configuration, source
+`f7b77331b3bf3bef171fb024e9ef293dc8d93bb0` passed the preview witness in
+[run 49083642715](https://github.com/techrote/cybersand/actions/runs/49083642715).
+
+The subsequent candidate adds a paced synchronous entry point. It services at
+most one owner turn per callback, respects the selected native target rate,
+services paused edits promptly and rebases excessive timer debt. Its additional
+real-native test compares 100 controlled callbacks at 20 Hz with 20 independently
+executed native ticks and exact state, then exercises pause, retirement and rate
+changes. This deterministic test does not claim browser interactive performance.
+Threaded Web requests are explicitly restricted to Automatic, 1, 2, 4 or 6 native
+workers; compatibility Web accepts Automatic or 1. Invalid saved requests are
+shown and refused before native construction, with an ordinary launcher selector
+to recover. Desktop worker admission is unchanged.
+
+[Shared prerequisite #1012](https://github.com/techrote/cybersand/pull/1012),
+`48fccfa5875258a7e19b6197c4b7c7745da32c95`, exposes selected-path entry points
+on the four existing authored readers. Named readers retain their original
+validation and decoding. The Web transport uses volatile scratch storage instead
+of racing temporary uploads against durable IDBFS synchronization.
+
+The independent workload scenario imports source-identified 512-side empty,
+sparse, mixed, Water/granular and early living-material fixtures through the
+ordinary browser chooser, records separate eight-second observations, captures
+screenshots and restores the original authored start. Native ticks, callbacks,
+RAF observations, last-completed overlapping CPU phases and WASM capacity remain
+separate metrics. Actual results and failures remain pending until their browser
+jobs finish; the scenario's existence is not a pass.

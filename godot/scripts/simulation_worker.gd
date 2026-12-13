@@ -59,6 +59,9 @@ var _synchronous_turn_max_usec: int = 0
 var _synchronous_turn_total_usec: int = 0
 var _synchronous_lockstep_hold_start_usec: int = -1
 var _synchronous_lockstep_hold_timed_out: bool = false
+var _synchronous_next_tick_usec: int = -1
+var _synchronous_rate_holds: int = 0
+var _web_startup_refusal: String = ""
 var _material_audition := MaterialAuditionMailbox.new() # All access under _mutex.
 var _material_primitives := MaterialPrimitivesMailbox.new() # Instance-scoped; all access under _mutex.
 var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/native_worker_threads", 0))
@@ -92,6 +95,15 @@ func _init(gameplay_water: bool = false, synchronous_owner: bool = false) -> voi
 	_gameplay_water = gameplay_water
 	_synchronous_owner = OS.has_feature("web") or synchronous_owner \
 		or bool(ProjectSettings.get_setting("cybersand/web_force_synchronous_owner",false))
+	if OS.has_feature("web"):
+		_web_startup_refusal = preload("res://scripts/web_execution_policy.gd").worker_request_error(_native_worker_request)
+		if _web_startup_refusal.is_empty() and not ClassDB.class_exists(&"CyberNativeCellWorld"):
+			_web_startup_refusal = "The source-built native browser runtime is unavailable. Reload the complete evaluator through its preview server."
+		if not _web_startup_refusal.is_empty():
+			# Refuse before native construction can allocate an unsupported pool.
+			# Main/Launcher display this reason; no alternative World is created.
+			_simulation_failed = true
+			return
 	_world = _create_world()
 var _character: CyberSampledCharacter = CyberSampledCharacter.new()
 var _actor_session: CyberActorPrototypeSession = ActorSession.new()
@@ -2238,7 +2250,12 @@ func workbench_mechanical_release(lease_id: int) -> Dictionary:
 	return {"accepted":true,"replacement_required":true,"reason":"Replace the session to resume ordinary native ownership."}
 
 
+func startup_refusal() -> String:
+	return _web_startup_refusal
+
+
 func start_worker(spawn_position: Vector2) -> Error:
+	if not _web_startup_refusal.is_empty(): return ERR_INVALID_PARAMETER
 	if _mechanical_lease_active or _mechanical_replacement_required:
 		return ERR_ALREADY_IN_USE
 	if _thread.is_started() or (_synchronous_owner and _running):
@@ -2261,6 +2278,7 @@ func start_worker(spawn_position: Vector2) -> Error:
 	if _synchronous_owner:
 		_synchronous_lockstep_hold_start_usec = -1
 		_synchronous_lockstep_hold_timed_out = false
+		_synchronous_next_tick_usec = -1
 		return OK
 	var start_error: Error = _thread.start(Callable(self, "_worker_loop"))
 	if start_error != OK:
@@ -2292,10 +2310,49 @@ func advance_synchronous() -> bool:
 	return true
 
 
+func advance_synchronous_paced() -> bool:
+	return _advance_synchronous_at_usec(Time.get_ticks_usec())
+
+
+func _advance_synchronous_at_usec(now_usec: int) -> bool:
+	# Production browser callbacks retain the native target rate. Explicit
+	# diagnostic turns use advance_synchronous() and do not stand in for this
+	# interactive pacing witness. No callback sleeps or drains a tick backlog.
+	if not _synchronous_owner or not _running or _synchronous_turn_active \
+			or OS.get_thread_caller_id() != OS.get_main_thread_id() or now_usec < 0:
+		return false
+	_mutex.lock()
+	var owner_paused: bool = _paused
+	var interval_usec: int = _engine_lab_pixel_interval_usec
+	_mutex.unlock()
+	if not owner_paused and _synchronous_next_tick_usec >= 0 and now_usec < _synchronous_next_tick_usec:
+		_synchronous_rate_holds += 1
+		return false
+	if _synchronous_next_tick_usec < 0:
+		_synchronous_next_tick_usec = now_usec
+	var before_tick: int = int(_world.tick_index)
+	var before_generation: int = _world_generation
+	var advanced: bool = advance_synchronous()
+	if not advanced: return false
+	if _world_generation != before_generation:
+		_synchronous_next_tick_usec = -1
+	elif int(_world.tick_index) > before_tick:
+		_synchronous_next_tick_usec += interval_usec
+		if now_usec - _synchronous_next_tick_usec > interval_usec * MAX_BACKLOG_TICKS:
+			_synchronous_next_tick_usec = now_usec + interval_usec
+	elif owner_paused:
+		# A pause accumulates no timer debt. An explicit paused Step still
+		# executes exactly once through the existing command/custody path.
+		_synchronous_next_tick_usec = -1
+	return true
+
+
 func execution_owner_status() -> Dictionary:
 	return {"mode":"synchronous" if _synchronous_owner else "paced_thread",
 		"running":_running,"thread_started":_thread.is_started(),
 		"synchronous_turns":_synchronous_turns,"native_workers":_scheduler_thread_capacity_hint,
+		"synchronous_rate_holds":_synchronous_rate_holds,"synchronous_target_hz":_engine_lab_pixel_target_hz,
+		"synchronous_next_tick_usec":_synchronous_next_tick_usec,
 		"synchronous_turn_last_ms":_synchronous_turn_last_usec/1000.0,
 		"synchronous_turn_max_ms":_synchronous_turn_max_usec/1000.0,
 		"synchronous_turn_total_ms":_synchronous_turn_total_usec/1000.0,
@@ -2303,6 +2360,7 @@ func execution_owner_status() -> Dictionary:
 
 
 func stop_worker() -> void:
+	if _world == null and not _web_startup_refusal.is_empty(): return
 	_mutex.lock()
 	_paused_step_completion_ready = {}
 	_cancel_queued_paused_step_locked("owner_stopped")
@@ -3355,6 +3413,7 @@ func set_engine_lab_pixel_pacing(hz: int, sample_wake: bool) -> void:
 	_engine_lab_pixel_target_hz = clampi(hz,1,1000)
 	_engine_lab_pixel_interval_usec = maxi(1,roundi(1000000.0/float(_engine_lab_pixel_target_hz)))
 	_engine_lab_sample_wake = sample_wake
+	if _synchronous_owner: _synchronous_next_tick_usec = -1
 	_mutex.unlock()
 
 
