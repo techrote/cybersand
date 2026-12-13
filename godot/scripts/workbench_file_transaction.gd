@@ -119,7 +119,8 @@ static func write_bytes(path: String, bytes: PackedByteArray, byte_limit: int,
 	var bridge := io.replacement_bridge()
 	if bridge == null or not bridge.has_method(&"replace_material_baseline_file"):
 		return _refused(io, "capability", "This runtime lacks safe file replacement; use a source-matched native build.")
-	# Calls in one Workbench are synchronous. Random sibling names keep separate
+	# Each consumer call is synchronous, including the recorder's dedicated writer.
+	# Random sibling names keep separate
 	# processes from sharing a staging file; complete concurrent commits remain
 	# last-writer-wins. This is not a cross-process edit/locking protocol.
 	var staging := ""
