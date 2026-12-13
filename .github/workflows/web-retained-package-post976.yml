@@ -1,0 +1,180 @@
+name: Web post976 retained-package qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      producer_run:
+        description: Authenticated source-built package run
+        required: true
+        default: '49092524625'
+      source_commit:
+        description: Exact immutable application source
+        required: true
+        default: 'ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6'
+      source_tree:
+        description: Exact immutable application tree
+        required: true
+        default: 'bda52c051fbcb2952f5a2b49269972c431fefaf7'
+      cases:
+        description: Comma-separated ordinary UI cases; each runs independently
+        required: true
+        default: 'workbench,catalogue,browser-shell'
+      presentation:
+        type: choice
+        description: Explicit ordinary launcher presentation
+        options: [reference, desktop-angle-experimental]
+        default: desktop-angle-experimental
+  push:
+    branches: [renaissance/web-desktop-post976-001]
+    paths:
+      - .github/workflows/web-retained-package-post976.yml
+      - tools/web/**
+      - tools/web_browser_smoke.py
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: web-retained-package-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  cases:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-requalify]')
+    name: Retained application (${{ matrix.browser }}, ${{ matrix.profile }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: compat
+            browser: chromium
+            os: ubuntu-24.04
+          - profile: threaded
+            browser: chromium
+            os: ubuntu-24.04
+          - profile: compat
+            browser: firefox
+            os: windows-2022
+          - profile: threaded
+            browser: firefox
+            os: windows-2022
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PACKAGE_RUN: ${{ inputs.producer_run || '49092524625' }}
+      PACKAGE_COMMIT: ${{ inputs.source_commit || 'ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6' }}
+      PACKAGE_TREE: ${{ inputs.source_tree || 'bda52c051fbcb2952f5a2b49269972c431fefaf7' }}
+      PACKAGE_PROFILE: ${{ matrix.profile }}
+      BROWSER: ${{ matrix.browser }}
+      PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
+      CASE_NAMES: ${{ inputs.cases || 'workbench,catalogue,browser-shell' }}
+    steps:
+      - name: Preserve source paths and bytes
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Install pinned Chromium
+        if: matrix.browser == 'chromium'
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Install pinned Firefox
+        if: matrix.browser == 'firefox'
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+          exit $LASTEXITCODE
+      - name: Wait for the exact producer upload
+        shell: python {0}
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, pathlib, time, urllib.request
+          run = os.environ['PACKAGE_RUN']
+          if not run.isdecimal():
+              raise ValueError('Producer run must be a numeric Actions run ID')
+          name = 'cybersand-web-post976-' + os.environ['PACKAGE_PROFILE'] + '-' + os.environ['PACKAGE_COMMIT']
+          base = 'https://api.github.com/repos/techrote/cybersand/actions/runs/' + run
+          headers = {
+              'Authorization': 'Bearer ' + os.environ['GH_READ_TOKEN'],
+              'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          with urllib.request.urlopen(urllib.request.Request(base, headers=headers), timeout=30) as response:
+              producer = json.load(response)
+          if (producer['head_sha'] != os.environ['PACKAGE_COMMIT']
+                  or producer['repository']['full_name'] != 'techrote/cybersand'
+                  or producer['path'].split('@', 1)[0] != '.github/workflows/web-post976-renaissance.yml'):
+              raise ValueError('Producer run identity does not match the declared application build')
+          pathlib.Path('evidence').mkdir(exist_ok=True)
+          pathlib.Path('evidence/producer-run.json').write_text(json.dumps({key: producer[key] for key in
+              ('id', 'head_sha', 'head_branch', 'path', 'event', 'run_attempt')}, indent=2) + '\n')
+          request = urllib.request.Request(base + '/artifacts?per_page=100', headers=headers)
+          deadline = time.monotonic() + 1800
+          while True:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  artifacts = json.load(response)['artifacts']
+              matched = [item for item in artifacts if item['name'] == name and not item.get('expired')]
+              if matched:
+                  if len(matched) != 1 or matched[0]['workflow_run']['head_sha'] != os.environ['PACKAGE_COMMIT']:
+                      raise ValueError('Artifact identity is ambiguous or does not match the expected source')
+                  pathlib.Path('evidence/producer-artifact.json').write_text(json.dumps(matched[0], indent=2) + '\n')
+                  print('Exact source-bound producer upload available', flush=True)
+                  break
+              if time.monotonic() >= deadline:
+                  raise TimeoutError('Expected producer artifact was not uploaded within 30 minutes')
+              time.sleep(10)
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: techrote/cybersand
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PACKAGE_RUN }}
+          name: cybersand-web-post976-${{ env.PACKAGE_PROFILE }}-${{ env.PACKAGE_COMMIT }}
+          path: downloaded
+      - name: Exercise the unchanged evaluator with separately identified scenarios
+        shell: python {0}
+        run: |
+          import json, os, pathlib, subprocess, sys, zipfile
+          profile = os.environ['PACKAGE_PROFILE']
+          with zipfile.ZipFile('downloaded/CyberSand-Web-' + profile + '.zip') as archive:
+              archive.extractall('extracted')
+          allowed = {'workbench', 'catalogue', 'browser-shell', 'persistence',
+                     'persistent-backup', 'persistence-adversarial', 'workloads',
+                     'performance', 'cellular-art', 'cellular-generator',
+                     'cellular-materials', 'cellular-strata'}
+          cases = os.environ['CASE_NAMES'].split(',')
+          if not cases or len(cases) > 4 or len(set(cases)) != len(cases) or any(case not in allowed for case in cases):
+              raise ValueError('Select at most four distinct named ordinary browser cases')
+          results = []
+          for index, case in enumerate(cases, 1):
+              command = [sys.executable, 'tools/web/run_retained_package_case.py',
+                         '--directory', 'extracted/CyberSand-Web-' + profile,
+                         '--output', 'evidence/' + str(index).zfill(2) + '-' + case,
+                         '--expected-commit', os.environ['PACKAGE_COMMIT'],
+                         '--expected-tree', os.environ['PACKAGE_TREE'],
+                         '--expected-profile', profile, '--browser', os.environ['BROWSER'],
+                         '--presentation', os.environ['PRESENTATION'], '--scenario', case,
+                         '--timeout-seconds', '1200' if case in ('workloads', 'performance') else '900']
+              if os.name == 'nt':
+                  command += ['--headed', '--windows-preview']
+              if case.startswith('cellular-') or case in ('workloads', 'performance'):
+                  command += ['--skip-core-interaction']
+              code = subprocess.call(command)
+              results.append({'scenario': case, 'exit_code': code})
+              pathlib.Path('evidence').mkdir(exist_ok=True)
+              pathlib.Path('evidence/attempts.json').write_text(json.dumps(results, indent=2) + '\n')
+          raise SystemExit(1 if any(item['exit_code'] for item in results) else 0)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-retained-${{ matrix.browser }}-${{ matrix.profile }}-${{ env.PACKAGE_COMMIT }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: warn

@@ -1,3 +1,4 @@
+import {returnToLauncher} from './workbench_navigation.mjs';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -545,7 +546,7 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
       candidate=>candidate.instance_id===body.instance_id)),
     {generation:after.native.generation,before_tick:before.native.tick,after_tick:after.native.tick});
   report.engine_capture={artifact,report:value};
-  await page.keyboard.press('F2');
+  await returnToLauncher({page,deadline,clickControl,report});
   await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
   check('engine-capture-focused-dialog-returns-to-launcher',true);
 
@@ -684,7 +685,7 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
   check('engine-capture-navigation-starts-from-active-wall-owner',
     interrupted.engine_capture.active===true&&interrupted.engine_capture.remaining_usec>0,
     {clock:interrupted.engine_capture});
-  await page.keyboard.press('F2');
+  await returnToLauncher({page,deadline,clickControl,report});
   await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
   await page.waitForFunction(until=>window.cybersand.scene==='res://feature_launcher.tscn'&&
     window.cybersand.uptime_ms>=until,retiredDeadlineUptime,limit(30000));
@@ -869,7 +870,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     report.wave_visual={free_native:free.native,overview_native:overview.native,
       quantity:overview.wave_flow.water_quantity,blue_pixels:blue,pixel_bounds:bounds,
       scope:'Same paused World before and after ordinary Overview; visible Water pixels plus retained native authority'};
-    await page.keyboard.press('F2');
+    await returnToLauncher({page,deadline,clickControl,report});
     await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
     phases.finish();
     return;
@@ -1124,7 +1125,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   report.modern_features.push({feature:'Local Art and offline collaboration',status:'passed',
     scope:'Actual Direct JSON native drawing; bounded 256 native context; deterministic host-authored proposal, zero-write preview, one explicit native stage approval with matching readback; original redacted audit download. No LLM request or creativity claim.',
     direct:directReceipt,verified:verifiedReceipt});
-  await page.keyboard.press('F2');
+  await returnToLauncher({page,deadline,clickControl,report});
   await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
   phases.finish();
 }

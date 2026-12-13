@@ -23,8 +23,9 @@ export async function selectPresentation({page,requested='reference',deadline,cl
   await clickControl(/^(Reference · full shader|Experimental · desktop ANGLE contract)$/);
   await page.waitForFunction(previous=>(window.cybersand?.input_focus?.embedded_window_count??0)>previous,
     count,{timeout:Math.min(deadline(),30000),polling:100});
-  await page.keyboard.press('Home');
-  if(index===1)await page.keyboard.press('ArrowDown');
+  // Pinned Godot PopupMenu has no Home action. A pointer-opened menu
+  // starts unfocused; the first Down selects row zero.
+  for(let step=0;step<=index;step++)await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await page.waitForFunction(({requested,index,count,sequence})=>{
     const state=window.cybersand,route=state?.presentation_route;

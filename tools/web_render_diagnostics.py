@@ -42,7 +42,7 @@ def main() -> int:
     (output / "served-build-info.json").write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
     module = ROOT / "tools/web/render_diagnostic.mjs"
     harness = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-               for path in (Path(__file__).resolve(), module, ROOT / "tools/web/presentation_selection.mjs", ROOT / "tools/web_browser_smoke.py")}
+               for path in (Path(__file__).resolve(), module, ROOT / "tools/web/presentation_selection.mjs", ROOT / "tools/web/workbench_navigation.mjs", ROOT / "tools/web_browser_smoke.py")}
     (output / "harness-identity.json").write_text(json.dumps({
         "application_source": {"commit": args.expected_commit, "tree": args.expected_tree},
         "harness_sources": harness,

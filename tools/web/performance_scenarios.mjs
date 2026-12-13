@@ -1,3 +1,4 @@
+import {pacingControl} from './workbench_navigation.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -97,7 +98,7 @@ export async function runPerformanceScenario({page,report,output,deadline,clickC
     if(state.max_physics_steps_per_frame===steps)return;
     const index=new Map([[2,0],[1,1],[8,2]]).get(steps);
     if(index===undefined)throw new Error('Unsupported Web pacing choice: '+steps);
-    const shown=value=>value.controls?.some(item=>item.path?.endsWith('/BrowserPhysicsBudget'));
+    const shown=value=>!!pacingControl(value);
     const controlFrame=async pattern=>{
       const frame=(await current()).process_frames;
       await clickControl(pattern);
@@ -114,8 +115,8 @@ export async function runPerformanceScenario({page,report,output,deadline,clickC
       const before=(await current()).input_focus.embedded_window_count;
       await clickControl(/^(?:Pacing ·|Responsive · 2 catch-up steps$|Input priority · 1 step$|Maximum ticks · 8 steps$)/);
       await page.waitForFunction(count=>window.cybersand.input_focus.embedded_window_count>count,before,limit(30000));
-      await page.keyboard.press('Home');
-      for(let i=0;i<index;i++)await page.keyboard.press('ArrowDown');
+      // Pointer-opened Godot menus begin without a focused row.
+      for(let i=0;i<=index;i++)await page.keyboard.press('ArrowDown');
       await page.keyboard.press('Enter');
       await page.waitForFunction(({expected,count})=>window.cybersand.max_physics_steps_per_frame===expected&&
         window.cybersand.input_focus.embedded_window_count===count,{expected:steps,count:before},limit(30000));

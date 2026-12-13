@@ -50,8 +50,8 @@ export function verifyMaterialPicker(item, expected) {
       throw new Error('Malformed material popup metadata at option '+index+'.');
     const nextId=expected.validIds[observed.length];
     if(row.separator){
-      if(!row.disabled||groupPending||groups.get(nextId)!==label)
-        throw new Error('Unexpected, enabled or misplaced material separator at option '+index+'.');
+      if(row.selectable||groupPending||groups.get(nextId)!==label)
+        throw new Error('Unexpected, selectable or misplaced material separator at option '+index+'.');
       separators.push({index,before_id:nextId,label,popup_id:row.id});
       groupPending=true;continue;
     }

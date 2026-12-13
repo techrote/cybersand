@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {pacingControl} from './workbench_navigation.mjs';
 // A controlled presentation experiment. No application/native bridge mutation.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
@@ -24,6 +25,7 @@ const report={schema:'cybersand-browser-render-diagnostic-v1',status:'running',q
   measurement_scope:'Observer and Main/native phase costs are subsamples, not GPU completion. RAF, process callbacks and native ticks have separate clocks. Screenshot waits are excluded from each sampled observation window. Driver comparisons across hosted runners are not matched physical hardware.',
   driver_requested:driver,headed,effects_requested:effects,presentation_requested:presentation,harness_sha256:sha256(readFileSync(new URL(import.meta.url))),
   presentation_selector_sha256:sha256(readFileSync(new URL('presentation_selection.mjs',import.meta.url))),
+  workbench_navigation_sha256:sha256(readFileSync(new URL('workbench_navigation.mjs',import.meta.url))),
   playwright_version:require('playwright/package.json').version,build_info:null,conditions:[],console:[],page_errors:[],request_failures:[],actions:[],screenshots:[]};
 const save=()=>writeFileSync(join(output,'report.json'),JSON.stringify(report,null,2)+'\n');
 const remaining=()=>Math.max(1,timeout-(performance.now()-started));
@@ -117,7 +119,7 @@ async function controlFrame(pattern){
 async function openEffectControls(){
   await controlFrame(/^Tools & settings$/);
   const current=await state();
-  if(!current.controls?.some(item=>item.path?.endsWith('/BrowserPhysicsBudget'))){
+  if(!pacingControl(current)){
     await controlFrame(/^Details$/);effectDetailsOpened=true;
   }
 }

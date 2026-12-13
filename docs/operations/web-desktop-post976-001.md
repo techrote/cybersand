@@ -362,3 +362,36 @@ results, not GPU appearance or browser performance qualification. The producer
 executes ordinary startup with both explicitly identified presentation routes;
 the separate full browser groups identify the experimental route in their job
 and artifact names and retain every original substantive application predicate.
+
+### Current-control qualification and immutable package reuse
+
+The selected product source is
+`ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6`, tree
+`bda52c051fbcb2952f5a2b49269972c431fefaf7`. Its two final observation-only
+repairs mark the existing native material picker and name the existing pacing
+dropdown. The [navigation audit](../audits/web-desktop-post976-001/workbench-navigation-audit.md)
+records the current grouped controls, original validators, actual pinned-engine
+separator roles, F2 confirmation, and supported actor-free authoring paths.
+Its [API/parse receipt](../audits/web-desktop-post976-001/observation-validation.json)
+is source and engine-API evidence, not a browser pass.
+
+Recovered harness assumptions about popup Home handling, disabled separators,
+hidden Details controls and immediate F2 navigation were corrected against that
+actual interface. The current engine uses nonselectable separator roles even
+when the separate disabled flag is false. Ordinary Workbench exit requires its
+explicit discard confirmation; persistent profiles retain Save & Menu. Original
+native counts, hashes, substantive checks and readiness deadlines are retained.
+
+`tools/web/run_retained_package_case.py` can run a separately committed scenario
+against a sealed, unchanged application. It refuses a mismatched application
+commit, tree, profile, dirty application declaration or editor/native receipt;
+records the independent clean harness commit/tree and tracked file hashes; and
+checks exact served identity and all original case outcomes. It rechecks the
+unchanged payload afterward. This supplements the strict same-source campaign
+without relabelling the application or replacing its earlier failures.
+
+The retained-package workflow uses only repository/actions read access and
+authenticates the exact named producer artifact. It preserves each case's own
+report and screenshots. A corrected test adapter does not by itself qualify any
+feature. Broad historical scenarios requiring Rapier remain separate obligations;
+new cellular cases identify their narrower functionality explicitly.
