@@ -128,6 +128,60 @@ class Sentinels(expedition.Campaign):
             "checks": row["completion"]["checks"], "receipt": str((folder / "workbench-write.json").relative_to(self.output)),
             "whole_process_peak_rss_bytes": row["os_peak_rss_bytes"]}
 
+    def live_expedition_sentinel(self) -> None:
+        """Ordinary Play remains requested across reversals and both shortcuts."""
+        folder = self.output / "expedition-live"
+        fixture = self.project / "tests/fixtures/persistent_area_expedition_live.gd"
+        fixture_sha = base.sha(fixture)
+        self.env["GEN006_LIVE_FIXTURE_SHA256"] = fixture_sha
+        self.env["CYBERSAND_SOURCE_REVISION"] = self.identity["source_commit"]
+        proof = {}
+        for mode in ("write", "reopen"):
+            arguments = [f"--persistent-profile={folder / 'profile'}", f"--persistent-evidence={folder}",
+                         "--persistent-start-paused", "--persistent-test-mode=" + mode,
+                         "--persistent-test-workers=1", "--persistent-expedition"]
+            if not self.args.headless:
+                arguments.append("--persistent-require-graphics")
+            row = self.run("expedition-live-" + mode, self.command("fixtures/persistent_area_expedition_live.gd",
+                arguments, not self.args.headless), marker="PERSISTENT_AREAS_WORKBENCH", timeout=900)
+            receipt_path = folder / ("live-" + mode + ".json")
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            require(receipt.get("schema") == "gen006-live-expedition-witness-v1"
+                    and receipt.get("failures") == [] and receipt.get("pid") == row["pid"]
+                    and receipt.get("source_revision") == self.identity["source_commit"]
+                    and receipt.get("external_fixture_sha256") == fixture_sha
+                    and receipt.get("graphical") == (not self.args.headless),
+                    "Live expedition receipt differs from the measured process or fixture")
+            if mode == "write":
+                arrivals = receipt.get("arrivals", [])
+                require([item["target"] for item in arrivals] == ["b", "a", "c", "b", "f", "b", "a", "b", "a"],
+                        "Live expedition did not complete its exact reversal and shortcut route")
+                for item in arrivals:
+                    require(item["request_paused"] is False and item["arrival"]["status"] == "completed",
+                            "Live travel was requested while paused or did not acknowledge")
+                    for phase in ("source_progress", "destination_progress"):
+                        before, after = item[phase]["before"], item[phase]["after"]
+                        require(before["paused"] is False and after["paused"] is False
+                                and after["native_tick"] >= before["native_tick"] + 6
+                                and after["game_tick"] > before["game_tick"] and after["serial"] > before["serial"]
+                                and (self.args.headless or after["render_frames"] > before["render_frames"]),
+                                "Live route lacks actual native/game-time/render progression")
+                    require(item["cache"]["used_bytes"] + item["cache"]["reserved_bytes"] <= item["cache"]["budget_bytes"],
+                            "Live route exceeded its configured retained and speculative budget")
+                require(receipt["summary"]["initial_material_sha256"] != receipt["summary"]["final_material_sha256"]
+                        and receipt["summary"]["cache"]["pending_reservations"] == 0,
+                        "Live route lacks material evolution or complete speculative retirement")
+            else:
+                require(row["pid"] != proof["write"]["pid"]
+                        and receipt["summary"]["writer_pid"] == proof["write"]["pid"],
+                        "Live expedition reopen did not use a genuinely new process")
+            proof[mode] = {"pid": row["pid"], "checks": row["completion"]["checks"],
+                "receipt": str(receipt_path.relative_to(self.output)),
+                "whole_process_peak_rss_bytes": row["os_peak_rss_bytes"],
+                "original_profile": self.freeze_profile(folder, mode)}
+        self.report["expedition_live"] = {"status": "passed", "runs": proof, "fixture_sha256": fixture_sha,
+            "scope": "Nine actual Play-mode arrivals, both authored shortcuts, repeated reversals, native/render progression, edit retention, save and fresh-process reopen; normal controller handoff freezes remain in effect"}
+
     def execute_sentinels(self, adopted: dict | None) -> dict:
         self.report.update(schema="gen006-post976-scoped-sentinels-v1", qualification_scope="legacy-and-adverse-sentinels",
                            full_legacy_campaign="not_executed", original_thirty_sample_performance="not_executed")
@@ -163,6 +217,7 @@ class Sentinels(expedition.Campaign):
             self.report["seven_area_recovery"] = recovery
             self.legacy_sentinel()
             self.adverse_sentinel()
+            self.live_expedition_sentinel()
             self.resident_storage_recovery()
             require(self.record_custody("after-campaign"), "Sentinel source or executed runtime changed")
             self.report.update(status="passed", completed=True, input_custody="passed")

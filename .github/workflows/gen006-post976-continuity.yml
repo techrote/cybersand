@@ -10,6 +10,7 @@ on:
       - 'tools/package_gen006_expedition.py'
       - 'godot/tests/fixtures/persistent_area_expedition_adverse.gd'
       - 'godot/tests/fixtures/persistent_area_expedition_recovery.gd'
+      - 'godot/tests/fixtures/persistent_area_expedition_live.gd'
       - 'tools/ci/run_persistent_area_ramcache_qualification.py'
       - 'tools/ci/run_persistent_areas_qualification.py'
       - 'godot/scripts/persistent_area*.gd'

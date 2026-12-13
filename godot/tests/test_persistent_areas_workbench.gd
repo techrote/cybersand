@@ -92,6 +92,10 @@ func run() -> void:
 		return
 	root.content_scale_size = Vector2i.ZERO
 	root.size = Vector2i(1280,720)
+	# This fixture dispatches the selected scene directly, in place of the
+	# ordinary launcher. Consume that one-shot command-line intent here too;
+	# otherwise the first return would launch a second native expedition.
+	set_meta("cybersand_launch_args_consumed",true)
 	host = PersistentScene.instantiate()
 	configure_host()
 	root.add_child(host)
