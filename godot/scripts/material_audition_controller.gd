@@ -4,9 +4,33 @@ extends RefCounted
 var _workbench: WeakRef
 var _source_identity := ""
 var _native_path := ""
+var _identity_scope := "Native file fingerprint observed when this Lab was attached; mapped-module identity is not independently measured. Profiles require this runtime file identity. Evaluator manifests bind exact source."
+
+static func web_runtime_identity(manifest: Variant, profile: String) -> String:
+	if profile not in ["compat","threaded"] or not manifest is Dictionary \
+			or manifest.get("schema_version") != 2 or manifest.get("profile") != profile:
+		return ""
+	var digest: Variant = manifest.get("sha256")
+	if not digest is String or digest.length() != 64: return ""
+	for character: String in digest:
+		if character not in "0123456789abcdef": return ""
+	return "web-native-wasm-sha256:" + profile + ":" + digest
 
 func bind(workbench: Control) -> void:
 	_workbench = weakref(workbench)
+	_source_identity = ""
+	if OS.has_feature("web"):
+		# The side module is loaded by the Web bootstrap outside the PCK. Its
+		# sealed, packaged build manifest supplies the exact exported WASM hash;
+		# do not substitute a desktop SO path or manufacture a common identity.
+		_native_path = "res://addons/cybersand_native/runtime-provenance.web.json"
+		var file := FileAccess.open(_native_path,FileAccess.READ)
+		if file != null:
+			if file.get_length() <= 1024*1024:
+				_source_identity = web_runtime_identity(JSON.parse_string(file.get_as_text()),"threaded" if OS.has_feature("threads") else "compat")
+			file.close()
+		_identity_scope = "Exact exported native WASM fingerprint from the sealed runtime manifest. Loaded module bytes are not independently rehashed inside the browser. Profiles require the same Web runtime profile and hash."
+		return
 	_native_path = "res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
 	var digest: String = FileAccess.get_sha256(_native_path) if FileAccess.file_exists(_native_path) else ""
 	_source_identity = "native-file-sha256:" + digest if digest.length() == 64 else ""
@@ -24,7 +48,7 @@ func material_audition_state() -> Dictionary:
 		return {"ok":false,"status":"unavailable","error":"The Workbench host session has retired."}
 	var result: Dictionary = worker.material_audition_state()
 	result["source_identity"] = _source_identity
-	result["source_identity_scope"] = "Native file fingerprint observed when this Lab was attached; mapped-module identity is not independently measured. Profiles require this runtime file identity. Evaluator manifests bind exact source."
+	result["source_identity_scope"] = _identity_scope
 	result["retention"] = "Session-only until explicitly saved as a named profile. Authored Save start does not retain this configuration."
 	return result
 
