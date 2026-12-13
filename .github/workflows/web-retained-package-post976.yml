@@ -18,7 +18,7 @@ on:
       cases:
         description: Comma-separated ordinary UI cases; each runs independently
         required: true
-        default: 'persistence,persistent-backup,persistence-adversarial,cellular-strata'
+        default: 'browser-shell'
       presentation:
         type: choice
         description: Explicit ordinary launcher presentation
@@ -58,7 +58,7 @@ jobs:
       PACKAGE_PROFILE: ${{ matrix.profile }}
       BROWSER: ${{ matrix.browser }}
       PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
-      CASE_NAMES: ${{ inputs.cases || 'persistence,persistent-backup,persistence-adversarial,cellular-strata' }}
+      CASE_NAMES: ${{ inputs.cases || 'browser-shell' }}
     steps:
       - name: Preserve source paths and bytes
         run: |
@@ -186,7 +186,7 @@ jobs:
       PACKAGE_PROFILE: ${{ matrix.profile }}
       BROWSER: ${{ matrix.browser }}
       PRESENTATION: ${{ inputs.presentation || 'desktop-angle-experimental' }}
-      CASE_NAMES: ${{ inputs.cases || 'persistence,persistent-backup,persistence-adversarial,cellular-strata' }}
+      CASE_NAMES: ${{ inputs.cases || 'browser-shell' }}
     steps:
       - name: Preserve source paths and bytes
         run: |

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {pacingControl} from './workbench_navigation.mjs';
+import {pacingControl,waitForPacingControl} from './workbench_navigation.mjs';
 // A controlled presentation experiment. No application/native bridge mutation.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
@@ -146,11 +146,14 @@ async function controlFrame(pattern){
   if(!sameOwner(await state()))throw new Error('Control navigation changed the native fixture');
 }
 async function openEffectControls(){
+  const before=await state();
   await controlFrame(/^Tools & settings$/);
+  await waitState(()=>window.cybersand?.controls?.some(item=>item.text==='Details'&&!item.disabled),null,30000);
   const current=await state();
   if(!pacingControl(current)){
     await controlFrame(/^Details$/);effectDetailsOpened=true;
   }
+  await waitForPacingControl({page,deadline:remaining,afterSequence:before.observation_clock.sequence});
 }
 async function closeEffectControls(){
   if(effectDetailsOpened){await controlFrame(/^Details$/);effectDetailsOpened=false;}
