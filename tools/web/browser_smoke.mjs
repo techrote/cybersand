@@ -42,7 +42,7 @@ const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
   qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='browser-shell'?'ordinary-browser-controls-focus-fullscreen-files':scenario==='catalogue'?'ordinary-source-bound-material-popup-and-keyboard':scenario==='material-corpus'?'isolated-expanded-material-and-botanical-envelopes':scenario==='performance'?'isolated-native-reference-and-ordinary-pacing-comparison':scenario==='workloads'?'ordinary-rendered-empty-sparse-mixed-water-and-early-living-workloads':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
-  checks:[],observations:[],console:[],page_errors:[],browser_process_events:[],request_failures:[],screenshots:[],build_info:null};
+  checks:[],observations:[],console:[],page_errors:[],browser_process_events:[],request_failures:[],http_non_success_responses:[],screenshots:[],build_info:null};
 report.presentation_requested=presentation;
 report.chromium_graphics_requested=browserName==='chromium'?chromiumGraphics:null;
 report.graphics_observation_scope='Actual WebGL renderer/vendor are read back in observations[].browser; a requested mode does not establish a backend or hardware acceleration.';
@@ -242,6 +242,22 @@ try {
   }
   browser.on('disconnected',()=>{if(!closingBrowser){report.browser_process_events.push({event:'browser-disconnected',phase,elapsed_ms:performance.now()-started});save();}});
   context=await browser.newContext({viewport:{width:1600,height:1000},deviceScaleFactor:1,acceptDownloads:true});
+  // Response metadata is diagnostic only. Observe every page in this context,
+  // including same-origin contenders, without consuming bodies or changing gates.
+  report.http_response_scope='Non-2xx HTTP responses from the browser context; elapsed_ms is relative to this report start, separate from contender scenario clocks. Missing entries do not prove successful transport when the browser supplied no response.';
+  context.on('response',response=>{
+    const status=response.status();
+    if(status>=200&&status<300)return;
+    const request=response.request();
+    let owner='unattributed',frameError=null;
+    try{owner=request.frame().page()===page?'primary':'contender';}
+    catch(error){frameError=String(error);}
+    report.http_non_success_responses.push({url:response.url(),status,status_text:response.statusText(),
+      content_type:response.headers()['content-type']??null,method:request.method(),
+      resource_type:request.resourceType(),page:owner,frame_error:frameError,
+      phase,elapsed_ms:performance.now()-started});
+    save();
+  });
   page=await context.newPage();
   for(const event of ['crash','close'])page.on(event,()=>{if(!closingBrowser){
     report.browser_process_events.push({event:'page-'+event,phase,elapsed_ms:performance.now()-started});save();
