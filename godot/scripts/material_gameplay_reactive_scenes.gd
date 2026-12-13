@@ -10,10 +10,10 @@ const EXTENT := Vector2i(1024,512)
 static func descriptions() -> Array:
 	return [
 		{"id":IDS[0],"label":"Material gameplay · Cinderwater Foundry",
-			"help":"Release the hillside cooling reservoir into a working furnace, ignite the gas bell, then try a finite emergency deluge. The oil-service trench changes on its own. Starts paused.",
+			"help":"Release the hillside cooling reservoir, ignite the gas bell, then try an emergency deluge. Water travel down the long spillway needs several thousand ticks; observe through4800. Starts paused.",
 			"selected_material":3,"brush":3},
 		{"id":IDS[1],"label":"Material gameplay · Saltworks Reservoir",
-			"help":"Open the upper sluice through the weatherable saltworks, breach the acid-vessel drain, and inspect the buried ironwork and downstream sludge. Starts paused.",
+			"help":"Open the upper sluice, compare loose and solid salt, then breach the acid drain. WaveFlow has an observed static-partner chemistry gap; retain adverse results. Starts paused.",
 			"selected_material":3,"brush":3},
 	]
 
@@ -50,6 +50,7 @@ static func metadata(id: String) -> Dictionary:
 	}
 	if id == IDS[0]:
 		common.merge({"title":"Cinderwater Foundry",
+			"observation_ticks":[0,180,181,360,600,601,720,900,901,1200,2400,3600,4800],
 			"question":"Can one cooling-water release reshape a furnace while finite gas, oil sorption and an emergency deluge produce distinct local consequences?",
 			"material_ids":[0,1,2,3,8,16,28,35,36,43,50,53,57,58,62,64,65,66,68,69,71,73,76,77,79,80,81,88,97,100,103,104,117,120,128,132,137],
 			"source_expected_products":[4,6,13,22,29,48,65,134,135,136],
@@ -60,12 +61,12 @@ static func metadata(id: String) -> Dictionary:
 	else:
 		common.merge({"title":"Saltworks Reservoir",
 			"question":"Does a finite fresh-water release change its route by weathering salt, earth and an abandoned settling installation, and what does a later acid breach actually remove?",
-			"material_ids":[0,1,2,3,12,28,32,38,39,43,50,56,58,62,64,65,68,69,71,73,76,77,79,81,88,97,98,99,100,102,103,106,107,109,117],
+			"material_ids":[0,1,2,3,12,23,28,32,38,39,43,50,56,58,62,64,65,68,69,71,73,76,77,79,81,88,97,98,99,100,102,103,106,107,109,117],
 			"source_expected_products":[4,14,20,23,24,29,37,65],
-			"initial_processes":["Upper Water touches RockSaltBlock; the local authored reaction creates Brine and loose Salt.",
+			"initial_processes":["Upper Water touches both loose Salt and RockSaltBlock. Compare their actual outcomes: bulk-Water scheduling may leave a static partner inactive despite a declared pair reaction.",
 				"The downstream ToxicSludge pool remains separated until Water arrives.",
 				"The acid vessel uses native Wall for its wetted liner; ChemicalGlass is visual external cladding, not assumed acid-proof."],
-			"optional_comparison":"A separate Wet Sand run may enable wetting and a declared mechanism mask before construction. Moisture consumes no Water mass; ordinary save formats refuse experimental state, so retain the recipe and actual configuration."},true)
+			"optional_comparison":"Repeat static Water-contact observations with explicit freemass_v1 to examine the witnessed WaveFlow scheduling gap. Wet Sand is a separate optional configuration: moisture consumes no Water mass, and ordinary saves refuse unsupported experimental state."},true)
 	return common
 
 static func interventions(id: String) -> Array:
@@ -85,7 +86,7 @@ static func interventions(id: String) -> Array:
 		return [
 			{"id":"open_saltworks_sluice","title":"Open saltworks sluice","at_tick":180,
 				"edits":[[281,191,7,54,0]],
-				"expected_source_behavior":"The finite upper reservoir enters the descending channel. Water/RammedEarth can become Water/Sand, while Adobe, RawClay and Gypsum can become Paste. RockSalt contact creates Brine and Salt; this is discrete authored chemistry, not dissolved-concentration transport."},
+				"expected_source_behavior":"The finite upper reservoir enters the descending channel. Loose Salt can make Brine. Static Water/RockSalt, earth and iron pairs are declared but were inactive in the WaveFlow witness; compare explicit freemass_v1 before expecting those conversions. Preserve the failed WaveFlow expectations as evidence."},
 			{"id":"breach_acid_drain","title":"Breach acid drain","at_tick":600,
 				"edits":[[840,195,6,8,0]],
 				"expected_source_behavior":"A finite Acid charge falls onto the chalk/marble service ledge and lower installation. Specific pairs can produce Foam/Salt/Dust or Smoke/Rust. Acid's broad finite-strength kernel also removes most non-Wall materials; products alone do not identify the exact consuming path."},
@@ -152,15 +153,16 @@ static func _foundry(e: Array) -> void:
 	_lamp(e,207,72,77)
 	for x: int in [61,117,173]: _r(e,x,206,7,25,58)
 	# Open gravity spillway: a credible route into the furnace mouth.
-	_line(e,Vector2i(234,203),Vector2i(390,315),5,53)
-	_line(e,Vector2i(235,209),Vector2i(389,321),3,65)
+	_line(e,Vector2i(234,203),Vector2i(432,331),5,53)
+	_line(e,Vector2i(235,209),Vector2i(431,337),3,65)
 	for step: int in range(0,5):
 		var sx := 255+step*28
 		var sy := 221+step*20
 		_r(e,sx,sy+5,4,447-sy,57)
 		_r(e,sx-3,442,10,5,58)
 	# Broken high roof, tall working chimney and a clear central opening.
-	_r(e,302,99,8,178,57)
+	# Leave the spillway's real passage open below the upper facade pier.
+	_r(e,302,99,8,134,57)
 	_r(e,306,99,405,7,64)
 	_r(e,316,108,361,2,65)
 	for x: int in range(326,700,46): _line(e,Vector2i(x,107),Vector2i(x+32,134),3,62)
@@ -264,6 +266,8 @@ static func _saltworks(e: Array) -> void:
 	_r(e,36,139,245,106,3)
 	_r(e,68,229,74,16,106)
 	_r(e,140,235,55,10,106)
+	# Loose salt is an active partner; the adjacent solid lens is the contrast.
+	_r(e,210,222,25,20,23)
 	_r(e,281,187,7,58,73)
 	_r(e,272,184,26,4,76)
 	_rail(e,35,103,244)

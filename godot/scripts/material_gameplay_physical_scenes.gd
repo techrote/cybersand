@@ -11,7 +11,7 @@ const AUTHORING_SEED := 13122026
 static func descriptions() -> Array:
 	return [
 		{"id": IDS[0], "label": "Material gameplay · The Flooded Quarry",
-			"help": "A terraced excavation, loose spoil, a timber ore deck and a finite flooded sump. Cut the pale timber shelf below the sand, then compare the grey Stone seam with the fixed bedrock. Ordinary wetting is off.",
+			"help": "A terraced excavation, loose spoil, a timber ore deck and a finite flooded sump. Cut the pale timber shelf below the sand, then compare the grey Stone seam with the fixed bedrock. Tested with wetting off; the recipe preserves your experimental configuration.",
 			"selected_material": 0, "brush": 2},
 		{"id": IDS[1], "label": "Material gameplay · The Sorting Works",
 			"help": "An abandoned loading mill with connected chutes, granular cargo and a real rigid barrel. Open the narrow hopper gate; remove the barrel shelf; compare mobile Stone with static granite architecture.",
@@ -24,10 +24,11 @@ static func has_scene(id: String) -> bool:
 static func metadata(id: String) -> Dictionary:
 	if not has_scene(id): return {}
 	var common := {"recipe_version": 1, "seed": AUTHORING_SEED,
-		"seed_scope": "deterministic authored geometry; record native runtime seed independently", "extent": [1024, 512],
+		"seed_scope": "deterministic authored geometry; native randomness uses tick/cell/stream with no general seed setter", "extent": [1024, 512],
 		"configuration": {"recommended_water_solver": "WaveFlow", "wetting": false,
 			"behaviour_profiles": [], "objectshard": false,
-			"simulation_owner": "ordinary Workbench native World", "native_workers": "record actual selected count"},
+			"simulation_owner": "ordinary Workbench native World", "native_workers": "record actual selected count",
+			"scope": "tested configuration, preserved rather than forced by this recipe"},
 		"claim_boundary": "Authored recipe and source expectations; execution evidence is recorded separately."}
 	if id == IDS[0]:
 		common.merge({"title": "The Flooded Quarry",
@@ -39,6 +40,7 @@ static func metadata(id: String) -> Dictionary:
 			"observation_ticks": [0, 120, 240, 300, 480, 720, 960],
 			"actors": []})
 	else:
+		common.recipe_version = 2
 		common.merge({"title": "The Sorting Works",
 			"question": "Can a small gate edit redirect finite granular cargo through an industrial chute, and does genuine rigid cargo respond when its terrain support is removed?",
 			"material_ids": [0, 1, 2, 13, 14, 27, 29, 31, 40, 43, 46, 49, 57, 58, 62, 63, 64, 65, 66, 68, 76, 79, 81, 87, 109, 138],
@@ -245,10 +247,13 @@ static func _sorting_works(e: Array) -> void:
 	_poly(e, [90, 212, 115, 190, 159, 182, 203, 196, 239, 219,
 		215, 232, 174, 208, 129, 217], 29)
 	# Connected gravity chute. Open space above it permits visible material flow.
-	_beam(e, 160, 288, 326, 378, 5, 65)
-	_r(e, 153, 274, 5, 20, 62)
+	# The first executed draft left a small vertical gap below the throat and
+	# lost all output to the silo's left foot. This continuous >45-degree chute
+	# makes its intended physical route explicit without changing powder rules.
+	_beam(e, 153, 274, 332, 455, 5, 65)
+	_r(e, 153, 272, 5, 22, 62)
 	_r(e, 180, 272, 5, 17, 62)
-	_r(e, 250, 337, 5, 112, 62)
+	_r(e, 250, 378, 5, 71, 62)
 	_beam(e, 251, 400, 286, 449, 3, 62)
 	_r(e, 94, 304, 28, 4, 81)
 	_r(e, 95, 308, 4, 138, 46)
@@ -262,7 +267,6 @@ static func _sorting_works(e: Array) -> void:
 		601, 139, 551, 139, 521, 155], 49)
 	_r(e, 312, 265, 331, 6, 66)
 	_r(e, 312, 361, 265, 6, 66)
-	_r(e, 309, 347, 10, 34, 0)
 	_r(e, 410, 267, 5, 182, 62)
 	_r(e, 552, 267, 5, 181, 62)
 	_beam(e, 414, 315, 453, 267, 3, 62)

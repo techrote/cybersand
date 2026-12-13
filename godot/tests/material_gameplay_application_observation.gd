@@ -24,9 +24,11 @@ func identity() -> Dictionary:
 	for filename: String in ["material_gameplay_lab_scenes.gd","material_gameplay_lab_controller.gd",
 		"material_gameplay_lab_panel.gd","material_gameplay_physical_scenes.gd",
 		"material_gameplay_reactive_scenes.gd","material_gameplay_living_scenes.gd",
-		"material_audition_controller.gd","material_lab_panel.gd","workbench_material_audition_scenes.gd"]:
+		"material_audition_controller.gd","material_lab_panel.gd","workbench_material_audition_scenes.gd",
+		"workbench_paint_editor_controller.gd"]:
 		result[filename] = FileAccess.get_sha256("res://scripts/"+filename)
 	result.observation_driver = FileAccess.get_sha256("res://tests/material_gameplay_application_observation.gd")
+	result.guard_driver = FileAccess.get_sha256("res://tests/material_gameplay_gallery_guards.gd")
 	return result
 
 func _save_record() -> void:
@@ -46,16 +48,57 @@ func _save_record() -> void:
 func _sample(phase: String) -> Dictionary:
 	var snapshot: Variant = host.latest_snapshot
 	var state: Dictionary = worker.paint_state()
+	var actors: Array = []
+	for definition: Dictionary in bench.applied.get("actors",[]):
+		var actual: Dictionary = bench.body_state(int(definition.id))
+		if actual.is_empty(): continue
+		for field: String in ["position","linear_velocity"]:
+			if actual.get(field) is Vector2:
+				actual[field] = [actual[field].x,actual[field].y]
+		actors.append(actual)
 	return {"phase":phase,"tick":int(state.tick),"snapshot_tick":int(snapshot.tick_index),
 		"generation":int(state.generation),"revision":int(state.revision),
 		"native_ms_last_published_tick":float(snapshot.simulation_time_ms),
 		"visited_cells_last_published_tick":int(snapshot.scanned_last_tick),
 		"scheduled_jobs_last_published_tick":int(snapshot.scheduler_jobs_last_tick),
 		"moves_last_published_tick":int(snapshot.moves_last_tick),
-		"actor_state":host.physical_actor_session.get_workbench_states() if host.physical_actor_session != null and host.physical_actor_session.has_method("get_workbench_states") else [],
+		"actor_state":actors,
+		"material_primitives":worker.get_material_primitives_configuration().duplicate(true),
+		"rendering_policy":host._palette_domain_policy,
+		"rendering_domain":host._palette_domain_certificate.status(),
 		"applied_water_options":host.workbench_water_options.duplicate(true),
 		"applied_liquid_policy":Array(bench.applied.liquid_policy),
 		"native_water_context":host.tower_context.get("wave_flow",{}).duplicate(true)}
+
+func _gallery_screenshot() -> void:
+	# Materials Lab is a genuine child Window with its own framebuffer; the
+	# main root viewport alone does not include an unembedded native window.
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var pixels: Image = bench._materials_lab_window.get_texture().get_image()
+	if not check(pixels != null and pixels.get_width() >= 400 and pixels.get_height() >= 300,"actual Materials Lab window framebuffer"): return
+	var path := evidence.path_join("gameplay-lab-menu.png")
+	if not check(pixels.save_png(path)==OK,"retain actual Materials Lab window"): return
+	frames.append({"name":"gameplay-lab-menu","file":path.get_file(),
+		"width":pixels.get_width(),"height":pixels.get_height(),
+		"sha256":FileAccess.get_sha256(path),"viewport":"Materials Lab native child Window"})
+
+func _closeups(id: String) -> bool:
+	var views := {
+		"mig001_flooded_quarry":[["spoil-and-sump",[346,256],[512,256]]],
+		"mig001_sorting_works":[["hopper-and-chute",[60,192],[512,288]],["rigid-cargo",[600,240],[400,272]]],
+		"mig001_cinderwater_foundry":[["furnace-and-spillway",[180,200],[512,312]],["gas-and-filter",[680,168],[344,344]]],
+		"mig001_saltworks_reservoir":[["salt-route",[220,156],[512,320]],["acid-drain",[688,160],[336,352]]],
+		"mig001_living_ruin":[["pruned-conservatory",[64,80],[512,432]]],
+		"mig001_fungal_hollow":[["disturbed-catwalk",[192,160],[512,352]]]
+	}
+	for view: Array in views.get(id,[]):
+		var camera := {"mode":0,"zoom":1,"origin":view[1],"size":view[2]}
+		bench.persistent_restore_camera(camera)
+		if not await laboratory_screenshot(id+"-detail-"+str(view[0]),false): return false
+		comparison_frames.back()["camera"] = camera
+	bench.set_camera(2)
+	return true
 
 func _play_to(id: String,target: int) -> bool:
 	var first := int(worker.paint_state().tick)
@@ -67,6 +110,8 @@ func _play_to(id: String,target: int) -> bool:
 	var last_tick := -1
 	var deadline := began+maxi(180,ceili(float(target-first)/15.0))*1000000
 	if not check(bench.toggle_pause() and not host.paused,"ordinary Play "+id): return false
+	var rejected: Dictionary = bench.material_audition.request_material_gameplay_intervention(id,0)
+	if not check(not rejected.get("ok",false),"intervention refuses while the World is playing"): return false
 	while int(worker.paint_state().tick) < target and Time.get_ticks_usec() < deadline:
 		await process_frame
 		var now := Time.get_ticks_usec()
@@ -106,6 +151,13 @@ func _observe(id: String) -> bool:
 	if not await laboratory_installed(id,previous,serial): return false
 	var active: Dictionary = bench.material_audition.material_gameplay_state()
 	if not check(active.scene_id == id,"gallery binds acknowledged native generation "+id): return false
+	var before_rejections: Dictionary = worker.paint_state().duplicate(true)
+	var wrong_scene: Dictionary = bench.material_audition.request_material_gameplay_intervention("unloaded-environment",0)
+	var invalid_action: Dictionary = bench.material_audition.request_material_gameplay_intervention(id,-1)
+	var after_rejections: Dictionary = worker.paint_state()
+	if not check(not wrong_scene.get("ok",false) and not invalid_action.get("ok",false)
+		and int(before_rejections.generation)==int(after_rejections.generation)
+		and int(before_rejections.revision)==int(after_rejections.revision),"wrong environment and invalid intervention refuse without changing the World"): return false
 	bench._materials_lab_window.hide()
 	bench.workspace_layout.set_collapsed(true)
 	bench.set_camera(2)
@@ -140,6 +192,8 @@ func _observe(id: String) -> bool:
 			row.samples.append(_sample("after-"+str(actions[index].id)))
 			if not await laboratory_screenshot(id+"-intervention-"+str(actions[index].id),false): return false
 		_save_record()
+	if not await _closeups(id): return false
+	_save_record()
 	return true
 
 func run() -> void:
@@ -164,7 +218,7 @@ func run() -> void:
 			_gallery = bench._materials_lab_panel.gameplay_panel
 			bench._materials_lab_panel._tabs.current_tab = 6
 			check(_gallery != null,"discoverable Gameplay lab tab mounted")
-			await screenshot("gameplay-lab-menu",false)
+			await _gallery_screenshot()
 			bench._materials_lab_window.hide()
 			var requested := OS.get_environment("MIG001_SCENES")
 			for entry: Dictionary in GameplayScenes.descriptions():

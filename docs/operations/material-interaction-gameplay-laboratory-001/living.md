@@ -28,8 +28,8 @@ completed-tick readback, captures and common navigation.
 
 | Scenario | Composition and useful question | Starting biological material | Main disturbance |
 |---|---|---|---|
-| `mig001_living_ruin` — The Living Ruin | A broken conservatory overlooks a finite canal, three damaged masonry spans and a smaller right-bank tower. Soil, masonry, wood, open windows and a wet margin create different local opportunities for growth. Can the native morphology create recognizable, different spaces, and what survives a canopy-support cut? | Broad Oak, Weeping Willow, Meadow Grass, Marsh Reed, Bramble Shrub, Climbing Vine, Carpet Moss, Floating Fern, Fern Bracken, Water Lily, Hanging Epiphyte; older Branch Vine and Bloom Climber | At completed tick 4096, erase a 43×6 strip across the lower right-bank willow axis. Observe dependent retirement and any subsequent funded growth. |
-| `mig001_fungal_hollow` — The Fungal Hollow | A mineral cavern contains timber extraction galleries, a deadwood floor, an exposed rock island, high hanging growth and a flooded sump. Which forms spend actual deadwood, which use soil, and what remains after a local catwalk fire? | Myco Network, Tower Fungus, Shelf Fungus, Puffball Colony, Lantern Bloom, Hanging Epiphyte; Meadow Grass/Carpet Moss at the edges and older Mycelium, Living Spore, Tide Kelp and Branch Vine | At completed tick 4096, paint an 8×5 finite Fire dose immediately above the upper timber catwalk. Observe real combustion and exposed biological response. |
+| `mig001_living_ruin` — The Living Ruin | A broken conservatory overlooks a finite canal, three damaged masonry spans and a smaller right-bank tower. Soil, masonry, wood, open windows and a wet margin create different local opportunities for growth. Can the native morphology create recognizable, different spaces, and what survives a canopy-support cut? | Broad Oak, Weeping Willow, Meadow Grass, Marsh Reed, Bramble Shrub, Climbing Vine, Carpet Moss, Floating Fern, Fern Bracken, Water Lily, Hanging Epiphyte; older Branch Vine and Bloom Climber | At completed tick 4096, erase a 43×6 strip at `(149,320)` across the conservatory oak. Observe dependent retirement and any subsequent funded growth. |
+| `mig001_fungal_hollow` — The Fungal Hollow | A mineral cavern contains timber extraction galleries, a deadwood floor, an exposed rock island, high hanging growth and a flooded sump. Which forms spend actual deadwood, which use soil, and what remains after a local catwalk fire? | Myco Network, Tower Fungus, Shelf Fungus, Puffball Colony, Lantern Bloom, Hanging Epiphyte; Meadow Grass/Carpet Moss at the edges and older Mycelium, Living Spore, Tide Kelp and Branch Vine | At completed tick 4096, paint an 8×5 finite Fire dose immediately below the upper timber catwalk. Observe real combustion and exposed biological response. |
 
 Both starts use a 1024×512 canvas, deterministic geometry seed `2026121303`,
 finite material resources and the existing WaveFlow gameplay solver for the
@@ -65,10 +65,17 @@ comparisons; they do not replace the larger environments.
    original seed habitat; it is not a saved evolved biological state or a
    universal exact continuation format.
 
-The registered willow cut is computed from the same deterministic bank profile
-as the seed. It removes existing native cells; it does not command a fall or
-inject a response. The catwalk ignition similarly paints only a finite Fire
+The registered oak cut removes existing native cells; it does not command a
+fall or inject a response. Its final coordinates were selected after actual
+native material-ID inspection confirmed the established tree position. The catwalk ignition similarly paints only a finite Fire
 dose. Subsequent spread and extinction remain observations to be established.
+
+Recipe version 2 moved the willow seed from beneath the timber walkway and
+placed the catwalk Fire dose beneath the deck. The willow still formed a small
+crowded plant, so version 3 retains that honest local result and directs the
+main pruning experiment at the established conservatory oak. These authored
+changes follow the retained adverse observations below. They change no
+combustion, growth or support law.
 
 ### Additional manual experiments
 
@@ -131,6 +138,25 @@ lifecycle lane, have nonrenewable life and do not reproduce. Masking and region
 pause affect actual simulation progress; biological age is not wall-clock age.
 These are source-backed game rules, not a claim of real biological fidelity.
 
+### Experimental material laboratory IDs 161–166
+
+These concrete descriptors and dispatched mechanisms are also present in the
+admitted source. They remain explicitly experimental material designs; their
+presence is not a claim of broad ecology. The source bodies are
+[artistic matter](../../../native/src/material_renaissance002_artistic.inc) and
+[living laboratory](../../../native/src/material_renaissance002_living.inc).
+The supervising/other specialist coverage register owns their broader physical
+and reactive scenario use.
+
+| ID | Material | Actual source behavior | New living-habitat evidence |
+|---:|---|---|---|
+| 161 | Crystal Solution | Yielding liquid converts its own cells into Quartz Crystal beside admitted seeded facets; local directional stylization, no concentration model. | Not placed here. |
+| 162 | Wick Fibre | One pore holds one removed Oil-cell equivalent and passes it upward to another empty pore; hot contact converts filled fibre to Fire and dry fibre to Ash. | Not placed here. |
+| 163 | Reactive Foam | Finite initial expansion credit splits between daughter cells; carried cure age advances, Water contact accelerates cure, and exhausted/aged foam becomes Aerogel. | Not placed here. |
+| 164 | Edge Weaver | Finite tip follows an eligible old hard boundary and leaves Scar Tissue; a local unrecorded Memory Mesh can gate it; exhausted tips can consume Nano Feed. | Not placed here. |
+| 165 | Memory Mesh | One-shot pulse carrier retains a compact fired marker; local Inhibitor erases it. Spark is a signal input, not a destructive heat input in this kernel. | Not placed here. |
+| 166 | Nutrient Vein | Painted conduit begins empty. Nano Feed charges a finite packet; each cardinal hop spends credit, and admitted receiver transfers debit it. Megaflora uptake is receiver-owned in its separate kernel. | Hollow includes an empty 36-cell ribbon and one nearby Nano Feed grain. Material-count presence does not prove that this packet reached a particular plant; no nutrient-transport assertion is made from these censuses. |
+
 ### Megaflora: 31 native species
 
 All rows below have a `Megaflora` native descriptor and a concrete planner branch.
@@ -166,7 +192,7 @@ game-like experiments, even when it already has a built-in ecological start.
 | 190 | Fern Bracken | Rhizomes, pinnate fronds and layered low colony. | Living Ruin |
 | 191 | Bamboo Reed | Thick dry-land canes, nodes and leafy branches; does not inherit Marsh Reed's wet rule. | Untested here |
 | 192 | Water Lily | Stationary surface pads, flowers and roots with finite supply. | Living Ruin |
-| 193 | Hanging Epiphyte | Supported hanging axis and leaf fans; nearby finite food/humus or living woody host. | Both |
+| 193 | Hanging Epiphyte | Supported hanging axis and leaf fans; a woody host supplies attachment, not an unlimited nutrient source. | Both |
 | 194 | Shelf Fungus | Deadwood-following brackets or low soil shelves; living trees/Oak Timber are not food hosts. | Fungal Hollow |
 | 195 | Puffball Colony | Low network and substantial rounded fruits. | Fungal Hollow |
 | 196 | Spiral Coral | Bounded curling arms and terminal branches with aquatic displacement limits. | Untested here |
@@ -196,13 +222,16 @@ The attractive appearance of a stand does not establish global conservation.
 
 Resource transfer follows local parent/child roles and exact supported ports.
 Competition is competition for occupied cells and finite nearby resources.
-There is no global plant owner, light field, humidity field, photosynthesis,
-oxygen budget, reproductive population controller or automatic species
-succession. Those absent systems must not be described as broken because a
+This native Megaflora mechanism has no global plant owner, light field,
+humidity field, photosynthesis, oxygen budget, reproductive population
+controller or automatic species succession. Those absent systems must not be described as broken because a
 scenario lacks their effects.
 
-Losing an exact parent retires unsupported aerial tissue to depleted Wood or
-Dust, according to role. A supported funded root can pay to become a new anchor.
+The stored parent direction names a neighboring cell coordinate, not a durable
+organism identity. Losing Megaflora tissue at that coordinate retires unsupported
+aerial tissue to depleted Wood or Dust, according to role. The source parent
+predicate accepts Megaflora at that coordinate without tracking a whole-tree
+owner; cross-species support is therefore a useful untested boundary. A supported funded root can pay to become a new anchor.
 An established anchor checks real substrate or its directed child roots; a fresh
 unsupported painted seed may simply wait. This difference is important when
 distinguishing failure to establish from death after excavation.
@@ -223,11 +252,11 @@ or hydrological plant model.
 
 ## Findings and coverage discipline
 
-At the initial authoring checkpoint, runtime screenshots, census changes,
-elapsed native progress and performance are **pending** the supervising actual
-application runs. The provider's metadata and expected behavior describe
-questions and source mechanisms, not observed successes. Retain the following
-high-value source boundaries in the interaction register:
+Actual application screenshots remain separately owned by the supervising
+execution. The provider's expected behavior describes questions and source
+mechanisms, not an automatic successful result. The first native-only runs
+completed and exposed two authored intervention problems described below.
+Retain the following high-value source boundaries in the interaction register:
 
 | Finding / question | Classification at authoring checkpoint | Practical consequence |
 |---|---|---|
@@ -238,7 +267,9 @@ high-value source boundaries in the interaction register:
 | Mossy Cobblestone and Moss Wall are not Carpet Moss. | Catalogue/meaning distinction | Appearance and material naming do not establish growth or ecology. |
 | Tall crown formation can take thousands of completed ticks. | Known mechanism with source-specific historical examples | Preserve partial growth and actual completed horizon; do not silently shorten a maturity claim to fit a screenshot deadline. |
 | Legacy flora and Megaflora differ under Inhibitor Cell. | Implemented configuration/interaction distinction | Use a paired intervention before recommending a unified law. |
-| Fungal geometry, wetting, burning and support loss inside these authored places. | Untested at this checkpoint | Promote each to an observation only after the actual application receipt and corresponding frames exist. |
+| Native paid growth produces a large oak and several distinct fungal forms. | Native observations through tick 8192; graphical evidence separately scoped | Living scenery is possible without painting a mature silhouette. |
+| Oak pruning retires a large dependent crown; catwalk ignition is local and small. | Native observations; final recipe repeat record follows | A small cut has a stronger demonstrated local consequence than this finite Fire dose. |
+| Crowded Willow remains small after the seed moved clear of the deck. | Repeated adverse authoring observation; no established native defect | Do not label every planted species a mature specimen, and inspect actual tissue before promising a cut. |
 
 There is no claim here that the two environments cover every species. The new
 gameplay coverage deliberately favours depth in architecture, support, limited
@@ -277,5 +308,233 @@ placement, and reported no failures. Living Ruin has 2,644 authored rectangles
 and 35 biological seed edits; Fungal Hollow has 3,391 rectangles and 27 biological
 seed edits. These are comfortably below the unchanged 32,768-rectangle cap.
 The recipe check does not simulate growth or qualify rendered appearance.
-The parent integration run supplies the actual application captures; no
-screenshot, video or completed native growth is claimed by this initial report.
+
+### Retained version-1 native observations
+
+The exact provider checkpoint `30b1c781b9757cf75868dec69284d45ebfabbee2`
+(SHA-256 `a965298e6679f186560a86c56cc9118642f9a115400c61814c9e775f18a0b314`)
+was executed through the admitted native extension
+`e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885`
+using pinned Godot 4.7, Linux x86-64, one native worker, WaveFlow and an explicit
+full-canvas simulation window. Each scene completed 8,192 actual native ticks
+twice. All eight sampled physical hashes and material-count dictionaries
+matched between the two repeats of each scene. This establishes repeatability
+only for those exact native diagnostic inputs, not application frame pacing,
+other worker counts or owner acceptance.
+
+| Observation | Living Ruin v1 | Fungal Hollow v1 |
+|---|---:|---:|
+| Actual Megaflora cells at tick 0 | 33 | 21 |
+| At tick 256 | 8,077 | 10,816 |
+| At tick 1,024 | 10,427 | 18,837 |
+| Before intervention at tick 4,096 | 16,800 | 19,631 |
+| At tick 8,192 | 18,685 | 19,631 |
+| Stored Water `state_a` sum, all sampled endpoints | 3,138,795 | 599,760 |
+| Native-call elapsed time for 8,192 ticks, repeats 1 / 2 | 22.876 / 22.424 s | 5.393 / 5.621 s |
+
+The Water quantity numbers are the diagnostic's stored `state_a` sums, not
+occupied Water pixel counts. Pixel counts changed in the Ruin as fractional
+Water redistributed while the stored sum remained equal at the sampled
+endpoints. This is a bounded measurement, not a complete conservation proof for
+all possible interventions.
+
+**Adverse authored observation LIVING-A01 — missed pruning target.** The v1
+willow remained at 918 cells from tick 256 onward. The registered erase at tick
+4096 removed no Megaflora cells, and the willow count remained 918 through tick
+8192 in both repeats. The tree seed lay beneath the existing walkway; the
+planned cut crossed empty space above that obstruction. This is an ineffective
+authored experiment, not successful pruning or an established native defect.
+Version 2 moves the seed clear of the deck and retargets the same-sized cut.
+The version-2 execution below records its continued failure to intersect Willow.
+
+**Adverse authored observation LIVING-A02 — transient Fire contact did not
+ignite the catwalk.** The v1 Fire dose above the deck added 40 Fire cells, but
+Wood stayed at 7,674 and Megaflora at 19,631 through tick 8192 in both repeats.
+The Fire disappeared. The native Fire kernel samples ignition and can drift
+upward, while unignited Wood does not independently poll heat. This source
+inspection is a plausible explanation for the missed sustained contact; the
+counts alone do not prove every internal attempted ignition. Version 2 puts
+the same finite dose beneath the deck so that the existing obstacle can retain
+contact. No ignition probability or material lifetime was changed.
+
+Fungal Hollow reached zero visited cells at the sampled pre-intervention tick
+4096 and final tick8192, while its native `active_chunks` readback remained one.
+Those are distinct supported counters; the report does not invent per-cell
+dormancy telemetry. Short 0.002ms median intervals after the world had rested
+must not be presented as active-forest throughput. The parent application runs
+provide actual framebuffer and render-cadence evidence separately.
+
+
+### Retained version-2 observations and final intervention selection
+
+The exact recipe-v2 checkpoint is
+`f7f501aa3df592d15443bab6f0289d07fc8d02cf`. Both scenarios again completed 8192
+ticks twice with identical sampled physical hashes and count dictionaries.
+The receipts preserve the provider hash and exact executed observer source:
+[version 1](evidence/living-native-v1.json),
+[version 2](evidence/living-native-v2.json), and the
+[one-run design alternatives](evidence/living-native-alternatives-v2.json).
+These are native diagnostic records. They do not substitute for the supervising
+application screenshots.
+
+Moving Willow clear of the deck increased its final count from 918 to 1018,
+but it remained at 1018 after tick 256. The v2 pruning strip erased 94 Fern
+Bracken cells and no Willow. Material-ID readback located Willow at
+`x=754..812,y=374..425`, with Meadow Grass directly above its central tip.
+This demonstrates local crowding and an ineffective authored pruning target;
+it does not establish a general Willow-growth defect. A single additional
+clearance of competing grass/bracken above that tip still left Willow at 1018
+through tick 8192. That experiment is retained as one run, without a claim
+that it exhaustively identifies the cause or that clearance guarantees growth.
+
+The below-deck Fire dose in Hollow produced smoke and reduced ordinary Wood
+from 7674 to 7662 by tick 8192 in both repeats. Megaflora remained 19631.
+The finite dose therefore demonstrated limited local ignition, **not** a
+runaway forest fire, fungal habitat destruction or complete biological fire
+resistance. Recipe v3 retains this modest result as the default disturbance.
+The exposure geometry and actual affected tissue matter more than the presence
+of a Fire palette entry.
+
+The Oak alternative at tick 4096 erased 103 actual Oak cells. Oak then changed
+from 10209 before the edit to 10106 immediately after and 1538 at tick 4352.
+Wood rose from 739 to 4655 and Dust from 212 to 5019. Those counts persisted
+through tick 8192. This is a useful large consequence from a small intervention,
+consistent with admitted exact-parent retirement. It is not evidence of a rigid
+tree fall or completed regrowth. Recipe v3 registers that cut at
+`[149,320,43,6,0]`; final repeated runs use the observer below.
+
+A separate one-run Hollow alternative severed 45 Tower Fungus cells at
+`[527,350,11,5,0]`. Tower Fungus fell from 10040 before the edit to 8249 at
+4352; Wood rose from 7674 to 9225 and Dust from 1059 to 1301. This is a promising
+manual fungal-support experiment. It remains distinct from the registered
+catwalk ignition and is not described as independently repeated.
+
+### Repeating the native observation
+
+The standalone [observation script](../../../godot/tests/observe_material_gameplay_living.gd)
+uses the admitted native adapter, the actual scenario provider, a full 1024×512
+simulation window, one worker and WaveFlow. It performs two identical repeats
+through completed tick 8192 and saves census, native/physical hashes, actual
+interventions, adapter-call timings and source/runtime digests. This is an
+optional research replay, not a new CI campaign or ordinary gallery access path.
+
+From a source checkout with its admitted runtime installed:
+
+```sh
+MIG001_SOURCE_REVISION="$(git rev-parse HEAD)" \
+MIG001_LIVING_OUTPUT=/tmp/living-intervention \
+Godot --headless --audio-driver Dummy --path godot \
+  --script res://tests/observe_material_gameplay_living.gd
+```
+
+Use the exact Godot version corresponding to the runtime provenance in place
+of `Godot`. Set `MIG001_LIVING_CONTROL=1` and a separate output directory for
+unassisted controls. `MIG001_LIVING_SCENE=mig001_living_ruin` restricts the run;
+`MIG001_LIVING_PLANES=1` adds optional raw diagnostic tiles. Material-ID tiles
+are not rendered Godot screenshots. The default observer does not alter engine
+settings outside its newly constructed diagnostic World.
+
+
+### Final version-3 repeated controls and disturbances
+
+The final provider was frozen at source checkpoint
+`e0bdb1a5081db96052ab0da32579f8cf2e982913`, SHA-256
+`91db5db4e035d04f52494c7f04850d5bf52030167e2eab006e59874fda9c6f8a`.
+The reusable observer's SHA-256 was
+`5a1d2c8d2c822757c811e6b5bec221d263b824143626d16c1087660b02bfcd12`.
+Both scenarios completed two intervention runs **and** two fresh unassisted
+control runs through tick 8192 with the pinned runtime described above.
+All eight sampled endpoints matched between intervention repeats; all seven
+matched between control repeats. Material counts, physical/native hashes and
+material-plane hashes matched independently. Control and intervention samples
+were identical through the pre-edit tick 4096.
+
+Retained receipts: [intervention executions](evidence/living-native-v3-intervention.json),
+[unassisted controls](evidence/living-native-v3-control.json), and
+[paired endpoint summary](evidence/living-native-v3-paired-summary.json).
+
+| Completed tick | Ruin control: Megaflora | Ruin pruned: Megaflora | Hollow control: Megaflora | Hollow ignition: Megaflora |
+|---:|---:|---:|---:|---:|
+| 0 | 33 | 33 | 21 | 21 |
+| 256 | 8103 | 8103 | 10816 | 10816 |
+| 1024 | 10453 | 10453 | 18837 | 18837 |
+| 4096, before edit | 16826 | 16826 | 19631 | 19631 |
+| 4352 | 17261 | 8160 | 19631 | 19631 |
+| 5120 | 18513 | 8160 | 19631 | 19631 |
+| 8192 | 18711 | 8163 | 19631 | 19631 |
+
+At tick 8192 the unpruned Oak had 12086 cells and the pruned Oak 1538.
+The control retained 739 Wood and 212 Dust; the pruned run had 4655 Wood and
+5019 Dust. In Hollow, unassisted Wood remained 7674 while the fire run reached
+7662. These are measured material-count differences, not proof that every
+individual changed cell followed one inferred causal path.
+
+The stored Water `state_a` sums remained 3138795 in Ruin and 599760 in Hollow
+at all retained control and intervention endpoints. Neither registered edit
+intersected Water. The result is useful bounded evidence for these scenes,
+not a universal liquid-conservation qualification.
+
+| Native-only timing for 8192 completed ticks | Intervention, repeats 1 / 2 | Unassisted, repeats 1 / 2 |
+|---|---:|---:|
+| Living Ruin: cumulative native adapter-call time | 21.559 / 21.706 s | 23.922 / 42.013 s |
+| Fungal Hollow: cumulative native adapter-call time | 6.805 / 6.949 s | 6.294 / 5.596 s |
+
+These timings were collected on a shared cloud Linux host while other mission
+work proceeded. The same-input Ruin control time varied substantially despite
+identical physical endpoints; it must not be read as an optimization result or
+a stable owner-machine guarantee. Per-interval p50, p95 and maximum adapter-call
+times are retained in each receipt. A first-control Ruin interval included a
+158.177 ms call, and a first-control Hollow interval a 158.966 ms call. The
+second Ruin control included a substantially larger 5664.430 ms adapter-call
+outlier. It completed without a native failure and produced identical sampled
+physical endpoints. No cause is assigned from wall-clock timing alone; the
+outlier remains in the receipt and is not hidden in an average.
+
+Hollow's unassisted state reached zero scanned cells at tick 4096, and its late
+control intervals included 0.002–0.004 ms median calls. Those are resting-world
+samples, not throughput for thousands of simultaneously active organisms.
+The ignition reactivated a small region with smoke and combustion before it
+rested again. Render FPS, graphical frame pacing and ordinary Workbench tick
+scheduling remain the separate application-capture measurements.
+
+### Coverage and claims review
+
+The two authored starts place **16 of the 31 Megaflora species**. Each of those
+16 has a larger material count at tick 4096 than at tick 0 in the native
+observations. That establishes completed cellular growth in this configuration;
+it does not establish full natural maturity, reproduction or species-wide
+performance. The other 15 remain source-inventoried and untested in these new
+habitats. Older Branch Vine, Bloom Climber and Mycelium also expanded. The
+Hollow Tide Kelp stayed at one cell: the seed sits on the centre of a three-cell
+soil pillar whose immediate neighbors do not include Water. A pool visible a
+few pixels away is insufficient for this kernel's local wet cue. No source
+change was made to turn that setup limitation into a successful specimen.
+
+No completed Oak regrowth is claimed. In the final pruning run its count stayed
+1538 from tick 4352 through 8192. A funded-root repair path exists in source, but
+this observed horizon did not demonstrate it. The small late increase in the
+whole Ruin's Megaflora total is Water Lily growth, not a recovering Oak crown.
+Likewise, the catwalk experiment did not establish biological fire resistance:
+its small local fire did not measurably remove the grown fungal population.
+
+The initial habitats contain finite painted soil/deadwood and descriptor seed
+credit. They are not self-sustaining ecological cycles. Growth-side consumption,
+retirement products and terrain movement can coincide, so population changes
+alone do not prove a complete resource or physical conservation law. The
+separate resource and parent-direction state matters when reducing a witness.
+
+### Prioritized gameplay opportunities
+
+| Priority | Demonstrated basis | Recommended next work | Scope |
+|---|---|---|---|
+| High | A 103-cell Oak cut produced substantial dependent retirement by 256 further ticks. | Reuse the Ruin as an ordinary pruning/clearance reference and preserve its pre/post captures when botanical rules change. Make surviving living tissue and depleted debris visually understandable. | Scenario and inspection value; no new mechanical authority implied. |
+| High | Two planned Willow cuts missed the intended plant; later clearance still did not restart it during the observed horizon. | Expose compact biological inspection such as tissue role, local credit and blocked/support state when future UI work is justified. This would help authors separate a blocked or exhausted plant from absent functionality. | Evidence-backed authoring need; exact cause of the small Willow remains unisolated. |
+| Medium | Fungal forms became distinct native scenery, then settled; one small support-severing alternative changed a large cap. | Reuse the Hollow for resource-bounded fungal architecture and repeat the severing variant before registering it as a second automated disturbance. | Creative opportunity, not a repeated finding yet. |
+| Medium | Above-deck Fire failed; the same finite below-deck dose burned only 12 Wood cells and produced smoke. | Keep exposure geometry and intermediate smoke captures in fire demonstrations. Investigate larger or sustained contact only as a separately declared intervention. | Existing combustion observation; no ignition-law change proposed. |
+| Later | Native critter food lists exclude Megaflora; new species do not supply a complete ecological food web. | First run a paired older/newer-flora grazing scenario, then decide whether explicit compatibility adds worthwhile gameplay. | Source-backed coverage gap; not a demonstrated defect or implemented ecosystem. |
+
+No native engine defect is established by these living experiments. Missed
+cuts and the unmoistened kelp seed are authoring findings; limited ignition and
+parent retirement are observed behavior with clear scope. A broader recovery,
+grazing or ecological succession programme should be justified by new paired
+experiments rather than inferred from the catalogue's names.

@@ -115,7 +115,7 @@ func refresh_state() -> void:
 	var last: Dictionary = state.get("last_intervention",{})
 	if not last.is_empty():
 		var receipt: Dictionary = last.get("receipt",{})
-		_status.text += "\n%s: %s · %d changed cells. %s" % [str(last.intervention_id),str(receipt.get("status","unavailable")),int(receipt.get("changed",0)),str(receipt.get("error",""))]
+		_status.text += "\n%s: %s · %d changed cells. %s" % [str(last.intervention_id),str(receipt.get("status","unavailable")),int(receipt.get("changed",0)),str(receipt.get("reason",receipt.get("error","")))]
 
 func _process(delta: float) -> void:
 	_elapsed += delta

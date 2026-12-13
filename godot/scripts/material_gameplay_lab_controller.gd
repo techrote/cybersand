@@ -9,6 +9,7 @@ var _scene_id := ""
 var _generation := -1
 var _pending_action: Dictionary = {}
 var _last_action: Dictionary = {}
+var _next_action_token := 0
 
 func bind(workbench: Control) -> void:
 	_owner = weakref(workbench)
@@ -43,8 +44,11 @@ func state() -> Dictionary:
 		_scene_id = ""
 		_generation = -1
 	if not _pending_action.is_empty() and bench.paint_editor != null and not bench.paint_editor.busy():
+		# Never reuse paint_editor.last_receipt: a planner cancellation has no
+		# native receipt and may leave that field describing an earlier edit.
 		_last_action = _pending_action.duplicate(true)
-		_last_action["receipt"] = bench.paint_editor.last_receipt.duplicate(true)
+		_last_action["receipt"] = {"status":"unacknowledged","changed":0,
+			"reason":"No completion for this intervention was received. "+str(bench.message)}
 		_last_action["completed_tick"] = int(native.get("tick",-1))
 		_last_action["same_generation"] = generation == int(_pending_action.generation)
 		_pending_action.clear()
@@ -54,6 +58,22 @@ func state() -> Dictionary:
 		"scene_id":_scene_id,"generation":generation,"tick":int(native.get("tick",-1)),
 		"paused":paused,"busy":busy,"can_intervene":not _scene_id.is_empty() and paused and not busy,
 		"last_intervention":_last_action.duplicate(true),"message":str(bench.message)}
+
+func _action_finished(token: int, receipt: Dictionary) -> void:
+	if _pending_action.is_empty() or token != int(_pending_action.completion_token): return
+	var bench: Variant = _owner.get_ref() if _owner != null else null
+	if bench == null or not is_instance_valid(bench.host) or bench.host.simulation_worker == null:
+		_pending_action.clear()
+		return
+	var native: Dictionary = bench.host.simulation_worker.paint_state()
+	_last_action = _pending_action.duplicate(true)
+	_last_action["receipt"] = receipt.duplicate(true)
+	_last_action["completed_tick"] = int(native.get("tick",-1))
+	_last_action["same_generation"] = int(native.get("generation",-1)) == int(_pending_action.generation)
+	if not _last_action.same_generation:
+		_last_action.receipt.status = "invalidated"
+		_last_action.receipt.reason = "The World changed before this intervention completed."
+	_pending_action.clear()
 
 func intervene(scene_id: String,index: int) -> Dictionary:
 	var current := state()
@@ -66,9 +86,15 @@ func intervene(scene_id: String,index: int) -> Dictionary:
 	var extent := Vector2i(int(bench.applied.extent[0]),int(bench.applied.extent[1]))
 	var prepared := Scenes.intervention_cells(scene_id,index,extent)
 	if not prepared.get("ok",false): return prepared
-	if bench.paint_editor == null or not bench.paint_editor.commit_cells(prepared.cells,"Material lab: "+str(prepared.intervention.title)):
-		return {"ok":false,"error":"The ordinary PAINT owner refused this intervention. "+str(bench.message)}
+	if bench.paint_editor == null:
+		return {"ok":false,"error":"The ordinary PAINT owner is unavailable."}
+	if not bench.paint_editor.cells_operation_finished.is_connected(_action_finished):
+		bench.paint_editor.cells_operation_finished.connect(_action_finished)
+	_next_action_token += 1
 	_pending_action = {"scene_id":scene_id,"intervention_id":str(prepared.intervention.id),
 		"generation":int(current.generation),"requested_tick":int(current.tick),
-		"requested_cells":prepared.cells.size()/3}
+		"requested_cells":prepared.cells.size()/3,"completion_token":_next_action_token}
+	if not bench.paint_editor.commit_cells(prepared.cells,"Material lab: "+str(prepared.intervention.title),_next_action_token):
+		_pending_action.clear()
+		return {"ok":false,"error":"The ordinary PAINT owner refused this intervention. "+str(bench.message)}
 	return {"ok":true,"status":"pending","intervention_id":str(prepared.intervention.id)}

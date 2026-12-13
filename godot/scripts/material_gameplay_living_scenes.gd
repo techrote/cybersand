@@ -9,8 +9,8 @@ const HEIGHT := 512
 const GEOMETRY_SEED := 2026121303
 const SCENES := [
 	{"id":"mig001_living_ruin","label":"Material gameplay · The Living Ruin · 1024×512",
-		"help":"A broken conservatory and canal crossing share finite soil with native trees, vines, moss and wetland plants. All organisms start as one-cell seeds. Observe at 256, 1024 and 4096 native ticks; a short preview is not a mature forest. Prune the right-bank willow crossing, then inspect its dependent canopy and surviving roots. Masonry stays native terrain; this scene does not promise physical tree felling.",
-		"selected_material":188,"brush":0,"width":WIDTH,"height":HEIGHT},
+		"help":"A broken conservatory and canal crossing share finite soil with native trees, vines, moss and wetland plants. All organisms start as one-cell seeds. Observe at 256, 1024 and 4096 native ticks; a short preview is not a mature forest. Prune the conservatory oak, then inspect its dependent canopy and surviving roots. Masonry stays native terrain; this scene does not promise physical tree felling.",
+		"selected_material":167,"brush":0,"width":WIDTH,"height":HEIGHT},
 	{"id":"mig001_fungal_hollow","label":"Material gameplay · The Fungal Hollow · 1024×512",
 		"help":"An abandoned timber mine winds through a layered cavern. Myco Network, Tower Fungus, Shelf Fungus and Puffball Colony spend finite soil and deadwood; legacy Mycelium occupies a separate rotten shelf. Allow thousands of native ticks. Ignite the upper catwalk to disturb the habitat. Water is a contact cue, not a fungal moisture or oxygen simulation; consumed timber and depleted cut Wood are different resources.",
 		"selected_material":180,"brush":0,"width":WIDTH,"height":HEIGHT},
@@ -34,7 +34,7 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 
 static func metadata(id: String) -> Dictionary:
 	if not has_scene(id): return {}
-	var common := {"recipe_version":1,"seed":GEOMETRY_SEED,
+	var common := {"recipe_version":3,"seed":GEOMETRY_SEED,
 		"seed_scope":"Deterministic authored geometry; native construction seed is recorded separately by the host.",
 		"width":WIDTH,"height":HEIGHT,"capture_ticks":[0,256,1024,4096,4352,5120,8192],
 		"configuration":{"water_solver":"WaveFlow","native_workers":1,
@@ -47,7 +47,7 @@ static func metadata(id: String) -> Dictionary:
 		common.material_ids = [0,3,7,42,43,46,49,56,71,81,90,100,103,150,153,167,173,174,175,176,177,179,188,190,192,193]
 		common.watch_regions = [{"name":"Conservatory oak","rect":[60,100,250,285]},
 			{"name":"Canal wetland","rect":[320,350,340,125]},
-			{"name":"Willow pruning","rect":[660,135,190,270]},
+			{"name":"Crowded willow bank","rect":[660,310,190,130]},
 			{"name":"Overgrown tower","rect":[815,230,160,180]}]
 		common.limits = ["Every organism starts as a seed; no instant mature landscape.",
 			"Pruned woody tissue converts locally to depleted Wood/Dust; it is not a falling rigid tree.",
@@ -69,13 +69,12 @@ static func metadata(id: String) -> Dictionary:
 
 static func interventions(id: String) -> Array:
 	if id == "mig001_living_ruin":
-		var ground := _ruin_surface(756)
-		return [{"id":"prune_willow","title":"Prune the willow crossing","at_tick":4096,
-			"edits":[[735,ground-34,43,6,0]],
+		return [{"id":"prune_oak","title":"Prune the conservatory oak","at_tick":4096,
+			"edits":[[149,320,43,6,0]],
 			"expected_source_behavior":"Erase removes the actual intersected tissue. Dependent unsupported Megaflora tissue retires through native parent links; surviving funded roots may repair. This is not a promise of a rigid tree falling or complete regrowth."}]
 	if id == "mig001_fungal_hollow":
 		return [{"id":"ignite_catwalk","title":"Ignite the timber catwalk","at_tick":4096,
-			"edits":[[264,277,8,5,6]],
+			"edits":[[264,288,8,5,6]],
 			"expected_source_behavior":"A finite Fire dose contacts the ordinary Wood catwalk. Native combustion and local fungal hazard response govern all subsequent changes. Fire spread, extinction and surviving growth must be observed, not inferred from this recipe."}]
 	return []
 
@@ -184,7 +183,10 @@ static func _living_ruin(edits: Array) -> void:
 	_r(edits,886,337,3,3,56)
 	_seed(edits,889,337,193)
 	# Every seed uses native descriptor state; food is finite authored soil.
-	_seed(edits,756,_ruin_surface(756)-1,188)
+	# The first observed recipe put this seed below the surviving walkway;
+	# moving it clear still leaves competition with neighbouring ground cover.
+	# The retained native observation is a small crowded willow, not a tall crown.
+	_seed(edits,786,_ruin_surface(786)-1,188)
 	for x: int in [30,55,213,243,704,791,972,1003]:
 		_seed(edits,x,_ruin_surface(x)-1,173)
 	for x: int in [43,234,710,811,962]: _seed(edits,x,_ruin_surface(x)-1,190)
