@@ -92,8 +92,44 @@ actually tested corrected transport bytes. The freshly compiled WASM hashes
 differ from ca174 in two code-function bodies per profile; deterministic builds
 and instruction-semantic equivalence are not established. The source-matched
 Linux editor binary is byte-identical, but host tests are not browser tests.
-Fresh application Firefox jobs were still queued at 11:54 UTC. Do not transfer
-ca174 browser results to this candidate by its commit label or equal input list.
+Fresh application Firefox reports are now authenticated. Both complete profiles
+pass the original Workbench case (21/21) and ordinary persistent save/fresh-runtime
+reload case (16/16) using their bundled corrected preview. Both original STRATA
+cases still fail the unchanged 30-second process-frame progress wait after
+activating layered presentation. No ca174 browser result is transferred.
+
+### Fresh candidate application receipts
+
+| Original case on 7120160 | Firefox compatibility | Firefox threaded | Fresh Chromium |
+|---|---|---|---|
+| Ordinary Workbench and authored start roundtrip | 21/21 PASS | 21/21 PASS | Separate retained-package run in progress |
+| Persistent save, travel and fresh-runtime reload | 16/16 PASS | 16/16 PASS | Same |
+| Cellular STRATA layered activation and full roundtrip | FAIL after 12 retained checks, original 30-second progress gate | Same | Not scheduled in this focused correction |
+| Isolated pinned-engine IDBFS scratch regression | 14/14 PASS | Compatibility-only preflight refusal, exit 2 | Not scheduled here |
+
+The four passing application cases and two STRATA failures belong to producer
+[49102707135](https://github.com/techrote/cybersand/actions/runs/49102707135).
+Workbench wrapper durations are 137.219 seconds compatibility and 134.375 seconds
+threaded; complete persistence cases are 308.953 and 269.922 seconds. These are
+whole-case times, not individual save or input latency. All six cases verify
+application identity, presentation choice, payload stability and report hashes.
+
+Fresh Firefox artifact identities are compatibility 16672874039 (4,391,746 bytes,
+SHA-256 7be0971a71dcb963b32ee6b3e37c71aeb1d58804f36e59b1a5690a17556f2571)
+and threaded 16673348233 (4,259,098 bytes, SHA-256
+f59151918588d2a0506f09360762c227c433677fa0d68a6db381248c4c684d6a).
+The Compatibility IDBFS probe reproduces the old scratch/synchronization race,
+then passes eight volatile-scratch iterations, remounts persistent storage and
+retains the original durable file byte-for-byte. It runs the pinned engine without
+Main, rendering or a native World; it is not an ordinary gameplay or native
+IndexedDB checkpoint pass.
+
+The separate [Chromium run 49106494738](https://github.com/techrote/cybersand/actions/runs/49106494738)
+uses these already compiled immutable packages and original Workbench/persistence
+predicates. Its actual outcomes remain separate until reports are available.
+For owner testing, the complete fresh Compatibility package is now a qualified
+starting point for those Firefox core/persistence routes; the broader ca174
+feature population remains separately sourced below.
 
 The focused candidate workflow initially scheduled the existing isolated IDBFS probe
 for both profiles, although its original admission guard is compatibility-only.
@@ -273,10 +309,19 @@ select the full reference shader from the actual Web driver. The fresh candidate
 propagates the explicit all-family contract and freezes it in preparation
 identity; it never borrows Play's material-domain certificate or expands the
 existing 31/7 specialization policy. The three relevant source-matched producer
-fixtures pass 78 checks within the fresh 24-fixture population. They establish
-host-side contracts, not rendered pixels or browser responsiveness. The unchanged
-30-second browser predicate remains decisive, and software-driver stalls may
-persist after this consistency correction.
+fixtures pass 78 checks within the fresh 24-fixture population. Actual fresh
+Firefox evidence independently confirms all three decorative surfaces now bind
+the intended all-family ANGLE variant, with requested/effective opengl3_angle,
+actual driver opengl3, no specialization, and source/file/current binding checks
+true. Native owners are ready with no pending work or errors, while Play retains
+generation 3, tick 0 and simulation revision 3.
+
+Despite that observed correction, both fresh cases still fail the original
+30-second process-frame progress wait immediately after activating layered
+presentation. Neither reaches rear painting or export/import. The terminal
+observer snapshot is stale relative to harness wall time; its CPU totals do not
+measure the stalled GPU or compiler interval. The route inconsistency is fixed,
+but usable STRATA browser rendering remains unqualified.
 
 ## Donor disposition and retained negative evidence
 
