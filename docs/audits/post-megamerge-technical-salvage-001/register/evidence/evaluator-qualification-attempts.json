@@ -32,8 +32,14 @@
       "delta": "Only two workflow additions: max-parallel 3 per platform. Same three cases, product, predicates, and case/step/job budgets.",
       "local_gate": "16 original scheduling tests and complete 234-workflow policy inventory pass.",
       "review": "evaluator-final-artifact-review.json",
-      "ordinary_documentation_status": "in progress after scheduling inventory passed",
-      "independent_review": "/workspace/scratch/93000fee0a25/world_systems/evaluator-policy-rebinding-review.json"
+      "ordinary_documentation_status": "passed",
+      "independent_review": "/workspace/scratch/93000fee0a25/world_systems/evaluator-policy-rebinding-review.json",
+      "ordinary_art_run": 49073173217,
+      "ordinary_art_status": "passed",
+      "owner_package_review": "evaluator-owner-package-review.json",
+      "ordinary_documentation_job": 150951173160,
+      "ordinary_documentation_completed_at": "2026-12-13T06:23:33Z",
+      "ordinary_final_status": "evaluator-ordinary-final-status.json"
     }
   ]
 }

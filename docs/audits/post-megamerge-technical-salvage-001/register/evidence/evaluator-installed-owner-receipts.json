@@ -1,0 +1,593 @@
+{
+  "art-responsiveness.json": {
+    "automatic_requests": false,
+    "component_max_usec": {
+      "last_list_slice_usec": 0,
+      "last_native_poll_usec": 22,
+      "last_request_epoch_usec": 0,
+      "last_visible_ui_usec": 125,
+      "max_list_slice_usec": 0
+    },
+    "contains_provider_config": false,
+    "display": "Windows",
+    "duration_usec": 34620402,
+    "events": [
+      {
+        "elapsed_usec": 5931167,
+        "event": "scene_changed",
+        "scene_instance_id": 106317219452
+      },
+      {
+        "audit": {},
+        "elapsed_usec": 29548636,
+        "event": "workbench_ready",
+        "last_close_timing": {},
+        "last_finished_timing": {},
+        "last_native_poll_usec": 0,
+        "last_request_epoch_usec": 0,
+        "last_send_epoch_usec": 0,
+        "last_send_timing": {},
+        "last_stop_timing": {},
+        "last_visible_ui_usec": 0,
+        "manual_edit_active": false,
+        "native_edit_active": false,
+        "provider": {},
+        "provider_active": false,
+        "scene_instance_id": 106317219452,
+        "simulation_running": false,
+        "visible": true
+      },
+      {
+        "audit": {},
+        "elapsed_usec": 29548689,
+        "event": "art_shown",
+        "last_close_timing": {},
+        "last_finished_timing": {},
+        "last_native_poll_usec": 0,
+        "last_request_epoch_usec": 0,
+        "last_send_epoch_usec": 0,
+        "last_send_timing": {},
+        "last_stop_timing": {},
+        "last_visible_ui_usec": 0,
+        "manual_edit_active": false,
+        "native_edit_active": false,
+        "provider": {},
+        "provider_active": false,
+        "scene_instance_id": 106317219452,
+        "simulation_running": false,
+        "visible": true
+      },
+      {
+        "audit": {},
+        "elapsed_usec": 34455530,
+        "event": "before_teardown",
+        "last_close_timing": {},
+        "last_finished_timing": {},
+        "last_native_poll_usec": 10,
+        "last_request_epoch_usec": 0,
+        "last_send_epoch_usec": 0,
+        "last_send_timing": {},
+        "last_stop_timing": {},
+        "last_visible_ui_usec": 105,
+        "manual_edit_active": false,
+        "native_edit_active": false,
+        "provider": {},
+        "provider_active": false,
+        "scene_instance_id": 106317219452,
+        "simulation_running": false,
+        "visible": true
+      },
+      {
+        "audit": {},
+        "elapsed_usec": 34456574,
+        "event": "closing_scene",
+        "last_close_timing": {},
+        "last_finished_timing": {},
+        "last_native_poll_usec": 10,
+        "last_request_epoch_usec": 0,
+        "last_send_epoch_usec": 0,
+        "last_send_timing": {},
+        "last_stop_timing": {},
+        "last_visible_ui_usec": 105,
+        "manual_edit_active": false,
+        "native_edit_active": false,
+        "provider": {},
+        "provider_active": false,
+        "scene_instance_id": 106317219452,
+        "simulation_running": false,
+        "visible": true
+      },
+      {
+        "elapsed_usec": 34620358,
+        "event": "scene_changed",
+        "scene_instance_id": 0
+      },
+      {
+        "elapsed_usec": 34620372,
+        "event": "teardown_completed",
+        "scene_instance_id": 0
+      }
+    ],
+    "events_dropped": 0,
+    "frame_groups": {
+      "startup": {
+        "count": 23,
+        "histogram": [
+          0,
+          0,
+          0,
+          1,
+          16,
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "max_usec": 23194848,
+        "total_usec": 29438144
+      },
+      "visible_idle": {
+        "count": 102,
+        "histogram": [
+          0,
+          0,
+          0,
+          5,
+          4,
+          3,
+          83,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0
+        ],
+        "max_usec": 358639,
+        "total_usec": 5017315
+      }
+    },
+    "frame_histogram_upper_bounds_usec": [
+      1000,
+      2000,
+      4000,
+      8000,
+      16667,
+      33334,
+      50000,
+      100000,
+      250000,
+      500000,
+      1000000,
+      2500000
+    ],
+    "godot": "4.7-stable (official)",
+    "interpretation": "Adjacent main-loop gaps include Workbench rendering and native activity. This is diagnostic evidence, not proof of physical playability or a fixed no-server freeze.",
+    "platform": "Windows",
+    "schema": "art-owner-responsiveness-v1",
+    "screen_dpi": 96,
+    "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+    "teardown_completed": true,
+    "teardown_usec": 163788,
+    "window_size": [
+      1028,
+      720
+    ]
+  },
+  "installed-examples.json": {
+    "actual_installer": true,
+    "package_local_only": true,
+    "setups_sha256": {
+      "art02-industrial_repair": "ae3ada6a643f4e2c5f2aac72dd68c90db177c6950e65b11a94ffca58ad288723",
+      "art02-palette_foundry": "3405f609c6756eceaf515241294b4a59eb9ddc2a0ba445c519b38294b94ac8c4",
+      "art02-protected_courtyard": "91569e6cbf5b3e262d9e31be9622ededae73b619dc5b3c9087209bd7ec1a4acf",
+      "art02-revised_arcology": "7eed6a9fb6a73e96cd5481a12b0592e05ac082640a614ec59b8f58fc76954b59",
+      "art02-scifi_interior": "5ae3cff1cbec929e4935c5190c26aba3c5b505985c1cc87a26d4911d38b65e88",
+      "art02-staged_megaframe": "ec3fcfc78c8a53911346368ed836bb9cdcc0850360e764594d42ebb26b660abd",
+      "art02-stopped_workshop": "a7a75310e6734782c53f2ce6945d3ffffd36f400c834873279c60cedf62c0a66",
+      "art02-structural_facade": "fa500a3636e7a5f379d9d83b636aaea400f2f4766adfc0afb8e07fa6c97a4b62",
+      "art02-xeno_vault": "84174c5873c01f76d6dcf5fb3fc742adc8af8c1e31e4e8029a880019cc747271"
+    }
+  },
+  "installed-execution.json": {
+    "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+    "timed_out": false,
+    "exit_code": 0,
+    "watchdog_seconds": 240,
+    "launcher_working_directory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand external launcher znh22bvy",
+    "package_directory": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows",
+    "launcher_working_directory_outside_package": true
+  },
+  "installed-import-descriptors.json": {
+    "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+    "before": {
+      "godot/addons/godot-rapier2d/Radial2D.svg.import": {
+        "bytes": 1074,
+        "sha256": "144414e0a3068759478e69d7af908620b3a396fb075944cf258cb5051d313d82",
+        "utf8": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://cho3shol3rky2\"\npath=\"res://.godot/imported/Radial2D.svg-4380d9841bddc115105cff2016be7c6a.ctex\"\nmetadata={\n\"has_editor_variant\": true,\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://addons/godot-rapier2d/Radial2D.svg\"\ndest_files=[\"res://.godot/imported/Radial2D.svg-4380d9841bddc115105cff2016be7c6a.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\nsvg/scale=1.0\neditor/scale_with_editor_scale=true\neditor/convert_colors_with_editor_theme=false\n"
+      },
+      "godot/addons/godot-rapier2d/icons/Fluid2D.svg.import": {
+        "bytes": 1077,
+        "sha256": "f4624fa6418203f7d3f58a65703d450cd80f6900750736b72cd2b1215bdf5e2e",
+        "utf8": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://cv17s0qjrqj16\"\npath=\"res://.godot/imported/Fluid2D.svg-af3237d9aa7357bf47435150f6228e4b.ctex\"\nmetadata={\n\"has_editor_variant\": true,\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://addons/godot-rapier2d/icons/Fluid2D.svg\"\ndest_files=[\"res://.godot/imported/Fluid2D.svg-af3237d9aa7357bf47435150f6228e4b.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\nsvg/scale=1.0\neditor/scale_with_editor_scale=true\neditor/convert_colors_with_editor_theme=false\n"
+      },
+      "godot/addons/godot-rapier2d/icons/StateManager2D.svg.import": {
+        "bytes": 1070,
+        "sha256": "3b4d1ae5b01aad5f1b62aef26fe06c09d6766d579e9d43bae3859b6686e644a0",
+        "utf8": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://sgyu0ulapun8\"\npath=\"res://.godot/imported/StateManager2D.svg-1a4e1b526e80995b692903b1eb5c9c70.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://addons/godot-rapier2d/icons/StateManager2D.svg\"\ndest_files=[\"res://.godot/imported/StateManager2D.svg-1a4e1b526e80995b692903b1eb5c9c70.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\nsvg/scale=1.0\neditor/scale_with_editor_scale=false\neditor/convert_colors_with_editor_theme=false\n"
+      },
+      "godot/addons/godot-rapier2d/logo_square_2d.png.import": {
+        "bytes": 968,
+        "sha256": "2f5527b8bea78ee1ca403de3de46844b375a8f1fff140994171a75ebd79dfd07",
+        "utf8": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://d1iwpd5epp8u6\"\npath=\"res://.godot/imported/logo_square_2d.png-ee7cb55fd9c4d1815ce7e83cd5401198.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://addons/godot-rapier2d/logo_square_2d.png\"\ndest_files=[\"res://.godot/imported/logo_square_2d.png-ee7cb55fd9c4d1815ce7e83cd5401198.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n"
+      }
+    },
+    "after": {
+      "godot/addons/godot-rapier2d/Radial2D.svg.import": {
+        "bytes": 1074,
+        "sha256": "144414e0a3068759478e69d7af908620b3a396fb075944cf258cb5051d313d82",
+        "utf8": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://cho3shol3rky2\"\npath=\"res://.godot/imported/Radial2D.svg-4380d9841bddc115105cff2016be7c6a.ctex\"\nmetadata={\n\"has_editor_variant\": true,\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://addons/godot-rapier2d/Radial2D.svg\"\ndest_files=[\"res://.godot/imported/Radial2D.svg-4380d9841bddc115105cff2016be7c6a.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\nsvg/scale=1.0\neditor/scale_with_editor_scale=true\neditor/convert_colors_with_editor_theme=false\n"
+      },
+      "godot/addons/godot-rapier2d/icons/Fluid2D.svg.import": {
+        "bytes": 1077,
+        "sha256": "f4624fa6418203f7d3f58a65703d450cd80f6900750736b72cd2b1215bdf5e2e",
+        "utf8": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://cv17s0qjrqj16\"\npath=\"res://.godot/imported/Fluid2D.svg-af3237d9aa7357bf47435150f6228e4b.ctex\"\nmetadata={\n\"has_editor_variant\": true,\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://addons/godot-rapier2d/icons/Fluid2D.svg\"\ndest_files=[\"res://.godot/imported/Fluid2D.svg-af3237d9aa7357bf47435150f6228e4b.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\nsvg/scale=1.0\neditor/scale_with_editor_scale=true\neditor/convert_colors_with_editor_theme=false\n"
+      },
+      "godot/addons/godot-rapier2d/icons/StateManager2D.svg.import": {
+        "bytes": 1070,
+        "sha256": "3b4d1ae5b01aad5f1b62aef26fe06c09d6766d579e9d43bae3859b6686e644a0",
+        "utf8": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://sgyu0ulapun8\"\npath=\"res://.godot/imported/StateManager2D.svg-1a4e1b526e80995b692903b1eb5c9c70.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://addons/godot-rapier2d/icons/StateManager2D.svg\"\ndest_files=[\"res://.godot/imported/StateManager2D.svg-1a4e1b526e80995b692903b1eb5c9c70.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\nsvg/scale=1.0\neditor/scale_with_editor_scale=false\neditor/convert_colors_with_editor_theme=false\n"
+      },
+      "godot/addons/godot-rapier2d/logo_square_2d.png.import": {
+        "bytes": 968,
+        "sha256": "2f5527b8bea78ee1ca403de3de46844b375a8f1fff140994171a75ebd79dfd07",
+        "utf8": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://d1iwpd5epp8u6\"\npath=\"res://.godot/imported/logo_square_2d.png-ee7cb55fd9c4d1815ce7e83cd5401198.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://addons/godot-rapier2d/logo_square_2d.png\"\ndest_files=[\"res://.godot/imported/logo_square_2d.png-ee7cb55fd9c4d1815ce7e83cd5401198.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n"
+      }
+    }
+  },
+  "installed-result.json": {
+    "status": "passed",
+    "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+    "actual_launcher": true,
+    "display": "Windows",
+    "automatic_model_requests": false
+  },
+  "runtime-modules.json": {
+    "schema": 1,
+    "purpose": "Actual copied-installation Windows module resolution",
+    "status": "passed",
+    "requested_package": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows",
+    "package": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows",
+    "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+    "source_tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+    "started_utc": "2026-12-13T06:11:59.4777741Z",
+    "finished_utc": "2026-12-13T06:12:00.2370966Z",
+    "startup_deadline_seconds": 60,
+    "elapsed_seconds": 0.76,
+    "pid": 4348,
+    "executable": {
+      "name": "Godot_v4.7-stable_win64.exe",
+      "relative_path": "Godot_v4.7-stable_win64.exe",
+      "expected_path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\Godot_v4.7-stable_win64.exe",
+      "expected_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "packaged_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "observed_path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\Godot_v4.7-stable_win64.exe",
+      "observed_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "status": "verified"
+    },
+    "modules": [
+      {
+        "name": "vcruntime140.dll",
+        "relative_path": "vcruntime140.dll",
+        "expected_path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\vcruntime140.dll",
+        "expected_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "packaged_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "observed_path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\VCRUNTIME140.dll",
+        "observed_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "status": "verified"
+      },
+      {
+        "name": "cybersand_native.windows.x86_64.dll",
+        "relative_path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "expected_path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "expected_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+        "packaged_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+        "observed_path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "observed_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+        "status": "verified"
+      },
+      {
+        "name": "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "relative_path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "expected_path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "expected_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "packaged_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "observed_path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "observed_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "status": "verified"
+      }
+    ],
+    "observed_module_inventory": [
+      {
+        "name": "Godot_v4.7-stable_win64.exe",
+        "path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\Godot_v4.7-stable_win64.exe"
+      },
+      {
+        "name": "ntdll.dll",
+        "path": "C:\\Windows\\SYSTEM32\\ntdll.dll"
+      },
+      {
+        "name": "KERNEL32.DLL",
+        "path": "C:\\Windows\\System32\\KERNEL32.DLL"
+      },
+      {
+        "name": "KERNELBASE.dll",
+        "path": "C:\\Windows\\System32\\KERNELBASE.dll"
+      },
+      {
+        "name": "oleaut32.dll",
+        "path": "C:\\Windows\\System32\\oleaut32.dll"
+      },
+      {
+        "name": "msvcp_win.dll",
+        "path": "C:\\Windows\\System32\\msvcp_win.dll"
+      },
+      {
+        "name": "ucrtbase.dll",
+        "path": "C:\\Windows\\System32\\ucrtbase.dll"
+      },
+      {
+        "name": "combase.dll",
+        "path": "C:\\Windows\\System32\\combase.dll"
+      },
+      {
+        "name": "RPCRT4.dll",
+        "path": "C:\\Windows\\System32\\RPCRT4.dll"
+      },
+      {
+        "name": "user32.dll",
+        "path": "C:\\Windows\\System32\\user32.dll"
+      },
+      {
+        "name": "win32u.dll",
+        "path": "C:\\Windows\\System32\\win32u.dll"
+      },
+      {
+        "name": "GDI32.dll",
+        "path": "C:\\Windows\\System32\\GDI32.dll"
+      },
+      {
+        "name": "uiautomationcore.dll",
+        "path": "C:\\Windows\\SYSTEM32\\uiautomationcore.dll"
+      },
+      {
+        "name": "gdi32full.dll",
+        "path": "C:\\Windows\\System32\\gdi32full.dll"
+      },
+      {
+        "name": "ADVAPI32.dll",
+        "path": "C:\\Windows\\System32\\ADVAPI32.dll"
+      },
+      {
+        "name": "msvcrt.dll",
+        "path": "C:\\Windows\\System32\\msvcrt.dll"
+      },
+      {
+        "name": "sechost.dll",
+        "path": "C:\\Windows\\System32\\sechost.dll"
+      },
+      {
+        "name": "bcrypt.dll",
+        "path": "C:\\Windows\\System32\\bcrypt.dll"
+      },
+      {
+        "name": "CRYPT32.dll",
+        "path": "C:\\Windows\\System32\\CRYPT32.dll"
+      },
+      {
+        "name": "IMM32.dll",
+        "path": "C:\\Windows\\System32\\IMM32.dll"
+      },
+      {
+        "name": "AVRT.dll",
+        "path": "C:\\Windows\\SYSTEM32\\AVRT.dll"
+      },
+      {
+        "name": "ole32.dll",
+        "path": "C:\\Windows\\System32\\ole32.dll"
+      },
+      {
+        "name": "dbghelp.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dbghelp.dll"
+      },
+      {
+        "name": "SHCORE.dll",
+        "path": "C:\\Windows\\System32\\SHCORE.dll"
+      },
+      {
+        "name": "dwmapi.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dwmapi.dll"
+      },
+      {
+        "name": "DWrite.dll",
+        "path": "C:\\Windows\\SYSTEM32\\DWrite.dll"
+      },
+      {
+        "name": "SHELL32.dll",
+        "path": "C:\\Windows\\System32\\SHELL32.dll"
+      },
+      {
+        "name": "dxgi.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dxgi.dll"
+      },
+      {
+        "name": "SHLWAPI.dll",
+        "path": "C:\\Windows\\System32\\SHLWAPI.dll"
+      },
+      {
+        "name": "HID.DLL",
+        "path": "C:\\Windows\\SYSTEM32\\HID.DLL"
+      },
+      {
+        "name": "WS2_32.dll",
+        "path": "C:\\Windows\\System32\\WS2_32.dll"
+      },
+      {
+        "name": "IPHLPAPI.DLL",
+        "path": "C:\\Windows\\SYSTEM32\\IPHLPAPI.DLL"
+      },
+      {
+        "name": "WINMM.dll",
+        "path": "C:\\Windows\\SYSTEM32\\WINMM.dll"
+      },
+      {
+        "name": "WSOCK32.dll",
+        "path": "C:\\Windows\\SYSTEM32\\WSOCK32.dll"
+      },
+      {
+        "name": "bcryptPrimitives.dll",
+        "path": "C:\\Windows\\System32\\bcryptPrimitives.dll"
+      },
+      {
+        "name": "dinput8.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dinput8.dll"
+      },
+      {
+        "name": "inputhost.dll",
+        "path": "C:\\Windows\\SYSTEM32\\inputhost.dll"
+      },
+      {
+        "name": "CoreMessaging.dll",
+        "path": "C:\\Windows\\SYSTEM32\\CoreMessaging.dll"
+      },
+      {
+        "name": "kernel.appcore.dll",
+        "path": "C:\\Windows\\SYSTEM32\\kernel.appcore.dll"
+      },
+      {
+        "name": "uxtheme.dll",
+        "path": "C:\\Windows\\system32\\uxtheme.dll"
+      },
+      {
+        "name": "cybersand_native.windows.x86_64.dll",
+        "path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll"
+      },
+      {
+        "name": "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+      },
+      {
+        "name": "VCRUNTIME140.dll",
+        "path": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\VCRUNTIME140.dll"
+      },
+      {
+        "name": "clbcatq.dll",
+        "path": "C:\\Windows\\System32\\clbcatq.dll"
+      },
+      {
+        "name": "sxs.dll",
+        "path": "C:\\Windows\\SYSTEM32\\sxs.dll"
+      },
+      {
+        "name": "MSCTF.dll",
+        "path": "C:\\Windows\\System32\\MSCTF.dll"
+      },
+      {
+        "name": "WinTypes.dll",
+        "path": "C:\\Windows\\System32\\WinTypes.dll"
+      },
+      {
+        "name": "Windows.Graphics.dll",
+        "path": "C:\\Windows\\System32\\Windows.Graphics.dll"
+      },
+      {
+        "name": "cfgmgr32.dll",
+        "path": "C:\\Windows\\SYSTEM32\\cfgmgr32.dll"
+      },
+      {
+        "name": "PROPSYS.dll",
+        "path": "C:\\Windows\\SYSTEM32\\PROPSYS.dll"
+      },
+      {
+        "name": "directxdatabasehelper.dll",
+        "path": "C:\\Windows\\SYSTEM32\\directxdatabasehelper.dll"
+      },
+      {
+        "name": "d3d11.dll",
+        "path": "C:\\Windows\\SYSTEM32\\d3d11.dll"
+      },
+      {
+        "name": "dcomp.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dcomp.dll"
+      },
+      {
+        "name": "d3d10warp.dll",
+        "path": "C:\\Windows\\SYSTEM32\\d3d10warp.dll"
+      },
+      {
+        "name": "dxcore.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dxcore.dll"
+      },
+      {
+        "name": "XInput1_4.dll",
+        "path": "C:\\Windows\\SYSTEM32\\XInput1_4.dll"
+      },
+      {
+        "name": "DEVOBJ.dll",
+        "path": "C:\\Windows\\SYSTEM32\\DEVOBJ.dll"
+      },
+      {
+        "name": "SETUPAPI.DLL",
+        "path": "C:\\Windows\\System32\\SETUPAPI.DLL"
+      },
+      {
+        "name": "WINTRUST.dll",
+        "path": "C:\\Windows\\System32\\WINTRUST.dll"
+      },
+      {
+        "name": "MSASN1.dll",
+        "path": "C:\\Windows\\SYSTEM32\\MSASN1.dll"
+      },
+      {
+        "name": "textinputframework.dll",
+        "path": "C:\\Windows\\SYSTEM32\\textinputframework.dll"
+      },
+      {
+        "name": "d3dcompiler_47.dll",
+        "path": "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll"
+      },
+      {
+        "name": "CRYPTSP.dll",
+        "path": "C:\\Windows\\SYSTEM32\\CRYPTSP.dll"
+      }
+    ],
+    "arguments": [
+      "--audio-driver",
+      "Dummy",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--path",
+      "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows\\godot",
+      "--",
+      "--workbench"
+    ],
+    "stdout_path": "D:\\a\\cybersand\\cybersand\\evidence\\installed-evaluator\\runtime-modules.stdout.log",
+    "stderr_path": "D:\\a\\cybersand\\cybersand\\evidence\\installed-evaluator\\runtime-modules.stderr.log",
+    "userdata_directory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-package-modules-1ca9dc3a45e947619348810fa5949e51",
+    "enumeration_error_count": 0,
+    "last_enumeration_error": null,
+    "error": null,
+    "cleanup": {
+      "terminated_owned_process": true,
+      "exit_code": -1,
+      "environment_restored": true,
+      "error": null
+    }
+  }
+}

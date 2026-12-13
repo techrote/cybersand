@@ -1,12 +1,12 @@
 {
   "files": {
     "README.md": {
-      "bytes": 40465,
-      "sha256": "e15320462bd4197995ed369408fab9ce28320e1f2a17fc16dc1e6fbaf257b53b"
+      "bytes": 42340,
+      "sha256": "b8476d8558570ee22d7bf22d71f6f2d829dd190b88c2296e0b3dfcb9c2f7caed"
     },
     "application-register.json": {
-      "bytes": 212937,
-      "sha256": "51c44ccb6cfa236cb909a6aed9f13f25ed3bf47670ac2397922177971a79e488"
+      "bytes": 213719,
+      "sha256": "cb5bf495bf73cff744a1f58898e9cd53e702b484f3a014de286cabc2bd2a6429"
     },
     "evidence/active-successor-overlap-review.json": {
       "bytes": 18915,
@@ -16,13 +16,17 @@
       "bytes": 3992,
       "sha256": "6579462db3a913a2558a1d68b04a4eefa021ed9018633dd3753dbb2b9fd24718"
     },
+    "evidence/application-final-digests.json": {
+      "bytes": 2901,
+      "sha256": "b78ced1761088dc9c118b0dab86bdc115a2d98bbce7a88b0c7bcbcc827b28f53"
+    },
     "evidence/botanical-current-input-custody.json": {
       "bytes": 976,
       "sha256": "0f60f24d50fd3bc17cfbf952aee88e88d016606a7176b7145e2e3ca24819faef"
     },
     "evidence/botanical-final.json": {
-      "bytes": 169346,
-      "sha256": "d016e103c83de3477778ebcd76581edbbd3a889ec33b53e5b8d9fbbe92633e36"
+      "bytes": 280257,
+      "sha256": "26c690dd96c51481df95facfac99323519529f443e123b4c93f6f5b9459cf44c"
     },
     "evidence/evaluator-070dc829-artifact-review.json": {
       "bytes": 12133,
@@ -68,6 +72,26 @@
       "bytes": 48186,
       "sha256": "6023ef3cf0e2ed1944e1ad91b2656e758eeb93e08c0f1f0f6d7e534a72d99874"
     },
+    "evidence/evaluator-installed-owner-receipts.json": {
+      "bytes": 28758,
+      "sha256": "0e4c1484cd98a4ef7d68a034c50abe0864ee23b1d5073af902cb268e515d7110"
+    },
+    "evidence/evaluator-ordinary-art-artifacts.json": {
+      "bytes": 3788,
+      "sha256": "d59a70db526db3f57f453b72c9432e3b50d5b6e67f492ead4339fb56ce4eceec"
+    },
+    "evidence/evaluator-ordinary-final-status.json": {
+      "bytes": 65519,
+      "sha256": "cc8a6b5df58fcad50315857eb173c4c78afafffda07298c25ad194a0a4021dc1"
+    },
+    "evidence/evaluator-owner-package-review.json": {
+      "bytes": 16387,
+      "sha256": "c2f6ea3f7129cfa458347c73a5135b9ecffd1361a0e8af261436e13e0e0ec6c3"
+    },
+    "evidence/evaluator-owner-package-review.md": {
+      "bytes": 3778,
+      "sha256": "00602c6d659d0a58abe823b7bcb979541fa8918ed3facf61b468c4e6033730f0"
+    },
     "evidence/evaluator-policy-rebinding-review.json": {
       "bytes": 6109,
       "sha256": "50e295320739985b1fc4540560118ee47175c62f3e3ece587dc78544696d327e"
@@ -81,12 +105,12 @@
       "sha256": "652e91431254210b7ee208788ec27104bd235449babb6b69766b74a3fe91a876"
     },
     "evidence/evaluator-qualification-attempts.json": {
-      "bytes": 1878,
-      "sha256": "9ae24308131ec86b768d4c1ee079ec6ed112244d116b52d8b321c124b9a797f7"
+      "bytes": 2176,
+      "sha256": "32d54e37813de251da169fb4bc62585bd82fe04b8fe76e7094f404caacf157cc"
     },
     "evidence/evaluator-source-recovery.json": {
-      "bytes": 425645,
-      "sha256": "61a93c9aec28a26c389524e8905d2a18807b6e5bfd6839b82665a9bf170cce98"
+      "bytes": 426194,
+      "sha256": "16c887b8db5740e5c8c4de91b1ab71d3d7311fc0922236c2420d51ad5e71ed73"
     },
     "evidence/portable957-evidence.json": {
       "bytes": 1101,
@@ -107,6 +131,10 @@
     "evidence/register-independent-review.md": {
       "bytes": 2607,
       "sha256": "9f8df3ae8aa26b1a9d7793c04496bbe36b3f4f0e8bda6d4a5e637fd1521dbc2d"
+    },
+    "evidence/review_evaluator_owner_package.py": {
+      "bytes": 10453,
+      "sha256": "a5229d1f538d8f1fc149bed1149a64385fd96cfb180bf25f2882dab3a0b733e3"
     },
     "evidence/strata-final.json": {
       "bytes": 6654,
@@ -129,18 +157,18 @@
       "sha256": "9bafa1f7270a7f216959a3b0e9e5354f04ac26706422c1d58cd5933f7a35896d"
     },
     "salvage-register.json": {
-      "bytes": 162448,
-      "sha256": "242799fdfb832e739d8b1f72d0b11671c7a942a46474afd9865d4e99c3599aa3"
+      "bytes": 171583,
+      "sha256": "58b7120ffc6093463446fe3b1a12d5f9bf560a4a95c6d71560c5ac1b91e8951b"
     },
     "simulation-register.json": {
-      "bytes": 165447,
-      "sha256": "5b1c02cc4bc2d2e751fdc26a59fb9a1720ce56b2b1126cbfe4d9563607b61eef"
+      "bytes": 175956,
+      "sha256": "57b9611eeda1aefadd564bc45b4ec8d3e86292727947094b85983001b0fc6be0"
     },
     "world-systems-register.json": {
       "bytes": 55316,
       "sha256": "e0519a65e539ae454ab7c44a7a072b143561b4093b07bff9b574e6dc9811af3e"
     }
   },
-  "observed_at_utc": "2026-12-13 05:52:09 UTC",
+  "observed_at_utc": "2026-12-13 06:24:23 UTC",
   "schema": "cybersand.salvage-register.files.v1"
 }

@@ -1,0 +1,352 @@
+{
+  "scope": "Current #1010 source only; ordinary Art delivered Windows package and installed-launcher smoke",
+  "source": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+  "tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+  "run": 49073173217,
+  "windows_job": 150952244739,
+  "status": "passed",
+  "artifacts": [
+    {
+      "id": 16659268526,
+      "name": "art-workbench-collaborative-002-windows-21ed4298f65e9aeae825dbebc564e91187b49ddd",
+      "sha256": "dc197a6bed81e2c336d3e17061f56d055546c4e723229853a0de722206d5271a",
+      "size": 104060860,
+      "members": 2,
+      "zip_crc": "passed"
+    },
+    {
+      "id": 16659881304,
+      "name": "art-workbench-windows-evidence-21ed4298f65e9aeae825dbebc564e91187b49ddd",
+      "sha256": "f2e840371cb30fac94c8861369e7803e9f78671d6a592b850b9d96bd03aeb1de",
+      "size": 13073941,
+      "members": 1021,
+      "zip_crc": "passed"
+    }
+  ],
+  "inner_package_sha256": "0c86e6004be23e0b21c68b99016068e47da2ba7229592c34dedd9d6421bfb230",
+  "inner_package_bytes": 105493346,
+  "manifest_sha256": "28d136ed525beb3ee558d95d247b5ad83b0af39b55a56ec1082207f00b1aa7c4",
+  "manifest_files_verified": 2374,
+  "selected_product_files_compared_to_git": [
+    {
+      "path": "godot/tests/run_art_owner_evaluator.gd",
+      "sha256": "c12a31828aa79b88b0cf655be189dc9e1224b7eee71fb41247947bd72889a7fe",
+      "git_blob": "6fc69c5e54e3308a82897eedbbdd6cefcf3773d2"
+    },
+    {
+      "path": "godot/tests/test_art_owner_evaluator_early_close.gd",
+      "sha256": "18b538dcd47c518bfc957ea9e12aeb6b7db751b591499d80f370ca541b4791fe",
+      "git_blob": "0888ff5b5e509efbb839bc5f1c90dff142cd6b6b"
+    },
+    {
+      "path": "godot/tests/test_art_owner_evaluator_sessions.gd",
+      "sha256": "249ccd3cd417824d087e85d5d6e34590c8c9a860c8508447055f42c25c794153",
+      "git_blob": "2e0b73260989ad326e3ce566dc0e264e75f981bf"
+    },
+    {
+      "path": "godot/tests/test_art_owner_evaluator_transition_close.gd",
+      "sha256": "73b51f2a2de3a5ebbeb5ac51f2c9d33ca2eaf9cae15e721600cc2b21fff0d5fe",
+      "git_blob": "8762022344c21ae2b8f433d7410e241bb099781b"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "sha256": "56ecd2282fccb2f2ec58a3cc03e24505c7f672e56be5e1483ade00278e6391ce",
+      "git_blob": "9c579d002ec2e172825c08b323978b3ce38ad625"
+    },
+    {
+      "path": "godot/scripts/feature_launcher.gd",
+      "sha256": "38c3e4f707c676efa25903becd854e9b5009a06c4081653c4c90864ddf9691cd",
+      "git_blob": "04af4ec9fe52c8698695d41fe816ced74cfc236f"
+    },
+    {
+      "path": "godot/scripts/feature_navigation.gd",
+      "sha256": "10b04fcdac1b5c20c1f18efcf11abb6d0d9f740ef3ac0fa2ba1ad9d6a2cb17b0",
+      "git_blob": "d92f6f3b0df9009a3356444cb05761d3e58681cf"
+    }
+  ],
+  "qualification_mode": "full_required",
+  "fresh_qualification_receipts": [
+    {
+      "mode": "headless",
+      "cases": 9,
+      "checks": [
+        {
+          "name": "test_art_owned_transport",
+          "checks": 155
+        },
+        {
+          "name": "test_art_conversation_preparation",
+          "checks": 66
+        },
+        {
+          "name": "test_art_conversation_apply_preparation",
+          "checks": 154
+        },
+        {
+          "name": "test_art_authoring_proposal",
+          "checks": 107
+        },
+        {
+          "name": "test_art_creative_cohort",
+          "checks": 254
+        },
+        {
+          "name": "test_art_collaborative_native",
+          "checks": 739
+        },
+        {
+          "name": "test_art_collaboration_authority",
+          "checks": 54
+        },
+        {
+          "name": "test_art_collaboration_session",
+          "checks": 184
+        },
+        {
+          "name": "test_art_collaboration_workspace",
+          "checks": 114
+        }
+      ],
+      "source_admission": {
+        "application_qualified": false,
+        "materialized_pair": {
+          "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+          "native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+          "native_source_inputs": 228,
+          "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        },
+        "owner_physical_acceptance": false,
+        "platform": "windows",
+        "provenance": {
+          "backend": {
+            "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+            "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+            "runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+            "sha256": "44743bc242bf5251e7ce4da93d50066ba0dbad0d1f0637f66826e5f74e7eb489"
+          },
+          "native": {
+            "build_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+            "path": "godot/addons/cybersand_native/runtime-provenance.json",
+            "runtime_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+            "sha256": "0987e31d69ec269e88c31ec576e341f083eb3ef3316ecfef209a64591c0877d6"
+          }
+        },
+        "schema": "cybersand.art-runtime-admission.v1",
+        "scope": "Current native/backend source and materialized bytes only; application gates remain required",
+        "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+        "source_tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+        "status": "passed"
+      },
+      "runtime": {
+        "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        },
+        "provenance_sha256": "0987e31d69ec269e88c31ec576e341f083eb3ef3316ecfef209a64591c0877d6",
+        "source_admission": {
+          "application_qualified": false,
+          "materialized_pair": {
+            "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+            "native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+            "native_source_inputs": 228,
+            "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+          },
+          "owner_physical_acceptance": false,
+          "platform": "windows",
+          "provenance": {
+            "backend": {
+              "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+              "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+              "runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+              "sha256": "44743bc242bf5251e7ce4da93d50066ba0dbad0d1f0637f66826e5f74e7eb489"
+            },
+            "native": {
+              "build_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+              "path": "godot/addons/cybersand_native/runtime-provenance.json",
+              "runtime_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+              "sha256": "0987e31d69ec269e88c31ec576e341f083eb3ef3316ecfef209a64591c0877d6"
+            }
+          },
+          "schema": "cybersand.art-runtime-admission.v1",
+          "scope": "Current native/backend source and materialized bytes only; application gates remain required",
+          "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+          "source_tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "mode": "displayed",
+      "cases": 9,
+      "checks": [
+        {
+          "name": "test_art_owned_transport",
+          "checks": 155
+        },
+        {
+          "name": "test_art_conversation_preparation",
+          "checks": 66
+        },
+        {
+          "name": "test_art_conversation_apply_preparation",
+          "checks": 154
+        },
+        {
+          "name": "test_art_authoring_proposal",
+          "checks": 107
+        },
+        {
+          "name": "test_art_creative_cohort",
+          "checks": 254
+        },
+        {
+          "name": "test_art_collaborative_native",
+          "checks": 765
+        },
+        {
+          "name": "test_art_collaboration_authority",
+          "checks": 54
+        },
+        {
+          "name": "test_art_collaboration_session",
+          "checks": 204
+        },
+        {
+          "name": "test_art_collaboration_workspace",
+          "checks": 115
+        }
+      ],
+      "source_admission": {
+        "application_qualified": false,
+        "materialized_pair": {
+          "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+          "native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+          "native_source_inputs": 228,
+          "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        },
+        "owner_physical_acceptance": false,
+        "platform": "windows",
+        "provenance": {
+          "backend": {
+            "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+            "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+            "runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+            "sha256": "44743bc242bf5251e7ce4da93d50066ba0dbad0d1f0637f66826e5f74e7eb489"
+          },
+          "native": {
+            "build_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+            "path": "godot/addons/cybersand_native/runtime-provenance.json",
+            "runtime_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+            "sha256": "0987e31d69ec269e88c31ec576e341f083eb3ef3316ecfef209a64591c0877d6"
+          }
+        },
+        "schema": "cybersand.art-runtime-admission.v1",
+        "scope": "Current native/backend source and materialized bytes only; application gates remain required",
+        "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+        "source_tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+        "status": "passed"
+      },
+      "runtime": {
+        "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        },
+        "provenance_sha256": "0987e31d69ec269e88c31ec576e341f083eb3ef3316ecfef209a64591c0877d6",
+        "source_admission": {
+          "application_qualified": false,
+          "materialized_pair": {
+            "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+            "native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+            "native_source_inputs": 228,
+            "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+          },
+          "owner_physical_acceptance": false,
+          "platform": "windows",
+          "provenance": {
+            "backend": {
+              "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+              "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+              "runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+              "sha256": "44743bc242bf5251e7ce4da93d50066ba0dbad0d1f0637f66826e5f74e7eb489"
+            },
+            "native": {
+              "build_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+              "path": "godot/addons/cybersand_native/runtime-provenance.json",
+              "runtime_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+              "sha256": "0987e31d69ec269e88c31ec576e341f083eb3ef3316ecfef209a64591c0877d6"
+            }
+          },
+          "schema": "cybersand.art-runtime-admission.v1",
+          "scope": "Current native/backend source and materialized bytes only; application gates remain required",
+          "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+          "source_tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+          "status": "passed"
+        }
+      }
+    }
+  ],
+  "native_source_inputs": 228,
+  "source_bound_runtime": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+  "installed_launcher": {
+    "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+    "timed_out": false,
+    "exit_code": 0,
+    "watchdog_seconds": 240,
+    "launcher_working_directory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand external launcher znh22bvy",
+    "package_directory": "D:\\a\\_temp\\Art Evaluator Fresh Installation\\art-workbench-collaborative-002-windows",
+    "launcher_working_directory_outside_package": true
+  },
+  "installed_result": {
+    "status": "passed",
+    "source_commit": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+    "actual_launcher": true,
+    "display": "Windows",
+    "automatic_model_requests": false
+  },
+  "installed_readiness_usec": 29548636,
+  "installed_teardown_completed": true,
+  "installed_raw_sha256": {
+    "installed-evaluator/art-responsiveness.json": "6d2c2534321225ccb0daad24781f18932353ab793e5e682d94d6676cfb1a7c3f",
+    "installed-evaluator/import.log": "bdabe893692953a0481cb2d140019f3f4f7953a76f66c26903db7a667674ebb9",
+    "installed-evaluator/installed-examples.json": "a9332be4a9394f8c9fc71d9504bb0dd14383b3905a53ef0196f24478d57a5010",
+    "installed-evaluator/installed-examples.log": "d57322593e76a85cba71dccdc3a93b125fe4d086d2b22a9195c7c2b06a2f7c74",
+    "installed-evaluator/installed-execution.json": "f1cbdec70ab454e1a7dea084b025e756db48a15d21f1084da545342c19b40785",
+    "installed-evaluator/installed-import-descriptors.json": "f9da09955fe272d8472b942313fd27245de89db4431219566615f1f795046699",
+    "installed-evaluator/installed-launcher.log": "d4b0b0a8710850ac2278edb47f88f5531210a1d49871e7449d1465b4438d8f47",
+    "installed-evaluator/installed-result.json": "2e7929996a81d823ab1c528fe32cc5acab2bf79219f55451e243cf8c64aa5839",
+    "installed-evaluator/runtime-modules.json": "d96a577a6c0f619f55f23e0f8b3e775180b831ebfee25757562e474ea72acef2",
+    "installed-evaluator/runtime-modules.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "installed-evaluator/runtime-modules.stdout.log": "5dc0757314b317f15c3b2a7b18534e280b1bd54dc5a6895a069df770fcf47984",
+    "installed-evaluator/workbench.log": "57002687e368e3eec7300827be7be61ed81bae78776a0a09cf507a4e1ffc899f"
+  },
+  "installed_receipts_file": "evaluator-installed-owner-receipts.json",
+  "import_descriptors_unchanged": true,
+  "host_audio_fallback_messages": {
+    "installed-evaluator/import.log": [],
+    "installed-evaluator/workbench.log": [
+      "ERROR: Condition \"hr != ((HRESULT)0x00000000)\" is true. Returning: ERR_CANT_OPEN",
+      "ERROR: WASAPI: init_output_device error.",
+      "WARNING: All audio drivers failed, falling back to the dummy driver."
+    ]
+  },
+  "module_paths": "Godot, local VC runtime, native and Rapier observed at exact package paths and hashes",
+  "module_probe_cleanup": {
+    "terminated_owned_process": true,
+    "exit_code": -1,
+    "environment_restored": true,
+    "error": null
+  },
+  "limits": [
+    "Actual installed launcher exited naturally with code 0; separate module-inspection process was intentionally terminated after observation.",
+    "Runner WASAPI audio device was unavailable and Godot fell back to dummy audio; this is not audio hardware qualification.",
+    "No physical owner acceptance, live provider service, full #939 session-package programme, #1002 or #1007 cumulative-package credit.",
+    "All 2374 package file hashes were checked; seven selected product files were additionally compared to exact committed Git objects."
+  ],
+  "inner_package_filename": "art-workbench-collaborative-002-windows.zip",
+  "startup_command": "art-workbench-collaborative-002-windows/Open Workbench.cmd",
+  "download_url": "https://github.com/techrote/cybersand/actions/runs/49073173217/artifacts/16659268526"
+}

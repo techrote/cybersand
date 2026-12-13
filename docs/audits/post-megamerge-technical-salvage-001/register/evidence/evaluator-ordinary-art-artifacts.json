@@ -1,0 +1,85 @@
+{
+  "total_count": 4,
+  "artifacts": [
+    {
+      "id": 16659881304,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY1OTg4MTMwNA==",
+      "name": "art-workbench-windows-evidence-21ed4298f65e9aeae825dbebc564e91187b49ddd",
+      "size_in_bytes": 13073941,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659881304",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659881304/zip",
+      "expired": false,
+      "digest": "sha256:f2e840371cb30fac94c8861369e7803e9f78671d6a592b850b9d96bd03aeb1de",
+      "created_at": "2026-12-13T06:12:08Z",
+      "updated_at": "2026-12-13T06:12:08Z",
+      "expires_at": "2027-03-13T05:45:07Z",
+      "workflow_run": {
+        "id": 49073173217,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "salvage/evaluator-session-lifecycle-001",
+        "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+      }
+    },
+    {
+      "id": 16659268526,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY1OTI2ODUyNg==",
+      "name": "art-workbench-collaborative-002-windows-21ed4298f65e9aeae825dbebc564e91187b49ddd",
+      "size_in_bytes": 104060860,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659268526",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659268526/zip",
+      "expired": false,
+      "digest": "sha256:dc197a6bed81e2c336d3e17061f56d055546c4e723229853a0de722206d5271a",
+      "created_at": "2026-12-13T06:12:03Z",
+      "updated_at": "2026-12-13T06:12:03Z",
+      "expires_at": "2027-03-13T05:45:07Z",
+      "workflow_run": {
+        "id": 49073173217,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "salvage/evaluator-session-lifecycle-001",
+        "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+      }
+    },
+    {
+      "id": 16659042144,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY1OTA0MjE0NA==",
+      "name": "art-workbench-qualification-scope-21ed4298f65e9aeae825dbebc564e91187b49ddd",
+      "size_in_bytes": 187643,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659042144",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659042144/zip",
+      "expired": false,
+      "digest": "sha256:d4fdf00b6b5c62d88388e3cba074bbf2cc4daa8817307234c856bb9273d746f7",
+      "created_at": "2026-12-13T05:49:16Z",
+      "updated_at": "2026-12-13T05:49:16Z",
+      "expires_at": "2027-03-13T05:45:07Z",
+      "workflow_run": {
+        "id": 49073173217,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "salvage/evaluator-session-lifecycle-001",
+        "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+      }
+    },
+    {
+      "id": 16658759634,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY1ODc1OTYzNA==",
+      "name": "art-workbench-linux-21ed4298f65e9aeae825dbebc564e91187b49ddd",
+      "size_in_bytes": 18322461,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16658759634",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16658759634/zip",
+      "expired": false,
+      "digest": "sha256:8ec4c2a4dea95d2c2796990c603706dbfb5469a86e0189adf07e0d8b81eab77e",
+      "created_at": "2026-12-13T05:59:54Z",
+      "updated_at": "2026-12-13T05:59:54Z",
+      "expires_at": "2027-03-13T05:45:07Z",
+      "workflow_run": {
+        "id": 49073173217,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "salvage/evaluator-session-lifecycle-001",
+        "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+      }
+    }
+  ]
+}

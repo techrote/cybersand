@@ -1,0 +1,87 @@
+{
+  "frozen_source": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+  "frozen_tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+  "final_observation": "all scoped and ordinary gates passed; Draft/HOLD unchanged",
+  "files": [
+    {
+      "file": "application-register.json",
+      "bytes": 213722,
+      "sha256": "c562e35858dc4a94f50c8afae88a7480357c2f5561fa02daa84c71ee9587178e"
+    },
+    {
+      "file": "APPLICATION-REGISTER.md",
+      "bytes": 7746,
+      "sha256": "e6709d0dfc2a0201aa96e76c8da1397fb1f7a2da7574ce4ce7185f2ca43cf929"
+    },
+    {
+      "file": "write_register.py",
+      "bytes": 31608,
+      "sha256": "5af552b1771891726ad3172d35f4a3f8cfb232f3e6654b16d03958b0ecf5fd2e"
+    },
+    {
+      "file": "evaluator-source-recovery.json",
+      "bytes": 426194,
+      "sha256": "16c887b8db5740e5c8c4de91b1ab71d3d7311fc0922236c2420d51ad5e71ed73"
+    },
+    {
+      "file": "evaluator-qualification-attempts.json",
+      "bytes": 2176,
+      "sha256": "32d54e37813de251da169fb4bc62585bd82fe04b8fe76e7094f404caacf157cc"
+    },
+    {
+      "file": "evaluator-final-artifact-review.json",
+      "bytes": 12135,
+      "sha256": "62acb4358727865d52bb2c4f080f29f2333d11b8af7776f29cf03bb33b93f840"
+    },
+    {
+      "file": "evaluator-ordinary-final-status.json",
+      "bytes": 65519,
+      "sha256": "cc8a6b5df58fcad50315857eb173c4c78afafffda07298c25ad194a0a4021dc1"
+    },
+    {
+      "file": "evaluator-owner-package-review.json",
+      "bytes": 16387,
+      "sha256": "c2f6ea3f7129cfa458347c73a5135b9ecffd1361a0e8af261436e13e0e0ec6c3"
+    },
+    {
+      "file": "evaluator-owner-package-review.md",
+      "bytes": 3778,
+      "sha256": "00602c6d659d0a58abe823b7bcb979541fa8918ed3facf61b468c4e6033730f0"
+    },
+    {
+      "file": "evaluator-installed-owner-receipts.json",
+      "bytes": 28758,
+      "sha256": "0e4c1484cd98a4ef7d68a034c50abe0864ee23b1d5073af902cb268e515d7110"
+    },
+    {
+      "file": "evaluator-ordinary-art-artifacts.json",
+      "bytes": 3788,
+      "sha256": "d59a70db526db3f57f453b72c9432e3b50d5b6e67f492ead4339fb56ce4eceec"
+    },
+    {
+      "file": "review_evaluator_owner_package.py",
+      "bytes": 10453,
+      "sha256": "a5229d1f538d8f1fc149bed1149a64385fd96cfb180bf25f2882dab3a0b733e3"
+    },
+    {
+      "file": "evaluator-final-pr-body.md",
+      "bytes": 8527,
+      "sha256": "4987fcdc0b63d8ba5f1378d7562f2211d2ffda1d157de4516521a07279917c36"
+    },
+    {
+      "file": "evaluator-final-pr-readback.json",
+      "bytes": 299,
+      "sha256": "bd1a9f372fc71ec1aa0b535da0fa14b226317cbad066c4158fdc4484ba6d9920"
+    },
+    {
+      "file": "portable957-evidence.json",
+      "bytes": 1101,
+      "sha256": "dd4816804cf4a770c144c221776873d8c5af5964b87175556d8765c88ab26df4"
+    },
+    {
+      "file": "recorder-independent-source-review.json",
+      "bytes": 4401,
+      "sha256": "727d86ae07465290284d1dc12cc7eb49e69b388c4492040b1005c865a0e03373"
+    }
+  ]
+}

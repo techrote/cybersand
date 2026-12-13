@@ -1,6 +1,6 @@
 # CyberSand post-megamerge technical salvage register
 
-Observation: **2026-12-13 05:52:09 UTC**. Current main: `521cf16d94e16e49811fd4707556b96fcc642c36`.
+Observation: **2026-12-13 06:24:23 UTC**. Current main: `521cf16d94e16e49811fd4707556b96fcc642c36`.
 
 The register contains **40 independently classified increments across 33 primary donor PRs**, with exact source identities and separate current-successor routes. Supporting stacked predecessors and owner discussions are retained in the specialist records.
 
@@ -20,13 +20,19 @@ This is an evidence and disposition branch. It contains no cumulative product in
 
 | PR | Independent increment | Current admission route |
 | --- | --- | --- |
-| [#1000](https://github.com/techrote/cybersand/pull/1000) | Exact #967 freshness-guarded botanical neighbour reuse. | Native component comparisons pass Windows and Linux sanitizers. Keep historical failures/adverse timings; source-matched GDExtension/application and ordinary gates remain separate. |
+| [#1000](https://github.com/techrote/cybersand/pull/1000) | Exact #967 freshness-guarded botanical neighbour reuse. | Native component comparisons pass Windows and Linux sanitizers; final ordinary documentation/compatibility passed all 466 tests. Keep the historical mutation failure and adverse timings. Source-matched GDExtension/application and remaining native performance admission stay on HOLD. |
 | [#1001](https://github.com/techrote/cybersand/pull/1001) | Exact #953 packed-row assembly; native unchanged. | Two-platform exact geometry and copy comparisons, architecture and ordinary documentation/compatibility passed. #1006 already consumes this implementation; admit it once. |
 | [#1002](https://github.com/techrote/cybersand/pull/1002) | Four-line paused Taper eraser preview correction. | Two-platform 11 preview and 284 original native shape checks, architecture and ordinary documentation/compatibility passed; owner acceptance remains separate. |
 | [#1007](https://github.com/techrote/cybersand/pull/1007) | Narrow original #783 recorder integrity/control alternative. | Two-platform real OS fault qualification, architecture and ordinary documentation/compatibility passed. Frozen while active #1003 qualifies stronger binary staging; do not admit both recorder revisions. |
-| [#1010](https://github.com/techrote/cybersand/pull/1010) | Missing #939 evaluator lifecycle with current owner-fence qualification. | All six scoped Linux/Windows jobs passed: displayed sessions 41/0, pending scene teardown 27/0, early close 4/0 on each OS. Original navigation ownership and full watchdogs retained. |
+| [#1010](https://github.com/techrote/cybersand/pull/1010) | Missing #939 evaluator lifecycle with current owner-fence qualification. | All six scoped Linux/Windows jobs passed: displayed sessions 41/0, pending scene teardown 27/0, early close 4/0 on each OS. Ordinary documentation, broader Linux/Windows Art and actual extracted Windows launcher also passed. Original navigation ownership and full watchdogs retained. |
 
-**Ordinary documentation/provenance gate snapshot:** [#1000](https://github.com/techrote/cybersand/actions/runs/49072132016): in_progress; [#1001](https://github.com/techrote/cybersand/actions/runs/49069242668): success; [#1002](https://github.com/techrote/cybersand/actions/runs/49069517407): success; [#1007](https://github.com/techrote/cybersand/actions/runs/49070528644): success; [#1010](https://github.com/techrote/cybersand/actions/runs/49073173198): in_progress.
+**Ordinary documentation/provenance gate snapshot:** [#1000](https://github.com/techrote/cybersand/actions/runs/49072132016): success; [#1001](https://github.com/techrote/cybersand/actions/runs/49069242668): success; [#1002](https://github.com/techrote/cybersand/actions/runs/49069517407): success; [#1007](https://github.com/techrote/cybersand/actions/runs/49070528644): success; [#1010](https://github.com/techrote/cybersand/actions/runs/49073173198): success.
+
+**Additional applicable Art Workbench gate:** [#1010](https://github.com/techrote/cybersand/actions/runs/49073173217): success.
+
+**#1010-only Windows owner evaluator:** [download the GitHub Actions artifact](https://github.com/techrote/cybersand/actions/runs/49073173217/artifacts/16659268526). Extract its `art-workbench-collaborative-002-windows.zip` (105,493,346 bytes), then run `art-workbench-collaborative-002-windows/Open Workbench.cmd`. The inner ZIP SHA-256 is `0c86e6004be23e0b21c68b99016068e47da2ba7229592c34dedd9d6421bfb230`.
+
+This package contains source `21ed4298f65e9aeae825dbebc564e91187b49ddd`, tree `bce2535d87a7a93b078f592c2e98e71f505e8d92`. All 2,374 manifest hashes and seven selected source Git objects were verified. The real extracted launcher passed from an unrelated working directory with natural exit and completed teardown. A separate runtime-module probe was intentionally terminated after checking package-local engine/VC/native/Rapier identities. The package does not combine the other salvage PRs or admit the seven remaining #939 session-packaging helpers. Hosted dummy-audio and hardware/physical-owner limitations remain in the [package review](evidence/evaluator-owner-package-review.md).
 
 All candidates remain Draft/HOLD. A GitHub conflict-free mergeability result is not completed product admission. The [live snapshot](salvage-register.json) binds the actual published heads and run states; scoped passes do not turn Draft-skipped comprehensive workflows into passes.
 
@@ -139,6 +145,7 @@ Complete source identity, current-main equivalence, owner intent, dependencies a
 - [Evaluator source recovery](evidence/evaluator-source-recovery.json), [current artifact recheck](evidence/evaluator-final-artifact-review.json), [original independent source review](evidence/evaluator-independent-review.md), [current policy-only source rebinding](evidence/evaluator-policy-rebinding-review.md), and [current independent source-custody verification](evidence/evaluator-policy-rebound-independent-artifacts.json). The [initial failed artifact review](evidence/evaluator-initial-independent-artifacts.json) remains separate.
 - The intermediate [070dc829 scoped pass](evidence/evaluator-070dc829-artifact-review.json) and [independent verification](evidence/evaluator-070dc829-independent-artifacts.json) are preserved separately from its ordinary workflow-scheduling failure and the later two-line scheduling correction. Production source, test cases and time allowances did not change in that correction.
 - [Historical portable producer and extracted-owner evidence](evidence/portable957-evidence.json); successful producer and failed short-path invocation are distinct source-bound observations.
+- [Current #1010 Windows package verification](evidence/evaluator-owner-package-review.json), [actual installed-owner receipts](evidence/evaluator-installed-owner-receipts.json), [ordinary Art artifact identities](evidence/evaluator-ordinary-art-artifacts.json), and [reproducible package review script](evidence/review_evaluator_owner_package.py). This is newly executed current-source package evidence, distinct from the historical #957 observations.
 - [Independent register content/link/manifest review](evidence/register-independent-review.json) and [source overlap review](evidence/active-successor-overlap-review.json). Each records its own exact source or manifest observation; final snapshot/status refreshes are separately represented in this register.
 - Original hosted artifacts are linked by run/artifact identity and authenticated digest. Historical donor evidence remains at its original source; no skipped or timed-out population is promoted to PASS.
 

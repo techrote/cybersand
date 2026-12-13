@@ -3488,6 +3488,17 @@
       "tree": "c86731307a6bf313aa89b11580a0a771511a8d29"
     }
   ],
+  "final_observation": {
+    "base": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "branch": "salvage/megaflora-neighbour-reuse-001",
+    "changed_files": 10,
+    "draft": true,
+    "head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
+    "implementation_frozen": true,
+    "mergeable": true,
+    "state": "open",
+    "utc": "2026-12-13T06:16:27Z"
+  },
   "method": "Exact Git blob comparisons plus review of implementation, canonical main contracts, PR bodies/comments and latest recorded hosted run. An open PR and differing whole files are not evidence of missing capability.",
   "observation_date": "2026-12-13",
   "published_qualification_comment": "https://github.com/techrote/cybersand/pull/1000#issuecomment-7666520171",
@@ -3587,8 +3598,279 @@
       "documentation_correction_status": "failure",
       "documentation_prefix_correction_head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
       "documentation_prefix_correction_run": "https://github.com/techrote/cybersand/actions/runs/49072132016",
-      "documentation_prefix_correction_status": "in_progress",
-      "full_repository_and_application_gates": "not claimed",
+      "documentation_prefix_correction_status": "success",
+      "final_documentation_result": {
+        "actual_checkout": {
+          "equivalent_pr_head_tree": true,
+          "parents": [
+            "521cf16d94e16e49811fd4707556b96fcc642c36",
+            "eb9d5b77cda9675b56649115a8b8a8b5abf1def6"
+          ],
+          "sha": "aeee7531419c5cdfca8abb642b276ebc4e71176c",
+          "tree": "2489b0c88c7b913f7c8ec07645806ca75116c9a0"
+        },
+        "conclusion": "success",
+        "created_at": "2026-12-13T05:32:30Z",
+        "head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
+        "job": 150947900273,
+        "job_details": {
+          "conclusion": "success",
+          "id": 150947900273,
+          "logs_url": null,
+          "name": "consistency",
+          "run_id": 49072132016,
+          "status": "completed",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out pinned companion workspace documentation",
+              "number": 2,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check out current source and complete audited history",
+              "number": 3,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate active CI provider policy",
+              "number": 4,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Test CI provider policy checker",
+              "number": 5,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate Actions syntax with pinned actionlint",
+              "number": 6,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Audit workflow inventory and scheduling policies",
+              "number": 7,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain machine-readable workflow inventory",
+              "number": 8,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate current documentation",
+              "number": 9,
+              "status": "completed"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Validate dependency pins and published runtime provenance",
+              "number": 10,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify read-only CI coordination and publication custody contracts",
+              "number": 11,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify complete portfolio intake and exact-source review binding",
+              "number": 12,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify soliding object reuse and original compiler contracts",
+              "number": 13,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify bounded native compilation process ownership",
+              "number": 14,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain soliding build contract evidence",
+              "number": 15,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check LCB capability matrix is source-derived",
+              "number": 16,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check LCB policy wire/hash contract vectors",
+              "number": 17,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check native LCB setup and run receipt canonical vectors",
+              "number": 18,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check material catalogue shadow compatibility",
+              "number": 19,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check LCB scenario definitions and registry are source-derived",
+              "number": 20,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify retained M11 records against their audited Git revision",
+              "number": 21,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Test validation failure contracts",
+              "number": 22,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Test soliding evidence integrity contracts",
+              "number": 23,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Test coupled-lockstep evidence reducer contracts",
+              "number": 24,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Evaluate current retrieval routes",
+              "number": 25,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Validate Git LFS objects and whitespace",
+              "number": 26,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain retrieval evidence",
+              "number": 27,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Retain material catalogue parity evidence",
+              "number": 28,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out current source and complete audited history",
+              "number": 55,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Check out pinned companion workspace documentation",
+              "number": 56,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 57,
+              "status": "completed"
+            }
+          ]
+        },
+        "log": {
+          "bytes": 572319,
+          "path": "/tmp/salvage-botanical-docs-eb9d5b77.log",
+          "utf8_decoded_sha256": "3565cde61224afc4831ca25c904491fafe4efe95253a64bc6ecde726100398e0"
+        },
+        "material_catalogue_tests": {
+          "count": 466,
+          "seconds": 2200.358,
+          "status": "passed"
+        },
+        "native_metadata_parity": {
+          "archive_bytes": 18297,
+          "archive_digest_independently_verified": true,
+          "archive_sha256": "32b1516b66ff03b34ed9465b2599c648ccbc41194f643e415340908481a82833",
+          "artifact": 16660275625,
+          "artifact_url": "https://github.com/techrote/cybersand/actions/runs/49072132016/artifacts/16660275625",
+          "baseline_field_meaning": "check_native_parity.py deliberately writes compatibility.BASELINE; actual checkout is recorded separately.",
+          "compiled_queries": {
+            "appearance_projection_cases": 17170688,
+            "capability_byte_ids": 256,
+            "density_exchange_cases": 327680,
+            "descriptor_byte_ids": 256,
+            "family_membership_cases": 2048,
+            "lateral_rate_cases": 65536,
+            "layer_kind_byte_ids": 256,
+            "pair_roll_cases": 16777216,
+            "pair_wrapper_cases": 16777216,
+            "physics_qualification": false,
+            "status": "PASS",
+            "validity_uint16_inputs": 65536,
+            "viscosity_cases": 16777216,
+            "world_executed": false
+          },
+          "current_native_admission": "5fc8fdc402201f6e4aee202ad899dd6d2e9a26e4",
+          "godot_executed": false,
+          "historical_compatibility_baseline": "0fd4af5987e77db4da3e37c757cf2c0917ae9e15",
+          "metadata": {
+            "coverage_records": 10,
+            "descriptor_fields_per_slot": 15,
+            "granular_support_ids": 13,
+            "hard_surface_ids": 138,
+            "material_slots": 198,
+            "memberships": 33,
+            "pair_rules": 56,
+            "semantic_families": 7,
+            "specialized_mechanisms": 19,
+            "tuning_passes": 2,
+            "valid_ids": 197
+          },
+          "physics_qualification": false,
+          "receipt_sha256": "90896ebd98b075372ff09dc858d7ea1a50774b28b112c75d27b0b2ad1d1cada5",
+          "scope": "Native parity for shadow metadata and authenticated constant consumers; no World execution",
+          "status": "PASS",
+          "world_executed": false
+        },
+        "run": 49072132016,
+        "runtime_provenance_step": "skipped under unchanged Draft policy; no published-runtime admission claimed",
+        "status": "completed",
+        "updated_at": "2026-12-13T06:12:44Z"
+      },
+      "full_repository_and_application_gates": "Ordinary documentation gate passed; Draft-skipped native/runtime/application qualification is not claimed.",
+      "native_parity_pending": false,
       "prefix_correction_tests": {
         "exact_retained_count": 87,
         "later_admission_changes": false,
@@ -3699,7 +3981,8 @@
     },
     "pr": 1000,
     "qualified_metadata_head": "ba545daaee7082554dd111e613cc337fee0f99dd",
-    "remaining": "Final applicable hosted docs completion; original mutation oracle remains failed identically on main and candidate because it asserts Wave persistence unsupported; current CYPS6 cumulative test passes separately. Bounded timing is noisy and proves no stable admission benefit. Full ordinary gates, source-matched GDExtension/runtime/application publication and owner acceptance remain separate HOLD.",
+    "qualified_metadata_head_scope": "Actual hosted supplementary native quick execution at ba545daa; final documentation gate at eb9d5b77 is recorded separately. No execution is relabelled.",
+    "remaining": "The final ordinary documentation gate passed. The unchanged historical mutation oracle still stops identically on main and candidate at its unsupported-Wave-save expectation; the current CYPS6 cumulative test passes separately. Bounded timing is noisy and establishes no stable performance-admission benefit. Draft-skipped native/runtime/application gates, source-matched GDExtension and application publication, and owner acceptance remain separate HOLD.",
     "sole_native_path": "native/src/world_megaflora.inc",
     "source_commit": "5fc8fdc402201f6e4aee202ad899dd6d2e9a26e4",
     "source_tree": "a17ae938fad1b2a3c5cc9f5811736c4325b447f0",

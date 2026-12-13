@@ -48,7 +48,7 @@
         "number": 1000,
         "state": "open",
         "title": "[Draft/HOLD] Salvage freshness-guarded Megaflora neighbour reads",
-        "updated_at": "2026-12-13T05:33:43Z",
+        "updated_at": "2026-12-13T06:16:07Z",
         "url": "https://github.com/techrote/cybersand/pull/1000"
       },
       {
@@ -112,7 +112,7 @@
         "number": 1010,
         "state": "open",
         "title": "fix(evaluator): recover ordinary session ownership and complete teardown (#939 salvage)",
-        "updated_at": "2026-12-13T05:45:33Z",
+        "updated_at": "2026-12-13T06:20:36Z",
         "url": "https://github.com/techrote/cybersand/pull/1010"
       }
     ],
@@ -648,7 +648,267 @@
     ],
     "main": "521cf16d94e16e49811fd4707556b96fcc642c36",
     "main_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
-    "observed_at_utc": "2026-12-13 05:52:09 UTC",
+    "observed_at_utc": "2026-12-13 06:24:23 UTC",
+    "pull_request_workflows": [
+      {
+        "pr": 1000,
+        "queried_head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
+        "runs": [
+          {
+            "conclusion": "skipped",
+            "id": 49072131987,
+            "name": "Simulation derived-state invariants",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49072131999,
+            "name": "MEGAFLORA-001 source-matched graphical landscapes",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49072131924,
+            "name": "Palette shader actual backend qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49072131994,
+            "name": "GDExtension build and current Godot regression",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49072131989,
+            "name": "Native C++ validation",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49072131937,
+            "name": "MEGAFLORA-001 native landscape qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49072131990,
+            "name": "Wave Flow native qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49072132033,
+            "name": "Architectural Generator A+B source qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49072131970,
+            "name": "Native source-scope advisory (report only)",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49072132016,
+            "name": "Documentation and provenance",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "pr": 1001,
+        "queried_head": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+        "runs": [
+          {
+            "conclusion": "success",
+            "id": 49069242668,
+            "name": "Documentation and provenance",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49069242806,
+            "name": "GDExtension build and current Godot regression",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49069242661,
+            "name": "MEGAFLORA-001 source-matched graphical landscapes",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49069242678,
+            "name": "Native C++ validation",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49069242704,
+            "name": "Native source-scope advisory (report only)",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49069242675,
+            "name": "Architectural Generator A+B source qualification",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "pr": 1002,
+        "queried_head": "94f324012fbb3d651e87e09025b1b5bf0926f693",
+        "runs": [
+          {
+            "conclusion": "success",
+            "id": 49069517407,
+            "name": "Documentation and provenance",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49069517484,
+            "name": "GDExtension build and current Godot regression",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49069517396,
+            "name": "MEGAFLORA-001 source-matched graphical landscapes",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49069517393,
+            "name": "Palette shader actual backend qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49069517464,
+            "name": "Native C++ validation",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49069517391,
+            "name": "Native source-scope advisory (report only)",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49069517411,
+            "name": "Architectural Generator A+B source qualification",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "pr": 1007,
+        "queried_head": "b18d860b7c0e557bdec789b82e7bd4ad335b1891",
+        "runs": [
+          {
+            "conclusion": "success",
+            "id": 49070528644,
+            "name": "Documentation and provenance",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49070528650,
+            "name": "GDExtension build and current Godot regression",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49070528632,
+            "name": "Native C++ validation",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49070528592,
+            "name": "Palette shader actual backend qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49070528789,
+            "name": "MEGAFLORA-001 source-matched graphical landscapes",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49070528600,
+            "name": "Native source-scope advisory (report only)",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49070528665,
+            "name": "Architectural Generator A+B source qualification",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "pr": 1010,
+        "queried_head": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+        "runs": [
+          {
+            "conclusion": "skipped",
+            "id": 49073173270,
+            "name": "MEGAFLORA-001 source-matched graphical landscapes",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49073173207,
+            "name": "Native C++ validation",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49073173359,
+            "name": "GDExtension build and current Godot regression",
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "id": 49073173213,
+            "name": "Palette shader actual backend qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49073173319,
+            "name": "Architectural Generator A+B source qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49073173226,
+            "name": "Native source-scope advisory (report only)",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49073173217,
+            "name": "Art Workbench collaborative qualification",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "id": 49073173198,
+            "name": "Documentation and provenance",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
     "pull_requests": [
       {
         "base": "521cf16d94e16e49811fd4707556b96fcc642c36",
@@ -663,7 +923,7 @@
         "number": 1010,
         "state": "open",
         "title": "fix(evaluator): recover ordinary session ownership and complete teardown (#939 salvage)",
-        "updated_at": "2026-12-13T05:45:33Z",
+        "updated_at": "2026-12-13T06:20:36Z",
         "url": "https://github.com/techrote/cybersand/pull/1010"
       },
       {
@@ -742,8 +1002,8 @@
         "merged_at": null,
         "number": 1005,
         "state": "open",
-        "title": "Owner playthrough: loaded destruction, Excavator work, neutral flotation and usable exports",
-        "updated_at": "2026-12-13T05:51:51Z",
+        "title": "Owner playthrough: contacting recut, loaded excavation, flotation controls and usable exports",
+        "updated_at": "2026-12-13T05:52:32Z",
         "url": "https://github.com/techrote/cybersand/pull/1005"
       },
       {
@@ -752,14 +1012,14 @@
         "changed_files": null,
         "closed_at": null,
         "draft": true,
-        "head": "02baf75fdc982d4e7d1d1d1921a09c0d1c323385",
+        "head": "740ae24632d4bc293d68ccabb3d0c669397eab46",
         "mergeable": null,
         "merged": null,
         "merged_at": null,
         "number": 1004,
         "state": "open",
-        "title": "GEN006: recover predictive continuity and seven-area expedition after #976",
-        "updated_at": "2026-12-13T05:47:51Z",
+        "title": "GEN006: recover predictive residency and seven-area persistent expedition",
+        "updated_at": "2026-12-13T06:11:49Z",
         "url": "https://github.com/techrote/cybersand/pull/1004"
       },
       {
@@ -823,7 +1083,7 @@
         "number": 1000,
         "state": "open",
         "title": "[Draft/HOLD] Salvage freshness-guarded Megaflora neighbour reads",
-        "updated_at": "2026-12-13T05:33:43Z",
+        "updated_at": "2026-12-13T06:16:07Z",
         "url": "https://github.com/techrote/cybersand/pull/1000"
       },
       {
@@ -861,14 +1121,14 @@
     ],
     "runs": {
       "1000_ordinary": {
-        "conclusion": null,
+        "conclusion": "success",
         "event": "pull_request",
         "head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
         "id": 49072132016,
         "name": "Documentation and provenance",
         "started_at": "2026-12-13T05:32:30Z",
-        "status": "in_progress",
-        "updated_at": "2026-12-13T05:32:33Z",
+        "status": "completed",
+        "updated_at": "2026-12-13T06:12:44Z",
         "url": "https://github.com/techrote/cybersand/actions/runs/49072132016"
       },
       "1000_scope": {
@@ -948,6 +1208,17 @@
         "updated_at": "2026-12-13T05:15:35Z",
         "url": "https://github.com/techrote/cybersand/actions/runs/49070494192"
       },
+      "1010_art": {
+        "conclusion": "success",
+        "event": "pull_request",
+        "head": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+        "id": 49073173217,
+        "name": "Art Workbench collaborative qualification",
+        "started_at": "2026-12-13T05:45:07Z",
+        "status": "completed",
+        "updated_at": "2026-12-13T06:12:13Z",
+        "url": "https://github.com/techrote/cybersand/actions/runs/49073173217"
+      },
       "1010_initial_scope": {
         "conclusion": "failure",
         "event": "push",
@@ -960,14 +1231,14 @@
         "url": "https://github.com/techrote/cybersand/actions/runs/49071634831"
       },
       "1010_ordinary": {
-        "conclusion": null,
+        "conclusion": "success",
         "event": "pull_request",
         "head": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
         "id": 49073173198,
         "name": "Documentation and provenance",
         "started_at": "2026-12-13T05:45:07Z",
-        "status": "in_progress",
-        "updated_at": "2026-12-13T05:45:25Z",
+        "status": "completed",
+        "updated_at": "2026-12-13T06:23:34Z",
         "url": "https://github.com/techrote/cybersand/actions/runs/49073173198"
       },
       "1010_prior_ordinary": {
@@ -1012,7 +1283,7 @@
     "Parallel live successor routes are an observation overlay; the main implementation classification still refers to the frozen admitted source."
   ],
   "mission": "POST-MEGAMERGE-TECHNICAL-SALVAGE-001",
-  "observed_at_utc": "2026-12-13 05:52:09 UTC",
+  "observed_at_utc": "2026-12-13 06:24:23 UTC",
   "policies": {
     "automatic_donor_closure": false,
     "automatic_merge": false,
@@ -2097,7 +2368,7 @@
         "Ordinary launcher, session budget and Workbench ownership already exist and have newer shared implementations."
       ],
       "id": "C939-evaluator",
-      "independent_admission_route": "Draft/HOLD #1010, independent salvage/evaluator-session-lifecycle-001 from main 521cf. Frozen head 21ed4298f65e9aeae825dbebc564e91187b49ddd, tree bce2535d87a7a93b078f592c2e98e71f505e8d92: all six final resulting-source jobs PASS in run 49073169660, with independently checked artifacts and source custody. This source adds only explicit max-parallel 3 per OS matrix to the preceding six-case passing 070dc829 source. Its ordinary documentation 49072433209 scheduling failure is preserved. The unchanged local policy gate passes 16 tests and all 234 workflows. Current ordinary documentation 49073173198 has passed scheduling but is still running catalogue compatibility; broader Art 49073173217 remains in progress. Neither unfinished ordinary gate is credited as a pass. Observer and early/session fixtures are exact donor blobs; transition blob 8762022344c21ae2b8f433d7410e241bb099781b adapts the current scene-ID callback and explicit engine-only adversary. Seven remaining installed/package helpers require separate Git-free Windows installation and ordinary owner proof. Keep #939 open.",
+      "independent_admission_route": "Draft/HOLD #1010, independent salvage/evaluator-session-lifecycle-001 from main 521cf. Frozen head 21ed4298f65e9aeae825dbebc564e91187b49ddd, tree bce2535d87a7a93b078f592c2e98e71f505e8d92: all six final resulting-source jobs PASS in run 49073169660, with independently checked artifacts and source custody. This source adds only explicit max-parallel 3 per OS matrix to the preceding six-case passing 070dc829 source. Its ordinary documentation 49072433209 scheduling failure is preserved. The unchanged local policy gate passes 16 tests and all 234 workflows. Current ordinary documentation 49073173198 fully PASSED: consistency job 150951173160 completed 2026-12-13 at 06:23:33 UTC, including unchanged catalogue compatibility, scheduling, source-derived registry, evidence contracts, retrieval, LFS and whitespace gates. Ordinary Art 49073173217 now passes all four jobs, including fresh exact-source Windows packaging and actual extracted-launcher smoke. Package artifact 16659268526 has outer SHA256 dc197a6bed81e2c336d3e17061f56d055546c4e723229853a0de722206d5271a; inner delivered ZIP SHA256 0c86e6004be23e0b21c68b99016068e47da2ba7229592c34dedd9d6421bfb230. Evidence artifact 16659881304 binds natural launcher exit 0, unrelated CWD, Windows display, readiness, joined teardown and exact local module hashes to 21ed/tree bce. All 2374 package file hashes and seven selected Git product objects independently match. This is a #1010-only current Art package, not recovery of the seven missing #939 session-package helpers. Observer and early/session fixtures are exact donor blobs; transition blob 8762022344c21ae2b8f433d7410e241bb099781b adapts the current scene-ID callback and explicit engine-only adversary. Seven remaining installed/package helpers require separate Git-free Windows installation and ordinary owner proof. Keep #939 open.",
       "original_owner_intent_and_current_disposition": "Optional owner observer must follow ordinary application ownership without model requests or edits. Portable/physical acceptance remains HOLD; installing test files alone is not complete lifecycle recovery.",
       "qualification_evidence": [
         "Direct donor/main source comparison confirms missing source behavior; three source tests and owner_entry.py inspected.",

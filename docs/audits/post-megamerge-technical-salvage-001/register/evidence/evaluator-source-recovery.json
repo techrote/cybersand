@@ -3331,7 +3331,7 @@
     "Initial all-six hosted artifact ZIP digests, CRC, exact source/tree, clean custody and raw log hashes verified. Both OS sessions41/0 and early4/0 execute successfully; unregistered document gate refused. Both transitions fail historical callback arity.",
     "Updated transition is independently reviewed by principal and Specialist A. Production observer and two fixtures remain exact donor. Receipt controls require both stale callback refusal and explicit engine-only injection.",
     "The local structural transition control is headless27/0 and is not graphical qualification. Hosted resulting-source run 49072430024 passes all six cases at final source070dc829.",
-    "Final 21ed resulting-source run 49073169660 passes all six cases; original failures and both prior source identities remain preserved. Current ordinary gates are still pending."
+    "Final 21ed resulting-source run 49073169660 passes all six cases; original failures and both prior source identities remain preserved. Current ordinary documentation and Art/package gates have fully passed at the final source."
   ],
   "initial_hosted_run": 49071634831,
   "initial_source": "d65d6130783fcbc9600b1b73fa4f6e750424e71a",
@@ -4025,7 +4025,15 @@
       }
     ]
   },
-  "ordinary_documentation_status": "in progress: scheduling inventory passed, catalogue compatibility running",
+  "ordinary_documentation_status": "passed: consistency job 150951173160 completed 2026-12-13T06:23:33Z; full run success",
   "ordinary_art_run": 49073173217,
-  "ordinary_art_status": "in progress"
+  "ordinary_art_status": "passed: all four jobs, including exact-source Windows package and actual extracted-launcher smoke",
+  "owner_package_review": "evaluator-owner-package-review.json",
+  "owner_package_artifacts": {
+    "package": 16659268526,
+    "evidence": 16659881304,
+    "inner_zip_sha256": "0c86e6004be23e0b21c68b99016068e47da2ba7229592c34dedd9d6421bfb230",
+    "scope": "#1010 only; no recovery credit for seven absent #939 package helpers"
+  },
+  "ordinary_final_status": "evaluator-ordinary-final-status.json"
 }
