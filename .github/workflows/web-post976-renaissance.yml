@@ -86,6 +86,9 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: ${{ runner.temp }}/cybersand-web-toolchain
@@ -130,6 +133,8 @@ jobs:
               "test_web_option_navigation", "test_web_capture_identity",
               "test_web_persistent_storage", "test_web_performance_profile",
               "test_web_synchronous_owner", "test_web_synchronous_pacing",
+              "test_material_primitives_worker", "test_live_scenario_receipts",
+              "test_render_world_generation", "test_render_cadence_worker",
               "test_web_authored_file_transport",
               "test_art_conversation_preparation", "test_web_art_conversation_preparation",
               "test_web_profile_archive", "test_web_residency_probe"]
@@ -155,6 +160,40 @@ jobs:
         if: always()
         run: |
           echo "Source build/package result is distinct from adapter witness outcome: ${{ steps.adapters.outcome }}"
+      - name: Prepare pinned browsers on the allocated producer
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium firefox
+      - name: Execute actual Chromium and Firefox startup before releasing the producer
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, signal, subprocess, sys, time
+          directory = "build/web-threaded" if os.environ["WEB_PROFILE"] == "threaded" else "build/web"
+          results = []
+          for browser in ("chromium", "firefox"):
+              command = [sys.executable, "tools/web/run_post976_campaign.py",
+                         "--directory", directory, "--browser", browser, "--group", "startup",
+                         "--output", "build/qualification/producer-" + browser]
+              started = time.monotonic()
+              process = subprocess.Popen(command, start_new_session=True)
+              try:
+                  code = process.wait(timeout=1200)
+              except subprocess.TimeoutExpired:
+                  os.killpg(process.pid, signal.SIGTERM)
+                  try:
+                      process.wait(timeout=10)
+                  except subprocess.TimeoutExpired:
+                      os.killpg(process.pid, signal.SIGKILL)
+                      process.wait()
+                  code = 124
+              result = {"browser": browser, "exit_code": code,
+                        "elapsed_seconds": time.monotonic() - started,
+                        "scope": "Actual Linux browser ordinary-Workbench startup; full independent feature, persistence, performance and Windows contention campaigns remain separate."}
+              results.append(result)
+              pathlib.Path("build/qualification/producer-browsers.json").write_text(json.dumps(results, indent=2)+"\n")
+              print("WEB_PRODUCER_BROWSER " + json.dumps(result), flush=True)
+          raise SystemExit(1 if any(item["exit_code"] != 0 for item in results) else 0)
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

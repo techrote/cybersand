@@ -287,3 +287,23 @@ threaded capacity or Firefox-contention pass is inferred. Current main remains
 other experimental successors are not silently incorporated. STRATA here means
 the admitted implementation and its current browser-facing authoring adapters,
 not the separately held #1006 native-hierarchy successor.
+
+### Desktop hook correction and early browser execution
+
+An existing desktop test exposed a genuine shared-script regression: its
+`GatedWorker._worker_loop()` override no longer matched the adapter's optional
+argument signature. The original c22 parse failure is preserved in the capacity
+review. The correction restores the zero-argument desktop entry/override and
+moves the unchanged loop body behind a separate bounded-turn helper. Four
+unchanged desktop populations passed 74 + 148 + 24 + 43 checks; the existing
+synchronous-owner and pacing populations passed 67 + 184. These are a separately
+identified worker-delta witness, not a merged count with earlier host packets.
+
+Both pinned browsers now execute one source-bound ordinary Workbench scenario
+sequentially inside each allocated producer after its evaluator is sealed. Both
+attempts run even if the first fails. A failed browser outcome fails that job;
+the already sealed package and raw evidence remain available. The independent
+Chromium and headed Windows Firefox feature/persistence/performance populations
+remain intact, including same-browser contention. This avoids requiring a second
+runner allocation before the first browser startup signal and does not substitute
+Linux Firefox for the historical Windows comparison.

@@ -174,3 +174,42 @@ be promoted to gameplay capacity evidence. An actual aggregate capacity guard,
 if needed, should be an independently reviewable platform prerequisite with
 constructor refusal, existing-world preservation and complete retirement tests.
 No such shared native change is part of this payload candidate.
+
+## Desktop owner compatibility witness and correction
+
+The focused desktop review found a real GDScript compatibility regression in
+c22 before browser admission. The existing `test_material_primitives_worker.gd`
+declares a gated `_worker_loop()` override. The recovered browser adapter had
+changed its parent signature to `_worker_loop(bool = false)`, so pinned Godot
+4.7 refused to parse the unchanged test. This negative result is retained; the
+earlier forced-synchronous adapter passes did not cover the desktop override
+contract.
+
+The correction restores the established zero-argument `_worker_loop()` hook.
+Its unchanged desktop route calls a separate `_run_owner_loop(false)` body;
+bounded browser turns call `_run_owner_loop(true)`. No native implementation,
+test predicate, timer value or simulation rule changes.
+
+The corrected worker was tested as an explicit local delta on c22 against the
+producer8348 Linux extension. Its SHA-256 is
+`8c7b85a2a40d70d4b3177bc7c44ddc91332c03070d952d2d539816f9778ede92`.
+The engine was the exact pinned 4.7 binary, SHA-256
+`f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75`.
+All original compiled input fingerprints were compared with c22; the simulation
+source/header subset contains 228 files. The only runtime-script correction in
+the test stage is the named hook/body split. User storage was isolated per case.
+
+| Unmodified existing witness | Result | Relevant behavior |
+|---|---:|---|
+| `test_material_primitives_worker.gd` | 74 checks, zero failures | Two real default owners, gated Thread entry, queued authoring order, native refusal and retained terminal receipts |
+| `test_live_scenario_receipts.gd` | 148 checks, zero failures | Real gated Thread, bounded supersession, native commit/publication generation, Stop preservation and post-Stop refusal |
+| `test_render_world_generation.gd` | 24 assertions, zero failures | Native and existing scalar-control publication, reset generation, rejected replacement and immutable retained snapshots |
+| `test_render_cadence_worker.gd` | 43 checks, zero failures | Actual native progress independent of snapshot consumption, ACK hold/resync, pause, reset and retirement; five native events, four publications, three holds and one ACK in this execution |
+| `test_web_synchronous_owner.gd` | 67 assertions, zero failures | Existing bounded synchronous ownership predicates |
+| `test_web_synchronous_pacing.gd` | 184 checks, zero failures | Target-rate admission, evolved Sand state and real paused native Step |
+
+All six processes exited successfully with no error or warning lines. The four
+desktop cases establish 289 checks on the actual default Thread route; the 251
+synchronous checks remain separate. Event-dependent assertion counts and timings
+describe this execution, not a fixed benchmark score. These focused host results
+do not substitute for browser execution or the full desktop admission population.

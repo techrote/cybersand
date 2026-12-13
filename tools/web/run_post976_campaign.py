@@ -16,6 +16,7 @@ from build_web import native_inputs
 from web.payload_integrity import verify_payload
 
 GROUPS = {
+    "startup": [("workbench", [])],
     "core": [("workbench", []), ("catalogue", []), ("browser-shell", []), ("plain-host", [])],
     "persistence": [("persistence", []), ("persistent-backup", []), ("persistence-adversarial", [])],
     "features": [("tools", ["--skip-core-interaction"]),
