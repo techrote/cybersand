@@ -6,12 +6,15 @@ import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
+import {PRESENTATIONS,selectPresentation,requireMainPresentation} from './presentation_selection.mjs';
 
 const require=createRequire(import.meta.url),args=new Map();
 for(let index=2;index<process.argv.length;index+=2)args.set(process.argv[index],process.argv[index+1]);
 const output=resolve(args.get('--output')),url=new URL(args.get('--url'));
 const timeout=Number(args.get('--timeout-ms')||480000),started=performance.now();
 const driver=args.get('--driver'),headed=args.get('--headed')==='true',effects=args.get('--effects')||'auto';
+const presentation=args.get('--presentation')||'reference';
+if(!PRESENTATIONS.includes(presentation))throw new Error('Unknown presentation contract');
 if(!['swiftshader','mesa-gl'].includes(driver)||!['none','auto','required'].includes(effects))throw new Error('Unknown diagnostic condition');
 mkdirSync(output,{recursive:true});
 const expected=JSON.parse(readFileSync(join(output,'served-build-info.json'),'utf8'));
@@ -19,7 +22,8 @@ const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const report={schema:'cybersand-browser-render-diagnostic-v1',status:'running',qualification_pass:false,
   application_scope:'Sealed source-matched application. Presentation-only experiment; original smoke qualification is unchanged.',
   measurement_scope:'Observer and Main/native phase costs are subsamples, not GPU completion. RAF, process callbacks and native ticks have separate clocks. Screenshot waits are excluded from each sampled observation window. Driver comparisons across hosted runners are not matched physical hardware.',
-  driver_requested:driver,headed,effects_requested:effects,harness_sha256:sha256(readFileSync(new URL(import.meta.url))),
+  driver_requested:driver,headed,effects_requested:effects,presentation_requested:presentation,harness_sha256:sha256(readFileSync(new URL(import.meta.url))),
+  presentation_selector_sha256:sha256(readFileSync(new URL('presentation_selection.mjs',import.meta.url))),
   playwright_version:require('playwright/package.json').version,build_info:null,conditions:[],console:[],page_errors:[],request_failures:[],actions:[],screenshots:[]};
 const save=()=>writeFileSync(join(output,'report.json'),JSON.stringify(report,null,2)+'\n');
 const remaining=()=>Math.max(1,timeout-(performance.now()-started));
@@ -103,7 +107,27 @@ async function condition(name,requestedViewport){
     save();await capture(name);
   }catch(error){item.status='incomplete';item.error=String(error);save();throw error;}
 }
+let effectDetailsOpened=false;
+async function controlFrame(pattern){
+  const before=await clickVisible(pattern);
+  await waitState(sequence=>window.cybersand?.observation_clock?.sequence>sequence,
+    before.observation_clock.sequence,30000);
+  if(!sameOwner(await state()))throw new Error('Control navigation changed the native fixture');
+}
+async function openEffectControls(){
+  await controlFrame(/^Tools & settings$/);
+  const current=await state();
+  if(!current.controls?.some(item=>item.path?.endsWith('/BrowserPhysicsBudget'))){
+    await controlFrame(/^Details$/);effectDetailsOpened=true;
+  }
+}
+async function closeEffectControls(){
+  if(effectDetailsOpened){await controlFrame(/^Details$/);effectDetailsOpened=false;}
+  await controlFrame(/^Paint & save$/);
+}
 async function setEffects(glow,vapour){
+  await openEffectControls();
+  try{
   for(const [key,wanted,label] of [['glow_enabled',glow,/^Glow$/],['vapour_trail_enabled',vapour,/^Vapour trails$/]]){
     const before=await state();if(!sameOwner(before))throw new Error('Fixture changed before effect control');
     if(before[key]===wanted)continue;
@@ -112,6 +136,7 @@ async function setEffects(glow,vapour){
       {key,wanted,sequence:before.observation_clock.sequence},60000);
     if(!sameOwner(await state()))throw new Error('Effect control changed native fixture');
   }
+  }finally{await closeEffectControls();}
 }
 try{
   if(report.playwright_version!=='1.56.1')throw new Error('This diagnostic requires the pinned Playwright1.56.1 package');
@@ -150,19 +175,28 @@ try{
   report.requested_driver_observed=driver==='swiftshader'?/SwiftShader/i.test(report.rendering.renderer||'')
     :/llvmpipe|softpipe/i.test(report.rendering.renderer||'')&&!/SwiftShader/i.test(report.rendering.renderer||'');
   if(!report.requested_driver_observed)throw new Error('Requested software driver was not observed; no replacement driver comparison is allowed');
+  await bounded(selectPresentation({page,requested:presentation,deadline:remaining,clickControl:clickVisible,report,save}),'ordinary presentation selection',60000);
   await capture('00-launcher');
   await clickVisible(/Development workbench|Shared Workbench/i);
   await waitState(()=>window.cybersand?.workbench?.ready&&window.cybersand.native?.backend==='native-phased',null,90000);
   let initial=await state();
   if(!initial.main_paused){await clickVisible(/Play \/ Pause/);await waitState(()=>window.cybersand?.main_paused&&window.cybersand.native?.paused,null,60000);initial=await state();}
   fixture=stamp(initial);originalEffects={glow:initial.glow_enabled,vapour:initial.vapour_trail_enabled};
+  report.presentation_application=requireMainPresentation(initial,presentation);
   if(!sameOwner(initial)||!isDeepStrictEqual(initial.extent,[512,512])||initial.native.tick!==0||initial.workbench.paint_actions!==0||initial.native.active_blocks!==0)
     throw new Error('Ordinary route did not produce the requested paused empty 512-square fixture');
   report.fixture={...fixture,source:'Ordinary Development Workbench blank start, no private native probes or direct native calls',original_effects:originalEffects};save();
   await condition('01-original-1600x1000',[1600,1000]);
-  const controls=(await state()).controls||[];
-  const effectsAvailable=[/^Glow$/,/^Vapour trails$/].every(pattern=>controls.some(item=>pattern.test(item.text)&&!item.disabled));
-  report.effects_controls={available:effectsAvailable,scope:effectsAvailable?'Actual visible Web Workbench checkboxes':'This sealed source does not expose ordinary Workbench effect controls; no hidden mutation was attempted.'};save();
+  let effectsAvailable=false;
+  if(effects!=='none'){
+    await openEffectControls();
+    try{
+      const controls=(await state()).controls||[];
+      effectsAvailable=[/^Glow$/,/^Vapour trails$/].every(pattern=>controls.some(item=>pattern.test(item.text)&&!item.disabled));
+    }finally{await closeEffectControls();}
+  }
+  report.effects_controls={available:effectsAvailable,navigation:effects==='none'?'not-requested':'Tools & settings / Details, then restored Paint & save',
+    scope:effectsAvailable?'Actual ordinary Web Workbench checkboxes; all measured conditions restore the baseline Paint & save panel':'No ordinary effect controls observed in this sealed source after applicable tab/Details navigation; no hidden mutation was attempted.'};save();
   if(effects==='required'&&!effectsAvailable)throw new Error('Requested effect experiment lacks actual ordinary controls in this source');
   if(effects!=='none'&&effectsAvailable){
     try{
@@ -213,6 +247,6 @@ finally{
   try{if(browser)await bounded(browser.close(),'retire diagnostic browser',10000);}catch(error){report.retirement_error=String(error);save();}
 }
 console.log(JSON.stringify({schema:report.schema,status:report.status,qualification_pass:false,
-  application_source:report.build_info?.source_commit,driver:report.rendering,conditions:report.conditions.map(({name,status,wall_ms,process_callbacks_per_second,raf_callbacks_per_second,native_ticks,actual_canvas_pixels,effect_state,error})=>
+  application_source:report.build_info?.source_commit,driver:report.rendering,presentation_requested:presentation,conditions:report.conditions.map(({name,status,wall_ms,process_callbacks_per_second,raf_callbacks_per_second,native_ticks,actual_canvas_pixels,effect_state,error})=>
     ({name,status,wall_ms,process_callbacks_per_second,raf_callbacks_per_second,native_ticks,actual_canvas_pixels,effect_state,error})),failure:report.failure},null,2));
 process.exit(report.status==='completed'?0:1);

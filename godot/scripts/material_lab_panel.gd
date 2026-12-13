@@ -402,6 +402,9 @@ func _build_experiment(page: VBoxContainer) -> void:
 	_label(row,"Simulation threads")
 	_workers.add_item("1",1)
 	_workers.add_item("4",4)
+	if OS.has_feature("web") and not OS.has_feature("threads"):
+		_workers.set_item_disabled(_workers.get_item_index(4),true)
+		_workers.tooltip_text = "Compatibility runtime supports one native worker. Four-worker experiments require the threaded browser profile."
 	row.add_child(_workers)
 	_label(row,"Water movement model")
 	for family: String in Experiment.WATER_FAMILIES:

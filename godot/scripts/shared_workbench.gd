@@ -453,6 +453,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		_label(paint_editor,"Browser files · authored layouts; evolved checkpoints use Persistent areas")
 	var import_boat_button := _button(paint_editor,"Import Pixelboats v1 start",import_pixelboats_predecessor)
 	import_boat_button.tooltip_text = "Explicitly import an exact PR #814 authored start under a new name. Preserves the original file; rechecks current five-body geometry and capacity. Does not import live physics snapshots."
+	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		import_boat_button.disabled = true
+		import_boat_button.tooltip_text = "Pixelboats migration requires a source-built Rapier browser runtime. Use Import start… for supported cellular authored layouts."
 	_flatten_button = _button(paint_editor,"Flatten / Bake History…",_flatten_pressed)
 	_flatten_button.tooltip_text = "Make the current stored materials the new baseline and discard earlier construction/Undo history. The live World keeps running. Save remains separate."
 	_flatten_confirmation.title = "Flatten / Bake History"
@@ -1509,6 +1512,10 @@ func installed(candidate: Dictionary) -> void:
 	elif _liquid_action:
 		_liquid_action = false
 		message = "Liquid settings applied."
+	elif OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		message = ("Generated native terrain installed. Paint materials, explore Water Lab and save the authored start."
+			if not _generated_active.is_empty() else
+			"Paint materials, use Play / Pause or Step, and configure Water in Water Lab.")
 	else:
 		message = ("Generated native terrain installed. Place a flyer to explore; save the authored start when ready."
 			if not _generated_active.is_empty() else
@@ -1840,7 +1847,10 @@ func reset_selected() -> bool:
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
 		return host.workbench_restart(applied,{},{},true)
-	if selected_id() == 0: return refuse("Choose a flyer under Pilot or select an instance to reset.")
+	if selected_id() == 0:
+		if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+			return refuse("No actor is selected in this cellular browser runtime. Use Restore start to reload the authored canvas.")
+		return refuse("Choose a flyer under Pilot or select an instance to reset.")
 	return _change_actor(applied,selected_id(),"Reset")
 
 func restore_start() -> bool:
@@ -1981,6 +1991,8 @@ func _authored_load_feedback(accepted: bool) -> bool:
 	return true
 
 func import_pixelboats_predecessor() -> bool:
+	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		return refuse("Pixelboats authored-start migration requires a source-built Rapier browser runtime. Use Import start for supported cellular layouts.")
 	if not host.simulation_worker.has_failed() and not _editable(): return false
 	var result := LegacyPixelboats.read_named(_name.text)
 	if result.has("error"): return refuse(result.error)

@@ -97,13 +97,32 @@ export async function runPerformanceScenario({page,report,output,deadline,clickC
     if(state.max_physics_steps_per_frame===steps)return;
     const index=new Map([[2,0],[1,1],[8,2]]).get(steps);
     if(index===undefined)throw new Error('Unsupported Web pacing choice: '+steps);
-    // Current Workbench names the three policy choices directly. Retain the
-    // legacy donor label as an input adapter; completed steps and timing
-    // predicates below remain exact for both presentations.
-    await clickControl(/^(?:Pacing ·|Responsive · 2 catch-up steps$|Input priority · 1 step$|Maximum ticks · 8 steps$)/);
-    for(let i=0;i<=index;i++)await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(expected=>window.cybersand.max_physics_steps_per_frame===expected,steps,limit(30000));
+    const shown=value=>value.controls?.some(item=>item.path?.endsWith('/BrowserPhysicsBudget'));
+    const controlFrame=async pattern=>{
+      const frame=(await current()).process_frames;
+      await clickControl(pattern);
+      await page.waitForFunction(previous=>window.cybersand.process_frames>previous,frame,limit(30000));
+    };
+    let tools=false,details=false;
+    if(!shown(await current())){
+      await controlFrame(/^Tools & settings$/);tools=true;
+      if(!shown(await current())){await controlFrame(/^Details$/);details=true;}
+    }
+    try{
+      // Current grouped Workbench control, selected via the ordinary popup.
+      // Native step counts, authored bytes and timing predicates remain exact.
+      const before=(await current()).input_focus.embedded_window_count;
+      await clickControl(/^(?:Pacing ·|Responsive · 2 catch-up steps$|Input priority · 1 step$|Maximum ticks · 8 steps$)/);
+      await page.waitForFunction(count=>window.cybersand.input_focus.embedded_window_count>count,before,limit(30000));
+      await page.keyboard.press('Home');
+      for(let i=0;i<index;i++)await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(({expected,count})=>window.cybersand.max_physics_steps_per_frame===expected&&
+        window.cybersand.input_focus.embedded_window_count===count,{expected:steps,count:before},limit(30000));
+    }finally{
+      if(details)await controlFrame(/^Details$/);
+      if(tools)await controlFrame(/^Paint & save$/);
+    }
   }
 
   for(const steps of [2,1,8]) {

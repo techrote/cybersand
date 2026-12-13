@@ -2,7 +2,7 @@
 title: Post976 Web runtime capacity and payload review
 status: Current
 document-kind: evidence
-scope: Source inspection and authenticated first-producer payload measurements; not browser concurrency qualification
+scope: Source inspection, authenticated payload measurements and source-bound browser startup negatives; not browser concurrency qualification
 canonical-for: []
 last-reviewed: 2026-12-13
 related-documents: [../../operations/web-desktop-post976-001.md, ../../operations/web-threading.md, ../../architecture/simulation-tick-and-threading.md]
@@ -213,3 +213,78 @@ desktop cases establish 289 checks on the actual default Thread route; the 251
 synchronous checks remain separate. Event-dependent assertion counts and timings
 describe this execution, not a fixed benchmark score. These focused host results
 do not substitute for browser execution or the full desktop admission population.
+
+## Actual Firefox startup boundary on source f7
+
+The Windows Firefox `142.0.1` results in
+[run 49083642715](https://github.com/techrote/cybersand/actions/runs/49083642715)
+bind application and runtime source
+`f7b77331b3bf3bef171fb024e9ef293dc8d93bb0`, tree
+`36d9c8e0e5f844e4ef629c0242a90ec2a58a3493`. These are **failed ordinary
+readiness witnesses**, not results for later source candidates. The threaded
+core evidence artifact is
+[`16666880086`](https://github.com/techrote/cybersand/actions/runs/49083642715/artifacts/16666880086),
+whose authenticated outer ZIP SHA-256 is
+`8f01c0c407251bf0f5e698025d0d0d8be94bfe401c7320bbf6d20f9f8a9ba12f`.
+
+The observed WebGL renderer is ANGLE with Microsoft's Basic Render Driver,
+Direct3D11. Godot reports its driver as `opengl3`; the selected palette remains
+the original `full_crossfade`, source and variant SHA-256
+`919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396`.
+These are software-rendered hosted observations and give no physical GPU credit.
+
+| Original case | Native configured capacity | Completed Main process callbacks at failure capture | Largest browser RAF interval, ms |
+|---|---:|---:|---:|
+| Compatibility performance | 1 | 1 | 230,721.96 |
+| Compatibility persistence | 1 | 4 | 210,906.12 |
+| Compatibility persistent backup | 1 | 4 | 175,601.78 |
+| Compatibility persistence adversarial | 1 | 5 | 159,741.38 |
+| Threaded ordinary Workbench | 4 | 1 | 242,303.02 |
+| Threaded material catalogue | 4 | 1 | 237,362.48 |
+| Threaded browser shell | 4 | 1 | 249,711.54 |
+
+All seven captures show a healthy native generation 2 at paused tick 0, matching
+render upload generation 2, worker startup success and no pending microscenario
+error. The compatibility performance capture reports 205.1 ms across its one
+completed Main process callback and 167.32 ms across four completed synchronous
+owner turns. Those scopes can overlap and exclude browser graphics execution;
+they must not be summed into a frame or treated as completed interactive play.
+
+The exact f7 Main blob
+`a85973d550936fdf9ce9b4d2fa3f7047e02619e3` permits missing Rapier through its
+explicit Web cellular boundary. The recorded `rapier_start_error=2` therefore
+does not explain these readiness failures. The ordinary Workbench failure
+capture eventually has `workbench.ready=true` and an actual UI screenshot.
+That later observation does not satisfy the original 90-second predicate.
+The three persistence cases remain at **Capturing**, with storage acquired and
+available but zero write requests, publication requests or IndexedDB commits.
+They do not qualify save/load, and they do not demonstrate a durable-write
+correctness failure.
+
+The large RAF gaps and few completed application callbacks support a
+first-presentation/graphics blocking hypothesis. They do not independently time
+shader compilation, driver execution or a GPU fence. The original full-shader
+failure remains intact while the separate viewport/backend and explicit
+presentation-contract comparisons are investigated. No simulation optimization
+or template-pool change is justified by these records.
+
+### Observed threaded pool metadata
+
+In each of the three threaded startup failure captures, the browser constructor
+instrumentation records 32 Workers created and 32 not explicitly terminated.
+Emscripten reports `runningWorkers=8`, `unusedWorkers=24`,
+`pthreads=8` and `finishedThreads=8`; allocated WASM linear capacity is
+300,154,880 bytes. These are bookkeeping snapshots, not measured CPU participation
+or proof that eight native simulation workers ran. The active World's Auto
+request resolves to configured capacity 4 on this host.
+
+No additional Worker allocation or engine side-module out-of-memory exception is
+recorded in these startup cases. They never reach the same-browser contention
+scenario or overlapping authoring/residency owners. Consequently they establish
+neither the high-core six-worker envelope nor an aggregate 32-worker guarantee,
+and they do not clear the historical Firefox contention failure.
+
+The separate threaded plain-host case passes its three original refusal checks:
+missing cross-origin isolation and SharedArrayBuffer are reported before the
+application starts, no Worker is created, and no unhandled browser exception is
+recorded. This is a hosting-capability refusal witness only.

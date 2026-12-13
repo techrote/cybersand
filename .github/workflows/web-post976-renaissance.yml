@@ -72,7 +72,7 @@ jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-qualify]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -133,6 +133,8 @@ jobs:
               "test_web_option_navigation", "test_web_capture_identity",
               "test_web_persistent_storage", "test_web_performance_profile",
               "test_web_synchronous_owner", "test_web_synchronous_pacing",
+              "test_web_presentation_policy", "test_palette_shader_compile_bounds",
+              "test_palette_full_history_variant", "test_palette_material_domain",
               "test_material_primitives_worker", "test_live_scenario_receipts",
               "test_render_world_generation", "test_render_cadence_worker",
               "test_web_authored_file_transport",
@@ -164,16 +166,20 @@ jobs:
         run: |
           npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
           node tools/web/node_modules/playwright/cli.js install --with-deps chromium firefox
-      - name: Execute actual Chromium and Firefox startup before releasing the producer
+      - name: Execute both presentation routes in actual Chromium and Firefox
         run: |
           python3 - <<'PY'
           import json, os, pathlib, signal, subprocess, sys, time
           directory = "build/web-threaded" if os.environ["WEB_PROFILE"] == "threaded" else "build/web"
           results = []
-          for browser in ("chromium", "firefox"):
+          conditions = [("chromium", "desktop-angle-experimental"),
+                        ("firefox", "desktop-angle-experimental"),
+                        ("chromium", "reference"), ("firefox", "reference")]
+          for browser, presentation in conditions:
               command = [sys.executable, "tools/web/run_post976_campaign.py",
                          "--directory", directory, "--browser", browser, "--group", "startup",
-                         "--output", "build/qualification/producer-" + browser]
+                         "--presentation", presentation,
+                         "--output", "build/qualification/producer-" + browser + "-" + presentation]
               started = time.monotonic()
               process = subprocess.Popen(command, start_new_session=True)
               try:
@@ -186,9 +192,9 @@ jobs:
                       os.killpg(process.pid, signal.SIGKILL)
                       process.wait()
                   code = 124
-              result = {"browser": browser, "exit_code": code,
+              result = {"browser": browser, "presentation": presentation, "exit_code": code,
                         "elapsed_seconds": time.monotonic() - started,
-                        "scope": "Actual Linux browser ordinary-Workbench startup; full independent feature, persistence, performance and Windows contention campaigns remain separate."}
+                        "scope": "Actual Linux browser ordinary-Workbench startup with explicit visible presentation selection. Both reference and experimental outcomes are retained; independent feature, persistence, performance and Windows contention campaigns remain separate."}
               results.append(result)
               pathlib.Path("build/qualification/producer-browsers.json").write_text(json.dumps(results, indent=2)+"\n")
               print("WEB_PRODUCER_BROWSER " + json.dumps(result), flush=True)
@@ -207,6 +213,7 @@ jobs:
           if-no-files-found: warn
 
   chromium:
+    name: Chromium experimental desktop ANGLE (${{ matrix.profile }}, ${{ matrix.group }})
     needs: build
     if: ${{ always() && !cancelled() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-24.04
@@ -242,16 +249,18 @@ jobs:
         run: |
           python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
           python3 tools/web/run_post976_campaign.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
-            --browser chromium --group "$WEB_GROUP" --output "evidence/chromium-$WEB_PROFILE-$WEB_GROUP"
+            --browser chromium --group "$WEB_GROUP" --presentation desktop-angle-experimental \
+            --output "evidence/chromium-$WEB_PROFILE-$WEB_GROUP"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: web-post976-chromium-${{ matrix.profile }}-${{ matrix.group }}-${{ github.run_attempt }}
+          name: web-post976-chromium-desktop-angle-${{ matrix.profile }}-${{ matrix.group }}-${{ github.run_attempt }}
           path: evidence
           retention-days: 90
           if-no-files-found: warn
 
   firefox-windows:
+    name: Windows Firefox experimental desktop ANGLE (${{ matrix.profile }}, ${{ matrix.group }})
     needs: build
     if: ${{ always() && !cancelled() && needs.build.result != 'skipped' }}
     runs-on: windows-2022
@@ -296,12 +305,12 @@ jobs:
         run: |
           python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/web/run_post976_campaign.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --group "$env:WEB_GROUP" --output "evidence/firefox-$env:WEB_PROFILE-$env:WEB_GROUP"
+          python tools/web/run_post976_campaign.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --group "$env:WEB_GROUP" --presentation desktop-angle-experimental --output "evidence/firefox-$env:WEB_PROFILE-$env:WEB_GROUP"
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: web-post976-firefox-windows-${{ matrix.profile }}-${{ matrix.group }}-${{ github.run_attempt }}
+          name: web-post976-firefox-windows-desktop-angle-${{ matrix.profile }}-${{ matrix.group }}-${{ github.run_attempt }}
           path: evidence
           retention-days: 90
           if-no-files-found: warn

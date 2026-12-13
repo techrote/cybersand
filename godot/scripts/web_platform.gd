@@ -488,6 +488,8 @@ func _publish_snapshot() -> void:
 				"right_pressed":Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT),
 				"physical_wasd_pressed":Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_A) \
 					or Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_D)}
+		if scene.has_method("browser_presentation_observation"):
+			state["presentation_route"] = scene.call("browser_presentation_observation")
 		if scene.has_method("web_performance_observation"):
 			state["host_costs"] = scene.call("web_performance_observation")
 		var properties: Dictionary = _scene_properties(scene)

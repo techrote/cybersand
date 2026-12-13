@@ -43,6 +43,7 @@ def main() -> int:
     parser.add_argument("--directory", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--browser", required=True, choices=("chromium", "firefox"))
+    parser.add_argument("--presentation", choices=("reference", "desktop-angle-experimental"), default="reference")
     parser.add_argument("--group", required=True, choices=tuple(GROUPS))
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--windows-preview", action="store_true")
@@ -64,6 +65,7 @@ def main() -> int:
         "schema": "cybersand-web-post976-campaign-v1",
         "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
         "profile": identity["profile"], "browser": args.browser, "group": args.group,
+        "presentation_requested": args.presentation,
         "build_info": identity, "cases": [], "status": "running",
         "scope": "Actual browser execution; private diagnostic time is not interactive gameplay performance",
         "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
@@ -88,6 +90,7 @@ def main() -> int:
         command = [sys.executable, str(ROOT / "tools/web_browser_smoke.py"),
                    "--directory", str(args.directory.resolve()), "--browser", args.browser,
                    "--output", str(output), "--timeout-seconds", str(timeout),
+                   "--presentation", args.presentation,
                    "--observation-note", "Independent source-bound post976 case; shared hosted hardware, not owner TITAN RTX evidence",
                    *case_args, *extra]
         if args.headed:
@@ -107,6 +110,10 @@ def main() -> int:
                 result["report_sha256"] = digest(report_path)
                 result["source_identity_matches"] = report.get("build_info") == identity
                 result["qualification_scope"] = report.get("qualification_scope")
+                result["presentation_requested"] = report.get("presentation_requested")
+                result["presentation_selection"] = report.get("presentation_selection")
+                result["presentation_selections"] = report.get("presentation_selections", [])
+                result["presentation_applications"] = report.get("presentation_applications", [])
                 result["failed_checks"] = [item for item in report.get("checks", [])
                     if isinstance(item, dict) and item.get("ok") is False]
                 result["errors"] = report.get("errors", [])
@@ -125,6 +132,7 @@ def main() -> int:
                         result[key] = report[key]
                 expected_status = "expected-refusal" if scenario == "plain-host" and identity["profile"] == "threaded" else "passed"
                 if (process.returncode == 0 and report.get("status") == expected_status
+                        and result["presentation_requested"] == args.presentation
                         and result["source_identity_matches"] and not result["failed_checks"]):
                     result["status"] = "passed"
             else:

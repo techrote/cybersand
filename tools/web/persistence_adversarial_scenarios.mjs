@@ -6,7 +6,7 @@ import {monitorContenderLaunch} from './contender_launch_diagnostics.mjs';
 // state, IndexedDB records, Web Locks or Godot callbacks.
 export async function runPersistenceAdversarialScenarios({
   page, context, url, report, output, deadline, clickControl, setPaused,
-  waitState, snapshot, capture, check, setPhase,
+  waitState, snapshot, capture, check, selectLauncherPresentation, setPhase,
 }) {
   const begun = performance.now();
   const bound = (maximum = 120000) => Math.min(deadline(), maximum);
@@ -94,6 +94,7 @@ export async function runPersistenceAdversarialScenarios({
     throw error;
   }
   await launchMonitor.finish('launcher-ready');
+  await selectLauncherPresentation('contender-fresh-vm-launcher',contender);
   await clickControl(/^Persistent areas/, contender);
   await terminal(contender);
   const refused = await snapshot('contender-open-refused', contender);

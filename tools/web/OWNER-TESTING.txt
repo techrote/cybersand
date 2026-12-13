@@ -24,6 +24,8 @@ Use the ordinary launcher to open Workbench. Paint materials, pause/resume, Step
 and clear or import a World using the normal application controls.
 The browser shell supplies loading, file transport, storage state and diagnostics.
 Current Water solver and parameter controls remain in Workbench / Water Lab.
+Glow and Vapour trails have separate visible presentation switches in Workbench;
+they do not change material laws, Water configuration or native tick size.
 The World side limit remains 2048; begin with the browser's smaller default canvas.
 The current 198-slot native material catalogue includes reserved identity 10;
 category separators and reserved entries are not paintable material IDs.
@@ -35,6 +37,16 @@ browser plugin. Mechanical actors and tools requiring that backend are unavailab
 Advanced authoring, living landscapes, STRATA and persistent areas have individual
 qualification boundaries; consult the source-bound support/evidence register.
 An available button is not proof that a whole historical programme is qualified.
+
+PRESENTATION COMPARISON
+The launcher has "Presentation for next Workbench". Reference is the unchanged
+default. "Experimental · desktop ANGLE contract" explicitly selects the existing
+desktop presentation contract for a separate browser comparison; it does not
+change the actual browser graphics driver. It applies to the next Workbench
+session, so return with F2 before changing it. Browser appearance and performance
+qualification are recorded per selected path. Record this choice in feedback.
+The first Reference runs stalled under hosted Chromium software rendering even
+with an empty paused World. This is not a TITAN RTX performance measurement.
 
 FILES AND RECOVERY
 Use the browser's authored-world import/export controls for portable files.

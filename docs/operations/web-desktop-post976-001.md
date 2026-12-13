@@ -338,3 +338,27 @@ The 480² and 960² native reference rows completed at 11.334 and 9.481 diagnost
 completions per second. Their fixed execution counts and terminal hashes remain
 intact. Those diagnostic rates are not interactive frame rates and do not
 discharge ordinary painting, persistence or Firefox qualification.
+
+### Explicit presentation comparison without changing defaults
+
+The Web launcher now offers the unchanged Reference route and an explicitly
+experimental desktop ANGLE presentation contract for the next Workbench. One
+Web-only policy freezes that request before Main registers its existing draw
+guard. The same effective driver feeds shader selection, owner admission and
+certificate binding. Actual Godot/WebGL driver metadata is reported separately;
+it never automatically selects a contract. Native desktop behavior is unchanged.
+
+The experimental route reuses the existing bounded crossfade and measured
+material-domain masks 31/7. Original shader, selector and certificate source
+remain unchanged. No compact construction, Q10 or full-history transport is
+enabled. Existing source/resource/texture custody and fallback predicates remain
+authoritative. Visible Glow and Vapour trails controls call the existing setters
+without changing either default or native simulation.
+
+An independent pinned-editor review passed the unchanged 34 compile-bound,
+141 full-history and 686 material-domain/custody predicates, plus 123 malformed
+request, native-isolation and read-only policy checks. These are source/custody
+results, not GPU appearance or browser performance qualification. The producer
+executes ordinary startup with both explicitly identified presentation routes;
+the separate full browser groups identify the experimental route in their job
+and artifact names and retain every original substantive application predicate.
