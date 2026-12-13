@@ -1828,7 +1828,10 @@ func _choose_file(action: String) -> void:
 	_file.popup_centered_ratio(0.8)
 
 func _file_selected(path: String) -> void:
-	match _action:
+	_apply_file(path,_action)
+
+func _apply_file(path: String, action: String) -> void:
+	match action:
 		"save_session": _result(session.save_session(path))
 		"open_session":
 			var opened: Dictionary=workflow.open_session(path) if is_instance_valid(workflow) and workflow.has_method("open_session") else session.open_session(path)
