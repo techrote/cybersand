@@ -10,7 +10,14 @@ const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const WAIT_MS := 60000
 
 class FocusHost extends "res://scripts/main.gd":
+	# Observe the existing Main-owned engine pre-draw callback after its complete
+	# production guard. A separate RenderingServer callback would revoke the
+	# material-domain owner contract and select a different full-shader path.
+	signal fixture_frame_pre_draw
 	var dependency_witnesses: Dictionary = {}
+	func _guard_palette_material_domain() -> void:
+		super._guard_palette_material_domain()
+		fixture_frame_pre_draw.emit()
 	func _actor_window_has_focus() -> bool: return true
 	func _capture_workbench_water_dependencies(native_snapshot: CyberSimulationSnapshot) -> void:
 		super._capture_workbench_water_dependencies(native_snapshot)
@@ -140,7 +147,39 @@ func record_stock_draw() -> void:
 func record_atomic_draw(frame: Dictionary) -> void:
 	record_restored_draw(frame,"atomic_submission")
 
+func _foreign_pre_draw_control() -> void:
+	pass
+
+func check_palette_fixture() -> void:
+	if not graphical or RenderingServer.get_current_rendering_driver_name() != "opengl3_angle": return
+	if host._workbench_submission_requested:
+		check(not host._palette_domain_owner_supported(),"actual-submission fixture retains its original full-shader contract")
+		return
+	if OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN") != "baseline010-compact": return
+	var domain: Dictionary = host._palette_domain_certificate.status()
+	var mask := int(domain.get("absent_families",0))
+	var exact := int(domain.get("exact_absent_families",0))
+	check(host._palette_domain_policy == "baseline010-compact" and domain.get("active",false)
+		and ((mask == 30 and exact in [30,31] and domain.get("program_construction","") == "compact-v1"
+			and domain.get("program_sha256","") == "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3")
+			or (mask == 7 and exact == 7)),
+		"actual Main rendering uses the supported Q9 compact-v1 evaluator policy")
+	check(host._palette_domain_owner_supported(),"read-only fixture observation retains Main-owned pre-draw custody")
+	# No await or draw occurs during this adverse control. Unknown callbacks
+	# must still refuse the production certificate; no allowlist is extended.
+	RenderingServer.frame_pre_draw.connect(_foreign_pre_draw_control)
+	check(not host._palette_domain_owner_supported(),"foreign pre-draw callback still refuses the original owner guard")
+	RenderingServer.frame_pre_draw.disconnect(_foreign_pre_draw_control)
+	check(host._palette_domain_owner_supported(),"removing the foreign callback restores the same owner contract")
+
 func _initialize() -> void:
+	# The accepted Q9 evaluator selects compact-v1 through this existing policy.
+	# Keep its original cold-start and operation deadlines; do not prewarm.
+	# Explicit reversal profiles and the separate actual-submission experiment
+	# retain their original full-path contracts.
+	if not OS.has_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN") \
+			and OS.get_environment("CYBERSAND_DIAG_ACTUAL_SUBMISSION") != "1":
+		OS.set_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN", "baseline010-compact")
 	# This fixture exercises the historical material-occlusion presentation policy.
 	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	Engine.max_fps = 60
@@ -868,10 +907,11 @@ func _run() -> void:
 	root.size = Vector2i(1280,800)
 	if graphical:
 		RenderingServer.frame_post_draw.connect(observe_frame)
-		RenderingServer.frame_pre_draw.connect(record_stock_draw)
+		host.fixture_frame_pre_draw.connect(record_stock_draw)
 		host.workbench_presentation_submitted.connect(record_atomic_draw)
 	if check(await until(func() -> bool: return host.shared_workbench != null and not host.shared_workbench.applied.is_empty(),90000),
 			"ordinary Workbench startup with real native runtime"):
+		check_palette_fixture()
 		ui = host.shared_workbench
 		check(Setup.SAND == 2 and Setup.MATERIAL_NAMES[Setup.MATERIALS.find(Setup.SAND)] == "Sand",
 			"fixture Sand is the actual supported Workbench material2, not Wall1")
@@ -901,7 +941,7 @@ func _run() -> void:
 	key(KEY_W,false)
 	if graphical:
 		RenderingServer.frame_post_draw.disconnect(observe_frame)
-		RenderingServer.frame_pre_draw.disconnect(record_stock_draw)
+		host.fixture_frame_pre_draw.disconnect(record_stock_draw)
 		host.workbench_presentation_submitted.disconnect(record_atomic_draw)
 	var inputs: Dictionary = {}
 	for path: String in [get_script().resource_path,"res://scripts/main.gd","res://scripts/simulation_worker.gd",
@@ -915,6 +955,8 @@ func _run() -> void:
 	var report := {"schema":"pubpres-water-composition-native-v1","source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"display":DisplayServer.get_name(),"graphical":graphical,"input_hashes":inputs,"checks":checks,"failures":failures,
 		"selectors":{"water_composition":OS.get_environment("CYBERSAND_DIAG_WATER_COMPOSITION"),
+			"palette_material_domain":OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN"),
+			"palette_material_domain_actual":host._palette_domain_certificate.status(),
 			"actual_submission":OS.get_environment("CYBERSAND_DIAG_ACTUAL_SUBMISSION"),
 			"actual_submission_status":host.workbench_presentation_submission_status() \
 				if host.has_method("workbench_presentation_submission_status") else {}},
