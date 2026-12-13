@@ -916,7 +916,6 @@ func _run() -> void:
 		host.workbench_presentation_submitted.connect(record_atomic_draw)
 	if check(await until(func() -> bool: return host.shared_workbench != null and not host.shared_workbench.applied.is_empty(),90000),
 			"ordinary Workbench startup with real native runtime"):
-		check_palette_fixture()
 		ui = host.shared_workbench
 		check(Setup.SAND == 2 and Setup.MATERIAL_NAMES[Setup.MATERIALS.find(Setup.SAND)] == "Sand",
 			"fixture Sand is the actual supported Workbench material2, not Wall1")
@@ -925,6 +924,7 @@ func _run() -> void:
 			await paused_history_retention("initialized_paused_history")
 			if not host.workbench_presentation_frame.get("water_proofs",{}).is_empty():
 				await framebuffer_visibility("initial_authoring_framebuffer")
+			check_palette_fixture()
 			if await movement():
 				await paused_history_retention("completed_paused_history")
 				await framebuffer_visibility("submerged_framebuffer")
