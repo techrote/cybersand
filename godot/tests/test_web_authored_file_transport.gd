@@ -25,6 +25,9 @@ func run() -> void:
 		push_error("Authored transport requires the real source-matched native runtime.")
 		quit(1)
 		return
+	var staging_directory: String = Transfer.WEB_IMPORT_DIRECTORY if OS.has_feature("web") else "user://browser-import"
+	var staging_before := DirAccess.get_files_at(staging_directory) if DirAccess.dir_exists_absolute(staging_directory) else PackedStringArray()
+	staging_before.sort()
 	var label := "web-transport-native-test"
 	var path := Setup._path(label)
 	var setup := Setup.fresh(bridge.default_liquid_policy(),Vector2i(512,512))
@@ -95,5 +98,8 @@ func run() -> void:
 	for filename: String in DirAccess.get_files_at(Setup.DIRECTORY):
 		if filename.begins_with("setup-browser-import-"): leaked.append(filename)
 	check(leaked.is_empty(),"Imported temporary documents retire: " + str(leaked))
+	var staging_after := DirAccess.get_files_at(staging_directory) if DirAccess.dir_exists_absolute(staging_directory) else PackedStringArray()
+	staging_after.sort()
+	check(staging_after == staging_before,"Successful and refused imports retire actual scratch files: " + staging_directory)
 	print("WEB_AUTHORED_TRANSPORT: %d checks, %d failures" % [checks,failures.size()])
 	quit(0 if failures.is_empty() else 1)

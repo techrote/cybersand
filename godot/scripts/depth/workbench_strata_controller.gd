@@ -1176,3 +1176,20 @@ func delete_optics_preset(id: String) -> bool:
 	_optics_catalogue = removed.catalogue
 	_optics_catalogue_error = ""
 	return _say_optics("Removed the named optical preset. The current scene retains its complete optical settings.")
+
+func web_observation() -> Dictionary:
+	# Test-only browser telemetry consumes existing owner metadata. No native
+	# capture, publication, material upload or simulation tick is requested.
+	var planes: Array[Dictionary] = []
+	for plane: Dictionary in _document.get("planes",[]):
+		planes.append({"id":plane.get("id",""),"revision":plane.get("revision",0),
+			"rectangles":plane.get("rectangles",[]).size(),"locked":plane.get("locked",false)})
+	var receipt := {}
+	for key: String in ["status","ok","layer_id","applied","changed","authoring_revision","revision","backend","generation"]:
+		if last_edit_receipt.has(key): receipt[key] = last_edit_receipt[key]
+	return {"enabled":enabled(),"active":active_layer(),"ready":has_document(),
+		"authoring_busy":authoring_busy(),"presentation":_document.get("presentation",{}).duplicate(true),
+		"extent":_document.get("extent",[]),"planes":planes,"owner":layer_owner.stats(),
+		"last_edit_receipt":receipt,"status":_status}
+
+

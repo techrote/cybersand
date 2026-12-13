@@ -112,9 +112,14 @@ def main() -> int:
                 result["failure"] = report.get("failure")
                 result["page_errors"] = report.get("page_errors", [])
                 result["request_failures"] = report.get("request_failures", [])
+                result["console_diagnostics"] = [
+                    {**item, "text": str(item.get("text", ""))[-2000:]}
+                    for item in report.get("console", [])
+                    if isinstance(item, dict) and item.get("type") in ("error", "warning")][-30:]
                 # Retain useful original observations without interpreting diagnostic throughput as FPS.
                 for key in ("cold_launcher_ms", "launcher_to_workbench_ms", "running_measurement",
-                            "web_performance", "interactive_workloads", "native_probe", "browser_version", "timings"):
+                            "web_performance", "interactive_workloads", "native_probe", "browser_version", "timings",
+                            "contender_launch_diagnostics", "persistence_adversarial"):
                     if key in report:
                         result[key] = report[key]
                 expected_status = "expected-refusal" if scenario == "plain-host" and identity["profile"] == "threaded" else "passed"

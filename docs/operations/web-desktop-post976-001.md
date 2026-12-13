@@ -216,3 +216,23 @@ screenshots and restores the original authored start. Native ticks, callbacks,
 RAF observations, last-completed overlapping CPU phases and WASM capacity remain
 separate metrics. Actual results and failures remain pending until their browser
 jobs finish; the scenario's existence is not a pass.
+
+### Independent review follow-up
+
+The pacing witness now uses moving Sand and checks that its state actually
+evolves. A separate ordinary 512-side Workbench install checks pause admission,
+a fenced native Step before the previous one-Hz deadline, exact completion token
+and serial, independent native-state equality and absence of a duplicate tick.
+Paused steps clear timer debt. The original 67 synchronous-owner predicates remain
+unchanged. Authored-transport cleanup additionally compares the actual scratch
+directory before and after accepted and refused imports.
+
+Offline Art preparation, Batch Lab, Architecture file dispatch, STRATA chooser
+and module export, and material audition/profile transport now have browser
+adapters on the current shared implementations. The compatibility Art witness
+inherits the current desktop conversation-preparation test without removing any
+admission, cancellation, redaction, journal or teardown predicate. Browser inline
+value preparation is non-preemptible within each existing bounded work unit;
+the preview's eight-millisecond budget is checked between units, not a promise
+that every operation finishes within eight milliseconds. These later adapters
+still require their own executable qualification.

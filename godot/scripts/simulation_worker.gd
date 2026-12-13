@@ -2334,16 +2334,14 @@ func _advance_synchronous_at_usec(now_usec: int) -> bool:
 	var before_generation: int = _world_generation
 	var advanced: bool = advance_synchronous()
 	if not advanced: return false
-	if _world_generation != before_generation:
+	if _world_generation != before_generation or owner_paused:
+		# Paused service, including an explicit native Step, accumulates no
+		# timer debt and cannot defer a later resume behind that Step's timer.
 		_synchronous_next_tick_usec = -1
 	elif int(_world.tick_index) > before_tick:
 		_synchronous_next_tick_usec += interval_usec
 		if now_usec - _synchronous_next_tick_usec > interval_usec * MAX_BACKLOG_TICKS:
 			_synchronous_next_tick_usec = now_usec + interval_usec
-	elif owner_paused:
-		# A pause accumulates no timer debt. An explicit paused Step still
-		# executes exactly once through the existing command/custody path.
-		_synchronous_next_tick_usec = -1
 	return true
 
 

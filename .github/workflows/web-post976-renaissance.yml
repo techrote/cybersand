@@ -131,6 +131,7 @@ jobs:
               "test_web_persistent_storage", "test_web_performance_profile",
               "test_web_synchronous_owner", "test_web_synchronous_pacing",
               "test_web_authored_file_transport",
+              "test_art_conversation_preparation", "test_web_art_conversation_preparation",
               "test_web_profile_archive", "test_web_residency_probe"]
           results = []
           for name in cases:
