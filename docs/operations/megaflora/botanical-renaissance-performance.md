@@ -4,11 +4,24 @@ status: Current
 document-kind: evidence
 scope: MEGAFLORA-002 registered material gates and separately scoped botanical costs
 canonical-for: [megaflora002-performance]
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-13
 related-documents: [botanical-renaissance-mission.md, botanical-renaissance-atlas.md, botanical-renaissance-owner.md]
 ---
 
 # Botanical Renaissance performance evidence
+
+## Post-megamerge planned-neighbour recovery
+
+The [13 December source recovery](../../audits/post-megamerge-technical-salvage-001/botanical-neighbour-source.md)
+selects only the freshness-guarded planned-neighbour fragment from #967 product
+`7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11` onto admitted main
+`521cf16d94e16e49811fd4707556b96fcc642c36`. The complete recovered fragment is
+identical to that donor; all surrounding current native sources remain intact.
+This independent Draft/HOLD increment reuses already-read local tuples only
+before the first attempted mutation and has literal-read verification controls.
+It does not select #969's activity classifier or whole-world resting shortcut.
+Fresh source/platform qualification and runtime publication remain separate
+from the historical campaigns below; none of their adverse records are retired.
 
 ## Disposition
 

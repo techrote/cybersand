@@ -41,9 +41,11 @@ class OptimizationCustody(unittest.TestCase):
         self.catalogue = "materials/catalogue/catalogue.json"
         self.wave = "native/src/world_wave.inc"
         self.shader = "godot/shaders/material_palette.gdshader"
+        self.botanical = "native/src/world_megaflora.inc"
         self.before = {self.path: b"original scheduling\n", self.header: b"original World metadata\n",
                        self.storage: b"eight-byte cell\n", self.catalogue: b"unchanged descriptor rows\n",
-                       self.wave: b"original Wave laws\n", self.shader: b"original material presentation\n"}
+                       self.wave: b"original Wave laws\n", self.shader: b"original material presentation\n",
+                       self.botanical: b"original botanical evaluation\n"}
         for name, data in self.before.items():
             self.write(name, data)
         self.base = self.commit("frozen botanical control")
@@ -160,6 +162,31 @@ class OptimizationCustody(unittest.TestCase):
 
     def test_no_transition_cannot_accept_changed_source(self):
         self.refuse([])
+
+    def test_planned_neighbour_salvage_requires_exact_committed_fragment(self):
+        mission = optimization.PLANNED_NEIGHBOUR_SALVAGE_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.botanical,)))
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.DEVELOPMENT_BASELINE_MISSION])
+        entry = self.successor_entry(self.botanical, mission=mission)
+        entries = [self.entry, entry]
+        result = self.check(entries)
+        self.assertEqual(result["source_commit"], entry["source_commit"])
+        self.assertFalse(result["runtime_execution"])
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([self.entry, {**entry, field: "0" * 64}])
+        self.refuse([self.entry, {**entry, "source_commit": entry["source_commit"][:12]}])
+        self.write(self.botanical, b"unreviewed botanical source\n")
+        self.refuse(entries)
+
+    def test_planned_neighbour_salvage_cannot_admit_world_or_resume_old_missions(self):
+        mission = optimization.PLANNED_NEIGHBOUR_SALVAGE_MISSION
+        for name in (self.path, self.header, self.wave, self.shader, self.storage, self.catalogue):
+            self.assertNotIn(name, optimization.MISSION_PATHS[mission])
+        entry = self.successor_entry(self.botanical, mission=mission)
+        earlier = self.successor_entry(mission=optimization.DEVELOPMENT_BASELINE_MISSION)
+        self.refuse([self.entry, entry, earlier])
+        self.refuse([self.entry, entry, {**earlier, "mission": mission}])
 
     def test_cumulative_missions_require_exact_ordered_bytes_without_broadening_old_scopes(self):
         native = self.successor_entry(mission=optimization.NATIVE_CONVERGENCE_MISSION)
@@ -630,10 +657,10 @@ class OptimizationCustody(unittest.TestCase):
         self.assertEqual(digest(sorted(optimization.ALLOWED_PATHS)),
                          "f231331733a7dd0e0d4ca11fd2bf46bda8fdc091efd1c69d944b8cfad54d291c")
         self.assertEqual(digest({k: sorted(v) for k, v in optimization.MISSION_PATHS.items()
-                                 if k != mission}),
+                                 if optimization.MISSION_ORDER[k] < optimization.MISSION_ORDER[mission]}),
                          "cf61ae154c64b2ea61856feb1b9eed462cd94d1fce47c635211d1c23e2a0d12f")
         self.assertEqual(digest({k: v for k, v in optimization.MISSION_ORDER.items()
-                                 if k != mission}),
+                                 if v < optimization.MISSION_ORDER[mission]}),
                          "ddc6cdc7def392ad93a82a851ff84132c051e33931769cecfb77f4bfb0d590af")
         selected = optimization.TRANSITIONS[82:86]
         self.assertEqual(len(selected), 4)

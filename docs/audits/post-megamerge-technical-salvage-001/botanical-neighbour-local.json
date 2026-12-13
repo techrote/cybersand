@@ -1,0 +1,562 @@
+{
+  "schema": "cybersand.salvage.botanical-neighbour-local.v1",
+  "status": "passed",
+  "date_utc": "2026-12-13",
+  "scope": "Original complete quick native comparison only; no application or performance claim",
+  "published_implementation": "5fc8fdc402201f6e4aee202ad899dd6d2e9a26e4",
+  "published_tree": "a17ae938fad1b2a3c5cc9f5811736c4325b447f0",
+  "executed_candidate": "7c63f2019cfde47b8a3470a5490d7eb468e5508b",
+  "executed_candidate_tree": "a17ae938fad1b2a3c5cc9f5811736c4325b447f0",
+  "control": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "control_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
+  "source_equivalence": "Published and local executed candidate complete Git trees are identical; original receipt identity retained",
+  "changed_compiled_inputs": [
+    "native/src/world_megaflora.inc"
+  ],
+  "compiled_inputs_per_arm": 133,
+  "apparatus": "native/bench/megaflora_performance_compare.cpp",
+  "apparatus_sha256": "34c79b52ec9c08ecb2c53406143ddc2bc14f89e135c5744bd9553b7a405fda8c",
+  "report_sha256": "28c47292f4ba054b58e978a1013b5e39c57d3d1b94532b27082320ced6169279",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-Inative/include",
+    "-Wall",
+    "-Wextra",
+    "-DCYBERSAND_VERIFY_LOCAL_NEIGHBOUR"
+  ],
+  "binary_sha256": {
+    "candidate": "e20a7b01a72fe9857778971bed899a982de2631e2d8acb8b13fb7d25815cf3c1",
+    "control": "595a72c8c1260949f24dd4a7bfe5586879924bd2a9d0632a9696d59773461e0f"
+  },
+  "original_quick_population_preserved": true,
+  "full_historical_matrix_claimed": false,
+  "source_comparisons": [
+    {
+      "case": "species-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "woody-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "woody-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "fungal-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "fungal-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "wetland-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "wetland-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "mixed-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "mixed-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c48-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c48-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c48-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c48-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    }
+  ],
+  "worker_parity": [
+    {
+      "role": "control",
+      "scenario": "species",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "control",
+      "scenario": "woody",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "control",
+      "scenario": "fungal",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "control",
+      "scenario": "wetland",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "control",
+      "scenario": "dormant-wake",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "control",
+      "scenario": "mixed",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "control",
+      "scenario": "species",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 48,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "control",
+      "scenario": "dormant-wake",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 48,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "candidate",
+      "scenario": "species",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "candidate",
+      "scenario": "woody",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "candidate",
+      "scenario": "fungal",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "candidate",
+      "scenario": "wetland",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "candidate",
+      "scenario": "dormant-wake",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "candidate",
+      "scenario": "mixed",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 128,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "candidate",
+      "scenario": "species",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 48,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    },
+    {
+      "role": "candidate",
+      "scenario": "dormant-wake",
+      "workers": [
+        1,
+        4
+      ],
+      "chunk_size": 48,
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "equal_observed_work": true
+    }
+  ],
+  "executed_processes": [
+    {
+      "role": "control",
+      "case": "species-c128-w1",
+      "returncode": 0,
+      "log_sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf"
+    },
+    {
+      "role": "candidate",
+      "case": "species-c128-w1",
+      "returncode": 0,
+      "log_sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf"
+    },
+    {
+      "role": "candidate",
+      "case": "species-c128-w4",
+      "returncode": 0,
+      "log_sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf"
+    },
+    {
+      "role": "control",
+      "case": "species-c128-w4",
+      "returncode": 0,
+      "log_sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf"
+    },
+    {
+      "role": "control",
+      "case": "woody-c128-w1",
+      "returncode": 0,
+      "log_sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e"
+    },
+    {
+      "role": "candidate",
+      "case": "woody-c128-w1",
+      "returncode": 0,
+      "log_sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e"
+    },
+    {
+      "role": "candidate",
+      "case": "woody-c128-w4",
+      "returncode": 0,
+      "log_sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e"
+    },
+    {
+      "role": "control",
+      "case": "woody-c128-w4",
+      "returncode": 0,
+      "log_sha256": "cc86b4e4938e00c9807570cd997b52f3651eb7ea63949abedca88914ed71ba9e"
+    },
+    {
+      "role": "control",
+      "case": "fungal-c128-w1",
+      "returncode": 0,
+      "log_sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1"
+    },
+    {
+      "role": "candidate",
+      "case": "fungal-c128-w1",
+      "returncode": 0,
+      "log_sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1"
+    },
+    {
+      "role": "candidate",
+      "case": "fungal-c128-w4",
+      "returncode": 0,
+      "log_sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1"
+    },
+    {
+      "role": "control",
+      "case": "fungal-c128-w4",
+      "returncode": 0,
+      "log_sha256": "d1305924018da96df93cfc3c4d8fa7759f5559d0709153250024081fde8217d1"
+    },
+    {
+      "role": "control",
+      "case": "wetland-c128-w1",
+      "returncode": 0,
+      "log_sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9"
+    },
+    {
+      "role": "candidate",
+      "case": "wetland-c128-w1",
+      "returncode": 0,
+      "log_sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9"
+    },
+    {
+      "role": "candidate",
+      "case": "wetland-c128-w4",
+      "returncode": 0,
+      "log_sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9"
+    },
+    {
+      "role": "control",
+      "case": "wetland-c128-w4",
+      "returncode": 0,
+      "log_sha256": "2ffd5113efd0ce442efaf7621d3ea3983a43f57f6ce288bdc92e94c47ec26cb9"
+    },
+    {
+      "role": "control",
+      "case": "dormant-wake-c128-w1",
+      "returncode": 0,
+      "log_sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe"
+    },
+    {
+      "role": "candidate",
+      "case": "dormant-wake-c128-w1",
+      "returncode": 0,
+      "log_sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe"
+    },
+    {
+      "role": "candidate",
+      "case": "dormant-wake-c128-w4",
+      "returncode": 0,
+      "log_sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe"
+    },
+    {
+      "role": "control",
+      "case": "dormant-wake-c128-w4",
+      "returncode": 0,
+      "log_sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe"
+    },
+    {
+      "role": "control",
+      "case": "mixed-c128-w1",
+      "returncode": 0,
+      "log_sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58"
+    },
+    {
+      "role": "candidate",
+      "case": "mixed-c128-w1",
+      "returncode": 0,
+      "log_sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58"
+    },
+    {
+      "role": "candidate",
+      "case": "mixed-c128-w4",
+      "returncode": 0,
+      "log_sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58"
+    },
+    {
+      "role": "control",
+      "case": "mixed-c128-w4",
+      "returncode": 0,
+      "log_sha256": "574b1ceaa5b2426108e758c81dd4c6aa215eaa675716e5f941bab563e0663b58"
+    },
+    {
+      "role": "control",
+      "case": "species-c48-w1",
+      "returncode": 0,
+      "log_sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf"
+    },
+    {
+      "role": "candidate",
+      "case": "species-c48-w1",
+      "returncode": 0,
+      "log_sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf"
+    },
+    {
+      "role": "candidate",
+      "case": "species-c48-w4",
+      "returncode": 0,
+      "log_sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf"
+    },
+    {
+      "role": "control",
+      "case": "species-c48-w4",
+      "returncode": 0,
+      "log_sha256": "7f698acdcfdb514ee5348c6b8c031311de1a0a46d11fe02789accbf2a07298cf"
+    },
+    {
+      "role": "control",
+      "case": "dormant-wake-c48-w1",
+      "returncode": 0,
+      "log_sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe"
+    },
+    {
+      "role": "candidate",
+      "case": "dormant-wake-c48-w1",
+      "returncode": 0,
+      "log_sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe"
+    },
+    {
+      "role": "candidate",
+      "case": "dormant-wake-c48-w4",
+      "returncode": 0,
+      "log_sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe"
+    },
+    {
+      "role": "control",
+      "case": "dormant-wake-c48-w4",
+      "returncode": 0,
+      "log_sha256": "e8a36918895edb8ada799efb9e70db4f2cfdb3a7c62da61e61dbaac9522b03fe"
+    }
+  ],
+  "source_observations": 1344,
+  "source_snapshot_file_pairs": 432,
+  "application_runtime_source_matched": false,
+  "physical_owner_acceptance": false,
+  "merge_authorized": false
+}
