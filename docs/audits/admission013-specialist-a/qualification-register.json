@@ -1,6 +1,6 @@
 {
   "schema": "cybersand-admission013-native-wave-qualification-register-v2",
-  "last_observed_utc": "2026-12-13T01:14:26Z",
+  "last_observed_utc": "2026-12-13T01:17:24Z",
   "status": "QUALIFICATION_IN_PROGRESS_NOT_ADMISSION",
   "repository": "techrote/cybersand",
   "authority": {
@@ -3206,7 +3206,7 @@
     "tree": "980d1f12379312a9f14872667d22daf296bf085d",
     "native_run": 49049202710,
     "wave_run": 49049202628,
-    "last_observed_utc": "2026-12-13T01:14:26Z",
+    "last_observed_utc": "2026-12-13T01:17:24Z",
     "native_jobs": [
       {
         "id": 150873905660,
@@ -3272,11 +3272,54 @@
       {
         "id": 150875074469,
         "name": "Native family / asan-ubsan",
-        "status": "queued",
+        "status": "in_progress",
         "conclusion": null,
         "run_id": 49049202710,
         "logs_url": null,
-        "steps": null
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2
+          },
+          {
+            "name": "Record compiler, linker and exact source identity",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3
+          },
+          {
+            "name": "Execute complete test family with shared watchdogs",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4
+          },
+          {
+            "name": "Retain original family outcome and source fingerprints",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5
+          },
+          {
+            "name": "Preserve original family logs and scientific outputs",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6
+          },
+          {
+            "name": "Post Check out source",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12
+          }
+        ]
       },
       {
         "id": 150875074496,
@@ -3299,11 +3342,54 @@
       {
         "id": 150875074538,
         "name": "Native family / native-normal",
-        "status": "queued",
+        "status": "in_progress",
         "conclusion": null,
         "run_id": 49049202710,
         "logs_url": null,
-        "steps": null
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2
+          },
+          {
+            "name": "Record compiler, linker and exact source identity",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3
+          },
+          {
+            "name": "Execute complete test family with shared watchdogs",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4
+          },
+          {
+            "name": "Retain original family outcome and source fingerprints",
+            "status": "pending",
+            "conclusion": null,
+            "number": 5
+          },
+          {
+            "name": "Preserve original family logs and scientific outputs",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6
+          },
+          {
+            "name": "Post Check out source",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12
+          }
+        ]
       },
       {
         "id": 150875074541,
@@ -3337,8 +3423,8 @@
       {
         "id": 150873903637,
         "name": "Wave Flow tsan",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "run_id": 49049202628,
         "logs_url": null,
         "steps": [
@@ -3356,21 +3442,27 @@
           },
           {
             "name": "Run concurrent, conservation and C ABI regressions",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 3
           },
           {
             "name": "Retain original source and sanitizer results",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 4
           },
           {
             "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
           }
         ]
       },
@@ -3423,8 +3515,8 @@
       {
         "id": 150873904043,
         "name": "Wave Flow asan-ubsan",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "run_id": 49049202628,
         "logs_url": null,
         "steps": [
@@ -3442,21 +3534,27 @@
           },
           {
             "name": "Run concurrent, conservation and C ABI regressions",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 3
           },
           {
             "name": "Retain original source and sanitizer results",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 4
           },
           {
             "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-            "status": "pending",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
           }
         ]
       },
@@ -3547,7 +3645,7 @@
       }
     ],
     "native_complete": false,
-    "wave_complete": false,
+    "wave_complete": true,
     "prior_source_successes_relabelled": false,
     "difference_from_10b": [
       ".github/development-baseline010-request.json",
@@ -3558,7 +3656,346 @@
     ],
     "compiled_runtime_inputs_remain_equal": true,
     "global_tested_inputs_changed": true,
-    "exact_final_source_qualification_required": true
+    "exact_final_source_qualification_required": true,
+    "wave_status": "SUCCESS",
+    "wave_result": {
+      "workflow": {
+        "id": 49049202628,
+        "name": "Wave Flow native qualification",
+        "node_id": "WFR_kwLOUHiL-88AAAALa49vxA",
+        "head_branch": "qualification/admission013-final-9c098a8f",
+        "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+        "path": ".github/workflows/wave-flow.yml",
+        "display_title": "QUALIFICATION ONLY — admission013 final source9c098a8f",
+        "run_number": 1273,
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 419287784,
+        "check_suite_id": 132600182734,
+        "check_suite_node_id": "CS_kwDOUHiL-88AAAAe35Y3zg",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202628",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/49049202628",
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/techrote/cybersand/pulls/996",
+            "id": 5799186818,
+            "number": 996,
+            "head": {
+              "ref": "qualification/admission013-final-9c098a8f",
+              "sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+              "repo": {
+                "id": 1350077435,
+                "url": "https://api.github.com/repos/techrote/cybersand",
+                "name": "cybersand"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+              "repo": {
+                "id": 1350077435,
+                "url": "https://api.github.com/repos/techrote/cybersand",
+                "name": "cybersand"
+              }
+            }
+          }
+        ],
+        "created_at": "2026-12-13T01:05:32Z",
+        "updated_at": "2026-12-13T01:16:34Z",
+        "actor": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-13T01:05:32Z",
+        "triggering_actor": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202628/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202628/logs",
+        "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/132600182734",
+        "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202628/artifacts",
+        "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202628/cancel",
+        "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/49049202628/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/419287784",
+        "head_commit": {
+          "id": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+          "tree_id": "980d1f12379312a9f14872667d22daf296bf085d",
+          "message": "admission: reconcile exact Water custody and preserve the original long-coast deadline\n\nIntegrate independently reviewed apparatus corrections without changing native or application production inputs. Retain the historical Water review, strict failure, eight-process population and exact physical predicates. Restore the original large-world fixture's 30-minute inner allowance beneath the existing complex-process watchdog.\n\nRearm complete final-source qualification and guarded runtime publication using the independently authenticated input-equivalent producer49037959067. Earlier source37 and10b results retain their original identities; no merge or admission is claimed by this commit.",
+          "timestamp": "2026-12-13T01:04:46Z",
+          "author": {
+            "name": "tom",
+            "email": "261801702+techrote@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "tom",
+            "email": "261801702+techrote@users.noreply.github.com"
+          }
+        },
+        "repository": {
+          "id": 1350077435,
+          "node_id": "R_kgDOUHiL-w",
+          "name": "cybersand",
+          "full_name": "techrote/cybersand",
+          "private": false,
+          "owner": {
+            "login": "techrote",
+            "id": 261801702,
+            "node_id": "U_kgDOD5rG5g",
+            "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/techrote",
+            "html_url": "https://github.com/techrote",
+            "followers_url": "https://api.github.com/users/techrote/followers",
+            "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+            "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+            "organizations_url": "https://api.github.com/users/techrote/orgs",
+            "repos_url": "https://api.github.com/users/techrote/repos",
+            "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/techrote/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/techrote/cybersand",
+          "description": "godot sand physics engine",
+          "fork": false,
+          "url": "https://api.github.com/repos/techrote/cybersand",
+          "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+          "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+          "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+          "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+          "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+          "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+          "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+          "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+          "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+          "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+          "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+          "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+          "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+          "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+        },
+        "head_repository": {
+          "id": 1350077435,
+          "node_id": "R_kgDOUHiL-w",
+          "name": "cybersand",
+          "full_name": "techrote/cybersand",
+          "private": false,
+          "owner": {
+            "login": "techrote",
+            "id": 261801702,
+            "node_id": "U_kgDOD5rG5g",
+            "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/techrote",
+            "html_url": "https://github.com/techrote",
+            "followers_url": "https://api.github.com/users/techrote/followers",
+            "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+            "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+            "organizations_url": "https://api.github.com/users/techrote/orgs",
+            "repos_url": "https://api.github.com/users/techrote/repos",
+            "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/techrote/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/techrote/cybersand",
+          "description": "godot sand physics engine",
+          "fork": false,
+          "url": "https://api.github.com/repos/techrote/cybersand",
+          "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+          "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+          "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+          "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+          "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+          "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+          "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+          "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+          "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+          "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+          "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+          "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+          "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+          "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+        }
+      },
+      "artifacts": [
+        {
+          "id": 16649550079,
+          "name": "wave-native-asan-ubsan-49049202628-1",
+          "size_in_bytes": 4473,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649550079",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16649550079/zip",
+          "expired": false,
+          "created_at": "2026-12-13T01:16:31Z",
+          "expires_at": "2027-03-13T01:05:32Z",
+          "updated_at": "2026-12-13T01:16:31Z",
+          "digest": "sha256:0437508da1a626a18e709749341ee3af5c07d6b010c52a4099fd97c63716a5ea",
+          "workflow_run": {
+            "id": 49049202628,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-final-9c098a8f",
+            "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+          }
+        },
+        {
+          "id": 16648816795,
+          "name": "wave-native-tsan-49049202628-1",
+          "size_in_bytes": 4123,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16648816795",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16648816795/zip",
+          "expired": false,
+          "created_at": "2026-12-13T01:15:07Z",
+          "expires_at": "2027-03-13T01:05:32Z",
+          "updated_at": "2026-12-13T01:15:07Z",
+          "digest": "sha256:051c40ac0cc98724ad8b648f17a2afe29bbcb274e1e267801fc86cd5231f0155",
+          "workflow_run": {
+            "id": 49049202628,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-final-9c098a8f",
+            "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+          }
+        },
+        {
+          "id": 16648469398,
+          "name": "wave-native-windows-correctness-49049202628-1",
+          "size_in_bytes": 2948,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16648469398",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16648469398/zip",
+          "expired": false,
+          "created_at": "2026-12-13T01:12:16Z",
+          "expires_at": "2027-03-13T01:05:32Z",
+          "updated_at": "2026-12-13T01:12:16Z",
+          "digest": "sha256:0117ceffddcf49c87b0f32e0741b95b5d9ec802a1aa32e2d13d376d7adf557da",
+          "workflow_run": {
+            "id": 49049202628,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-final-9c098a8f",
+            "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+          }
+        },
+        {
+          "id": 16648264972,
+          "name": "wave-native-normal-49049202628-1",
+          "size_in_bytes": 4066,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16648264972",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16648264972/zip",
+          "expired": false,
+          "created_at": "2026-12-13T01:10:46Z",
+          "expires_at": "2027-03-13T01:05:32Z",
+          "updated_at": "2026-12-13T01:10:46Z",
+          "digest": "sha256:378ed768e244baa111b4dae57779435c7a548cfc23a792bd079016d836eb5ddf",
+          "workflow_run": {
+            "id": 49049202628,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "qualification/admission013-final-9c098a8f",
+            "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805"
+          }
+        }
+      ],
+      "complete_applicable_populations": 4,
+      "registered_tests_per_population": 34,
+      "tests_passed_per_population": 34,
+      "failures": 0,
+      "whole_archive_sizes_sha256_crc_independently_verified": true,
+      "actual_source": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "actual_tree": "980d1f12379312a9f14872667d22daf296bf085d",
+      "all_four_original_source_files_equal": true,
+      "artifact_readback": "final-wave-artifact-readback.json",
+      "historical_default_off_water_control_scope_skipped": true
+    }
   },
   "runtime_to_regression_correspondence": {
     "claim_scope": "Specialist C independently authenticated actual frozen990 receipts; source08087e3/tree160492 is retained separately from original producer5f588 and final9c. These are actual runtime correspondence receipts, not final9c execution credit.",

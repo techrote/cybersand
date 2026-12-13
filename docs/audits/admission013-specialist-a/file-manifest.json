@@ -14,6 +14,10 @@
       "characters": 2181
     },
     {
+      "path": "docs/audits/admission013-specialist-a/final-wave-artifact-readback.json",
+      "characters": 49413
+    },
+    {
       "path": "docs/audits/admission013-specialist-a/force-retirement-artifacts.json",
       "characters": 879
     },
@@ -31,7 +35,7 @@
     },
     {
       "path": "docs/audits/admission013-specialist-a/qualification-register.json",
-      "characters": 153914
+      "characters": 177256
     },
     {
       "path": "docs/audits/admission013-specialist-a/raw/combined-native-aggregate-150858914348.log",
@@ -84,6 +88,22 @@
     {
       "path": "docs/audits/admission013-specialist-a/raw/failed-retirement-controller-150857882881.log",
       "characters": 23746
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-wave-job-150873903637.log",
+      "characters": 28990
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-wave-job-150873903979.log",
+      "characters": 28512
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-wave-job-150873904043.log",
+      "characters": 32842
+    },
+    {
+      "path": "docs/audits/admission013-specialist-a/raw/final9c-wave-job-150873904083.log",
+      "characters": 28342
     },
     {
       "path": "docs/audits/admission013-specialist-a/raw/force-retirement-controller-150867289226.log",
@@ -364,5 +384,5 @@
   ],
   "binary_or_source_duplicates": false,
   "self_excluded_from_file_rows": true,
-  "last_observed_utc": "2026-12-13T01:14:26Z"
+  "last_observed_utc": "2026-12-13T01:17:24Z"
 }
