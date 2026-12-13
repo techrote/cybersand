@@ -8,6 +8,7 @@ const FEATURE_SCENES := {
 	"actors":"res://main.tscn", "sandbox":"res://main.tscn",
 	"liquid_comparison":"res://main.tscn", "materials_lab":"res://materials_lab.tscn",
 	"persistent_areas":"res://persistent_areas.tscn", "wave_flow":"res://wave_flow_evaluation.tscn",
+	"persistent_expedition":"res://persistent_expedition.tscn",
 	"flight_lab":"res://flight_lab.tscn", "thunderbowl":"res://examples/thunderbowl/thunderbowl.tscn",
 	"physical_actors":"res://examples/thunderbowl/physical_thunderbowl.tscn",
 	"physical_usables":"res://examples/thunderbowl/physical_thunderbowl.tscn",
@@ -49,6 +50,9 @@ func _ready() -> void:
 		return
 	if first_launch and "--materials-lab" in OS.get_cmdline_user_args():
 		launch.call_deferred("materials_lab")
+		return
+	if first_launch and "--persistent-expedition" in OS.get_cmdline_user_args():
+		launch.call_deferred("persistent_expedition")
 		return
 	if first_launch and "--persistent-areas" in OS.get_cmdline_user_args():
 		launch.call_deferred("persistent_areas")
@@ -110,6 +114,7 @@ func _build_menu() -> void:
 	for route: String in BoatConfig.EXPEDITIONS:
 		_button(column,"Pixelboats expedition — "+str(BoatConfig.item(BoatConfig.SCENES,route).label)+" · 8192 × 1024","pixelboats:"+route)
 	_button(column, "Persistent areas — experimental three-area Workbench, saved dynamics and bounded catch-up", "persistent_areas")
+	_button(column, "Persistent expedition — seven connected areas, persistent edits and predictive travel", "persistent_expedition")
 	_button(column, "Materials Lab — native inspector, candidate authoring and reproducible tests", "materials_lab")
 	_button(column, "Play session — shared desktop course, five mechanical players and solver choices", "play_session")
 	_button(column, "Player playground — stunt buggy, trials bike, acrobat, spacecraft, material swarms and jet barrel", "player_playground")

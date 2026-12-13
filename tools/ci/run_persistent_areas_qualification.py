@@ -20,8 +20,9 @@ import time
 
 from run_flatten_qualification import ProcessMemory, direct_engine
 from run_windows_godot_regressions import (
-    GODOT_VERSION, RAPIER_IMPORT_DESCRIPTORS, RAPIER_SHA256, native_input_paths,
+    GODOT_VERSION, RAPIER_IMPORT_DESCRIPTORS, native_input_paths,
 )
+from check_repository import verify_rapier_overrides
 
 ROOT = Path(__file__).resolve().parents[2]
 SUFFIXES = {".gd", ".tscn", ".tres", ".gdshader"}
@@ -90,6 +91,9 @@ def source_identity(project: Path) -> dict:
               if p.is_file() and p.suffix in SUFFIXES and ".godot" not in p.parts}
     paths |= {"Makefile", "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
               "tools/ci/run_persistent_areas_qualification.py", "tools/ci/run_gen006_storage_recovery.py"}
+    paths |= {"godot/third_party/rapier2d.lock.json",
+              "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+              "godot/addons/godot-rapier2d/runtime-provenance.linux.json"}
     paths |= {p for p in RAPIER_IMPORT_DESCRIPTORS if (source_root / p).is_file()}
     hashes = {p: hashlib.sha256((source_root / p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
               for p in sorted(paths) if (source_root / p).is_file()}
@@ -197,8 +201,20 @@ class Campaign:
             raise RuntimeError("Qualification is missing source inputs: " + str(self.identity["missing_source_inputs"]))
         if self.report["engine_version"] != GODOT_VERSION:
             raise RuntimeError("Unpinned Godot engine.")
-        expected_rapier = RAPIER_SHA256 if os.name == "nt" else "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778"
-        if self.report["rapier_sha256"] != expected_rapier:
+        # The accepted post-976 runtime is selected by the repository's
+        # authenticated provenance. A historical literal can reject newer
+        # accepted backends or accidentally qualify an obsolete binary.
+        rapier_lock = json.loads((self.project / "third_party/rapier2d.lock.json").read_text(encoding="utf-8"))
+        rapier_errors = verify_rapier_overrides(self.project.parent, rapier_lock)
+        if rapier_errors:
+            raise RuntimeError("Selected Rapier provenance differs: " + "; ".join(rapier_errors))
+        selected = rapier_lock.get("runtime_overrides", {}).get(self.platform)
+        if not selected:
+            raise RuntimeError("Qualification requires selected desktop Rapier provenance.")
+        rapier_manifest = json.loads((self.project.parent / selected).read_text(encoding="utf-8"))
+        if (rapier_manifest.get("artifact") != self.rapier.relative_to(self.project.parent).as_posix()
+                or self.rapier.stat().st_size != rapier_manifest.get("size")
+                or self.report["rapier_sha256"] != rapier_manifest.get("sha256")):
             raise RuntimeError("Unpinned Rapier runtime.")
         if args.require_clean_source and self.identity["local_delta"]:
             raise RuntimeError("Qualification source is dirty: " + str(self.identity["local_delta"]))
@@ -271,7 +287,7 @@ class Campaign:
                         peak, os_peak = max(peak, sampled[0]), max(os_peak, sampled[1])
                     used = cpu_seconds(process)
                     if used is not None: cpu = max(cpu, used)
-                    if label.startswith("workbench-"):
+                    if label.startswith(("workbench-", "world-continuity-expedition-")):
                         # Sample the real process near declared fixture phases.
                         # These elapsed/CPU/RSS observations are not native tick
                         # throughput and do not attribute the entire process to

@@ -11,6 +11,8 @@ import hashlib
 import json
 import math
 import os
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -27,12 +29,58 @@ EXTRA_INPUTS = {
     "tools/ci/run_persistent_area_travel_benchmark.py",
     "tools/ci/benchmark_persistent_area_travel.gd",
 }
+# Exact six tracked PNG assets that receive first-import metadata on a
+# fresh checkout. Only the focused expedition campaign seals those outputs.
+EXPEDITION_IMPORT_ASSETS = {
+    "godot/data/strata2/imports/alpha-cutout.png",
+    "godot/data/strata2/imports/left-half-mask.png",
+    "godot/data/strata2/reference-imports/asteroid-service-gallery.mask.png",
+    "godot/data/strata2/reference-imports/asteroid-service-gallery.png",
+    "godot/data/strata2/reference-imports/rocket-hangar-frame.mask.png",
+    "godot/data/strata2/reference-imports/rocket-hangar-frame.png",
+}
+SEALED_EXPEDITION_IMPORTS: dict[str, str] = {}
 _donor_source_identity = donor.source_identity
+
+
+def seal_expedition_imports(project: Path, initial_identity: dict) -> dict[str, str]:
+    root = project.parent
+    observed = _donor_source_identity(project)
+    generated = {}
+    if initial_identity.get("local_delta"):
+        raise RuntimeError("Import sealing requires a clean initial checkout")
+    for line in observed["local_delta"]:
+        if not line.startswith("?? ") or not line.endswith(".png.import"):
+            raise RuntimeError("Unexpected post-import source change: " + line)
+        relative = line[3:]
+        asset = relative[:-len(".import")]
+        if asset not in EXPEDITION_IMPORT_ASSETS:
+            raise RuntimeError("Unexpected generated import descriptor: " + relative)
+        source, descriptor = root / asset, root / relative
+        if source.is_symlink() or descriptor.is_symlink() or not source.is_file() or not descriptor.is_file():
+            raise RuntimeError("Generated importer identity is not a regular file")
+        committed = subprocess.check_output(["git", "show", "HEAD:" + asset], cwd=root)
+        if source.read_bytes() != committed:
+            raise RuntimeError("Importer source differs from the exact tracked PNG: " + asset)
+        content = descriptor.read_text(encoding="utf-8")
+        expected_source = "res://" + asset.removeprefix("godot/")
+        if (re.findall(r'^source_file="([^"]+)"$', content, re.MULTILINE) != [expected_source]
+                or re.findall(r'^importer="([^"]+)"$', content, re.MULTILINE) != ["texture"]
+                or re.findall(r'^type="([^"]+)"$', content, re.MULTILINE) != ["CompressedTexture2D"]):
+            raise RuntimeError("Generated import descriptor does not bind expected texture: " + relative)
+        outputs = re.findall(r'"res://\.godot/imported/([^"]+\.ctex)"', content)
+        if not outputs or any("/" in name or "\\" in name or not name.startswith(source.name + "-")
+                              or not (project / ".godot/imported" / name).is_file() for name in outputs):
+            raise RuntimeError("Generated descriptor lacks its actual bounded texture output: " + relative)
+        generated[relative] = hashlib.sha256(descriptor.read_bytes()).hexdigest()
+    if set(generated) != {asset + ".import" for asset in EXPEDITION_IMPORT_ASSETS}:
+        raise RuntimeError("Unexpected set of generated import descriptors")
+    return generated
 
 
 def source_identity(project: Path) -> dict:
     value = _donor_source_identity(project)
-    paths = EXTRA_INPUTS | {path.relative_to(project.parent).as_posix()
+    paths = EXTRA_INPUTS | EXPEDITION_IMPORT_ASSETS | {path.relative_to(project.parent).as_posix()
         for path in project.rglob("*.gdextension") if ".godot" not in path.parts}
     for relative in sorted(paths):
         path = project.parent / relative
@@ -40,6 +88,17 @@ def source_identity(project: Path) -> dict:
             value["missing_source_inputs"].append(relative)
         else:
             value["source_inputs_sha256"][relative] = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if SEALED_EXPEDITION_IMPORTS:
+        # Revalidate all sealed outputs, including disappearance. All other
+        # dirty paths remain failures under the original custody comparator.
+        for relative, expected in SEALED_EXPEDITION_IMPORTS.items():
+            entry = "?? " + relative
+            path = project.parent / relative
+            if (entry in value["local_delta"] and path.is_file() and not path.is_symlink()
+                    and hashlib.sha256(path.read_bytes()).hexdigest() == expected):
+                value["local_delta"].remove(entry)
+            else:
+                value["local_delta"].append("Generated import custody changed: " + relative)
     return value
 
 
@@ -67,7 +126,8 @@ class Campaign(donor.Campaign):
         # lifecycle (including an unchanged live World before publication).
         # The explicit cache fixtures independently qualify retained HOT
         # authority and its synchronous/asynchronous storage recovery.
-        if script in ("test_persistent_area_owner_timeout.gd", "test_persistent_areas_workbench.gd"):
+        if script in ("test_persistent_area_owner_timeout.gd", "test_persistent_areas_workbench.gd") \
+                and "--persistent-expedition" not in arguments:
             arguments = [*arguments, "--persistent-cache-off"]
         return super().command(script, arguments, graphical)
 
@@ -109,6 +169,170 @@ class Campaign(donor.Campaign):
             self.ramcache_workbench("reopen", workers)
         self.responsiveness()
         self.cold_comparison()
+        self.report["expedition"] = {"status": "not_requested"}
+        if getattr(self.args, "include_expedition", False):
+            self.expedition_workbench()
+            if getattr(self.args, "expedition_endurance", False):
+                self.expedition_workbench(endurance=True)
+
+    def execute_expedition_only(self) -> dict:
+        """Independent, explicitly scoped gate; never a legacy-suite pass."""
+        self.report.update(schema="gen006-expedition-qualification-v1",
+                           legacy_ramcache="not_requested", expedition={"status":"pending"},
+                           qualification_scope="expedition-only")
+        try:
+            self.run("import", [str(self.engine), "--headless", "--path", str(self.project),
+                                  "--editor", "--import", "--quit"], timeout=240)
+            # The original failure proved the six generated descriptors were
+            # the only dirty paths. Preserve and freeze these engine outputs.
+            SEALED_EXPEDITION_IMPORTS.update(seal_expedition_imports(self.project, self.identity))
+            self.report["sealed_generated_imports_sha256"] = dict(SEALED_EXPEDITION_IMPORTS)
+            sealed_dir = self.output / "sealed-import-descriptors"
+            sealed_dir.mkdir()
+            for relative in SEALED_EXPEDITION_IMPORTS:
+                destination = sealed_dir / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(self.project.parent / relative, destination)
+            donor.write(self.output / "sealed-generated-imports.json", SEALED_EXPEDITION_IMPORTS)
+            if not self.record_custody("after-import"):
+                raise RuntimeError("Source or executed binary changed during import")
+            self.run("expedition-clock", self.command("test_persistent_area_clock.gd"),
+                     marker="GEN006_CLOCK", timeout=300)
+            self.run("expedition-prediction-ledger", self.command("test_persistent_area_cache.gd"),
+                     marker="GEN006_RAMCACHE_CACHE", timeout=300)
+            self.run("expedition-launcher", self.command("fixtures/persistent_area_expedition_launcher.gd",
+                     ["--persistent-start-paused"], not self.args.headless),
+                     marker="GEN006_EXPEDITION_LAUNCHER", timeout=420)
+            self.run("expedition-immutable-validation", self.command("test_persistent_area_store.gd",
+                     ["--store-mode=expedition-validation",
+                      f"--store-profile={self.output / 'expedition-validation-profile'}"]),
+                     marker="GEN006_STORE", timeout=300)
+            self.expedition_workbench()
+            if self.args.expedition_endurance:
+                self.expedition_workbench(endurance=True)
+            if not self.record_custody("after-campaign"):
+                raise RuntimeError("Expedition source/runtime custody changed")
+            self.report.update(status="passed", completed=True, input_custody="passed")
+        except Exception as error:
+            self.report.update(status="failed", error=str(error))
+            if self.report["expedition"].get("status") != "passed":
+                self.report["expedition"] = {"status":"failed_or_incomplete", "error":str(error)}
+            print("FAIL", error, flush=True)
+        finally:
+            if not self.custody_checks or self.custody_checks[-1]["phase"] != "after-campaign":
+                self.record_custody("after-failure")
+            donor.write(self.output / "results.json", self.results)
+            # Hash original profile bytes as well as the JSON/log/framebuffer evidence.
+            self.report["files_sha256"] = {
+                p.relative_to(self.output).as_posix(): donor.sha(p)
+                for p in sorted(self.output.rglob("*")) if p.is_file()
+                and (p.suffix in {".json", ".log", ".png", ".cypm", ".cypa", ".import"} and p.name != "qualification.json")}
+            donor.write(self.output / "qualification.json", self.report)
+        return self.report
+
+    def expedition_workbench(self, endurance: bool = False) -> None:
+        """Explicit seven-area gate, with optional longer circuits and external crash."""
+        prefix = "workbench-expedition-endurance" if endurance else "world-continuity-expedition"
+        folder = self.output / prefix
+        if (folder / "profile").exists() or (folder / "expected-expedition-reopen.json").exists():
+            raise RuntimeError("Expedition qualification requires a new isolated evidence/profile directory")
+        proof = {}
+        for mode in (("write", "crash", "reopen") if endurance else ("write", "reopen")):
+            arguments = [f"--persistent-profile={folder / 'profile'}", f"--persistent-evidence={folder}",
+                         f"--persistent-test-mode={mode}", "--persistent-test-workers=1",
+                         "--persistent-start-paused", "--persistent-expedition"]
+            if not self.args.headless:
+                arguments.append("--persistent-require-graphics")
+            script = "test_persistent_areas_workbench.gd"
+            if endurance:
+                script = "fixtures/persistent_area_expedition_endurance.gd"
+                arguments.append("--persistent-expedition-endurance")
+            if mode == "crash":
+                arguments.append("--persistent-crash-phase=source_durable")
+            row = self.run(prefix + "-" + mode, self.command(script, arguments, not self.args.headless),
+                marker="" if mode == "crash" else "PERSISTENT_AREAS_WORKBENCH",
+                crash_marker="GEN006_TRANSITION_CRASH_READY" if mode == "crash" else "", timeout=1800)
+            if mode == "crash":
+                boundary = json.loads((folder / "crash-receipt-source_durable.json").read_text(encoding="utf-8"))
+                if (not row.get("forced_termination") or boundary.get("pid") != row["pid"]
+                        or boundary.get("phase") != "source_durable"
+                        or boundary.get("operation_id") != row["boundary"].get("operation_id")
+                        or boundary["before_native"]["clock"] != boundary["after_native"]["clock"]
+                        or boundary["before_native"]["areas"]["a"]["physical_hash"] == boundary["after_native"]["areas"]["a"]["physical_hash"]):
+                    raise RuntimeError("Missing actual source-durable edit and process-death witness")
+                frozen = folder / "frozen-crash"
+                frozen.mkdir()
+                for path in sorted((folder / "profile").iterdir()):
+                    if path.is_file() and path.suffix in {".cypm", ".cypa"}:
+                        shutil.copy2(path, frozen / path.name)
+                        if donor.sha(path) != donor.sha(frozen / path.name):
+                            raise RuntimeError("Crash checkpoint copy differs")
+                shutil.copy2(folder / "expected-expedition-reopen.json", frozen / "expected-expedition-reopen.json")
+                proof["crash"] = {"pid":row["pid"],"forced_termination":True,"boundary":boundary,
+                    "frozen_profile":str(frozen.relative_to(self.output)),
+                    "profile_files":[{"name":p.name,"bytes":p.stat().st_size,"sha256":donor.sha(p)}
+                                     for p in sorted(frozen.iterdir())]}
+                continue
+            receipt = json.loads((folder / f"workbench-{mode}.json").read_text(encoding="utf-8"))
+            if receipt.get("expedition") is not True or receipt.get("mode") != mode \
+                    or receipt.get("failures") != [] or receipt.get("process_id") != row["pid"] \
+                    or row["completion"]["pid"] != row["pid"] \
+                    or receipt.get("assertions", 0) + 1 != row["completion"]["checks"] \
+                    or receipt.get("graphical") != (not self.args.headless):
+                raise RuntimeError("Expedition receipt differs from the measured native process")
+            if mode == "reopen" and row["pid"] in {value["pid"] for value in proof.values()}:
+                raise RuntimeError("Expedition reopen requires a distinct OS process")
+            operations = receipt.get("evidence", {}).get("metrics", {}).get("operation_records", [])
+            arrivals = [record for record in operations if record.get("kind") == "travel"
+                        and record.get("status") == "completed" and not record.get("cancel_requested")]
+            if not arrivals or set(str(record.get("target_area")) for record in arrivals) != set("abcdefg"):
+                raise RuntimeError("Expedition evidence lacks actual completed arrivals in every area")
+            profile_files = [{"name": p.name, "bytes": p.stat().st_size, "sha256": donor.sha(p)}
+                             for p in sorted((folder / "profile").iterdir()) if p.is_file()
+                             and p.suffix in {".cypm", ".cypa"}]
+            if not any(p["name"] == "current.cypm" for p in profile_files):
+                raise RuntimeError("No current durable expedition manifest")
+            # Preserve original writer bytes before independent reopening can
+            # retire older immutable generations.
+            frozen = folder / ("frozen-" + mode)
+            frozen.mkdir()
+            for item in profile_files:
+                source = folder / "profile" / item["name"]
+                target = frozen / item["name"]
+                shutil.copy2(source, target)
+                if target.stat().st_size != item["bytes"] or donor.sha(target) != item["sha256"]:
+                    raise RuntimeError("Frozen original checkpoint bytes changed during readback")
+            shutil.copy2(folder / "expected-expedition-reopen.json", frozen / "expected-expedition-reopen.json")
+            predictions = receipt.get("evidence", {}).get("metrics", {}).get("prefetch_records", [])
+            proof[mode] = {"pid": row["pid"], "assertions": row["completion"]["checks"],
+                           "whole_process_peak_rss_bytes": row["os_peak_rss_bytes"],
+                           "whole_process_cpu_seconds": row["sampled_cpu_seconds"],
+                           "profile_disk_bytes": sum(p["bytes"] for p in profile_files),
+                           "profile_files": profile_files,
+                           "frozen_profile": str(frozen.relative_to(self.output)),
+                           "arrivals": {tier: statistics([record for record in arrivals if record.get("residency") == tier])
+                                        for tier in ("HOT", "WARM", "COLD")},
+                           "arrival_count": len(arrivals),
+                           "prefetch_hits": sum(bool(record.get("prefetch_hit")) for record in arrivals),
+                           "prediction_records": len(predictions),
+                           "prediction_outcomes": {outcome: sum(record.get("status") == outcome for record in predictions)
+                                                   for outcome in sorted({str(record.get("status")) for record in predictions})},
+                           "receipt": str((folder / f"workbench-{mode}.json").relative_to(self.output))}
+        if endurance:
+            pairs = json.loads((folder / "expedition-waterworks-pairs.json").read_text(encoding="utf-8"))
+            if pairs.get("process_id") != proof["write"]["pid"] or len(pairs.get("pairs", [])) != 4:
+                raise RuntimeError("Controlled Waterworks pairing lacks the measured writer process")
+            for index, pair in enumerate(pairs["pairs"]):
+                c, h = pair["control"], pair["prepared"]
+                if (pair["pair"] != index or pair["order"] != ("control-prepared" if index % 2 == 0 else "prepared-control")
+                        or c["frontier"] != h["frontier"] or c["arrival"]["residency"] != "COLD"
+                        or h["arrival"]["residency"] != "HOT" or not h["arrival"]["prefetch_hit"]
+                        or c["arrival"]["native_ticks_executed"] != 0 or h["arrival"]["native_ticks_executed"] != 0):
+                    raise RuntimeError("Waterworks pair is not matched by native frontier and actual admission")
+            self.report["expedition_endurance"] = {"status":"passed","graphical":not self.args.headless,
+                "runs":proof,"waterworks_pairs":pairs}
+        else:
+            self.report["expedition"] = {"status": "passed", "graphical": not self.args.headless, "runs": proof}
 
     def cross_authoring(self) -> None:
         folder = self.output / "cross-authoring"
@@ -340,8 +564,19 @@ def main() -> int:
     parser.add_argument("--headless", action="store_true", help="Diagnostic only")
     parser.add_argument("--require-clean-source", action="store_true")
     parser.add_argument("--native-build-ledger", type=Path)
+    parser.add_argument("--include-expedition", action="store_true",
+                        help="Additionally qualify the opt-in seven-area write/reopen campaign")
+    parser.add_argument("--expedition-only", action="store_true",
+                        help="Run the isolated seven-area gate first, without claiming legacy-suite coverage")
+    parser.add_argument("--expedition-endurance", action="store_true",
+                        help="Run longer circuits, paired Waterworks arrivals and actual source-durable interruption")
     args = parser.parse_args()
-    report = Campaign(args).execute()
+    if args.expedition_endurance and not args.include_expedition:
+        parser.error("--expedition-endurance requires --include-expedition")
+    if args.expedition_only and not args.include_expedition:
+        parser.error("--expedition-only requires explicit --include-expedition")
+    campaign = Campaign(args)
+    report = campaign.execute_expedition_only() if args.expedition_only else campaign.execute()
     print(json.dumps({"status": report["status"], "evidence": str(args.evidence)}))
     return 0 if report["status"] == "passed" else 1
 
