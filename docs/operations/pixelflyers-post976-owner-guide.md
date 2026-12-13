@@ -30,6 +30,13 @@ environment and installs a fresh aircraft. Close the Lab or choose **Return to
 flight**, then press **P** to run. Release held controls after changing windows,
 replacing an aircraft or stopping an experiment before pressing them again.
 
+For a first Wisp trial, use short **W** taps and small **A/D** inputs, with **P**
+available to pause and inspect. **Flight & atmosphere → Assistance → Hover →
+Apply assistance** provides a separately identified assisted comparison; it uses
+bounded forces and shares the available propulsion budget. Most fixed-wing
+catalogue entries begin with an authored forward launch speed. This initial
+condition is not a continuing speed override or proof of a runway takeoff.
+
 **Flight view** collapses the ordinary control shelf and prevents hidden paint
 tools from consuming canvas clicks. **Water Lab**, **Flight & Wind Lab**,
 **Stop / Cancel**, camera controls and **Controls** remain accessible. Choose

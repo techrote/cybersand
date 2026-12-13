@@ -705,9 +705,14 @@ func key(event: InputEvent) -> bool:
 	# Preserve ordinary authored-save, Commands and window-manager chords.
 	# Ctrl itself remains the held Pump input; Ctrl+W still permits thrust.
 	if event.alt_pressed or event.meta_pressed: return false
-	if event.ctrl_pressed and event.keycode in [KEY_S,KEY_K,KEY_F1]: return false
 	var pilot := int(workbench.pilot_id())
 	if not Aircraft.has_model(str(workbench.actor(workbench.applied,pilot).get("model",""))): return false
+	if event.ctrl_pressed and event.keycode in [KEY_S,KEY_K,KEY_F1]:
+		# The command still falls through to its existing UI owner. Revoke this
+		# aircraft's held-key lease so the same chord cannot also become Pump
+		# plus reverse while a nonmodal save or shelf command is handled.
+		if event.pressed and not event.echo: cancel_experiment()
+		return false
 	var focus = workbench.get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit: return false
 	if event.keycode in preload("res://scripts/pixelflyers/input.gd").KEYS: return true

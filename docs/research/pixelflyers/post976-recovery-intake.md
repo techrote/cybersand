@@ -37,6 +37,29 @@ The historical Windows evaluator is
 `c52dcbc6ade3ef9242926bae50e702e611cdc87730e0ab07f4ac9c7d4daa1887`.
 This identity is a historical donor reference, not a post-976 portable package.
 
+### Predecessor branch custody
+
+The following exact heads and branch names were read from the live GitHub PR
+records on 13 December 2026. All five remain open Draft/HOLD proposals. A passed
+historical component or application campaign is not mainline admission. They
+explain the surviving source lineage; the recovery does not merge any of these
+old shared implementations.
+
+| PR | Surviving branch | Exact head | Use here |
+| --- | --- | --- | --- |
+| [#820](https://github.com/techrote/cybersand/pull/820) | `integration/pixelflyers-aerogenesis-001` | `807b1756fbacfca257a6ee7120e61f70b06b3bf7` | Initial aircraft and material-system lineage. |
+| [#828](https://github.com/techrote/cybersand/pull/828) | `research/pixelflyers-atmosphere-lab-001` | `0de20eb8f9fe10a4347bb39a6935f4e1b6f2db78` | Bounded wind, cloud and particulate laboratory lineage. |
+| [#833](https://github.com/techrote/cybersand/pull/833) | `research/pixelflyers-airframe-destruction-lab-001` | `91bf50c5aacf6b1bb03afe262fd7c210b0fee6b4` | Cellular structure and damage-to-flight lineage. |
+| [#844](https://github.com/techrote/cybersand/pull/844) | `integration/pixelflyers-aerogenesis-preflight-001` | `32ed89dbc178ee402b84eaa68f14ca0d87d9d7f0` | Earlier wind and regional-damage integration reference. |
+| [#861](https://github.com/techrote/cybersand/pull/861) | `integration/pixelflyers-aerogenesis-002` | `e78ee70b03696f8a9e49b1afb11f7ac25b20463a` | Consolidated predecessor to the selectively recovered #952 modules. |
+
+The selected #952 branch is `renaissance/pixelflyers-atmospheric-003`.
+Repository investigation found subsequent closure and endurance work on that
+same branch, with the exact qualified/adverse split above; it did not identify a
+later independently admitted atmospheric product. The current recovery and its
+three-file persistence prerequisite are [#1013](https://github.com/techrote/cybersand/pull/1013)
+and [#1014](https://github.com/techrote/cybersand/pull/1014), each remaining Draft/HOLD.
+
 ## Independently recovered adverse results
 
 The actual Linux endurance job 145906775395 reports a passed boundary witness;

@@ -1,0 +1,282 @@
+{
+  "adverse_disposition": "First process received SIGKILL while allocating inherited second Main, before physical encounter. Shared fixture released its retained old_worker reference only after existing teardown assertions. No physical criteria or production law changed. Original killed-attempt log retained locally.",
+  "checks": 1302,
+  "contact": {
+    "before": {
+      "aircraft": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "mass": 2.0,
+        "pair_contacts": [],
+        "position": [
+          256.0,
+          275.3565673828125
+        ],
+        "rid": 57618,
+        "velocity": [
+          0.0,
+          -104.3199462890625
+        ]
+      },
+      "barrel": {
+        "angle": 0.0,
+        "angular_velocity": 0.0,
+        "mass": 1.0,
+        "pair_contacts": [],
+        "position": [
+          256.0,
+          263.5104675292969
+        ],
+        "rid": 57635,
+        "velocity": [
+          0.0,
+          56.46040725708008
+        ]
+      },
+      "drag": [
+        0.0,
+        29.820268630981445
+      ],
+      "key_w": true,
+      "native_tick": 40,
+      "physical_tick": 40,
+      "thrust": [
+        0.0,
+        -759.8865356445312
+      ]
+    },
+    "contact": {
+      "aircraft": {
+        "angle": 7.761021859897799e-12,
+        "angular_velocity": -0.01051875576376915,
+        "mass": 2.0,
+        "pair_contacts": [
+          {
+            "impulse": [
+              0.0,
+              -56.62944030761719
+            ],
+            "other_rid": 57635,
+            "point": [
+              252.0,
+              269.48992919921875
+            ]
+          },
+          {
+            "impulse": [
+              0.0,
+              -56.25050735473633
+            ],
+            "other_rid": 57635,
+            "point": [
+              260.0,
+              269.48992919921875
+            ]
+          }
+        ],
+        "position": [
+          256.0,
+          274.48992919921875
+        ],
+        "rid": 57618,
+        "velocity": [
+          2.4264229736559173e-08,
+          -51.346702575683594
+        ]
+      },
+      "barrel": {
+        "angle": -3.1044087439591195e-11,
+        "angular_velocity": 0.06841764599084854,
+        "mass": 1.0,
+        "pair_contacts": [
+          {
+            "impulse": [
+              0.0,
+              56.62944030761719
+            ],
+            "other_rid": 57618,
+            "point": [
+              252.0,
+              269.65118408203125
+            ]
+          },
+          {
+            "impulse": [
+              0.0,
+              56.25050735473633
+            ],
+            "other_rid": 57618,
+            "point": [
+              260.0,
+              269.65118408203125
+            ]
+          }
+        ],
+        "position": [
+          256.0,
+          262.65118408203125
+        ],
+        "rid": 57635,
+        "velocity": [
+          -4.832709521451761e-08,
+          -54.65647506713867
+        ]
+      },
+      "drag": [
+        0.0,
+        31.9030704498291
+      ],
+      "key_w": true,
+      "native_tick": 41,
+      "physical_tick": 41,
+      "thrust": [
+        0.0,
+        -759.9105834960938
+      ]
+    },
+    "continued": {
+      "aircraft": {
+        "angle": -0.00010761224257294089,
+        "angular_velocity": -4.1820272599579766e-05,
+        "mass": 2.0,
+        "pair_contacts": [],
+        "position": [
+          256.0000305175781,
+          342.28216552734375
+        ],
+        "rid": 57618,
+        "velocity": [
+          -0.00044311530655249953,
+          150.92320251464844
+        ]
+      },
+      "barrel": {
+        "angle": 9.511127427686006e-05,
+        "angular_velocity": -1.0714558811741881e-05,
+        "mass": 1.0,
+        "pair_contacts": [],
+        "position": [
+          256.0,
+          278.5679626464844
+        ],
+        "rid": 57635,
+        "velocity": [
+          -0.0007779262377880514,
+          73.11106872558594
+        ]
+      },
+      "drag": [
+        0.00019718291878234595,
+        -66.002685546875
+      ],
+      "key_w": false,
+      "native_tick": 131,
+      "physical_tick": 131,
+      "thrust": [
+        -4.013151269632864e-11,
+        -3.753636121928139e-07
+      ]
+    },
+    "continued_steps": 90,
+    "maximum_reported_point_impulse": 56.62944030761719
+  },
+  "context": {
+    "display": "headless",
+    "os": "Linux",
+    "version": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "date": "2026-12-13",
+  "disposition": "LOCAL DIAGNOSTIC PASS; exact Godot4.7 and current Rapier, GCC14.2 native compiler drift. Not hosted or rendered qualification.",
+  "events": [
+    {
+      "key": "P",
+      "physical_tick": 0,
+      "pressed": true,
+      "seconds": 5.730198
+    },
+    {
+      "key": "P",
+      "physical_tick": 0,
+      "pressed": false,
+      "seconds": 5.730477
+    },
+    {
+      "key": "W",
+      "physical_tick": 3,
+      "pressed": true,
+      "seconds": 5.778867
+    },
+    {
+      "key": "W",
+      "physical_tick": 41,
+      "pressed": false,
+      "seconds": 6.424287
+    }
+  ],
+  "execution": {
+    "base_fixture_sha256": "11584d9892cd0fda79aea3091c67844781338467a07a7aee19cd453b8a38d3b0",
+    "command": [
+      "/tmp/pixelflyers-post976/runtime/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/tmp/pixelflyers-post976/cybersand/godot",
+      "--script",
+      "res://tests/pixelflyers/test_post976_rigid_actor_contact.gd",
+      "--",
+      "--pixelflyers"
+    ],
+    "exit_code": 0,
+    "log_sha256": "ceaf7333459fd314d2253720d679f660b66718130c7d8ac2b5a0d1560a361e56",
+    "native_sha256": "12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1",
+    "source_commit": "1968f2d2cb45e9ede1ac97e0305ecf46b6d1d7cf",
+    "test_sha256": "fec35202a9d4f87740568ca53d52c86079d2ffff776ea1480d06a4fd9bb8261b",
+    "utc": "2026-12-13T11:33:49.707228+00:00",
+    "wall_seconds": 12.704447598996921
+  },
+  "failures": [],
+  "installed_thrust_limit": 760.0,
+  "maximum_drag": 66.002685546875,
+  "maximum_thrust": 759.9105834960938,
+  "native_sha256_finish": "12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1",
+  "native_sha256_start": "12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1",
+  "observed_samples": 129,
+  "passed": true,
+  "raw_evidence": {
+    "log": "/tmp/pixelflyers-post976/local-runtime/rigid-actor-evidence/run.log",
+    "log_sha256": "ceaf7333459fd314d2253720d679f660b66718130c7d8ac2b5a0d1560a361e56",
+    "receipt": "/tmp/pixelflyers-post976/local-runtime/rigid-actor-evidence/receipt.json",
+    "receipt_sha256": "cf8f76bbf6c901eeeb047b405d996dbd7e336c9a9126c5ac8993171ac187976e"
+  },
+  "resource_limit": "SIGKILL occurred with about1.65GiB host memory available after process exit. Another specialist also retired unneeded source snapshots during the retry period; the successful retry is not an isolated memory-performance experiment.",
+  "retained_adverse_attempt": {
+    "command": [
+      "/tmp/pixelflyers-post976/runtime/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/tmp/pixelflyers-post976/cybersand/godot",
+      "--script",
+      "res://tests/pixelflyers/test_post976_rigid_actor_contact.gd",
+      "--",
+      "--pixelflyers"
+    ],
+    "exit_code": -9,
+    "log_sha256": "036e21734a691992d6fda4dd549df8ba30530c1452b8bad1332683bf1453c06a",
+    "raw_log_local_path": "/tmp/pixelflyers-post976/local-runtime/rigid-actor-evidence/attempt1-run.log",
+    "source_commit": "a7f2e82e0125f57cd49ea9f187980b92cdbf67c0",
+    "test_sha256": "61875c29e4ce548384855965acd29953f392619fab1b7ee70fc8da59f3b0f145",
+    "utc": "2026-12-13T11:31:36.786221+00:00",
+    "wall_seconds": 10.779714383999817
+  },
+  "schema": "pixelflyers-post976-rigid-actor-contact-summary-v1",
+  "scope": "Actual Main/native/Rapier Wisp and ordinary passive barrel; stock gravity/aerodynamics, ordinary P/W keys, measured actor-pair contact and finite continuation. No in-flight body-state writes. No structural-damage or controlled post-collision recovery claim."
+}

@@ -209,6 +209,7 @@ func launcher() -> bool:
 	await process_frame
 	await process_frame
 	check(not is_instance_id_valid(old_id) and not old_worker._thread.is_started(),"launcher scene teardown joins worker and retires Main")
+	old_worker = null
 	host = load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)
 	root.add_child(host)

@@ -197,10 +197,21 @@ jobs:
           $Engine = Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe'
           $Project = Join-Path $Installed 'godot'
           $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
-          python tools/pixelflyers/run_qualification.py --godot $Engine --project $Project --output installed-evidence --include-host --include-post976-preservation
+          python tools/pixelflyers/run_qualification.py --godot $Engine --project $Project --output installed-evidence --include-host --include-post976-preservation --include-post976-aircraft
           if ($LASTEXITCODE -ne 0) { throw 'Extracted Windows qualification failed' }
           & (Join-Path $Installed 'Verify-Package.ps1')
           if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during tests' }
+      - name: Witness ordinary-key native-pad takeoff and controlled landing
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
+          python tools/pixelflyers/run_post976_takeoff_landing.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/takeoff-landing
+          if ($LASTEXITCODE -ne 0) { throw 'Actual ground departure and controlled arrival failed; adverse evidence retained' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during takeoff and landing' }
       - name: Render the actual extracted Compatibility application and Flight Lab
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         shell: powershell

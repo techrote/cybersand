@@ -57,6 +57,12 @@ POST976_PRESERVATION_SUITES = [
     ("test_play_input010_arcadelander.gd", 300),
 ]
 
+# New physical coverage is additional to both the historical 29 and the seven
+# current-owner preservation cases, so neither population can be substituted.
+POST976_AIRCRAFT_SUITES = [
+    ("pixelflyers/test_post976_rigid_actor_contact.gd", 120),
+]
+
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -67,6 +73,8 @@ def run(args: argparse.Namespace) -> dict:
     suites = SUITES + ([("pixelflyers/test_flight_workbench.gd",900)] if args.include_host else [])
     if args.include_post976_preservation:
         suites += POST976_PRESERVATION_SUITES
+    if args.include_post976_aircraft:
+        suites += POST976_AIRCRAFT_SUITES
     native = args.project / "addons/cybersand_native/bin" / ("cybersand_native.windows.x86_64.dll" if os.name=="nt" else "libcybersand_native.linux.x86_64.so")
     receipt = {"schema":"pixelflyers-executed-gates-v1","source_commit":os.environ.get("CYBERSAND_SOURCE_REVISION","unprovided"),"native_sha256":sha(native),"godot_version":subprocess.check_output([str(args.godot),"--version"],text=True,timeout=30).strip(),"platform":os.name,"scope":"actual Godot/Rapier/native tests; workflow records extracted-package custody; no physical Windows acceptance","cases":[]}
     for suite,timeout in suites:
@@ -77,7 +85,7 @@ def run(args: argparse.Namespace) -> dict:
         log = args.output / (suite.replace("/","-").removesuffix(".gd")+".log")
         begun = time.monotonic()
         command = [str(args.godot),"--headless","--path",str(args.project),"--script","res://tests/"+suite]
-        if suite in ["pixelflyers/test_flight_workbench.gd", "pixelflyers/test_aerogenesis_continuity.gd", "pixelflyers/test_airframe_coupled_destruction.gd", "pixelflyers/test_aerogenesis_water_rendered.gd"]:
+        if suite in ["pixelflyers/test_flight_workbench.gd", "pixelflyers/test_aerogenesis_continuity.gd", "pixelflyers/test_airframe_coupled_destruction.gd", "pixelflyers/test_aerogenesis_water_rendered.gd", "pixelflyers/test_post976_rigid_actor_contact.gd"]:
             command += ["--", "--pixelflyers"]
         elif suite == "pixelflyers/test_glider_launch.gd":
             command += ["--", "--pixelflyers", "--pixelflyers-environment=thermal_frontier", "--pixelflyers-aircraft=pxf_zephyr"]
@@ -115,6 +123,7 @@ if __name__=="__main__":
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--include-host",action="store_true")
     parser.add_argument("--include-post976-preservation",action="store_true")
+    parser.add_argument("--include-post976-aircraft",action="store_true")
     args=parser.parse_args()
     args.godot=args.godot.resolve();args.project=args.project.resolve();args.output=args.output.resolve()
     raise SystemExit(0 if run(args)["passed"] else 1)

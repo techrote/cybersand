@@ -54,3 +54,25 @@ six assistance modes; it is separate from current ordinary legacy flight tests.
 The independent specialist's original29 application campaign and corrected
 application cases have separate evidence and dispositions. A passing component
 record here does not erase a failed native startup, snapshot or route there.
+
+The follow-up `diagnostic-runtime-persistence-identity.json` records the new
+source-matched local library after the current-capacity codec prerequisite. It
+retains the earlier killed compiler attempts and explicit memory settings. The
+optimization remains O3; the compiler is still diagnostic GCC14.2 drift. The
+companion input inventory contains every 230 native source/header input plus
+three builder inputs. This inventory was captured after the build and verified
+unchanged against its finish commit; it is not a hosted pre-build custody claim.
+
+`aircraft-activation-diagnostic.json` records the exact observed creation/owner
+sleeping states and the wake-only control behind the narrow activation fix.
+Its raw original log and probe remain in the mission evidence directory.
+
+`rigid-actor-contact-summary.json` records 1,302 passing actual Main/native/Rapier
+checks for a stock Wisp meeting the ordinary selectable passive barrel. P/W
+keys supplied bounded thrust; actor-pair contact impulses were measured, then
+both bodies continued for 90 physical steps with finite motion and aerodynamic
+drag. Default impact erosion remained off. This is a collision/continuation
+witness, not structural damage or controlled recovery. The first process was
+SIGKILL before contact while the inherited test retained a retired World; its
+separate record remains, and the test now releases that observation reference
+after the unchanged teardown assertion.

@@ -7,6 +7,7 @@ import re
 
 
 APPLICATION_RECORDS = {
+    "pixelflyers/test_post976_rigid_actor_contact.gd": ("PIXELFLYERS_RIGID_ACTOR_CONTACT_RESULT ", "schema", "pixelflyers-post976-rigid-actor-contact-v1"),
     "test_workbench_pending_roster_bounds.gd": ("WORKBENCH_PENDING_ROSTER_BOUNDS ", None, None),
     "test_rapier_native_roster_lifetime.gd": ("RAPIER_NATIVE_ROSTER_LIFETIME ", None, None),
     "test_play_input010_arcadelander.gd": ("PLAY_INPUT010_RESULT ", "schema", "play-input010-v1"),
@@ -116,6 +117,18 @@ def application_result(suite: str, text: str) -> dict:
         need(suite in APPLICATION_RECORDS, "No terminal record contract for suite: " + suite)
         result = json_record(text, APPLICATION_RECORDS[suite])
     successful_counts(result)
+    if suite == "pixelflyers/test_post976_rigid_actor_contact.gd":
+        witness = result.get("contact_witness", {})
+        need(result.get("complete") is True and witness.get("maximum_reported_impulse", 0) > 0
+             and witness.get("continued_steps", 0) >= 90,
+             "Actual actor-pair contact and continuing physical operation are required")
+        need(len(result.get("trace", [])) >= 90 and result.get("maximum_thrust", 0) > 0
+             and result.get("maximum_drag", 0) > 0,
+             "Ordinary thrust and actual aerodynamic response must remain enabled")
+        need(re.fullmatch(r"[0-9a-f]{40}", result.get("source_commit", "")) is not None
+             and re.fullmatch(r"[0-9a-f]{64}", result.get("native_sha256", "")) is not None
+             and result.get("native_sha256") == result.get("native_sha256_start"),
+             "Executing source and unchanged native runtime identities are required")
     if suite == "pixelflyers/test_flight_workbench.gd":
         need(result.get("principal_worlds_requested") is True, "Compact-only run cannot qualify principal worlds")
     if suite == "pixelflyers/test_world_persistence.gd":

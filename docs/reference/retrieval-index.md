@@ -18,6 +18,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | Where are Wind Lab, aircraft selection, weather and Water controls? | [Ordinary operation](../operations/pixelflyers-post976-owner-guide.md) |
 | Is wind a competing gas solver or a bounded aircraft field? | [Atmospheric ownership](../operations/pixelflyers-post976-atmospheric-recovery-001/atmosphere.md) |
 | Does advanced flight replace Arcadelander or raise the canvas cap? | [Design choices](../operations/pixelflyers-post976-atmospheric-recovery-001/README.md#exact-recovery-and-design-choices) |
+| Was takeoff followed by actual supported touchdown using ordinary controls? | [Measured Wisp departure and landing](../operations/pixelflyers-post976-atmospheric-recovery-001/takeoff-landing.md) |
 
 The [supplemental recovery questions](retrieval-questions-pixelflyers-post976.json)
 are additive; the original frozen population remains unchanged.

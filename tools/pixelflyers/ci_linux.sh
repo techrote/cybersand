@@ -44,10 +44,12 @@ pxf_manifest_status=0
 pxf_gallery_contract_status=0
 pxf_native_status=0
 pxf_atmosphere_status=0
+pxf_takeoff_status=0
 pxf_rendered_status=0
 pxf_live_status=0
 pxf_continuous_status=0
-python3 tools/pixelflyers/run_qualification.py --godot "$engine" --project godot --output "$evidence/evidence" --include-host --include-post976-preservation || pxf_application_status=$?
+python3 tools/pixelflyers/run_qualification.py --godot "$engine" --project godot --output "$evidence/evidence" --include-host --include-post976-preservation --include-post976-aircraft || pxf_application_status=$?
+python3 tools/pixelflyers/run_post976_takeoff_landing.py --godot "$engine" --project godot --output "$evidence/takeoff-landing" || pxf_takeoff_status=$?
 python3 tools/pixelflyers/test_native_manifest.py || pxf_manifest_status=$?
 python3 tools/pixelflyers/test_aerogenesis_gallery.py || pxf_gallery_contract_status=$?
 python3 tools/pixelflyers/run_native_qualification.py --compiler g++-13 --source-commit "$GITHUB_SHA" --output "$evidence/evidence" --build-dir "$RUNNER_TEMP/pixelflyers-native-tests" || pxf_native_status=$?
@@ -64,9 +66,9 @@ export LIBGL_ALWAYS_SOFTWARE=1
 xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/pixelflyers/run_rendered.py --godot "$engine" --project godot --output "$evidence/rendered" || pxf_rendered_status=$?
 xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/pixelflyers/run_live_rendered.py --godot "$engine" --project godot --output "$evidence/live-rendered" || pxf_live_status=$?
 xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/pixelflyers/run_post976_continuous.py --godot "$engine" --project godot --output "$evidence/continuous" || pxf_continuous_status=$?
-python3 - "$evidence/ci-gates.json" "$pxf_application_status" "$pxf_manifest_status" "$pxf_gallery_contract_status" "$pxf_native_status" "$pxf_atmosphere_status" "$pxf_rendered_status" "$pxf_live_status" "$pxf_continuous_status" <<'PY'
+python3 - "$evidence/ci-gates.json" "$pxf_application_status" "$pxf_manifest_status" "$pxf_gallery_contract_status" "$pxf_native_status" "$pxf_atmosphere_status" "$pxf_takeoff_status" "$pxf_rendered_status" "$pxf_live_status" "$pxf_continuous_status" <<'PY'
 import json,pathlib,sys
-status=dict(zip(('application','manifest','gallery_contract','native','atmosphere','rendered','live_input','continuous_input'),map(int,sys.argv[2:])))
+status=dict(zip(('application','manifest','gallery_contract','native','atmosphere','takeoff_landing','rendered','live_input','continuous_input'),map(int,sys.argv[2:])))
 result={'exit_codes':status,'passed':all(value==0 for value in status.values()),'disposition':'Experimental / Draft / HOLD'}
 pathlib.Path(sys.argv[1]).write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result))

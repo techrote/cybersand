@@ -130,6 +130,17 @@ The initial two-job attempt was killed for memory pressure; that failed build
 record is retained separately. The successful runtime enables the independent
 actual-engine campaign. This compilation is not the pinned hosted release gate.
 
+The follow-up library includes the independently reviewed current-capacity save
+prerequisite and has SHA-256
+`12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1`.
+It remains 9,354,120 bytes and uses original O3 with one job. Two compiler-killed
+attempts under reduced available memory are retained; the successful retry used
+explicit GCC compiler-memory parameters `ggc-min-expand=5` and
+`ggc-min-heapsize=8192` after redundant local runtime copies were deduplicated.
+No lower optimization level or source build-flag change was used. The
+[source/runtime summary](evidence/post976-local-b/diagnostic-runtime-persistence-identity.json)
+records the input hashes, exact compiler and attempt dispositions.
+
 The [mass-property synchronization contract](../../systems/pixelflyers-mass-properties.md)
 retains its exact Rapier source chain, earlier immediate-impulse failures and
 physical regression equations. A cached inverse value alone is insufficient
@@ -195,3 +206,24 @@ roster, generation/lifetime fences, existing boat flooding/dynamic mass paths,
 custom COM semantics and native material custody. The advanced rig must only be
 created through explicit aircraft selection; Arcadelander remains the ordinary
 STRATA flyer. Whole-application gameplay and portable evaluation remain required.
+
+## Ordinary rigid actor encounter
+
+The bounded follow-up on source `1968f2d2cb45e9ede1ac97e0305ecf46b6d1d7cf`
+and diagnostic native `12410b12…` passed 1,302 checks. One stock manual Wisp and
+the selectable passive barrel were initially placed in a compact native world.
+Ordinary P/W input produced a measured actor-pair collision at physical tick 41.
+The largest reported point impulse was 56.6294; the Wisp vertical speed changed
+from −104.320 to −51.347 cells/s and the barrel from +56.460 to −54.656 cells/s.
+Both remained finite through tick 131 after W was released. Observed thrust
+peaked at 759.911 against the stock limit 760, and aerodynamic drag remained
+active. No in-flight pose, velocity, sleep or gravity writes occurred. Default
+impact erosion was off: this is not damage or controlled recovery qualification.
+
+The first process was SIGKILL while the inherited fixture allocated a second
+Main while retaining its retired worker. The single retry released that
+observation reference after the existing teardown assertion and completed; no
+production code or physical threshold changed. Retired diagnostic source trees
+were also cleaned up during this period, so this is not an isolated memory-cost
+comparison. The complete identity and
+retained failure are in `evidence/post976-local-b/rigid-actor-contact-summary.json`.

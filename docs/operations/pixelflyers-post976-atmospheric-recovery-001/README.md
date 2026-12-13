@@ -84,24 +84,40 @@ and use full-precision JSON in both length admission and writing. The existing
 atomic container/version/material validation remains unchanged.
 
 The patch applies independently without aircraft dependencies. Header/material
-checks passed 21 cases and pinned 4.7 reproduced the rounding cause. The original
-full native fixture compilation was killed by the diagnostic host memory limit;
-its result remains unqualified until the new native build and hosted execution.
+checks passed 21 cases and pinned 4.7 reproduced the rounding cause. The rebuilt
+native codec subsequently passed 34 assertions, including complete 16 MiB
+material planes at both 8192 by 1024 and 4096 by 2048. The actual compact flight
+also saved and reopened damaged geometry, cargo, pending removed material and
+shared weather successfully. Earlier memory-killed compilation attempts remain
+recorded. Full native normal/sanitizer and hosted platform qualification are
+separate, still-pending gates at this checkpoint.
 This prerequisite is distinct from #1012's authored-reader helper; no unmerged
 #1012 implementation is consumed. It does not expand the admitted canvas limit.
 
 ## Implementation and qualification register
 
-| Capability | Implementation | Qualification at first integrated checkpoint |
+This checkpoint distinguishes implementation from executed local qualification,
+hosted package qualification and owner evaluation. The first integrated run
+retains its [19-pass / 10-fail record](../../research/pixelflyers/post976-local-first-pass.json).
+The [corrected application record](../../research/pixelflyers/post976-local-repaired.json)
+and [native/runtime evidence](../../research/pixelflyers/evidence/post976-local-b/README.md)
+identify subsequent source and bytes; they do not rewrite the original results.
+
+| Capability | Disposition | Executed evidence and remaining boundary |
 | --- | --- | --- |
-| Ten differentiated aircraft, material structures, mass/COM/inertia | Recovered native header and current actor adapters | Native structure and pure force checks passed; integrated runtime pending. |
-| Relative airflow, gusts, lift/drag, authored thermals and spatial fields | Recovered bounded atmosphere | Pinned 4.7 exact 8192-query comparison and 20,032 checks passed; coupled gameplay pending. |
-| Payload carriage, release/collection and changed mass | Recovered and generation-fenced | Original ownership tests recovered, including stop cancellation; integrated execution pending. |
-| Progressive damage, debris and damage-dependent flight | Recovered material owner and force paths | Native structural checks passed; actual impacts and post-impact handling pending. |
-| Wind Lab, weather controls, configuration, save/reopen | Adapted into current SharedWorkbench | Original controls/lifecycle/persistence witnesses recovered; actual execution pending. |
-| Seventeen authored environments and compact assessment route | Recovered; seven current canvases | Source available; original route failures remain open. |
-| Continuous ordinary input and actual screen capture | Scoped witness and hosted pipeline | Pending resulting-source execution. |
-| Reusable NPC/reactive actors | Existing actor catalogue and policy hooks retained | No comprehensive autonomous aircraft navigation programme claimed. |
+| Ten differentiated aircraft, structures, mass/COM/inertia | Implemented; component and local owner checks qualified | Native structure, force comparisons and ten-model startup/input integration passed. Complete resulting hosted application qualification remains separate. |
+| Relative airflow, gusts, lift/drag, authored thermals and spatial fields | Implemented; locally qualified in stated scope | Exact 8192-query comparison and 20,032 checks passed. Four-aircraft shared gust operation completed 6000 physical steps without owner faults. Historical sustained-route failures remain open. |
+| Payload carriage, native release and changed mass | Implemented; compact ordinary operation qualified locally | Nimbus emitted actual Water with a closed custody ledger and changed body mass. Unpiloted breached-compartment release also executed. Complete destination cargo delivery is not inferred from release. |
+| Structural damage, debris and changed flight authority | Implemented; partial physical qualification | Actual native wing/tail removal, fragment ownership, material conservation and Fire contact conversion passed. Controlled recovery after an in-flight collision remains unqualified. |
+| Wind Lab, weather controls and input ownership | Implemented; local integration qualified | Panel checks and 303 integration/input assertions passed, including reserved Workbench chords, release-to-rearm and ordinary Ctrl Pump. Rendered discoverability and actual screen capture await hosted execution. |
+| Persistent geometry, cargo, weather and material plane | Implemented; local round trips qualified | Complete principal binary planes passed 34 checks; the actual compact damaged-aircraft save/reopen passed within the 179-check application operation. Full principal running-World reopening is a separate host gate. |
+| Calm departure and controlled landing | Implemented; focused physical witness qualified locally | Stock manual Wisp uses only ordinary P/W keys over an actual native pad. The strengthened gate passed 7154 checks, with measured support impulse, 90 airborne hold steps and 60 settled landing steps; fixed-wing and weather landings remain separate. |
+| Aircraft versus ordinary rigid actor | Implemented; focused physical witness qualified locally | Stock Wisp and selectable passive barrel produced nonzero exact-pair solver impulse, followed by 90 finite physical steps with gravity and aerodynamics enabled. No structural-damage or controlled-recovery claim follows from this encounter. |
+| Pelican Water interaction | Experimental; original adverse result retained | Real flotation, load response and powered Water exit execute. Damaged float sits 8.58 cells deeper, but its 0.16595-radian angle change fails the original greater-than-0.2 threshold. No Water law or assertion was relaxed. |
+| Arcadelander and simpler flight | Preserved; existing local regressions passed | Six current boat/owner/legacy cases passed 1951 checks. The dedicated Arcadelander input/lifecycle process remains a distinct gate; 4LY tests are not substituted for it. |
+| Seventeen authored environments and compact assessment route | Implemented; experimental beyond executed witnesses | Seven admitted canvas sizes remain selectable. Current route arrival, severe-storm continuity and long-route endurance are not established by source recovery or gallery images. |
+| Continuous gameplay, renderer FPS and portable Windows evaluator | Implemented delivery pipeline; unresolved execution gates | Exact-source hosted builds, extracted application tests, independent captures and uncaptured performance measurement remain required. No historical binary is relabelled as the new evaluator. |
+| Reusable reactive/NPC integration | Existing catalogue and bounded policy hooks retained; experimental | Shared actor ownership is recovered. Autonomous route navigation and advanced NPC planning are deferred. |
 | Conserved gas/heat transfer, aircraft wakes, terrain-derived meteorology | Deferred | No competing solver or speculative material coupling introduced. |
 
 B's component verification includes 5,735,730 native structural assertions,
@@ -110,6 +126,25 @@ force checks and 4,500 exact legacy force comparisons. These are source-level
 component witnesses and do not qualify takeoff, landing, collisions or owner
 hardware. A's measured isolated atmosphere batches are documented separately;
 they are not renderer FPS or full-application performance.
+
+The corrected compact application passed 179 checks with pinned Godot 4.7 and
+native SHA-256 `12410b12b406bad710ab6d5f914060ca3f6c89774568959ea5ebb2590fa301a1`.
+This is a local original-O3 build with explicitly recorded GCC 14.2 diagnostic
+drift. In its 512 by 512 mixed material/aircraft World, four aircraft and one
+fragment completed 6000 physical steps (100 simulated seconds) in 104.823486
+wall seconds: 57.2391 semantic steps/second. Rapier step p50/p95/p99 was
+0.199/0.373/1.080 ms; worker step p50/p95/p99 was 3.735/5.568/7.605 ms. The native
+fresh-observation mean was 3.04056 ms across 4984 observed completions, with
+1014 missing native ticks explicitly retained. Godot tracked static allocation
+was 173,540,501 bytes initially and 177,505,201 bytes finally. These are neither
+process RSS nor rendered frame rate; atmospheric cost is measured separately.
+
+The [ground takeoff and landing record](takeoff-landing.md) retains both the first
+speculative-contact observation and the strengthened resolved-contact check. In
+the final focused trace, the Wisp approached actual positive-impulse touchdown
+at 5.131941 cells/second, then remained settled for 60 physical steps. One earlier
+unobserved step is disclosed; the approach and touchdown are adjacent completed
+steps. No body pose, velocity, sleep, gravity or solver state was written in flight.
 
 ## Source-matched execution and portable delivery
 
@@ -121,7 +156,8 @@ portable Windows application. It imports each clean project before scripting and
 rejects parse/script/load errors even when Godot returns zero.
 
 The original 29 application processes, seven current boat/roster/legacy/Arcadelander
-preservation processes, native normal/sanitizer population,
+preservation processes, additional rigid-actor encounter and takeoff/landing,
+native normal/sanitizer population,
 rendered Lab/Water/flight witnesses and continuous ordinary-input recording have
 separate receipts. Render FPS, native progress, physical steps, weather/mechanical
 costs and memory are recorded as distinct quantities. The actual viewport frames

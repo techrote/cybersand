@@ -218,6 +218,33 @@ func run(tree: SceneTree, check_callback: Callable) -> Dictionary:
 			_cancelled(host,ui,session,"unbound session epoch",generation,sequence)
 			_finish_step(session)
 			_held_rearm(host,session,"unbound session epoch")
+		if _drive(host,session):
+			var pump := InputEventKey.new()
+			pump.keycode = KEY_CTRL
+			pump.physical_keycode = KEY_CTRL
+			pump.ctrl_pressed = true
+			pump.pressed = true
+			var generation: int = session._generations[0]
+			_check(ui.pixel_flight.key(pump) and session._generations[0]==generation
+				and not session._commands[0].is_empty(),"ordinary Ctrl Pump retains the active aircraft lease")
+			_finish_step(session)
+		for code: Key in [KEY_S,KEY_K,KEY_F1]:
+			if not _drive(host,session): continue
+			var generation: int = session._generations[0]
+			var sequence: int = session._sequences[0]
+			var chord := InputEventKey.new()
+			chord.keycode = code
+			chord.physical_keycode = code
+			chord.ctrl_pressed = true
+			chord.pressed = true
+			Input.parse_input_event(chord)
+			Input.flush_buffered_events()
+			var label := "reserved Ctrl+"+OS.get_keycode_string(code)
+			_check(not ui.pixel_flight.key(chord),label+" falls through to the existing command owner")
+			_cancelled(host,ui,session,label,generation,sequence)
+			_finish_step(session)
+			_key(code,false)
+			_held_rearm(host,session,label)
 		ui.pixel_flight.pending = {"operation":"fixture_owned_transaction"}
 		_check(not ui.pixel_flight.experiment_control("thrust_response","prepare"),"busy Prepare is refused before staging")
 		_check(ui.pixel_flight._prepared_experiment.is_empty(),"refused Prepare leaves no staged experiment metadata")
