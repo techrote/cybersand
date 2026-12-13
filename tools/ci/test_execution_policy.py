@@ -45,6 +45,23 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(policy.case_seconds("test_pixelboats_breach_aperture"),
                          policy.watchdog_seconds("ordinary_case_seconds"))
 
+    def test_megaflora_performance_retains_original_growth_deadline(self):
+        # This exact named fixture allows 1800 seconds for growth alone,
+        # then exercises the existing cut, mature rest, live edit and reopen.
+        # Its former generic 1200-second parent killed healthy progress.
+        source = (policy.ROOT / "godot/tests/test_megaflora_performance_app.gd").read_text()
+        declared = re.search(r'play_window\("growth",int\(fixture.minimum_growth_ticks\),([0-9]+)\)', source)
+        self.assertIsNotNone(declared)
+        inner_seconds = int(declared.group(1))
+        self.assertEqual(inner_seconds, 1800)
+        self.assertEqual(policy.case_seconds("test_megaflora_performance_app", True),
+                         policy.complex_process_seconds())
+        self.assertGreater(policy.case_seconds("test_megaflora_performance_app", True), inner_seconds)
+        self.assertEqual(policy.case_seconds("test_megaflora002_app", True),
+                         policy.watchdog_seconds("graphical_case_seconds"))
+        self.assertEqual(policy.case_seconds("test_megaflora_performance_app_other", True),
+                         policy.watchdog_seconds("graphical_case_seconds"))
+
     def test_scale_enlarges_without_silent_shortening(self):
         with mock.patch.dict(os.environ, {policy.SCALE_ENV: "2"}):
             self.assertEqual(policy.watchdog_seconds("main_ack_seconds"), 1200)

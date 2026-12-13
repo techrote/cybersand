@@ -98,7 +98,8 @@ def case_seconds(name: str, requires_display: bool = False, *, complex_fixture: 
     # Tests with an internal whole-fixture watchdog must have a strictly larger
     # parent; ordinary rendered cases and scripts have distinct allowances.
     if (complex_fixture or name.startswith(("test_play_", "test_physical_", "test_liquid_", "test_lcb_"))
-            or name in {"profile_native_world", "profile_scheduler", "test_pixelboats_large_world"}):
+            or name in {"profile_native_world", "profile_scheduler", "test_pixelboats_large_world",
+                        "test_megaflora_performance_app"}):
         return complex_process_seconds()
     return watchdog_seconds("graphical_case_seconds" if requires_display else "ordinary_case_seconds")
 
