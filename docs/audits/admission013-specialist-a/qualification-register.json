@@ -1,6 +1,6 @@
 {
   "schema": "cybersand-admission013-native-wave-qualification-register-v2",
-  "last_observed_utc": "2026-12-13T00:44:46Z",
+  "last_observed_utc": "2026-12-13T00:50:54Z",
   "status": "QUALIFICATION_IN_PROGRESS_NOT_ADMISSION",
   "repository": "techrote/cybersand",
   "authority": {
@@ -2897,6 +2897,19 @@
       "raw_log_sha256": "97c8a136ed275ae3c69d85d458732be9e6a50cf7eaa4e68b5d81e3db07adf1e2",
       "inputs_receipt_sha256": "94d78488c2aac434248e8dfec465d590d1c397affcf6d282245892243db291e8",
       "evidence_location": "/workspace/scratch/698cb9f42565/evidence/runtime010-authentication/linux"
+    },
+    "raw_evidence_availability_after_environment_reset": {
+      "reset_utc": "2026-12-13T00:34:02Z",
+      "diagnostic_related_native_logs_recovered": false,
+      "genuine_linux_reciprocal_raw_log_recovered": false,
+      "complete_1215_original_context_archive_preserved_separately_by_principal": true,
+      "retained_observation_scope": "Published result counts, source/runtime identities and hashes remain recorded observations. Historical local file paths are no longer downloadable. Original/prepared/combined hosted Native and Wave raw logs remain published on this evidence branch.",
+      "equivalent_hosted_reciprocal_cases_pending": {
+        "frozen_pr": 990,
+        "run": 49039100239,
+        "linux_job": 150851884839,
+        "windows_job": 150851883049
+      }
     }
   },
   "deferred_unregistered_diagnostic": {
@@ -2909,7 +2922,8 @@
     "disposition": "Principal explicitly deferred this dormant, unregistered diagnostic to subsequent owner backlog; no admission pass credit is claimed.",
     "patch_sha256": "33003e9beea8188048dfcb2956d0177e8340f2ea73f037b5c4dfafe29e2296d4",
     "log_sha256": "1add46b6f96f30b56c721c8f3c781b872352020331d9ab8d618e4a497cf650b1",
-    "probe_binary_sha256": "93e87bfaef5789668aa447e4ac60fd226cf9c9d41c18aa057f5dbb9a0d5ce999"
+    "probe_binary_sha256": "93e87bfaef5789668aa447e4ac60fd226cf9c9d41c18aa057f5dbb9a0d5ce999",
+    "raw_local_log_recovered_after_reset": false
   },
   "reuse_selection_review": {
     "source": "37e41ca564ab738f78ed84ed5100939b227b21fa",
@@ -2990,7 +3004,8 @@
       }
     ],
     "matches_original_authenticated_producer_bytes": true,
-    "original_result_log_hashes_verified_by_c": 259
+    "original_result_log_hashes_verified_by_c": 259,
+    "specialist_c_immutable_register": "https://github.com/techrote/cybersand/blob/66f6796aa3fef61e95787b54aa21fef39191e9e4/docs/operations/final-repository-admission-013-godot-execution-register.json"
   },
   "retirement_controllers": {
     "failed_windows": {
