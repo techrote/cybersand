@@ -1,0 +1,19 @@
+{
+  "label": "reference-import",
+  "lane": "reference",
+  "mode": "",
+  "command": [
+    "D:\\a\\_temp\\godot\\Godot_v4.7-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "D:\\a\\cybersand\\cybersand\\build\\baseline010-water-reference\\original-922\\godot",
+    "--editor",
+    "--quit"
+  ],
+  "pass": true,
+  "returncode": 0,
+  "timed_out": false,
+  "owned_process_tree": true,
+  "stdout_sha256": "f1074b9d661c137d3115d540b6eddb0627f3f9b232d40c51d99c6ba1a6520304",
+  "elapsed_seconds": 13.218999999999994
+}

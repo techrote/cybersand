@@ -1,13 +1,13 @@
 {
   "schema": "cybersand-admission013-native-wave-qualification-register-v2",
-  "last_observed_utc": "2026-12-13T00:50:54Z",
+  "last_observed_utc": "2026-12-13T01:14:26Z",
   "status": "QUALIFICATION_IN_PROGRESS_NOT_ADMISSION",
   "repository": "techrote/cybersand",
   "authority": {
     "pr": 976,
-    "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
-    "tree": "b1d22cc7e825278dad9f53bda57741f223311335",
-    "previous_authoritative_head": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+    "head": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+    "tree": "980d1f12379312a9f14872667d22daf296bf085d",
+    "previous_authoritative_head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
     "initial_combined_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
     "initial_combined_tree": "160492eaec86b328453b2e96c35defc6a6161390"
   },
@@ -2954,37 +2954,614 @@
     ]
   },
   "publisher": {
-    "run": 49046832674,
-    "source": "10b73791605d174435101761bf69d1bb2cb4a6ff",
-    "status": "QUEUED",
-    "superseded_run": 49042530208,
-    "superseded_source": "37e41ca564ab738f78ed84ed5100939b227b21fa",
-    "superseded_completed_evidence": {
-      "linux_runtime_reuse": "SUCCESS",
-      "windows_runtime_reuse": "SUCCESS",
-      "linux_canonical_rows": 100,
-      "windows_canonical_rows": 100,
-      "canonical_registries_unchanged": true
-    },
-    "superseded_successes_not_relabelled_as_final_source": true
+    "run": 49049140728,
+    "source": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+    "tree": "980d1f12379312a9f14872667d22daf296bf085d",
+    "last_observed_utc": "2026-12-13T01:14:26Z",
+    "jobs": [
+      {
+        "id": 150873712898,
+        "name": "request",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49049140728,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Preserve the provider and source-custody controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Validate the explicit current-source request",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 150874769815,
+        "name": "canonical_windows",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 49049140728,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Preserve exact source bytes and long paths before checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Authenticate original engine and materialize retained source references",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Execute the complete unchanged original registry and source custody",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 6
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "pending",
+            "conclusion": null,
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null,
+            "number": 14
+          }
+        ]
+      },
+      {
+        "id": 150874769835,
+        "name": "runtime (linux)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49049140728,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Preserve exact source bytes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Prepare pinned compiler and dependency source",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5
+          },
+          {
+            "name": "Build the pinned Godot C++ dependency once",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6
+          },
+          {
+            "name": "Build genuine native and SWARM payloads with original custody",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7
+          },
+          {
+            "name": "Retrieve the explicitly pinned original runtime archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Verify complete inputs and retain the original producer identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          }
+        ]
+      },
+      {
+        "id": 150874769840,
+        "name": "runtime (windows)",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049140728,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150874769850,
+        "name": "canonical_linux",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049140728,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150874771420,
+        "name": "Diagnostic only - cold compact PAINT and mechanical startup",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 49049140728,
+        "logs_url": null,
+        "steps": null
+      }
+    ],
+    "published": false,
+    "all_old_evidence_preserved": true
   },
   "final_application_qualification": {
-    "pr": 994,
-    "source": "10b73791605d174435101761bf69d1bb2cb4a6ff",
-    "tree": "b1d22cc7e825278dad9f53bda57741f223311335",
-    "native_run": 49046953490,
-    "native_status": "QUEUED",
-    "wave_run": 49046953510,
-    "wave_status": "QUEUED",
-    "git_difference_from_combined_source": [
-      ".github/development-baseline010-request.json",
-      "godot/tests/test_workbench_water_composition_native.gd",
-      "tools/cumulative_mechanical/runtime-selection.json"
+    "pr": 996,
+    "source": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+    "tree": "980d1f12379312a9f14872667d22daf296bf085d",
+    "native_run": 49049202710,
+    "wave_run": 49049202628,
+    "last_observed_utc": "2026-12-13T01:14:26Z",
+    "native_jobs": [
+      {
+        "id": 150873905660,
+        "name": "Native evidence and provider policy",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Derive complete family and hosted job allowances",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Check hosted provider and evidence failure controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Preserve Native policy check results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Check out source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 150873906302,
+        "name": "ready validation scope",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150875074469,
+        "name": "Native family / asan-ubsan",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150875074496,
+        "name": "Native family / presentation-domain",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150875074532,
+        "name": "Native family / tsan",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150875074538,
+        "name": "Native family / native-normal",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150875074541,
+        "name": "Native family / soliding-normal",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150875074580,
+        "name": "Native family / soliding-asan",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150875074582,
+        "name": "Native family / worldgen",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 49049202710,
+        "logs_url": null,
+        "steps": null
+      }
     ],
-    "native_and_wave_source_tests_and_workflows_unchanged": true
+    "wave_jobs": [
+      {
+        "id": 150873903637,
+        "name": "Wave Flow tsan",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 49049202628,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run concurrent, conservation and C ABI regressions",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 3
+          },
+          {
+            "name": "Retain original source and sanitizer results",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          }
+        ]
+      },
+      {
+        "id": 150873903979,
+        "name": "Wave Flow normal",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49049202628,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run concurrent, conservation and C ABI regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Retain original source and sanitizer results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      },
+      {
+        "id": 150873904043,
+        "name": "Wave Flow asan-ubsan",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 49049202628,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run concurrent, conservation and C ABI regressions",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 3
+          },
+          {
+            "name": "Retain original source and sanitizer results",
+            "status": "pending",
+            "conclusion": null,
+            "number": 4
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          }
+        ]
+      },
+      {
+        "id": 150873904083,
+        "name": "Windows Wave Flow correctness",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49049202628,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Allow the original retained evidence paths before checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build and execute source-matched MSVC native suite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Build complete tick comparison executable",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6
+          },
+          {
+            "name": "Measure matched complete native ticks including negative results",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7
+          },
+          {
+            "name": "Retain Windows native evidence and available measurements",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 150873905503,
+        "name": "Paired default-off Water against accepted main",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 49049202628,
+        "logs_url": null,
+        "steps": null
+      }
+    ],
+    "native_complete": false,
+    "wave_complete": false,
+    "prior_source_successes_relabelled": false,
+    "difference_from_10b": [
+      ".github/development-baseline010-request.json",
+      "tools/ci/execution_policy.py",
+      "tools/ci/test_execution_policy.py",
+      "tools/water_dynamics/assess_cumulative_fidelity.py",
+      "tools/water_dynamics/test_development_fidelity.py"
+    ],
+    "compiled_runtime_inputs_remain_equal": true,
+    "global_tested_inputs_changed": true,
+    "exact_final_source_qualification_required": true
   },
   "runtime_to_regression_correspondence": {
-    "claim_scope": "Specialist C independently authenticated actual frozen990 receipts; source08087e3/tree160492 is retained separately from original producer5f588 and final10b.",
+    "claim_scope": "Specialist C independently authenticated actual frozen990 receipts; source08087e3/tree160492 is retained separately from original producer5f588 and final9c. These are actual runtime correspondence receipts, not final9c execution credit.",
     "linux_native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
     "windows_native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
     "linux_receipts": 2,
@@ -3410,13 +3987,457 @@
       "run": 49047174929,
       "job": 150867289226,
       "head": "913dfb7f53f08d59bc56cab34b297ab9ddc850b5",
-      "status": "QUEUED",
+      "status": "SUCCESS",
       "fixed_allowlist_unchanged": true,
       "prior_ordinary_receipt_required": true,
       "protected_pr976_head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
-      "protected_pr990_head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+      "protected_pr990_head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+      "actual_post_count": 6,
+      "all_six_http_statuses": 202,
+      "all_six_terminal_status": "completed",
+      "all_six_terminal_conclusion": "cancelled",
+      "completed_at": "2026-12-13T00:53:03.479301+00:00",
+      "artifact": {
+        "id": 16648295905,
+        "name": "admission013-force-retirement-49047174929-1",
+        "size_in_bytes": 570288,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16648295905",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16648295905/zip",
+        "expired": false,
+        "created_at": "2026-12-13T00:53:04Z",
+        "expires_at": "2027-03-13T00:43:17Z",
+        "updated_at": "2026-12-13T00:53:04Z",
+        "digest": "sha256:d7daae61f3cc3a02c886d6cdc60034f38b29b68ace6ed77c77c5680b63c19533",
+        "workflow_run": {
+          "id": 49047174929,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "admission/013-force-retire-obsolete-godot",
+          "head_sha": "913dfb7f53f08d59bc56cab34b297ab9ddc850b5"
+        }
+      },
+      "report": {
+        "allowlist": [
+          [
+            984,
+            49035796714,
+            "2a20689367b686054a93f213b583784aab8e32ad",
+            "admission/013-native-prepared"
+          ],
+          [
+            985,
+            49036246458,
+            "7ee29245b7153198b0708765711c5c137aedd6e2",
+            "admission/013-native-wave"
+          ],
+          [
+            986,
+            49036338234,
+            "c2fdfcca39c9cf6a96b91151bfff07fb75f9885f",
+            "admission/013-godot"
+          ],
+          [
+            987,
+            49036872303,
+            "a7771c986c010f28b21b6f6813fd7923110eb82c",
+            "qualification/admission013-render-a7771c98"
+          ],
+          [
+            988,
+            49036941371,
+            "c4f3ddce6c768fcc2c3325aabe1ece6a378d8022",
+            "admission/013-m5-original-context"
+          ],
+          [
+            989,
+            49037455550,
+            "5a22baa76f5519113d1a8802b5d453444cf79800",
+            "admission/013-godot-complete"
+          ]
+        ],
+        "authenticated_ordinary_cancellation": {
+          "all_six_requests_previously_accepted": true,
+          "artifact_id": 16646628112,
+          "artifact_sha256": "f0dc1d5c3aae6d3000cb8d29a11c2967fbc6f7881d4d629d72ea31370179db83",
+          "job_id": 150862001310,
+          "run_id": 49045563675
+        },
+        "completed_at": "2026-12-13T00:53:03.479301+00:00",
+        "controller_context": {
+          "GITHUB_EVENT_NAME": "pull_request",
+          "GITHUB_REF": "refs/pull/995/merge",
+          "GITHUB_REPOSITORY": "techrote/cybersand",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "49047174929",
+          "GITHUB_SHA": "948fdbb880941e2048fbfa56d4de4ffa8aa6443a",
+          "GITHUB_WORKFLOW_REF": "techrote/cybersand/.github/workflows/admission013-force-retire-superseded-godot.yml@refs/pull/995/merge"
+        },
+        "other_runs_modified": false,
+        "outcomes": [
+          {
+            "cancel_http_status": 202,
+            "cancel_requested_at": "2026-12-13T00:52:24.099127+00:00",
+            "cancel_response": {},
+            "expected_head": "2a20689367b686054a93f213b583784aab8e32ad",
+            "observed_conclusion": "cancelled",
+            "observed_status": "completed",
+            "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+            "pr": 984,
+            "pre_cancel_counts": {
+              "failure": 45,
+              "in_progress": 4,
+              "queued": 41,
+              "skipped": 2,
+              "success": 24
+            },
+            "protected_at_action": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "protected_before": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "request_kind": "force-cancel",
+            "run_id": 49035796714,
+            "started_at": "2026-12-13T00:52:17.267601+00:00"
+          },
+          {
+            "cancel_http_status": 202,
+            "cancel_requested_at": "2026-12-13T00:52:31.301668+00:00",
+            "cancel_response": {},
+            "expected_head": "7ee29245b7153198b0708765711c5c137aedd6e2",
+            "observed_conclusion": "cancelled",
+            "observed_status": "completed",
+            "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+            "pr": 985,
+            "pre_cancel_counts": {
+              "failure": 28,
+              "in_progress": 3,
+              "queued": 56,
+              "skipped": 2,
+              "success": 27
+            },
+            "protected_at_action": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "protected_before": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "request_kind": "force-cancel",
+            "run_id": 49036246458,
+            "started_at": "2026-12-13T00:52:24.454432+00:00"
+          },
+          {
+            "cancel_http_status": 202,
+            "cancel_requested_at": "2026-12-13T00:52:38.649902+00:00",
+            "cancel_response": {},
+            "expected_head": "c2fdfcca39c9cf6a96b91151bfff07fb75f9885f",
+            "observed_conclusion": "cancelled",
+            "observed_status": "completed",
+            "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+            "pr": 986,
+            "pre_cancel_counts": {
+              "failure": 30,
+              "in_progress": 1,
+              "queued": 42,
+              "skipped": 2,
+              "success": 41
+            },
+            "protected_at_action": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "protected_before": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "request_kind": "force-cancel",
+            "run_id": 49036338234,
+            "started_at": "2026-12-13T00:52:31.660195+00:00"
+          },
+          {
+            "cancel_http_status": 202,
+            "cancel_requested_at": "2026-12-13T00:52:45.979035+00:00",
+            "cancel_response": {},
+            "expected_head": "a7771c986c010f28b21b6f6813fd7923110eb82c",
+            "observed_conclusion": "cancelled",
+            "observed_status": "completed",
+            "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+            "pr": 987,
+            "pre_cancel_counts": {
+              "failure": 23,
+              "in_progress": 6,
+              "queued": 64,
+              "skipped": 2,
+              "success": 21
+            },
+            "protected_at_action": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "protected_before": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "request_kind": "force-cancel",
+            "run_id": 49036872303,
+            "started_at": "2026-12-13T00:52:38.955993+00:00"
+          },
+          {
+            "cancel_http_status": 202,
+            "cancel_requested_at": "2026-12-13T00:52:54.025903+00:00",
+            "cancel_response": {},
+            "expected_head": "c4f3ddce6c768fcc2c3325aabe1ece6a378d8022",
+            "observed_conclusion": "cancelled",
+            "observed_status": "completed",
+            "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+            "pr": 988,
+            "pre_cancel_counts": {
+              "failure": 19,
+              "in_progress": 5,
+              "queued": 214,
+              "skipped": 2,
+              "success": 28
+            },
+            "protected_at_action": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "protected_before": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "request_kind": "force-cancel",
+            "run_id": 49036941371,
+            "started_at": "2026-12-13T00:52:46.323547+00:00"
+          },
+          {
+            "cancel_http_status": 202,
+            "cancel_requested_at": "2026-12-13T00:53:00.973920+00:00",
+            "cancel_response": {},
+            "expected_head": "5a22baa76f5519113d1a8802b5d453444cf79800",
+            "observed_conclusion": "cancelled",
+            "observed_status": "completed",
+            "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+            "pr": 989,
+            "pre_cancel_counts": {
+              "failure": 7,
+              "in_progress": 3,
+              "queued": 76,
+              "skipped": 2,
+              "success": 28
+            },
+            "protected_at_action": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "protected_before": {
+              "976": {
+                "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+                "state": "open"
+              },
+              "990": {
+                "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+                "state": "open"
+              }
+            },
+            "request_kind": "force-cancel",
+            "run_id": 49037455550,
+            "started_at": "2026-12-13T00:52:54.399697+00:00"
+          }
+        ],
+        "protected_heads": {
+          "976": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "990": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+        },
+        "schema": "cybersand-admission013-obsolete-godot-force-retirement-v1",
+        "source_or_gate_modified": false,
+        "started_at": "2026-12-13T00:52:16.172222+00:00",
+        "status": "ACTUAL_OUTCOMES_RECORDED"
+      },
+      "other_runs_modified": false,
+      "source_or_gate_modified": false,
+      "pass_credit": false
     },
     "cancellation_is_not_pass_credit": true,
     "native_988_preserved": 49036941293
+  },
+  "superseded_application_qualification": [
+    {
+      "pr": 994,
+      "source": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+      "tree": "b1d22cc7e825278dad9f53bda57741f223311335",
+      "native_run": 49046953490,
+      "native_status": "QUEUED",
+      "wave_run": 49046953510,
+      "wave_status": "QUEUED",
+      "git_difference_from_combined_source": [
+        ".github/development-baseline010-request.json",
+        "godot/tests/test_workbench_water_composition_native.gd",
+        "tools/cumulative_mechanical/runtime-selection.json"
+      ],
+      "native_and_wave_source_tests_and_workflows_unchanged": true
+    }
+  ],
+  "publisher_history": [
+    {
+      "run": 49046832674,
+      "source": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+      "status": "QUEUED",
+      "superseded_run": 49042530208,
+      "superseded_source": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+      "superseded_completed_evidence": {
+        "linux_runtime_reuse": "SUCCESS",
+        "windows_runtime_reuse": "SUCCESS",
+        "linux_canonical_rows": 100,
+        "windows_canonical_rows": 100,
+        "canonical_registries_unchanged": true
+      },
+      "superseded_successes_not_relabelled_as_final_source": true
+    }
+  ],
+  "water_custody_successor": {
+    "correction_commit": "2913be7ad89d03c53709975d152d13331a536e1c",
+    "correction_tree": "f483450950999ad7270873cfb98ab10d9b2a2f11",
+    "classification": "apparatus",
+    "integrated_source": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+    "changed_files": [
+      "tools/water_dynamics/assess_cumulative_fidelity.py",
+      "tools/water_dynamics/test_development_fidelity.py"
+    ],
+    "validation": {
+      "observed_at_utc": "2026-12-13T01:07:21.156291+00:00",
+      "assessor_commit": "2913be7ad89d03c53709975d152d13331a536e1c",
+      "integrated_source": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "actual_evaluated_raw_source": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+      "actual_evaluated_raw_tree": "b8afbb6a3d2531737982215ae5995cb86deddb48",
+      "original_producer_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+      "original_producer_run": 49037959067,
+      "original_failed_artifact_id": 16646959329,
+      "original_archive_sha256": "57e38fe55ce89afab2889acf64b20bb18b00ffbeee73996f4844bf87dcd535ff",
+      "original_archive_bytes": 6789767,
+      "original_failed_assessment_retained": true,
+      "tests": {
+        "total": 15,
+        "exit_code": 0,
+        "raw_log_sha256": "683f2249b054c3c98d7b85fbe32236545e4017e6be42990a30f3ba1874a20a46"
+      },
+      "actual_eight_process_assessment": "PASS",
+      "strict_comparison_pass": false,
+      "owner_physical_acceptance": false,
+      "raw_evidence_relabelled_as_integrated_execution": false,
+      "old_review_unchanged": true,
+      "assessor_sha256": "88ad32c1e9d3fe092a1ad2e9fbed39baf66f429abe1d5c488ab6b3fce0805f68",
+      "test_source_sha256": "da7edb3b4314ea220442b35d32728730279bb08abc3698474b1ed1e5458700d8",
+      "original_raw_process_files": 22
+    },
+    "successor_adverse_controls": [
+      {
+        "name": "unrecognized_receipt_bytes",
+        "refused": true,
+        "reason": "Candidate producer receipt changed"
+      },
+      {
+        "name": "relabeled_producer",
+        "refused": true,
+        "reason": "Candidate producer receipt changed"
+      },
+      {
+        "name": "changed_native",
+        "refused": true,
+        "reason": "Candidate producer receipt changed"
+      },
+      {
+        "name": "missing_compiled_input",
+        "refused": true,
+        "reason": "Candidate producer receipt changed"
+      },
+      {
+        "name": "mutually_rewritten_trajectory",
+        "refused": true,
+        "reason": "Recorded original/current trajectory differs"
+      },
+      {
+        "name": "missing_original_apply",
+        "refused": true,
+        "reason": "Raw evidence population changed"
+      }
+    ],
+    "historical_review_sha256": "a3dfb9420c9169961a35ae9f573c6ba40a4186065e27d8adfdc82dae2ba8f75f",
+    "historical_review_changed": false,
+    "source_proof_file": "water-custody-readback/source-proof.json",
+    "original_failed_assessment": "water-custody-readback/original-failed-development-fidelity.json",
+    "original_failed_assessment_sha256": "7fa97a1ed51effdc4a5d4cb42959e12c7b2593c28191ab771af8b15ce23c47e3",
+    "physical_predicates_or_populations_weakened": false,
+    "final_source_receipts_required_separately": true
   }
 }

@@ -1,0 +1,9 @@
+{
+  "errors": [
+    "Candidate producer receipt changed"
+  ],
+  "owner_physical_acceptance": false,
+  "schema": "cumulative-010a-development-water-fidelity-v1",
+  "status": "FAIL",
+  "strict_comparison_pass": false
+}

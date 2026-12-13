@@ -1,0 +1,12 @@
+{
+  "sha": "9c579d002ec2e172825c08b323978b3ce38ad625",
+  "filename": "godot/scripts/main.gd",
+  "status": "modified",
+  "additions": 6,
+  "deletions": 1,
+  "changes": 7,
+  "blob_url": "https://github.com/techrote/cybersand/blob/10b73791605d174435101761bf69d1bb2cb4a6ff/godot%2Fscripts%2Fmain.gd",
+  "raw_url": "https://github.com/techrote/cybersand/raw/10b73791605d174435101761bf69d1bb2cb4a6ff/godot%2Fscripts%2Fmain.gd",
+  "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/godot%2Fscripts%2Fmain.gd?ref=10b73791605d174435101761bf69d1bb2cb4a6ff",
+  "patch": "@@ -5255,7 +5255,12 @@ func _capture_workbench_actor_frame(snapshot: CyberSimulationSnapshot, initial:\n \t\tvar rid: RID = bridge._body_rids[slot]\n \t\tvar pose := bridge.body_transform(slot)\n \t\tif not pose.is_finite() or not rid.is_valid(): continue\n-\t\tif initialized and (initial.display_poses[slot] != pose or initial.bodies[slot].instance_id != member.instance_id \\\n+\t\t# pack_sample() records a canonical rigid basis reconstructed from the\n+\t\t# actual server angle. Compare that same representation exactly; raw\n+\t\t# PhysicsServer bases can differ by a float ULP after reconstruction.\n+\t\t# The published owner pose below remains the unmodified server readback.\n+\t\tif initialized and (initial.display_poses[slot] != Transform2D(pose.get_rotation(),pose.origin) \\\n+\t\t\t\tor initial.bodies[slot].instance_id != member.instance_id \\\n \t\t\t\tor initial.bodies[slot].generation != member.generation):\n \t\t\tcontinue\n \t\tvar row := {\"instance_id\":member.instance_id,\"generation\":member.generation,\"slot\":slot,"
+}

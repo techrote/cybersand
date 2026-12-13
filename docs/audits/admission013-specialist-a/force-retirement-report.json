@@ -1,0 +1,308 @@
+{
+  "allowlist": [
+    [
+      984,
+      49035796714,
+      "2a20689367b686054a93f213b583784aab8e32ad",
+      "admission/013-native-prepared"
+    ],
+    [
+      985,
+      49036246458,
+      "7ee29245b7153198b0708765711c5c137aedd6e2",
+      "admission/013-native-wave"
+    ],
+    [
+      986,
+      49036338234,
+      "c2fdfcca39c9cf6a96b91151bfff07fb75f9885f",
+      "admission/013-godot"
+    ],
+    [
+      987,
+      49036872303,
+      "a7771c986c010f28b21b6f6813fd7923110eb82c",
+      "qualification/admission013-render-a7771c98"
+    ],
+    [
+      988,
+      49036941371,
+      "c4f3ddce6c768fcc2c3325aabe1ece6a378d8022",
+      "admission/013-m5-original-context"
+    ],
+    [
+      989,
+      49037455550,
+      "5a22baa76f5519113d1a8802b5d453444cf79800",
+      "admission/013-godot-complete"
+    ]
+  ],
+  "authenticated_ordinary_cancellation": {
+    "all_six_requests_previously_accepted": true,
+    "artifact_id": 16646628112,
+    "artifact_sha256": "f0dc1d5c3aae6d3000cb8d29a11c2967fbc6f7881d4d629d72ea31370179db83",
+    "job_id": 150862001310,
+    "run_id": 49045563675
+  },
+  "completed_at": "2026-12-13T00:53:03.479301+00:00",
+  "controller_context": {
+    "GITHUB_EVENT_NAME": "pull_request",
+    "GITHUB_REF": "refs/pull/995/merge",
+    "GITHUB_REPOSITORY": "techrote/cybersand",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "49047174929",
+    "GITHUB_SHA": "948fdbb880941e2048fbfa56d4de4ffa8aa6443a",
+    "GITHUB_WORKFLOW_REF": "techrote/cybersand/.github/workflows/admission013-force-retire-superseded-godot.yml@refs/pull/995/merge"
+  },
+  "other_runs_modified": false,
+  "outcomes": [
+    {
+      "cancel_http_status": 202,
+      "cancel_requested_at": "2026-12-13T00:52:24.099127+00:00",
+      "cancel_response": {},
+      "expected_head": "2a20689367b686054a93f213b583784aab8e32ad",
+      "observed_conclusion": "cancelled",
+      "observed_status": "completed",
+      "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+      "pr": 984,
+      "pre_cancel_counts": {
+        "failure": 45,
+        "in_progress": 4,
+        "queued": 41,
+        "skipped": 2,
+        "success": 24
+      },
+      "protected_at_action": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "protected_before": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "request_kind": "force-cancel",
+      "run_id": 49035796714,
+      "started_at": "2026-12-13T00:52:17.267601+00:00"
+    },
+    {
+      "cancel_http_status": 202,
+      "cancel_requested_at": "2026-12-13T00:52:31.301668+00:00",
+      "cancel_response": {},
+      "expected_head": "7ee29245b7153198b0708765711c5c137aedd6e2",
+      "observed_conclusion": "cancelled",
+      "observed_status": "completed",
+      "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+      "pr": 985,
+      "pre_cancel_counts": {
+        "failure": 28,
+        "in_progress": 3,
+        "queued": 56,
+        "skipped": 2,
+        "success": 27
+      },
+      "protected_at_action": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "protected_before": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "request_kind": "force-cancel",
+      "run_id": 49036246458,
+      "started_at": "2026-12-13T00:52:24.454432+00:00"
+    },
+    {
+      "cancel_http_status": 202,
+      "cancel_requested_at": "2026-12-13T00:52:38.649902+00:00",
+      "cancel_response": {},
+      "expected_head": "c2fdfcca39c9cf6a96b91151bfff07fb75f9885f",
+      "observed_conclusion": "cancelled",
+      "observed_status": "completed",
+      "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+      "pr": 986,
+      "pre_cancel_counts": {
+        "failure": 30,
+        "in_progress": 1,
+        "queued": 42,
+        "skipped": 2,
+        "success": 41
+      },
+      "protected_at_action": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "protected_before": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "request_kind": "force-cancel",
+      "run_id": 49036338234,
+      "started_at": "2026-12-13T00:52:31.660195+00:00"
+    },
+    {
+      "cancel_http_status": 202,
+      "cancel_requested_at": "2026-12-13T00:52:45.979035+00:00",
+      "cancel_response": {},
+      "expected_head": "a7771c986c010f28b21b6f6813fd7923110eb82c",
+      "observed_conclusion": "cancelled",
+      "observed_status": "completed",
+      "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+      "pr": 987,
+      "pre_cancel_counts": {
+        "failure": 23,
+        "in_progress": 6,
+        "queued": 64,
+        "skipped": 2,
+        "success": 21
+      },
+      "protected_at_action": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "protected_before": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "request_kind": "force-cancel",
+      "run_id": 49036872303,
+      "started_at": "2026-12-13T00:52:38.955993+00:00"
+    },
+    {
+      "cancel_http_status": 202,
+      "cancel_requested_at": "2026-12-13T00:52:54.025903+00:00",
+      "cancel_response": {},
+      "expected_head": "c4f3ddce6c768fcc2c3325aabe1ece6a378d8022",
+      "observed_conclusion": "cancelled",
+      "observed_status": "completed",
+      "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+      "pr": 988,
+      "pre_cancel_counts": {
+        "failure": 19,
+        "in_progress": 5,
+        "queued": 214,
+        "skipped": 2,
+        "success": 28
+      },
+      "protected_at_action": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "protected_before": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "request_kind": "force-cancel",
+      "run_id": 49036941371,
+      "started_at": "2026-12-13T00:52:46.323547+00:00"
+    },
+    {
+      "cancel_http_status": 202,
+      "cancel_requested_at": "2026-12-13T00:53:00.973920+00:00",
+      "cancel_response": {},
+      "expected_head": "5a22baa76f5519113d1a8802b5d453444cf79800",
+      "observed_conclusion": "cancelled",
+      "observed_status": "completed",
+      "outcome": "FORCE_CANCEL_REQUEST_ACCEPTED",
+      "pr": 989,
+      "pre_cancel_counts": {
+        "failure": 7,
+        "in_progress": 3,
+        "queued": 76,
+        "skipped": 2,
+        "success": 28
+      },
+      "protected_at_action": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "protected_before": {
+        "976": {
+          "head": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+          "state": "open"
+        },
+        "990": {
+          "head": "a9edbee99d3619c029d5c2604d055d0e9b1490bb",
+          "state": "open"
+        }
+      },
+      "request_kind": "force-cancel",
+      "run_id": 49037455550,
+      "started_at": "2026-12-13T00:52:54.399697+00:00"
+    }
+  ],
+  "protected_heads": {
+    "976": "10b73791605d174435101761bf69d1bb2cb4a6ff",
+    "990": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+  },
+  "schema": "cybersand-admission013-obsolete-godot-force-retirement-v1",
+  "source_or_gate_modified": false,
+  "started_at": "2026-12-13T00:52:16.172222+00:00",
+  "status": "ACTUAL_OUTCOMES_RECORDED"
+}

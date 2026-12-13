@@ -1,0 +1,19 @@
+{
+  "label": "candidate-import",
+  "lane": "candidate",
+  "mode": "",
+  "command": [
+    "D:\\a\\_temp\\godot\\Godot_v4.7-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "D:\\a\\cybersand\\cybersand\\godot",
+    "--editor",
+    "--quit"
+  ],
+  "pass": true,
+  "returncode": 0,
+  "timed_out": false,
+  "owned_process_tree": true,
+  "stdout_sha256": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9",
+  "elapsed_seconds": 14.328000000000031
+}

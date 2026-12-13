@@ -1,0 +1,32 @@
+[
+  {
+    "name": "unrecognized_receipt_bytes",
+    "refused": true,
+    "reason": "Candidate producer receipt changed"
+  },
+  {
+    "name": "relabeled_producer",
+    "refused": true,
+    "reason": "Candidate producer receipt changed"
+  },
+  {
+    "name": "changed_native",
+    "refused": true,
+    "reason": "Candidate producer receipt changed"
+  },
+  {
+    "name": "missing_compiled_input",
+    "refused": true,
+    "reason": "Candidate producer receipt changed"
+  },
+  {
+    "name": "mutually_rewritten_trajectory",
+    "refused": true,
+    "reason": "Recorded original/current trajectory differs"
+  },
+  {
+    "name": "missing_original_apply",
+    "refused": true,
+    "reason": "Raw evidence population changed"
+  }
+]

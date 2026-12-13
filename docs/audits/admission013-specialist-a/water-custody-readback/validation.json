@@ -1,0 +1,26 @@
+{
+  "observed_at_utc": "2026-12-13T01:07:21.156291+00:00",
+  "assessor_commit": "2913be7ad89d03c53709975d152d13331a536e1c",
+  "integrated_source": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+  "actual_evaluated_raw_source": "37e41ca564ab738f78ed84ed5100939b227b21fa",
+  "actual_evaluated_raw_tree": "b8afbb6a3d2531737982215ae5995cb86deddb48",
+  "original_producer_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+  "original_producer_run": 49037959067,
+  "original_failed_artifact_id": 16646959329,
+  "original_archive_sha256": "57e38fe55ce89afab2889acf64b20bb18b00ffbeee73996f4844bf87dcd535ff",
+  "original_archive_bytes": 6789767,
+  "original_failed_assessment_retained": true,
+  "tests": {
+    "total": 15,
+    "exit_code": 0,
+    "raw_log_sha256": "683f2249b054c3c98d7b85fbe32236545e4017e6be42990a30f3ba1874a20a46"
+  },
+  "actual_eight_process_assessment": "PASS",
+  "strict_comparison_pass": false,
+  "owner_physical_acceptance": false,
+  "raw_evidence_relabelled_as_integrated_execution": false,
+  "old_review_unchanged": true,
+  "assessor_sha256": "88ad32c1e9d3fe092a1ad2e9fbed39baf66f429abe1d5c488ab6b3fce0805f68",
+  "test_source_sha256": "da7edb3b4314ea220442b35d32728730279bb08abc3698474b1ed1e5458700d8",
+  "original_raw_process_files": 22
+}
