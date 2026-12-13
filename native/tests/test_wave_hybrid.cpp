@@ -1,0 +1,152 @@
+// WAVEFLOW-HYBRID-HYDRODYNAMICS-004 (#1015): native contract of the opt-in
+// hybrid Wave candidate. Exact conservation, worker-count determinism,
+// typed refusal, explicit persistence refusal, edits/region pause, and that
+// a hybrid-off World keeps the Wave law byte for byte.
+#include "cybersand/world.hpp"
+
+#include <cstdint>
+#include <cstdio>
+#include <functional>
+#include <optional>
+#include <span>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using namespace cybersand;
+
+namespace {
+int failures = 0, tests = 0;
+void check(bool ok, const std::string& what) {
+    if (!ok) { ++failures; std::printf("FAIL %s\n", what.c_str()); }
+}
+
+WorldConfig config(std::uint32_t workers, bool hybrid) {
+    WorldConfig c;
+    c.maximum_chunk_count = 128;
+    c.active_chunk_capacity = 128;
+    c.initial_chunk_reserve = 64;
+    c.worker_threads = workers;
+    c.parallel_job_threshold = 2;
+    auto request = LiquidSolverPolicy::default_request();
+    request[21] = 1;
+    request[22] = 0;
+    const auto decoded = LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
+    if (!decoded.accepted()) throw std::runtime_error("policy refused");
+    c.liquid_solver_policy = *decoded.policy;
+    auto& w = c.wave_flow;
+    w.enabled = true; w.substeps = 2; w.deep_gain = 32; w.floor_gain = 1024; w.flux_smoothing = 64;
+    w.coast = 32; w.damp_shift = 16; w.calm_damp_shift = 8; w.calm = 128; w.stick = 128; w.sleep_after = 90;
+    w.spill.enabled = true; w.spill.draw = 127; w.spill.deep_draw = 64; w.spill.launch_budget = 0;
+    w.hybrid.enabled = hybrid ? 1 : 0;
+    return c;
+}
+
+void rect(World& w, int x, int y, int width, int height, Material m) {
+    for (int yy = y; yy < y + height; ++yy) for (int xx = x; xx < x + width; ++xx) w.set(xx, yy, m);
+}
+
+// Reservoir on a ledge that spans chunk seams, released over a drop, with a
+// floor drain and a submerged channel: brink, curtain, drain and pressure paths.
+void build(World& w) {
+    rect(w, 0, 0, 4, 300, Material::Wall);
+    rect(w, 296, 0, 4, 300, Material::Wall);
+    rect(w, 0, 292, 300, 8, Material::Wall);
+    rect(w, 0, 140, 150, 4, Material::Wall);
+    rect(w, 4, 80, 146, 60, Material::Water);
+    rect(w, 200, 200, 4, 92, Material::Wall);
+    rect(w, 204, 240, 92, 52, Material::Water);
+}
+
+std::uint64_t total(const World& w) {
+    const auto l = w.quantity_ledger();
+    return l.water_visible + l.water_overfill + l.water_ballistic;
+}
+
+struct Run { std::vector<std::uint64_t> hashes; std::uint64_t quantity = 0; };
+
+Run run(std::uint32_t workers, bool hybrid, int ticks, const std::function<void(World&, int)>& edit = {}) {
+    World w(config(workers, hybrid));
+    build(w);
+    Run r;
+    for (int t = 0; t < ticks; ++t) {
+        if (edit) edit(w, t);
+        // Owner edits may legitimately add or erase Water; each tick must conserve.
+        const auto start = total(w);
+        (void)w.tick();
+        if (t % 20 == 19) r.hashes.push_back(w.state_hash() ^ (w.physical_state_hash() * 31U));
+        check(total(w) == start, "quantity conserved at tick " + std::to_string(t) + (hybrid ? " (hybrid)" : ""));
+        if (total(w) != start) break;
+    }
+    r.quantity = total(w);
+    return r;
+}
+
+void test(const char* name, const std::function<void()>& body) {
+    ++tests;
+    const auto before = failures;
+    try { body(); } catch (const std::exception& e) { check(false, std::string(name) + ": threw " + e.what()); }
+    std::printf("%s %s\n", failures == before ? "PASS" : "FAIL", name);
+}
+} // namespace
+
+int main() {
+    test("hybrid conserves and is identical for 1, 2, 4 and 6 workers", [] {
+        const auto one = run(1, true, 240);
+        for (const std::uint32_t workers : {2U, 4U, 6U}) {
+            const auto other = run(workers, true, 240);
+            check(other.hashes == one.hashes, "hybrid trace differs with " + std::to_string(workers) + " workers");
+        }
+    });
+    test("hybrid changes the law and hybrid-off keeps it", [] {
+        const auto on = run(4, true, 120), off = run(4, false, 120);
+        check(on.hashes != off.hashes, "hybrid had no effect");
+        // Default-constructed hybrid block is off: the config compares equal to
+        // a World that never mentions it, so every earlier hash path is unchanged.
+        auto plain = config(1, false);
+        WaveHybridConfig zero{};
+        check(plain.wave_flow.hybrid == zero && zero.enabled == 0, "hybrid default is not off");
+    });
+    test("hybrid survives edits and a paused region", [] {
+        const auto edits = [](World& w, int t) {
+            if (t == 30) rect(w, 150, 120, 2, 20, Material::Wall);   // block the brink
+            if (t == 60) rect(w, 150, 120, 2, 20, Material::Empty);  // reopen it
+            if (t == 90) rect(w, 60, 60, 10, 10, Material::Water);   // paint into the air
+            if (t == 100) w.set_simulation_region(RectI64{0, 0, 128, 300});
+            if (t == 140) w.set_simulation_region(std::nullopt);
+        };
+        const auto a = run(1, true, 200, edits), b = run(6, true, 200, edits);
+        check(a.hashes == b.hashes, "edited hybrid trace differs between 1 and 6 workers");
+    });
+    test("hybrid refuses invalid tuning and reports no continuation", [] {
+        const auto refuses = [](const std::function<void(WorldConfig&)>& change) {
+            auto c = config(1, true);
+            change(c);
+            try { World w(c); } catch (const std::invalid_argument&) { return true; }
+            return false;
+        };
+        check(refuses([](WorldConfig& c) { c.wave_flow.spill.enabled = false; }), "hybrid without spill admitted");
+        check(refuses([](WorldConfig& c) { c.wave_flow.hybrid.enabled = 2; }), "hybrid enabled=2 admitted");
+        check(refuses([](WorldConfig& c) { c.wave_flow.hybrid.gravity = 0; }), "zero gravity admitted");
+        check(refuses([](WorldConfig& c) { c.wave_flow.hybrid.vmax = 300; }), "vmax above 255 admitted");
+        check(refuses([](WorldConfig& c) { c.wave_flow.hybrid.share_shift = 3; }), "share shift 3 admitted");
+        check(refuses([](WorldConfig& c) { c.wave_flow.hybrid.compress = 0; }), "zero compress admitted");
+        World hybrid(config(1, true)), plain(config(1, false));
+        check(hybrid.physical_state_format_version() == 0U, "hybrid World claims exact persistence");
+        check(plain.physical_state_format_version() == 6U, "plain Wave World lost its continuation format");
+    });
+    test("hybrid drains a ledge faster than the matched spill law", [] {
+        const auto upstream = [](bool hybrid) {
+            World w(config(4, hybrid));
+            build(w);
+            for (int t = 0; t < 300; ++t) (void)w.tick();
+            return w.water_quantity({0, 0, 150, 140});
+        };
+        const auto with = upstream(true), without = upstream(false);
+        std::printf("  ledge Water after 300 ticks: hybrid %llu, spill %llu units\n",
+                    static_cast<unsigned long long>(with), static_cast<unsigned long long>(without));
+        check(with < without, "hybrid did not drain the ledge faster");
+    });
+    std::printf("WAVE_HYBRID: %d tests; %d failures\n", tests, failures);
+    return failures == 0 ? 0 : 1;
+}

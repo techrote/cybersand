@@ -49,12 +49,23 @@ struct World::WaveChunk {
     // Spill only: depth code of a wet cell that nothing supports (it is falling).
     // Such a cell carries no hydrostatic head and never reports kFull.
     static constexpr std::uint8_t kFalling = 6;
-    explicit WaveChunk(std::size_t count, std::size_t columns, bool smooth)
-        : flux(count, 0), prior_flux(smooth ? count : 0U), weight(count, 0), meta(count, 0), dry(columns, 0), inert_columns(columns, 0) {}
+    explicit WaveChunk(std::size_t count, std::size_t columns, bool smooth, bool hybrid = false)
+        : flux(count, 0), prior_flux(smooth ? count : 0U), weight(count, 0), meta(count, 0),
+          vx(hybrid ? count : 0U, 0), vy(hybrid ? count : 0U, 0), fv(hybrid ? count : 0U, 0),
+          scale(hybrid ? count : 0U, kScaleOne), rscale(hybrid ? count : 0U, kScaleOne),
+          dry(columns, 0), inert_columns(columns, 0) {}
+    static constexpr std::uint32_t kScaleOne = 65536;
     std::vector<std::int32_t> flux;   // authoritative: retained flux through the right face
     std::vector<std::int32_t> prior_flux; // derived snapshot, refilled by the column pass before every flux pass
     std::vector<std::int32_t> weight; // derived: head above the cell floor, in mass units
     std::vector<std::uint8_t> meta;   // derived: gain code, full, solid, wet
+    // #1015 hybrid only (empty otherwise). vx/vy/scale are authoritative state;
+    // fv is written by the flux pass and read by the following apply pass.
+    std::vector<std::int16_t> vx;     // falling Water horizontal velocity, 1/256 cell per round
+    std::vector<std::uint8_t> vy;     // falling Water fall speed, 1/16 cell per round
+    std::vector<std::int16_t> fv;     // velocity carried by this round's right-face transfer, 1/256 cell per round
+    std::vector<std::uint32_t> scale; // reconcile factor (q16) for this cell's outgoing faces
+    std::vector<std::uint32_t> rscale; // reconcile factor (q16) for faces filling this open cell
     Chunk* left = nullptr;            // solved neighbours this tick, else null
     Chunk* right = nullptr;
     Chunk* above = nullptr;           // resident neighbour, solved or not
@@ -154,6 +165,7 @@ struct World::WaveState {
     struct Scratch {
         std::vector<std::int32_t> mass, weight;
         std::vector<std::uint8_t> flags;
+        std::vector<std::int32_t> hvx, hvy; // #1015 hybrid: per-row velocity carried through the settle
         std::vector<Launch> launch;      // fixed capacity; filled only in the last round
         std::uint64_t launch_overflow = 0;
 
@@ -326,6 +338,16 @@ void World::validate_wave_flow_config() const {
             tune.spill.coyote_ticks < 0 || tune.spill.coyote_ticks > 8 ||
             tune.spill.full_face < 0 || tune.spill.full_face > 1)
             throw std::invalid_argument("wave_flow spill tuning outside native bounds");
+    }
+    if (tune.hybrid.enabled != 0) {
+        const auto& h = tune.hybrid;
+        if (h.enabled != 1 || !tune.spill.enabled)
+            throw std::invalid_argument("wave_flow hybrid requires enabled=1 and spill");
+        if (h.coast < 1 || h.coast > 65535 || h.face_shift < 0 || h.face_shift > 8 || h.gravity < 1 || h.gravity > 64 ||
+            h.launch < 0 || h.launch > 255 || h.vmax < 16 || h.vmax > 255 || h.carry < 0 || h.carry > 512 ||
+            h.drag < 0 || h.drag > 256 || h.receive_shift < 0 || h.receive_shift > 2 ||
+            h.compress < 1 || h.compress > 65535 || h.compress_deep < 1 || h.compress_deep > 65535 || h.share_shift < 0 || h.share_shift > 2)
+            throw std::invalid_argument("wave_flow hybrid tuning outside native bounds");
     }
     if (config_.backend != SimulationBackend::PhasedInPlace)
         throw std::invalid_argument("wave_flow requires the phased in-place backend");
@@ -512,6 +534,13 @@ void World::hash_wave_state(std::uint64_t& hash) const {
         }
         hash_wave_discharge(hash, tune.spill, ballistic_parcels_);
     }
+    const bool hybrid = tune.hybrid.enabled != 0;
+    if (hybrid) {
+        for (const char c : std::string_view{"wave-hybrid-1015-v1"}) hash_byte(hash, static_cast<std::uint8_t>(c));
+#define CYBERSAND_HASH_HYBRID(F) hash_integer(hash, tune.hybrid.F);
+        WAVE_HYBRID_FIELDS(CYBERSAND_HASH_HYBRID)
+#undef CYBERSAND_HASH_HYBRID
+    }
     hash_integer(hash, wave_->round);
     std::vector<ChunkCoord> coordinates;
     coordinates.reserve(chunks_.size());
@@ -535,6 +564,12 @@ void World::hash_wave_state(std::uint64_t& hash) const {
             hash_integer(hash, wave.flux[i]);
             hash_integer(hash, wave.weight[i]);
             hash_integer(hash, wave.meta[i]);
+            if (hybrid) {
+                hash_integer(hash, wave.vx[i]);
+                hash_integer(hash, wave.vy[i]);
+                hash_integer(hash, wave.scale[i]);
+                hash_integer(hash, wave.rscale[i]);
+            }
         }
     }
 }
@@ -546,6 +581,12 @@ void World::reset_wave_cell(std::int64_t x, std::int64_t y) noexcept {
         chunk->wave->flux[at.index] = 0;
         chunk->wave->weight[at.index] = 0;
         chunk->wave->meta[at.index] = 0;
+        if (!chunk->wave->vx.empty()) {
+            chunk->wave->vx[at.index] = 0;
+            chunk->wave->vy[at.index] = 0;
+            chunk->wave->scale[at.index] = WaveChunk::kScaleOne;
+            chunk->wave->rscale[at.index] = WaveChunk::kScaleOne;
+        }
         wake_wave_chunk(*chunk);
     }
     if (x == std::numeric_limits<std::int64_t>::min()) return;
@@ -617,6 +658,12 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     };
     const bool spill = config_.wave_flow.spill.enabled;
     const auto fall = spill ? config_.wave_flow.spill.fall : 1;
+    const auto& hyb = config_.wave_flow.hybrid;
+    const bool hybrid = hyb.enabled != 0;
+    // Spill and the hybrid both let loose Water fall several cells per round.
+    const bool multi = fall != 1 || hybrid;
+    auto* const hvx = hybrid ? scratch.hvx.data() : nullptr;
+    auto* const hvy = hybrid ? scratch.hvy.data() : nullptr;
     std::uint64_t falling_units = 0, falling_cells = 0;
     // Body masks: only the rows of this strip inside the mask region are probed.
     const auto& mask = transient_obstacles_->region;
@@ -817,11 +864,24 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 const auto base = static_cast<std::size_t>(c) * static_cast<std::size_t>(size);
                 std::fill_n(mass + base + ly0, ly1 - ly0, 0);
                 std::fill_n(flags + base + ly0, ly1 - ly0, std::uint8_t{0});
+                if (hybrid) {
+                    std::fill_n(hvx + base + ly0, ly1 - ly0, 0);
+                    std::fill_n(hvy + base + ly0, ly1 - ly0, 0);
+                }
                 return;
             }
             const auto* cells = chunk.cells.data() + lx;
             const auto* meta = chunk.wave->meta.data() + lx;
             const auto base = static_cast<std::int32_t>(c) * size;
+            if (hybrid) {
+                const auto* svx = chunk.wave->vx.data() + lx;
+                const auto* svy = chunk.wave->vy.data() + lx;
+                for (std::int32_t ly = ly0; ly < ly1; ++ly) {
+                    const auto at = static_cast<std::size_t>(ly) * static_cast<std::size_t>(size);
+                    hvx[base + ly] = svx[at];
+                    hvy[base + ly] = svy[at];
+                }
+            }
             for (std::int32_t ly = ly0; ly < ly1; ++ly) {
                 const auto& cell = cells[static_cast<std::size_t>(ly) * static_cast<std::size_t>(size)];
                 const auto material = cell.material_value();
@@ -886,6 +946,25 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                     carry = 0;
                 }
             };
+            // Hybrid: each loose cell falls its own carried speed (at least one
+            // cell), with a stateless position/round dither for the fraction.
+            const auto row_fall = [&](std::int32_t r) noexcept {
+                if (!hybrid) return fall;
+                auto k = static_cast<std::uint32_t>(origin_x + lx) * 2654435761U;
+                k ^= static_cast<std::uint32_t>(origin_y + r) * 40503U + state.round * 2246822519U;
+                k ^= k >> 13;
+                k *= 0x5bd1e995U;
+                const auto d = (hvy[r] + static_cast<std::int32_t>((k >> 9) & 15U)) >> 4;
+                return std::max(1, d);
+            };
+            // Momentum is mass-weighted where falling Water merges.
+            const auto merge = [&](std::int32_t into, std::int32_t from, std::int32_t moved) noexcept {
+                const auto held = static_cast<std::int64_t>(mass[into]);
+                if (held <= 0) { hvx[into] = hvx[from]; hvy[into] = hvy[from]; return; }
+                const auto total = held + moved;
+                hvx[into] = static_cast<std::int32_t>((hvx[into] * held + static_cast<std::int64_t>(hvx[from]) * moved) / total);
+                hvy[into] = static_cast<std::int32_t>((hvy[into] * held + static_cast<std::int64_t>(hvy[from]) * moved) / total);
+            };
             const auto settle_row = [&](std::int32_t r) {
                 if (mass[r] < 0) {
                     retain_overfill(r + 1, segment_bottom);
@@ -898,18 +977,22 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 carry = 0;
                 // Spill lets loose liquid fall `fall` cells per round: `dst` then
                 // stays the lowest free cell of the open run instead of the nearest.
-                if (amount == 0) { if (fall == 1 || dst <= r) dst = r; chain = false; return; }
-                if (dst > r && !chain) dst = std::min(dst, r + fall);
+                if (amount == 0) { if (!multi || dst <= r) dst = r; chain = false; return; }
+                if (dst > r && !chain) dst = std::min(dst, r + row_fall(r));
                 while (dst > r && amount > 0) {
                     const auto room = maximum - mass[dst];
                     if (room <= 0) { --dst; continue; }
                     const auto moved = static_cast<std::int32_t>(std::min(amount, static_cast<std::int64_t>(room)));
+                    if (hybrid) merge(dst, r, moved);
                     mass[dst] += moved;
                     amount -= moved;
                 }
                 // What follows lands on top of what just landed, not beside its source.
-                while (fall != 1 && dst > r && mass[dst] >= maximum) --dst;
-                mass[r] = static_cast<std::int32_t>(std::min(amount, static_cast<std::int64_t>(maximum)));
+                while (multi && dst > r && mass[dst] >= maximum) --dst;
+                // Hybrid: falling Water keeps its own excess and falls with it;
+                // carrying it up the run would raise a geyser above a drain.
+                const bool falling_excess = hybrid && hvy[r] > 0 && dst > r;
+                mass[r] = static_cast<std::int32_t>(std::min(amount, static_cast<std::int64_t>(falling_excess ? 65535 : maximum)));
                 carry = amount - mass[r];
                 chain = flags[r] != 0U;
                 if (dst <= r || mass[dst] >= maximum) dst = mass[r] < maximum ? r : -1;
@@ -942,12 +1025,23 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 bool support = true;
                 for (auto r = rows - 1; r >= trim; --r) {
                     weight[r] = 0;
-                    if (mass[r] < 0) { support = true; continue; }
-                    if (mass[r] == 0) { support = false; continue; }
+                    if (mass[r] <= 0) {
+                        support = mass[r] < 0;
+                        if (hybrid) hvx[r] = hvy[r] = 0;
+                        continue;
+                    }
                     if (!support) {
                         weight[r] = 1;
                         falling_units += static_cast<std::uint64_t>(mass[r]);
                         ++falling_cells;
+                        if (hybrid) {
+                            // Accelerate under gravity; air drag on the sideways motion.
+                            hvy[r] = std::min(hyb.vmax, hvy[r] == 0 ? std::max(hyb.launch, hyb.gravity) : hvy[r] + hyb.gravity);
+                            hvx[r] -= hvx[r] * hyb.drag / 256;
+                        }
+                    } else if (hybrid) {
+                        // Supported Water moves through its faces; it keeps no cell velocity.
+                        hvx[r] = hvy[r] = 0;
                     }
                     support = support && mass[r] >= maximum;
                 }
@@ -1147,6 +1241,11 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
 #endif
                 wave.weight[at] = weight[r];
                 wave.meta[at] = flags[r];
+                if (hybrid) {
+                    const bool live = mass[r] > 0;
+                    wave.vx[at] = live ? static_cast<std::int16_t>(std::clamp(hvx[r], -1024, 1024)) : std::int16_t{0};
+                    wave.vy[at] = live ? static_cast<std::uint8_t>(std::clamp(hvy[r], 0, 255)) : std::uint8_t{0};
+                }
                 if (mass[r] < 0) continue;
                 auto& cell = chunk.cells[at];
                 const auto before = cell.material_value() == Material::Water
@@ -1285,6 +1384,8 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
     const bool full_face_hybrid = spill.enabled && spill.full_face != 0 &&
         config_.ballistic_water.enabled && spill.launch_budget > 0;
     const auto maximum = state.maximum;
+    const auto& hyb = config_.wave_flow.hybrid;
+    const bool hybrid = hyb.enabled != 0;
     for (std::uint32_t c = 0; c < task.count; ++c) {
         auto& chunk = *state.sorted[task.first + c].chunk;
         auto& wave = *chunk.wave;
@@ -1396,6 +1497,40 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                     const bool right_falling = (meta_b >> WaveChunk::kDepthShift) == WaveChunk::kFalling;
                     if (left_falling != right_falling) head = left_falling ? -other->wave->weight[j] : wave.weight[i];
                 }
+                if (hybrid) {
+                    // Falling Water carries its own horizontal velocity across the
+                    // face: donor-cell transport of mass and momentum, bounded by
+                    // the donor and by the receiver's room. Rest and head play no part.
+                    const bool fa = (meta_a >> WaveChunk::kDepthShift) == WaveChunk::kFalling;
+                    const bool fb = (meta_b >> WaveChunk::kDepthShift) == WaveChunk::kFalling;
+                    const std::int32_t vxa = fa ? wave.vx[i] : 0, vxb = fb ? other->wave->vx[j] : 0;
+                    if (vxa > 0 || vxb < 0) {
+                        // Throughflow: a falling receiver also passes on what it
+                        // carries away from this face this round.
+                        const auto room_of = [&](std::uint8_t meta, std::int32_t m, std::int32_t away, bool receiver_right) noexcept {
+                            const bool resting = (meta & WaveChunk::kWet) != 0U &&
+                                                 (meta >> WaveChunk::kDepthShift) != WaveChunk::kFalling;
+                            (void)receiver_right;
+                            const auto shift = hyb.receive_shift;
+                            // Resting Water takes only its free room: falling Water
+                            // that punches into a full pool would be carried up as a spike.
+                            if (resting) return std::max(0, maximum - m) >> shift;
+                            const auto credit = away > 0 ? static_cast<std::int32_t>(static_cast<std::int64_t>(m) * away / 256) : 0;
+                            return (std::max(0, maximum - m) + std::min(m, credit)) >> shift;
+                        };
+                        std::int64_t moving = 0;
+                        if (vxa > 0)
+                            moving += std::min<std::int64_t>(static_cast<std::int64_t>(a) * vxa * 16,
+                                static_cast<std::int64_t>(std::min(a, room_of(meta_b, b, vxb, true))) << P::kFluxShift);
+                        if (vxb < 0)
+                            moving -= std::min<std::int64_t>(static_cast<std::int64_t>(b) * -vxb * 16,
+                                static_cast<std::int64_t>(std::min(b, room_of(meta_a, a, -vxa, false))) << P::kFluxShift);
+                        wave.flux[i] = static_cast<std::int32_t>(moving);
+                        wave.fv[i] = static_cast<std::int16_t>(moving > 0 ? vxa : moving < 0 ? vxb : 0);
+                        wave.half[task.half].pending_flux = wave.half[task.half].pending_flux || moving != 0;
+                        continue;
+                    }
+                }
                 // Whether the cell rests on something solid (or on the edge of
                 // what is solved, which is treated as a floor).
                 const auto supported = [&](const Chunk* owner, std::size_t at) noexcept {
@@ -1461,6 +1596,12 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                     (meta_a >> WaveChunk::kDepthShift) < WaveChunk::kFalling &&
                     (meta_b >> WaveChunk::kDepthShift) < WaveChunk::kFalling;
                 auto previous = wave.flux[i];
+                if (hybrid && previous != 0) {
+                    // Keep only the momentum the reconcile pass let through last round.
+                    const auto factor = previous > 0 ? std::min(wave.scale[i], other->wave->rscale[j])
+                                                     : std::min(other->wave->scale[j], wave.rscale[i]);
+                    previous = static_cast<std::int32_t>((static_cast<std::int64_t>(previous) * factor) >> 16);
+                }
                 if (tuning.flux_smoothing != 0 && pool_face) {
                     // A missing, solid, dry, or paused outside cell ends the
                     // stencil (zero gradient). Only connected Water contributes.
@@ -1566,13 +1707,23 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                         // An exposed face of resting Water discharges a share of
                         // its cell per round, whatever the depth of its stack.
                         if (rightward ? supported(&chunk, i) : supported(other, j)) available -= film;
-                        available = std::max(0, available) >> spill.share_shift;
+                        available = std::max(0, available) >> (hybrid ? hyb.face_shift : spill.share_shift);
                     }
                     // A parcel flies out of the cell without occupying grid room.
                     // A full falling curtain may still pass spray from the wall behind it.
                     const auto face_share = std::min(available, maximum >> 1);
                     // Falling Water is never overfilled: two faces share the room.
-                    available = std::min(available, std::max(0, maximum - destination_mass) >> 1);
+                    if (hybrid) {
+                        // Throughflow credit for a falling receiver moving away from the brink.
+                        std::int32_t away = 0;
+                        if (destination_mass != 0 && ((rightward ? meta_b : meta_a) >> WaveChunk::kDepthShift) == WaveChunk::kFalling)
+                            away = rightward ? other->wave->vx[j] : -wave.vx[i];
+                        const auto credit = away > 0 ? static_cast<std::int32_t>(static_cast<std::int64_t>(destination_mass) * away / 256) : 0;
+                        const auto shift = hyb.receive_shift;
+                        available = std::min(available, (std::max(0, maximum - destination_mass) + std::min(destination_mass, credit)) >> shift);
+                    } else {
+                        available = std::min(available, std::max(0, maximum - destination_mass) >> 1);
+                    }
                     const auto donor_head = rightward ? wave.weight[i] : other->wave->weight[j];
                     const auto donor_mass = rightward ? a : b;
                     if (spill.sheet_rate != 0 && !donor_falling && ((head > 0) == rightward)) {
@@ -1670,7 +1821,9 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                         }
                         coast = std::max(coast, draw);
                     }
-                    available = std::min(available >> config_.wave_flow.flow_share_shift, std::max(coast, downhill));
+                    // Hybrid: one-sided allocation; the reconcile pass keeps the donor whole.
+                    available = hybrid ? std::min(available >> hyb.share_shift, std::max(hyb.coast, downhill))
+                                       : std::min(available >> config_.wave_flow.flow_share_shift, std::max(coast, downhill));
                     if (((rightward ? meta_b : meta_a) >> WaveChunk::kDepthShift) == WaveChunk::kSaturated) available = 0;
                 }
                 // Two neighbours can send into a receiver concurrently. Each
@@ -1681,6 +1834,17 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 flux = rightward ? std::min(flux, cap) : std::max(flux, -cap);
                 wave.flux[i] = static_cast<std::int32_t>(flux);
                 wave.half[task.half].pending_flux = wave.half[task.half].pending_flux || flux != 0;
+                if (hybrid) {
+                    // Water poured into open air keeps the brink's face velocity.
+                    std::int64_t carried = 0;
+                    if (open && flux != 0) {
+                        const auto donor_mass = std::max(1, rightward ? a : b);
+                        const bool donor_falling = ((rightward ? meta_a : meta_b) >> WaveChunk::kDepthShift) == WaveChunk::kFalling;
+                        carried = donor_falling ? (rightward ? wave.vx[i] : other->wave->vx[j])
+                            : flux * hyb.carry / (static_cast<std::int64_t>(4096) * donor_mass);
+                    }
+                    wave.fv[i] = static_cast<std::int16_t>(std::clamp<std::int64_t>(carried, -1024, 1024));
+                }
                 if (spill_kind != 0) {
                     // The apply pass moves exactly this many units through the face.
                     const auto units = static_cast<std::uint64_t>(std::abs(
@@ -1715,6 +1879,7 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
     const auto first_x = task.half == 0U ? 0 : size / 2;
     const auto last_x = task.half == 0U ? size / 2 : size;
     const auto round = state.round;
+    const bool hybrid = config_.wave_flow.hybrid.enabled != 0;
     for (std::uint32_t c = 0; c < task.count; ++c) {
         const auto& entry = state.sorted[task.first + c];
         auto& chunk = *entry.chunk;
@@ -1740,6 +1905,10 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
             if (apply_claim) continue;
 #endif
             const bool clean = wave.clean[task.half];
+            if (hybrid) {
+                wave_apply_hybrid_row(chunk, task.half, ly, begin_x, end_x, origin_x, y);
+                continue;
+            }
             for (auto lx = begin_x; lx < end_x; ++lx) {
                 // Interior faces of a clean half carry nothing.
                 if (clean && lx == begin_x + 1 && end_x - begin_x > 2) { lx = end_x - 1; incoming = 0; }
@@ -1763,6 +1932,154 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
                 half.moved += static_cast<std::uint64_t>(std::abs(delta));
             }
         }
+    }
+}
+
+// #1015 hybrid. Both sides of a face evaluate this same pure function of the
+// face's retained flux and its donor's reconcile factor, so mass is conserved.
+namespace {
+[[nodiscard]] inline std::int32_t wave_scaled(std::int32_t flux, std::uint32_t donor_scale) noexcept {
+    return static_cast<std::int32_t>((static_cast<std::int64_t>(flux) * donor_scale) >> 16);
+}
+}  // namespace
+
+// Reconcile: a donor whose outgoing faces would together take more than it
+// holds has every outgoing face scaled down by one common factor. Reads the
+// flux written by the preceding barrier; writes only its own cells' factors.
+void World::wave_reconcile_task(std::size_t task_index) noexcept {
+    auto& state = *wave_;
+    const auto& task = state.tasks[task_index];
+    const auto size = config_.chunk_size;
+    const auto stride = static_cast<std::size_t>(size);
+    const auto first_x = task.half == 0U ? 0 : size / 2;
+    const auto last_x = task.half == 0U ? size / 2 : size;
+    for (std::uint32_t c = 0; c < task.count; ++c) {
+        auto& chunk = *state.sorted[task.first + c].chunk;
+        auto& wave = *chunk.wave;
+        const auto* left = wave.left;
+        const auto* right = wave.right;
+        const auto begin_x = std::max(first_x, wave.min_x);
+        const auto end_x = std::min(last_x, wave.max_x);
+        for (std::int32_t ly = wave.min_y; ly < wave.max_y; ++ly) {
+            const auto row = static_cast<std::size_t>(ly) * stride;
+            for (auto lx = begin_x; lx < end_x; ++lx) {
+                const auto i = row + static_cast<std::size_t>(lx);
+                const auto& cell = chunk.cells[i];
+                const auto mass = cell.material_value() == Material::Water ? static_cast<std::int64_t>(cell.state_a_value()) : 0;
+                std::int64_t out = 0;
+                int faces = 0;
+                const bool right_open = lx + 1 < wave.max_x ||
+                    (lx + 1 == size && right != nullptr && right->wave->included(0, ly));
+                if (right_open && wave.flux[i] > 0) { out += wave.flux[i]; ++faces; }
+                std::int32_t left_flux = 0;
+                if (lx > wave.min_x) left_flux = wave.flux[i - 1U];
+                else if (lx == 0 && left != nullptr && left->wave->included(size - 1, ly)) left_flux = left->wave->flux[row + stride - 1U];
+                if (left_flux < 0) { out -= left_flux; ++faces; }
+                // Each dithered face can round up by one unit.
+                const auto limit = std::max<std::int64_t>(0, mass - (faces > 1 ? 1 : 0)) << WaveFlowParameters::kFluxShift;
+                const auto donor = out <= limit ? WaveChunk::kScaleOne : static_cast<std::uint32_t>((limit << 16) / out);
+                wave.scale[i] = donor;
+                // Throughflow: an open (falling or Empty) cell accepts at most its
+                // free room plus what it sends on itself this round, over all faces.
+                // Resting Water may still overfill: that is how a crest rises.
+                const auto meta = wave.meta[i];
+                const bool open = (meta & WaveChunk::kSolid) == 0U &&
+                    ((meta & WaveChunk::kWet) == 0U || (meta >> WaveChunk::kDepthShift) == WaveChunk::kFalling);
+                std::int64_t in = 0;
+                if ((meta & WaveChunk::kSolid) == 0U) {
+                    if (right_open && wave.flux[i] < 0) in -= wave.flux[i];
+                    if (left_flux > 0) in += left_flux;
+                }
+                // Only the open surface band is capped: sealed passages and deep Water
+                // still transmit pressure through overfill (communicating vessels).
+                // ...and so is any unsealed cell beside falling Water, where flow
+                // toward a drain or brink would otherwise pile up into a geyser.
+                const auto falling_at = [&](const Chunk* owner, std::size_t k) noexcept {
+                    return owner != nullptr && (owner->wave->meta[k] >> WaveChunk::kDepthShift) == WaveChunk::kFalling &&
+                           (owner->wave->meta[k] & WaveChunk::kWet) != 0U;
+                };
+                const bool beside_falling = !open &&
+                    ((lx > 0 ? falling_at(&chunk, i - 1U) : left != nullptr && left->wave->included(size - 1, ly) &&
+                                                             falling_at(left, row + stride - 1U)) ||
+                     (lx + 1 < size ? falling_at(&chunk, i + 1U) : right != nullptr && right->wave->included(0, ly) &&
+                                                                  falling_at(right, row)));
+                const bool surface_band = (meta & WaveChunk::kGainMask) == WaveChunk::kGainNormal || beside_falling;
+                const auto& h = config_.wave_flow.hybrid;
+                const bool sealed = (meta & WaveChunk::kGainMask) == WaveChunk::kGainConfined;
+                const auto compress = open ? 0 : sealed ? std::int64_t{65535}
+                    : surface_band ? static_cast<std::int64_t>(h.compress) : static_cast<std::int64_t>(h.compress_deep);
+                const auto room = ((std::max<std::int64_t>(0, state.maximum - mass) + compress) << WaveFlowParameters::kFluxShift) +
+                                  ((out * donor) >> 16);
+                wave.rscale[i] = in <= room ? WaveChunk::kScaleOne : static_cast<std::uint32_t>((room << 16) / in);
+            }
+        }
+    }
+}
+
+// The hybrid apply of one row: scaled transfers, and the horizontal velocity
+// of unsupported Water as the mass-weighted mean of what stays and arrives.
+void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly,
+                                  std::int32_t begin_x, std::int32_t end_x, std::int64_t origin_x, std::int64_t y) noexcept {
+    auto& state = *wave_;
+    auto& wave = *chunk.wave;
+    auto& half = wave.half[half_index];
+    const auto size = config_.chunk_size;
+    const auto stride = static_cast<std::size_t>(size);
+    const auto row = static_cast<std::size_t>(ly) * stride;
+    const auto round = state.round;
+    const auto* left = wave.left;
+    const auto* right = wave.right;
+    std::int32_t incoming = 0, incoming_v = 0;
+    const auto first = row + static_cast<std::size_t>(begin_x);
+    if (begin_x > wave.min_x) {
+        const auto f = wave.flux[first - 1U];
+        incoming = wave_transfer(wave_scaled(f, f > 0 ? std::min(wave.scale[first - 1U], wave.rscale[first])
+                                                      : std::min(wave.scale[first], wave.rscale[first - 1U])), origin_x + begin_x - 1, y, round);
+        incoming_v = wave.fv[first - 1U];
+    } else if (begin_x == 0 && left != nullptr && left->wave->included(size - 1, ly)) {
+        const auto f = left->wave->flux[row + stride - 1U];
+        incoming = wave_transfer(wave_scaled(f, f > 0 ? std::min(left->wave->scale[row + stride - 1U], wave.rscale[first])
+                                                      : std::min(wave.scale[first], left->wave->rscale[row + stride - 1U])), origin_x - 1, y, round);
+        incoming_v = left->wave->fv[row + stride - 1U];
+    }
+    for (auto lx = begin_x; lx < end_x; ++lx) {
+        const auto i = row + static_cast<std::size_t>(lx);
+        const bool face_open = lx + 1 < wave.max_x ||
+            (lx + 1 == size && right != nullptr && right->wave->included(0, ly));
+        std::int32_t outgoing = 0;
+        if (face_open && wave.flux[i] != 0) {
+            const auto f = wave.flux[i];
+            const auto& far = lx + 1 < size ? wave : *right->wave;
+            const auto k = lx + 1 < size ? i + 1U : row;
+            const auto factor = f > 0 ? std::min(wave.scale[i], far.rscale[k]) : std::min(far.scale[k], wave.rscale[i]);
+            outgoing = wave_transfer(wave_scaled(f, factor), origin_x + lx, y, round);
+        }
+        const auto outgoing_v = static_cast<std::int32_t>(wave.fv[i]);
+        const auto delta = incoming - outgoing;
+        if (incoming != 0 || outgoing != 0) {
+            auto& cell = chunk.cells[i];
+            const auto before = cell.material_value() == Material::Water ? static_cast<std::int32_t>(cell.state_a_value()) : 0;
+            const auto after = before + delta;
+            const auto meta = wave.meta[i];
+            const bool resting = (meta & WaveChunk::kWet) != 0U && (meta >> WaveChunk::kDepthShift) != WaveChunk::kFalling;
+            if (resting || after <= 0) {
+                wave.vx[i] = 0;
+            } else {
+                const auto kept = static_cast<std::int64_t>(before - std::max(0, -incoming) - std::max(0, outgoing));
+                const auto momentum = static_cast<std::int64_t>(wave.vx[i]) * kept +
+                    (incoming > 0 ? static_cast<std::int64_t>(incoming) * incoming_v : 0) +
+                    (outgoing < 0 ? static_cast<std::int64_t>(-outgoing) * outgoing_v : 0);
+                wave.vx[i] = static_cast<std::int16_t>(std::clamp<std::int64_t>(momentum / after, -1024, 1024));
+            }
+            if (delta != 0) {
+                wave_write_mass(chunk, i, before, after, half);
+                half.touch(lx, ly);
+                half.peak = std::max(half.peak, std::max(std::abs(incoming), std::abs(outgoing)));
+                half.moved += static_cast<std::uint64_t>(std::abs(delta));
+            }
+        }
+        incoming = outgoing;
+        incoming_v = outgoing_v;
     }
 }
 
@@ -1907,6 +2224,10 @@ void World::advance_wave_flow(TickStats& stats) {
             scratch.mass.resize(rows);
             scratch.weight.resize(rows);
             scratch.flags.resize(rows);
+            if (config_.wave_flow.hybrid.enabled != 0) {
+                scratch.hvx.resize(rows);
+                scratch.hvy.resize(rows);
+            }
         }
     }
     // Hybrid release: decided once per tick by the owner, never by a worker.
@@ -1997,6 +2318,7 @@ void World::advance_wave_flow(TickStats& stats) {
         state.final_round = substep + 1 == config_.wave_flow.substeps;
         run(&World::wave_column_task, diagnostics.column_nanoseconds);
         run(&World::wave_flux_task, diagnostics.flux_nanoseconds);
+        if (config_.wave_flow.hybrid.enabled != 0) run(&World::wave_reconcile_task, diagnostics.apply_nanoseconds);
         run(&World::wave_apply_task, diagnostics.apply_nanoseconds);
     }
 
