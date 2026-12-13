@@ -2446,6 +2446,10 @@ func _ready() -> void:
 		preload("res://scripts/web_platform.gd").ensure(get_tree())
 		get_window().gui_embed_subwindows = true
 		set_browser_catchup_budget(int(ProjectSettings.get_setting("cybersand/web_catchup_budget",2)))
+		_browser_presentation_route = preload("res://scripts/web_presentation_policy.gd").capture()
+		if _browser_presentation_route.experimental:
+			_palette_domain_policy = "measured"
+			_palette_domain_requested = true
 	if _palette_domain_requested or _emission_proof_requested:
 		_palette_domain_certificate.revoked.connect(_palette_domain_revoked)
 		RenderingServer.frame_pre_draw.connect(_guard_palette_material_domain)
@@ -2487,10 +2491,6 @@ func _ready() -> void:
 	world_shader = world_shader.duplicate() as ShaderMaterial
 	world_view.material = world_shader
 	if OS.has_feature("web"):
-		_browser_presentation_route = preload("res://scripts/web_presentation_policy.gd").capture()
-		if _browser_presentation_route.experimental:
-			_palette_domain_policy = "measured"
-			_palette_domain_requested = true
 		world_shader.shader = CyberPaletteShader.palette_for_driver(world_shader.shader,_palette_presentation_driver())
 	else:
 		world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
