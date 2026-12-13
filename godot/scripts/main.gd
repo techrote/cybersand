@@ -48,11 +48,14 @@ const WAVE_TUNING := [
 	"workbench_wave_body_push","workbench_wave_body_push_by_mass",
 ]
 # WAVE-WATERWALL-001 exposed-face spill: Wave-only construction requests.
-const WAVE_SPILL_SWITCHES := ["workbench_wave_spill","workbench_wave_spill_parcels","workbench_wave_spill_full_face"]
+# "workbench_wave_hybrid" (#1015) requires spill natively; false is the preceding law.
+const WAVE_SPILL_SWITCHES := ["workbench_wave_spill","workbench_wave_spill_parcels","workbench_wave_spill_full_face","workbench_wave_hybrid"]
 const WAVE_SPILL_TUNING := [
 	"workbench_wave_spill_fall","workbench_wave_spill_draw","workbench_wave_spill_deep_draw","workbench_wave_spill_draw_head","workbench_wave_spill_sheet_rate","workbench_wave_spill_coyote_ticks",
 	"workbench_wave_spill_launch_speed","workbench_wave_spill_launch_budget",
 	"workbench_wave_spill_stream_share","workbench_wave_spill_blobs","workbench_wave_spill_stream_draw",
+	# #1015 hybrid tuning: native refuses these unless the hybrid is enabled.
+	"workbench_wave_hybrid_coast","workbench_wave_hybrid_face_shift","workbench_wave_hybrid_gravity","workbench_wave_hybrid_launch","workbench_wave_hybrid_vmax","workbench_wave_hybrid_carry","workbench_wave_hybrid_drag","workbench_wave_hybrid_receive_shift","workbench_wave_hybrid_compress","workbench_wave_hybrid_compress_deep","workbench_wave_hybrid_share_shift","workbench_wave_hybrid_deep_flow",
 ]
 const PlayableSessionPanel = preload("res://scripts/playable_session_panel.gd")
 const DEFAULT_PLAYABLE_OPTIONS: Dictionary = {"controls":"keyboard_gamepad", "rules":"lap", "camera":"follow"}

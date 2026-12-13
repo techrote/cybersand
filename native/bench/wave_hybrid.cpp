@@ -122,6 +122,12 @@ Scene make_scene(const std::string& name) {
         s.rects.push_back({102, s.floor - 40, 94, 40, Wt});
         s.probe_a = 98;
         s.bed_left = 4; s.lip = s.width - 4;
+    } else if (name == "lab006") {
+        // Water Lab "lip-006" (workbench_water_renaissance_scenes.gd), exact edits.
+        s.width = 512; s.height = 512; s.ledge = 224; s.lip = 248; s.bed_left = 8; s.floor = 224;
+        for (const auto& e : std::vector<std::array<int, 5>>{{0,504,512,8,58},{0,0,8,504,58},{504,0,8,504,58},{8,224,240,8,58},
+                                                             {8,64,200,160,3},{240,360,160,8,58},{8,456,496,48,3}})
+            s.rects.push_back({e[0], e[1], e[2], e[3], static_cast<Material>(e[4])});
     } else if (name == "canvas") {
         // Authored Workbench canvas (width height, then x y w h material rows).
         // Drainage is reported for the upper half of the canvas.
@@ -387,9 +393,9 @@ int main(int argc, char** argv) {
                                            static_cast<std::int64_t>(total0);
                 std::uint64_t upstream = 0, m32 = 0, m16 = 0, m4 = 0, beyond = 0, below = 0;
                 double pa = 0, pb = 0, left = 0;
-                if (name == "lip" || name == "plug" || name == "canvas") {
+                if (name == "lip" || name == "plug" || name == "canvas" || name == "lab006") {
                     const int top = s.ledge; // above the ledge/tank floor
-                    upstream = quantity(w, p, 0, 0, name == "lip" ? s.lip : s.width, top);
+                    upstream = quantity(w, p, 0, 0, (name == "lip" || name == "lab006") ? s.lip : s.width, top);
                     if (name == "canvas") upstream = quantity(w, p, 0, 0, s.width, s.ledge);
                     if (name == "lip") {
                         m32 = quantity(w, p, 0, 0, s.lip - 32, top);

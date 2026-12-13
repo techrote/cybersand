@@ -43,6 +43,11 @@ func matches_profile(index: int, previous_generation: int) -> bool:
 				and not bool(spill.get("enabled",true)) and not bool(spill.get("parcels",true)) \
 				and int(spill.get("parcels_capacity",-1)) == 0 \
 				and w.get("construction_options",{}).get("workbench_ballistic") == false
+		if index == 12:
+			# #1015 hybrid: gameplay rounds/coast, spill on, no parcel release.
+			return int(w.get("substeps",0)) == 2 and int(w.get("hybrid",{}).get("enabled",0)) == 1 \
+				and bool(spill.get("enabled",false)) and not bool(spill.get("parcels",true)) \
+				and int(spill.get("launch_budget",-1)) == 0
 		var rounds := 3 if index == 6 else 2
 		var coast := 256 if index == 6 else (128 if index == 10 else 32)
 		var budget := 1024 if index == 6 else (512 if index == 10 else 128)
