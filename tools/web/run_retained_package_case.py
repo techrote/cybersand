@@ -56,10 +56,19 @@ def external_preview_identity(path: Path, application: Path) -> dict:
 
 
 def preview_transport_matches(requested: dict | None, observed: dict | None,
-                              application: Path) -> bool:
+                              application: Path, browser_output: Path) -> bool:
     if requested is None:
         return True
     if not isinstance(observed, dict):
+        return False
+    evidence = observed.get("external_script_evidence")
+    if (not isinstance(evidence, dict)
+            or evidence.get("path") != "external-preview/Start-WebPreview.ps1"
+            or evidence.get("sha256") != requested["sha256"]):
+        return False
+    retained_script = (browser_output / evidence["path"]).resolve(strict=True)
+    if (not retained_script.is_relative_to(browser_output.resolve())
+            or not retained_script.is_file() or sha256(retained_script) != requested["sha256"]):
         return False
     return (observed.get("kind") == "external-windows-powershell"
             and observed.get("external_script") == requested
@@ -201,7 +210,7 @@ def main() -> int:
                                          for item in report.get("observations", []) if isinstance(item, dict)]
         receipt["graphics_observation_scope"] = "WebGL renderer/vendor readback, separate from the requested mode; absent readback does not establish a backend or hardware acceleration."
         receipt["preview_transport"] = report.get("preview_transport")
-        receipt["preview_transport_matches"] = preview_transport_matches(preview_script, report.get("preview_transport"), directory)
+        receipt["preview_transport_matches"] = preview_transport_matches(preview_script, report.get("preview_transport"), directory, output / "browser")
         receipt["http_non_success_responses"] = report.get("http_non_success_responses", [])
         receipt["http_response_scope"] = report.get("http_response_scope")
         receipt["failed_checks"] = [item for item in report.get("checks", [])
