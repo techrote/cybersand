@@ -69,6 +69,30 @@ multi-material paste, including Empty. Up to 16,384 preview cells/spans are show
 exactly; larger previews explicitly show bounds. A copied selection can be pasted
 repeatedly during the session. There is no disk-backed stamp library yet.
 
+### Taper Line eraser preview recovery — 13 December 2026
+
+The post-megamerge application salvage candidate restores the remaining preview
+correction from [#979](https://github.com/techrote/cybersand/pull/979), donor
+`9db74559980b7e4b2f44f8c2f46e154431f0d1c4`. The admitted baseline already contains
+directed Taper Line geometry and the live performance strip. Its overlay omitted
+the donor's right-button branch: a curved eraser drag displayed the straight
+anchor-to-cursor line even though the existing controller submitted the curved
+Brush/Empty stroke.
+
+The corrected overlay uses the existing bounded stroke preview for a paused
+Taper Line right-drag and does not add a second line. Running strokes never
+preview unsubmitted interpolated cells. Left-button Taper Line, native ownership,
+geometry, history, persistence and the 16,384-cell preview budget are unchanged.
+
+`test_paint_taper_erase_preview.gd` exercises the production draw dispatch through
+a logical-region sink, with an independent curved-stroke cell oracle, ordinary
+Eraser and left-taper controls, running mode, capacity fallback and cancellation.
+On pinned Godot 4.7 Linux the original overlay failed eight of eleven checks;
+the correction passed all eleven. The original `test_paint_editor_shapes.gd`
+also passed 284 checks with actual native readback. These are local component
+results, not a framebuffer, Windows, portable or physical-owner acceptance claim.
+The narrow successor remains Draft/HOLD pending its applicable admission.
+
 ## Ownership and native execution
 
 PAINT owns `workbench_paint_editor_{shapes,controller,overlay,executor,history}.gd`

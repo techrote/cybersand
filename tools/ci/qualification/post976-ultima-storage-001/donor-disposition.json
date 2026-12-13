@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "mission": "ULTIMA-POST976-FAILURE-SAFE-INFRASTRUCTURE-001",
+  "record_date": "2026-12-13",
+  "authority": "historical-non-authoritative",
+  "scope": "Storage consumer/helper and qualification path intake only; knowledge tooling is independently owned",
+  "foundation": {
+    "commit": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "blobs": {
+      "godot/scripts/gameplay_recorder.gd": "7e60e26d9fe4ad01a1603cdfbe605aa6d463cf74",
+      "godot/scripts/main.gd": "9c579d002ec2e172825c08b323978b3ce38ad625",
+      "godot/scripts/tower_panel.gd": "ef5079d8e349ed383fe018f8f891410f4d643999",
+      "godot/scripts/web_demo_controller.gd": "fbdd8118f56263a497445aa8bb3e6fd2a7ab76b5",
+      "godot/scripts/workbench_file_transaction.gd": "aa76b5b9e39365a5b7a8e545e61aefaa634783bc",
+      "godot/tests/run_microscenario.gd": "a05b222b3e52bc641821803553d3219219da9281",
+      "tools/ci/run_recorder_storage_qualification.py": null,
+      "tools/ci/run_microscenario_capture_qualification.py": null,
+      "tools/ci/run_tower_observation_qualification.py": null,
+      "godot/tests/gameplay_recorder_fault_child.gd": null,
+      "godot/tests/microscenario_capture_fault_child.gd": null,
+      "godot/tests/tower_observation_fault_child.gd": null,
+      "godot/tests/test_gameplay_recorder.gd": "178d2d376ac9363d74a62eb1fd580c75845f9ecb",
+      "godot/tests/test_workbench_file_transaction.gd": "1c670f5060c9b02a54eb9af87f524f589ca36f85"
+    }
+  },
+  "principal_donor": "783",
+  "donors": {
+    "783": {
+      "commit": "e38e8f3025dd9d37007450af9928af68f092345b",
+      "blobs": {
+        "godot/scripts/gameplay_recorder.gd": "03376f1c8d96f556eec42090aee722cc8365db01",
+        "godot/scripts/main.gd": "dd3c5d63dcedba71d3bd78d1c7408f00818de5bd",
+        "godot/scripts/tower_panel.gd": "44ed6c2a224861a9a6ef786fe1368283e7ed6dca",
+        "godot/scripts/web_demo_controller.gd": "0ca354bdbbff9e093e3800943b9e72aa8f5540f3",
+        "godot/scripts/workbench_file_transaction.gd": "03edc5850b3b73316f343b63958935708ad9527a",
+        "godot/tests/run_microscenario.gd": "530b5659346815a5f4e694706c48e4abddf6b13e",
+        "tools/ci/run_recorder_storage_qualification.py": "b92d63336013cc7d7b1276ff463100275fd4f69a",
+        "tools/ci/run_microscenario_capture_qualification.py": "11322a5f7c866d1401f57bd9ee79cb43fc6d29dc",
+        "tools/ci/run_tower_observation_qualification.py": "a6997db683dc81c26e9b0619290f7fa6325c8d81",
+        "godot/tests/gameplay_recorder_fault_child.gd": "2fd87a100164594f5a5dfbbf22bde107907fa220",
+        "godot/tests/microscenario_capture_fault_child.gd": "1efb10c0e96810e4b2c3f9089c63721f88a05b21",
+        "godot/tests/tower_observation_fault_child.gd": "21e701b982084e99d913bd7fd3b363f8d9ff6253",
+        "godot/tests/test_gameplay_recorder.gd": "68fd376a8162941fe019418d5542a6ca5ade09d0",
+        "godot/tests/test_workbench_file_transaction.gd": "7768e86fecfa73d413dff26c01c7b04ff1aca741"
+      }
+    },
+    "774": {
+      "commit": "20170bd6259498c3d2774ab274567febb043fc1d",
+      "blobs": {
+        "godot/scripts/gameplay_recorder.gd": "e2d8d72361d38f48b15a8eba213a72ff7ca68c0d",
+        "godot/scripts/main.gd": "56b8e685f4f4c9eb4219c6ba02c2eca69e9c7bf1",
+        "godot/scripts/tower_panel.gd": "92a46e8230565d7f101d492d60c47fe335f25657",
+        "godot/scripts/web_demo_controller.gd": "1d8e64927a73bdb9a2e7e2ee7703a78152206242",
+        "godot/scripts/workbench_file_transaction.gd": null,
+        "godot/tests/run_microscenario.gd": "a05b222b3e52bc641821803553d3219219da9281",
+        "tools/ci/run_recorder_storage_qualification.py": null,
+        "tools/ci/run_microscenario_capture_qualification.py": null,
+        "tools/ci/run_tower_observation_qualification.py": null,
+        "godot/tests/gameplay_recorder_fault_child.gd": null,
+        "godot/tests/microscenario_capture_fault_child.gd": null,
+        "godot/tests/tower_observation_fault_child.gd": null,
+        "godot/tests/test_gameplay_recorder.gd": "6399823d368eb93f4b43bb0e25ecf9defced92fa",
+        "godot/tests/test_workbench_file_transaction.gd": null
+      }
+    },
+    "778": {
+      "commit": "585520e7e62b67ce8c4c86605b08e1f8cc920bba",
+      "blobs": {
+        "godot/scripts/gameplay_recorder.gd": "e2d8d72361d38f48b15a8eba213a72ff7ca68c0d",
+        "godot/scripts/main.gd": "56b8e685f4f4c9eb4219c6ba02c2eca69e9c7bf1",
+        "godot/scripts/tower_panel.gd": "92a46e8230565d7f101d492d60c47fe335f25657",
+        "godot/scripts/web_demo_controller.gd": "1d8e64927a73bdb9a2e7e2ee7703a78152206242",
+        "godot/scripts/workbench_file_transaction.gd": null,
+        "godot/tests/run_microscenario.gd": "a05b222b3e52bc641821803553d3219219da9281",
+        "tools/ci/run_recorder_storage_qualification.py": null,
+        "tools/ci/run_microscenario_capture_qualification.py": null,
+        "tools/ci/run_tower_observation_qualification.py": null,
+        "godot/tests/gameplay_recorder_fault_child.gd": null,
+        "godot/tests/microscenario_capture_fault_child.gd": null,
+        "godot/tests/tower_observation_fault_child.gd": null,
+        "godot/tests/test_gameplay_recorder.gd": "6399823d368eb93f4b43bb0e25ecf9defced92fa",
+        "godot/tests/test_workbench_file_transaction.gd": null
+      }
+    },
+    "781": {
+      "commit": "189616cb13fc30d44bc0fa3e3ca1a180067daf51",
+      "blobs": {
+        "godot/scripts/gameplay_recorder.gd": "e2d8d72361d38f48b15a8eba213a72ff7ca68c0d",
+        "godot/scripts/main.gd": "b6d6835044de7bd43a707cd73d8d1c41c86717a9",
+        "godot/scripts/tower_panel.gd": "92a46e8230565d7f101d492d60c47fe335f25657",
+        "godot/scripts/web_demo_controller.gd": "1d8e64927a73bdb9a2e7e2ee7703a78152206242",
+        "godot/scripts/workbench_file_transaction.gd": "6a9137e9b4e008cfbc79a180cc1972becf62e6bb",
+        "godot/tests/run_microscenario.gd": "a05b222b3e52bc641821803553d3219219da9281",
+        "tools/ci/run_recorder_storage_qualification.py": null,
+        "tools/ci/run_microscenario_capture_qualification.py": null,
+        "tools/ci/run_tower_observation_qualification.py": null,
+        "godot/tests/gameplay_recorder_fault_child.gd": null,
+        "godot/tests/microscenario_capture_fault_child.gd": null,
+        "godot/tests/tower_observation_fault_child.gd": null,
+        "godot/tests/test_gameplay_recorder.gd": "6399823d368eb93f4b43bb0e25ecf9defced92fa",
+        "godot/tests/test_workbench_file_transaction.gd": "7768e86fecfa73d413dff26c01c7b04ff1aca741"
+      }
+    },
+    "786": {
+      "commit": "a531969b62a6431ad4b5c435c73aa95fa67d2937",
+      "blobs": {
+        "godot/scripts/gameplay_recorder.gd": "e2d8d72361d38f48b15a8eba213a72ff7ca68c0d",
+        "godot/scripts/main.gd": "b6d6835044de7bd43a707cd73d8d1c41c86717a9",
+        "godot/scripts/tower_panel.gd": "92a46e8230565d7f101d492d60c47fe335f25657",
+        "godot/scripts/web_demo_controller.gd": "1d8e64927a73bdb9a2e7e2ee7703a78152206242",
+        "godot/scripts/workbench_file_transaction.gd": "6a9137e9b4e008cfbc79a180cc1972becf62e6bb",
+        "godot/tests/run_microscenario.gd": "a05b222b3e52bc641821803553d3219219da9281",
+        "tools/ci/run_recorder_storage_qualification.py": null,
+        "tools/ci/run_microscenario_capture_qualification.py": null,
+        "tools/ci/run_tower_observation_qualification.py": null,
+        "godot/tests/gameplay_recorder_fault_child.gd": null,
+        "godot/tests/microscenario_capture_fault_child.gd": null,
+        "godot/tests/tower_observation_fault_child.gd": null,
+        "godot/tests/test_gameplay_recorder.gd": "6399823d368eb93f4b43bb0e25ecf9defced92fa",
+        "godot/tests/test_workbench_file_transaction.gd": "7768e86fecfa73d413dff26c01c7b04ff1aca741"
+      }
+    }
+  },
+  "qualified_product_commit": "947d8fe5b095e6704432335bcefe52ec7c846972",
+  "qualified_product_tree": "ff78b442a92d6f9a2cf7a7484067320c5d90a4ee",
+  "paths": [
+    {
+      "path": "godot/scripts/gameplay_recorder.gd",
+      "qualified_blob": "5ec2dfb5cceab581747ba2e6037d57ba1b6f64d9",
+      "disposition": "adapted",
+      "reason": "Recovered session admission and failure-safe output behavior into current recorder; retained current world extents, camera, queues and snapshot ownership; all frame files now stage through current write_bytes."
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "qualified_blob": "2d4715a02aed0361a8092c308a56cf59dcb6997f",
+      "disposition": "adapted-scoped-regions",
+      "reason": "Only the capture writer and Tower observation result contract were recovered; current surrounding controller behavior remains."
+    },
+    {
+      "path": "godot/scripts/tower_panel.gd",
+      "qualified_blob": "f39135ba5bbf74e74669d0dc1687af78fe613923",
+      "disposition": "adapted-scoped-regions",
+      "reason": "Recovered the observation export button and visible result field; policy diagnostics remain separate."
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "qualified_blob": "30bf50a536af66857d12057cd321bd3ff9fef4ec",
+      "disposition": "compatibility-adjustment",
+      "reason": "Matched the parent Tower observation boolean result; browser persistence was not qualified."
+    },
+    {
+      "path": "godot/scripts/workbench_file_transaction.gd",
+      "qualified_blob": "2633732ebc8cbd751b964c58243fbea092fcefad",
+      "disposition": "donor-version-rejected",
+      "reason": "Extended current helper with write_bytes; preserved current Windows retry section and native replacement behavior instead of reverting to donor helper."
+    },
+    {
+      "path": "godot/tests/run_microscenario.gd",
+      "qualified_blob": "530b5659346815a5f4e694706c48e4abddf6b13e",
+      "disposition": "recovered-identical-blob",
+      "reason": "Recovered transactional native CLI output; resulting full-file blob matches principal donor, with existing relative-path and exit contracts."
+    },
+    {
+      "path": "tools/ci/run_recorder_storage_qualification.py",
+      "qualified_blob": "49fc5c342f53545d4359128112e87aeed4ce94ec",
+      "disposition": "recovered-and-adapted",
+      "reason": "Added initial-write and process-interruption coverage, exact runtime/source receipts, direct Windows engine binding, strict engine-error detection and explicit platform gaps."
+    },
+    {
+      "path": "tools/ci/run_microscenario_capture_qualification.py",
+      "qualified_blob": "8f2272bd9cd8c031c0ebfc0a9f4d0d224736aabd",
+      "disposition": "recovered-and-adapted",
+      "reason": "Adapted to current controller/CLI and buffered-tail failure; checks old bytes, truthful acknowledgement, relative paths, both loaded runtimes and engine errors."
+    },
+    {
+      "path": "tools/ci/run_tower_observation_qualification.py",
+      "qualified_blob": "ebc2b6bcfbc12e09ad680728a423945f29a804cc",
+      "disposition": "recovered-and-adapted",
+      "reason": "Adapted public method/button and unchanged ordinary/Water-blind formats; records actual OS refusals, runtime identities and gaps."
+    },
+    {
+      "path": "godot/tests/gameplay_recorder_fault_child.gd",
+      "qualified_blob": "dd220762750e3832d9775573893d76b224ad57bc",
+      "disposition": "recovered-and-adapted",
+      "reason": "Uses current recorder and stages; includes first-manifest refusal and a gated closed-stage final-manifest process-termination boundary."
+    },
+    {
+      "path": "godot/tests/microscenario_capture_fault_child.gd",
+      "qualified_blob": "1efb10c0e96810e4b2c3f9089c63721f88a05b21",
+      "disposition": "recovered-identical-blob",
+      "reason": "Principal donor fixture invokes actual controller writer and observes retained-result acknowledgement."
+    },
+    {
+      "path": "godot/tests/tower_observation_fault_child.gd",
+      "qualified_blob": "21e701b982084e99d913bd7fd3b363f8d9ff6253",
+      "disposition": "recovered-identical-blob",
+      "reason": "Principal donor fixture invokes actual public method/button and verifies compatible Web override compilation, report format and truthful result status."
+    },
+    {
+      "path": "godot/tests/test_gameplay_recorder.gd",
+      "qualified_blob": "f387f1be0b4d2578271405c4665d45cbeb4d71b9",
+      "disposition": "current-tests-retained-and-extended",
+      "reason": "Retained current recorder regressions and added capability/session refusal, corruption, cleanup, final-manifest preservation and subsequent operation cases."
+    },
+    {
+      "path": "godot/tests/test_workbench_file_transaction.gd",
+      "qualified_blob": "73d0525315e01d210c7a77cfa553aeef40aeff4a",
+      "disposition": "current-tests-retained-and-extended",
+      "reason": "Retained current native/injected text and Windows retry cases; added binary payload and last-allowed/one-too-many retry boundaries."
+    }
+  ],
+  "excluded": [
+    "Wholesale historical ULTIMA branch and 685-file import",
+    "Historical archived evidence originals and obsolete execution instructions",
+    "Native simulation, renderer or persistent-format changes",
+    "General documentation consolidation and owner-playthrough export-path UI",
+    "Global workflow policy or qualification registry changes"
+  ],
+  "supporting_comparison": "For the six consumer/helper paths in the intake matrix, #774/#778 are identical and contain no shared helper; #781/#786 are identical and contain the earlier helper. Principal #783 supplied the missing storage behavior; current main supplied the stronger retry policy."
+}
