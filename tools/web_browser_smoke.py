@@ -104,7 +104,7 @@ def main() -> int:
     parser.add_argument('--headed',action='store_true')
     parser.add_argument('--windows-preview',action='store_true',help='Run the actual bundled PowerShell preview for browser integration on Windows')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
-    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','cellular-art','cellular-generator','cellular-materials','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','catalogue','workloads','performance','material-corpus'),default='workbench')
+    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','cellular-art','cellular-generator','cellular-materials','cellular-strata','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','catalogue','workloads','performance','material-corpus'),default='workbench')
     parser.add_argument('--engine-filesystem-probe',action='store_true',help='Run the pinned engine IDBFS scratch regression without an application main or renderer')
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')
@@ -123,7 +123,7 @@ def main() -> int:
         parser.error('--windows-preview requires Windows and the unmodified isolated application payload')
     if args.timeout_seconds < 30 or args.timeout_seconds > 1800:
         parser.error('Browser deadline must be between 30 and 1800 seconds')
-    if args.skip_core_interaction and args.scenario not in ('tools','advanced-tools','materials','cellular-art','cellular-generator','cellular-materials','engine-capture','wave-visual','envelopes','performance','workloads'):
+    if args.skip_core_interaction and args.scenario not in ('tools','advanced-tools','materials','cellular-art','cellular-generator','cellular-materials','cellular-strata','engine-capture','wave-visual','envelopes','performance','workloads'):
         parser.error('--skip-core-interaction applies only to focused feature, cellular capability, performance, or workload scenarios')
     if args.scenario == 'material-corpus' and (args.residency_probe or args.memory_probe or args.observe_only or args.skip_core_interaction or args.without_isolation):
         parser.error('The private material corpus is a distinct isolated qualification route')
