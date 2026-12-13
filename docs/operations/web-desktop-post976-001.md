@@ -1,0 +1,172 @@
+---
+title: Web/Desktop renaissance after post976
+status: Current
+document-kind: runbook
+scope: Selective current-main browser recovery, executable evaluator qualification and remaining platform boundaries
+canonical-for: [web-post976-recovery, web-post976-owner-evaluation]
+last-reviewed: 2026-12-13
+related-documents: [web-threading.md, workbench-water-lab.md, github-development-and-release.md, ../architecture/simulation-tick-and-threading.md]
+---
+
+# Web/Desktop renaissance after post976
+
+**Experimental / Draft / HOLD.** This independently reviewable Web increment starts
+from admitted main `521cf16d94e16e49811fd4707556b96fcc642c36`, tree
+`d439bdd8d2e380bc6ef3feed17f3b437e688e8d8`. Source recovery and successful export
+are distinct from actual browser qualification. No mainline merge or public
+deployment is part of this mission.
+
+## Architecture and source authority
+
+Current `native/` and the current GDExtension implementation remain authoritative.
+The recovery builds those exact inputs with pinned Godot 4.7, godot-cpp
+`101ae38034304346a46ea9ea84ae156d3e860496`, Emscripten 4.0.20 and SCons 4.10.1.
+The complete native source/header inventory, compiled side-module bytes, editor
+runtime and staged application inventory have separate authenticated receipts.
+A matching commit label alone does not establish input equivalence.
+
+The ordinary current launcher and Workbench remain the application. A Web
+execution policy supplies synchronous ownership inside bounded browser callbacks.
+Threaded Web may execute native pool jobs concurrently; it does not claim desktop
+asynchronous World/render ownership. Generation fences, retirement, immutable
+observations and public Water configuration remain current shared contracts.
+
+The first evaluator uses `--cellular-only --source-matched-editor`. Here
+cellular-only means the current native World and all its material/Water laws,
+with the Rapier plugin excluded. It is not the old scalar demonstrator.
+Mechanical consumers requiring Rapier are explicitly unavailable until a current
+backend has its own source-build and real browser evidence. No historical WASM
+or retained desktop native binary is used as a replacement for a current build.
+
+The eight-byte Cell, 198 allocated material identities (reserved ID 10),
+32,768 rectangle capacity and 2048-side Web admission envelope are preserved.
+Browser-specific defaults and restrictions do not change desktop launch behavior.
+
+## Recovered product and qualification surfaces
+
+The browser shell provides loading/progress/failure information, capability
+reporting, fullscreen/focus assistance, file transport, storage/recovery status
+and useful diagnostics. Ordinary Workbench controls remain the place to paint,
+configure Water, edit, generate and control simulation.
+
+Recovered storage adapters distinguish authored starts, persistent-area
+checkpoints, backup transfer and IDBFS synchronization. Browser origin/profile
+ownership, quota failures, repeated reload and two-tab contention require actual
+browser witnesses. A JSON export alone does not prove durable persistence.
+
+The scoped workflow is
+[`web-post976-renaissance.yml`](../../.github/workflows/web-post976-renaissance.yml).
+It builds the two profiles independently, packages them before browser execution,
+and runs actual Chromium on Linux and headed Firefox through the Windows preview.
+Separate core, persistence, feature and performance groups preserve original
+reports and failed attempts. A build/package pass is not a browser pass. A
+diagnostic-only exit is not a product pass. A deliberate isolation refusal is
+credited only to the refusal case.
+
+## Feature support register
+
+This initial checkpoint records implementation targets; current-source runtime
+qualification will be added with exact run and artifact identities.
+
+| Capability | Admitted desktop | Compatibility Web | Threaded Web |
+|---|---|---|---|
+| Current native cells/material laws | Admitted foundation | Recovered source; execution pending | Recovered source; execution pending |
+| Expanded catalogue and exact native IDs | Current shared source | Parser/source control; UI execution pending | Parser/source control; UI execution pending |
+| Paint, pause, Step and simulation | Current Workbench | Execution pending | Execution pending |
+| Water solver selection and parameters | Current accessible Workbench | Retained; execution pending | Retained; execution pending |
+| Authored-world import/export | Current format | Browser transport recovered; execution pending | Browser transport recovered; execution pending |
+| Save/reload, backup, storage recovery | Current desktop semantics | Browser adapter recovered; execution pending | Browser adapter recovered; execution pending |
+| Current generation and supported STRATA | Current admitted slice | Capability bounded; execution pending | Capability bounded; execution pending |
+| Native parallel worker pool | Current desktop pool | Restricted to one worker | Implemented; isolation and memory dependent |
+| Asynchronous simulation/render ownership | Current desktop owner | Deferred | Deferred |
+| Rapier mechanical actors/consumers | Existing experimental boundaries | Unsupported in first evaluator | Unsupported in first evaluator |
+| External desktop processes/provider tools | Platform-specific | Unsupported unless an explicit Web transport exists | Same |
+| Unmerged post976 successors | Independently held | No implicit dependency | No implicit dependency |
+| Public hosted deployment | Separate delivery decision | Not authorized in this mission | Not authorized in this mission |
+
+## Donor disposition and retained negative evidence
+
+The principal donor is #931
+`a690929062a14621bf16a7e401c6bdf30fcfbbc3`, tree
+`d766490d0f969f04008c9f5d21178edfcff94c5e`. Its browser infrastructure, explicit
+platform interfaces and source-bound tools are selectively recovered. Its whole
+integration tree is not imported and remains historically unqualified.
+
+#927 `dc867ff9a22f0b8c12449a4fcf2984c697ce6779` and #912
+`2c3fefa21f1aa89136345b124afae6afa4ca45e3` supply runtime/delivery and diagnostic
+history. #925 `206c69e038791146073f5b04f771966946e31ebf` is a native architecture
+reference only: current World/epoch/resident scheduling source is retained.
+#926 `764e7c9ea660bbecd8def510fa2865946fef3eb4` remains a material/provenance
+reference, not authority to replace current definitions. #895
+`8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8` is a historical desktop reference.
+
+The independently qualified historical Web checkpoint
+`ebf454ca74a3e974824925c787e281722faa2a4d` retains its original scope. Original
+Firefox same-browser contention, application/Art and material-provenance
+failures are not relabelled by this recovery.
+
+The retained Firefox diagnostics identify a second threaded instance failing
+during the engine side-module load with executable-memory/OOM messages before
+native World creation. Thirty-two prewarmed workers, an approximately 43.3 MB
+side module, and separate-browser success are observations from that historical
+source. They motivate current-source contention/memory tests; they do not prove
+a new-source correction or a storage-lock-only cause.
+
+Bounded private native-probe pacing preserves execution counts and result hashes.
+Its reduced callback waiting is diagnostic throughput, not proof of interactive
+gameplay FPS. Ordinary workloads remain separate from large PressureFlow/PF-gas
+stress cases.
+
+## Post976 coordination
+
+The live #997 register and successors #998 through #1010 were read at intake.
+None had reached main. Exact unmerged interfaces remain separately owned:
+
+| Successor | Interface relevant to future Web convergence |
+|---|---|
+| #1000 Megaflora | Native botanical change requires rebuilt union and fresh material witnesses |
+| #1001 / #1006 STRATA | Shared packed-row implementation is admitted once; optional hierarchy remains separate |
+| #1002 Taper | Four-line eraser preview correction remains a separate owner-review increment |
+| #1003 / #1008 ULTIMA | Transaction consumers and knowledge tools remain separate; no save-format graft |
+| #1004 GEN006 | Predictive residency/seven-area profile remains separate from recovered legacy browser persistence |
+| #1005 owner refinement | Mechanical corrections and save-path usability remain its owner; Web transport is explicit |
+| #1009 CI | Existing provider policy is retained; no broad qualification workflow replacement |
+| #1010 evaluator | Ordinary desktop evaluator ownership remains separate from browser shell lifetime |
+| #998 / #999 docs/material laboratory | Current guides and authored environments may be consumed after actual admission |
+
+## Build, evaluate and prepare a host
+
+Use the pinned preparation script and a fresh separate native godot-cpp checkout:
+
+```sh
+python3 tools/web/prepare_toolchain.py --root /absolute/path/to/web-toolchain
+# Export GODOT_BIN, GODOT_CPP_ROOT, WEB_TEMPLATE_ROOT and CYBERSAND_EMSDK_ROOT
+# from the prepared paths; GitHub Actions writes them to GITHUB_ENV.
+. "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+python3 tools/build_web.py --profile compat --source-matched-editor \
+  --native-cpp /absolute/path/to/separate-pinned-godot-cpp --cellular-only
+python3 tools/package_web.py --directory build/web \
+  --output build/evaluators/CyberSand-Web-compat.zip
+```
+
+Repeat with `--profile threaded` and `build/web-threaded`. The source build also
+requires the hash-pinned `tools/requirements-build.txt` environment. Do not use
+a changed source checkout with an older compiled module.
+
+The extracted Windows package contains `Open CyberSand.cmd` and a PowerShell
+localhost preview. Linux/macOS can use `python3 serve_web.py --open`.
+Opening HTML directly with `file://` is unsupported. The bundled owner guide
+and hosting examples document MIME, secure origin, COOP/COEP and file-size limits.
+Public hosting is a subsequent owner decision.
+
+## Checkpoints, failures and rollback
+
+At initial recovery, the shared local workspace filled and its executor went
+offline during checkout/toolchain preparation. No compile, application or browser
+pass is claimed for those attempts. Source recovery continued through authenticated
+GitHub objects; hosted qualification supplies the executable evidence.
+
+Rollback is the scoped Web commit range from the admitted foundation. Browser
+assets, packaging and workflow are independent; shared script changes are limited
+to explicit Web adapters and preserve the desktop path. No runtime publication
+pointer, mainline branch, historical donor or hosted site is replaced.

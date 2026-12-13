@@ -1,0 +1,256 @@
+name: Web post976 source build and browser qualification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [renaissance/web-desktop-post976-001]
+    paths:
+      - .github/workflows/web-post976-renaissance.yml
+      - .github/web-post976-request.json
+      - tools/build_web.py
+      - tools/package_web.py
+      - tools/serve_web.py
+      - tools/web_browser_smoke.py
+      - tools/web/**
+      - godot/**
+      - native/**
+      - third_party/web-toolchain.lock.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-post976-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  contracts:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-qualify]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify current-source delivery and refusal contracts
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m py_compile tools/build_web.py tools/package_web.py tools/serve_web.py tools/web/run_post976_campaign.py
+          python3 -m unittest discover -s tools/web -p 'test_*.py'
+          node --test tools/web/test_browser_shell.mjs tools/web/test_material_catalogue_identity.mjs tools/web/test_contender_launch_diagnostics.mjs
+
+  preview-windows:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-qualify]')
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Exercise portable previews as ordinary Windows users
+        run: |
+          $result = 0
+          foreach ($profile in @('compat','threaded')) {
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/web/test_windows_standard_user.ps1 -SyntheticFixture -Profile $profile -Output "evidence/windows-preview-$profile.json"
+            if ($LASTEXITCODE -ne 0) { $result = $LASTEXITCODE }
+          }
+          exit $result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-post976-preview-windows-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 90
+
+  build:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-qualify]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    env:
+      SCONS_JOBS: '2'
+      WEB_PROFILE: ${{ matrix.profile }}
+    steps:
+      - name: Check out the exact application source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-post976-v1-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - name: Prepare and authenticate pinned compiler, editor and templates
+        run: |
+          python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
+          python3 -m venv "$RUNNER_TEMP/web-python"
+          "$RUNNER_TEMP/web-python/bin/pip" install --require-hashes -r tools/requirements-build.txt
+      - name: Compile current native source and export current application
+        run: |
+          set -o pipefail
+          mkdir -p build/qualification
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          git clone --local --no-hardlinks "$GODOT_CPP_ROOT" "$RUNNER_TEMP/web-editor-cpp"
+          git -C "$RUNNER_TEMP/web-editor-cpp" checkout --detach "$(git -C "$GODOT_CPP_ROOT" rev-parse HEAD)"
+          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE" \
+            --source-matched-editor --native-cpp "$RUNNER_TEMP/web-editor-cpp" --cellular-only \
+            2>&1 | tee build/qualification/source-build.log
+      - name: Seal and independently read back portable evaluator
+        run: |
+          if [ "$WEB_PROFILE" = threaded ]; then export_dir=build/web-threaded; else export_dir=build/web; fi
+          python3 tools/package_web.py --directory "$export_dir" --output "build/evaluators/CyberSand-Web-$WEB_PROFILE.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand-web-post976-${{ matrix.profile }}-${{ github.sha }}
+          path: build/evaluators/*
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+      - name: Record source-matched staged-editor adapter witnesses
+        id: adapters
+        continue-on-error: true
+        if: matrix.profile == 'compat'
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, time
+          root = pathlib.Path("build/qualification/adapters")
+          root.mkdir(parents=True, exist_ok=True)
+          cases = [
+              "test_web_observation_clock", "test_web_observer_coordinates",
+              "test_web_option_navigation", "test_web_capture_identity",
+              "test_web_persistent_storage", "test_web_performance_profile",
+              "test_web_synchronous_owner", "test_web_authored_file_transport",
+              "test_web_profile_archive", "test_web_residency_probe"]
+          results = []
+          for name in cases:
+              command = [os.environ["GODOT_BIN"], "--headless", "--path", "build/web-project",
+                         "--script", "res://tests/" + name + ".gd"]
+              started = time.monotonic()
+              try:
+                  result = subprocess.run(command, text=True, stdout=subprocess.PIPE,
+                                          stderr=subprocess.STDOUT, timeout=180)
+                  code, log = result.returncode, result.stdout
+              except subprocess.TimeoutExpired as error:
+                  code, log = 124, str(error)
+              (root / (name + ".log")).write_text(log, encoding="utf-8")
+              results.append({"case": name, "exit_code": code, "elapsed_seconds": time.monotonic()-started})
+              print("WEB_ADAPTER_CASE", json.dumps(results[-1]), flush=True)
+              print(log[-12000:], flush=True)
+          (root / "results.json").write_text(json.dumps(results, indent=2)+"\n")
+          raise SystemExit(1 if any(item["exit_code"] != 0 for item in results) else 0)
+          PY
+      - name: Report build and adapter scope separately
+        if: always()
+        run: |
+          echo "Source build/package result is distinct from adapter witness outcome: ${{ steps.adapters.outcome }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-post976-build-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: |
+            build/qualification
+            build/web-libs/*.build.json
+            build/web-libs/libcybersand_native.linux.x86_64.so
+            ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
+          retention-days: 90
+          if-no-files-found: warn
+
+  chromium:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        profile: [compat, threaded]
+        group: [core, persistence, performance]
+        include:
+          - profile: compat
+            group: features
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned actual Chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-post976-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Execute fresh extracted source-bound application
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+          WEB_GROUP: ${{ matrix.group }}
+        run: |
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
+          python3 tools/web/run_post976_campaign.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
+            --browser chromium --group "$WEB_GROUP" --output "evidence/chromium-$WEB_PROFILE-$WEB_GROUP"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-post976-chromium-${{ matrix.profile }}-${{ matrix.group }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: warn
+
+  firefox-windows:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        profile: [compat, threaded]
+        group: [core, persistence, performance]
+        include:
+          - profile: compat
+            group: features
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          # SHA-256 inputs must retain repository LF bytes on Windows as well.
+          fetch-depth: 1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned actual Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+          exit $LASTEXITCODE
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-post976-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Execute fresh extracted Windows preview and Firefox application
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+          WEB_GROUP: ${{ matrix.group }}
+        run: |
+          python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/web/run_post976_campaign.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --group "$env:WEB_GROUP" --output "evidence/firefox-$env:WEB_PROFILE-$env:WEB_GROUP"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-post976-firefox-windows-${{ matrix.profile }}-${{ matrix.group }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: warn

@@ -1,0 +1,75 @@
+CYBERSAND WEB — POST976 OWNER EVALUATOR
+Profile: @PROFILE@
+Application source: @SOURCE@
+Disposition: Experimental / Draft / HOLD
+
+START
+Extract the entire ZIP into a writable local folder.
+On Windows, double-click "Open CyberSand.cmd". It starts the included localhost
+PowerShell preview and opens the application. Keep that preview window open.
+Python, Node, Godot and a compiler are not required for the Windows launcher.
+On Linux/macOS with Python 3, run: python3 serve_web.py --open
+Do not open index.html as a file:// page.
+
+PROFILES AND HOSTING
+Compatibility uses one native simulation worker and is the starting profile.
+Threaded can use native pthread workers. It needs HTTPS or localhost, WebAssembly,
+SharedArrayBuffer and cross-origin isolation (COOP same-origin; COEP require-corp).
+The supplied previews set the required headers. The application reports missing
+capabilities instead of silently pretending a threaded engine started.
+Compatibility is a separate complete evaluator; it is not a hidden runtime swap.
+
+CURRENT APPLICATION
+Use the ordinary launcher to open Workbench. Paint materials, pause/resume, Step,
+and clear or import a World using the normal application controls.
+The browser shell supplies loading, file transport, storage state and diagnostics.
+Current Water solver and parameter controls remain in Workbench / Water Lab.
+The World side limit remains 2048; begin with the browser's smaller default canvas.
+The current 198-slot native material catalogue includes reserved identity 10;
+category separators and reserved entries are not paintable material IDs.
+
+These source-built evaluators use the admitted C++ cellular World and its Water,
+granular, chemical and botanical implementation. They do not ship a stale native
+or browser runtime. The first post976 evaluator deliberately excludes the Rapier
+browser plugin. Mechanical actors and tools requiring that backend are unavailable.
+Advanced authoring, living landscapes, STRATA and persistent areas have individual
+qualification boundaries; consult the source-bound support/evidence register.
+An available button is not proof that a whole historical programme is qualified.
+
+FILES AND RECOVERY
+Use the browser's authored-world import/export controls for portable files.
+An authored start is not a complete deterministic replay of all transient physics.
+Keep downloaded backups outside the browser before clearing site data or changing
+the host/origin. Browser storage belongs to its origin and user profile. Private
+browsing, quota refusal and browser data deletion can remove or deny persistence.
+Wait for the displayed successful synchronization/backup result before reload.
+Use the recovery controls when a previous write is unresolved; preserve the failed
+receipt rather than repeatedly starting a new owner against it.
+
+OWNER CHECKS
+1. Start from the extracted launcher, reach the ordinary Workbench and paint Sand,
+   Water and a mixed-material specimen. Check keyboard material selection.
+2. Open Water Lab. Confirm solver selection and advanced parameters remain usable.
+3. Pause, single-step, resume, edit and export an authored World. Reload and import
+   it; compare material placement and observe continued native progression.
+4. Save a persistent-area edit, wait for synchronization, close/reopen, and verify
+   the edit. Download a backup and test restoring it into a separate browser profile.
+5. Try a second tab. Record any busy-owner refusal or startup failure, then retire
+   the first session and retry. Firefox threaded contention is a retained risk.
+6. Try the supported generation/STRATA/authoring routes within the 2048-side bound.
+   Record any refusal with the diagnostics report and exact source above.
+
+PERFORMANCE EVIDENCE
+Browser frame rate, native tick progression, callback waits, rendering, memory,
+startup and storage synchronization are separate measurements.
+Hosted software-renderer observations do not predict the owner's Windows 11 /
+TITAN RTX / 1920x1080 experience. Large PressureFlow/PF-gas stress cases are separate
+from ordinary painting and bounded Water play; no global Water rejection follows.
+
+SOURCE, INTEGRITY AND DEPLOYMENT
+build-info.json, web-application-source.json and SHA256SUMS bind this payload.
+The manifest beside the ZIP records its SHA-256 and source identity.
+The preview refuses damaged or mixed required payloads.
+See hosting/HOSTING.md and hosting/HOST-FILE-SIZES.json for a future static host.
+Public deployment or replacement of an existing hosted application requires a
+separate owner decision; this evaluator has not been publicly deployed.

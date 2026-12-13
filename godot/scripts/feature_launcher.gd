@@ -1,6 +1,8 @@
 extends Control
 
 const Trial = preload("res://scripts/physical_actor_trial.gd")
+const WebPlatform = preload("res://scripts/web_platform.gd")
+const WebArchive = preload("res://scripts/web_profile_archive.gd")
 const BoatConfig = preload("res://scripts/pixelboats_config.gd")
 const FEATURE_SCENES := {
 	"shared_workbench":"res://main.tscn", "play_session":"res://main.tscn",
@@ -19,12 +21,20 @@ const FEATURE_SCENES := {
 var _launch_pending := false
 var launch_error := ""
 var _launch_status: Label
+var _launch_buttons: Array[Button] = []
+var _web_launch_pending := false
+var _web_import_pending := false
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		WebPlatform.ensure(get_tree())
+		get_window().gui_embed_subwindows = true
 	# Read before Main constructs the next session's SimulationWorker, including
 	# an ordinary return to this launcher. An already constructed worker keeps
 	# its request; saving the preference never changes the active native pool.
 	preload("res://scripts/workbench_worker_preferences.gd").apply_for_next_session()
+	if OS.has_feature("web") and not OS.has_feature("threads"):
+		ProjectSettings.set_setting("cybersand/native_worker_threads",1)
 	# Keep existing direct-launch arguments compatible with the desktop wrapper.
 	var first_launch: bool = not get_tree().has_meta("cybersand_launch_args_consumed")
 	get_tree().set_meta("cybersand_launch_args_consumed", true)
@@ -97,7 +107,13 @@ func _build_menu() -> void:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 10)
 	scroll.add_child(column)
-	_label(column, "CYBERSAND / PLAY & EXPERIMENT", 30)
+	_label(column, "CYBERSAND / WEB WORKBENCH" if OS.has_feature("web") else "CYBERSAND / PLAY & EXPERIMENT", 30)
+	if OS.has_feature("web"):
+		_label(column,"The current native material engine and Workbench. Begin at 512 × 512; canvas sides up to 2048 remain available. Water controls stay in Water Lab.",18)
+		_label(column,"Threaded browser runtime" if OS.has_feature("threads") else "Compatibility browser runtime · one native cellular worker",16)
+		_label(column,"Authored starts can be saved in this browser or downloaded. Persistent areas provides separate evolved checkpoints. Use the same browser, hostname and port to return to local saves.",16)
+		if not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+			_label(column,"Cellular evaluator: rigid actors, vehicles and mechanical scenes require a source-built Rapier runtime and are unavailable here.",16)
 	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
 	_launch_status = Label.new()
 	_launch_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -110,6 +126,10 @@ func _build_menu() -> void:
 	for route: String in BoatConfig.EXPEDITIONS:
 		_button(column,"Pixelboats expedition — "+str(BoatConfig.item(BoatConfig.SCENES,route).label)+" · 8192 × 1024","pixelboats:"+route)
 	_button(column, "Persistent areas — experimental three-area Workbench, saved dynamics and bounded catch-up", "persistent_areas")
+	if OS.has_feature("web"):
+		_button(column,"Open persistent checkpoint… — restore a download as an independent copy","persistent_checkpoint_import")
+		if not _imported_checkpoint().is_empty():
+			_button(column,"Continue imported profile — resume the last independent checkpoint copy","persistent_restored")
 	_button(column, "Materials Lab — native inspector, candidate authoring and reproducible tests", "materials_lab")
 	_button(column, "Play session — shared desktop course, five mechanical players and solver choices", "play_session")
 	_button(column, "Player playground — stunt buggy, trials bike, acrobat, spacecraft, material swarms and jet barrel", "player_playground")
@@ -143,10 +163,17 @@ func _button(parent: Node, text: String, destination: String) -> void:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size.y = 44
+	button.tooltip_text = text
+	button.set_meta("cybersand_feature_destination",destination)
+	var reason := capability_refusal(destination)
+	button.disabled = not reason.is_empty()
+	if not reason.is_empty(): button.tooltip_text = reason
+	_launch_buttons.append(button)
 	button.pressed.connect(func() -> void: launch(destination))
 	parent.add_child(button)
 
 func scene_for_feature(destination: String) -> String:
+	if OS.has_feature("web") and destination == "persistent_restored": return "res://persistent_areas.tscn"
 	if Trial.contains(destination): return "res://main.tscn"
 	if destination.begins_with("pixelboats:"):
 		return "res://main.tscn" if BoatConfig.EXPEDITIONS.has(destination.trim_prefix("pixelboats:")) else ""
@@ -170,7 +197,16 @@ func _refuse_launch(reason: String) -> bool:
 func launch(destination: String) -> bool:
 	# Keep feature and vehicle route metadata in the same scene transaction.
 	# A refused or duplicate click must not poison a later ordinary Workbench.
-	if _launch_pending or not is_inside_tree(): return false
+	if _launch_pending or _web_launch_pending or not is_inside_tree(): return false
+	var reason := capability_refusal(destination)
+	if not reason.is_empty(): return _refuse_launch(reason)
+	if OS.has_feature("web") and destination == "persistent_checkpoint_import":
+		_choose_checkpoint()
+		return true
+	if OS.has_feature("web") and destination == "persistent_restored":
+		var bookmark := _imported_checkpoint()
+		if bookmark.is_empty(): return _refuse_launch("No imported checkpoint matches this exact native runtime. Open its downloaded file first.")
+		get_tree().set_meta("cybersand_web_restored_profile",bookmark)
 	var tree: SceneTree = get_tree()
 	if tree.current_scene != self: return false
 	var scene := scene_for_feature(destination)
@@ -190,6 +226,13 @@ func launch(destination: String) -> bool:
 	_launch_pending = true
 	launch_error = ""
 	tree.set_meta("cybersand_feature",feature)
+	if OS.has_feature("web"):
+		if _launch_status == null: _build_menu()
+		_launch_status.text = "Opening %s… Preparing the shared scene and native runtime." % destination.replace("_"," ")
+		_launch_status.show()
+		for button: Button in _launch_buttons: button.disabled = true
+		_complete_web_launch.call_deferred(scene,previous)
+		return true
 	var error := _request_scene_change(scene)
 	if error == OK: return true
 	_launch_pending = false
@@ -197,3 +240,93 @@ func launch(destination: String) -> bool:
 		if previous.has(key): tree.set_meta(key,previous[key])
 		else: tree.remove_meta(key)
 	return _refuse_launch("Could not open this feature (%s). The current selection is unchanged; choose an entry to retry." % error_string(error))
+
+
+func capability_refusal(destination: String) -> String:
+	if not OS.has_feature("web"): return ""
+	if not ClassDB.class_exists(&"CyberNativeCellWorld") or not ClassDB.class_exists(&"CyberDemoBridge"):
+		return "The native Web runtime did not load. Reload the complete evaluator from its preview server."
+	if destination.begins_with("pixelboats:"):
+		return "This expedition exceeds the browser 2048-side canvas envelope. Use the desktop evaluator."
+	if destination in ["worldgen","semantic_depth"] and not ClassDB.class_exists(&"CyberWorldGenerator"):
+		return "This evaluator does not include the current native generator."
+	var cellular_features := ["shared_workbench","materials_lab","worldgen","semantic_depth","deepworks","depth","persistent_areas","persistent_restored","persistent_checkpoint_import"]
+	if destination not in cellular_features and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		return "This feature requires a qualified source-built Rapier Web runtime. Native painting, Water and cellular authoring remain available in Development workbench."
+	return ""
+
+func _complete_web_launch(scene: String, previous: Dictionary) -> void:
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	if not is_inside_tree() or get_tree().current_scene != self: return
+	var error := _request_scene_change(scene)
+	if error == OK: return
+	_launch_pending = false
+	for key: String in ["cybersand_feature","cybersand_pixelboats_start","cybersand_pixelboats_start_model"]:
+		if previous.has(key): get_tree().set_meta(key,previous[key])
+		else: get_tree().remove_meta(key)
+	for button: Button in _launch_buttons:
+		button.disabled = not capability_refusal(str(button.get_meta("cybersand_feature_destination",""))).is_empty()
+	_refuse_launch("Could not open this feature (%s). The current selection is retained; choose an entry to retry." % error_string(error))
+
+
+func _imported_checkpoint() -> Dictionary:
+	var identity := WebArchive.runtime_identity()
+	if not identity.get("ok",false): return {}
+	var active: Variant = get_tree().get_meta("cybersand_web_restored_profile",{})
+	if WebArchive.valid_bookmark(active,identity): return active
+	return WebArchive.read_bookmark(identity)
+
+
+func _choose_checkpoint() -> void:
+	var platform := WebPlatform.ensure(get_tree())
+	if platform==null: return
+	if _launch_status == null: _build_menu()
+	_launch_status.show()
+	_web_launch_pending = true
+	_web_import_pending = true
+	for button: Button in _launch_buttons: button.disabled = true
+	_launch_status.text = "Choose a persistent checkpoint (maximum 64 MiB). It opens as a separate copy; existing profiles are retained."
+	platform.file_imported.connect(_checkpoint_selected)
+	platform.import_failed.connect(_checkpoint_import_failed)
+	var error: Error = platform.request_file_import(".cyspbackup",WebArchive.MAX_BYTES)
+	if error!=OK: _checkpoint_import_failed("Could not open the browser file picker: "+error_string(error))
+
+
+func _disconnect_checkpoint_picker() -> void:
+	if not _web_import_pending: return
+	_web_import_pending = false
+	var platform := WebPlatform.ensure(get_tree())
+	if platform!=null:
+		if platform.file_imported.is_connected(_checkpoint_selected): platform.file_imported.disconnect(_checkpoint_selected)
+		if platform.import_failed.is_connected(_checkpoint_import_failed): platform.import_failed.disconnect(_checkpoint_import_failed)
+
+
+func _checkpoint_import_failed(reason: String) -> void:
+	_disconnect_checkpoint_picker()
+	_web_launch_pending = false
+	_launch_status.text = "Checkpoint refused: "+reason
+	for button: Button in _launch_buttons:
+		button.disabled = not capability_refusal(str(button.get_meta("cybersand_feature_destination",""))).is_empty()
+
+
+func _checkpoint_selected(_filename: String, data: PackedByteArray) -> void:
+	_disconnect_checkpoint_picker()
+	_launch_status.text = "Checking the original checkpoint bytes and exact native identity, then saving an independent copy…"
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var restored: Dictionary = await WebArchive.import_as_copy(data)
+	if not is_inside_tree() or get_tree().current_scene != self: return
+	if not restored.get("ok",false):
+		_checkpoint_import_failed(str(restored.get("error","The checkpoint could not be restored")))
+		return
+	get_tree().set_meta("cybersand_web_restored_profile",restored.bookmark)
+	_web_launch_pending = false
+	launch("persistent_restored")
+
+
+func _exit_tree() -> void:
+	if not _web_import_pending: return
+	var platform := get_tree().root.get_node_or_null("CyberWebPlatform")
+	_disconnect_checkpoint_picker()
+	if platform != null: platform.cancel_file_import()

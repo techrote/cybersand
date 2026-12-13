@@ -4,13 +4,15 @@ document-kind: runbook
 canonical-for: [web-worker-profiles, worker-reference-benchmark]
 status: Current
 scope: Compatibility/threaded Web build and hosting, fixed worker policy, synchronous ownership, and reference-test interpretation
-last-reviewed: 2026-09-08
+last-reviewed: 2026-12-13
 related-documents: [github-development-and-release.md, rapier-2d-migration-runbook.md, ../architecture/simulation-tick-and-threading.md, ../reference/configuration-reference.md, ../reference/validation-evidence.md]
 ---
 
 # Web worker profiles and reference tests
 
-**Current:** compatibility Web uses one native cellular worker; optional threaded
+**Post976 recovery:** the [current-source Web renaissance](web-desktop-post976-001.md) starts from admitted main `521cf16d94e16e49811fd4707556b96fcc642c36`. Its source-built Compatibility/Threaded evaluator uses the current launcher and Workbench with explicit browser adapters. Actual current-source qualification and feature restrictions belong to that record. The first evaluator excludes Rapier; the earlier Rapier-assisted controller and local workspace commands below are retained historical interface context, not evidence of current browser support.
+
+**Historical controller reference:** compatibility Web uses one native cellular worker; optional threaded
 Web uses the existing phased pool. Both synchronously finish a cellular tick in
 Godot's `_physics_process`; Rapier stays on Godot main. Pthreads do not create
 desktop-style asynchronous simulation/render ownership. That extension is
