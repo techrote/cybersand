@@ -1,29 +1,10 @@
 # CyberSand
 
-**Cumulative development baseline 010A — Draft/HOLD:** the [current owner route](docs/operations/cumulative-development-baseline-010a.md) retains the complete #976 product, admits attributable mechanical/vehicle checkpoints, restores authentic Water comparisons and delivers one source-matched Windows evaluator. Full M5 completion is not a vehicle prerequisite. Mainline merge remains an owner decision.
-
-**Cumulative feature reconciliation 009 — Draft/HOLD:** continue the [single cumulative source route](docs/operations/cumulative-feature-reconciliation-009.md). This joins selected #974/#970/#971 implementation, restores Water access and admits the recovered opt-in ObjectShard M5 source with three retained mechanical failures. Source integration is not final qualification; PressureFlow redevelopment remains on HOLD.
-
 **An extensible pixel-based world engine and integrated environment for creating, simulating, inhabiting and exploring artificial worlds.**
 
-The **cumulative stability mission 008** continues in [Draft PR #974](https://github.com/techrote/cybersand/pull/974), stacked on #966. Start with the [current stability and delivery route](docs/operations/cumulative-stability008.md) for the exact C1024 failure, supported C2048 correction, independent benchmarks and owner evaluation. Draft/HOLD remains; no merge is authorised.
+**Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.
 
-The **performance purge 007** continues [PR #966](https://github.com/techrote/cybersand/pull/966)
-on an experimental branch. Start with the [current owner route](docs/operations/performance-purge-007.md)
-for selected Water Lab Candidate 002, retained C2 and accepted-main comparisons,
-and source/runtime limits. Its focused owner, pause/Step and public Water
-controls passed; broader qualification and physical-owner acceptance remain.
-**Merge authorization is withheld; PR #966 remains Draft/HOLD.**
-Earlier programme entries below retain their own dated scope.
-
-The **cumulative Workbench admission recovery — Draft/HOLD** continues
-[PR #895](https://github.com/techrote/cybersand/pull/895) in
-[PR #896](https://github.com/techrote/cybersand/pull/896). The
-[ordinary Workbench owner guide](docs/operations/cumulative-mechanical-owner-evaluation.md)
-and [recovered admission register](docs/audits/cumulative-production-admission-recovery-002/README.md)
-identify the independently extracted Windows evaluator, retained original
-failures and current corrective qualification. Physical owner acceptance and
-unrestricted production admission remain outstanding.
+**Start here:** [Getting started and advanced features](docs/operations/getting-started-and-advanced-features.md) · [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385) · [Documentation index](docs/README.md) · [Status and roadmap](docs/reference/status-and-roadmap.md).
 
 CyberSand is a paint-and-play creative medium, a simulation laboratory, and an emerging game-authoring environment. It combines native material physics, physically embodied actors, procedural construction, layered visual composition and machine-assisted authoring in a single interactive Workbench.
 
@@ -167,10 +148,11 @@ for dependency order; issue numbers do not define the join order. The accepted
 keeps whole-cell Water, exact accounting and physical-state custody distinct from
 unfinished application, UX and Web work.
 
-The active parallel portfolio candidate reconciles CI/backlog work, opt-in wet
-Sand/material primitives and Workbench residuals. Its final qualification depends
-on the independently completed foundation and five-feature joins. Neither a
-provisional source union nor a lane-local pass is production admission.
+The earlier parallel portfolio candidate reconciled CI/backlog work, opt-in wet
+Sand/material primitives and Workbench residuals. Its selected contributions entered
+the cumulative #976 lineage; neither the donor's original scope nor all remaining
+independent work is automatically qualified by the merge. Compare actual main before
+recovering further deltas.
 
 See the [live pull requests](https://github.com/techrote/cybersand/pulls), [issues](https://github.com/techrote/cybersand/issues) and [foundational roadmap](docs/reference/status-and-roadmap.md) for current disposition. Draft/HOLD candidates require their own acceptance; a historical evaluator or successful CI run is not a blanket qualification of current main.
 
@@ -178,13 +160,12 @@ See the [live pull requests](https://github.com/techrote/cybersand/pulls), [issu
 
 ### Windows desktop
 
-For a portable evaluator, use the [ordinary Workbench owner guide](docs/operations/cumulative-mechanical-owner-evaluation.md)
-and the [current delivery/recovery register](docs/audits/cumulative-production-admission-recovery-002/README.md).
-Select an archive by its exact source and qualification status; an older successful
-launch or package hash does not qualify this candidate. Extract the complete inner
-archive into a writable folder and use that package's named launcher. Artifacts
-may expire, and hosted Windows execution does not establish physical display,
-controller, TITAN RTX or owner acceptance.
+For a portable evaluator, use the [final #976 Windows artifact](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385)
+and the [getting-started guide](docs/operations/getting-started-and-advanced-features.md).
+The final artifact corresponds to PR head `5e974afa9631dfd48d84cf657226230af219c56d`,
+not a new post-merge build. Extract the complete inner archive into a writable
+folder and use its supplied launcher. Artifacts may expire; hosted Windows execution
+does not establish physical display, controller, TITAN RTX or owner acceptance.
 
 For a source checkout, the repository-contained Windows entry point is:
 
@@ -194,8 +175,9 @@ launch-desktop.cmd
 
 It validates the pinned engine/runtime inputs before opening the Godot project. Read the [local build and validation guide](docs/operations/local-build-and-validation.md) for setup, native compilation, dependency/LFS materialization, Linux and Web routes and validation. Do not mix runtime binaries with unmatched source.
 
-From the feature launcher, choose a showcase or Shared Workbench. **F2** returns
-to the launcher and closes the current session. **F5** opens the articulated actor
+From the feature launcher, choose a showcase or **Development workbench**. **F2**
+requests return to the launcher; ordinary Workbench and persistent-area sessions
+may require confirmation, retirement or successful writeback before leaving. **F5** opens the articulated actor
 selector where supported. Existing painting, configuration, history and Save/Reopen
 controls remain available; shortcuts vary by host and feature, so follow its guide.
 **F11** opens Neon Reliquary, **Shift+F11** opens Blacksite Nine, and

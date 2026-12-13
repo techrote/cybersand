@@ -4,11 +4,28 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Post-#976 current-answer routes
+
+| Question | Canonical route |
+| --- | --- |
+| Which mainline is admitted, and how was composite qualification established? | [Completed admission](../operations/final-repository-admission-013.md#completed-composite-admission--13-december-2026) |
+| Where do I start the current desktop evaluator or an ordinary Workbench? | [Getting started](../operations/getting-started-and-advanced-features.md#start-the-desktop-application) |
+| Where are the actual Water solver, profile and tuning controls? | [Water Lab](../operations/workbench-water-lab.md), [operator route](../operations/getting-started-and-advanced-features.md#water-and-liquid-experimentation) |
+| Can I reach destruction from the ordinary launcher, and are vehicles physically accepted? | [Mechanics and vehicles](../operations/getting-started-and-advanced-features.md#mechanics-vehicles-and-destructible-matter), [owner backlog](https://github.com/techrote/cybersand/issues/983) |
+| Does Save start capture evolved simulation or full replay? | [Save and restore](../operations/getting-started-and-advanced-features.md#save-restore-and-leave-a-world), [persistence contracts](level-saves-and-replay.md) |
+| What is current native architecture, catalogue size and host boundary? | [Architecture overview](../architecture/overview.md), [implementation boundaries](../operations/getting-started-and-advanced-features.md#implementation-boundaries-and-evidence) |
+| Which former branches must I continue today? | [Post-merge status](status-and-roadmap.md), [development handover](../operations/cybersand-codex-development-handover.md) |
+
+Earlier questions below retain their original programme/source context. Their
+expected facts describe that checkpoint, not the present main head. The
+[additive post-merge question set](retrieval-questions-post-megamerge-001.json)
+tests the distinction without changing the frozen original questions.
 
 ## Cumulative feature reconciliation 009
 

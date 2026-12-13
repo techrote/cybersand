@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-13",
+  "purpose": "Additive source-inspected post-#976 current-answer questions. Original frozen populations remain unchanged. Full-corpus evaluation and application confirmation remain outstanding.",
+  "questions": [
+    {
+      "id": "PM001",
+      "query": "Has CyberSand PR 976 merged, and what is the authoritative mainline foundation and qualification boundary?",
+      "canonical": [
+        "operations/final-repository-admission-013.md",
+        "reference/status-and-roadmap.md"
+      ],
+      "facts": [
+        "PR #976 merged on 2026-12-13 at 04:22:28 UTC, main 521cf16d94e16e49811fd4707556b96fcc642c36.",
+        "Composite 4170/4170 with two frozen source-equivalent substitutions; failed Godot workflow remains failed, not post-merge CI."
+      ],
+      "sources": [
+        "operations/final-repository-admission-013.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM002",
+      "query": "Which Windows evaluator is the admitted CyberSand package and is it a new post-merge build?",
+      "canonical": [
+        "operations/final-repository-admission-013.md",
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "facts": [
+        "Artifact 16650609385, source 5e974afa, publisher run 49049140728, not a newly built merge-commit artifact."
+      ],
+      "sources": [
+        "operations/final-repository-admission-013.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM003",
+      "query": "How do I open the ordinary Workbench and return to the feature launcher safely?",
+      "canonical": [
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "facts": [
+        "Development workbench launcher entry, F2 is a guarded request, not an unconditional destruction of the session."
+      ],
+      "sources": [
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM004",
+      "query": "Where do I stage Gameplay Wave or Raw Wave and apply a Water solver, and what is the plain launcher versus --workbench default?",
+      "canonical": [
+        "operations/workbench-water-lab.md",
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "facts": [
+        "Water Lab quick action, Solvers & scenes, Stage Water profile, Apply solver / tuning, inspect native Applied; ordinary launcher Wave versus explicit PF bulk/inertia pour 8."
+      ],
+      "sources": [
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM005",
+      "query": "Can I launch the experimental M5 destruction workshop from the normal feature launcher, and are loaded footing and recutting defects fixed?",
+      "canonical": [
+        "operations/getting-started-and-advanced-features.md",
+        "reference/status-and-roadmap.md"
+      ],
+      "facts": [
+        "No registered ordinary M5 destruction destination at the inspected source; experimental scene exists; owner defects remain, no correction claimed."
+      ],
+      "sources": [
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM006",
+      "query": "How do I use a seeded STRATA example without losing the authored World?",
+      "canonical": [
+        "operations/getting-started-and-advanced-features.md",
+        "systems/strata-authoring.md"
+      ],
+      "facts": [
+        "Save start first; Strata Theatre, Procedural seed, Load selected example, confirmation Replace authored scene; switching layered presentation is not a new World."
+      ],
+      "sources": [
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM007",
+      "query": "Does Save start or Flatten preserve full evolved native/Rapier replay and all Water tuning?",
+      "canonical": [
+        "operations/getting-started-and-advanced-features.md",
+        "reference/level-saves-and-replay.md",
+        "operations/workbench-water-lab.md"
+      ],
+      "facts": [
+        "No full replay; Flatten discards construction history but does not Save; many Water settings are session-only; distinct supported voyage and area checkpoint contracts."
+      ],
+      "sources": [
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM008",
+      "query": "Should agents continue the former cumulative 009 branch or automatically merge a donor after #976?",
+      "canonical": [
+        "reference/status-and-roadmap.md",
+        "operations/cybersand-codex-development-handover.md"
+      ],
+      "facts": [
+        "Refresh main and assigned branch; former cumulative branch is historical lineage; check actual source and owner authority; no automatic donor merge."
+      ],
+      "sources": [
+        "operations/cybersand-codex-development-handover.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM009",
+      "query": "What is the current native material catalogue size and which execution thread owns Rapier on desktop and Web?",
+      "canonical": [
+        "operations/getting-started-and-advanced-features.md",
+        "architecture/overview.md",
+        "architecture/data-ownership-and-lifetimes.md"
+      ],
+      "facts": [
+        "198 byte-ID definition slots, eight-byte Cell contract, native World authority, main-thread Godot/Rapier ownership, separate desktop and Web pacing."
+      ],
+      "sources": [
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PM010",
+      "query": "Did owner acceptance of Q9 mean that Pixelboats neutral flotation and all flooding and salvage tests passed?",
+      "canonical": [
+        "operations/getting-started-and-advanced-features.md",
+        "reference/status-and-roadmap.md"
+      ],
+      "facts": [
+        "No. Dedicated boats had unsatisfactory flotation; downstream correctness was deferred, not passed; preserve shared interaction and report limitations."
+      ],
+      "sources": [
+        "operations/getting-started-and-advanced-features.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

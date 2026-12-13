@@ -1,0 +1,178 @@
+---
+title: Getting started and advanced features
+status: Current
+document-kind: guide
+scope: Source-inspected desktop navigation, ordinary authoring, Water, STRATA, vehicles, persistence and qualified limits after #976
+canonical-for: [desktop-getting-started, ordinary-feature-navigation]
+last-reviewed: 2026-12-13
+related-documents: [../reference/status-and-roadmap.md, final-repository-admission-013.md, workbench-water-lab.md, pixelboats-cumulative-010c.md, ../architecture/overview.md, ../reference/level-saves-and-replay.md]
+---
+
+# Getting started and advanced features
+
+This guide describes desktop source at `521cf16d94e16e49811fd4707556b96fcc642c36` (13 December 2026).
+It is a **source-inspected**, not newly executed or screenshot-verified, guide.
+The owner has accepted the cumulative development baseline with defects;
+see [#983](https://github.com/techrote/cybersand/issues/983) and the [completed admission record](final-repository-admission-013.md).
+Do not infer Web parity or universal physical correctness.
+
+## Start the desktop application
+
+Download the [qualified Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49049140728/artifacts/16650609385) while available.
+Extract the full inner archive to a writable directory and use the included
+launcher. Its application is the exact #976 head, not a new post-merge build.
+For a matching source checkout use `launch-desktop.cmd`; materialize required
+LFS runtime assets and follow [local build and validation](local-build-and-validation.md).
+Do not substitute unrelated native DLLs or a different engine build.
+
+The desktop project starts at the feature launcher. Choose **Development
+workbench — blank canvas, flyer fleet, materials and solver controls** for the
+ordinary creative environment. Other visible entries include PixelTanks,
+Pixelboats and four expeditions, Materials Lab, Persistent areas, Player
+playground, Deepworks, Blacksite Nine, Neon Reliquary, Actor sandbox, Liquid
+comparison, Wave Flow, Physical Thunderbowl, 4LY Flight Lab, World generation
+workbench, Semantic depth and the separate Strata Theatre depth lab.
+[Launcher source](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/feature_launcher.gd#L107-L129).
+
+Use **F2** to request return to the launcher; Workbench may ask for confirmation
+and retire its native/mechanical session, while persistent areas must complete
+writeback before leaving. A refused exit keeps the session available for recovery.
+[Navigation source](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/feature_navigation.gd).
+
+## Create, edit and inspect
+
+- **New blank** or **New from generator…** installs an authored canvas.
+  Save existing work before replacing it. Choose materials and paint with
+  Brush/Eraser. **Play / Pause [P]**, **Step [.]**, **Restore start** and
+  **Details** are in the ordinary interface. The **Pilot** selector and
+  **Configuration…** support authored actor placement/control where applicable.
+- Pause before shapes, selection, Fill and Undo/Redo. Choose **Taper Line**
+  and drag from full selected brush radius to a one-cell tip; it is a directed
+  stroke. Brush and Eraser also work while running. Native authoring remains
+  an explicit opt-in where offered; do not infer that every action uses it.
+- **Materials Lab…** opens the native material inspector and authoring route.
+  The launcher also exposes a dedicated Materials Lab. Inspect actual
+  material definitions and capability/readback before assuming a material can
+  execute every operation. Wet Sand and configurable material primitives are
+  opt-in. See [Materials Lab guide](materials-lab-authoring.md) and
+  [material primitives](../systems/material-behaviour-primitives.md).
+- **Art batches**, **Batch Lab…**, **Architecture…**, **Reciprocal assembly…**
+  and **New from generator…** are distinct creative routes. Use the
+  [authoring contract](../architecture/shared-workbench-authoring-data.md)
+  and [generation Workbench](../systems/generation-workbench-2.md) for their
+  supported scope. They are not a completed general-purpose game logic editor.
+
+Sources: [Workbench actions](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/shared_workbench.gd#L296-L329),
+[paint tool names and help](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_paint_editor_controller.gd#L15-L77),
+[directed line implementation](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_paint_editor_shapes.gd#L78-L115).
+
+## Water and liquid experimentation
+
+Open **Water Lab…** from the Workbench quick-action row (including boating).
+The five tabs are **Solvers & scenes**, **Wave tuning**, **Transport & spray**,
+**Equipment**, and **Advanced policy**. In Solvers & scenes choose the Water law:
+**FreeMass · original**, **Wave Flow · default**, **PressureFlow · reference**,
+**PressureFlow · cached**, **PressureFlow · dormant** or **Inertial cellular**.
+Per-material policies remain in Advanced policy. Wave uses the FreeMass carrier;
+it is not another entry in the native solver-family enum.
+
+Choose a profile and **Stage Water profile** for **Gameplay Wave**,
+**Wave Fast Lip · reference** or **Raw Wave · reference (spill off)** and the
+other registered profiles. Then choose **Apply solver / tuning** and inspect
+the native **Applied** readback. A staged request or visible selection is not
+proof of activation. **Load / reset scene** installs an authored comparison
+and replaces live progression; save existing work first.
+
+Normal launcher-opened Workbench starts use Wave Flow with spill and ballistic
+release; explicit `--workbench` uses the retained PF bulk/inertia profile with
+pour 8, while `--workbench --claude-fast-lip` is the historical comparison
+entry. Saved or explicit caller settings can take precedence. PF gas, Fast PF
+gas, bulk transport, Pour rate and C2048 are separate choices; capacity changes
+require a fresh World, not a live Apply. Fast PF gas and bulk transport are
+approximate opt-in laws, not universally exact optimizations. Compare render FPS,
+native completed ticks and worker/tick duration separately. Large active liquid
+stress tests do not represent ordinary play. Known spiking, gas/capacity and
+slowdown observations remain in #983 and the [Water Lab guide](workbench-water-lab.md).
+
+Sources: [Water Lab tabs and save scope](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_lab.gd#L16-L25),
+[solver selector and profile controls](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_spray_panel.gd#L209-L252),
+[capacity and gas/transport tooltips](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/workbench_water_spray_panel.gd#L345-L385).
+
+## STRATA and generated worlds
+
+Open **Strata Theatre…** in ordinary Workbench (distinct from the launcher depth
+lab). Enable **Layered presentation**, choose the edit plane, and inspect
+**Visible**, **Locked**, **Solo** and **EDIT TARGET**. Hidden, solo-excluded and
+locked planes do not receive edits. The Play plane runs physics; rear planes
+are static presentation, without actors or cross-plane collisions.
+Use **Procedural seed**, the complete-example selector and **Load selected
+example…** to replace the authored scene; confirm **Replace authored scene**
+only after saving. **Fit loaded scene** adjusts the camera. Toggling layered
+presentation is not equivalent to loading a new scene. The ordinary Workbench
+route refuses STRATA while using the persistent-area profile.
+
+See [STRATA authoring](../systems/strata-authoring.md),
+[STRATA Worldgen guide](strata-worldgen-renaissance-004.md) and
+[panel implementation](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/depth/workbench_strata_panel.gd#L50-L178).
+
+## Mechanics, vehicles and destructible matter
+
+| Feature | Route and present limitation |
+| --- | --- |
+| Shared mechanics | Workbench **Structures / Mechanics…**; use the [mechanical guide](cumulative-mechanical-owner-evaluation.md) for the selected Mechanical authoring canvas and scenario controls. Source admission is not physical qualification for every assembly. |
+| PixelTanks | Launcher **PixelTanks — tracked tanks, engineering vehicles, dry and wet terrain**. Owner found stair contact, granular climbing, rear-wheel catching and loaded stability defects. Amphibious travel was a useful positive comparison. The requested equipment-mode latching brake and support-foot improvements are not asserted delivered. |
+| Pixelboats | Launcher **Pixelboats — pilot Inlet Runner through simulated waves in the Workbench**, or a named adjacent expedition. **Boating…**, **Water Lab…**, **World / vessel…**, **Physics Lab**, **Save voyage** and **Open voyage** are described in the [maritime guide](pixelboats-cumulative-010c.md). Owner found unsatisfactory neutral flotation; downstream flooding, towing and salvage were deferred, not individually passed or failed. |
+| ObjectShard M5 | The opt-in destruction, synthesis and workshop scenes exist, including `res://object_shard_m5_destruction.tscn`. No M5 destruction destination is registered in the ordinary feature launcher at this source. Owner could not reach it through normal navigation. Do not promise a GUI launcher route or require command-line use for ordinary play; fixing discoverability remains backlog. Loaded footing removal, Acid Undercut presentation, Fragmentation Tower continuation and repeated recut remain adverse observations. |
+
+In boating, choose the intended vessel before pilot/follow, flooding or towing
+operations. Do not turn a successful material transfer, actuator response or
+small-scene FPS reading into a claim that the downstream mechanical scenario
+works. A refusal is not success; preserve its reason and the actual state.
+See the [owner evaluation](https://github.com/techrote/cybersand/issues/983),
+[mechanical consumers](../architecture/mechanical-consumers.md) and
+[launcher scene map](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/feature_launcher.gd#L5-L18).
+
+## Save, restore and leave a World
+
+**Save start [Ctrl+S]** saves an authored starting setup; **Load start** or
+**Restore start** is not a complete evolved-world snapshot or deterministic
+replay. Flatten makes current stored materials the authored baseline, discards
+earlier construction/Undo history and does not itself save or reset the live
+World. Save separately. The Water Lab stores the applied material law including
+PF gas on/off, rule radius and starting normalization; Wave settings, workers,
+PF capacity/Fast gas/bulk/pour/inertia and many spray/ballistic settings are
+session-only and must be reapplied after reopen. FreeMass files use the session's
+Wave selection. Dedicated supported voyage checkpoints and experimental
+persistent-area continuation have distinct native and application contracts;
+consult [save and replay](../reference/level-saves-and-replay.md) before assuming
+an arbitrary live session can be resumed.
+
+Owner requests copyable/selectable export paths, better refusal diagnostics and
+ordinary M5 access; these are not claimed fixed. If a process refuses, retain
+the exact visible reason and source/artifact identity, and do not force a new
+operation on a quarantined owner. Use F2 for the guarded navigation route.
+
+## Implementation boundaries and evidence
+
+| Area | Current source or qualification boundary |
+| --- | --- |
+| Simulation | Native C++ World owns authoritative cells; phased jobs are available alongside serial/reference execution. Desktop simulation coordination and render pacing are separate. Live Godot/Rapier objects stay with the main-thread owner; copied values and immutable snapshots cross the boundary. [Architecture](../architecture/overview.md), [World configuration](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/native/include/cybersand/world.hpp#L49-L90). |
+| Material storage | The native material enum is byte-sized; the definition table contains **198 slots**, including Empty. The cumulative contract retains the eight-byte Cell; the material ID is not the full cell or save format. Not every definition has identical physical or authoring capabilities. [Material header](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/native/include/cybersand/material.hpp#L307-L310), [definition checks](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/native/include/cybersand/material.hpp#L726-L729), [009 custody](cumulative-feature-reconciliation-009.md). |
+| Mechanical ownership | Rapier2D is the selected Godot backend; owner-session generation/roster and thread checks fence physical commands. M5 compact/native representations have restricted experimental transitions and custody. [Rapier owner source](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/rapier_owned_session.gd#L209-L247), [mechanical consumers](../architecture/mechanical-consumers.md). |
+| Publication and capacity | Godot project uses Compatibility rendering. Published material images are not mutable cell authority. The retained terrain-rectangle presentation cap is 32,768; a separate 32,768 ballistic pool is not the same cap. [Project settings](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/project.godot#L33-L41), [configuration reference](../reference/configuration-reference.md). |
+| Desktop/Web | Web compatibility uses its own main-thread controller and capability/refusal routes; asynchronous Web ownership and complete desktop feature parity are not established. [Web controller](https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/web_demo_controller.gd), [architecture](../architecture/overview.md). |
+| Admission vs owner acceptance | Composite 4,170/4,170 reconciliation is a completed source/runtime gate, not an all-green monolithic run, new mainline CI or universal physical acceptance. The Windows evaluator has a separate application source identity. [Final admission](final-repository-admission-013.md), [owner backlog](https://github.com/techrote/cybersand/issues/983). |
+
+Use the [status and roadmap](../reference/status-and-roadmap.md) for further
+work. Source inspection, executed fixtures, portable delivery, physical-owner
+assessment and planned features are different evidence classes.
+
+## Remaining documentation verification
+
+The route labels above were read from the fixed source and corroborated with
+existing guides; no application was run in this pass. The exact packaged launcher
+filename, physical input behaviour, complete Physics Workshop and Materials Lab
+control sequence, every STRATA example name, individual material behaviour,
+vehicle sub-panel labels and final persistence/diagnostic UX require a real
+application walkthrough. Do not fabricate screenshots or claim these have been
+verified. No pending #983 correction or donor-salvage result is described as shipped.

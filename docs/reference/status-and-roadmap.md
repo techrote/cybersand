@@ -4,15 +4,25 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
 
+**Admitted development baseline — 13 December 2026:** [PR #976](https://github.com/techrote/cybersand/pull/976#issuecomment-7665845948) was merged into main at 04:22:28 UTC as `521cf16d94e16e49811fd4707556b96fcc642c36`. Its complete applicable Godot population was reconciled by composite qualification (4,170/4,170), not an entirely green monolithic run. This is a usable development foundation, not blanket physical, performance or platform acceptance. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) remains open; M5 destruction remains experimental and PressureFlow redevelopment remains on HOLD. Start independent feature work from refreshed main, not the old cumulative integration branch.
+
+The headings immediately below retain the 009/010A/008/007 lineage and original
+qualification context. They do not instruct agents to resume those branches.
+The [final admission record](../operations/final-repository-admission-013.md)
+owns the completed qualification boundary. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md)
+is a source-bound input to independent salvage, not proof every donor is complete.
+The [current operator guide](../operations/getting-started-and-advanced-features.md)
+separates accessible features from deferred correctness and unverified routes.
+
 ## Cumulative development baseline 010A — one usable development product
 
-[010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. Mainline merge remains unauthorized.
+[010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. The later #976 composite admission and normal merge completed; this paragraph records the pre-merge 010A mandate.
 
 ## Cumulative feature reconciliation 009 — source recovery, Draft/HOLD
 
@@ -27,7 +37,7 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 **Current experimental selection; no accepted-main promotion:** the recommended
 standalone is `311da0ce`, described in the
 [canonical 007 route](../operations/performance-purge-007.md).
-Accepted main remains `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`.
+At the 007 checkpoint, accepted main was `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`; it is not the current main identity.
 The successor has genuine `7e7eb82` native bytes, passed ordinary portable
 controls and passed its focused owner, original pause/Step and four public Water
 cells. Eight original `8eed45fa` controls remain predecessor evidence. Sealed
@@ -37,9 +47,10 @@ acceptance remain distinct from these focused passes.
 
 The new native artifact does not rewrite the committed B runtime publication.
 Run the original repository checker and retain any input/provenance failure
-beside the separate candidate-custody result. The owner has **withheld merge
-authorization**, superseding earlier conditional grants for PR #966. Keep
-Draft/HOLD regardless of CI outcome.
+beside the separate candidate-custody result. The owner **withheld merge authorization** for standalone PR #966 at that
+checkpoint. The selected descendant contributions later entered #976; the old
+standalone instruction is not a prohibition on the admitted mainline or fresh
+owner-authorized independent work.
 ## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
 
 [Draft PR #971](https://github.com/techrote/cybersand/pull/971) contains provisional P5 source convergence across eight selected donors and three lanes. CI/input/window corrections, default-off primitives and Workbench/Art residuals are implemented. The [join guide](../operations/parallel-portfolio-convergence-001.md) requires the admitted foundation and completed relevant five-feature result before final exact-source qualification. No catalogue expansion, runtime publication, Ready promotion, merge, retirement or physical acceptance is authorized.
