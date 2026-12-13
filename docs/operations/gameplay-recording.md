@@ -166,6 +166,34 @@ The recording is suitable for frame-by-frame behavior comparison and owner
 review. It is not sufficient to resume or deterministically replay a simulation.
 CYSD1/replay contracts remain separate.
 
+## Storage integrity recovery
+
+The independently recovered #783 recorder consumer validates every closed frame
+file before counting that frame as written. A short or mismatched `.ids`, `.bmp`
+or metadata file stops admission and reports a failed, incomplete recording.
+This verification runs on the recorder writer thread.
+
+Persisted sessions require the existing native safe replacement capability and
+a new session directory. Session names contain only ASCII letters, digits,
+underscores and hyphens. An existing session or frame is refused and its bytes
+are retained; starting a recording never implicitly resumes an old session.
+In-memory recording tests remain independent of the replacement capability.
+
+Manifest publication uses the current verified sibling-file transaction owner,
+including its bounded Windows sharing-refusal retries. If final publication is
+refused, the earlier readable manifest remains unchanged, often still marked
+`recording`, and the live recorder reports failure. It does not report a completed
+session whose final manifest was never committed. This is closed-byte integrity
+and safe replacement, without a power-loss durability or cross-process edit-lock
+guarantee.
+
+The successor retains all 165 original recorder assertions, adds 24 donor fault
+assertions, and runs the unchanged shared transaction fixture (162 checks on
+Linux and 153 on Windows). The
+original donor OS-fault runner separately tests a normal session and Linux's
+128-byte file limit or a real Windows sharing lock. Exact source/runtime
+qualification and its limitations are recorded in the scoped successor PR.
+
 ## Queue pressure, drops and failures
 
 The queue has one producer (presentation consumption) and one writer. It is
