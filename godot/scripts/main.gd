@@ -2204,6 +2204,7 @@ var _palette_domain_certificate := PaletteMaterialDomainCertificate.new()
 var _exact_material_upload := ExactMaterialUpload.new()
 var _palette_domain_policy := CyberPaletteShader.MaterialDomain.selection_policy(OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN"))
 var _palette_domain_requested := _palette_domain_policy != "off"
+var _browser_presentation_route: Dictionary = {}
 # Opt-in, read-only per-callback accounting. No scheduler or render waits.
 var _foundation_timing := OS.get_environment("CYBERSAND_FOUNDATION_TIMING") == "1"
 var _foundation_process_usec: int = 0
@@ -2485,7 +2486,14 @@ func _ready() -> void:
 	# Each Main owns its presentation bindings and optional render target.
 	world_shader = world_shader.duplicate() as ShaderMaterial
 	world_view.material = world_shader
-	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
+	if OS.has_feature("web"):
+		_browser_presentation_route = preload("res://scripts/web_presentation_policy.gd").capture()
+		if _browser_presentation_route.experimental:
+			_palette_domain_policy = "measured"
+			_palette_domain_requested = true
+		world_shader.shader = CyberPaletteShader.palette_for_driver(world_shader.shader,_palette_presentation_driver())
+	else:
+		world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
 	world_shader.set_shader_parameter("palette_cache_enabled", false)
 	# Consume before any early return, so a later unrelated scene cannot inherit
 	# an abandoned recovery. SceneTree retires old Main/_exit_tree before this
@@ -9195,13 +9203,23 @@ func _strata_borrows_play_palette() -> bool:
 	return is_instance_valid(controller) and controller.borrows_play_palette()
 
 
+func _palette_presentation_driver() -> String:
+	if OS.has_feature("web") and not _browser_presentation_route.is_empty():
+		return str(_browser_presentation_route.effective_driver)
+	return RenderingServer.get_current_rendering_driver_name()
+
+
+func browser_presentation_observation() -> Dictionary:
+	return _browser_presentation_route.duplicate(true)
+
+
 func _palette_domain_owner_supported() -> bool:
 	# Default measured policy selects proved Workbench31 and botanical7 subsets.
 	# Explicit1 diagnoses other masks;0 restores the complete original path.
 	# Full-history and other publication contracts keep their original resources.
 	return _palette_domain_requested and not _workbench_submission_requested and not _strata_borrows_play_palette() \
 		and DisplayServer.get_name() != "headless" \
-		and RenderingServer.get_current_rendering_driver_name() == CyberPaletteShader.ANGLE_DRIVER_NAME \
+		and _palette_presentation_driver() == CyberPaletteShader.ANGLE_DRIVER_NAME \
 		and _material_publication_mode == "full" and _material_full_ring == null \
 		and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3" \
 		and RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain) \
@@ -9239,7 +9257,7 @@ func _update_palette_material_domain() -> void:
 		_palette_domain_certificate.refuse("owner_or_publication_contract_refused")
 		return
 	_palette_domain_certificate.bind(world_shader, world_view, texture, previous_texture,
-		RenderingServer.get_current_rendering_driver_name(), _palette_domain_policy)
+		_palette_presentation_driver(), _palette_domain_policy)
 
 
 func _guard_palette_material_domain() -> void:

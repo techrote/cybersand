@@ -121,7 +121,9 @@ func _build_menu() -> void:
 	_launch_status.text = launch_error
 	_launch_status.visible = not launch_error.is_empty()
 	column.add_child(_launch_status)
-	if OS.has_feature("web"): _build_browser_worker_control(column)
+	if OS.has_feature("web"):
+		_build_browser_worker_control(column)
+		_build_browser_presentation_control(column)
 	var workbench_title := "Development workbench — blank canvas, flyer fleet, materials and solver controls"
 	if OS.has_feature("web"): workbench_title = "Development workbench — paint, materials, Water and creative authoring"
 	_button(column, workbench_title, "shared_workbench")
@@ -368,3 +370,32 @@ func _build_browser_worker_control(parent: VBoxContainer) -> void:
 	row.add_child(choice)
 	if OS.has_feature("threads"):
 		_label(parent,"Overlapping resident, Batch, Architecture and Materials Lab workloads still require browser qualification. Use the compatibility profile or request 1 for serial native pools; browser contention remains under investigation.",14)
+
+
+func _build_browser_presentation_control(parent: VBoxContainer) -> void:
+	var policy = preload("res://scripts/web_presentation_policy.gd")
+	var selected: Dictionary = policy.capture()
+	var row := HFlowContainer.new()
+	parent.add_child(row)
+	var label := Label.new()
+	label.text = "Presentation for next Workbench"
+	row.add_child(label)
+	var choice := OptionButton.new()
+	choice.name = "BrowserPresentationRoute"
+	choice.add_item("Reference · full shader",0)
+	choice.add_item("Experimental · desktop ANGLE contract",1)
+	choice.select(1 if selected.experimental else 0)
+	choice.tooltip_text = "Explicit comparison using the existing desktop ANGLE presentation path. Native materials and simulation are unchanged. Browser appearance and performance still require qualification."
+	choice.item_selected.connect(func(index: int) -> void:
+		if _launch_pending or _web_launch_pending: return
+		ProjectSettings.set_setting(policy.SETTING,policy.DESKTOP_ANGLE if choice.get_item_id(index) == 1 else policy.REFERENCE)
+		_launch_status.text = "Presentation selected for the next Workbench session."
+		_launch_status.show())
+	row.add_child(choice)
+	var graphics: Dictionary = selected.get("actual_graphics",{})
+	_label(parent,"Actual browser renderer: " + str(graphics.get("renderer","unavailable")),14)
+	_label(parent,"Reference is the default. The experimental choice selects a presentation contract; it does not change or identify the browser graphics backend.",14)
+
+
+func browser_presentation_observation() -> Dictionary:
+	return preload("res://scripts/web_presentation_policy.gd").capture().duplicate(true)
