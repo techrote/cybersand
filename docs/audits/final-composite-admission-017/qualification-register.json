@@ -1,0 +1,4777 @@
+{
+  "schema": "cybersand-final-composite-admission-register-v1",
+  "mission": "FINAL-COMPOSITE-ADMISSION-AND-MERGE-017",
+  "repository": "techrote/cybersand",
+  "authoritative_pr": 976,
+  "admission": {
+    "disposition": "QUALIFIED_BY_COMPOSITE_EVIDENCE_PENDING_MERGE",
+    "owner_composite_authority": true,
+    "monolithic_green_workflow_required": false,
+    "applicable_case_executions": 4170,
+    "reconciled_case_executions": 4170,
+    "missing_case_executions": 0,
+    "linux": {
+      "case_count": 2103,
+      "shard_count": 132,
+      "reconciled": 2103
+    },
+    "windows": {
+      "case_count": 2067,
+      "shard_count": 130,
+      "reconciled": 2067
+    },
+    "composition": {
+      "published_successful_shard_producers": 260,
+      "source_equivalent_frozen_substitutions": 2,
+      "substitution_shards": [
+        "linux:122",
+        "windows:90"
+      ]
+    }
+  },
+  "coverage_semantics": {
+    "unit": "case_execution",
+    "case_identity_source": "published_execution_plan",
+    "rule": "Each shard record applies to every exact case object assigned to that platform/shard in published execution-plan artifact 16653606374. case_count is the cardinality of that exact list. Source/runtime/execution/result/evidence fields therefore apply to every case in the shard without duplicating the 4,170 case objects.",
+    "contract_integrity": "The full case names, flags, requires_display predicates, timeout_seconds and scheduling assignments are cryptographically bound by the plan and normalized-contract digests below."
+  },
+  "identities": {
+    "authoritative_head": {
+      "sha": "5e974afa9631dfd48d84cf657226230af219c56d",
+      "tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+    },
+    "accepted_main_before_merge": {
+      "sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+    },
+    "frozen_head": {
+      "sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "tree": "980d1f12379312a9f14872667d22daf296bf085d"
+    },
+    "published_synthetic": {
+      "sha": "2098e050f3222287516aea546788e7e70efbaed4",
+      "tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
+      "head_sha": "5e974afa9631dfd48d84cf657226230af219c56d",
+      "base_sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+    },
+    "frozen_synthetic": {
+      "sha": "c6daf053171f73159a0633f76bb4b2c80f61bd94",
+      "tree": "980d1f12379312a9f14872667d22daf296bf085d",
+      "head_sha": "9c098a8f3a95c6c55111f7c0becbc247c8206805",
+      "base_sha": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+    }
+  },
+  "execution_plans": {
+    "published": {
+      "run_id": 49055298608,
+      "artifact_id": 16653606374,
+      "artifact_name": "godot-execution-plan-49055298608-1",
+      "artifact_sha256": "c0f63f94a5bbb3aa0e2e72b45dbb3a05a668380158b31abb493f60dd5741f7a8",
+      "uncompressed_execution_plan_bytes": 1625476
+    },
+    "frozen": {
+      "run_id": 49049202788,
+      "artifact_id": 16648776587,
+      "artifact_name": "godot-execution-plan-49049202788-1",
+      "artifact_sha256": "01f272d8b577e4ceb236f5b9bc27d01b4d620c70c890421ee2a106dba85d215f",
+      "uncompressed_execution_plan_bytes": 1625476
+    },
+    "normalized_without_source_sha256": {
+      "linux": "0a91e67de2b055cca181541075b42436709dd31f639f29f27831934529f2c6b2",
+      "windows": "6b2b29cbc9d09fc30c309b4364dd656a62b6f766ce8d0baa82499acf014e6c71"
+    },
+    "ordered_case_names_sha256": {
+      "linux": "358c8ffb93ae96d350be09201f76d7efbfed4a809aca2619367ba9f5a71cd4ea",
+      "windows": "d8a187370045efa2c3fd85b98670f4a0f4dd925b484919d230d3103ff86c3dea"
+    },
+    "ordered_case_contracts_sha256": {
+      "linux": "4fc71fc90d264817e4f11e085a22274ea6b6961401f6b795b092e50ac98658f1",
+      "windows": "54ab4b7cc47f198e2b25f8600f41a1011fa4b597c38c260369138089945678d4"
+    },
+    "equivalence": {
+      "status": "PASS",
+      "differing_platform_plan_fields": [
+        "source"
+      ],
+      "invariant_fields": "all remaining fields, including every shard assignment, case identity, flags, requires_display, timeout and scheduling policy"
+    }
+  },
+  "source_equivalence": {
+    "frozen_to_published_commit_relation": "published head is one commit ahead of frozen head",
+    "changed_path_count": 6,
+    "changed_paths": [
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "godot/addons/cybersand_native/runtime-provenance.json",
+      "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+    ],
+    "application_or_test_fixture_changes": 0,
+    "qualification": "source-equivalent for case contracts; runtime equivalence authenticated independently below"
+  },
+  "runtime_identities": {
+    "linux_published_runtime": {
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "cybersand_native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    },
+    "windows_published_runtime": {
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "cybersand_native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+      "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+    },
+    "frozen_committed_lfs_note": {
+      "statement": "The committed frozen LFS native objects differ from the published LFS objects; prior wording that the committed binaries were byte-identical was inaccurate. The frozen regression jobs installed and executed the source-built candidate that was later published, and those executed bytes are byte-identical to the published runtime objects.",
+      "frozen_committed_linux_lfs_sha256": "2b729000685702aae5069cebf19250769bfd777a85ba67daf06793988c12bc18",
+      "frozen_committed_windows_lfs_sha256": "dc7d49d96da2f918defe79f02f2db5f61c4f90e3d9c77e76138f54670f21a3d0",
+      "frozen_substitute_executed_linux_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+      "frozen_substitute_executed_windows_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1"
+    }
+  },
+  "terminal_campaigns": {
+    "frozen": {
+      "run_id": 49049202788,
+      "conclusion": "failure",
+      "job_count": 271,
+      "success": 265,
+      "skipped": 2,
+      "failure": 4,
+      "regression_producers": {
+        "total": 262,
+        "success": 260,
+        "failure": 2,
+        "failed": [
+          "windows:56",
+          "windows:66"
+        ]
+      }
+    },
+    "published": {
+      "run_id": 49055298608,
+      "conclusion": "failure",
+      "job_count": 271,
+      "success": 264,
+      "skipped": 2,
+      "failure": 5,
+      "regression_producers": {
+        "total": 262,
+        "success": 260,
+        "failure": 2,
+        "failed": [
+          "windows:90",
+          "linux:122"
+        ]
+      }
+    }
+  },
+  "historical_failures": [
+    {
+      "identity": "frozen-windows-56-gallery-settling",
+      "run_id": 49049202788,
+      "job_id": 150876386745,
+      "artifact_id": 16651331854,
+      "classification": "genuine_test_predicate_failure_intermitttent_settling",
+      "retained": true,
+      "disposition": "superseded for final population by published Windows shard 56 full success; targeted exact-head Gallery renewal also passed",
+      "final_published_evidence": {
+        "run_id": 49055298608,
+        "job_id": 150912418469,
+        "artifact_id": 16654546956,
+        "artifact_sha256": "dd8ff2f93bc8a540cf8cb3f0939d6130ed381d9fc41dc5a77141ffc5ccb459ea",
+        "case_count": 16,
+        "result": "pass"
+      },
+      "targeted_evidence": {
+        "run_id": 49058424940,
+        "artifact_id": 16652019201,
+        "artifact_sha256": "043bbac6707ee3c08b6fe4c0c90721615cfc2da63c4ea37a8bed88387c2c7561",
+        "result": "pass",
+        "executed_case_count": 2
+      }
+    },
+    {
+      "identity": "frozen-windows-66-megaflora-parent-watchdog",
+      "run_id": 49049202788,
+      "job_id": 150876387786,
+      "artifact_id": 16653180314,
+      "classification": "outer_parent_watchdog_censored_live_fixture",
+      "retained": true,
+      "disposition": "superseded for final population by published Windows shard 66 full success under authoritative current source; no need to advance helper policy commit onto PR #976",
+      "helper_policy_commit": "afcc3ddeb78d5252d12f06bf51e4c94f5280fac0",
+      "final_published_evidence": {
+        "run_id": 49055298608,
+        "job_id": 150912419360,
+        "artifact_id": 16655420673,
+        "artifact_sha256": "a2bb01e699f184efd383146d112c019cf41996dbf62271ea7ab51bfb7d8e117f",
+        "case_count": 16,
+        "result": "pass"
+      },
+      "targeted_full_megaflora": {
+        "run_id": 49058821799,
+        "artifact_id": 16653019933,
+        "artifact_sha256": "b4af173be375e42cbbdcc0bd0775b7dde6d7b9ef827817e85768680ae1055235",
+        "result": "pass",
+        "executed_case_count": 1
+      },
+      "targeted_remainder": {
+        "run_id": 49059278476,
+        "artifact_id": 16652769156,
+        "artifact_sha256": "87a3c07e081f7f7b3ecd77642901235dfd0f7a3e4c9001207d599364e8f41733",
+        "result": "pass",
+        "executed_case_count": 15
+      }
+    },
+    {
+      "identity": "frozen-linux-aggregate-reader",
+      "run_id": 49049202788,
+      "job_id": 150910175584,
+      "artifact_id": 16653711949,
+      "classification": "infrastructure_aggregate_reader_failure",
+      "retained": true,
+      "error": "CustodyError: Encrypted or oversized artifact member",
+      "disposition": "does not invalidate 132 successful Linux shard producers; legitimate independent readback used for the substitute shard and final composite registry"
+    },
+    {
+      "identity": "published-linux-122-checkout",
+      "run_id": 49055298608,
+      "job_id": 150912624782,
+      "classification": "infrastructure_checkout_timeout_before_test_execution",
+      "retained": true,
+      "executed_case_count": 0,
+      "disposition": "replaced only for its exact 16-case plan shard by frozen successful source/runtime-equivalent execution"
+    },
+    {
+      "identity": "published-windows-90-checkout",
+      "run_id": 49055298608,
+      "job_id": 150912422733,
+      "classification": "infrastructure_checkout_timeout_before_test_execution",
+      "retained": true,
+      "executed_case_count": 0,
+      "disposition": "replaced only for its exact 16-case plan shard by frozen successful source/runtime-equivalent execution"
+    }
+  ],
+  "supplemental_targeted_evidence": {
+    "gallery": {
+      "run_id": 49058424940,
+      "artifact_id": 16652019201,
+      "artifact_sha256": "043bbac6707ee3c08b6fe4c0c90721615cfc2da63c4ea37a8bed88387c2c7561",
+      "checks": "238/238 author + 46/46 fresh reopen",
+      "result": "pass"
+    },
+    "megaflora": {
+      "run_id": 49058821799,
+      "artifact_id": 16653019933,
+      "artifact_sha256": "b4af173be375e42cbbdcc0bd0775b7dde6d7b9ef827817e85768680ae1055235",
+      "result": "pass",
+      "checks": 1884
+    },
+    "windows56_remainder": {
+      "run_id": 49059278476,
+      "artifact_id": 16652953284,
+      "artifact_sha256": "0def2f83de7506bf77ce634aee9c0fa8dfe8a15ced32f0169dd8b48a833ca304",
+      "case_count": 14,
+      "result": "pass"
+    },
+    "windows66_remainder": {
+      "run_id": 49059278476,
+      "artifact_id": 16652769156,
+      "artifact_sha256": "87a3c07e081f7f7b3ecd77642901235dfd0f7a3e4c9001207d599364e8f41733",
+      "case_count": 15,
+      "result": "pass"
+    }
+  },
+  "platforms": {
+    "linux": {
+      "case_count": 2103,
+      "shard_count": 132,
+      "shards": [
+        {
+          "shard_index": 0,
+          "case_count": 7,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613627,
+            "job_name": "linux regression shard 0",
+            "artifact_id": 16653334582,
+            "artifact_name": "linux-godot-shard-0-49055298608-1",
+            "artifact_sha256": "18d1043d031c6bf1af5a3f824a79b866e2890d8271788f60bf2b907b28bf99b2",
+            "executed_case_count": 7
+          }
+        },
+        {
+          "shard_index": 1,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613576,
+            "job_name": "linux regression shard 1",
+            "artifact_id": 16654450463,
+            "artifact_name": "linux-godot-shard-1-49055298608-1",
+            "artifact_sha256": "c2037576d227b77894cd208fff3aaa5db8aa9edf2e96606d8e84baab8ee9540d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 2,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613612,
+            "job_name": "linux regression shard 2",
+            "artifact_id": 16653917593,
+            "artifact_name": "linux-godot-shard-2-49055298608-1",
+            "artifact_sha256": "acb0571412a0df5a27403fda5777c3772ff1c1f237abff1822a1534b186a6e19",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 3,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613592,
+            "job_name": "linux regression shard 3",
+            "artifact_id": 16653718596,
+            "artifact_name": "linux-godot-shard-3-49055298608-1",
+            "artifact_sha256": "7c7093ef4a8dae7d85d548f3fbc43fe01c364a6f15d9743061d0f73833030acc",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 4,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613603,
+            "job_name": "linux regression shard 4",
+            "artifact_id": 16653833406,
+            "artifact_name": "linux-godot-shard-4-49055298608-1",
+            "artifact_sha256": "d5fe7b5ca55f2ceb637321a781360df9b274e8df48fddb7e78fbe575989b76ac",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 5,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613622,
+            "job_name": "linux regression shard 5",
+            "artifact_id": 16653981903,
+            "artifact_name": "linux-godot-shard-5-49055298608-1",
+            "artifact_sha256": "cc71ae82d489a83f3a6dfdcc095531e6d4888a4ad9957ad3945339e31dfb8a92",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 6,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613681,
+            "job_name": "linux regression shard 6",
+            "artifact_id": 16654041808,
+            "artifact_name": "linux-godot-shard-6-49055298608-1",
+            "artifact_sha256": "51ee27ee21741bf4224a3ea6cbd89db63d9494cd55b9cc1d81e61dd81bd2609c",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 7,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613613,
+            "job_name": "linux regression shard 7",
+            "artifact_id": 16654530042,
+            "artifact_name": "linux-godot-shard-7-49055298608-1",
+            "artifact_sha256": "f21e51ec46dc782428cc2ab4e16e48692c7e7f07fa110f6cfebc7dd388527586",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 8,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613618,
+            "job_name": "linux regression shard 8",
+            "artifact_id": 16653379662,
+            "artifact_name": "linux-godot-shard-8-49055298608-1",
+            "artifact_sha256": "67479e37b286af18f540807ccaef58710b793f73d84b2964df63aaa2d0d55fc7",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 9,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613648,
+            "job_name": "linux regression shard 9",
+            "artifact_id": 16653916973,
+            "artifact_name": "linux-godot-shard-9-49055298608-1",
+            "artifact_sha256": "f2dbf89e83b10a446bffa592a083213e624feee9c7a34c34afee160bfc7695f6",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 10,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613639,
+            "job_name": "linux regression shard 10",
+            "artifact_id": 16653602657,
+            "artifact_name": "linux-godot-shard-10-49055298608-1",
+            "artifact_sha256": "d367bec218d9e58d535cffea90ed0adb7b35219930a6874b75fbae5f5f31afe3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 11,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613636,
+            "job_name": "linux regression shard 11",
+            "artifact_id": 16654097392,
+            "artifact_name": "linux-godot-shard-11-49055298608-1",
+            "artifact_sha256": "b7f69039200199087ab9836598e4a7f9c116e87602b53fcb6a2a5ff6f91e0b6e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 12,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613634,
+            "job_name": "linux regression shard 12",
+            "artifact_id": 16654221687,
+            "artifact_name": "linux-godot-shard-12-49055298608-1",
+            "artifact_sha256": "ea92100ab1cf4f8bd3c05e9dcf2bc438103bdadec17a2aa6f1957340386932f3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 13,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613633,
+            "job_name": "linux regression shard 13",
+            "artifact_id": 16653798259,
+            "artifact_name": "linux-godot-shard-13-49055298608-1",
+            "artifact_sha256": "3c645aa5bda93323d782f463d975545d0ba234a8f060abd09aec34c5ed24ec00",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 14,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613666,
+            "job_name": "linux regression shard 14",
+            "artifact_id": 16654275586,
+            "artifact_name": "linux-godot-shard-14-49055298608-1",
+            "artifact_sha256": "d1d04a0a9b269d150bb4aeda9f6d70a6ebbb3c023d1f7c9789f2a2bb8a8d8972",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 15,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613707,
+            "job_name": "linux regression shard 15",
+            "artifact_id": 16654256099,
+            "artifact_name": "linux-godot-shard-15-49055298608-1",
+            "artifact_sha256": "b909f4d4cab83d201e4c6552c3b81e028c967e8de83ce0378743bc5ec8e44343",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 16,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613647,
+            "job_name": "linux regression shard 16",
+            "artifact_id": 16653858170,
+            "artifact_name": "linux-godot-shard-16-49055298608-1",
+            "artifact_sha256": "b2a0ee65b3ff6558ee228a80335658726482b7233fcdf30c872db5d230bafe11",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 17,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613646,
+            "job_name": "linux regression shard 17",
+            "artifact_id": 16653798625,
+            "artifact_name": "linux-godot-shard-17-49055298608-1",
+            "artifact_sha256": "f05fe130e7a04563388432b3dc4c4859f244d3e81b6e2a9a4c9c0784a789b679",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 18,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613645,
+            "job_name": "linux regression shard 18",
+            "artifact_id": 16654487439,
+            "artifact_name": "linux-godot-shard-18-49055298608-1",
+            "artifact_sha256": "689788311ab8436e4c82822a3c7df805afee58974734f0c5959a26c8de2edc93",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 19,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613628,
+            "job_name": "linux regression shard 19",
+            "artifact_id": 16654211331,
+            "artifact_name": "linux-godot-shard-19-49055298608-1",
+            "artifact_sha256": "30e776b1df110fca62a7191a75cf24f8060abb8ae7fade890c15032ae28f091b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 20,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613642,
+            "job_name": "linux regression shard 20",
+            "artifact_id": 16653259192,
+            "artifact_name": "linux-godot-shard-20-49055298608-1",
+            "artifact_sha256": "5c50ea8d49ae500c011ca438e5ebfbf43a3f3fcbe4061de0778010852c80e70f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 21,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613632,
+            "job_name": "linux regression shard 21",
+            "artifact_id": 16654256374,
+            "artifact_name": "linux-godot-shard-21-49055298608-1",
+            "artifact_sha256": "01100cd4f198541bfa89dd6a32a81dffc22f43ff3552d92f81281e801fa5a8a8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 22,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613607,
+            "job_name": "linux regression shard 22",
+            "artifact_id": 16653099719,
+            "artifact_name": "linux-godot-shard-22-49055298608-1",
+            "artifact_sha256": "82c7e2af25b53dd9f3f5307d2e60e786d94b1dcc01a2f5ab32f74fbc8405ae9b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 23,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613640,
+            "job_name": "linux regression shard 23",
+            "artifact_id": 16654117696,
+            "artifact_name": "linux-godot-shard-23-49055298608-1",
+            "artifact_sha256": "b4f341a0d7e3a1d653c1da3eb595d7cd600e1d1ce70be251d6be1ed07134feee",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 24,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613614,
+            "job_name": "linux regression shard 24",
+            "artifact_id": 16654037000,
+            "artifact_name": "linux-godot-shard-24-49055298608-1",
+            "artifact_sha256": "602ba86f6b6355dcca628f54ca579a688709510567202d9a3df32c4051eac698",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 25,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613672,
+            "job_name": "linux regression shard 25",
+            "artifact_id": 16653099739,
+            "artifact_name": "linux-godot-shard-25-49055298608-1",
+            "artifact_sha256": "4d75ff0048b5a2b8438dc26e7df2ddb8fb1d4f8a8d2c50127fb5b24ea38bd292",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 26,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613651,
+            "job_name": "linux regression shard 26",
+            "artifact_id": 16654048311,
+            "artifact_name": "linux-godot-shard-26-49055298608-1",
+            "artifact_sha256": "aa8f0567f1d29411617e5e61c4a2fcae97a1c5ef9908fbd179e540206f9564f3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 27,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613684,
+            "job_name": "linux regression shard 27",
+            "artifact_id": 16653859082,
+            "artifact_name": "linux-godot-shard-27-49055298608-1",
+            "artifact_sha256": "e3fe01b0014426e5e3d4dfc45a19e86bd584273aaa1ca3dc021bbba7e62026ad",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 28,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613680,
+            "job_name": "linux regression shard 28",
+            "artifact_id": 16654341298,
+            "artifact_name": "linux-godot-shard-28-49055298608-1",
+            "artifact_sha256": "5cb00bec7a97a9d721973afb3c1feae7a0cb3467e46c1bb26ea647189fd6bcd3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 29,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912613678,
+            "job_name": "linux regression shard 29",
+            "artifact_id": 16654102999,
+            "artifact_name": "linux-godot-shard-29-49055298608-1",
+            "artifact_sha256": "ab6a96542d031de99beb53603cfae52744ef2e6cb06ffc9ba54b5104e6aa9bcb",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 30,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912614779,
+            "job_name": "linux regression shard 30",
+            "artifact_id": 16653744108,
+            "artifact_name": "linux-godot-shard-30-49055298608-1",
+            "artifact_sha256": "ea9860a40c3099ee5aabea3baa9a1c774389b58a74847934ca8129bfa1cbf9b3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 31,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912614838,
+            "job_name": "linux regression shard 31",
+            "artifact_id": 16654430390,
+            "artifact_name": "linux-godot-shard-31-49055298608-1",
+            "artifact_sha256": "a435951b251d7a2b020e94ee301336da28f62d1a406c3bc07322b22998251900",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 32,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912614904,
+            "job_name": "linux regression shard 32",
+            "artifact_id": 16654595104,
+            "artifact_name": "linux-godot-shard-32-49055298608-1",
+            "artifact_sha256": "2e217f59bf2f25b343f49daf1bc2f4c63e7cd899881f8d57d3519fed711d55a0",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 33,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912614992,
+            "job_name": "linux regression shard 33",
+            "artifact_id": 16654008262,
+            "artifact_name": "linux-godot-shard-33-49055298608-1",
+            "artifact_sha256": "daa718b2c9f260c46d5f52fdce2e6fc2585ed9773f3f5fb770999508c4901fff",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 34,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912614894,
+            "job_name": "linux regression shard 34",
+            "artifact_id": 16654510072,
+            "artifact_name": "linux-godot-shard-34-49055298608-1",
+            "artifact_sha256": "73db1a3688307de4a48ae069af287ead3d53d1aa1ea41174318233824f27bbbf",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 35,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912615046,
+            "job_name": "linux regression shard 35",
+            "artifact_id": 16653534966,
+            "artifact_name": "linux-godot-shard-35-49055298608-1",
+            "artifact_sha256": "05e39c8ba6e3dd901e6b403483caea4f26a2398a4610c75acfef10d3c586fcfa",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 36,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912615024,
+            "job_name": "linux regression shard 36",
+            "artifact_id": 16653792902,
+            "artifact_name": "linux-godot-shard-36-49055298608-1",
+            "artifact_sha256": "ff5e5410cd30a5f0105361aff16d9020a518ec6402ebf2abfea78932182c8146",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 37,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912615054,
+            "job_name": "linux regression shard 37",
+            "artifact_id": 16653892624,
+            "artifact_name": "linux-godot-shard-37-49055298608-1",
+            "artifact_sha256": "8a47aa7d2bc4ac19060855a9d01f7a5031055a85907bcf40707e1ff3f92b9ae1",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 38,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912614988,
+            "job_name": "linux regression shard 38",
+            "artifact_id": 16654052119,
+            "artifact_name": "linux-godot-shard-38-49055298608-1",
+            "artifact_sha256": "a05f4951d6091553359123c7869fb3bf703f7d31baf6d3d7e508af5c4fd68b57",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 39,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912615033,
+            "job_name": "linux regression shard 39",
+            "artifact_id": 16653579996,
+            "artifact_name": "linux-godot-shard-39-49055298608-1",
+            "artifact_sha256": "13fe2bddfbd645672b6dcef01bc68e55e146261f58a5921f312c4d2853937d6e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 40,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912615982,
+            "job_name": "linux regression shard 40",
+            "artifact_id": 16654316215,
+            "artifact_name": "linux-godot-shard-40-49055298608-1",
+            "artifact_sha256": "68b85bb69fe1906012d4f7c6b275edd6d40f84a06802b66cc48102cc5a58a82b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 41,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912615994,
+            "job_name": "linux regression shard 41",
+            "artifact_id": 16653584702,
+            "artifact_name": "linux-godot-shard-41-49055298608-1",
+            "artifact_sha256": "445162104e4303a652baa0f3d55e2be1da4d247a459f796ef8ff69de6ae4f79b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 42,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912615974,
+            "job_name": "linux regression shard 42",
+            "artifact_id": 16654192630,
+            "artifact_name": "linux-godot-shard-42-49055298608-1",
+            "artifact_sha256": "afbee885bb8afb4f447b7c535d0035fa2450f5e651ba9e71f1c3e508875565fd",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 43,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912616146,
+            "job_name": "linux regression shard 43",
+            "artifact_id": 16654098275,
+            "artifact_name": "linux-godot-shard-43-49055298608-1",
+            "artifact_sha256": "2f77d1c58178dd26e16dd59bb8a2255827106a8eeeb229204430a60477aac459",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 44,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912616138,
+            "job_name": "linux regression shard 44",
+            "artifact_id": 16653608305,
+            "artifact_name": "linux-godot-shard-44-49055298608-1",
+            "artifact_sha256": "9eea89015b40b1a4cfa24eaa19c9ee00d271279dd769544268cc0fe9b34e4823",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 45,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912616172,
+            "job_name": "linux regression shard 45",
+            "artifact_id": 16653703204,
+            "artifact_name": "linux-godot-shard-45-49055298608-1",
+            "artifact_sha256": "f065fd6d90d323983398a6a7bcd6f8041eb5a4bf5d351f51b5c6d52d2bd62184",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 46,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912616085,
+            "job_name": "linux regression shard 46",
+            "artifact_id": 16654660250,
+            "artifact_name": "linux-godot-shard-46-49055298608-1",
+            "artifact_sha256": "0006a02027bff251252a0b1568389f032955c11269da870bd6c05c7b892096cb",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 47,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912616128,
+            "job_name": "linux regression shard 47",
+            "artifact_id": 16653239638,
+            "artifact_name": "linux-godot-shard-47-49055298608-1",
+            "artifact_sha256": "9dc1227cacb3a066fc8e68d76f17ce07e95b981199547e0ea27dbfeb24d77ff9",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 48,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912616136,
+            "job_name": "linux regression shard 48",
+            "artifact_id": 16654710087,
+            "artifact_name": "linux-godot-shard-48-49055298608-1",
+            "artifact_sha256": "0303d35cbbe3f6bd4c915f90faa8e2ad3374a9480c0500afc52c91c0673f339d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 49,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912616156,
+            "job_name": "linux regression shard 49",
+            "artifact_id": 16654029040,
+            "artifact_name": "linux-godot-shard-49-49055298608-1",
+            "artifact_sha256": "6b63a9f0557025ef84b93115cf16ab7f53a0bcdd6a0e8e445d5759234573a52c",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 50,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617081,
+            "job_name": "linux regression shard 50",
+            "artifact_id": 16653974149,
+            "artifact_name": "linux-godot-shard-50-49055298608-1",
+            "artifact_sha256": "9b2c9bcf35a77285dc26d0d122b21c2f2698f596b2bea143a0bfb051a4313fff",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 51,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617126,
+            "job_name": "linux regression shard 51",
+            "artifact_id": 16653219784,
+            "artifact_name": "linux-godot-shard-51-49055298608-1",
+            "artifact_sha256": "f6f42cc92ae0b82be35413f726a88eb2b0151884b032f976865aa1ebc7238cc9",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 52,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617092,
+            "job_name": "linux regression shard 52",
+            "artifact_id": 16653613364,
+            "artifact_name": "linux-godot-shard-52-49055298608-1",
+            "artifact_sha256": "25c715d8cf5c7bae2d492603f69f5a8e57bf456763f8fbe96b9fec5410526b97",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 53,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617109,
+            "job_name": "linux regression shard 53",
+            "artifact_id": 16653584988,
+            "artifact_name": "linux-godot-shard-53-49055298608-1",
+            "artifact_sha256": "dfdf1f1d3d10b93fd43a672d300ccfea0bbb207f05bd5f276b7e3f003f5d53aa",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 54,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617077,
+            "job_name": "linux regression shard 54",
+            "artifact_id": 16653239809,
+            "artifact_name": "linux-godot-shard-54-49055298608-1",
+            "artifact_sha256": "cb84678b2910022da8d0e04ee6e3dc4a05a3100a7a40a8e2b6df49f9aa9857ac",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 55,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617254,
+            "job_name": "linux regression shard 55",
+            "artifact_id": 16653952873,
+            "artifact_name": "linux-godot-shard-55-49055298608-1",
+            "artifact_sha256": "50263de9018cbaf2007730a477d67eb2643986b61b047cecbeebbc89f3489193",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 56,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617227,
+            "job_name": "linux regression shard 56",
+            "artifact_id": 16654128401,
+            "artifact_name": "linux-godot-shard-56-49055298608-1",
+            "artifact_sha256": "256a2a2cc95ade858e3d978deb51cce381889ab825e751ce9bfc8e90f115637d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 57,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617249,
+            "job_name": "linux regression shard 57",
+            "artifact_id": 16653613588,
+            "artifact_name": "linux-godot-shard-57-49055298608-1",
+            "artifact_sha256": "22f70eccb04b57f554570dec8184d34700f302504e20678a72a62045189d7281",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 58,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617240,
+            "job_name": "linux regression shard 58",
+            "artifact_id": 16654173423,
+            "artifact_name": "linux-godot-shard-58-49055298608-1",
+            "artifact_sha256": "4822c57e43ab9830705712c15e77465c5f3c082b48eef659a666244dfb9a6d2a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 59,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617280,
+            "job_name": "linux regression shard 59",
+            "artifact_id": 16654855014,
+            "artifact_name": "linux-godot-shard-59-49055298608-1",
+            "artifact_sha256": "2f193aabd92e058224d0b786c74aea863d19f72c2ba7fd7d783f9a81c7231d2f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 60,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618001,
+            "job_name": "linux regression shard 60",
+            "artifact_id": 16654845123,
+            "artifact_name": "linux-godot-shard-60-49055298608-1",
+            "artifact_sha256": "abc62951b5e0995909a9b12967e1a34538811ba0ebcbb579afcdec703f6168a7",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 61,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912617960,
+            "job_name": "linux regression shard 61",
+            "artifact_id": 16654735301,
+            "artifact_name": "linux-godot-shard-61-49055298608-1",
+            "artifact_sha256": "8c02c13c9a5a3632239f13be75413468a67a0b5e721b9ce043be3f053484b387",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 62,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618088,
+            "job_name": "linux regression shard 62",
+            "artifact_id": 16654341031,
+            "artifact_name": "linux-godot-shard-62-49055298608-1",
+            "artifact_sha256": "ebe175486b60e8d665a4582395afcaad6a1733b44205e974c9629272597edef3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 63,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618104,
+            "job_name": "linux regression shard 63",
+            "artifact_id": 16654490970,
+            "artifact_name": "linux-godot-shard-63-49055298608-1",
+            "artifact_sha256": "0ad569c3fec23bc3b0aecae81519542e12be71e026afe078de35ca72d83d0853",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 64,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618153,
+            "job_name": "linux regression shard 64",
+            "artifact_id": 16654207718,
+            "artifact_name": "linux-godot-shard-64-49055298608-1",
+            "artifact_sha256": "4b121d5f76672385fb8c258ed508be20563b85050e755e8dfd26e9dbf6c670f0",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 65,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618207,
+            "job_name": "linux regression shard 65",
+            "artifact_id": 16654139160,
+            "artifact_name": "linux-godot-shard-65-49055298608-1",
+            "artifact_sha256": "c1f4d2dd3177e3b9f46346e65c4e66a1941b7e309be4dcebc46588cd943161a3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 66,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618251,
+            "job_name": "linux regression shard 66",
+            "artifact_id": 16653899560,
+            "artifact_name": "linux-godot-shard-66-49055298608-1",
+            "artifact_sha256": "48ec3bbbfa88bae56894a46147bae3fd74cb3b3385e5958e77b43bd6b656462a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 67,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618267,
+            "job_name": "linux regression shard 67",
+            "artifact_id": 16654108296,
+            "artifact_name": "linux-godot-shard-67-49055298608-1",
+            "artifact_sha256": "4a77b1828d6b107968503f8403f42315622d272fbd0e95ddf293d5eeed7128c0",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 68,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618224,
+            "job_name": "linux regression shard 68",
+            "artifact_id": 16654402317,
+            "artifact_name": "linux-godot-shard-68-49055298608-1",
+            "artifact_sha256": "b5428eb618bac18c8e9f57f40e14ed2338f297031170c3b631c1aadd12583b6f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 69,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912618273,
+            "job_name": "linux regression shard 69",
+            "artifact_id": 16654357226,
+            "artifact_name": "linux-godot-shard-69-49055298608-1",
+            "artifact_sha256": "9da86ed81c05abcbfd2a90ad9d7a54a34f0f9d3203dcbd8e54a983b23bf90ba2",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 70,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619111,
+            "job_name": "linux regression shard 70",
+            "artifact_id": 16654585911,
+            "artifact_name": "linux-godot-shard-70-49055298608-1",
+            "artifact_sha256": "7ad1dcb8168f6f6d10a50461c22707e2ba6e6b843a59413f37002ea7c8fcb021",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 71,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619180,
+            "job_name": "linux regression shard 71",
+            "artifact_id": 16654465798,
+            "artifact_name": "linux-godot-shard-71-49055298608-1",
+            "artifact_sha256": "4551736e8dfdb33530760ef10b2e71339289bc5bcceafd5929010ea7fdc9ddc8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 72,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619262,
+            "job_name": "linux regression shard 72",
+            "artifact_id": 16655215667,
+            "artifact_name": "linux-godot-shard-72-49055298608-1",
+            "artifact_sha256": "35b3c96a4955e8eb21e7b483cff473615d064ce562a34268f5399b80b3e550f8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 73,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619312,
+            "job_name": "linux regression shard 73",
+            "artifact_id": 16654885122,
+            "artifact_name": "linux-godot-shard-73-49055298608-1",
+            "artifact_sha256": "ba0cec437772f513b7be9a1e6910c032e74051098c9aa80c99d7eb92e1544f9a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 74,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619313,
+            "job_name": "linux regression shard 74",
+            "artifact_id": 16654084031,
+            "artifact_name": "linux-godot-shard-74-49055298608-1",
+            "artifact_sha256": "6517cb995131c8952bcfef8e47722dd9777268194209858d73a221ce51824466",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 75,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619445,
+            "job_name": "linux regression shard 75",
+            "artifact_id": 16654406587,
+            "artifact_name": "linux-godot-shard-75-49055298608-1",
+            "artifact_sha256": "b844b5c03fcfa8956876a85bec4a744dc21c65584acbb86f2d4526ea01a6bde0",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 76,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619394,
+            "job_name": "linux regression shard 76",
+            "artifact_id": 16654193732,
+            "artifact_name": "linux-godot-shard-76-49055298608-1",
+            "artifact_sha256": "a65404a6d143daa251dfc40358073a8b367b77220d96b8e7640179853d23dd93",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 77,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619423,
+            "job_name": "linux regression shard 77",
+            "artifact_id": 16654597044,
+            "artifact_name": "linux-godot-shard-77-49055298608-1",
+            "artifact_sha256": "259aa10e97f8ae849a574806ed9519966d22a9fb03bd97684a6d57316e3fbd50",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 78,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619457,
+            "job_name": "linux regression shard 78",
+            "artifact_id": 16653823592,
+            "artifact_name": "linux-godot-shard-78-49055298608-1",
+            "artifact_sha256": "4453fa5e489c270287f4e74c7fbf5e7a544cba796c2dfcd352fa8333a814858d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 79,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912619434,
+            "job_name": "linux regression shard 79",
+            "artifact_id": 16655295438,
+            "artifact_name": "linux-godot-shard-79-49055298608-1",
+            "artifact_sha256": "09c0160567f2e942ec9210d3c191725dd545e5a1af4b3c88aa05ad289229f945",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 80,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620254,
+            "job_name": "linux regression shard 80",
+            "artifact_id": 16654099467,
+            "artifact_name": "linux-godot-shard-80-49055298608-1",
+            "artifact_sha256": "13b1b14d38801d96c275c9f57e0909f5201571880276f6035f54860477b0484c",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 81,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620184,
+            "job_name": "linux regression shard 81",
+            "artifact_id": 16653589118,
+            "artifact_name": "linux-godot-shard-81-49055298608-1",
+            "artifact_sha256": "7fcfb9298821d2a2aca4c237602327ca4443df4ac8bbca1de92ca3e91a1fcab1",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 82,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620332,
+            "job_name": "linux regression shard 82",
+            "artifact_id": 16653369993,
+            "artifact_name": "linux-godot-shard-82-49055298608-1",
+            "artifact_sha256": "f8c517eb6c730d54425266b0ac9a5b72cccbffbc5613ca873e69422e3050e369",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 83,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620357,
+            "job_name": "linux regression shard 83",
+            "artifact_id": 16654606470,
+            "artifact_name": "linux-godot-shard-83-49055298608-1",
+            "artifact_sha256": "9202c9474fafe7ddb23d7068f7e88ab5384af62de23ed2921a609b2564abf7e2",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 84,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620358,
+            "job_name": "linux regression shard 84",
+            "artifact_id": 16654795883,
+            "artifact_name": "linux-godot-shard-84-49055298608-1",
+            "artifact_sha256": "245a77abf52d2e348e24ad9d508b4f94816cfec131e5cfedf23e9d4bbc6a9b58",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 85,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620387,
+            "job_name": "linux regression shard 85",
+            "artifact_id": 16653878773,
+            "artifact_name": "linux-godot-shard-85-49055298608-1",
+            "artifact_sha256": "3c3c74c33427b15d3fd0501e11fcb70f26b9dca31aa6900a3607db62d140566b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 86,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620461,
+            "job_name": "linux regression shard 86",
+            "artifact_id": 16654272825,
+            "artifact_name": "linux-godot-shard-86-49055298608-1",
+            "artifact_sha256": "aa7e51b334d1090d0fda644bef764a17e66b651048f213010ec8c7cb9ee49ca3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 87,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620438,
+            "job_name": "linux regression shard 87",
+            "artifact_id": 16654247950,
+            "artifact_name": "linux-godot-shard-87-49055298608-1",
+            "artifact_sha256": "d9671f6ff42c0b6b80660b21464fda8c0f540b036c1f70bccde6e90a4c78945e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 88,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620435,
+            "job_name": "linux regression shard 88",
+            "artifact_id": 16654119521,
+            "artifact_name": "linux-godot-shard-88-49055298608-1",
+            "artifact_sha256": "07cad3ebdba258e3e78a375311f58dc39b2ef39310a1b822d0673394b717310b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 89,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912620748,
+            "job_name": "linux regression shard 89",
+            "artifact_id": 16654601744,
+            "artifact_name": "linux-godot-shard-89-49055298608-1",
+            "artifact_sha256": "2cc714fde8c7e375a3de71bfb4591732e6e52d6d1d13e243f0d5eb89ff1186d8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 90,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621113,
+            "job_name": "linux regression shard 90",
+            "artifact_id": 16654018393,
+            "artifact_name": "linux-godot-shard-90-49055298608-1",
+            "artifact_sha256": "979c87b041790d8ee33939e58e5e1595ef04c9d74ff06ef9f9cf967b4ad0a489",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 91,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621374,
+            "job_name": "linux regression shard 91",
+            "artifact_id": 16654696452,
+            "artifact_name": "linux-godot-shard-91-49055298608-1",
+            "artifact_sha256": "c7105913ce62e9b159533445f4e5c7009c276483b9ade7fa7b26ac838d0b6c79",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 92,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621400,
+            "job_name": "linux regression shard 92",
+            "artifact_id": 16654452274,
+            "artifact_name": "linux-godot-shard-92-49055298608-1",
+            "artifact_sha256": "0d63cf33bfce89f566d5f4165944399780a91ee03bbeb02c549efaeea2dbc245",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 93,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621326,
+            "job_name": "linux regression shard 93",
+            "artifact_id": 16654213498,
+            "artifact_name": "linux-godot-shard-93-49055298608-1",
+            "artifact_sha256": "dcea6b66c3cd9441a4557e114e4568c215b7f35c32927a9083b44978f06b15cf",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 94,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621384,
+            "job_name": "linux regression shard 94",
+            "artifact_id": 16654154469,
+            "artifact_name": "linux-godot-shard-94-49055298608-1",
+            "artifact_sha256": "9d05b17be47ba1d8d2ff2fc578c316f1ae9b6b5cf3d1cd75d001f9ad3f6e0542",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 95,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621396,
+            "job_name": "linux regression shard 95",
+            "artifact_id": 16654890776,
+            "artifact_name": "linux-godot-shard-95-49055298608-1",
+            "artifact_sha256": "b0444165baedcfda0443eec71d9c2123b324edca2a7a62688a174cbeaada7e75",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 96,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621433,
+            "job_name": "linux regression shard 96",
+            "artifact_id": 16654681471,
+            "artifact_name": "linux-godot-shard-96-49055298608-1",
+            "artifact_sha256": "445df0f4482700aa0bde6f5805cf63dd96fc510a6e66857a30f7954d5673b357",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 97,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621489,
+            "job_name": "linux regression shard 97",
+            "artifact_id": 16653504602,
+            "artifact_name": "linux-godot-shard-97-49055298608-1",
+            "artifact_sha256": "c06126d6dbaf1638f22faad046e6ea49990bc424b7dc4456fa64bea3c19a80a1",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 98,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621510,
+            "job_name": "linux regression shard 98",
+            "artifact_id": 16655045338,
+            "artifact_name": "linux-godot-shard-98-49055298608-1",
+            "artifact_sha256": "8e7c6f4908021fe6ab824ef58fbbb419a857c09495f2d4e9180997ffe42dbc49",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 99,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912621904,
+            "job_name": "linux regression shard 99",
+            "artifact_id": 16654501985,
+            "artifact_name": "linux-godot-shard-99-49055298608-1",
+            "artifact_sha256": "09307496b3edcbaedf64839030b70a4dda72011c46386e96da67c7da3e27e0f9",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 100,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622256,
+            "job_name": "linux regression shard 100",
+            "artifact_id": 16654581234,
+            "artifact_name": "linux-godot-shard-100-49055298608-1",
+            "artifact_sha256": "a382d542ce316368d85271333e2807b35a263a7a3b8588a6a45e4c905aeee351",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 101,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622548,
+            "job_name": "linux regression shard 101",
+            "artifact_id": 16655055294,
+            "artifact_name": "linux-godot-shard-101-49055298608-1",
+            "artifact_sha256": "8fe27e89365bffbee1433a2510f0a2977568e341bd2baadfbfebb2a5a5816000",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 102,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622649,
+            "job_name": "linux regression shard 102",
+            "artifact_id": 16654945983,
+            "artifact_name": "linux-godot-shard-102-49055298608-1",
+            "artifact_sha256": "2ba7e38b9412b3227e61b337b6e80710ca493b32b58498858097edef7c4aa268",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 103,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622605,
+            "job_name": "linux regression shard 103",
+            "artifact_id": 16654238875,
+            "artifact_name": "linux-godot-shard-103-49055298608-1",
+            "artifact_sha256": "6404b3083dc5dcc24da668f9a1b4bcd74bb1783e524003578c3f5cd51a4a46db",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 104,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622717,
+            "job_name": "linux regression shard 104",
+            "artifact_id": 16653998575,
+            "artifact_name": "linux-godot-shard-104-49055298608-1",
+            "artifact_sha256": "d857817dd446ff4551bf217aea8211e0e80ace47aedbe5046dc63764fa93cb9c",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 105,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622664,
+            "job_name": "linux regression shard 105",
+            "artifact_id": 16654199473,
+            "artifact_name": "linux-godot-shard-105-49055298608-1",
+            "artifact_sha256": "6d719b096c91e8b5709f86f8ea1b4387e07b6d15af53351679b40258d1519afb",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 106,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622752,
+            "job_name": "linux regression shard 106",
+            "artifact_id": 16654686121,
+            "artifact_name": "linux-godot-shard-106-49055298608-1",
+            "artifact_sha256": "053da4e7a9d828dd0e381a4badd2240e6da9b6daaa1ca1cbcb7a7266a657ae7f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 107,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622805,
+            "job_name": "linux regression shard 107",
+            "artifact_id": 16654690953,
+            "artifact_name": "linux-godot-shard-107-49055298608-1",
+            "artifact_sha256": "5293c23c83799c074607992d3930ac4632ab4b5007e6c59ff9b3c2799a563cda",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 108,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912622832,
+            "job_name": "linux regression shard 108",
+            "artifact_id": 16654229384,
+            "artifact_name": "linux-godot-shard-108-49055298608-1",
+            "artifact_sha256": "55ae29266778b0f260d0cacd7b8ab8bbd5de1d7edaf7daf2f8d8ffd78a5cace0",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 109,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623048,
+            "job_name": "linux regression shard 109",
+            "artifact_id": 16654223901,
+            "artifact_name": "linux-godot-shard-109-49055298608-1",
+            "artifact_sha256": "5f3a0faa3be7c11e746a22f5a8c10afde7dcdb2cdf103fb92735ef8122e4e79b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 110,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623434,
+            "job_name": "linux regression shard 110",
+            "artifact_id": 16653514765,
+            "artifact_name": "linux-godot-shard-110-49055298608-1",
+            "artifact_sha256": "7ad7fcfb20b7580a8cc14eeb5f231cca82c58bdf18a7e18cc93d3f2b2a2ad8c5",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 111,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623706,
+            "job_name": "linux regression shard 111",
+            "artifact_id": 16654457626,
+            "artifact_name": "linux-godot-shard-111-49055298608-1",
+            "artifact_sha256": "0359ef69743916a23717fc786cd2419212ef642179e4a7512dd9469dc61212e8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 112,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623709,
+            "job_name": "linux regression shard 112",
+            "artifact_id": 16655026532,
+            "artifact_name": "linux-godot-shard-112-49055298608-1",
+            "artifact_sha256": "7e7f085b3a58cfd1666d20b30c9055f539a8b6e0c1474369727220f903af2b13",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 113,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623781,
+            "job_name": "linux regression shard 113",
+            "artifact_id": 16654043677,
+            "artifact_name": "linux-godot-shard-113-49055298608-1",
+            "artifact_sha256": "14313626789793cbe6de0c3f7c5dae15ba0f378d16ec9dbee9aafd5c4494a7fc",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 114,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623751,
+            "job_name": "linux regression shard 114",
+            "artifact_id": 16654179622,
+            "artifact_name": "linux-godot-shard-114-49055298608-1",
+            "artifact_sha256": "740c03b85718a9bedfa1fd61214ea1f3a19e48bba9562ac062860dc4b48c4a3f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 115,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623822,
+            "job_name": "linux regression shard 115",
+            "artifact_id": 16653809318,
+            "artifact_name": "linux-godot-shard-115-49055298608-1",
+            "artifact_sha256": "65cf28540389d13200b06dbf9ffa9a38abc5d3e98ed4818d4529b244986a5642",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 116,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623973,
+            "job_name": "linux regression shard 116",
+            "artifact_id": 16654672585,
+            "artifact_name": "linux-godot-shard-116-49055298608-1",
+            "artifact_sha256": "59b9a908b5515d64776e8a8a20006e4f68de7acdbb04762fe0a3700da06a128f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 117,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623894,
+            "job_name": "linux regression shard 117",
+            "artifact_id": 16654407645,
+            "artifact_name": "linux-godot-shard-117-49055298608-1",
+            "artifact_sha256": "6fd63a440288603f47e14b9dec6cb40621bc097b524918354c2eece32fc0527a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 118,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912623922,
+            "job_name": "linux regression shard 118",
+            "artifact_id": 16654038787,
+            "artifact_name": "linux-godot-shard-118-49055298608-1",
+            "artifact_sha256": "c85e8d9d2348b4d905fb320e85a426ad76ef736935f3a2de02a4b4a89fc85bc3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 119,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912624170,
+            "job_name": "linux regression shard 119",
+            "artifact_id": 16655175083,
+            "artifact_name": "linux-godot-shard-119-49055298608-1",
+            "artifact_sha256": "31bf91219f454058a8a6c98db73d4c91063b5d6ebdcc4b583c5b8602889f9844",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 120,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912624567,
+            "job_name": "linux regression shard 120",
+            "artifact_id": 16654258673,
+            "artifact_name": "linux-godot-shard-120-49055298608-1",
+            "artifact_sha256": "e2541f599945ec5c41cb79a37e6ea860d6245e60d297a1fe2f41f334fb76719a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 121,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912624784,
+            "job_name": "linux regression shard 121",
+            "artifact_id": 16654457945,
+            "artifact_name": "linux-godot-shard-121-49055298608-1",
+            "artifact_sha256": "a29dc215f24dea1b200b8188708137181bc2f64c3cb1b0731c669b42958ae9a9",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 122,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "frozen_source_equivalent_substitution",
+          "source_ref": "frozen_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49049202788,
+            "job_id": 150878461489,
+            "job_name": "linux regression shard 122",
+            "artifact_id": 16653168716,
+            "artifact_name": "linux-godot-shard-122-49049202788-1",
+            "artifact_sha256": "f49473033719b671e2fe457d733e1a9f37ebd3c139baaee19d9525115831f644",
+            "executed_case_count": 16,
+            "import_passed": true
+          },
+          "displaced_published_producer": {
+            "run_id": 49055298608,
+            "job_id": 150912624782,
+            "conclusion": "failure",
+            "failure_class": "infrastructure_checkout_timeout_before_test_execution",
+            "executed_case_count": 0
+          }
+        },
+        {
+          "shard_index": 123,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912624779,
+            "job_name": "linux regression shard 123",
+            "artifact_id": 16653919054,
+            "artifact_name": "linux-godot-shard-123-49055298608-1",
+            "artifact_sha256": "117907d3bf494f9aaf0edbd2e27459f1ccfd766c274c12e8a4e9768a124f2031",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 124,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912624798,
+            "job_name": "linux regression shard 124",
+            "artifact_id": 16655000463,
+            "artifact_name": "linux-godot-shard-124-49055298608-1",
+            "artifact_sha256": "d94d95550bffc69792b3858a620f2f028471509a65b4748388f490f484836d1e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 125,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912624846,
+            "job_name": "linux regression shard 125",
+            "artifact_id": 16653949132,
+            "artifact_name": "linux-godot-shard-125-49055298608-1",
+            "artifact_sha256": "9457eeee4bd55f2aadccc1166e08cdd143e4daef735f717710bb05adf3325806",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 126,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912624942,
+            "job_name": "linux regression shard 126",
+            "artifact_id": 16654229630,
+            "artifact_name": "linux-godot-shard-126-49055298608-1",
+            "artifact_sha256": "3f0056f68500cc9b123e5ceba67a1af4960059d49ffebfd25cd38ffd995322b8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 127,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912624959,
+            "job_name": "linux regression shard 127",
+            "artifact_id": 16655065754,
+            "artifact_name": "linux-godot-shard-127-49055298608-1",
+            "artifact_sha256": "f5bdf46e8034e4baba5101b8ea9bca6a4286c4c4455d6cb9b7b246d8b3320da2",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 128,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912625129,
+            "job_name": "linux regression shard 128",
+            "artifact_id": 16654597722,
+            "artifact_name": "linux-godot-shard-128-49055298608-1",
+            "artifact_sha256": "826c413f7b5177803897506ed44660253ce03c50459e3c6080294b649b760c96",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 129,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912625190,
+            "job_name": "linux regression shard 129",
+            "artifact_id": 16655075701,
+            "artifact_name": "linux-godot-shard-129-49055298608-1",
+            "artifact_sha256": "1c83a0d8f9712ea315d6dd27e6577c7dc1a9312e27adbef1c225620d40b08cce",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 130,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912625737,
+            "job_name": "linux regression shard 130",
+            "artifact_id": 16654532597,
+            "artifact_name": "linux-godot-shard-130-49055298608-1",
+            "artifact_sha256": "40be56cc9eda4428b53ad4982a92cf33f76c81c72f21837e3f856089c09fd524",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 131,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "linux_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912625913,
+            "job_name": "linux regression shard 131",
+            "artifact_id": 16655005516,
+            "artifact_name": "linux-godot-shard-131-49055298608-1",
+            "artifact_sha256": "204bde2417fc49e380a79297220101107315871dc510c7b8737053156f443291",
+            "executed_case_count": 16
+          }
+        }
+      ]
+    },
+    "windows": {
+      "case_count": 2067,
+      "shard_count": 130,
+      "shards": [
+        {
+          "shard_index": 0,
+          "case_count": 3,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415169,
+            "job_name": "windows regression shard 0",
+            "artifact_id": 16654078145,
+            "artifact_name": "windows-godot-headless-0-49055298608-1",
+            "artifact_sha256": "7119d59ab393d3a2f2de5a3241a543877702ba3f4dae1101c7932a643a4a787f",
+            "executed_case_count": 3
+          }
+        },
+        {
+          "shard_index": 1,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415193,
+            "job_name": "windows regression shard 1",
+            "artifact_id": 16654286403,
+            "artifact_name": "windows-godot-headless-1-49055298608-1",
+            "artifact_sha256": "4175770cd8ff3563941aafb04687fdf76f08d64c3217cd8309fd3f4e9e2a2546",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 2,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415200,
+            "job_name": "windows regression shard 2",
+            "artifact_id": 16654502339,
+            "artifact_name": "windows-godot-headless-2-49055298608-1",
+            "artifact_sha256": "0718e60b7d67970e9591011a1f43a2ce890e485d947cebc379f18ad65041c1d5",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 3,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415273,
+            "job_name": "windows regression shard 3",
+            "artifact_id": 16653389864,
+            "artifact_name": "windows-godot-headless-3-49055298608-1",
+            "artifact_sha256": "dcb2e37013d20b3542da5b2254b3cbd2fbe3a77e7293792d95404391176755d7",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 4,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415212,
+            "job_name": "windows regression shard 4",
+            "artifact_id": 16653534854,
+            "artifact_name": "windows-godot-headless-4-49055298608-1",
+            "artifact_sha256": "09e5b7f865cff9fe5082d29acbb6ee93675b30836306bd6a0527dcc22aef61f1",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 5,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415263,
+            "job_name": "windows regression shard 5",
+            "artifact_id": 16654097592,
+            "artifact_name": "windows-godot-headless-5-49055298608-1",
+            "artifact_sha256": "7623d9cccfdc8dfa3f1b92778b0c81450199f325d730c1d38d346a344232b960",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 6,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415243,
+            "job_name": "windows regression shard 6",
+            "artifact_id": 16654002156,
+            "artifact_name": "windows-godot-headless-6-49055298608-1",
+            "artifact_sha256": "e565fc8124049dc414624eb600bc7c5dccc3daa296b36443e71bdcd570482f8a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 7,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415277,
+            "job_name": "windows regression shard 7",
+            "artifact_id": 16654062787,
+            "artifact_name": "windows-godot-headless-7-49055298608-1",
+            "artifact_sha256": "870b1937825a2143f111bf8d89030bd3f39a0c999c5a5a009ed373489cb896d6",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 8,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415203,
+            "job_name": "windows regression shard 8",
+            "artifact_id": 16653229544,
+            "artifact_name": "windows-godot-headless-8-49055298608-1",
+            "artifact_sha256": "f2821d8399f1c2700201ccb9c0762cded3db3044e0577f89c95fd3871ba74426",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 9,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415214,
+            "job_name": "windows regression shard 9",
+            "artifact_id": 16653094325,
+            "artifact_name": "windows-godot-headless-9-49055298608-1",
+            "artifact_sha256": "4ba99e4c4612cfa5774f6ced2e263edf1ca1baf1bee436e8024d9c13cfb7c42a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 10,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415233,
+            "job_name": "windows regression shard 10",
+            "artifact_id": 16653263876,
+            "artifact_name": "windows-godot-headless-10-49055298608-1",
+            "artifact_sha256": "b162c0bfe354d1999163c1c67f9c724515ca419ffbb37bb9e4cfbb5a07f6e959",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 11,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415205,
+            "job_name": "windows regression shard 11",
+            "artifact_id": 16653908169,
+            "artifact_name": "windows-godot-headless-11-49055298608-1",
+            "artifact_sha256": "4f52a3a7d65ab2ad1f46a8c9e7e0e887c02659f65a8f1266562545135f2381b7",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 12,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415267,
+            "job_name": "windows regression shard 12",
+            "artifact_id": 16654236522,
+            "artifact_name": "windows-godot-headless-12-49055298608-1",
+            "artifact_sha256": "68e6d6368beb60359b94cb79c5c68d3bf77d898c328c0149d27bfa5086e9d7b2",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 13,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415242,
+            "job_name": "windows regression shard 13",
+            "artifact_id": 16654300256,
+            "artifact_name": "windows-godot-headless-13-49055298608-1",
+            "artifact_sha256": "49f436335266bf9a951dec72f9baf4fba47429507e8097d7c17d5b6e33242eb9",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 14,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415261,
+            "job_name": "windows regression shard 14",
+            "artifact_id": 16653763326,
+            "artifact_name": "windows-godot-headless-14-49055298608-1",
+            "artifact_sha256": "8ca27f8b17f68ed6fb7a1c6f2f42955404e7e19005bde3f1d7229084a0500db1",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 15,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415339,
+            "job_name": "windows regression shard 15",
+            "artifact_id": 16653149363,
+            "artifact_name": "windows-godot-headless-15-49055298608-1",
+            "artifact_sha256": "4c7f21b23b44827cf896a207465245f5b106b324a0bc9d70d630a1aeb16653a7",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 16,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415266,
+            "job_name": "windows regression shard 16",
+            "artifact_id": 16654245903,
+            "artifact_name": "windows-godot-headless-16-49055298608-1",
+            "artifact_sha256": "95e488ca4f6e975149f5283fc5624c7c29e462f36927ef6ddb5b4a604782729e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 17,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415386,
+            "job_name": "windows regression shard 17",
+            "artifact_id": 16654057940,
+            "artifact_name": "windows-godot-headless-17-49055298608-1",
+            "artifact_sha256": "9884d436de15e114be85b8ecce2fc30ccdaa0b2ba0972f9fa8aa9e6bbf2b9430",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 18,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415350,
+            "job_name": "windows regression shard 18",
+            "artifact_id": 16653089240,
+            "artifact_name": "windows-godot-headless-18-49055298608-1",
+            "artifact_sha256": "17984b1e1127a5b7afc3dce5d9b58685d657fcddcff2f0111920f899b41273c2",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 19,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415318,
+            "job_name": "windows regression shard 19",
+            "artifact_id": 16653544337,
+            "artifact_name": "windows-godot-headless-19-49055298608-1",
+            "artifact_sha256": "eb898b8144a685aad0b711b182c09a8fef7f930e1f9b6f38b815236e68b7cfcc",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 20,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415309,
+            "job_name": "windows regression shard 20",
+            "artifact_id": 16653139642,
+            "artifact_name": "windows-godot-headless-20-49055298608-1",
+            "artifact_sha256": "6ab82f0c0f99930a20684f400ab7dd71b89bc6159e67f84db960c4b2859aec7e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 21,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415281,
+            "job_name": "windows regression shard 21",
+            "artifact_id": 16654063471,
+            "artifact_name": "windows-godot-headless-21-49055298608-1",
+            "artifact_sha256": "c2be742de4d82fe2450f096a892d83de78332fcf0127c398a1e083095f2e82b3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 22,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415331,
+            "job_name": "windows regression shard 22",
+            "artifact_id": 16653074886,
+            "artifact_name": "windows-godot-headless-22-49055298608-1",
+            "artifact_sha256": "c8ad4a5b4ab32bc9e8d16e47cf8936b14493a5654553999b3cafba4d99b3fba1",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 23,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415346,
+            "job_name": "windows regression shard 23",
+            "artifact_id": 16654805226,
+            "artifact_name": "windows-godot-headless-23-49055298608-1",
+            "artifact_sha256": "11b2bf196deaf6f28fbd61396b82690d22b4062d473185f50a4ebd6da4a109f2",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 24,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415385,
+            "job_name": "windows regression shard 24",
+            "artifact_id": 16654413291,
+            "artifact_name": "windows-godot-headless-24-49055298608-1",
+            "artifact_sha256": "eb52a02b0b6bb65f6559350b54c22b6c62af7a1ad88e1b8b08855d7f221e38b3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 25,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415356,
+            "job_name": "windows regression shard 25",
+            "artifact_id": 16654281130,
+            "artifact_name": "windows-godot-headless-25-49055298608-1",
+            "artifact_sha256": "b3474b2cb92a7193d45975a221ecfb7e436f4259e06e6808f550eca8aa0a5379",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 26,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415338,
+            "job_name": "windows regression shard 26",
+            "artifact_id": 16654440965,
+            "artifact_name": "windows-godot-headless-26-49055298608-1",
+            "artifact_sha256": "79e3bc0411bcf365f3672f0432db3642cf05c3a2782913c669949d43eb68df57",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 27,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415361,
+            "job_name": "windows regression shard 27",
+            "artifact_id": 16653309104,
+            "artifact_name": "windows-godot-headless-27-49055298608-1",
+            "artifact_sha256": "2a6f9dc2ade095bf0713e844ba5efb16171d921e5b0a40573ef1e6e4376c78b1",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 28,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415336,
+            "job_name": "windows regression shard 28",
+            "artifact_id": 16653779492,
+            "artifact_name": "windows-godot-headless-28-49055298608-1",
+            "artifact_sha256": "f7e2884e6778118a63a1c30aebe68b51b031ebb0332acd89a743dd4816578335",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 29,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912415302,
+            "job_name": "windows regression shard 29",
+            "artifact_id": 16653839234,
+            "artifact_name": "windows-godot-headless-29-49055298608-1",
+            "artifact_sha256": "83ce5b4f7a8024f707188d6c293570555b2d5d3fe1b69d7b28d6b46568adb636",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 30,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416395,
+            "job_name": "windows regression shard 30",
+            "artifact_id": 16654465540,
+            "artifact_name": "windows-godot-headless-30-49055298608-1",
+            "artifact_sha256": "246d11bc6c9f7f14c7f4607270a10d425408200e1e1ac2851ca8b0df45efc08b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 31,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416357,
+            "job_name": "windows regression shard 31",
+            "artifact_id": 16653584733,
+            "artifact_name": "windows-godot-headless-31-49055298608-1",
+            "artifact_sha256": "f9de386bdd01ff9fb23e7f75740e12699076f9478c6d0e48c607b91544aa8159",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 32,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416379,
+            "job_name": "windows regression shard 32",
+            "artifact_id": 16654530341,
+            "artifact_name": "windows-godot-headless-32-49055298608-1",
+            "artifact_sha256": "5eb3bdc9702cf9bb3599f395feb2f8a3a2b19722b4f154a1e5301b4ac5aad796",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 33,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416388,
+            "job_name": "windows regression shard 33",
+            "artifact_id": 16654720007,
+            "artifact_name": "windows-godot-headless-33-49055298608-1",
+            "artifact_sha256": "cd8f0f2cebad2001f1d583fd47bd65843cbbf87f6c8f50cf487bb75585b55f07",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 34,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416445,
+            "job_name": "windows regression shard 34",
+            "artifact_id": 16654212817,
+            "artifact_name": "windows-godot-headless-34-49055298608-1",
+            "artifact_sha256": "40040b55e14d627df5a05e089149cfaa8591d2376be8b5fd319a14d510097712",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 35,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416469,
+            "job_name": "windows regression shard 35",
+            "artifact_id": 16654595565,
+            "artifact_name": "windows-godot-headless-35-49055298608-1",
+            "artifact_sha256": "2b18d3848dda1d824f5ee078c2b0c1b8d729ca351c8a42c36052b20f24094d08",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 36,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416439,
+            "job_name": "windows regression shard 36",
+            "artifact_id": 16654216696,
+            "artifact_name": "windows-godot-headless-36-49055298608-1",
+            "artifact_sha256": "dec38f9cfbd191078a7914d7116178c9fa929f7a0c77948795dabbb8ae49a03e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 37,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416572,
+            "job_name": "windows regression shard 37",
+            "artifact_id": 16653149813,
+            "artifact_name": "windows-godot-headless-37-49055298608-1",
+            "artifact_sha256": "16668a70ef17fbd0fc86513dcafe63b72161c42827406cc2aa605a647316550d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 38,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416506,
+            "job_name": "windows regression shard 38",
+            "artifact_id": 16653569759,
+            "artifact_name": "windows-godot-headless-38-49055298608-1",
+            "artifact_sha256": "4896030a40984fc8850c19bad151fcfe9680ea399cd91b3ca4164b3dff830649",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 39,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912416757,
+            "job_name": "windows regression shard 39",
+            "artifact_id": 16654411763,
+            "artifact_name": "windows-godot-headless-39-49055298608-1",
+            "artifact_sha256": "e8814fce8a8e40d1b49a31b775adf38c76a0ccbdebfd71d2e3018f97a430f872",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 40,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417228,
+            "job_name": "windows regression shard 40",
+            "artifact_id": 16654560724,
+            "artifact_name": "windows-godot-headless-40-49055298608-1",
+            "artifact_sha256": "34490aadd066e8673eb497751c8f62c1d320a0334f8aaed543331b7dacd72667",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 41,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417298,
+            "job_name": "windows regression shard 41",
+            "artifact_id": 16653864714,
+            "artifact_name": "windows-godot-headless-41-49055298608-1",
+            "artifact_sha256": "5a319c3ab5858a63c2dd25a406a42d1984571bae96cbabaa25218d21d5c11292",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 42,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417303,
+            "job_name": "windows regression shard 42",
+            "artifact_id": 16654301805,
+            "artifact_name": "windows-godot-headless-42-49055298608-1",
+            "artifact_sha256": "1196cd08e0d379f83eb694d616da04a9ef1ced5cbe57825e212d848584bd0d6a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 43,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417287,
+            "job_name": "windows regression shard 43",
+            "artifact_id": 16654351776,
+            "artifact_name": "windows-godot-headless-43-49055298608-1",
+            "artifact_sha256": "c98f5ce6a3860da075c401c0aa6f5a79b03be52a3f1955b55c212bb131ffdced",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 44,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417348,
+            "job_name": "windows regression shard 44",
+            "artifact_id": 16654635536,
+            "artifact_name": "windows-godot-headless-44-49055298608-1",
+            "artifact_sha256": "4fff2f93e6e86c82692fa6f5fcdf721e6b561404a7d35771cf08e0f596a2d577",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 45,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417333,
+            "job_name": "windows regression shard 45",
+            "artifact_id": 16655051124,
+            "artifact_name": "windows-godot-headless-45-49055298608-1",
+            "artifact_sha256": "acf566c8a66036190f9a07d40394d45c307c49ad6a2b6bc51b7ef598b02f74f4",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 46,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417330,
+            "job_name": "windows regression shard 46",
+            "artifact_id": 16654451395,
+            "artifact_name": "windows-godot-headless-46-49055298608-1",
+            "artifact_sha256": "9be02b7dc288dc950d91f27031a1dc8ca6c249ef056fb76a47b7189ce4cb7d63",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 47,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417489,
+            "job_name": "windows regression shard 47",
+            "artifact_id": 16654605801,
+            "artifact_name": "windows-godot-headless-47-49055298608-1",
+            "artifact_sha256": "776fe276b27618babf83a4523d4584bffc0e32815f6b0d88afe3b6193f9f92d8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 48,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417545,
+            "job_name": "windows regression shard 48",
+            "artifact_id": 16654153660,
+            "artifact_name": "windows-godot-headless-48-49055298608-1",
+            "artifact_sha256": "54e14985cec934ab3fdbec0e8b9ca261fdaf7188ccf3fed317a6fe700b93027d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 49,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912417651,
+            "job_name": "windows regression shard 49",
+            "artifact_id": 16654188388,
+            "artifact_name": "windows-godot-headless-49-49055298608-1",
+            "artifact_sha256": "d8913b563947350bf7475dc45da80c8735471a3fb703b722b912d6bb96952510",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 50,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418266,
+            "job_name": "windows regression shard 50",
+            "artifact_id": 16654750118,
+            "artifact_name": "windows-godot-headless-50-49055298608-1",
+            "artifact_sha256": "3cabb8d1c0abc8ffd2e816e26ed0c7a48d7ab2c2b2667fb5d4dca8d416f85593",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 51,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418306,
+            "job_name": "windows regression shard 51",
+            "artifact_id": 16653753957,
+            "artifact_name": "windows-godot-headless-51-49055298608-1",
+            "artifact_sha256": "3935810cbac153100a9b4c71f5ed8703e6829747c7feb5fbcf51dffb6f4f8f36",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 52,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418299,
+            "job_name": "windows regression shard 52",
+            "artifact_id": 16653759787,
+            "artifact_name": "windows-godot-headless-52-49055298608-1",
+            "artifact_sha256": "4abedc1ff4f460917a86c5986e6cb999eac6491ed6b908a50087bf9019afe09a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 53,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418341,
+            "job_name": "windows regression shard 53",
+            "artifact_id": 16654636026,
+            "artifact_name": "windows-godot-headless-53-49055298608-1",
+            "artifact_sha256": "05450c16209fc5ff640834da81602b741739f8605343e77372ca407c3c6b4060",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 54,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418335,
+            "job_name": "windows regression shard 54",
+            "artifact_id": 16654294338,
+            "artifact_name": "windows-godot-headless-54-49055298608-1",
+            "artifact_sha256": "ed46e69fc218335664d0f87e67301aebc816c515c7600a2fac38d9ea46012e9b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 55,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418388,
+            "job_name": "windows regression shard 55",
+            "artifact_id": 16654188640,
+            "artifact_name": "windows-godot-headless-55-49055298608-1",
+            "artifact_sha256": "20cb3c7a89be6a01cfe6777c81d62bf31323e3bcbabf7a95b8d574563fa52f8b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 56,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418469,
+            "job_name": "windows regression shard 56",
+            "artifact_id": 16654546956,
+            "artifact_name": "windows-godot-headless-56-49055298608-1",
+            "artifact_sha256": "dd8ff2f93bc8a540cf8cb3f0939d6130ed381d9fc41dc5a77141ffc5ccb459ea",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 57,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418595,
+            "job_name": "windows regression shard 57",
+            "artifact_id": 16655167607,
+            "artifact_name": "windows-godot-headless-57-49055298608-1",
+            "artifact_sha256": "776eab027161d64ce33f6db0896f50ee7be9c33a91f1b8545c0590b3250decbc",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 58,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418647,
+            "job_name": "windows regression shard 58",
+            "artifact_id": 16654750405,
+            "artifact_name": "windows-godot-headless-58-49055298608-1",
+            "artifact_sha256": "e46398a896423604935fadd0641df25010f8d17279751ffc0cda44d73313effc",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 59,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912418779,
+            "job_name": "windows regression shard 59",
+            "artifact_id": 16654770296,
+            "artifact_name": "windows-godot-headless-59-49055298608-1",
+            "artifact_sha256": "c5d14d66a3433488a3ae66d6fbae4047ae199e91ce62ce62a058c3850a9dbc1e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 60,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419221,
+            "job_name": "windows regression shard 60",
+            "artifact_id": 16654411912,
+            "artifact_name": "windows-godot-headless-60-49055298608-1",
+            "artifact_sha256": "31b307138f4fcbd34e07d7f77d3b5632840c161c08af7d8d13b9e933d3556450",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 61,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419342,
+            "job_name": "windows regression shard 61",
+            "artifact_id": 16654396320,
+            "artifact_name": "windows-godot-headless-61-49055298608-1",
+            "artifact_sha256": "aa66d87e5e6d8b2b6e4a7bf09dc5f462f68f4f63a8df35129a14417f536062e6",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 62,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419320,
+            "job_name": "windows regression shard 62",
+            "artifact_id": 16654516799,
+            "artifact_name": "windows-godot-headless-62-49055298608-1",
+            "artifact_sha256": "535a6e3b6e2893563f1702f36e47a779ce81e1c5d951e22cb11ff99911ffc7dc",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 63,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419361,
+            "job_name": "windows regression shard 63",
+            "artifact_id": 16655050052,
+            "artifact_name": "windows-godot-headless-63-49055298608-1",
+            "artifact_sha256": "bf3fc23b7bac0b08ba79a9b3af9c4408538ffad1ba9c59560215b605f2d33560",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 64,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419390,
+            "job_name": "windows regression shard 64",
+            "artifact_id": 16654816357,
+            "artifact_name": "windows-godot-headless-64-49055298608-1",
+            "artifact_sha256": "78c77867ad98d103b3e1abdde9963d0a7cac2949ea96df76c81378485488f867",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 65,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419362,
+            "job_name": "windows regression shard 65",
+            "artifact_id": 16654541826,
+            "artifact_name": "windows-godot-headless-65-49055298608-1",
+            "artifact_sha256": "e0cc161d19398ec339e6328494ebc95d494a588940379e02977055deacfad697",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 66,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419360,
+            "job_name": "windows regression shard 66",
+            "artifact_id": 16655420673,
+            "artifact_name": "windows-godot-headless-66-49055298608-1",
+            "artifact_sha256": "a2bb01e699f184efd383146d112c019cf41996dbf62271ea7ab51bfb7d8e117f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 67,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419763,
+            "job_name": "windows regression shard 67",
+            "artifact_id": 16654328120,
+            "artifact_name": "windows-godot-headless-67-49055298608-1",
+            "artifact_sha256": "3f80aabc7bd8557589c8c4fd33da092285ad26fa0fd72f1ec9682e3c6fb32451",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 68,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419727,
+            "job_name": "windows regression shard 68",
+            "artifact_id": 16654940276,
+            "artifact_name": "windows-godot-headless-68-49055298608-1",
+            "artifact_sha256": "2e2e4cd2ffe7622c78fe5ad27ac88acdd6e42ac067eea57464fefb7c36795b06",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 69,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912419789,
+            "job_name": "windows regression shard 69",
+            "artifact_id": 16654880428,
+            "artifact_name": "windows-godot-headless-69-49055298608-1",
+            "artifact_sha256": "d995ab067b265a5150c88adbbb8805e44c59367a48486196790c98f6afb225c3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 70,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420455,
+            "job_name": "windows regression shard 70",
+            "artifact_id": 16653409975,
+            "artifact_name": "windows-godot-headless-70-49055298608-1",
+            "artifact_sha256": "b925a2514b9cf3a1ce2983bc7e5e6da8845c5f4cf153ea52fa61d1e93d839d50",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 71,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420484,
+            "job_name": "windows regression shard 71",
+            "artifact_id": 16655045241,
+            "artifact_name": "windows-godot-headless-71-49055298608-1",
+            "artifact_sha256": "f13e52a2338da05dc0338132adcce5b397898718db807b36146ce5552f9c8fc0",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 72,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420487,
+            "job_name": "windows regression shard 72",
+            "artifact_id": 16653559517,
+            "artifact_name": "windows-godot-headless-72-49055298608-1",
+            "artifact_sha256": "b7235c602722f59102db50a04c9ea841b60e807337e318ffa30105acdf54cb11",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 73,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420548,
+            "job_name": "windows regression shard 73",
+            "artifact_id": 16654328052,
+            "artifact_name": "windows-godot-headless-73-49055298608-1",
+            "artifact_sha256": "3d61d4dd094b7af768a0243eb7bb69bf948d1135af6447dba3bd649782bb863b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 74,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420601,
+            "job_name": "windows regression shard 74",
+            "artifact_id": 16653704176,
+            "artifact_name": "windows-godot-headless-74-49055298608-1",
+            "artifact_sha256": "4b76e3dc0eebfa5044644a367e68765a641cc4ab4217e9eb09e36909b90bb9f3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 75,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420571,
+            "job_name": "windows regression shard 75",
+            "artifact_id": 16653829151,
+            "artifact_name": "windows-godot-headless-75-49055298608-1",
+            "artifact_sha256": "61929c6bace04d588690a04aa80adee193aac10ab976ae4999c7910ec61f381b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 76,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420619,
+            "job_name": "windows regression shard 76",
+            "artifact_id": 16655050357,
+            "artifact_name": "windows-godot-headless-76-49055298608-1",
+            "artifact_sha256": "899a17f89da8f71df51d8b5954940a37b0e5d692cacae14cb698ff0786c22506",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 77,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420919,
+            "job_name": "windows regression shard 77",
+            "artifact_id": 16654043635,
+            "artifact_name": "windows-godot-headless-77-49055298608-1",
+            "artifact_sha256": "2de2885e44f72eaba3a39c76e1bd8ec7015c7590235bda613db998226f576f19",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 78,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420912,
+            "job_name": "windows regression shard 78",
+            "artifact_id": 16654223857,
+            "artifact_name": "windows-godot-headless-78-49055298608-1",
+            "artifact_sha256": "35a953b013b8410033d018c6ecae11a3cc3381b06fb6817be24552175d61c77b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 79,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912420932,
+            "job_name": "windows regression shard 79",
+            "artifact_id": 16655165020,
+            "artifact_name": "windows-godot-headless-79-49055298608-1",
+            "artifact_sha256": "5692c34e67f94d144bc5fcc41b564df6b35d7a2b5d2e8efafb094a0b74dd6228",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 80,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912421601,
+            "job_name": "windows regression shard 80",
+            "artifact_id": 16654800797,
+            "artifact_name": "windows-godot-headless-80-49055298608-1",
+            "artifact_sha256": "baa3717ebfd9cff471e81c7ea372006bd22e625b3f3623c73af277592f222ec8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 81,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912421556,
+            "job_name": "windows regression shard 81",
+            "artifact_id": 16654991637,
+            "artifact_name": "windows-godot-headless-81-49055298608-1",
+            "artifact_sha256": "1cd8e8e16ad84aa065ec0190bd94a06c70367cdd5cd5a056bcee760d2bcca089",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 82,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912421552,
+            "job_name": "windows regression shard 82",
+            "artifact_id": 16654458329,
+            "artifact_name": "windows-godot-headless-82-49055298608-1",
+            "artifact_sha256": "d2b389cdd737c492a1f5168eb00af67d3e9f3aeeb9215ed7896a3e03047cf849",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 83,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912421652,
+            "job_name": "windows regression shard 83",
+            "artifact_id": 16655250533,
+            "artifact_name": "windows-godot-headless-83-49055298608-1",
+            "artifact_sha256": "7175bf3b312357f3cef6f38aa2eb2ef6949604e06f8fb63c12b23e7c402635ea",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 84,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912421718,
+            "job_name": "windows regression shard 84",
+            "artifact_id": 16655196230,
+            "artifact_name": "windows-godot-headless-84-49055298608-1",
+            "artifact_sha256": "f914ef8110ec1c22c1bb7e6db857074f4caefc3509068b797faa2b159477d925",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 85,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912421712,
+            "job_name": "windows regression shard 85",
+            "artifact_id": 16653794758,
+            "artifact_name": "windows-godot-headless-85-49055298608-1",
+            "artifact_sha256": "3aca615668cb92722673af44d58479aa897b0a593573558866445584a7655067",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 86,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912421788,
+            "job_name": "windows regression shard 86",
+            "artifact_id": 16654512114,
+            "artifact_name": "windows-godot-headless-86-49055298608-1",
+            "artifact_sha256": "d3866ac7e85b4fac5ce387807fc9a2b9d0ce82019705e678ed8e546dd361e27c",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 87,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422057,
+            "job_name": "windows regression shard 87",
+            "artifact_id": 16654373012,
+            "artifact_name": "windows-godot-headless-87-49055298608-1",
+            "artifact_sha256": "8a9796f6976b570afe806aef254311cfadc9c71210457fa6e5d3a3189dae6b37",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 88,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422118,
+            "job_name": "windows regression shard 88",
+            "artifact_id": 16655055765,
+            "artifact_name": "windows-godot-headless-88-49055298608-1",
+            "artifact_sha256": "0cb6434092b45ff045bb530e58cb26ba1f73dfa2f2a339b04b98fea7446f472d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 89,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422084,
+            "job_name": "windows regression shard 89",
+            "artifact_id": 16654652241,
+            "artifact_name": "windows-godot-headless-89-49055298608-1",
+            "artifact_sha256": "12b7ae6884dc338d7f07b00a51cde0a46bdf69a52079153047d25f88df12e22d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 90,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "frozen_source_equivalent_substitution",
+          "source_ref": "frozen_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49049202788,
+            "job_id": 150876391060,
+            "job_name": "windows regression shard 90",
+            "artifact_id": 16653180326,
+            "artifact_name": "windows-godot-headless-90-49049202788-1",
+            "artifact_sha256": "01c8ec0521a9f59170c313b63fe66e8530af88b75c7e91e01159ed616e3b0f86",
+            "executed_case_count": 16,
+            "import_passed": true
+          },
+          "displaced_published_producer": {
+            "run_id": 49055298608,
+            "job_id": 150912422733,
+            "conclusion": "failure",
+            "failure_class": "infrastructure_checkout_timeout_before_test_execution",
+            "executed_case_count": 0
+          }
+        },
+        {
+          "shard_index": 91,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422774,
+            "job_name": "windows regression shard 91",
+            "artifact_id": 16654318918,
+            "artifact_name": "windows-godot-headless-91-49055298608-1",
+            "artifact_sha256": "73c718dcefcf717afdf09fdfb402c7d08234cde0397bf185bb2eb129ade98ea7",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 92,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422728,
+            "job_name": "windows regression shard 92",
+            "artifact_id": 16655085211,
+            "artifact_name": "windows-godot-headless-92-49055298608-1",
+            "artifact_sha256": "2422239f7be94e0f8258e876d6b36ca89c4bdbfe1c743a1049a1c8ff356fe4e3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 93,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422823,
+            "job_name": "windows regression shard 93",
+            "artifact_id": 16655046230,
+            "artifact_name": "windows-godot-headless-93-49055298608-1",
+            "artifact_sha256": "767f12cfeca1a147926169d9003eb544878cc11c8cb52c36037894e79a40089a",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 94,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422831,
+            "job_name": "windows regression shard 94",
+            "artifact_id": 16654742493,
+            "artifact_name": "windows-godot-headless-94-49055298608-1",
+            "artifact_sha256": "43763279ee821b578c8f99c1d3cf9ac49941f8c3096dfbb200a4792a081f59b4",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 95,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422915,
+            "job_name": "windows regression shard 95",
+            "artifact_id": 16654488109,
+            "artifact_name": "windows-godot-headless-95-49055298608-1",
+            "artifact_sha256": "55461ea113997b149a35cdcf0dbf1c6f66a6fbe7483fd171d46332315c68e38f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 96,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912422888,
+            "job_name": "windows regression shard 96",
+            "artifact_id": 16654911751,
+            "artifact_name": "windows-godot-headless-96-49055298608-1",
+            "artifact_sha256": "36ecb32979c583fdeb0b60a17e9df8c847333227807411662a3304e2988e8127",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 97,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423116,
+            "job_name": "windows regression shard 97",
+            "artifact_id": 16654357708,
+            "artifact_name": "windows-godot-headless-97-49055298608-1",
+            "artifact_sha256": "cbbf369b875fbd7e490be25c18170c56f029ebd2f39b4e9a448ad9e2fab8786d",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 98,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423159,
+            "job_name": "windows regression shard 98",
+            "artifact_id": 16655140427,
+            "artifact_name": "windows-godot-headless-98-49055298608-1",
+            "artifact_sha256": "0142dd3bb8e85709b41231206748274e402df146c74c8a64afebf4a31530caf1",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 99,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423166,
+            "job_name": "windows regression shard 99",
+            "artifact_id": 16655041449,
+            "artifact_name": "windows-godot-headless-99-49055298608-1",
+            "artifact_sha256": "f6288c2d62260308a94c497ad3a9f9bcbd3ec388b3659c811e8139df65f18a51",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 100,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423720,
+            "job_name": "windows regression shard 100",
+            "artifact_id": 16654956985,
+            "artifact_name": "windows-godot-headless-100-49055298608-1",
+            "artifact_sha256": "a57b53a2110dc2ed7a680cf7dbb570ddd02efeb065b2c2d6018ec270dff1740c",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 101,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423771,
+            "job_name": "windows regression shard 101",
+            "artifact_id": 16655186881,
+            "artifact_name": "windows-godot-headless-101-49055298608-1",
+            "artifact_sha256": "cbb377838eb8460b42bbd1873a8d24eb5d4301663f6de71c10ae05aaef14ee2c",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 102,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423796,
+            "job_name": "windows regression shard 102",
+            "artifact_id": 16654881290,
+            "artifact_name": "windows-godot-headless-102-49055298608-1",
+            "artifact_sha256": "5867e269823f0cb5dea615ce9f38e3a05ff31688200266b1cf1196b5d7c38448",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 103,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423763,
+            "job_name": "windows regression shard 103",
+            "artifact_id": 16654349027,
+            "artifact_name": "windows-godot-headless-103-49055298608-1",
+            "artifact_sha256": "4bff0d90da4c572163f9cd34d880923a901f8d4a6c78a9fe073687c22afe4214",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 104,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423789,
+            "job_name": "windows regression shard 104",
+            "artifact_id": 16654209968,
+            "artifact_name": "windows-godot-headless-104-49055298608-1",
+            "artifact_sha256": "d23358bdd35a38b15f26e902a5db538ad7c29a917845a34d476fcca5b1c3a3c8",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 105,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423844,
+            "job_name": "windows regression shard 105",
+            "artifact_id": 16653824975,
+            "artifact_name": "windows-godot-headless-105-49055298608-1",
+            "artifact_sha256": "0fe1496c79c217ec57284be5ebd0372959862e4ae64a3bb2f2e8cd02959fd367",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 106,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912423853,
+            "job_name": "windows regression shard 106",
+            "artifact_id": 16654603319,
+            "artifact_name": "windows-godot-headless-106-49055298608-1",
+            "artifact_sha256": "02555a801ee22a408e4e1679a77964c2c02373ba29eecf6031aa27856fad7b9f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 107,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912424061,
+            "job_name": "windows regression shard 107",
+            "artifact_id": 16655156136,
+            "artifact_name": "windows-godot-headless-107-49055298608-1",
+            "artifact_sha256": "0312da09c93d4a71b97d54c4dfef4c12eb69970f06a34b47a59f29a0bb8aac2f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 108,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912424057,
+            "job_name": "windows regression shard 108",
+            "artifact_id": 16654847465,
+            "artifact_name": "windows-godot-headless-108-49055298608-1",
+            "artifact_sha256": "5038fa727f6c1720b9ad0ef82376ac4f55d6aa0561ff77a93371386c335573e5",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 109,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912424873,
+            "job_name": "windows regression shard 109",
+            "artifact_id": 16654762858,
+            "artifact_name": "windows-godot-headless-109-49055298608-1",
+            "artifact_sha256": "96def73343cc398830fb48024e0a52d025bcafc5911201bac9da510ad22a7ecc",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 110,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912424927,
+            "job_name": "windows regression shard 110",
+            "artifact_id": 16654218809,
+            "artifact_name": "windows-godot-headless-110-49055298608-1",
+            "artifact_sha256": "6ef130c5f9c61d82a74e863adb098f14f869dbae0359d873706606a1abdb3fa7",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 111,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912424974,
+            "job_name": "windows regression shard 111",
+            "artifact_id": 16655275258,
+            "artifact_name": "windows-godot-headless-111-49055298608-1",
+            "artifact_sha256": "c1a457ad5957ae401df6f05c98d6b3998609222dee0d4615a3a9a59652932dfc",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 112,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912424989,
+            "job_name": "windows regression shard 112",
+            "artifact_id": 16655360225,
+            "artifact_name": "windows-godot-headless-112-49055298608-1",
+            "artifact_sha256": "04208d365a3d1b03df42307692114d1c899bfe9d040aa2a64467e85eecce89d3",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 113,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425045,
+            "job_name": "windows regression shard 113",
+            "artifact_id": 16655345120,
+            "artifact_name": "windows-godot-headless-113-49055298608-1",
+            "artifact_sha256": "80bfc9690eb0e8068cd7741e893db9331e09b310883e9e2364974d98cb9eee67",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 114,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912424983,
+            "job_name": "windows regression shard 114",
+            "artifact_id": 16654039812,
+            "artifact_name": "windows-godot-headless-114-49055298608-1",
+            "artifact_sha256": "9a0aea752219d30ed924b099a5651740ca0b50316f2771b61637bac5ab3b025c",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 115,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425078,
+            "job_name": "windows regression shard 115",
+            "artifact_id": 16654069547,
+            "artifact_name": "windows-godot-headless-115-49055298608-1",
+            "artifact_sha256": "80b6e4ec980d975e8a145e9877dbe8fa2f58abcb882ef90e6778b41b3d257697",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 116,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425051,
+            "job_name": "windows regression shard 116",
+            "artifact_id": 16655365111,
+            "artifact_name": "windows-godot-headless-116-49055298608-1",
+            "artifact_sha256": "6dc4d67f7937e8a93e469bd798d4b9bb2ac5a2ca9f7353e71d0deb1a83bea270",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 117,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425296,
+            "job_name": "windows regression shard 117",
+            "artifact_id": 16654987157,
+            "artifact_name": "windows-godot-headless-117-49055298608-1",
+            "artifact_sha256": "83b3ca483384d91db991963629f55bf2829418cc06cfc9c6344f810762494db6",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 118,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425313,
+            "job_name": "windows regression shard 118",
+            "artifact_id": 16655281250,
+            "artifact_name": "windows-godot-headless-118-49055298608-1",
+            "artifact_sha256": "ddb00b43173262fa947bc35c77231304eb14aca5b0ab53a727bd73350d00b3ab",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 119,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425834,
+            "job_name": "windows regression shard 119",
+            "artifact_id": 16655186369,
+            "artifact_name": "windows-godot-headless-119-49055298608-1",
+            "artifact_sha256": "5389aa9449dc42fae001c3942605979c61d8b96f98c11d365a13f0e871c054f5",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 120,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425846,
+            "job_name": "windows regression shard 120",
+            "artifact_id": 16654552521,
+            "artifact_name": "windows-godot-headless-120-49055298608-1",
+            "artifact_sha256": "4c76348c9cb6b6b3849c40dcae2ecd2a9ab91f3bf07d04c4439a6f0804378d2f",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 121,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425899,
+            "job_name": "windows regression shard 121",
+            "artifact_id": 16654544019,
+            "artifact_name": "windows-godot-headless-121-49055298608-1",
+            "artifact_sha256": "aded8a25517f4773d273b50687dbe38e9f0b902dd9a3c686763844e1f7daae21",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 122,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425913,
+            "job_name": "windows regression shard 122",
+            "artifact_id": 16654901587,
+            "artifact_name": "windows-godot-headless-122-49055298608-1",
+            "artifact_sha256": "17d6290bd40318e4a7e0b752186911c132a20d99c11196c10d9a5fb95696b066",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 123,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425907,
+            "job_name": "windows regression shard 123",
+            "artifact_id": 16655445276,
+            "artifact_name": "windows-godot-headless-123-49055298608-1",
+            "artifact_sha256": "bd6f26a75f27ad52e6aacdb4d7d3fd8de7b7513309431b322f01ba3267419d95",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 124,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425940,
+            "job_name": "windows regression shard 124",
+            "artifact_id": 16654493554,
+            "artifact_name": "windows-godot-headless-124-49055298608-1",
+            "artifact_sha256": "aeb1e7372634c1a8076b7baa114a4980f132eaf17c7015cdfac3c14f08f5dd58",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 125,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912425978,
+            "job_name": "windows regression shard 125",
+            "artifact_id": 16655475183,
+            "artifact_name": "windows-godot-headless-125-49055298608-1",
+            "artifact_sha256": "44fc8c40c1609bb9d76580c023dda0ae1af26782a2f4d735936674c63daa3808",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 126,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912426024,
+            "job_name": "windows regression shard 126",
+            "artifact_id": 16654563787,
+            "artifact_name": "windows-godot-headless-126-49055298608-1",
+            "artifact_sha256": "da6390c47edf390353080b6cd03d4197294b2233712da33f13d9d2df0312dc6e",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 127,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912426141,
+            "job_name": "windows regression shard 127",
+            "artifact_id": 16655156821,
+            "artifact_name": "windows-godot-headless-127-49055298608-1",
+            "artifact_sha256": "068db47327d2ddb037ad70215c97aa15718ddbd58f2b95f899398db758a04347",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 128,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912426178,
+            "job_name": "windows regression shard 128",
+            "artifact_id": 16654578579,
+            "artifact_name": "windows-godot-headless-128-49055298608-1",
+            "artifact_sha256": "79aa66a2f19425b767acac865d4d4ad02ad260e8e14fe53127eac199e8c2cc6b",
+            "executed_case_count": 16
+          }
+        },
+        {
+          "shard_index": 129,
+          "case_count": 16,
+          "result": "pass",
+          "evidence_source": "published_campaign",
+          "source_ref": "published_synthetic",
+          "runtime_ref": "windows_published_runtime",
+          "execution": {
+            "run_id": 49055298608,
+            "job_id": 150912426886,
+            "job_name": "windows regression shard 129",
+            "artifact_id": 16655335975,
+            "artifact_name": "windows-godot-headless-129-49055298608-1",
+            "artifact_sha256": "824b3f292010c0da3be6a90a3b0005d6a95ca4483396b24fbc4f6c9fbb336eb9",
+            "executed_case_count": 16
+          }
+        }
+      ]
+    }
+  },
+  "merge_gate": {
+    "composite_population_complete": true,
+    "historical_failures_preserved": true,
+    "source_equivalence_authenticated": true,
+    "runtime_equivalence_for_substitutions_authenticated": true,
+    "product_failure_unresolved": false,
+    "requires_wholesale_rerun": false,
+    "requires_authoritative_head_change": false,
+    "merge_authorized": true
+  }
+}
