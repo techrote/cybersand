@@ -89,6 +89,41 @@ def verified_template_hashes(directory: Path) -> dict[str, str]:
     return hashes
 
 
+def write_goblin_entry(output_dir: Path, identity: dict, native_library: Path) -> None:
+    """Opt-in Goblin evaluator with a fresh, nonpersistent Godot filesystem.
+
+    Isolation is configured before Engine construction. The page shares the
+    exact exported application and runtime bytes; no separate simulation or
+    desktop provenance is invented. Profile admission remains in shared Godot.
+    """
+    html = (output_dir / "index.html").read_text(encoding="utf-8")
+    marker = "const engine = new Engine(GODOT_CONFIG);"
+    if html.count(marker) != 1:
+        raise RuntimeError("Official Web shell changed; isolated Goblin startup cannot be established")
+    if not identity.get("rapier_sha256"):
+        raise RuntimeError("Isolated Goblin startup requires a declared Rapier Web runtime")
+    provenance = {
+        "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
+        "source_dirty": identity["has_local_changes"], "platform": "web-" + identity["profile"],
+        "godot_sha256": sha256(output_dir / "index.wasm"),
+        "godot_side_sha256": sha256(output_dir / "index.side.wasm"),
+        "native_sha256": sha256(native_library), "rapier_sha256": identity["rapier_sha256"],
+        "application_inputs_sha256": identity["application_inputs_sha256"],
+    }
+    encoded = json.dumps(provenance, sort_keys=True, separators=(",", ":"))
+    bootstrap = (
+        "// Explicit isolated Goblin evaluator: no IDBFS mount or persisted drops.\n"
+        "GODOT_CONFIG.persistentPaths = [];\nGODOT_CONFIG.persistentDrops = false;\n"
+        "GODOT_CONFIG.serviceWorker = '';\nGODOT_CONFIG.args = ['--', '--web-goblin'];\n"
+        "Object.defineProperty(window, 'CyberSandGoblinBootstrap', {\n"
+        "  value: Object.freeze({schema:'cybersand-web-goblin-bootstrap-v1', isolated_memfs:true,\n"
+        f"    provenance:Object.freeze({encoded})}}),\n"
+        "  writable:false, configurable:false, enumerable:true\n});\n"
+    )
+    (output_dir / "goblin.html").write_text(html.replace(marker, bootstrap + marker), encoding="utf-8")
+
+
+
 def native_inputs() -> dict[str, str]:
     """Bind every native source/header, including inline implementations.
 
@@ -517,6 +552,10 @@ def main() -> None:
             "scope": "not evidence of source-matched desktop native behavior",
         })
     identity["browser_shell"] = install_browser_shell(output_dir, identity)
+    # The cellular evaluator has no qualified mechanical backend. Preserve the
+    # isolated historical helper/control without publishing an unusable entry.
+    if not args.cellular_only:
+        write_goblin_entry(output_dir, identity, exported_native)
     (output_dir / "build-info.json").write_text(json.dumps(identity, indent=2) + "\n")
     (output_dir / "SHA256SUMS").write_text("".join(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
