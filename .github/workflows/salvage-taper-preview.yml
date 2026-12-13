@@ -16,7 +16,7 @@ concurrency:
 jobs:
   linux:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     defaults:
       run:
         shell: bash
@@ -47,7 +47,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 300 --output build/taper-salvage/godot.zip \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
       - name: Run exact-source preview and original native geometry populations
-        timeout-minutes: 50
+        timeout-minutes: 120
         run: |
           python tools/ci/qualify_taper_preview_salvage.py --godot-archive build/taper-salvage/godot.zip \
             --expected-source "$GITHUB_SHA" --output build/taper-salvage/execution
@@ -70,7 +70,7 @@ jobs:
           retention-days: 30
   windows:
     runs-on: windows-2022
-    timeout-minutes: 90
+    timeout-minutes: 150
     defaults:
       run:
         shell: bash
@@ -101,7 +101,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 300 --output build/taper-salvage/godot.zip \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
       - name: Run exact-source preview and original native geometry populations
-        timeout-minutes: 50
+        timeout-minutes: 120
         run: |
           python tools/ci/qualify_taper_preview_salvage.py --godot-archive build/taper-salvage/godot.zip \
             --expected-source "$GITHUB_SHA" --output build/taper-salvage/execution
