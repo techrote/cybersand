@@ -1,0 +1,126 @@
+name: Admission013 original full Linux long-coast fixture
+on:
+  push:
+    branches: [qualification/admission013-large-world-0ff48911]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission013-large-world-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  linux_long_coast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0ff4891136bc65e2dc4a32d1ae12b1ff3d4a2965
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49037959067
+          name: baseline010-runtime-linux-49037959067-1
+          path: build/focused-runtime
+      - name: Authenticate original engine and committed backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          includes=$(python tools/development_baseline010/package.py required-lfs --platform linux)
+          git lfs pull --include="$includes" --exclude=''
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/development_baseline010/prepare_engine.py --archive "$RUNNER_TEMP/godot.zip" --evidence build/admission013-large-world/engine.json
+      - name: Run the original complete physical journey with its original inner deadline
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import dataclasses, json, os, shutil, subprocess, sys, unittest
+          from pathlib import Path
+          root = Path.cwd()
+          out = root / "build/admission013-large-world"
+          out.mkdir(parents=True, exist_ok=True)
+          source = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          tree = subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip()
+          assert source == "0ff4891136bc65e2dc4a32d1ae12b1ff3d4a2965"
+          assert tree == "cb3a103b30e1c105426d3894403a59dae630a53f"
+          sys.path.insert(0,str(root/"tools/development_baseline010"))
+          import common as c
+          runtime = root/"build/focused-runtime"
+          receipt = c.verify_runtime(runtime,same_run=False)
+          requested = c.request(root)["producer"]
+          assert str(requested["run_id"]) == "49037959067" and str(requested["run_attempt"]) == "1"
+          assert receipt["platform"] == "linux" and receipt["source_commit"] == requested["source_commit"]
+          assert c.sha(runtime/c.NAME) == requested["manifest_sha256"]["linux"] == "2840b9bee6bc19e610125161c0d4d7b39454cf393361b31ecee90c45025c2547"
+          assert receipt["build_context"] == {"repository":"techrote/cybersand","branch":c.BRANCH,"workflow":c.WORKFLOW,"run_id":"49037959067","run_attempt":"1","url":"https://github.com/techrote/cybersand/actions/runs/49037959067"}
+          assert receipt["native_sha256"] == "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885"
+          sys.path.insert(0,str(root/"tools/rapier_production"))
+          import runtime_publication
+          backend_record = json.loads((root/runtime_publication.PROVENANCE["backend"]["linux"]).read_text())
+          backend_proof = runtime_publication.verify_backend_provenance(root,backend_record,"linux")
+          overlays = {"godot/addons/cybersand_native/bin/"+c.EXTENSIONS["linux"]:runtime/receipt["native_file"],
+                      "godot/tools/"+c.CLI_PATHS["linux"]:runtime/receipt["cli_file"]}
+          for name,path in overlays.items():
+              target=root/name
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(path,target)
+              assert c.sha(target)==c.sha(path)
+          shutil.copyfile(runtime/c.NAME,out/c.NAME)
+          c.write(out/"runtime-join.json",{"schema":"cybersand-admission013-large-world-runtime-join-v1",
+              "application_source":source,"application_tree":tree,"producer_source":receipt["source_commit"],
+              "producer_tree":receipt["source_tree"],"producer_manifest_sha256":c.sha(runtime/c.NAME),
+              "producer_build_context":receipt["build_context"],"source_inputs":c.source(root),
+              "compiled_inputs_equal":True,"definition_inputs_equal":True,"native_sha256":receipt["native_sha256"],
+              "cli_sha256":receipt["cli_sha256"],"backend_verification":backend_proof})
+          os.environ["CYBERSAND_SOURCE_REVISION"]=source
+          os.environ["CYBERSAND_PIXELBOATS_OUTPUT"]=str(out/"original-long-coast")
+          sys.path.insert(0,str(root/"tools/ci"))
+          import run_godot_regressions as r
+          import test_execution_policy
+          controls=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(test_execution_policy.PolicyTests))
+          assert controls.wasSuccessful(),"Original policy controls or long-coast deadline control failed"
+          case=next(x for x in r.discover_cases(platform="linux") if x.name=="test_pixelboats_large_world")
+          assert not case.requires_display and case.timeout==r.execution_policy.complex_process_seconds()
+          assert "const WALL_LIMIT_MS := 1800000" in (root/"godot/tests/test_pixelboats_large_world.gd").read_text()
+          inputs_before=r.tested_inputs(root)
+          results=[]
+          register={"schema":"cybersand-admission013-large-world-focused-v1","source_commit":source,"source_tree":tree,
+              "runner_api":"tools/ci/run_godot_regressions.py::run_case","population":[dataclasses.asdict(case)],
+              "fixture_wall_limit_ms":1800000,"all_original_physical_assertions":True,"results":results,
+              "status":"running","complete":False}
+          c.write(out/"register.json",register)
+          import_case=r.Case("import",("--editor","--quit"),r.execution_policy.watchdog_seconds("godot_import_seconds"),3.0)
+          record,failed=r.run_case(os.environ["GODOT_BIN"],import_case,out,"preflight")
+          results.append(record)
+          c.write(out/"register.json",register)
+          if failed:
+              register.update(status="failed",reason="original_import_failed")
+              c.write(out/"register.json",register)
+              raise SystemExit(1)
+          record,failed=r.run_case(os.environ["GODOT_BIN"],case,out,"case")
+          results.append(record)
+          assert inputs_before==r.tested_inputs(root),"Regression source drift"
+          c.verify_runtime(runtime,same_run=False)
+          register.update(status="failed" if failed else "passed",complete=True,inputs_sha256=inputs_before)
+          c.write(out/"register.json",register)
+          print(json.dumps({"source":source,"status":register["status"],"case":case.name},sort_keys=True),flush=True)
+          raise SystemExit(int(failed))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: admission013-original-large-world-linux-${{ github.run_id }}
+          path: build/admission013-large-world/
+          if-no-files-found: warn
+          retention-days: 90
