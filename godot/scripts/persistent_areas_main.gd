@@ -21,6 +21,9 @@ func _ready() -> void:
 	paused = true
 	super._ready()
 	get_tree().set_meta("cybersand_feature","persistent_restored" if imported_web_profile else "persistent_areas")
+	# Main displays an explicit refused-start recovery view without a World or
+	# Workbench. Do not begin profile I/O against that absent native owner.
+	if OS.has_feature("web") and not simulation_worker.startup_refusal().is_empty(): return
 	persistent_areas = PersistentController.new()
 	add_child(persistent_areas)
 	persistent_areas.setup(self)
@@ -36,7 +39,12 @@ func persistent_operation_allowed(action: String, payload: Dictionary = {}) -> S
 
 
 func request_persistent_exit(destination: String = "launcher") -> bool:
-	if persistent_areas == null: return false
+	if persistent_areas == null:
+		if OS.has_feature("web") and not simulation_worker.startup_refusal().is_empty():
+			# No profile or World was admitted; permit the refusal view to retire.
+			finish_persistent_exit(destination)
+			return true
+		return false
 	return persistent_areas.request_exit(destination)
 
 

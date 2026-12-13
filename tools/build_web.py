@@ -328,6 +328,46 @@ def compile_extension(cpp: Path, dest: Path, platform: str, threaded: bool,
         manifest_path(artifact).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return artifact
 
+def web_export_exclusions(stage: Path) -> list[str]:
+    """Omit standalone test entrypoints, retaining runtime fixtures and support.
+
+    The imported editor stage keeps every source/test file. Only the shipped
+    PCK excludes tests/test_* and their literal resource dependents. The current
+    application has no dependency on those entrypoints; refuse a future product
+    dependency rather than silently removing part of the browser application.
+    """
+    seeds = {path.relative_to(stage).as_posix()
+             for path in (stage / "tests").glob("test_*") if path.is_file()}
+    references: dict[str, set[str]] = {}
+    for path in stage.rglob("*"):
+        relative = path.relative_to(stage)
+        if (not path.is_file() or ".godot" in relative.parts
+                or path.suffix not in {".gd", ".tscn", ".tres"}):
+            continue
+        references[relative.as_posix()] = set(re.findall(
+            r'''res://([^"'\n]+)''', path.read_text(encoding="utf-8")))
+    omitted = set(seeds)
+    while True:
+        dependents = {path for path, dependencies in references.items()
+                      if dependencies & omitted} - omitted
+        if not dependents:
+            break
+        omitted.update(dependents)
+    editor_tools = {
+        "tools/qualify_gentek80_compositions.gd",
+        "tools/qualify_gentek80_main_integration.gd",
+        "tools/qualify_gentek80_workbench.gd",
+        "tools/test_gentek80_workbench_receipt.gd",
+    }
+    product_dependencies = sorted(path for path in omitted
+        if (not path.startswith("tests/") or path.startswith("tests/support/"))
+        and path not in editor_tools)
+    if product_dependencies:
+        raise RuntimeError("Browser runtime depends on excluded test entrypoints: "
+                           + ", ".join(product_dependencies))
+    return ["tests/test_*", *sorted(omitted - seeds)]
+
+
 def stage_project(library: Path, native_library: Path | None, cellular_only: bool, threaded: bool) -> Path:
     if not cellular_only:
         verify_rapier(threaded)
@@ -482,6 +522,16 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     preset = (ROOT / "godot/export_presets.cfg").read_text()
     preset = preset.replace('include_filter=""', 'include_filter="*.json,*.jsonl,*.cys,*.txt,*.md"')
+    exclusions = web_export_exclusions(stage)
+    preset, exclusion_count = re.subn(r'^exclude_filter=""$',
+        'exclude_filter="' + ",".join(exclusions) + '"', preset, flags=re.MULTILINE)
+    if exclusion_count != 1:
+        raise RuntimeError("Expected one empty Web export exclusion setting")
+    (stage / "web-export-policy.json").write_text(json.dumps({
+        "schema": "cybersand-web-export-policy-v1",
+        "scope": "PCK only; complete imported editor stage retained for qualification",
+        "excluded_resource_patterns": exclusions,
+    }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for kind in ("debug", "release"):
         template = args.templates / f"web_dlink_{'' if threaded else 'nothreads_'}{kind}.zip"
         if not template.is_file():
@@ -489,8 +539,10 @@ def main() -> None:
         preset = preset.replace(f'custom_template/{kind}=""', f'custom_template/{kind}="{template.resolve().as_posix()}"')
     if threaded:
         preset = preset.replace("variant/thread_support=false", "variant/thread_support=true")
-        # Prewarm enough pthreads for the native persistent pool and Godot.
-        # Includes the live world and transactional benchmark replacement worlds.
+        # Retain the historical prewarm reference for source-bound comparison.
+        # This is not a hard cap: the pinned template can create more workers.
+        # Overlapping native owners and Firefox contention remain separate
+        # browser qualifications; a per-World worker count does not prove them.
         preset += "\nthreads/emscripten_pool_size=32\nthreads/godot_pool_size=2\n"
     (stage / "export_presets.cfg").write_text(preset)
     run([args.godot, "--headless", "--editor", "--path", str(stage), "--import"], timeout=240)

@@ -72,6 +72,103 @@ func _pose_header_cases(declared: Dictionary) -> void:
 		DirAccess.remove_absolute(saved.path)
 
 
+
+func _refuses_script_sources(result: Dictionary, label: String) -> void:
+	check(result.status != "manifest-declared" and result.script_sha256.is_empty() \
+		and result.script_set_sha256.is_empty(),label)
+
+
+func _source_file_cases() -> void:
+	var native := {"schema_version":2,"profile":"compat","sha256":"a".repeat(64),
+		"compiled_source_commit":"b".repeat(40),"godot":"4.7","emscripten":"4.0.20"}
+	var first := "scripts/cell_world.gd"
+	var second := "scripts/material_lab_experiment.gd"
+	var first_sha := "1".repeat(64)
+	var second_sha := "2".repeat(64)
+	var other_sha := "3".repeat(64)
+	# Independent fixed canonical bytes; dictionary insertion is deliberately
+	# reversed and an unrequested entry remains part of the complete digest.
+	var canonical := "{\"scripts/cell_world.gd\":\"%s\",\"scripts/material_lab_experiment.gd\":\"%s\",\"scripts/unrequested.gd\":\"%s\"}" % [first_sha,second_sha,other_sha]
+	var application := {"schema_version":1,"profile":"compat","inputs_sha256":canonical.sha256_text(),
+		"source_commit":"d".repeat(40),"source_tree":"e".repeat(40),
+		"source_identity_kind":"git-checkout-with-content-manifest","has_local_changes":false,
+		"inputs":{second:second_sha,first:first_sha,"scripts/unrequested.gd":other_sha},"input_count":3}
+	var paths: Array[String] = [first,second]
+	var result := Identity.source_files_from_manifests(native,application,"compat","4.7.fixture",paths)
+	check(result.status == "manifest-declared","complete source-map declarations admit")
+	check(result.script_sha256 == {first:first_sha,second:second_sha},
+		"requested scripts retain exact fingerprints without an unrequested source")
+	var selected_bytes := "{\"scripts/cell_world.gd\":\"%s\",\"scripts/material_lab_experiment.gd\":\"%s\"}" % [first_sha,second_sha]
+	check(result.script_set_sha256 == selected_bytes.sha256_text(),
+		"source-set fingerprint matches independently specified canonical bytes")
+	check("declared" in result.source_scope and "executing WASM" in result.source_scope \
+		and "not independently rehashed" in result.source_scope,
+		"source-map scope does not imply hashing compiled or executing bytes")
+	check(result.native.wasm_sha256 == native.sha256 \
+		and result.application.inputs_sha256 == canonical.sha256_text() \
+		and result.native.compiled_source_commit != result.application.source_commit,
+		"native artifact, complete input map and application revision remain distinct")
+	result.script_sha256[first] = "f".repeat(64)
+	check(application.inputs[first] == first_sha,
+		"published fingerprint map cannot mutate the input declaration")
+	var floating_count: Dictionary = application.duplicate(true)
+	floating_count.input_count = 3.0
+	check(Identity.source_files_from_manifests(native,floating_count,"compat","4.7.fixture",paths).status == "manifest-declared",
+		"ordinary JSON floating-point count retains the exact integer value")
+
+	_refuses_script_sources(Identity.source_files_from_manifests(null,application,"compat","4.7.fixture",paths),
+		"source files without a complete native declaration remain unavailable")
+	var empty_paths: Array[String] = []
+	_refuses_script_sources(Identity.source_files_from_manifests(native,application,"compat","4.7.fixture",empty_paths),
+		"an empty requested source set cannot supply a material apparatus identity")
+	for profile: String in ["threaded","unknown"]:
+		_refuses_script_sources(Identity.source_files_from_manifests(native,application,profile,"4.7.fixture",paths),
+			"wrong execution profile cannot publish source fingerprints")
+	var wrong_profile: Dictionary = application.duplicate(true)
+	wrong_profile.profile = "threaded"
+	_refuses_script_sources(Identity.source_files_from_manifests(native,wrong_profile,"compat","4.7.fixture",paths),
+		"source and native profile mismatch cannot publish fingerprints")
+
+	var missing_map: Dictionary = application.duplicate(true)
+	missing_map.erase("inputs")
+	_refuses_script_sources(Identity.source_files_from_manifests(native,missing_map,"compat","4.7.fixture",paths),
+		"missing source input map refuses")
+	for invalid: Variant in [null,[],"not a map",17]:
+		var malformed: Dictionary = application.duplicate(true)
+		malformed.inputs = invalid
+		_refuses_script_sources(Identity.source_files_from_manifests(native,malformed,"compat","4.7.fixture",paths),
+			"malformed source input map refuses")
+	var missing_count: Dictionary = application.duplicate(true)
+	missing_count.erase("input_count")
+	_refuses_script_sources(Identity.source_files_from_manifests(native,missing_count,"compat","4.7.fixture",paths),
+		"missing source input count refuses")
+	for invalid: Variant in [null,false,"3",2,4,3.5]:
+		var malformed: Dictionary = application.duplicate(true)
+		malformed.input_count = invalid
+		_refuses_script_sources(Identity.source_files_from_manifests(native,malformed,"compat","4.7.fixture",paths),
+			"wrong typed, fractional or unequal source input count refuses")
+
+	for path: String in [first,"scripts/unrequested.gd"]:
+		var tampered: Dictionary = application.duplicate(true)
+		tampered.inputs[path] = "4".repeat(64)
+		_refuses_script_sources(Identity.source_files_from_manifests(native,tampered,"compat","4.7.fixture",paths),
+			"tampering any complete-map entry refuses even when requested entries are retained")
+	for invalid: Variant in [null,17,"g".repeat(64),"A".repeat(64),"1".repeat(63),""]:
+		var malformed: Dictionary = application.duplicate(true)
+		malformed.inputs[second] = invalid
+		# Reseal only to isolate entry grammar from the independent map-digest
+		# predicate. This must never be interpreted as trusted source evidence.
+		malformed.inputs_sha256 = JSON.stringify(malformed.inputs,"",true).sha256_text()
+		_refuses_script_sources(Identity.source_files_from_manifests(native,malformed,"compat","4.7.fixture",paths),
+			"resealed malformed requested fingerprint refuses without partial publication")
+	var missing_paths: Array[String] = [first,"scripts/missing.gd"]
+	_refuses_script_sources(Identity.source_files_from_manifests(native,application,"compat","4.7.fixture",missing_paths),
+		"a missing later source cannot leak an earlier accepted fingerprint")
+	var malformed_paths: Array[String] = [first,""]
+	_refuses_script_sources(Identity.source_files_from_manifests(native,application,"compat","4.7.fixture",malformed_paths),
+		"an empty later source cannot leak an earlier accepted fingerprint")
+
+
 func _initialize() -> void:
 	var native := {"schema_version":2,"profile":"compat","sha256":"a".repeat(64),
 		"compiled_source_commit":"b".repeat(40),"godot":"4.7","emscripten":"4.0.20"}
@@ -81,6 +178,7 @@ func _initialize() -> void:
 	var result := Identity.from_manifests(native,application,"compat","4.7.fixture")
 	check(result.status == "manifest-declared","complete declarations retain honest scope")
 	_pose_header_cases(result)
+	_source_file_cases()
 	check(result.native.wasm_sha256 == native.sha256 and result.application.inputs_sha256 == application.inputs_sha256,
 		"native WASM and application input digests remain distinct declared values")
 	check(result.native.compiled_source_commit != result.application.source_commit,

@@ -21,10 +21,14 @@ export async function runBrowserShellScenario({page, report, output, deadline,
   const initialSize = await page.locator('canvas').evaluate(canvas => [canvas.width, canvas.height]);
   const originalFilter = await page.locator('#cybersand-browser-filter').inputValue();
   const summary = page.locator('#cybersand-browser-tools > summary');
-  const pacing = before.controls?.find(item => item.path?.endsWith('/BrowserPhysicsBudget') && !item.disabled);
+  const pacingOptions = ['Responsive · 2 catch-up steps', 'Input priority · 1 step', 'Maximum ticks · 8 steps'];
+  const pacingPattern = /^(?:Responsive · 2 catch-up steps|Input priority · 1 step|Maximum ticks · 8 steps)$/;
+  const pacing = before.controls?.find(item => !item.disabled &&
+    JSON.stringify(item.options) === JSON.stringify(pacingOptions));
   const initialEmbedded = before.input_focus?.embedded_window_count;
   check('browser-shell-observes-pacing-control-and-popup-owner',
-    !!pacing?.options?.length && pacing.text.startsWith('Pacing · ') &&
+    !!pacing?.options?.length && pacingPattern.test(pacing.text) &&
+    before.max_physics_steps_per_frame === [2, 1, 8][pacing.selected] &&
     Number.isInteger(initialEmbedded) && initialEmbedded >= 0,
     {pacing, input_focus: before.input_focus});
 
@@ -36,7 +40,7 @@ export async function runBrowserShellScenario({page, report, output, deadline,
     null, limit(30000));
   setPhase?.('browser-shell-popup-focus');
   const beforePopupFrame = await page.evaluate(() => window.cybersand.process_frames);
-  await clickControl(/^Pacing · /);
+  await clickControl(pacingPattern);
   await page.waitForFunction(({frame, count}) => window.cybersand.process_frames > frame &&
     window.cybersand.input_focus?.embedded_window_count > count &&
     window.cybersand.input_focus?.physical_wasd_pressed === true &&
@@ -149,5 +153,43 @@ export async function runBrowserShellScenario({page, report, output, deadline,
   await page.waitForFunction(() => window.cybersand.input_focus?.physical_wasd_pressed === false,
     null, limit(30000));
   check('browser-shell-canvas-keyboard-rearms-after-focus-return', true);
+  // Cellular evaluators must refuse the public F9 route before opening a
+  // Rapier-only boating lab, while retaining ordinary native Water controls.
+  const capabilityBefore = await snapshot('browser-shell-capabilities-before');
+  if (capabilityBefore.capabilities?.rapier_available === false) {
+    setPhase?.('browser-shell-cellular-capabilities');
+    await page.keyboard.press('F9');
+    await page.waitForFunction(frame => window.cybersand.process_frames > frame &&
+      /Refused · The boating laboratory requires a source-built Rapier browser runtime/.test(
+        window.cybersand.workbench?.message || ''), capabilityBefore.process_frames, limit(30000));
+    const refused = await snapshot('browser-shell-f9-refused');
+    const sameOwner = state => state.main_paused && state.native.paused && !state.native.failed &&
+      ['generation', 'tick', 'simulation_revision'].every(key =>
+        state.native[key] === capabilityBefore.native[key]) &&
+      JSON.stringify(state.extent) === JSON.stringify(capabilityBefore.extent);
+    check('browser-shell-f9-refusal-preserves-cellular-owner',
+      sameOwner(refused) && /Water Lab/.test(refused.workbench.message),
+      {before: capabilityBefore.native, after: refused.native, message: refused.workbench.message});
+    await clickControl(/^Water Lab…$/);
+    await page.waitForFunction(() => window.cybersand.controls?.some(item =>
+      item.text === 'Close Water Lab' && !item.disabled), null, limit(30000));
+    const water = await snapshot('browser-shell-water-lab-available');
+    check('browser-shell-water-lab-remains-accessible-without-rapier', sameOwner(water),
+      {native: water.native, extent: water.extent});
+    await capture('browser-shell-cellular-water-lab');
+    await clickControl(/^Close Water Lab$/);
+    await page.waitForFunction(() => !window.cybersand.controls?.some(item =>
+      item.text === 'Close Water Lab' && !item.disabled), null, limit(30000));
+    const closed = await snapshot('browser-shell-water-lab-closed');
+    check('browser-shell-water-lab-close-retains-cellular-owner', sameOwner(closed),
+      {native: closed.native, extent: closed.extent});
+    report.browser_shell_scenario.cellular_capabilities = {
+      rapier_available: false, f9_refused: true, water_lab_opened_and_closed: true,
+      owner_generation: closed.native.generation, owner_tick: closed.native.tick};
+  } else {
+    report.browser_shell_scenario.cellular_capabilities = {
+      rapier_available: capabilityBefore.capabilities?.rapier_available ?? null,
+      scope: 'Cellular-only refusal predicate not applicable; no claim about Rapier gameplay.'};
+  }
   await snapshot('browser-shell-complete');
 }

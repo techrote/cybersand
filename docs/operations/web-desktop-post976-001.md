@@ -236,3 +236,54 @@ value preparation is non-preemptible within each existing bounded work unit;
 the preview's eight-millisecond budget is checked between units, not a promise
 that every operation finishes within eight milliseconds. These later adapters
 still require their own executable qualification.
+
+### Executed host qualification and compiled-package closure
+
+The [c22 editor witness](web-desktop-post976-001/editor-c22-witness.json) records
+13 actual scripts and 687 passing substantive checks. It identifies the c22
+application tree separately from the CI-produced 8348 native binary, verifies all
+231 native input hashes without missing/extra/changed entries, checks the binary
+digest, and uses the exact pinned Godot 4.7 executable. The original desktop Art
+conversation test and compatibility-inline variant each retain 66 checks. The
+host's approximately one-MiB conversation admission occupied 72.498 ms inline
+versus 1.427 ms for background admission; these are host admission observations,
+not complete CPU costs or browser interaction measurements.
+
+Later capture-identity controls ran separately: 61 checks, preserving the original
+27 and adding 34 adverse manifest controls. Do not add those 61 to the earlier
+687 as if they were one coherent-head run: they replace one original test's
+population and identify a later script delta.
+
+Actual first-producer PCK inspection showed that raw GDScript and native side
+module paths are unavailable through packaged FileAccess. Materials Lab's old
+file-based identity gate therefore refused before construction. The Web-specific
+adapter now validates the complete packaged input-map count and canonical digest
+before selecting source fingerprints. Materials Lab's original case/identity/
+retention validators remain, and Batch exports explicitly report unavailable
+identity when declarations fail. These are manifest-declared source/runtime
+identities, not an independent in-process rehash of executing WASM or bytecode.
+
+The [runtime capacity and payload review](../audits/web-desktop-post976-001/runtime-capacity-review.md)
+contains measured first-producer payload sizes, source-backed transient owner
+counts and the retained Firefox limitation. A guarded PCK exclusion removes
+standalone test entrypoints and editor-only dependents while preserving the full
+source editor stage and production fixtures. Its pinned-editor export/readback
+preflight passed; final source-built package savings and real browser use remain
+the next producer's obligation.
+
+F9's previously reachable Boating Lab entry now refuses missing Rapier while
+retaining the current World. Ordinary Water Lab remains accessible. A direct
+Persistent Areas native-startup refusal now returns cleanly instead of attempting
+to initialize storage against an absent Workbench. The browser shell scenario
+retains its original focus/input predicates, follows the current pacing controls,
+and checks the F9 refusal plus ordinary Water Lab access.
+
+The 13-case native-host packet, source-build passes, actual sealed-package HTTP
+header/hash witnesses and standard-user Windows preview fixture are distinct
+from Chromium/Firefox application qualification. Hosted browser jobs were still
+queued at the checkpoint; no browser FPS, persistence durability, multi-owner
+threaded capacity or Firefox-contention pass is inferred. Current main remains
+`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`; unmerged #1004/#1006/#1009 and
+other experimental successors are not silently incorporated. STRATA here means
+the admitted implementation and its current browser-facing authoring adapters,
+not the separately held #1006 native-hierarchy successor.

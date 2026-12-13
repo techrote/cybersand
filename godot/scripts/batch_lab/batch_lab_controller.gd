@@ -35,12 +35,29 @@ var _sequence := 0
 var _runtime_identity: Dictionary = {}
 
 func _ready() -> void:
-	var native_name := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
-	_runtime_identity = {"runtime":Engine.get_version_info().string,"platform":OS.get_name(),
-		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
-		"native_binary_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+native_name),
-		"controller_sha256":FileAccess.get_sha256("res://scripts/batch_lab/batch_lab_controller.gd"),
-		"tile_host_sha256":FileAccess.get_sha256("res://scripts/batch_lab/batch_lab_tile_host.gd")}
+	if OS.has_feature("web"):
+		var paths: Array[String] = ["scripts/batch_lab/batch_lab_controller.gd","scripts/batch_lab/batch_lab_tile_host.gd"]
+		var declared: Dictionary = preload("res://scripts/web_capture_identity.gd").read_source_files(paths)
+		var admitted: bool = declared.status == "manifest-declared"
+		var application: Dictionary = declared.get("application",{})
+		var native: Dictionary = declared.get("native",{})
+		var sources: Dictionary = declared.get("script_sha256",{})
+		_runtime_identity = {"runtime":Engine.get_version_info().string,"platform":OS.get_name(),
+			"source_revision":application.get("source_commit","") if admitted else "",
+			"native_binary_sha256":native.get("wasm_sha256","") if admitted else "",
+			"controller_sha256":sources.get(paths[0],"") if admitted else "",
+			"tile_host_sha256":sources.get(paths[1],"") if admitted else "",
+			"identity_status":"manifest-declared" if admitted else "unavailable",
+			"identity_available":admitted,
+			"identity_scope":"Packaged source/runtime declarations; compiled scripts and executing WASM are not independently rehashed.",
+			"web_capture_identity":declared}
+	else:
+		var native_name := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
+		_runtime_identity = {"runtime":Engine.get_version_info().string,"platform":OS.get_name(),
+			"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+			"native_binary_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+native_name),
+			"controller_sha256":FileAccess.get_sha256("res://scripts/batch_lab/batch_lab_controller.gd"),
+			"tile_host_sha256":FileAccess.get_sha256("res://scripts/batch_lab/batch_lab_tile_host.gd")}
 	if tiles.is_empty(): configure_grid(2,2)
 
 static func _ok() -> Dictionary:

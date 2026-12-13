@@ -43,6 +43,45 @@ static func from_manifests(native: Variant, application: Variant, profile: Strin
 	return result
 
 
+# Compiled exports keep .gdc/.remap resources, not raw .gd files. Source
+# fingerprints come from the package's bounded input manifest and retain that
+# declared scope. The map digest is checked before selecting any source entry.
+static func source_files_from_manifests(native: Variant, application: Variant,
+		profile: String, godot_runtime: String, paths: Array[String]) -> Dictionary:
+	var result: Dictionary = from_manifests(native,application,profile,godot_runtime)
+	result["script_sha256"] = {}
+	result["script_set_sha256"] = ""
+	if result.status != "manifest-declared": return result
+	var inputs: Variant = application.get("inputs")
+	if not inputs is Dictionary or paths.is_empty() \
+			or not application.get("input_count") is float and not application.get("input_count") is int:
+		result.status = "unavailable"
+		result["reason"] = "Packaged source input map or its count is missing."
+		return result
+	if float(application.input_count) != float(inputs.size()) \
+			or JSON.stringify(inputs,"",true).sha256_text() != application.inputs_sha256:
+		result.status = "unavailable"
+		result["reason"] = "Packaged source input map does not match its declared count and digest."
+		return result
+	var sources: Dictionary = {}
+	for path: String in paths:
+		if path.is_empty() or not _hex(inputs.get(path),64):
+			result.status = "unavailable"
+			result["reason"] = "Requested packaged source fingerprint is missing or malformed: " + path
+			return result
+		sources[path] = inputs[path]
+	result["script_sha256"] = sources
+	result["script_set_sha256"] = JSON.stringify(sources).sha256_text()
+	result["source_scope"] = "Source input fingerprints declared by the packaged application manifest; compiled scripts and executing WASM are not independently rehashed."
+	return result
+
+
+static func read_source_files(paths: Array[String]) -> Dictionary:
+	return source_files_from_manifests(_read_manifest("res://addons/cybersand_native/runtime-provenance.web.json"),
+		_read_manifest("res://web-application-source.json"),"threaded" if OS.has_feature("threads") else "compat",
+		str(Engine.get_version_info().get("string","unknown")),paths)
+
+
 # A Web pose trace cannot hash a desktop library. Adapt the generic header
 # fields from the already validated packaged declarations and retain that
 # envelope and its scope. Missing identity must erase any desktop-like fallback.

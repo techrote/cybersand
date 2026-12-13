@@ -352,7 +352,7 @@ func _build_browser_worker_control(parent: VBoxContainer) -> void:
 		choice.add_item("Unsupported saved request: %d — choose a supported value" % requested,requested)
 		choice.set_item_disabled(choice.item_count-1,true)
 	choice.select(choice.get_item_index(requested))
-	choice.tooltip_text = "The browser pool must accommodate the current owner and a prepared replacement together. Single-threaded builds allow Automatic or 1; threaded builds allow Automatic, 1, 2, 4 or 6."
+	choice.tooltip_text = "Worker request for each native World. Compatibility builds allow Automatic or 1; threaded builds allow Automatic, 1, 2, 4 or 6. Concurrent private Worlds share the browser's thread resources."
 	choice.item_selected.connect(func(index: int) -> void:
 		if _launch_pending or _web_launch_pending: return
 		var count := choice.get_item_id(index)
@@ -366,3 +366,5 @@ func _build_browser_worker_control(parent: VBoxContainer) -> void:
 		_launch_status.text = "Native worker request selected for the next session; browser storage synchronization requested."
 		_launch_status.show())
 	row.add_child(choice)
+	if OS.has_feature("threads"):
+		_label(parent,"Overlapping resident, Batch, Architecture and Materials Lab workloads still require browser qualification. Use the compatibility profile or request 1 for serial native pools; browser contention remains under investigation.",14)

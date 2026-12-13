@@ -250,9 +250,11 @@ func mount(controller: Control,wb: Control) -> void:
 			choice.add_item("Unsupported saved request: %d" % saved,saved)
 			choice.set_item_disabled(choice.item_count-1,true)
 		choice.select(choice.get_item_index(saved))
-		choice.tooltip_text = "Bounded browser pool capacity includes current and replacement Worlds. Unsupported imported requests are refused."
+		choice.tooltip_text = "Worker request for each native World. Allowed counts do not qualify aggregate capacity across overlapping private owners. Unsupported imported requests are refused."
 		worker_row.add_child(choice)
 		_widgets["workers"] = choice
+		if OS.has_feature("threads"):
+			_note(controls,"Overlapping resident, Batch, Architecture and Materials Lab workloads still require browser qualification. Compatibility mode or a request of 1 uses serial native pools; Firefox contention remains under investigation.")
 	else:
 		_spin(controls,"workers","Native worker count (0 = automatic)",
 			0,32 if advanced_initial else 16,saved,func(_value: int) -> void: pass)
