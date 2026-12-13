@@ -40,7 +40,7 @@ const snapshot=async(page,label)=>{
     scene:window.cybersand?.scene||null,frames:window.cybersand?.process_frames||0,
     native_available:window.cybersand?.capabilities?.native_available??null,
     test_mode:window.cybersand?.test_mode??null,
-    panel_visible:getComputedStyle(document.querySelector('#cybersand-startup')).display!=='none'
+    panel_visible:!!document.querySelector('#cybersand-startup')&&getComputedStyle(document.querySelector('#cybersand-startup')).display!=='none'
   }));
   report.observations.push({label,elapsed_ms:performance.now()-begun,...state});save();return state;
 };
@@ -51,7 +51,7 @@ const waitTerminal=async(page,label)=>{
 const requireReady=async(page,label)=>{
   const s=await waitTerminal(page,label);
   check(label,s.startup.phase==='ready'&&s.startup.engine_invoked&&s.startup.engine_start_promise_resolved&&
-    s.native_available===true&&s.frames>4&&s.test_mode===false&&s.scene.endsWith('feature_launcher.tscn')&&!s.panel_visible&&
+    s.native_available===true&&s.frames>4&&s.test_mode===false&&s.scene?.endsWith('feature_launcher.tscn')&&!s.panel_visible&&
     s.startup.source_commit===report.build_info.source_commit&&s.startup.source_tree===report.build_info.source_tree&&
     s.startup.native_sha256===report.build_info.water_runtime.sha256,{state:s});
   return s;
@@ -65,9 +65,13 @@ try{
   if(!response.ok)throw Error('build-info response '+response.status);
   report.build_info=await response.json();save();
   const guarded=name==='firefox'&&report.build_info.profile==='threaded';
-  const options={headless:args.get('--headed')!=='true'};
+  const options={headless:args.get('--headed')!=='true',timeout:60000};
   if(args.get('--executable'))options.executablePath=args.get('--executable');
   if(name==='chromium'&&graphics==='swiftshader')options.args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
+  // Same requested graphics configuration as the successful Firefox
+  // Workbench harness. Actual WebGL2 admission and readiness remain mandatory.
+  if(name==='firefox') options.firefoxUserPrefs={'webgl.force-enabled':true,'webgl.disabled':false,'gfx.webrender.software':true};
+  report.launch_options=options;save();
   browser=await (name==='firefox'?firefox:chromium).launch(options);
   report.browser_version=browser.version();
   const ownerContext=await makeContext();
