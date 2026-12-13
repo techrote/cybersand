@@ -1,0 +1,305 @@
+{
+  "baseline": {
+    "logs": {
+      "normal": {
+        "sha256": "313255675cc65ac4b21e6e2600fb3a8ca1339f95005d28e1dbfcf775e31cb05f",
+        "text": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRECORDER_TEST_READY {\"bytes\":5831,\"manifest\":\"/workspace/scratch/93000fee0a25/audit/recorder-baseline-os/normal/output/session/recording.json\",\"sha256\":\"03dbd5c6864d735decdb65e032d1dea825b8eb2743b5d6a518129de563cdd04d\"}\nRECORDER_TEST_RESULT {\"frame_bytes\":1024,\"manifest_bytes\":5840,\"manifest_disposition\":\"complete\",\"manifest_sha256\":\"48dfc5d927004fa5a3407186d20bad809ef6d6a2387f765ce52a2e8f649edde4\",\"prior_manifest_preserved\":false,\"status\":{\"accepting\":false,\"active\":false,\"capture_attempts\":1,\"capture_copy_usec_max\":42,\"capture_copy_usec_total\":42,\"capture_hz\":60,\"dropped_frames\":0,\"enqueued_frames\":1,\"failed\":false,\"failure_reason\":\"\",\"finalizing\":false,\"incomplete_reason\":\"\",\"primed\":true,\"queue_capacity\":8,\"queue_high_water\":1,\"queued_frames\":0,\"render_patch_apply_usec_max\":99,\"render_patch_apply_usec_total\":99,\"render_publications_observed\":1,\"session_path\":\"/workspace/scratch/93000fee0a25/audit/recorder-baseline-os/normal/output/session\",\"writer_write_usec_max\":1390,\"writer_write_usec_total\":1390,\"written_frames\":1}}\n"
+      },
+      "short-write": {
+        "sha256": "308c5c5231933dbe12e07eda303e856cf380b43dcfdc8c39cf0a401b366e5091",
+        "text": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRECORDER_TEST_READY {\"bytes\":5836,\"manifest\":\"/workspace/scratch/93000fee0a25/audit/recorder-baseline-os/short-write/output/session/recording.json\",\"sha256\":\"a7200daaf17b1d7a03f1b667ef1656573439e7f5a0776603a27fe59a84bd225e\"}\nERROR: Parse JSON failed. Error at line 5: Unterminated string\n   at: parse_string (core/io/json.cpp:629)\n   GDScript backtrace (most recent call first):\n       [0] _run (res://tests/gameplay_recorder_fault_child.gd:47)\nRECORDER_TEST_RESULT {\"frame_bytes\":128,\"manifest_bytes\":128,\"manifest_disposition\":\"invalid\",\"manifest_sha256\":\"1755d9495c98632d20fb9da9e2abfafae386e9bbcee8047865d0e9c63eb8339a\",\"prior_manifest_preserved\":false,\"status\":{\"accepting\":false,\"active\":false,\"capture_attempts\":1,\"capture_copy_usec_max\":46,\"capture_copy_usec_total\":46,\"capture_hz\":60,\"dropped_frames\":0,\"enqueued_frames\":1,\"failed\":true,\"failure_reason\":\"recording metadata write failed for /workspace/scratch/93000fee0a25/audit/recorder-baseline-os/short-write/output/session/recording.json: error 13\",\"finalizing\":false,\"incomplete_reason\":\"recording metadata write failed for /workspace/scratch/93000fee0a25/audit/recorder-baseline-os/short-write/output/session/recording.json: error 13\",\"primed\":true,\"queue_capacity\":8,\"queue_high_water\":1,\"queued_frames\":0,\"render_patch_apply_usec_max\":106,\"render_patch_apply_usec_total\":106,\"render_publications_observed\":1,\"session_path\":\"/workspace/scratch/93000fee0a25/audit/recorder-baseline-os/short-write/output/session\",\"writer_write_usec_max\":645,\"writer_write_usec_total\":645,\"written_frames\":1}}\n"
+      }
+    },
+    "report": {
+      "cases": [
+        {
+          "command": [
+            "/tmp/cybersand-material-lab-tools/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/93000fee0a25/cybersand/godot",
+            "--script",
+            "res://tests/gameplay_recorder_fault_child.gd"
+          ],
+          "engine_error_detected": false,
+          "exit_code": 0,
+          "fault": "none",
+          "limit_bytes": null,
+          "log_sha256": "313255675cc65ac4b21e6e2600fb3a8ca1339f95005d28e1dbfcf775e31cb05f",
+          "natural_completion": true,
+          "passed": true,
+          "ready": {
+            "bytes": 5831,
+            "manifest": "/workspace/scratch/93000fee0a25/audit/recorder-baseline-os/normal/output/session/recording.json",
+            "sha256": "03dbd5c6864d735decdb65e032d1dea825b8eb2743b5d6a518129de563cdd04d"
+          },
+          "result": {
+            "frame_bytes": 1024,
+            "manifest_bytes": 5840,
+            "manifest_disposition": "complete",
+            "manifest_sha256": "48dfc5d927004fa5a3407186d20bad809ef6d6a2387f765ce52a2e8f649edde4",
+            "prior_manifest_preserved": false,
+            "status": {
+              "accepting": false,
+              "active": false,
+              "capture_attempts": 1,
+              "capture_copy_usec_max": 42,
+              "capture_copy_usec_total": 42,
+              "capture_hz": 60,
+              "dropped_frames": 0,
+              "enqueued_frames": 1,
+              "failed": false,
+              "failure_reason": "",
+              "finalizing": false,
+              "incomplete_reason": "",
+              "primed": true,
+              "queue_capacity": 8,
+              "queue_high_water": 1,
+              "queued_frames": 0,
+              "render_patch_apply_usec_max": 99,
+              "render_patch_apply_usec_total": 99,
+              "render_publications_observed": 1,
+              "session_path": "/workspace/scratch/93000fee0a25/audit/recorder-baseline-os/normal/output/session",
+              "writer_write_usec_max": 1390,
+              "writer_write_usec_total": 1390,
+              "written_frames": 1
+            }
+          },
+          "windows_lock": null
+        },
+        {
+          "command": [
+            "/tmp/cybersand-material-lab-tools/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/93000fee0a25/cybersand/godot",
+            "--script",
+            "res://tests/gameplay_recorder_fault_child.gd"
+          ],
+          "engine_error_detected": true,
+          "exit_code": 0,
+          "fault": "short-write",
+          "limit_bytes": 128,
+          "log_sha256": "308c5c5231933dbe12e07eda303e856cf380b43dcfdc8c39cf0a401b366e5091",
+          "natural_completion": true,
+          "passed": false,
+          "ready": {
+            "bytes": 5836,
+            "manifest": "/workspace/scratch/93000fee0a25/audit/recorder-baseline-os/short-write/output/session/recording.json",
+            "sha256": "a7200daaf17b1d7a03f1b667ef1656573439e7f5a0776603a27fe59a84bd225e"
+          },
+          "result": {
+            "frame_bytes": 128,
+            "manifest_bytes": 128,
+            "manifest_disposition": "invalid",
+            "manifest_sha256": "1755d9495c98632d20fb9da9e2abfafae386e9bbcee8047865d0e9c63eb8339a",
+            "prior_manifest_preserved": false,
+            "status": {
+              "accepting": false,
+              "active": false,
+              "capture_attempts": 1,
+              "capture_copy_usec_max": 46,
+              "capture_copy_usec_total": 46,
+              "capture_hz": 60,
+              "dropped_frames": 0,
+              "enqueued_frames": 1,
+              "failed": true,
+              "failure_reason": "recording metadata write failed for /workspace/scratch/93000fee0a25/audit/recorder-baseline-os/short-write/output/session/recording.json: error 13",
+              "finalizing": false,
+              "incomplete_reason": "recording metadata write failed for /workspace/scratch/93000fee0a25/audit/recorder-baseline-os/short-write/output/session/recording.json: error 13",
+              "primed": true,
+              "queue_capacity": 8,
+              "queue_high_water": 1,
+              "queued_frames": 0,
+              "render_patch_apply_usec_max": 106,
+              "render_patch_apply_usec_total": 106,
+              "render_publications_observed": 1,
+              "session_path": "/workspace/scratch/93000fee0a25/audit/recorder-baseline-os/short-write/output/session",
+              "writer_write_usec_max": 645,
+              "writer_write_usec_total": 645,
+              "written_frames": 1
+            }
+          },
+          "windows_lock": null
+        }
+      ],
+      "completed": true,
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "engine_version": "4.7.stable.official.5b4e0cb0f",
+      "inputs": {
+        "scripts/gameplay_recorder.gd": "48fb8b7aa3feb17792a70370df43b6f2a0a91e8823c1606945912791d414cefa",
+        "scripts/workbench_file_transaction.gd": "a48d50fabde5287eaf24af38a524e73daba736a314734c0970b7d9912ebac30e",
+        "tests/gameplay_recorder_fault_child.gd": "676580cbd47670a20010bf2e2045e26cb2e213b02c7ab7cdb44dcfd35ef69cdd"
+      },
+      "passed": false,
+      "platform": "linux",
+      "runner_sha256": "5dad8d36421f97df841b8e44ba06b0c6a52b97a1b35a4d8b91e93ce7683bf5e8",
+      "schema": 1,
+      "scope": "actual disposable storage faults; no GPU, power-loss or physical acceptance",
+      "source_head": "521cf16d94e16e49811fd4707556b96fcc642c36",
+      "status": "failed"
+    },
+    "report_sha256": "d42c8aa422c6c6538b27cd7b6e49ae2899dc9603632956c31c7faac0897c0856"
+  },
+  "candidate_development": {
+    "logs": {
+      "normal": {
+        "sha256": "26c337f16000e1c26d1c733855e301381abef10634c2e3c6dada4d0c3af94d35",
+        "text": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRECORDER_TEST_READY {\"bytes\":5844,\"manifest\":\"/workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/normal/output/session/recording.json\",\"sha256\":\"dee66785e3a19f879d82c69cc9fee6b8811744998b0aaa6ad87a7c7fd9ee5be9\"}\nRECORDER_TEST_RESULT {\"frame_bytes\":1024,\"manifest_bytes\":5855,\"manifest_disposition\":\"complete\",\"manifest_sha256\":\"38408a9c54ddf4d3118d654cc421063dde58bab5e7c9820760dbed08279f852d\",\"prior_manifest_preserved\":false,\"status\":{\"accepting\":false,\"active\":false,\"capture_attempts\":1,\"capture_copy_usec_max\":60,\"capture_copy_usec_total\":60,\"capture_hz\":60,\"dropped_frames\":0,\"enqueued_frames\":1,\"failed\":false,\"failure_reason\":\"\",\"finalizing\":false,\"incomplete_reason\":\"\",\"primed\":true,\"queue_capacity\":8,\"queue_high_water\":1,\"queued_frames\":0,\"render_patch_apply_usec_max\":106,\"render_patch_apply_usec_total\":106,\"render_publications_observed\":1,\"session_path\":\"/workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/normal/output/session\",\"writer_write_usec_max\":1234,\"writer_write_usec_total\":1234,\"written_frames\":1}}\n"
+      },
+      "short-write": {
+        "sha256": "ae83b09fd3889ff755f385b096973578486a690240d4c951be3049379598da29",
+        "text": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRECORDER_TEST_READY {\"bytes\":5849,\"manifest\":\"/workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/short-write/output/session/recording.json\",\"sha256\":\"5eeaa56235f2f6df7f50b5d780879bd661a230f5e6de299079ff2c31cdbcc4b6\"}\nRECORDER_TEST_RESULT {\"frame_bytes\":128,\"manifest_bytes\":5849,\"manifest_disposition\":\"recording\",\"manifest_sha256\":\"5eeaa56235f2f6df7f50b5d780879bd661a230f5e6de299079ff2c31cdbcc4b6\",\"prior_manifest_preserved\":true,\"status\":{\"accepting\":false,\"active\":false,\"capture_attempts\":1,\"capture_copy_usec_max\":54,\"capture_copy_usec_total\":54,\"capture_hz\":60,\"dropped_frames\":0,\"enqueued_frames\":1,\"failed\":true,\"failure_reason\":\"recording write verification failed for /workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/short-write/output/session/frame-000001.ids: The staged file is incomplete; check free space and write permissions.\",\"finalizing\":false,\"incomplete_reason\":\"recording write verification failed for /workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/short-write/output/session/frame-000001.ids: The staged file is incomplete; check free space and write permissions.\",\"primed\":true,\"queue_capacity\":8,\"queue_high_water\":1,\"queued_frames\":0,\"render_patch_apply_usec_max\":149,\"render_patch_apply_usec_total\":149,\"render_publications_observed\":1,\"session_path\":\"/workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/short-write/output/session\",\"writer_write_usec_max\":320,\"writer_write_usec_total\":320,\"written_frames\":0}}\n"
+      }
+    },
+    "report": {
+      "cases": [
+        {
+          "command": [
+            "/tmp/cybersand-material-lab-tools/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/93000fee0a25/cybersand/godot",
+            "--script",
+            "res://tests/gameplay_recorder_fault_child.gd"
+          ],
+          "engine_error_detected": false,
+          "exit_code": 0,
+          "fault": "none",
+          "limit_bytes": null,
+          "log_sha256": "26c337f16000e1c26d1c733855e301381abef10634c2e3c6dada4d0c3af94d35",
+          "natural_completion": true,
+          "passed": true,
+          "ready": {
+            "bytes": 5844,
+            "manifest": "/workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/normal/output/session/recording.json",
+            "sha256": "dee66785e3a19f879d82c69cc9fee6b8811744998b0aaa6ad87a7c7fd9ee5be9"
+          },
+          "result": {
+            "frame_bytes": 1024,
+            "manifest_bytes": 5855,
+            "manifest_disposition": "complete",
+            "manifest_sha256": "38408a9c54ddf4d3118d654cc421063dde58bab5e7c9820760dbed08279f852d",
+            "prior_manifest_preserved": false,
+            "status": {
+              "accepting": false,
+              "active": false,
+              "capture_attempts": 1,
+              "capture_copy_usec_max": 60,
+              "capture_copy_usec_total": 60,
+              "capture_hz": 60,
+              "dropped_frames": 0,
+              "enqueued_frames": 1,
+              "failed": false,
+              "failure_reason": "",
+              "finalizing": false,
+              "incomplete_reason": "",
+              "primed": true,
+              "queue_capacity": 8,
+              "queue_high_water": 1,
+              "queued_frames": 0,
+              "render_patch_apply_usec_max": 106,
+              "render_patch_apply_usec_total": 106,
+              "render_publications_observed": 1,
+              "session_path": "/workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/normal/output/session",
+              "writer_write_usec_max": 1234,
+              "writer_write_usec_total": 1234,
+              "written_frames": 1
+            }
+          },
+          "windows_lock": null
+        },
+        {
+          "command": [
+            "/tmp/cybersand-material-lab-tools/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/93000fee0a25/cybersand/godot",
+            "--script",
+            "res://tests/gameplay_recorder_fault_child.gd"
+          ],
+          "engine_error_detected": false,
+          "exit_code": 0,
+          "fault": "short-write",
+          "limit_bytes": 128,
+          "log_sha256": "ae83b09fd3889ff755f385b096973578486a690240d4c951be3049379598da29",
+          "natural_completion": true,
+          "passed": true,
+          "ready": {
+            "bytes": 5849,
+            "manifest": "/workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/short-write/output/session/recording.json",
+            "sha256": "5eeaa56235f2f6df7f50b5d780879bd661a230f5e6de299079ff2c31cdbcc4b6"
+          },
+          "result": {
+            "frame_bytes": 128,
+            "manifest_bytes": 5849,
+            "manifest_disposition": "recording",
+            "manifest_sha256": "5eeaa56235f2f6df7f50b5d780879bd661a230f5e6de299079ff2c31cdbcc4b6",
+            "prior_manifest_preserved": true,
+            "status": {
+              "accepting": false,
+              "active": false,
+              "capture_attempts": 1,
+              "capture_copy_usec_max": 54,
+              "capture_copy_usec_total": 54,
+              "capture_hz": 60,
+              "dropped_frames": 0,
+              "enqueued_frames": 1,
+              "failed": true,
+              "failure_reason": "recording write verification failed for /workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/short-write/output/session/frame-000001.ids: The staged file is incomplete; check free space and write permissions.",
+              "finalizing": false,
+              "incomplete_reason": "recording write verification failed for /workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/short-write/output/session/frame-000001.ids: The staged file is incomplete; check free space and write permissions.",
+              "primed": true,
+              "queue_capacity": 8,
+              "queue_high_water": 1,
+              "queued_frames": 0,
+              "render_patch_apply_usec_max": 149,
+              "render_patch_apply_usec_total": 149,
+              "render_publications_observed": 1,
+              "session_path": "/workspace/scratch/93000fee0a25/audit/recorder-candidate-os-development/short-write/output/session",
+              "writer_write_usec_max": 320,
+              "writer_write_usec_total": 320,
+              "written_frames": 0
+            }
+          },
+          "windows_lock": null
+        }
+      ],
+      "completed": true,
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "engine_version": "4.7.stable.official.5b4e0cb0f",
+      "inputs": {
+        "scripts/gameplay_recorder.gd": "5fbce82d1c6009c13d8444dac260ce98be542041d7a300b324cbcd1f90ffccf8",
+        "scripts/workbench_file_transaction.gd": "a48d50fabde5287eaf24af38a524e73daba736a314734c0970b7d9912ebac30e",
+        "tests/gameplay_recorder_fault_child.gd": "676580cbd47670a20010bf2e2045e26cb2e213b02c7ab7cdb44dcfd35ef69cdd"
+      },
+      "passed": true,
+      "platform": "linux",
+      "runner_sha256": "5dad8d36421f97df841b8e44ba06b0c6a52b97a1b35a4d8b91e93ce7683bf5e8",
+      "schema": 1,
+      "scope": "actual disposable storage faults; no GPU, power-loss or physical acceptance",
+      "source_head": "521cf16d94e16e49811fd4707556b96fcc642c36",
+      "status": "passed"
+    },
+    "report_sha256": "93c8ccf9e6e9ef6f2266408139baabf07664d7aae1f78096c8b45dae56a45b4f"
+  },
+  "custody": {
+    "baseline_fixture": "#783 fault child plus one terminal blank line; final committed child and driver normalized to exact original donor blobs",
+    "baseline_production_commit": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "candidate_development": "Uncommitted recorder patch, not relabelled as main. All actual source hashes are in each report. Published-head qualification is separate.",
+    "initial_sparse_checkout_refusal": "Missing three shader preloads caused first original-fixture attempt to fail. Complete source materialization resolved the setup failure; retained separately in parent audit. No predicate removed.",
+    "original_baseline_regression": {
+      "checks": 165,
+      "failures": 0,
+      "log_sha256": "b64ad4ccea7b51f82d006b4639aae44e83c675c01e9d49c961718c4b38a258d7"
+    }
+  }
+}
