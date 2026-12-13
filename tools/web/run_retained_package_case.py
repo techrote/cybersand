@@ -43,6 +43,8 @@ def main() -> int:
     parser.add_argument("--expected-tree", required=True)
     parser.add_argument("--expected-profile", choices=("compat", "threaded"), required=True)
     parser.add_argument("--browser", choices=("chromium", "firefox"), required=True)
+    parser.add_argument("--chromium-graphics", choices=("swiftshader", "platform-default"),
+                        default="swiftshader", help="Explicit Chromium graphics request; actual renderer is observed separately")
     parser.add_argument("--scenario", required=True)
     parser.add_argument("--presentation", choices=("reference", "desktop-angle-experimental"),
                         default="reference")
@@ -51,6 +53,8 @@ def main() -> int:
     parser.add_argument("--skip-core-interaction", action="store_true")
     parser.add_argument("--timeout-seconds", type=int, default=1200)
     args = parser.parse_args()
+    if args.chromium_graphics != "swiftshader" and args.browser != "chromium":
+        parser.error("--chromium-graphics platform-default requires Chromium")
     if not 30 <= args.timeout_seconds <= 1800:
         parser.error("The case budget must remain within the original wrapper's bounds")
     for value in (args.expected_commit, args.expected_tree):
@@ -90,6 +94,7 @@ def main() -> int:
                     "tracked_input_sha256": harness_files, "has_local_changes": False},
         "browser": args.browser, "scenario": args.scenario,
         "presentation_requested": args.presentation,
+        "chromium_graphics_requested": args.chromium_graphics if args.browser == "chromium" else None,
         "status": "running", "qualification_pass": False,
         "scope": "This named case only. Original source-bound failures remain separate. "
                  "The immutable application is not relabelled to this harness revision.",
@@ -106,7 +111,8 @@ def main() -> int:
     command = [sys.executable, str(ROOT / "tools/web_browser_smoke.py"),
                "--directory", str(directory), "--output", str(output / "browser"),
                "--browser", args.browser, "--scenario", args.scenario,
-               "--presentation", args.presentation, "--skip-native-probe",
+               "--presentation", args.presentation, "--chromium-graphics", args.chromium_graphics,
+               "--skip-native-probe",
                "--timeout-seconds", str(args.timeout_seconds),
                "--observation-note", "Retained immutable application, independently identified UI harness; "
                "shared hosted hardware, not owner TITAN RTX evidence"]
@@ -146,6 +152,12 @@ def main() -> int:
         receipt["report_status"] = report.get("status", "no-report")
         receipt["application_identity_matches"] = report.get("build_info") == identity
         receipt["presentation_matches"] = report.get("presentation_requested") == args.presentation
+        receipt["chromium_graphics_matches"] = report.get("chromium_graphics_requested") == receipt["chromium_graphics_requested"]
+        receipt["graphics_observed"] = [{"label": item.get("label"), "elapsed_ms": item.get("elapsed_ms"),
+                                          "renderer": item.get("browser", {}).get("renderer"),
+                                          "vendor": item.get("browser", {}).get("vendor")}
+                                         for item in report.get("observations", []) if isinstance(item, dict)]
+        receipt["graphics_observation_scope"] = "WebGL renderer/vendor readback, separate from the requested mode; absent readback does not establish a backend or hardware acceleration."
         receipt["failed_checks"] = [item for item in report.get("checks", [])
                                     if isinstance(item, dict) and item.get("ok") is False]
         receipt["failure"] = report.get("failure")
@@ -153,7 +165,7 @@ def main() -> int:
         receipt["unchanged_application_after_case"] = verify_export(directory) == identity
         passed = (code == 0 and report.get("status") == "passed"
                   and receipt["application_identity_matches"] and receipt["presentation_matches"]
-                  and receipt["unchanged_application_after_case"]
+                  and receipt["chromium_graphics_matches"] and receipt["unchanged_application_after_case"]
                   and receipt["checks_completed"] > 0 and not receipt["failed_checks"])
         receipt["status"] = "passed" if passed else "failed"
         receipt["qualification_pass"] = passed
@@ -167,7 +179,7 @@ def main() -> int:
                                    for path in sorted((output / "browser").glob("**/*.png"))]
         save()
     print("WEB_RETAINED_PACKAGE_CASE " + json.dumps({key: receipt.get(key) for key in
-          ("status", "browser", "scenario", "presentation_requested", "qualification_pass",
+          ("status", "browser", "scenario", "presentation_requested", "chromium_graphics_requested", "qualification_pass",
            "exit_code", "failure", "error", "elapsed_seconds")}), flush=True)
     if receipt["status"] != "passed" and log_path.exists():
         print(log_path.read_text(encoding="utf-8", errors="replace")[-12000:], flush=True)
