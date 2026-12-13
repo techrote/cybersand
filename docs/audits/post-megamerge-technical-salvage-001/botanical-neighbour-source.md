@@ -91,3 +91,33 @@ are not source-matched to it and are not relabelled or promoted. A current-sourc
 native/GDExtension build, applicable platform/application qualification and
 ordinary admission review remain necessary. No mainline merge, physical Windows
 acceptance, #969 promotion or blanket donor retirement is asserted here.
+
+## Retained mechanical-reader admission
+
+The first [documentation run](https://github.com/techrote/cybersand/actions/runs/49068525007)
+at metadata head `ba545daaee7082554dd111e613cc337fee0f99dd` passed current
+documentation, actionlint/provider checks and the liquid capability/vector checks,
+then failed the full compatibility guard with `unadmitted capability consumer`.
+The botanical transition itself authenticated, but the next stage recognized only
+010A as a later context for the existing M5 readers. The new mission therefore
+fell back to the old single-reader refusal. This failed evidence is retained.
+
+The correction recognizes this one named botanical mission, requires exactly one
+`native/src/world_megaflora.inc` successor after the retained 010A records, and
+still authenticates the unchanged M5 registration at
+`743d80e1392d35f6c55c4155daf37fc72afe3ce5`. No reader path, hash, source identity,
+historical record or registered scope is repinned. The native input set is
+unchanged. Ten focused predecessor/reader tests pass, including the original
+010A route and adverse missing/reordered predecessors, wrong source, extra/edited
+readers, absent 010A, duplicate or wrong-path salvage tails and unknown later
+missions. The actual current reader hashes and historical evidence record also
+pass the unchanged reader-admission function. Full hosted compatibility is still
+required; the wider local historical suite cannot complete in the sparse checkout
+because retained blobs and Godot inputs are absent.
+
+The [Windows MSVC quick job](https://github.com/techrote/cybersand/actions/runs/49068492830/job/150936324347)
+passed on `ba545daaee7082554dd111e613cc337fee0f99dd`; its native inputs match
+the published implementation exactly. Its artifact retains the original
+population and compiler/binary receipts. The Linux sanitizer job in the same run
+was still running when this correction was written. Native source is not changed
+to address this metadata failure.

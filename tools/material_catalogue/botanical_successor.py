@@ -114,14 +114,16 @@ def retained_mechanical_context(optimization, repository, g):
     """Keep the exact M5 reader admission under its authenticated old World.
 
     The caller has already validated the complete current optimisation chain.
-    A later 010A World is never relabelled as the historical M5 checkpoint.
+    A later 010A World or botanical-only salvage is never relabelled as the
+    historical M5 checkpoint. The latter retains the authenticated 010A chain.
     """
     import botanical_optimizations as reviewed
     if optimization is None:
         return None
     if optimization['mission'] == reviewed.OBJECTSHARD_RECONCILIATION_MISSION:
         return optimization
-    if optimization['mission'] != reviewed.DEVELOPMENT_BASELINE_MISSION:
+    if optimization['mission'] not in (reviewed.DEVELOPMENT_BASELINE_MISSION,
+                                      reviewed.PLANNED_NEIGHBOUR_SALVAGE_MISSION):
         return None
     import mechanical_consumers
     def require(ok, why):
@@ -142,9 +144,15 @@ def retained_mechanical_context(optimization, repository, g):
     require({row['source_commit'] for _, row in prior} == {source},
             'source does not match the retained reader registration')
     require(current and max(index for index, _ in prior) < min(index for index, _ in current)
-            and chain[-1]['mission'] == reviewed.DEVELOPMENT_BASELINE_MISSION
+            and chain[-1]['mission'] == optimization['mission']
             and chain[-1]['source_commit'] == optimization['source_commit'],
             'must precede the authenticated current source')
+    if optimization['mission'] == reviewed.PLANNED_NEIGHBOUR_SALVAGE_MISSION:
+        salvage = [(index, row) for index, row in enumerate(chain)
+                   if row['mission'] == reviewed.PLANNED_NEIGHBOUR_SALVAGE_MISSION]
+        require(len(salvage) == 1 and salvage[0][1]['path'] == 'native/src/world_megaflora.inc'
+                and max(index for index, _ in current) < salvage[0][0],
+                'requires the exact botanical-only successor after 010A')
     require(g._is_ancestor(repository, optimization['base_source_commit'], source)
             and g._is_ancestor(repository, source, optimization['source_commit']),
             'is outside the retained current-source ancestry')

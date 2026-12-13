@@ -188,7 +188,9 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
             "mission": botanical_optimizations.DEVELOPMENT_BASELINE_MISSION,
             "source_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
             "base_source_commit": botanical_optimizations.BASE_SOURCE,
-            "transitions": copy.deepcopy(list(botanical_optimizations.TRANSITIONS)),
+            "transitions": copy.deepcopy([row for row in botanical_optimizations.TRANSITIONS
+                if botanical_optimizations.MISSION_ORDER[row["mission"]] <=
+                   botanical_optimizations.MISSION_ORDER[botanical_optimizations.DEVELOPMENT_BASELINE_MISSION]]),
         }
 
     def check(self):
@@ -246,6 +248,42 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
         with self.assertRaisesRegex(guard.CompatibilityError,
                                    "retained M5 predecessor must precede the authenticated current source"):
             self.check()
+
+
+class PlannedNeighbourMechanicalReaderBoundary(DevelopmentMechanicalReaderBoundary):
+    def setUp(self):
+        super().setUp()
+        self.optimization.update(
+            mission=botanical_optimizations.PLANNED_NEIGHBOUR_SALVAGE_MISSION,
+            source_commit="5fc8fdc402201f6e4aee202ad899dd6d2e9a26e4",
+            transitions=copy.deepcopy(list(botanical_optimizations.TRANSITIONS)))
+
+    def test_salvage_requires_retained_010a_and_exact_botanical_tail(self):
+        original = copy.deepcopy(self.optimization)
+        development = botanical_optimizations.DEVELOPMENT_BASELINE_MISSION
+        salvage = botanical_optimizations.PLANNED_NEIGHBOUR_SALVAGE_MISSION
+        for mutation in ("missing-010a", "duplicate-salvage", "other-path", "order"):
+            with self.subTest(mutation=mutation):
+                self.optimization = copy.deepcopy(original)
+                chain = self.optimization["transitions"]
+                if mutation == "missing-010a":
+                    self.optimization["transitions"] = [row for row in chain if row["mission"] != development]
+                elif mutation == "duplicate-salvage":
+                    chain.append(copy.deepcopy(chain[-1]))
+                elif mutation == "other-path":
+                    chain[-1]["path"] = "native/src/world.cpp"
+                else:
+                    tail = [row for row in chain if row["mission"] == salvage]
+                    retained = [row for row in chain if row["mission"] != salvage]
+                    before_010a = next(index for index, row in enumerate(retained)
+                                       if row["mission"] == development)
+                    self.optimization["transitions"] = retained[:before_010a] + tail + retained[before_010a:]
+                with self.assertRaises(guard.CompatibilityError):
+                    self.check()
+
+    def test_unregistered_later_mission_cannot_inherit_reader_admission(self):
+        self.optimization["mission"] = "UNREVIEWED-LATER-MISSION"
+        self.assertIsNone(botanical.retained_mechanical_context(self.optimization, guard.ROOT, guard))
 
 
 if __name__ == "__main__": unittest.main()
