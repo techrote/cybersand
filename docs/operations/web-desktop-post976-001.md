@@ -69,53 +69,158 @@ credited only to the refusal case.
 
 ## Feature support register
 
-This register distinguishes recovered implementation, named browser cases and
-remaining capabilities. The selected application is
+The selected delivered baseline is
 `ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6` (tree
 `bda52c051fbcb2952f5a2b49269972c431fefaf7`), consuming admitted main
-`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`. At the 10:18 UTC checkpoint,
-Windows Firefox 142.0.1 has passed the Workbench and catalogue cases in both Web
-profiles with **explicit experimental desktop ANGLE presentation**. The unchanged
-Reference path retains its earlier software-rendering failures. Other cases remain
-independently pending. A named functional pass does not promote the entire
-experimental presentation or application to admitted status.
+`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`. The following named passes
+belong to that immutable payload. Browser harness revisions are identified
+separately in each retained case. These are functional-case predicates, not
+counts of independent physics laws or whole-programme admissions.
 
-| Capability | Admitted desktop | Compatibility Web | Threaded Web |
+A fresh corrective candidate,
+`7120160bed54bf41e5716b2df268cd0517e1c162` (tree
+`62c73458cf7658f56535520aa137ed5512c324c4`), contains a bounded Windows
+preview queue and explicit all-family presentation propagation to the three
+decorative STRATA surfaces. Its fresh compilation and focused browser qualification
+are separate [run 49102707135](https://github.com/techrote/cybersand/actions/runs/49102707135).
+Do not transfer ca174 browser results to this candidate by its commit label.
+
+The successful application cases below use the explicitly selected experimental
+desktop ANGLE presentation contract. The actual backend is recorded independently.
+Windows Firefox 142.0.1 used Microsoft Basic Render Driver through ANGLE D3D11;
+Linux Chromium 141.0.7390.37 used forced SwiftShader. These are software-rendering
+environments, not owner TITAN RTX measurements or a controlled browser comparison.
+Reference remains the unchanged default and retains its original startup/rendering
+failures on these hosted configurations.
+
+| Capability | Admitted desktop | Compatibility Web baseline | Threaded Web baseline |
 |---|---|---|---|
-| Current native cells/material laws | Admitted foundation | Shared source; Sand progression observed in Firefox | Shared source; Sand progression observed in Firefox |
-| Expanded catalogue and exact native IDs | Current shared source | Firefox catalogue 39/39; Chromium pending | Firefox catalogue 39/39; Chromium pending |
-| Paint, pause and simulation | Current Workbench | Firefox Workbench 21/21; Chromium pending | Firefox Workbench 21/21; Chromium pending |
-| Step and browser pacing controls | Current Workbench | Implemented; shell retry pending | Implemented; shell retry pending |
-| Water solver selection and parameters | Current accessible Workbench | Visible entry; actual controls pending | Visible entry; actual controls pending |
-| Authored-world import/export and malformed refusal | Current format | Qualified in named Firefox Workbench case | Qualified in named Firefox Workbench case |
-| Save/reload, backup, storage recovery | Current desktop semantics | Browser adapter implemented; persistence cases pending | Browser adapter implemented; persistence cases pending |
-| Current generation and supported STRATA | Current admitted slice | Capability bounded; cases pending | Capability bounded; cases pending |
-| Native parallel worker pool | Current desktop pool | Restricted to one worker | Pool available; ordinary case does not establish parallel efficiency |
-| Asynchronous simulation/render ownership | Current desktop owner | Deferred | Deferred |
-| Rapier mechanical actors/consumers | Existing experimental boundaries | Unsupported in first evaluator | Unsupported in first evaluator |
-| External desktop processes/provider tools | Platform-specific | Unsupported unless an explicit Web transport exists | Same |
-| Unmerged post976 successors | Independently held | No implicit dependency | No implicit dependency |
-| Public hosted deployment | Separate delivery decision | Not authorized in this mission | Not authorized in this mission |
+| Current cells, material laws and Water implementation | Current admitted source | Same native source; representative native progression observed | Same native source; representative native progression observed |
+| Painting, pause/resume and authored start roundtrip | Current Workbench | Firefox and Chromium Workbench 21/21 | Firefox and Chromium Workbench 21/21 |
+| Expanded material catalogue and keyboard/native IDs | Current catalogue | Firefox 39/39; Chromium full case timed out | Firefox 39/39; Chromium full case timed out |
+| Shell pacing, Step, focus, fullscreen and diagnostics | Ordinary desktop controls | Firefox C20 shell 39/39; Chromium original 39/39, later screenshot retry failed | Firefox C20 shell 39/39; Chromium original and C20 39/39 |
+| Water configurations | Current accessible Workbench | Actual Water Lab open/close and owner retention; complete solver/parameter matrix unqualified | Same bounded scope |
+| Authored native-world import/export | Current format | Real product file chooser/download and malformed refusal in Workbench cases | Same |
+| Ordinary durable persistent-area reload | Current desktop semantics | Firefox and Chromium 16/16 | Chromium 16/16; Firefox bundled-preview fresh-runtime failure after 10 checks |
+| Evolved checkpoint backup and independent restore | Existing native checkpoint format | Firefox and Chromium 29/29 | Firefox and Chromium 29/29 |
+| Same-browser profile exclusion/transfer | Desktop storage authority remains | Firefox and Chromium 24/24 | Chromium 24/24; Firefox contender executable-memory initialization failure |
+| IDBFS synchronization and import-scratch isolation | Platform-specific filesystem | Adapter implemented; isolated pinned-engine witness separately scoped | Same; native IndexedDB backup passes are not IDBFS proof |
+| Offline Art and native approved application | Current authoring | Firefox 22/22; Chromium incomplete under original budget | Firefox 22/22; Chromium incomplete |
+| Gen007 preview, install and progression | Current admitted generator | Firefox 16/16; Chromium partial preview/screenshot failure | Firefox 16/16; Chromium preview exceeded original predicate |
+| Materials Lab draft/apply/reset/import/reapply | Current Lab | Firefox 23/23; Chromium partial download failure | Same |
+| STRATA decorative editing | Current admitted slice | Chromium rear-only native paint and actor-free export observed, full case failed; Firefox frame-progress failure | Same bounded scope; full re-import and canonical roundtrip unqualified |
+| Visible 512-square mixed/Water/living workloads | Desktop reference remains separate | Firefox Overview 37/37; measured responsiveness below target | Independent Overview result pending at this checkpoint |
+| Native worker pool | Desktop pool and ownership | One native worker, no pthread pool | Source-bound actual task claimants observed; no parallel-efficiency or speedup claim |
+| Asynchronous simulation/render ownership | Current desktop owner | Deferred; synchronous bounded browser callback | Same |
+| Rapier mechanical consumers | Existing admitted/experimental boundaries | Unsupported in cellular evaluator | Unsupported in cellular evaluator |
+| External model providers and material compiler processes | Platform-specific capabilities | Unsupported; offline authoring is separately qualified | Same |
+| 2048-side admission envelope | Existing contracts | Preserved cap; the representative measured workload is 512-square | Same |
+| Unmerged post976 successors and public deployment | Independently owned | No implicit dependency or deployment authority | Same |
 
-The first two Firefox functional cases use separately identified harness
-`c2e3155a20e9a84d9e6fd9997b2d43a4ce41039a` against unchanged ca174 packages in
-[run 49093573740](https://github.com/techrote/cybersand/actions/runs/49093573740).
-Compatibility artifact `16668787237` has SHA-256
-`c3a18d350b2c4a4681132d3881f1f260f8758ce32223087aa50545f18df890e9`;
-threaded artifact `16669006738` has SHA-256
-`391fcb5a448fb7fd50a64040655831e188e45a10b6d5b9956e33f089612ab3ee`.
-Both whole jobs failed the separate shell case: 17/18 completed checks, because
-the observation immediately after opening Details preceded the actual newly
-revealed pacing control. The next sequence and genuine failure screenshot contain
-the exact enabled control. C20 adds a bounded fresh-target wait before the
-unchanged check; its browser retry is separate evidence, not a relabelled pass.
+Core evidence is [49093573740](https://github.com/techrote/cybersand/actions/runs/49093573740);
+offline authoring/generation/materials evidence is
+[49094124365](https://github.com/techrote/cybersand/actions/runs/49094124365);
+persistence/backup/contention and original STRATA attempts are
+[49094859725](https://github.com/techrote/cybersand/actions/runs/49094859725).
+The Firefox fresh-control shell retries are separately retained in
+[49097308954](https://github.com/techrote/cybersand/actions/runs/49097308954).
+Original producer failures, partial cases and failed retries remain failures.
 
-The catalogue pass verifies 197 valid IDs across 198 slots, reserved ID10 exclusion,
+The catalogue case covers 197 valid IDs across 198 slots, reserved ID10 exclusion,
 five non-selectable separators, 13 actual keyboard selections across boundaries
-and exact initial selection restoration. It is not 197 material-physics cases.
-The authored round trip covers the ordinary start format, not complete evolved
-transient state. The real Water Lab entry is visible, but these first cases do not
-open its controls; no Water-control pass is inferred from the screenshot.
+and exact initial selection restoration. It does not prove every material law.
+The authored-start format is not an evolved-state replay. The 29-check backup
+case instead downloads original evolved native A/B/C records, refuses a corrupt
+checksum before adoption, restores a separate profile, advances and saves that
+copy, reloads a fresh WASM runtime and verifies exact continuation while retaining
+the original durable profile. Checkpoints require their corresponding runtime;
+cross-version migration is not qualified.
+
+Offline Art covers direct JSON authoring, private preview and one explicitly
+approved native repair stage. It performs no external provider request and does
+not complete every stage of the historical conversation workflow. Gen007 covers
+a 512-square generated proposal with 34,833 nonempty cells, one source receipt,
+explicit installation and continued simulation. Materials Lab covers ordinary
+draft/apply/reset/import/reapply; a material compiler service is not inferred.
+
+### Visible workload measurements
+
+The first workload campaign imported the correct native populations but left
+most of them below a 480-by-270 free-camera view. Its native progression and
+fixture identities remain valid; its screenshots do not establish representative
+visible-population rendering. C21 selects the ordinary Overview camera after
+each import, observes the selected option and unchanged paused owner, and retains
+the original fixture bytes and eight-second native observation predicates.
+
+Actual Firefox compatibility C21 evidence is
+[49099097445](https://github.com/techrote/cybersand/actions/runs/49099097445).
+All five populations are visibly framed and the complete case passes 37 checks:
+
+| 512-square condition | Browser RAF callbacks/s | Native ticks/s |
+|---|---:|---:|
+| Empty | 7.53 | 12.43 |
+| Sparse | 5.72 | 10.04 |
+| Mixed materials | 4.06 | 7.41 |
+| Water and Sand | 3.59 | 6.63 |
+| Early living habitat | 5.13 | 9.90 |
+
+Native intervals are 8.13–9.17 seconds; browser RAF intervals are separately
+10.63–11.31 seconds and include acknowledgement time. RAF is browser callback
+frequency, not a measurement of GPU display completion. The early-living fixture
+is not a mature forest. The Water pause acknowledgement upper bound is 4.470
+seconds and living import-to-observed-ready is 69.988 seconds. These results
+establish working visible populations and expose poor hosted responsiveness;
+they are not performance admission.
+
+Linux Chromium ordinary Workbench intervals were approximately 0.6–0.7 RAF
+callbacks/s, with 8.77–9.75-second click-to-native-submission-plus-two-RAF bounds.
+Its successful persistence cases still took several minutes each. A separate
+Windows Chromium platform-default comparison is
+[49099900957](https://github.com/techrote/cybersand/actions/runs/49099900957);
+it requests no custom renderer flag or blocklist waiver, and must report actual
+WebGL identity before making a backend claim.
+
+Whole-window native-owner, Main and observer elapsed regions, sampled tick
+durations, browser scheduling, memory capacity and storage acknowledgements are
+kept separate. Nested elapsed regions must not be added as CPU utilization.
+WASM linear capacity is not process RSS or executable-code memory. The engine's
+32 prewarmed browser workers are distinct from the native World worker request,
+effective capacity and actual dispatch claimants. No parallel speedup follows
+from pool availability alone.
+
+### Remaining source-bound failure boundaries
+
+The threaded Firefox ordinary save/reload case records nine worker-script MIME
+refusals: a fresh runtime creates 32 workers in a short burst, while the sealed
+Windows preview immediately rejects a ninth active request. Successful JavaScript
+responses have the correct MIME type. A 503 response is the strongest source-based
+explanation, but the original browser report did not capture response status.
+The bounded-queue correction retains eight active transfers, at most 64 pending
+clients and a five-second pending deadline, with all prior integrity, parser,
+path, isolation and transfer bounds preserved. Old/fixed HTTP controls and the
+original browser predicates run over unchanged ca174 in
+[49101742676](https://github.com/techrote/cybersand/actions/runs/49101742676).
+External transport source and actual executed bytes are recorded separately from
+the application; the fresh candidate packages the corrected server normally.
+
+The Firefox threaded contender has a separate explicit executable-memory
+allocation warning after engine-side WASM acquisition and before a request for
+the current native extension. There is no demonstrated saved-profile corruption
+or native-owner leak. The successful threaded backup reload and the compatibility
+same-browser pass are retained controls, not reasons to erase this negative.
+
+Original Firefox STRATA enablement admits three healthy decorative native Worlds
+and preserves paused Play generation/tick/revision, then fails its original
+30-second frame-progress predicate. Exact source tracing shows Main retaining its
+all-family ANGLE opacity shader while the decorative surfaces independently
+select the full reference shader from the actual Web driver. The fresh candidate
+propagates the explicit all-family contract and freezes it in preparation
+identity; it never borrows Play's material-domain certificate or expands the
+existing 31/7 specialization policy. Local pinned-4.7 headless reference witnesses
+pass 78 checks, using a native build with all 231 source inputs equal. They are
+not fresh compilation, rendered pixels or browser evidence. The unchanged
+30-second browser predicate remains decisive, and software-driver stalls may
+persist after this consistency correction.
 
 ## Donor disposition and retained negative evidence
 
@@ -210,10 +315,15 @@ hosted run 49083345394 retained a Windows checkout failure on the historical
 Megaflora evidence paths before any preview/application test. The successor sets
 Git long-path support and preserves source bytes before Windows checkout.
 
-Rollback is the scoped Web commit range from the admitted foundation. Browser
-assets, packaging and workflow are independent; shared script changes are limited
-to explicit Web adapters and preserve the desktop path. No runtime publication
-pointer, mainline branch, historical donor or hosted site is replaced.
+No live deployment exists to roll back. Stop the local preview and close its tabs;
+retain downloaded checkpoints with their exact evaluator before clearing any site
+data. The unmerged Web PR and its separate authored-reader prerequisite can remain
+held without changing main. A later source rollback must reverse the reviewed
+Web-only delta relative to consumed main `bd060b2c8da15a69c1f00b68fdb26e88c92591c5`,
+not the intervening admitted ULTIMA/Taper/evaluator merges. Retain prerequisite #1012
+if another consumer uses its validated path interface. Browser assets, packaging
+and workflows remain independent; desktop behavior follows its original branches.
+No runtime publication pointer, mainline branch, donor or hosted site is replaced.
 
 ### Current-source recovery checkpoint, 13 December 2026
 
