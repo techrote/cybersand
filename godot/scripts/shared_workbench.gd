@@ -463,6 +463,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_flatten_confirmation.ok_button_text = "Flatten history"
 	_flatten_confirmation.confirmed.connect(func() -> void: request_flatten())
 	add_child(_flatten_confirmation)
+	if OS.has_feature("web"): _material.set_meta(&"native_material_picker",true)
 	_material.clear()
 	for material_id: int in host.simulation_worker.paint_materials():
 		if material_id == 132: _material.add_separator("Industrial & energetic")
