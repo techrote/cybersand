@@ -1,199 +1,199 @@
-id,name,valid,paint_selectable,kernel,kernel_name,state,density,movable,current_rule_available,lab_runtime_interaction_status
-0,empty,True,True,0,None,0,0,False,True,untested
-1,wall,True,True,0,None,1,65535,False,True,untested
-2,sand,True,True,1,Sand,2,1600,True,True,untested
-3,water,True,True,2,Water,3,1000,True,True,untested
-4,smoke,True,True,3,Gas,4,20,True,True,untested
-5,cloner,True,True,4,Cloner,1,65535,False,True,untested
-6,fire,True,True,5,Fire,4,5,True,True,untested
-7,wood,True,True,6,Combustible,1,720,False,True,untested
-8,lava,True,True,7,Lava,3,2600,True,True,untested
-9,ice,True,True,8,Ice,1,920,False,True,untested
-10,invalid,False,False,0,None,1,65535,False,False,untested
-11,plant,True,True,9,Plant,1,540,False,True,untested
-12,acid,True,True,10,Acid,3,1050,True,True,untested
-13,stone,True,True,11,Stone,2,2400,True,True,untested
-14,dust,True,True,12,Dust,2,420,True,True,untested
-15,mite,True,True,13,Mite,5,620,True,True,untested
-16,oil,True,True,14,Oil,3,800,True,True,untested
-17,rocket,True,True,15,Rocket,5,1300,True,True,untested
-18,fungus,True,True,16,Fungus,1,510,False,True,untested
-19,seed,True,True,17,Seed,2,680,True,True,untested
-20,paste,True,True,18,YieldingLiquid,3,1300,True,True,untested
-21,slush,True,True,18,YieldingLiquid,3,1080,True,True,untested
-22,steam,True,True,19,Steam,4,12,True,True,untested
-23,salt,True,True,1,Sand,2,2160,True,True,untested
-24,brine,True,True,18,YieldingLiquid,3,1120,True,True,untested
-25,sodium,True,True,1,Sand,2,970,True,True,untested
-26,gunpowder,True,True,20,Gunpowder,2,1700,True,True,untested
-27,coal,True,True,21,Coal,2,1300,True,True,untested
-28,metal,True,True,22,Metal,1,7800,False,True,untested
-29,rust,True,True,1,Sand,2,5250,True,True,untested
-30,cement,True,True,23,Cement,3,2600,True,True,untested
-31,concrete,True,True,0,None,1,2400,False,True,untested
-32,toxic-sludge,True,True,18,YieldingLiquid,3,1050,True,True,untested
-33,mercury,True,True,18,YieldingLiquid,3,13500,True,True,untested
-34,spark,True,True,24,Spark,5,2,True,True,untested
-35,glass,True,True,0,None,1,2500,False,True,untested
-36,molten-glass,True,True,25,MoltenGlass,3,2500,True,True,untested
-37,foam,True,True,26,Foam,4,6,True,True,untested
-38,limestone-block,True,True,0,None,1,2350,False,True,untested
-39,sandstone-block,True,True,0,None,1,2200,False,True,untested
-40,granite-block,True,True,0,None,1,2700,False,True,untested
-41,cobblestone,True,True,0,None,1,2500,False,True,untested
-42,mossy-cobblestone,True,True,0,None,1,2400,False,True,untested
-43,red-brick,True,True,0,None,1,1900,False,True,untested
-44,lime-plaster,True,True,0,None,1,1650,False,True,untested
-45,wattle-and-daub,True,True,0,None,1,1200,False,True,untested
-46,oak-timber,True,True,6,Combustible,1,720,False,True,untested
-47,thatch,True,True,6,Combustible,1,120,False,True,untested
-48,terracotta-tile,True,True,0,None,1,2000,False,True,untested
-49,slate,True,True,0,None,1,2750,False,True,untested
-50,wrought-iron,True,True,0,None,1,7800,False,True,untested
-51,lead-sheet,True,True,0,None,1,11340,False,True,untested
-52,bronze,True,True,0,None,1,8800,False,True,untested
-53,copper,True,True,0,None,1,8960,False,True,untested
-54,verdigris-copper,True,True,0,None,1,8600,False,True,untested
-55,stained-glass,True,True,0,None,1,2500,False,True,untested
-56,packed-earth,True,True,0,None,1,1800,False,True,untested
-57,industrial-brick,True,True,0,None,1,1950,False,True,untested
-58,reinforced-concrete,True,True,0,None,1,2500,False,True,untested
-59,asphalt,True,True,0,None,1,2300,False,True,untested
-60,wet-asphalt,True,True,0,None,1,2300,False,True,untested
-61,wet-cobblestone,True,True,0,None,1,2500,False,True,untested
-62,steel-plate,True,True,0,None,1,7850,False,True,untested
-63,painted-steel,True,True,0,None,1,7850,False,True,untested
-64,corrugated-steel,True,True,0,None,1,7850,False,True,untested
-65,rusted-steel,True,True,0,None,1,7200,False,True,untested
-66,steel-grating,True,True,0,None,1,7850,False,True,untested
-67,chainlink,True,True,0,None,1,7850,False,True,untested
-68,steel-pipe,True,True,0,None,1,7850,False,True,untested
-69,copper-pipe,True,True,0,None,1,8960,False,True,untested
-70,ceramic-tile,True,True,0,None,1,2300,False,True,untested
-71,chemical-glass,True,True,0,None,1,2500,False,True,untested
-72,dark-glass,True,True,0,None,1,2500,False,True,untested
-73,rubber,True,True,0,None,1,1100,False,True,untested
-74,cable-bundle,True,True,0,None,1,1500,False,True,untested
-75,insulation,True,True,0,None,1,120,False,True,untested
-76,hazard-stripe,True,True,0,None,1,7850,False,True,untested
-77,neon-cyan,True,True,0,None,1,2500,False,True,untested
-78,neon-magenta,True,True,0,None,1,2500,False,True,untested
-79,neon-amber,True,True,0,None,1,2500,False,True,untested
-80,led-white,True,True,0,None,1,2500,False,True,untested
-81,pine-planks,True,True,6,Combustible,1,520,False,True,untested
-82,birch-log,True,True,6,Combustible,1,640,False,True,untested
-83,oak-log,True,True,6,Combustible,1,750,False,True,untested
-84,walnut-panel,True,True,6,Combustible,1,640,False,True,untested
-85,mahogany-panel,True,True,6,Combustible,1,700,False,True,untested
-86,bamboo,True,True,6,Combustible,1,400,False,True,untested
-87,plywood,True,True,6,Combustible,1,600,False,True,untested
-88,driftwood,True,True,6,Combustible,1,450,False,True,untested
-89,cedar-shingles,True,True,6,Combustible,1,380,False,True,untested
-90,charred-timber,True,True,6,Combustible,1,600,False,True,untested
-91,cork,True,True,6,Combustible,1,240,False,True,untested
-92,wicker,True,True,6,Combustible,1,300,False,True,untested
-93,cardboard,True,True,6,Combustible,1,690,False,True,untested
-94,paper-screen,True,True,6,Combustible,1,300,False,True,untested
-95,tar-block,True,True,6,Combustible,1,1150,False,True,untested
-96,acrylic-sheet,True,True,6,Combustible,1,1180,False,True,untested
-97,moss-wall,True,True,6,Combustible,1,900,False,True,untested
-98,marble,True,True,0,None,1,2700,False,True,untested
-99,chalk-block,True,True,0,None,1,1500,False,True,untested
-100,basalt-columns,True,True,0,None,1,3000,False,True,untested
-101,obsidian,True,True,0,None,1,2400,False,True,untested
-102,adobe-brick,True,True,0,None,1,1700,False,True,untested
-103,raw-clay,True,True,0,None,1,1800,False,True,untested
-104,firebrick,True,True,0,None,1,2100,False,True,untested
-105,packed-snow,True,True,0,None,1,500,False,True,untested
-106,rock-salt-block,True,True,0,None,1,2160,False,True,untested
-107,gypsum-board,True,True,0,None,1,800,False,True,untested
-108,quicklime-block,True,True,0,None,1,3300,False,True,untested
-109,rammed-earth,True,True,0,None,1,2000,False,True,untested
-110,sandbag,True,True,0,None,1,1600,False,True,untested
-111,terrazzo,True,True,0,None,1,2400,False,True,untested
-112,gabion,True,True,0,None,1,1700,False,True,untested
-113,zinc-sheet,True,True,0,None,1,7140,False,True,untested
-114,aluminium-panel,True,True,0,None,1,2700,False,True,untested
-115,magnesium-plate,True,True,0,None,1,1740,False,True,untested
-116,thermite-brick,True,True,0,None,1,4000,False,True,untested
-117,bare-iron,True,True,0,None,1,7870,False,True,untested
-118,gold-leaf,True,True,0,None,1,19300,False,True,untested
-119,brass-panel,True,True,0,None,1,8500,False,True,untested
-120,glass-block,True,True,0,None,1,2500,False,True,untested
-121,frosted-glass,True,True,0,None,1,2500,False,True,untested
-122,quartz-crystal,True,True,0,None,1,2650,False,True,untested
-123,uranium-glass,True,True,0,None,1,2600,False,True,untested
-124,sugar-glass,True,True,0,None,1,1500,False,True,untested
-125,wax-block,True,True,0,None,1,900,False,True,untested
-126,sulfur-block,True,True,0,None,1,2070,False,True,untested
-127,phosphor-panel,True,True,0,None,1,1820,False,True,untested
-128,polymer-panel,True,True,0,None,1,950,False,True,untested
-129,solar-panel,True,True,0,None,1,2500,False,True,untested
-130,carbon-fibre,True,True,0,None,1,1600,False,True,untested
-131,heat-shield-tile,True,True,0,None,1,300,False,True,untested
-132,fuel-gas,True,True,27,RenaissanceExotic,4,8,True,True,untested
-133,flammable-vapour,True,True,27,RenaissanceExotic,4,34,True,True,untested
-134,ash,True,True,1,Sand,2,420,True,True,untested
-135,resin,True,True,27,RenaissanceExotic,3,1120,True,True,untested
-136,cured-resin,True,True,6,Combustible,1,1120,False,True,untested
-137,aerogel,True,True,27,RenaissanceExotic,1,80,False,True,untested
-138,conductive-granules,True,True,27,RenaissanceExotic,2,5500,True,True,untested
-139,nano-feed,True,True,1,Sand,2,1300,True,True,untested
-140,nano-waste,True,True,1,Sand,2,1250,True,True,untested
-141,nano-seed,True,True,27,RenaissanceExotic,1,1100,False,True,untested
-142,morph-gel,True,True,27,RenaissanceExotic,3,1150,True,True,untested
-143,branchite,True,True,27,RenaissanceExotic,1,1250,False,True,untested
-144,repair-gel,True,True,27,RenaissanceExotic,3,1400,True,True,untested
-145,scar-tissue,True,True,0,None,1,1600,False,True,untested
-146,synaptech,True,True,27,RenaissanceExotic,1,2400,False,True,untested
-147,pulse-cell,True,True,27,RenaissanceExotic,1,2500,False,True,untested
-148,inhibitor-cell,True,True,0,None,1,2600,False,True,untested
-149,grey-goo,True,True,27,RenaissanceExotic,3,1180,True,True,untested
-150,branch-vine,True,True,28,LivingPlant,1,540,False,True,untested
-151,tide-kelp,True,True,28,LivingPlant,1,540,False,True,untested
-152,shore-creeper,True,True,28,LivingPlant,1,540,False,True,untested
-153,bloom-climber,True,True,28,LivingPlant,1,540,False,True,untested
-154,lumen-coral,True,True,28,LivingPlant,1,540,False,True,untested
-155,mycelium,True,True,28,LivingPlant,1,540,False,True,untested
-156,living-spore,True,True,29,LivingSpore,2,360,True,True,untested
-157,nibblebyte,True,True,30,LivingCritter,5,620,True,True,untested
-158,bloomboing,True,True,30,LivingCritter,5,620,True,True,untested
-159,lanternsnail,True,True,30,LivingCritter,5,620,True,True,untested
-160,coilviper,True,True,30,LivingCritter,5,620,True,True,untested
-161,crystal-solution,True,True,31,ArtisticMatter,3,1350,True,True,untested
-162,wick-fibre,True,True,31,ArtisticMatter,1,240,False,True,untested
-163,reactive-foam,True,True,31,ArtisticMatter,1,80,False,True,untested
-164,edge-weaver,True,True,32,LivingLaboratory,5,1100,True,True,untested
-165,memory-mesh,True,True,32,LivingLaboratory,1,2400,False,True,untested
-166,nutrient-vein,True,True,32,LivingLaboratory,1,540,False,True,untested
-167,broad-oak,True,True,33,Megaflora,1,600,False,True,untested
-168,spire-tree,True,True,33,Megaflora,1,600,False,True,untested
-169,blue-conifer,True,True,33,Megaflora,1,600,False,True,untested
-170,drywood-tree,True,True,33,Megaflora,1,600,False,True,untested
-171,mangrove-tree,True,True,33,Megaflora,1,600,False,True,untested
-172,lattice-tree,True,True,33,Megaflora,1,600,False,True,untested
-173,meadow-grass,True,True,33,Megaflora,1,600,False,True,untested
-174,marsh-reed,True,True,33,Megaflora,1,600,False,True,untested
-175,bramble-shrub,True,True,33,Megaflora,1,600,False,True,untested
-176,climbing-vine,True,True,33,Megaflora,1,600,False,True,untested
-177,carpet-moss,True,True,33,Megaflora,1,600,False,True,untested
-178,giant-kelp,True,True,33,Megaflora,1,600,False,True,untested
-179,floating-fern,True,True,33,Megaflora,1,600,False,True,untested
-180,myco-network,True,True,33,Megaflora,1,600,False,True,untested
-181,tower-fungus,True,True,33,Megaflora,1,600,False,True,untested
-182,fan-coral,True,True,33,Megaflora,1,600,False,True,untested
-183,prism-flora,True,True,33,Megaflora,1,600,False,True,untested
-184,weave-flora,True,True,33,Megaflora,1,600,False,True,untested
-185,lantern-bloom,True,True,33,Megaflora,1,600,False,True,untested
-186,giant-redwood,True,True,33,Megaflora,1,600,False,True,untested
-187,banyan-tree,True,True,33,Megaflora,1,600,False,True,untested
-188,weeping-willow,True,True,33,Megaflora,1,600,False,True,untested
-189,umbrella-acacia,True,True,33,Megaflora,1,600,False,True,untested
-190,fern-bracken,True,True,33,Megaflora,1,600,False,True,untested
-191,bamboo-reed,True,True,33,Megaflora,1,600,False,True,untested
-192,water-lily,True,True,33,Megaflora,1,600,False,True,untested
-193,hanging-epiphyte,True,True,33,Megaflora,1,600,False,True,untested
-194,shelf-fungus,True,True,33,Megaflora,1,600,False,True,untested
-195,puffball-colony,True,True,33,Megaflora,1,600,False,True,untested
-196,spiral-coral,True,True,33,Megaflora,1,600,False,True,untested
-197,living-lattice,True,True,33,Megaflora,1,600,False,True,untested
+id,name,valid,paint_selectable,kernel,kernel_name,state,density,movable,current_rule_available,lab_runtime_interaction_status,family,observed_initial_scenes,observed_frontier_scenes,population_changed_in_scenes
+0,empty,True,True,0,None,0,0,False,True,empty_or_reserved,Empty or reserved,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir;mig001_sorting_works
+1,wall,True,True,0,None,1,65535,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_saltworks_reservoir
+2,sand,True,True,1,Sand,2,1600,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,
+3,water,True,True,2,Water,3,1000,True,True,native_scenario_presence_observed,Liquids and discrete phase materials,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_living_ruin;mig001_saltworks_reservoir
+4,smoke,True,True,3,Gas,4,20,True,True,native_scenario_presence_observed,"Gases, steam and ignition",,mig001_cinderwater_foundry;mig001_fungal_hollow,mig001_cinderwater_foundry;mig001_fungal_hollow
+5,cloner,True,True,4,Cloner,1,65535,False,True,not_observed_in_these_six_scenarios,Sources and propelled cells,,,
+6,fire,True,True,5,Fire,4,5,True,True,native_scenario_presence_observed,"Gases, steam and ignition",,mig001_cinderwater_foundry;mig001_fungal_hollow,mig001_cinderwater_foundry;mig001_fungal_hollow
+7,wood,True,True,6,Combustible,1,720,False,True,native_scenario_presence_observed,Combustible structures,mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin,mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin
+8,lava,True,True,7,Lava,3,2600,True,True,native_scenario_presence_observed,Liquids and discrete phase materials,mig001_cinderwater_foundry,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+9,ice,True,True,8,Ice,1,920,False,True,not_observed_in_these_six_scenarios,Liquids and discrete phase materials,,,
+10,invalid,False,False,0,None,1,65535,False,False,empty_or_reserved,Empty or reserved,,,
+11,plant,True,True,9,Plant,1,540,False,True,not_observed_in_these_six_scenarios,Legacy flora and spores,,,
+12,acid,True,True,10,Acid,3,1050,True,True,native_scenario_presence_observed,Liquids and discrete phase materials,mig001_saltworks_reservoir,mig001_saltworks_reservoir,mig001_saltworks_reservoir
+13,stone,True,True,11,Stone,2,2400,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_flooded_quarry;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_sorting_works,mig001_cinderwater_foundry
+14,dust,True,True,12,Dust,2,420,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_flooded_quarry;mig001_sorting_works,mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir;mig001_sorting_works,mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir
+15,mite,True,True,13,Mite,5,620,True,True,not_observed_in_these_six_scenarios,Cellular critters,,,
+16,oil,True,True,14,Oil,3,800,True,True,native_scenario_presence_observed,Liquids and discrete phase materials,mig001_cinderwater_foundry,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+17,rocket,True,True,15,Rocket,5,1300,True,True,not_observed_in_these_six_scenarios,Sources and propelled cells,,,
+18,fungus,True,True,16,Fungus,1,510,False,True,not_observed_in_these_six_scenarios,Legacy flora and spores,,,
+19,seed,True,True,17,Seed,2,680,True,True,not_observed_in_these_six_scenarios,Legacy flora and spores,,,
+20,paste,True,True,18,YieldingLiquid,3,1300,True,True,not_observed_in_these_six_scenarios,Liquids and discrete phase materials,,,
+21,slush,True,True,18,YieldingLiquid,3,1080,True,True,not_observed_in_these_six_scenarios,Liquids and discrete phase materials,,,
+22,steam,True,True,19,Steam,4,12,True,True,native_scenario_presence_observed,"Gases, steam and ignition",,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+23,salt,True,True,1,Sand,2,2160,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_flooded_quarry;mig001_saltworks_reservoir,mig001_flooded_quarry;mig001_saltworks_reservoir,mig001_saltworks_reservoir
+24,brine,True,True,18,YieldingLiquid,3,1120,True,True,native_scenario_presence_observed,Liquids and discrete phase materials,,mig001_saltworks_reservoir,mig001_saltworks_reservoir
+25,sodium,True,True,1,Sand,2,970,True,True,not_observed_in_these_six_scenarios,Granular matter and movable Stone,,,
+26,gunpowder,True,True,20,Gunpowder,2,1700,True,True,not_observed_in_these_six_scenarios,Granular matter and movable Stone,,,
+27,coal,True,True,21,Coal,2,1300,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_flooded_quarry;mig001_sorting_works,mig001_flooded_quarry;mig001_sorting_works,
+28,metal,True,True,22,Metal,1,7800,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir,
+29,rust,True,True,1,Sand,2,5250,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_flooded_quarry;mig001_sorting_works,mig001_flooded_quarry;mig001_sorting_works,
+30,cement,True,True,23,Cement,3,2600,True,True,not_observed_in_these_six_scenarios,Liquids and discrete phase materials,,,
+31,concrete,True,True,0,None,1,2400,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_sorting_works,mig001_sorting_works,
+32,toxic-sludge,True,True,18,YieldingLiquid,3,1050,True,True,native_scenario_presence_observed,Liquids and discrete phase materials,mig001_saltworks_reservoir,mig001_saltworks_reservoir,mig001_saltworks_reservoir
+33,mercury,True,True,18,YieldingLiquid,3,13500,True,True,not_observed_in_these_six_scenarios,Liquids and discrete phase materials,,,
+34,spark,True,True,24,Spark,5,2,True,True,not_observed_in_these_six_scenarios,"Gases, steam and ignition",,,
+35,glass,True,True,0,None,1,2500,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+36,molten-glass,True,True,25,MoltenGlass,3,2500,True,True,native_scenario_presence_observed,Liquids and discrete phase materials,mig001_cinderwater_foundry,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+37,foam,True,True,26,Foam,4,6,True,True,native_scenario_presence_observed,Liquids and discrete phase materials,,mig001_saltworks_reservoir,mig001_saltworks_reservoir
+38,limestone-block,True,True,0,None,1,2350,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_flooded_quarry;mig001_saltworks_reservoir,mig001_flooded_quarry;mig001_saltworks_reservoir,mig001_flooded_quarry
+39,sandstone-block,True,True,0,None,1,2200,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_flooded_quarry;mig001_saltworks_reservoir,mig001_flooded_quarry;mig001_saltworks_reservoir,mig001_flooded_quarry
+40,granite-block,True,True,0,None,1,2700,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_flooded_quarry;mig001_sorting_works,mig001_flooded_quarry;mig001_sorting_works,
+41,cobblestone,True,True,0,None,1,2500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+42,mossy-cobblestone,True,True,0,None,1,2400,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_living_ruin,mig001_living_ruin,
+43,red-brick,True,True,0,None,1,1900,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir;mig001_sorting_works,
+44,lime-plaster,True,True,0,None,1,1650,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+45,wattle-and-daub,True,True,0,None,1,1200,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+46,oak-timber,True,True,6,Combustible,1,720,False,True,native_scenario_presence_observed,Combustible structures,mig001_flooded_quarry;mig001_living_ruin;mig001_sorting_works,mig001_flooded_quarry;mig001_living_ruin;mig001_sorting_works,
+47,thatch,True,True,6,Combustible,1,120,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+48,terracotta-tile,True,True,0,None,1,2000,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+49,slate,True,True,0,None,1,2750,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_sorting_works,mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_sorting_works,
+50,wrought-iron,True,True,0,None,1,7800,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir
+51,lead-sheet,True,True,0,None,1,11340,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+52,bronze,True,True,0,None,1,8800,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+53,copper,True,True,0,None,1,8960,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_fungal_hollow,mig001_cinderwater_foundry;mig001_fungal_hollow,
+54,verdigris-copper,True,True,0,None,1,8600,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+55,stained-glass,True,True,0,None,1,2500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+56,packed-earth,True,True,0,None,1,1800,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir,mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir,mig001_fungal_hollow;mig001_living_ruin
+57,industrial-brick,True,True,0,None,1,1950,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_sorting_works,mig001_cinderwater_foundry;mig001_sorting_works,
+58,reinforced-concrete,True,True,0,None,1,2500,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_saltworks_reservoir
+59,asphalt,True,True,0,None,1,2300,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+60,wet-asphalt,True,True,0,None,1,2300,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+61,wet-cobblestone,True,True,0,None,1,2500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+62,steel-plate,True,True,0,None,1,7850,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,
+63,painted-steel,True,True,0,None,1,7850,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_sorting_works,mig001_sorting_works,
+64,corrugated-steel,True,True,0,None,1,7850,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_saltworks_reservoir;mig001_sorting_works,
+65,rusted-steel,True,True,0,None,1,7200,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_saltworks_reservoir
+66,steel-grating,True,True,0,None,1,7850,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_sorting_works,
+67,chainlink,True,True,0,None,1,7850,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+68,steel-pipe,True,True,0,None,1,7850,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,
+69,copper-pipe,True,True,0,None,1,8960,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir,
+70,ceramic-tile,True,True,0,None,1,2300,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+71,chemical-glass,True,True,0,None,1,2500,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_living_ruin;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_living_ruin;mig001_saltworks_reservoir,
+72,dark-glass,True,True,0,None,1,2500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+73,rubber,True,True,0,None,1,1100,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir
+74,cable-bundle,True,True,0,None,1,1500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+75,insulation,True,True,0,None,1,120,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+76,hazard-stripe,True,True,0,None,1,7850,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,
+77,neon-cyan,True,True,0,None,1,2500,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir,
+78,neon-magenta,True,True,0,None,1,2500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+79,neon-amber,True,True,0,None,1,2500,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works,
+80,led-white,True,True,0,None,1,2500,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry,mig001_cinderwater_foundry,
+81,pine-planks,True,True,6,Combustible,1,520,False,True,native_scenario_presence_observed,Combustible structures,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir;mig001_sorting_works,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir;mig001_sorting_works,mig001_flooded_quarry;mig001_saltworks_reservoir;mig001_sorting_works
+82,birch-log,True,True,6,Combustible,1,640,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+83,oak-log,True,True,6,Combustible,1,750,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+84,walnut-panel,True,True,6,Combustible,1,640,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+85,mahogany-panel,True,True,6,Combustible,1,700,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+86,bamboo,True,True,6,Combustible,1,400,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+87,plywood,True,True,6,Combustible,1,600,False,True,native_scenario_presence_observed,Combustible structures,mig001_sorting_works,mig001_sorting_works,mig001_sorting_works
+88,driftwood,True,True,6,Combustible,1,450,False,True,native_scenario_presence_observed,Combustible structures,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir,
+89,cedar-shingles,True,True,6,Combustible,1,380,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+90,charred-timber,True,True,6,Combustible,1,600,False,True,native_scenario_presence_observed,Combustible structures,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow
+91,cork,True,True,6,Combustible,1,240,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+92,wicker,True,True,6,Combustible,1,300,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+93,cardboard,True,True,6,Combustible,1,690,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+94,paper-screen,True,True,6,Combustible,1,300,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+95,tar-block,True,True,6,Combustible,1,1150,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+96,acrylic-sheet,True,True,6,Combustible,1,1180,False,True,not_observed_in_these_six_scenarios,Combustible structures,,,
+97,moss-wall,True,True,6,Combustible,1,900,False,True,native_scenario_presence_observed,Combustible structures,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir,
+98,marble,True,True,0,None,1,2700,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_saltworks_reservoir,mig001_saltworks_reservoir,mig001_saltworks_reservoir
+99,chalk-block,True,True,0,None,1,1500,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_saltworks_reservoir,mig001_saltworks_reservoir,mig001_saltworks_reservoir
+100,basalt-columns,True,True,0,None,1,3000,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_flooded_quarry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir,mig001_saltworks_reservoir
+101,obsidian,True,True,0,None,1,2400,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_fungal_hollow,mig001_fungal_hollow,
+102,adobe-brick,True,True,0,None,1,1700,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_saltworks_reservoir,mig001_saltworks_reservoir,
+103,raw-clay,True,True,0,None,1,1800,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_fungal_hollow;mig001_living_ruin;mig001_saltworks_reservoir,mig001_cinderwater_foundry
+104,firebrick,True,True,0,None,1,2100,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry,mig001_cinderwater_foundry,
+105,packed-snow,True,True,0,None,1,500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+106,rock-salt-block,True,True,0,None,1,2160,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_saltworks_reservoir,mig001_saltworks_reservoir,
+107,gypsum-board,True,True,0,None,1,800,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_saltworks_reservoir,mig001_saltworks_reservoir,
+108,quicklime-block,True,True,0,None,1,3300,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+109,rammed-earth,True,True,0,None,1,2000,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_saltworks_reservoir;mig001_sorting_works,mig001_saltworks_reservoir;mig001_sorting_works,mig001_saltworks_reservoir
+110,sandbag,True,True,0,None,1,1600,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+111,terrazzo,True,True,0,None,1,2400,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+112,gabion,True,True,0,None,1,1700,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+113,zinc-sheet,True,True,0,None,1,7140,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+114,aluminium-panel,True,True,0,None,1,2700,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+115,magnesium-plate,True,True,0,None,1,1740,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+116,thermite-brick,True,True,0,None,1,4000,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+117,bare-iron,True,True,0,None,1,7870,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry;mig001_saltworks_reservoir,mig001_cinderwater_foundry;mig001_saltworks_reservoir,
+118,gold-leaf,True,True,0,None,1,19300,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+119,brass-panel,True,True,0,None,1,8500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+120,glass-block,True,True,0,None,1,2500,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry,mig001_cinderwater_foundry,
+121,frosted-glass,True,True,0,None,1,2500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+122,quartz-crystal,True,True,0,None,1,2650,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+123,uranium-glass,True,True,0,None,1,2600,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+124,sugar-glass,True,True,0,None,1,1500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+125,wax-block,True,True,0,None,1,900,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+126,sulfur-block,True,True,0,None,1,2070,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+127,phosphor-panel,True,True,0,None,1,1820,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+128,polymer-panel,True,True,0,None,1,950,False,True,native_scenario_presence_observed,Fixed architectural and geological matter,mig001_cinderwater_foundry,mig001_cinderwater_foundry,
+129,solar-panel,True,True,0,None,1,2500,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+130,carbon-fibre,True,True,0,None,1,1600,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+131,heat-shield-tile,True,True,0,None,1,300,False,True,not_observed_in_these_six_scenarios,Fixed architectural and geological matter,,,
+132,fuel-gas,True,True,27,RenaissanceExotic,4,8,True,True,native_scenario_presence_observed,"Gases, steam and ignition",mig001_cinderwater_foundry,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+133,flammable-vapour,True,True,27,RenaissanceExotic,4,34,True,True,not_observed_in_these_six_scenarios,"Gases, steam and ignition",,,
+134,ash,True,True,1,Sand,2,420,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+135,resin,True,True,27,RenaissanceExotic,3,1120,True,True,native_scenario_presence_observed,Resin and sorption,,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+136,cured-resin,True,True,6,Combustible,1,1120,False,True,native_scenario_presence_observed,Resin and sorption,,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+137,aerogel,True,True,27,RenaissanceExotic,1,80,False,True,native_scenario_presence_observed,Resin and sorption,mig001_cinderwater_foundry,mig001_cinderwater_foundry,mig001_cinderwater_foundry
+138,conductive-granules,True,True,27,RenaissanceExotic,2,5500,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_flooded_quarry;mig001_sorting_works,mig001_flooded_quarry;mig001_sorting_works,
+139,nano-feed,True,True,1,Sand,2,1300,True,True,native_scenario_presence_observed,Granular matter and movable Stone,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+140,nano-waste,True,True,1,Sand,2,1250,True,True,native_scenario_presence_observed,Granular matter and movable Stone,,mig001_fungal_hollow,mig001_fungal_hollow
+141,nano-seed,True,True,27,RenaissanceExotic,1,1100,False,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+142,morph-gel,True,True,27,RenaissanceExotic,3,1150,True,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+143,branchite,True,True,27,RenaissanceExotic,1,1250,False,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+144,repair-gel,True,True,27,RenaissanceExotic,3,1400,True,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+145,scar-tissue,True,True,0,None,1,1600,False,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+146,synaptech,True,True,27,RenaissanceExotic,1,2400,False,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+147,pulse-cell,True,True,27,RenaissanceExotic,1,2500,False,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+148,inhibitor-cell,True,True,0,None,1,2600,False,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+149,grey-goo,True,True,27,RenaissanceExotic,3,1180,True,True,not_observed_in_these_six_scenarios,Programmable and signalling matter,,,
+150,branch-vine,True,True,28,LivingPlant,1,540,False,True,native_scenario_presence_observed,Legacy flora and spores,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin
+151,tide-kelp,True,True,28,LivingPlant,1,540,False,True,native_scenario_presence_observed,Legacy flora and spores,mig001_fungal_hollow,mig001_fungal_hollow,
+152,shore-creeper,True,True,28,LivingPlant,1,540,False,True,not_observed_in_these_six_scenarios,Legacy flora and spores,,,
+153,bloom-climber,True,True,28,LivingPlant,1,540,False,True,native_scenario_presence_observed,Legacy flora and spores,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+154,lumen-coral,True,True,28,LivingPlant,1,540,False,True,not_observed_in_these_six_scenarios,Legacy flora and spores,,,
+155,mycelium,True,True,28,LivingPlant,1,540,False,True,native_scenario_presence_observed,Legacy flora and spores,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+156,living-spore,True,True,29,LivingSpore,2,360,True,True,native_scenario_presence_observed,Legacy flora and spores,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+157,nibblebyte,True,True,30,LivingCritter,5,620,True,True,not_observed_in_these_six_scenarios,Cellular critters,,,
+158,bloomboing,True,True,30,LivingCritter,5,620,True,True,not_observed_in_these_six_scenarios,Cellular critters,,,
+159,lanternsnail,True,True,30,LivingCritter,5,620,True,True,not_observed_in_these_six_scenarios,Cellular critters,,,
+160,coilviper,True,True,30,LivingCritter,5,620,True,True,not_observed_in_these_six_scenarios,Cellular critters,,,
+161,crystal-solution,True,True,31,ArtisticMatter,3,1350,True,True,not_observed_in_these_six_scenarios,Artistic and living laboratory mechanisms,,,
+162,wick-fibre,True,True,31,ArtisticMatter,1,240,False,True,not_observed_in_these_six_scenarios,Artistic and living laboratory mechanisms,,,
+163,reactive-foam,True,True,31,ArtisticMatter,1,80,False,True,not_observed_in_these_six_scenarios,Artistic and living laboratory mechanisms,,,
+164,edge-weaver,True,True,32,LivingLaboratory,5,1100,True,True,not_observed_in_these_six_scenarios,Artistic and living laboratory mechanisms,,,
+165,memory-mesh,True,True,32,LivingLaboratory,1,2400,False,True,not_observed_in_these_six_scenarios,Artistic and living laboratory mechanisms,,,
+166,nutrient-vein,True,True,32,LivingLaboratory,1,540,False,True,native_scenario_presence_observed,Artistic and living laboratory mechanisms,mig001_fungal_hollow,mig001_fungal_hollow,
+167,broad-oak,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+168,spire-tree,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+169,blue-conifer,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+170,drywood-tree,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+171,mangrove-tree,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+172,lattice-tree,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+173,meadow-grass,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin
+174,marsh-reed,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+175,bramble-shrub,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+176,climbing-vine,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+177,carpet-moss,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin
+178,giant-kelp,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+179,floating-fern,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+180,myco-network,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+181,tower-fungus,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+182,fan-coral,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+183,prism-flora,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+184,weave-flora,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+185,lantern-bloom,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+186,giant-redwood,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+187,banyan-tree,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+188,weeping-willow,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+189,umbrella-acacia,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+190,fern-bracken,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+191,bamboo-reed,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+192,water-lily,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_living_ruin,mig001_living_ruin,mig001_living_ruin
+193,hanging-epiphyte,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin,mig001_fungal_hollow;mig001_living_ruin
+194,shelf-fungus,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+195,puffball-colony,True,True,33,Megaflora,1,600,False,True,native_scenario_presence_observed,Megaflora,mig001_fungal_hollow,mig001_fungal_hollow,mig001_fungal_hollow
+196,spiral-coral,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,
+197,living-lattice,True,True,33,Megaflora,1,600,False,True,not_observed_in_these_six_scenarios,Megaflora,,,

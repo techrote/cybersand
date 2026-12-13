@@ -7,6 +7,7 @@ var observations: Array = []
 var _gallery: Control
 var _preview_only := false
 var _started := 0
+var _startup_extent: Array = []
 
 func _initialize() -> void:
 	workers = clampi(int(OS.get_environment("MIG001_WORKERS")),1,16)
@@ -37,6 +38,8 @@ func _save_record() -> void:
 		"source_identity":source_identity,"godot":Engine.get_version_info().string,
 		"display":DisplayServer.get_name(),"renderer":RenderingServer.get_video_adapter_name(),
 		"viewport":[root.size.x,root.size.y],"workers_requested":workers,
+		"initial_blank_extent":_startup_extent,
+		"renderer_threads_environment":OS.get_environment("LP_NUM_THREADS"),
 		"scope":"actual integrated application; scripted ordinary controls and native PAINT interventions",
 		"preview_only":_preview_only,"elapsed_seconds":float(Time.get_ticks_msec()-_started)/1000.0,
 		"checks":checks,"failures":failures,"frames":frames,"comparison_frames":comparison_frames,
@@ -121,16 +124,19 @@ func _play_to(id: String,target: int) -> bool:
 			last_tick = int(host.latest_snapshot.tick_index)
 			native_times.append(float(host.latest_snapshot.simulation_time_ms))
 		if worker.has_failed(): break
+	var last_play_tick := int(worker.paint_state().tick)
 	var elapsed := float(Time.get_ticks_usec()-began)/1000000.0
 	if not await pause_ack(): return false
 	var completed := int(worker.paint_state().tick)
 	intervals.sort()
 	native_times.sort()
 	var row := {"scene":id,"first_tick":first,"requested_target":target,"last_tick":completed,
-		"elapsed_seconds":elapsed,"native_ticks_per_second":float(completed-first)/maxf(elapsed,0.000001),
+		"last_play_tick":last_play_tick,"pause_acknowledgement_extra_ticks":completed-last_play_tick,
+		"elapsed_seconds":elapsed,"native_ticks_per_second":float(last_play_tick-first)/maxf(elapsed,0.000001),
 		"process_frames":intervals.size(),"process_frames_per_second":float(intervals.size())/maxf(elapsed,0.000001),
 		"native_time_sampling":"latest published native tick once per process frame; not every native tick",
-		"host":"Linux software OpenGL; concurrent specialist native experiments may contend for CPU"}
+		"host":OS.get_name()+" / "+RenderingServer.get_current_rendering_driver_name()+" / "+RenderingServer.get_video_adapter_name(),
+		"timing_scope":"Observed Play interval; pause acknowledgement excluded from elapsed time and tick delta. Shared execution host; not owner hardware acceptance."}
 	if not intervals.is_empty():
 		row.frame_ms_p50 = intervals[mini(intervals.size()-1,ceili(intervals.size()*0.50)-1)]
 		row.frame_ms_p95 = intervals[mini(intervals.size()-1,ceili(intervals.size()*0.95)-1)]
@@ -198,6 +204,9 @@ func _observe(id: String) -> bool:
 
 func run() -> void:
 	root.size = Vector2i(1600,1000)
+	var requested_size := OS.get_environment("MIG001_VIEWPORT").split("x")
+	if requested_size.size()==2:
+		root.size = Vector2i(clampi(int(requested_size[0]),1024,1920),clampi(int(requested_size[1]),768,1080))
 	source_identity = identity()
 	check(DisplayServer.get_name() != "headless","actual graphical application required for screenshot evidence")
 	check(ClassDB.class_exists(&"CyberNativeCellWorld"),"actual native extension loaded")
@@ -208,11 +217,19 @@ func run() -> void:
 		await scene_changed
 		host = current_scene
 		bench = host.shared_workbench
+		# These are the existing New blank dimension controls. A smaller
+		# optional observation start avoids allocating an unnecessary four-
+		# megapixel blank before loading a half-megapixel authored scene.
+		# No ordinary product default or scenario extent is changed.
+		if OS.get_environment("MIG001_SMALL_INITIAL_BLANK")=="1":
+			bench._extent[0].value = 1024
+			bench._extent[1].value = 512
 		worker = host.simulation_worker
 		editor = bench.paint_editor
 		panel = bench._ensure_art_batches()
 		art = panel.executor
 		if check(editor != null,"ordinary PAINT mounted") and await until(ready,"initial native Workbench",240000):
+			_startup_extent = bench.applied.extent.duplicate()
 			bench.open_materials_lab()
 			await process_frame
 			_gallery = bench._materials_lab_panel.gameplay_panel

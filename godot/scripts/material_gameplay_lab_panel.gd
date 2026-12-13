@@ -111,7 +111,9 @@ func refresh_state() -> void:
 	if not state.get("ok",false):
 		_status.text = "Open Materials Lab from Development workbench to load and explore these environments."
 		return
-	_status.text = "%s · completed native tick %d · %s" % [str(state.get("scene_id","No laboratory environment loaded")),int(state.get("tick",0)),"Paused" if state.get("paused",false) else "Playing"]
+	var active_scene := str(state.get("scene_id",""))
+	if active_scene.is_empty(): active_scene = "No laboratory environment loaded"
+	_status.text = "%s · completed native tick %d · %s" % [active_scene,int(state.get("tick",0)),"Paused" if state.get("paused",false) else "Playing"]
 	var last: Dictionary = state.get("last_intervention",{})
 	if not last.is_empty():
 		var receipt: Dictionary = last.get("receipt",{})

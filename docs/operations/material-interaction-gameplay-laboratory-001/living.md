@@ -63,7 +63,8 @@ comparisons; they do not replace the larger environments.
    automatic second repeat of the same configuration.
 6. Save the authored start for ordinary reuse. An authored recipe reopens the
    original seed habitat; it is not a saved evolved biological state or a
-   universal exact continuation format.
+   universal exact continuation format. The separate native continuation ZIPs
+   below preserve actual completed tick-8192 biological progress.
 
 The registered oak cut removes existing native cells; it does not command a
 fall or inject a response. Its final coordinates were selected after actual
@@ -497,6 +498,51 @@ The ignition reactivated a small region with smoke and combustion before it
 rested again. Render FPS, graphical frame pacing and ordinary Workbench tick
 scheduling remain the separate application-capture measurements.
 
+### Actual completed progress retained as native Worlds
+
+Four actual tick-8192 native states are now retained in
+[the living-state archive collection](../../../examples/material_gameplay_lab/living-states/README.md):
+one unassisted and one registered-intervention state for each habitat. Each ZIP
+contains the exact native `state.cyps`, source/runtime/configuration custody and
+replay instructions. All four ZIPs together are 268491 bytes; the underlying
+native payloads total 33007012 bytes. Compression is only an outer ZIP package,
+not a replacement native format.
+
+The existing native `export_physical_state` / `import_physical_state` bridge
+accepted **CYPS6** for the unchanged WaveFlow Worlds. After disk restoration into
+fresh native owners, completed tick, material census, stored Water sum,
+material-plane SHA-256, native/physical hashes and every reserialized native
+byte matched. Each original/restored pair then continued for 256 more ticks,
+with matching endpoints at 8256, 8320, 8384 and 8448. The archived file remains
+the original tick-8192 state. Its biological credit, developmental state and
+parent links are preserved, rather than reconstructed from visible IDs.
+
+ZIP extraction reproduced the native bytes exactly. Fresh Godot processes then
+reopened every extracted asset and matched the recorded uninterrupted witness
+through tick 8448. See the
+[continuation execution](evidence/living-native-v3-continuation.json),
+[ZIP custody](evidence/living-native-v3-continuation-packaging.json) and
+[fresh-process reopenings](evidence/living-native-v3-zip-reopen.json).
+CYSD1 export was also attempted and genuinely refused all four Wave Worlds
+without changing them. No Water-law switch or serializer extension was used.
+
+There is an important access limitation: the ordinary Workbench **Load start**
+route opens authored JSON/STRATA/generated/flattened starts and has no raw-CYPS
+importer. Pixelboats and PixelTanks saves have separate host-state contracts;
+these archives must not be renamed or wrapped as those formats. The existing
+native bridge and the documented replay script can reopen the progressed Worlds.
+Actual application screenshots remain separate evidence. An ordinary live
+habitat save/open action is a useful future workflow improvement supported by
+this successful native-continuation result.
+
+The first fresh-process comparison reported false census differences from
+JSON float versus native integer dictionary values. Physical hashes, material
+hashes and native bytes matched already. The small replay-helper correction
+compares each numeric count exactly, without rounding or tolerance. Its
+[initial apparatus receipt](evidence/living-native-v3-zip-reopen-initial-apparatus.json)
+is retained; it was not a native serialization defect and no saved native bytes
+were changed.
+
 ### Coverage and claims review
 
 The two authored starts place **16 of the 31 Megaflora species**. Each of those
@@ -527,6 +573,7 @@ separate resource and parent-direction state matters when reducing a witness.
 
 | Priority | Demonstrated basis | Recommended next work | Scope |
 |---|---|---|---|
+| High | Actual tick-8192 biological states survive native CYPS6 save/restore and further execution, but Workbench Load start does not open them. | Design a narrowly admitted ordinary live-habitat save/open workflow around the existing native continuation authority. Keep actor/host ownership explicit. | Demonstrated workflow gap; no new importer was added here. |
 | High | A 103-cell Oak cut produced substantial dependent retirement by 256 further ticks. | Reuse the Ruin as an ordinary pruning/clearance reference and preserve its pre/post captures when botanical rules change. Make surviving living tissue and depleted debris visually understandable. | Scenario and inspection value; no new mechanical authority implied. |
 | High | Two planned Willow cuts missed the intended plant; later clearance still did not restart it during the observed horizon. | Expose compact biological inspection such as tissue role, local credit and blocked/support state when future UI work is justified. This would help authors separate a blocked or exhausted plant from absent functionality. | Evidence-backed authoring need; exact cause of the small Willow remains unisolated. |
 | Medium | Fungal forms became distinct native scenery, then settled; one small support-severing alternative changed a large cap. | Reuse the Hollow for resource-bounded fungal architecture and repeat the severing variant before registering it as a second automated disturbance. | Creative opportunity, not a repeated finding yet. |
