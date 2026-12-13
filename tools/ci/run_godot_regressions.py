@@ -32,6 +32,7 @@ import water_dynamics_context
 import creative_gallery_context
 import m5_original_context
 import pixelboats_historical_context
+import verify_checkout_history
 from ci_json import loads_json
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,6 +56,7 @@ INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run
                 "tools/ci/pixelboats_historical_context.py",
                 "godot/tests/fixtures/pixelboats_cp05_voyage.json",
                 "tools/ci/strata_generated_imports.py",
+                "tools/ci/verify_checkout_history.py",
                 "tools/ci/ci_json.py", *m5_original_context.INPUT_SCOPES)
 
 
@@ -413,7 +415,7 @@ def build_shard_plan(cases: list[Case], shard_count: int) -> tuple[list[list[Cas
     canonical_order = {case.name: index for index, case in enumerate(cases)}
     shards: list[list[Case]] = [[] for _ in range(shard_count)]
     totals = [0.0] * shard_count
-    # Hosted plans select enough bins for <=16 cases. Explicit smaller local
+    # Hosted plans select enough bins for the source-pinned case capacity. Explicit smaller local
     # plans retain complete coverage with a correspondingly larger capacity.
     capacity = max(scheduling.MAX_CASES_PER_SHARD, math.ceil(len(cases) / shard_count))
     if any(not scheduling.finite_positive(case.weight) for case in cases):
@@ -1345,6 +1347,8 @@ def main() -> int:
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--runtime-artifact", type=Path,
                         help="Separate same-run Linux build artifact with source-sha.txt and runtime.sha256")
+    parser.add_argument("--verify-checkout-history", action="store_true",
+                        help="Verify exact tested source ancestry within the existing metadata allowance")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
     parser.add_argument(
@@ -1405,6 +1409,9 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
         return remaining
 
     source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=metadata_remaining()).strip()
+    if args.verify_checkout_history:
+        verify_checkout_history.verify_to_file(ROOT, os.environ.get("GITHUB_SHA", source_sha),
+            args.output / "acquisition/source-history.json", allowance_seconds=min(30, metadata_remaining()))
     os.environ["CYBERSAND_SOURCE_REVISION"] = source_sha
     runtime_qualification = None
     if args.runtime_artifact is not None:

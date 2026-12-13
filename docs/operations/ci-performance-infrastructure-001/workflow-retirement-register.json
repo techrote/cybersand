@@ -1,0 +1,108 @@
+{
+  "baseline_commit": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "qualification_tools_removed": [],
+  "replacements": [
+    {
+      "case_predicates_changed": false,
+      "historical_originals_preserved_in_git": true,
+      "new_exemptions": false,
+      "originals": [
+        {
+          "embedded_selector_lines": 49,
+          "embedded_selector_sha256": "94633b765ac15e4ca96f69dfe7727379ddbed991d6c87263c576dc5b7bd5b578",
+          "original_sha256": "480462e572e4c6ad8d2cd32be341d839e3c8557c3669a90f5a027f75e8ab02cd",
+          "path": ".github/workflows/native.yml",
+          "preserved_policy": {
+            "ignored_exact": [
+              ".github/pull_request_template.md",
+              "AGENTS.md",
+              "tools/ci/check_ci_provider_policy.py",
+              "tools/ci/test_ci_provider_policy.py"
+            ],
+            "ignored_prefixes": [
+              ".github/workflows/",
+              "docs/"
+            ]
+          }
+        },
+        {
+          "embedded_selector_lines": 45,
+          "embedded_selector_sha256": "e197031feeaf6423e08a849ecaf1a1a04296fac03abf545a7c46796ae95166e6",
+          "original_sha256": "30eddcc7c1e5e03cefcb3599afd2de71a171b91b1bbc89387208c82efa42152e",
+          "path": ".github/workflows/gdextension.yml",
+          "preserved_policy": {
+            "ignored_exact": [
+              ".github/pull_request_template.md",
+              "AGENTS.md",
+              "tools/ci/check_ci_provider_policy.py",
+              "tools/ci/test_ci_provider_policy.py"
+            ],
+            "ignored_prefixes": [
+              ".github/workflows/",
+              "docs/"
+            ]
+          }
+        }
+      ],
+      "replacement": "tools/ci/qualification_scope.py",
+      "responsibility": "ready-for-review Native/Godot source selection",
+      "semantic_mapping": "All original ignored prefixes and exact paths are identical. Each previous qualifying source path still requires full checks. Renames also include old paths; empty, malformed, truncated, changing or unauthenticated evidence now requires full qualification.",
+      "status": "replacement implemented; shared-workflow integration supplied to supervisor"
+    },
+    {
+      "case_predicates_changed": false,
+      "measurement_limit": "Observed duplicate-step cost at original source; no resulting-workflow causal speedup claimed.",
+      "observed_baseline": {
+        "canonical_artifact_bytes": 23827277,
+        "canonical_artifact_id": 16653737989,
+        "canonical_artifact_sha256": "b9ff8b2552e560cc9be766e97c97ae8155b3010bb3854dc2d7bff47913adf177",
+        "duplicate_artifact_bytes": 23827277,
+        "duplicate_artifact_id": 16653473802,
+        "duplicate_artifact_sha256": "1aa7e4822910feeeda555c0a412d434b1bf445476b28227d3580418ec3416f3c",
+        "duplicate_upload_completed_at": "2026-12-13T03:21:23Z",
+        "duplicate_upload_started_at": "2026-12-13T03:21:19Z",
+        "duplicate_upload_step_seconds": 4,
+        "job_id": 150910626490,
+        "run_id": 49055298608
+      },
+      "original_failed_evidence_removed": false,
+      "originals": [
+        {
+          "artifact_pattern": "native-candidate-linux-${run_id}-${run_attempt}",
+          "path": ".github/workflows/gdextension.yml",
+          "payload_directory": "build/linux-runtime/",
+          "retention_days": 90,
+          "step": "Retain source-matched Linux GDExtension candidate"
+        }
+      ],
+      "prospective_work_removed_per_equivalent_producer": {
+        "stored_bytes": 23827277,
+        "uploads": 1
+      },
+      "replacement": {
+        "artifact_pattern": "linux-runtime-${run_id}-${run_attempt}",
+        "custody": "Existing runtime_artifact immutable ID/digest outputs and downstream source/runtime checks retained",
+        "path": ".github/workflows/gdextension.yml",
+        "payload_directory": "build/linux-runtime/",
+        "retention_days": 90,
+        "step": "Publish Linux runtime for isolated regression shards"
+      },
+      "responsibility": "same-run Linux runtime distribution",
+      "semantic_mapping": "Both consecutive upload steps read the identical unchanged directory. The canonical artifact is already consumed by regression and custody. Active .github/tools source search finds no duplicate-name consumer. Different outer ZIP hashes are preserved as distinct historical artifacts; no binary reuse from a different source.",
+      "status": "independently reviewed source duplication; supervisor owns workflow removal"
+    }
+  ],
+  "retained_candidates": [
+    {
+      "paths": [
+        "tools/atlas_agent/__init__.py",
+        "tools/atlas_agent/fixtures/__init__.py"
+      ],
+      "reason": "Identical empty bytes serve distinct Python package identities; not redundant executable qualification."
+    }
+  ],
+  "review_date": "2026-12-13",
+  "schema": "cybersand-workflow-retirement-review-v1",
+  "unknown_disposition": "Retain pending caller, source, semantic-coverage and lifecycle review; static non-reference does not authorize removal.",
+  "whole_workflows_removed": []
+}

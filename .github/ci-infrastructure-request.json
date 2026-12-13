@@ -1,0 +1,6 @@
+{
+  "schema": "cybersand-ci-infrastructure-request-v1",
+  "revision": 1,
+  "purpose": "Bounded infrastructure controls, nine immutable artifact transfers, and matched original 32-case Linux/Windows scheduling probes",
+  "full_regression_qualification": false
+}

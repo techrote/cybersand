@@ -1,0 +1,181 @@
+name: CI infrastructure qualification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [maintenance/ci-performance-infrastructure-001]
+    # Explicit experiment requests avoid repeated campaigns for report edits.
+    paths: [.github/ci-infrastructure-request.json]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ci-infrastructure-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Check out exact infrastructure experiment
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate controls and original rejecting reducers
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/ci-infrastructure/controls
+          python -m pip install --disable-pip-version-check -r tools/requirements-ci-audit.txt
+          for suite in test_godot_job_plan test_godot_scheduling test_godot_regression_sharding test_godot_coverage_contract test_godot_recovery_plan test_verify_linux_godot_shards test_verify_windows_godot_shards test_windows_godot_regressions test_download_godot_custody test_performance_history test_godot_attempt_custody test_verify_checkout_history test_checkout_history_metadata test_materialize_lfs test_godot_timeout_diagnostics test_qualification_scope test_workflow_inventory test_godot_schedule_probe test_compare_godot_schedule_probe; do
+            python "tools/ci/$suite.py" 2>&1 | tee "build/ci-infrastructure/controls/$suite.log"
+          done
+          python tools/ci/check_ci_provider_policy.py
+          python tools/ci/check_ci_scheduling_policy.py --output build/ci-infrastructure/controls/workflow-policy.json
+      - name: Compare matched authenticated artifact transfers
+        timeout-minutes: 21
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/artifact_transfer_probe.py --output build/ci-infrastructure/transfers
+      - name: Prove preservation of the original complete case contracts
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/godot_job_plan.py --output build/ci-infrastructure/execution-plan.json
+          python tools/ci/godot_coverage_contract.py --before build/ci-infrastructure/transfers/reference-plan.json --after build/ci-infrastructure/execution-plan.json --expected-before-source 2098e050f3222287516aea546788e7e70efbaed4 --expected-after-source "$GITHUB_SHA" --reference-976 --output build/ci-infrastructure/coverage-preservation.json
+      - name: Retain control failures and matched measurement receipts
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-infrastructure-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/ci-infrastructure/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux-probe:
+    needs: controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        capacity: [16, 32]
+    steps:
+      - name: Prepare exact Git source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - name: Check out complete ancestry of exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2147483647
+          fetch-tags: false
+          lfs: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify complete source history and hydrate exact retained runtimes
+        timeout-minutes: 5
+        run: |
+          python tools/ci/verify_checkout_history.py --source-sha "$GITHUB_SHA" --output build/probe-acquisition/source-history.json
+          python tools/ci/materialize_lfs.py --allowance-seconds 240 --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output build/probe-acquisition/runtime
+      - name: Acquire pinned official Linux engine
+        timeout-minutes: 4
+        run: |
+          curl --fail --location --retry 2 --retry-max-time 150 --connect-timeout 15 --max-time 45 --output "$RUNNER_TEMP/godot-linux.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/probe-godot"
+          chmod +x "$RUNNER_TEMP/probe-godot/Godot_v4.7-stable_linux.x86_64"
+      - name: Execute the same original 32 cases with explicit partition capacity
+        timeout-minutes: 150
+        run: python tools/ci/godot_schedule_probe.py --capacity ${{ matrix.capacity }} --godot "$RUNNER_TEMP/probe-godot/Godot_v4.7-stable_linux.x86_64" --godot-archive "$RUNNER_TEMP/godot-linux.zip" --output build/schedule-probe
+      - name: Retain original logs and scoped Linux receipt
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-schedule-linux-${{ matrix.capacity }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/schedule-probe/
+            build/probe-acquisition/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-probe:
+    needs: controls
+    runs-on: windows-2022
+    timeout-minutes: 190
+    defaults:
+      run:
+        shell: bash
+    env:
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        capacity: [16, 32]
+    steps:
+      - name: Prepare exact source bytes and Windows long paths
+        timeout-minutes: 1
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - name: Check out complete ancestry of exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2147483647
+          fetch-tags: false
+          lfs: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify complete source history and hydrate exact retained runtimes
+        timeout-minutes: 5
+        run: |
+          python tools/ci/verify_checkout_history.py --source-sha "$GITHUB_SHA" --output build/probe-acquisition/source-history.json
+          python tools/ci/materialize_lfs.py --allowance-seconds 240 --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --output build/probe-acquisition/runtime
+      - name: Acquire pinned official Windows engine
+        timeout-minutes: 4
+        run: curl --fail --location --retry 2 --retry-max-time 150 --connect-timeout 15 --max-time 45 --output "$RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Execute the same original 32 cases with explicit partition capacity
+        timeout-minutes: 150
+        run: python tools/ci/godot_schedule_probe.py --capacity ${{ matrix.capacity }} --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output build/schedule-probe
+      - name: Retain original logs and scoped Windows receipt
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-schedule-windows-${{ matrix.capacity }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/schedule-probe/
+            build/probe-acquisition/
+          if-no-files-found: error
+          retention-days: 90

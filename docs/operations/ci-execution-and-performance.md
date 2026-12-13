@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-13
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -73,11 +73,37 @@ The [hosted job limit](https://docs.github.com/en/actions/reference/limits) rema
 six hours; an individual case that cannot fit or an oversized matrix is rejected.
 
 The 24-shard observation was not a safety limit. The source-derived matrix may
-grow to the hosted 256-job matrix limit while retaining the 16-case shard
-capacity, expected-cost target, unchanged full watchdogs and eight concurrent
-jobs per platform. A failed execution plan must leave both required coverage
+grow to the hosted 256-job matrix limit. The admitted #976 foundation has 2,103
+Linux and 2,067 applicable Windows cases, originally planned in 132 and 130
+shards with a 16-case capacity. The Draft/HOLD
+[CI infrastructure increment](ci-performance-infrastructure-001/README.md)
+raises capacity to 32 while preserving every original execution contract and
+reserving capacity around the longest indivisible fixtures. Its current plan
+uses 67 Linux and 66 Windows shards. These counts are source-derived observations,
+not hard-coded qualification totals or measured campaign speedups. The two
+canonical matrices retain their already-authorized limit of 20 concurrent jobs
+per platform. A failed execution plan must leave both required coverage
 aggregates failed with an explicit missing-plan diagnostic; it cannot become a
 successful skipped gate.
+
+### Complete tested-source ancestry and bounded recovery
+
+The Draft/HOLD infrastructure increment checks out the exact tested SHA with
+`fetch-depth: 2147483647` and `fetch-tags: false`. The pinned checkout action
+selects the tested commit; Git's infinite-depth request retains its full parent
+graph without fetching unrelated branch/tag histories. The independent
+[`verify_checkout_history.py`](../../tools/ci/verify_checkout_history.py) reader
+rejects shallow/incomplete graphs, a different tested SHA, grafts and replacement
+refs. The canonical runners execute it inside their existing shared metadata
+budget. Original material compatibility ancestry and historical-blob checks
+still run. A PR API head is not interchangeable with its tested merge checkout.
+
+The [recovery guide](ci-performance-infrastructure-001/regression-planning.md)
+identifies the exact original populations needing attention. A witnessed checkout
+failure before any case starts can justify a bounded producer renewal. Failed
+case, runtime or provenance checks remain investigation blockers. This planner
+is advisory: authenticated custody and the original full platform reducers
+remain required, and previous failed executions retain their original status.
 
 ### Exact runtime acquisition in large campaigns
 
@@ -86,6 +112,11 @@ Required Godot shard and Art-smoke consumers use
 successful prerequisite's immutable artifact ID, upload SHA-256, actual
 producer attempt and checkout source. The reader authenticates the current run,
 artifact name, provider digest and byte count before bounded atomic extraction.
+The Draft/HOLD infrastructure increment overlaps up to four independent artifact
+transfers under the same absolute collection deadline. It retains deterministic
+receipts and publishes the whole extraction set only after every member passes;
+a failed member discards the unpublished set. Singleton runtime and plan reads
+remain serial. The library's serial mode is retained for matched comparison.
 It keeps the API head distinct from a tested PR merge checkout. A retained
 successful producer may belong to an earlier attempt of the same run; its source,
 name and digest must still match. Original native and Rapier installation guards

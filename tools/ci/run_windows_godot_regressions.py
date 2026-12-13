@@ -52,6 +52,7 @@ INPUT_SCOPES = (
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",
     "tools/ci/godot_scheduling.py", "tools/ci/godot_scheduling_profile.json",
     "tools/ci/performance_history.py",
+    "tools/ci/verify_checkout_history.py",
     "tools/ci/play_execution_contract.py",
     "tools/ci/verify_play_life010.py", "tools/ci/verify_play_input011.py",
     "tools/ci/verify_play_life011.py", "tools/lcb/policy_contract.py",
@@ -328,6 +329,8 @@ def main() -> int:
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--native-candidate", type=Path,
                         help="same-run source-built candidate directory; retained provenance stays unchanged")
+    parser.add_argument("--verify-checkout-history", action="store_true",
+                        help="Verify exact tested source ancestry within the existing metadata allowance")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
     parser.add_argument("--architecture-arm", choices=("original", "observed"),
@@ -361,6 +364,9 @@ def main() -> int:
             raise RuntimeError("This gate requires actual Windows execution")
         with metadata_budget():
             source = git(ROOT, "rev-parse", "HEAD").decode().strip()
+            if args.verify_checkout_history:
+                runner.verify_checkout_history.verify_to_file(ROOT, args.expected_source_sha,
+                    output / "acquisition/source-history.json", allowance_seconds=min(30, metadata_remaining()))
             if source != args.expected_source_sha:
                 raise RuntimeError("Windows checkout differs from the workflow's tested Git commit")
             report.update({"source_commit": source, "source_tree": git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()})

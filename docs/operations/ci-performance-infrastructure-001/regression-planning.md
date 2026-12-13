@@ -1,0 +1,186 @@
+---
+title: Regression planning and bounded recovery increment
+status: Current
+document-kind: evidence
+scope: Source-bound case-preservation and local infrastructure controls for the post-976 CI consolidation; no complete candidate runtime admission
+canonical-for: [ci-infrastructure-001-regression-evidence]
+last-reviewed: 2026-12-13
+related-documents: [../ci-execution-and-performance.md, ../github-development-and-release.md]
+---
+
+# Regression planning and bounded recovery increment
+
+**13 December 2026; experimental, Draft/HOLD.** This specialist increment starts
+at admitted main `521cf16d94e16e49811fd4707556b96fcc642c36`. The implementation
+checkpoint is `75e1006feb9b586662a5aad918b84cfa40ff4fec`, tree
+`964a84f9a0d0556a1c9a0e06a25db260366c6ce9`. Parent integration and its resulting
+hosted qualification have separate identities.
+
+## Scheduling change and exact preserved population
+
+[`godot_scheduling.py`](../../../tools/ci/godot_scheduling.py) raises the
+source-pinned maximum from 16 to 32 cases per hosted shard. Every case retains
+its separate Godot process, private profile, flags, full watchdog, terminal
+predicates and original log checks. The source-derived planner still preserves
+the registered producer/reopen groups and the complete platform populations.
+It reserves enough bins to avoid adding a cheap-case tail behind a longest
+indivisible fixture that already exceeds the ordinary 300-second planning target.
+
+| Applicable platform | Original cases | Original shards | Candidate shards | Original critical estimate | Candidate critical estimate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Linux | 2,103 | 132 | 67 | 1,140.75 s | 1,125 s |
+| Windows | 2,067 | 130 | 66 | 1,128.75 s | 1,125 s |
+| Total | 4,170 | 262 | 133 | Not additive | Not additive |
+
+This removes **129 planned producer jobs, 49.24%**, without removing a case.
+The critical figures are scheduling estimates, not observed runtime speedups.
+The same case execution work remains; the intended saving is repeated checkout,
+runtime acquisition, metadata verification and clean project import. Actual
+runner cost and end-to-end latency require the parent mission's matched hosted
+measurements. Larger shards also increase the individual renewal population
+from at most 16 to at most 32 cases; they do not relax failure accounting.
+
+The original plan came from [Godot run 49055298608](https://github.com/techrote/cybersand/actions/runs/49055298608),
+artifact `16653606374`. Its actual PR checkout is
+`2098e050f3222287516aea546788e7e70efbaed4`, tree
+`d439bdd8d2e380bc6ef3feed17f3b437e688e8d8`; the API head is separately
+`5e974afa9631dfd48d84cf657226230af219c56d`. The plan ZIP SHA-256 is
+`c0f63f94a5bbb3aa0e2e72b45dbb3a05a668380158b31abb493f60dd5741f7a8`;
+the extracted `execution-plan.json` SHA-256 is
+`b30dc80bb5b9bb0cf74face46b9fe9c8bad23d017310aecc2bb74288fcfa16bc`.
+
+[The complete preservation mapping](regression-coverage-preservation.json)
+records all 4,170 case contracts, original/candidate assignments and source
+identities. [`godot_coverage_contract.py`](../../../tools/ci/godot_coverage_contract.py)
+compares case names, execution flags, deadlines, display predicates and execution
+policy independently of scheduling estimates and shard placement. It rejects
+missing, extra, duplicated or changed cases, wrong source identities and split
+or reordered producer/reopen units. Its `qualification_status=not_evaluated`
+is deliberate: a contract map does not authenticate runtime execution or prove
+unchanged test implementation bytes. Independent source review and the original
+platform evidence reducers remain necessary.
+
+```sh
+python3 tools/ci/godot_job_plan.py --output build/candidate-plan.json
+python3 tools/ci/godot_coverage_contract.py \
+  --before build/original-execution-plan.json --after build/candidate-plan.json \
+  --expected-before-source ORIGINAL_CHECKOUT_SHA \
+  --expected-after-source CANDIDATE_CHECKOUT_SHA --reference-976 \
+  --output build/coverage-preservation.json
+```
+
+## Bounded same-run recovery
+
+[`godot_recovery_plan.py`](../../../tools/ci/godot_recovery_plan.py) reads the
+complete captured Actions run/job/artifact inventory and the original, explicitly
+hash-pinned execution plan. It preserves the run's conclusion and every failed,
+cancelled or timed-out job. It proposes exact job IDs only for observed checkout
+failures before any case execution, or successful producers whose original
+artifacts are missing/expired. A started or ambiguous case failure remains an
+investigation blocker. Earlier harness, runtime identity, ABI or unknown setup
+failures are not inferred to be transient acquisition failures. Missing
+plan/runtime custody blocks that reuse route.
+Wrong source/platform inventories, ambiguous producers and inconsistent artifact
+metadata fail closed. The tool is read-only and never dispatches a workflow.
+
+On the original published-head inventory it identifies exactly Linux shard 122
+(job `150912624782`) and Windows shard 90 (job `150912422733`): **two producers,
+32 cases**, retaining the other 260 successful producer metadata records. It
+keeps the original failed aggregate records. This reproduces the scope of the
+historical checkout incident; it does not undo the already completed #976
+composite admission or request another run of that admitted campaign.
+
+```sh
+python3 tools/ci/godot_recovery_plan.py \
+  --inventory build/complete-actions-inventory.json \
+  --execution-plan build/original-execution-plan.json \
+  --plan-sha256 ORIGINAL_EXTRACTED_PLAN_SHA256 \
+  --source ORIGINAL_CHECKOUT_SHA --repository techrote/cybersand \
+  --run-id ORIGINAL_RUN_ID --attempt CURRENT_ATTEMPT \
+  --output build/recovery-plan.json
+```
+
+The inventory contains `run`, every `jobs` page and every `artifacts` page,
+with repository identity in the original run or an exact `api_root`/run URL.
+Capture it through authenticated GitHub reads and retain the downloaded plan's
+provider/ZIP custody separately. The suggested `gh run rerun --job` commands
+are proposals, not proof of permission or successful execution. GitHub may also
+renew dependent aggregate jobs. After any renewal, the unchanged
+`godot_attempt_custody.py`, artifact reader and Linux/Windows coverage reducers
+must authenticate actual runtime bytes, original logs, source-derived case
+contracts and successful natural completion. Metadata success never substitutes
+for those predicates. Cross-run source-equivalent composite admission remains
+separately reviewed; this helper does not invent a general cross-run waiver.
+
+## Reading the bounded hosted comparison
+
+The separate infrastructure probe executes the same registered 32 cases with
+capacity 16 (two clean-import groups) and capacity 32 (one clean-import group).
+Each case retains its original process, isolated profile, command, predicate
+and watchdog. Both groups in the capacity-16 arm share one job; the two arms
+execute on separate genuine hosted runners. This is one paired observation
+within a matched hardware cohort, not a controlled same-machine experiment.
+
+After authenticated artifact download, keep each original `probe.json` beside
+its `group-*` directories and run:
+
+```sh
+python3 tools/ci/compare_godot_schedule_probe.py \
+  --before build/observed-16/probe.json \
+  --after build/observed-32/probe.json \
+  --source ACTUAL_TESTED_SHA --run-id ORIGINAL_RUN_ID --attempt ORIGINAL_ATTEMPT \
+  --platform linux --output build/linux-scheduling-comparison.json
+```
+
+Use `--platform windows` for the genuine Windows receipts. The reader validates
+recorded producer paths on either local platform. It checks the expected source
+Git tree, run/attempt/job identity, original runtime producer manifests, relevant
+input and policy equality, exact case population, actual engine-launch counts,
+and original raw-log terminal predicates. Missing, corrupt, failed or mismatched
+evidence produces a blocked result. It will not overwrite a prior output.
+
+The result separates import process time, original case process time and other
+probe time. Different CPU/image/platform cohorts preserve the individual
+measurements but block a relative performance claim. The comparison does not
+measure the additional checkout, runtime acquisition or artifact transfer that
+separate production jobs would require. Those savings need the separately
+reported campaign baseline and must remain identified as projections. Neither
+this paired observation nor matching hashes alone authenticates a GitHub
+producer; retain the provider artifact identity and verified archive digest.
+
+## Executed controls and unresolved limits
+
+Local Linux controls executed the exact implementation bytes at the checkpoint:
+16 planner, 10 scheduling, 122 runner/sharding, seven preservation, 11 recovery,
+17 Linux reducer and 58 Windows reducer tests. Of the 241 controls, **240 passed
+and one was platform-inapplicable**: the existing
+`SnapshotTests.test_windows_snapshot_has_actual_per_thread_state_without_a_debugger`
+requires a real Windows host. The Windows evidence-reader controls executed as
+Python tests on Linux; they are not Windows application execution.
+
+After independent review, the preservation controls increased to eight and
+recovery controls to 12, all passing. The probe receipt reader has 11 passing
+controls and its separate comparator has nine, including a synthetic Windows
+path portability control. These reader fixtures are adverse controls, not
+application qualification or evidence of Windows execution.
+
+The unchanged reducer controls reject wrong runtime/source identities, missing
+cases and manifests, corrupted logs, changed timeouts, false pass footers,
+nonzero exits, unjustified skips and replacing rendered predicates with headless
+execution. The new controls additionally reject altered execution plans,
+dependency-unit splits, incorrect platform substitutions and inappropriate
+automatic retries of actual test failures.
+
+No native binaries, product source, fixture predicates, execution-policy values
+or historical failures were modified. The source-sensitive runtime checks remain
+authoritative. Actual hosted comparison and independent review remain required;
+this note does not admit the new full 4,170-case schedule by inspection.
+
+A separate current orchestration issue remains visible:
+`test_megaflora_performance_app.gd` inherits its support from
+`test_megaflora002_app.gd`, but direct-text discovery assigns the 1,200-second
+graphical outer watchdog while its growth operation permits 1,800 seconds before
+cut/recovery/reopen. The published case did pass; that success does not eliminate
+the inconsistent parent/child relationship. This increment changes neither
+deadline. Any later repair must preserve the original physical operations and
+internal predicates and declare its orchestration-contract delta separately.

@@ -5,6 +5,7 @@ The REST artifact-ID endpoint has no run-list pagination boundary. Selection
 and coverage remain owned by godot_attempt_custody and the platform verifiers.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import io
 import json
@@ -13,6 +14,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 import tempfile
+import threading
 import zipfile
 
 import execution_policy
@@ -22,6 +24,7 @@ from performance_history import GitHub, strict_json
 MAX_ARCHIVE = 256 * 1024 * 1024
 MAX_EXPANDED = 1024 * 1024 * 1024
 MAX_MEMBERS = 65536
+MAX_WORKERS = 4
 PRODUCER_PREFIXES = ("linux-runtime", "native-candidate-windows", "windows-lfs-runtime")
 
 
@@ -60,7 +63,7 @@ def extract(data, destination):
         return files
 
 
-def download(client, repository, custody, group, destination, *, run_id, source, attempt):
+def download(client, repository, custody, group, destination, *, run_id, source, attempt, workers=1):
     require(bool(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)), "Invalid repository")
     require(custody.get("schema") == "godot-artifact-custody-v1" and
             custody.get("run_id") == run_id and custody.get("source_sha") == source and
@@ -69,27 +72,54 @@ def download(client, repository, custody, group, destination, *, run_id, source,
     require(group in ("runtime", "plan", "shards"), "Unknown custody group")
     rows = list(custody["shards"].values()) if group == "shards" else [custody[group]]
     receipts = download_artifacts(client, repository, rows, destination, run_id=run_id,
-                                  separate_directories=group == "shards")
+                                  separate_directories=group == "shards", workers=workers)
     return {"schema": "godot-direct-artifact-download-v1", "run_id": run_id,
             "source_sha": source, "consumer_attempt": attempt, "group": group, "artifacts": receipts}
 
 
-def download_artifacts(client, repository, rows, destination, *, run_id, separate_directories=False):
-    """Acquire explicitly authenticated IDs; caller owns source/selection scope."""
+def download_artifacts(client, repository, rows, destination, *, run_id, separate_directories=False,
+                       workers=1):
+    """Acquire exact IDs with bounded overlap and atomic whole-set publication.
+
+    Receipts retain the caller's order, independent of transfer completion order.
+    The serial library default is retained; the CLI overlaps up to four shard
+    transfers. Workers have independent HTTP openers and share the caller's
+    original absolute deadline. A failure cancels queued work, waits for owned
+    active work and discards the complete unpublished staging directory.
+    """
     require(bool(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)), "Invalid repository")
     require(isinstance(run_id, str) and re.fullmatch(r"[1-9][0-9]*", run_id), "Invalid artifact run ID")
+    require(type(workers) is int and 1 <= workers <= MAX_WORKERS, "Invalid artifact worker bound")
     require(rows and len({row["artifact_id"] for row in rows}) == len(rows), "Missing or aliased artifact IDs")
     require(separate_directories or len(rows) == 1, "Multiple artifacts require separate directories")
+    names = set()
+    for row in rows:
+        require(type(row.get("artifact_id")) is int and row["artifact_id"] > 0, "Invalid artifact ID")
+        name = row.get("name")
+        require(isinstance(name, str) and bool(re.fullmatch(r"[A-Za-z0-9_.-]+", name)) and
+                name not in (".", ".."), "Invalid artifact directory name")
+        require(name.casefold() not in names, "Aliased artifact directory names")
+        names.add(name.casefold())
+    worker_count = min(workers, len(rows))
+    require(worker_count == 1 or callable(getattr(client, "fork", None)),
+            "Parallel artifact client must preserve the collection deadline when forked")
     require(not destination.exists(), "Artifact destination already exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    receipts = []
+    receipts = [None] * len(rows)
+    local = threading.local()
     with tempfile.TemporaryDirectory(prefix="godot-artifact-", dir=destination.parent) as temporary:
         stage = Path(temporary) / "payload"
         stage.mkdir()
-        for row in rows:
-            artifact_id = row.get("artifact_id")
-            require(type(artifact_id) is int and artifact_id > 0, "Invalid artifact ID")
-            metadata = client.json(f"/repos/{repository}/actions/artifacts/{artifact_id}")
+
+        def acquire(row):
+            if worker_count == 1:
+                reader = client
+            else:
+                if not hasattr(local, "client"):
+                    local.client = client.fork()
+                reader = local.client
+            artifact_id = row["artifact_id"]
+            metadata = reader.json(f"/repos/{repository}/actions/artifacts/{artifact_id}")
             workflow = metadata.get("workflow_run") or {}
             digest = row.get("artifact_digest")
             size = metadata.get("size_in_bytes")
@@ -99,16 +129,29 @@ def download_artifacts(client, repository, rows, destination, *, run_id, separat
                     isinstance(digest, str) and re.fullmatch(r"sha256:[0-9a-f]{64}", digest) and
                     metadata.get("digest") == digest and type(size) is int and 0 < size <= MAX_ARCHIVE,
                     "Artifact metadata differs from authenticated custody")
-            data = client.request(f"/repos/{repository}/actions/artifacts/{artifact_id}/zip", limit=MAX_ARCHIVE)
+            data = reader.request(f"/repos/{repository}/actions/artifacts/{artifact_id}/zip", limit=MAX_ARCHIVE)
             require(len(data) == size and "sha256:" + hashlib.sha256(data).hexdigest() == digest,
                     "Artifact archive size or SHA-256 mismatch")
             name = row["name"]
-            require(bool(re.fullmatch(r"[A-Za-z0-9_.-]+", name)) and name not in (".", ".."),
-                    "Invalid artifact directory name")
             target = stage / name if separate_directories else stage
             files = extract(data, target)
-            receipts.append({"artifact_id": artifact_id, "name": name, "sha256": digest[7:],
-                             "bytes": size, "files": files})
+            return {"artifact_id": artifact_id, "name": name, "sha256": digest[7:],
+                    "bytes": size, "files": files}
+
+        if worker_count == 1:
+            receipts = [acquire(row) for row in rows]
+        else:
+            pool = ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix="godot-artifact")
+            futures = {}
+            try:
+                futures = {pool.submit(acquire, row): index for index, row in enumerate(rows)}
+                for future in as_completed(futures):
+                    receipts[futures[future]] = future.result()
+            finally:
+                # Never delete staging while an owned worker can still write it.
+                # Active reads retain the same original deadline; queued reads
+                # have no entitlement to run after any integrity failure.
+                pool.shutdown(wait=True, cancel_futures=True)
         stage.rename(destination)
     return receipts
 
@@ -162,12 +205,15 @@ def main():
     parser.add_argument("--producer-source")
     parser.add_argument("--destination", type=Path, required=True)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--workers", type=int, default=MAX_WORKERS,
+                        help="Independent shard transfers (1..4; default 4); singletons stay serial")
     args = parser.parse_args()
     producer_values = (args.producer_prefix, args.producer_digest, args.producer_attempt, args.producer_source)
     require((args.custody is not None and args.group is not None and all(v is None for v in producer_values)) or
             (args.producer_id is not None and args.group is None and all(v is not None for v in producer_values)),
             "Select complete aggregate custody or exact prerequisite outputs, never a mixture")
-    # A complete 34/36-shard cohort shares the established dependency allowance.
+    require(1 <= args.workers <= MAX_WORKERS, "Invalid artifact worker bound")
+    # A complete source-derived cohort shares the established dependency allowance.
     # Singletons keep the ordinary operation allowance; no gameplay gate changes.
     budget = "dependency_prepare_seconds" if args.group == "shards" else "operation_seconds"
     client = GitHub(os.environ["GITHUB_TOKEN"], timeout=execution_policy.watchdog_seconds(budget))
@@ -175,7 +221,8 @@ def main():
                "attempt": os.environ["GITHUB_RUN_ATTEMPT"]}
     if args.custody is not None:
         receipt = download(client, os.environ["GITHUB_REPOSITORY"],
-                           strict_json(args.custody.read_bytes()), args.group, args.destination, **current)
+                           strict_json(args.custody.read_bytes()), args.group, args.destination,
+                           workers=args.workers, **current)
     else:
         receipt = download_producer(client, os.environ["GITHUB_REPOSITORY"], args.destination,
                                     artifact_id=args.producer_id, prefix=args.producer_prefix,
@@ -184,7 +231,9 @@ def main():
     output = args.receipt or args.destination.with_name(args.destination.name + "-downloads.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Downloaded {len(receipt['artifacts'])} exact {receipt['group']} artifact(s); SHA-256 and ZIP verified")
+    workers = min(args.workers, len(receipt["artifacts"])) if args.custody is not None else 1
+    print(f"Downloaded {len(receipt['artifacts'])} exact {receipt['group']} artifact(s); "
+          f"SHA-256 and ZIP verified; transfer_workers={workers}, shared_collection_deadline=true")
 
 
 if __name__ == "__main__":

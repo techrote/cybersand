@@ -51,9 +51,9 @@ class HostedBudgetTests(unittest.TestCase):
                     + result["aggregate_headroom_seconds"], result["job_minutes"] * 60)
 
     def test_growing_inventory_can_require_more_than_24_shards(self):
-        cases = [runner.Case(str(i), (), 1200, 15) for i in range(400)]
+        cases = [runner.Case(str(i), (), 1200, 15) for i in range(800)]
         result = subject.plan(cases, platform="linux")
-        self.assertEqual(result["shard_count"], 25)
+        self.assertEqual(result["shard_count"], 40)
         self.assertEqual(Counter(row["name"] for shard in result["shards"] for row in shard["cases"]),
                          Counter(case.name for case in cases))
         self.assertTrue(all(0 < len(shard["cases"]) <= scheduling.MAX_CASES_PER_SHARD
@@ -61,7 +61,7 @@ class HostedBudgetTests(unittest.TestCase):
         self.assertTrue(all(shard["largest_case_allowance_seconds"] == subject.case_allowance(cases[0])
                             for shard in result["shards"]))
         for shard in result["shards"]:
-            self.assertEqual(len(shard["cases"]), 16)
+            self.assertEqual(len(shard["cases"]), 20)
             self.assertTrue(all(row["timeout_seconds"] == 1200 for row in shard["cases"]))
 
     def test_cannot_shorten_a_child_to_fit_a_small_parent(self):
@@ -89,7 +89,7 @@ class HostedBudgetTests(unittest.TestCase):
         result = subject.plan(cases, platform="linux")
         estimates = [shard["estimated_seconds"] for shard in result["shards"]]
         self.assertLessEqual(max(estimates) - min(estimates), 15)
-        self.assertEqual(result["shard_count"], 15)
+        self.assertEqual(result["shard_count"], 12)
 
     def test_indivisible_component_sets_target_not_largest_single_case(self):
         cases = [runner.Case("test_batch_lab_provider", ("provider",), 3940, 200),
@@ -113,14 +113,19 @@ class HostedBudgetTests(unittest.TestCase):
         result = subject.plan(cases, platform="linux")
         self.assertEqual(result["shard_count"], 2)
         self.assertEqual(result["expected_case_seconds"], 1665)
-        self.assertTrue(all(len(shard["cases"]) == 16 for shard in result["shards"]))
+        self.assertEqual(sorted(len(shard["cases"]) for shard in result["shards"]), [1, 31])
+        self.assertEqual(result["expected_critical_shard_seconds"], 1200)
         self.assertEqual(sum(c["timeout_seconds"] for s in result["shards"] for c in s["cases"]), 3940 + 31 * 1200)
-        # New ordinary cases still force another complete shard at capacity.
+        # Fill the ordinary bin; the next case must not collect behind the long
+        # fixture, even though that bin's numerical case capacity is unused.
         cases.append(runner.Case("new_unknown", (), 1200, scheduling.UNKNOWN_SECONDS))
         extended = subject.plan(cases, platform="linux")
+        self.assertEqual(extended["shard_count"], 2)
+        cases.append(runner.Case("next_unknown", (), 1200, scheduling.UNKNOWN_SECONDS))
+        extended = subject.plan(cases, platform="linux")
         self.assertEqual(extended["shard_count"], 3)
-        self.assertEqual(sum(len(s["cases"]) for s in extended["shards"]), 33)
-        self.assertTrue(all(len(s["cases"]) <= 16 for s in extended["shards"]))
+        self.assertEqual(sum(len(s["cases"]) for s in extended["shards"]), 34)
+        self.assertTrue(all(len(s["cases"]) <= scheduling.MAX_CASES_PER_SHARD for s in extended["shards"]))
 
     def test_indivisible_estimate_cannot_overrun_execution_boundary(self):
         cases = [runner.Case("test_batch_lab_provider", (), 3940, 8000),
@@ -154,7 +159,7 @@ class HostedBudgetTests(unittest.TestCase):
         cases = [runner.Case("heavy" + str(i), (), 3940, 300) for i in range(16)]
         cases += [runner.Case("cheap" + str(i), (), 1200, 1) for i in range(240)]
         result = subject.plan(cases, platform="linux")
-        self.assertLessEqual(max(len(shard["cases"]) for shard in result["shards"]), 16)
+        self.assertLessEqual(max(len(shard["cases"]) for shard in result["shards"]), scheduling.MAX_CASES_PER_SHARD)
         self.assertEqual(sum(len(shard["cases"]) for shard in result["shards"]), 256)
 
     def test_expensive_case_keeps_watchdog_and_others_are_distributed(self):
