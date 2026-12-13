@@ -22,7 +22,7 @@ const expected=JSON.parse(readFileSync(join(output,'served-build-info.json'),'ut
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const report={schema:'cybersand-browser-render-diagnostic-v1',status:'running',qualification_pass:false,
   application_scope:'Sealed source-matched application. Presentation-only experiment; original smoke qualification is unchanged.',
-  measurement_scope:'Observer and Main/native phase costs are subsamples, not GPU completion. RAF, process callbacks and native ticks have separate clocks. Screenshot waits are excluded from each sampled observation window. Driver comparisons across hosted runners are not matched physical hardware.',
+  measurement_scope:'Observer and Main/native phase costs are subsamples, not GPU completion. RAF, process callbacks and native ticks have separate clocks. Workbench screenshots are deferred until every measurement and resize has finished, so capture cleanup cannot overlap a later viewport arm. Driver comparisons across hosted runners are not matched physical hardware.',
   driver_requested:driver,headed,effects_requested:effects,presentation_requested:presentation,harness_sha256:sha256(readFileSync(new URL(import.meta.url))),
   presentation_selector_sha256:sha256(readFileSync(new URL('presentation_selection.mjs',import.meta.url))),
   workbench_navigation_sha256:sha256(readFileSync(new URL('workbench_navigation.mjs',import.meta.url))),
@@ -35,7 +35,7 @@ async function bounded(promise,label,maximum=60000){
   finally{clearTimeout(timer);}
 }
 let browser,page,fixture,originalEffects,viewportChanged=false;
-let closing=false,phase='startup';
+let closing=false,phase='startup',unsettledCapture=false;
 const state=()=>bounded(page.evaluate(()=>window.cybersand),'read observer');
 function stamp(value){return {generation:value.native?.generation,tick:value.native?.tick,
   simulation_revision:value.native?.simulation_revision,extent:value.extent,paint_actions:value.workbench?.paint_actions};}
@@ -73,11 +73,37 @@ async function snapshot(){
   }),'presentation snapshot');
 }
 async function capture(label){
-  const began=performance.now();
-  try{const file=label+'.png',bytes=await bounded(page.screenshot({path:join(output,file),timeout:Math.min(15000,remaining())}),'diagnostic screenshot',16000);
+  const began=performance.now();let settled=false;
+  try{const file=label+'.png';
+    const operation=page.screenshot({path:join(output,file),timeout:Math.min(15000,remaining())})
+      .finally(()=>{settled=true;});
+    const bytes=await bounded(operation,'diagnostic screenshot',16000);
     report.screenshots.push({label,file,sha256:sha256(bytes),elapsed_ms:performance.now()-began,status:'captured'});
-  }catch(error){report.screenshots.push({label,status:'unavailable',elapsed_ms:performance.now()-began,error:String(error)});}
+  }catch(error){unsettledCapture=!settled;
+    report.screenshots.push({label,status:'unavailable',elapsed_ms:performance.now()-began,
+      operation_settled:settled,error:String(error)});}
   save();
+  if(unsettledCapture)throw new Error('Screenshot operation did not settle; subsequent measurements and viewport mutations are refused');
+}
+function viewportMatches(sample,wanted){
+  return isDeepStrictEqual(sample.browser.window_pixels,wanted)&&
+    isDeepStrictEqual(sample.browser.canvas_pixels,wanted)&&
+    isDeepStrictEqual(sample.state.viewport,wanted)&&sample.browser.device_pixel_ratio===1;
+}
+async function resizeViewport(width,height,maximum=30000){
+  if(unsettledCapture)throw new Error('Cannot resize while screenshot cleanup is unresolved');
+  const before=await state();viewportChanged=true;
+  await bounded(page.setViewportSize({width,height}),'resize browser viewport',maximum);
+  report.actions.push({kind:'browser-viewport',pixels:[width,height],phase,elapsed_ms:performance.now()-started});save();
+  await waitState(({sequence,width,height})=>{
+    const canvas=document.querySelector('canvas'),view=window.cybersand?.viewport;
+    return window.cybersand?.observation_clock?.sequence>sequence&&innerWidth===width&&innerHeight===height&&
+      canvas?.width===width&&canvas?.height===height&&view?.[0]===width&&view?.[1]===height&&devicePixelRatio===1;
+  },{sequence:before.observation_clock.sequence,width,height},maximum);
+  const observed=await snapshot();
+  if(!sameOwner(observed.state)||!viewportMatches(observed,[width,height]))
+    throw new Error('Requested viewport or unchanged native fixture was not observed after resize');
+  viewportChanged=width!==1600||height!==1000;
 }
 async function condition(name,requestedViewport){
   phase=name;
@@ -88,10 +114,12 @@ async function condition(name,requestedViewport){
       window.__cybersandRenderDiagnostic.started_ms=performance.now();}),'reset diagnostic RAF window');
     const first=await snapshot(),samples=[first];let last=first;
     if(!sameOwner(first.state))throw new Error('Paused native fixture changed before presentation condition');
+    if(!viewportMatches(first,requestedViewport))throw new Error('Requested viewport was not observed before presentation condition');
     while(samples.length<3||last.state.uptime_ms-first.state.uptime_ms<8000){
       await waitState(sequence=>window.cybersand?.observation_clock?.sequence>sequence,last.state.observation_clock.sequence,30000);
       last=await snapshot();samples.push(last);
       if(!sameOwner(last.state))throw new Error('Paused native fixture changed during presentation condition');
+      if(!viewportMatches(last,requestedViewport))throw new Error('Observed viewport changed during presentation condition');
       if(samples.length>64)throw new Error('Diagnostic observation capacity exceeded');
     }
     const duration=last.state.uptime_ms-first.state.uptime_ms,callbacks=last.state.process_frames-first.state.process_frames;
@@ -101,12 +129,13 @@ async function condition(name,requestedViewport){
       raf_sample_count:raf.length,raf_window_ms:raf.reduce((sum,value)=>sum+value,0),
       raf_callbacks_per_second:raf.length?1000*raf.length/raf.reduce((sum,value)=>sum+value,0):null,
       actual_canvas_pixels:last.browser.canvas_pixels,actual_window_pixels:last.browser.window_pixels,
-      viewport_request_applied:isDeepStrictEqual(last.browser.window_pixels,requestedViewport),
+      viewport_request_applied:samples.every(sample=>viewportMatches(sample,requestedViewport)),
       backing_canvas_changed_from_baseline:report.conditions[0]?.actual_canvas_pixels?
         !isDeepStrictEqual(last.browser.canvas_pixels,report.conditions[0].actual_canvas_pixels):false,
       effect_state:{glow:last.state.glow_enabled,vapour:last.state.vapour_trail_enabled},
       palette_shader:last.state.palette_shader,fixture_unchanged:true});
-    save();await capture(name);
+    item.screenshot_scope='No capture during or between measurement arms; final restored baseline capture is separate.';
+    save();
   }catch(error){item.status='incomplete';item.error=String(error);save();throw error;}
 }
 let effectDetailsOpened=false;
@@ -212,14 +241,11 @@ try{
     await condition('06-effects-restored',[1600,1000]);
   }
   for(const [label,width,height] of [['07-viewport-1280x800',1280,800],['08-viewport-800x600',800,600],['09-viewport-restored',1600,1000]]){
-    phase=label+'-resize';const before=await state();
-    await bounded(page.setViewportSize({width,height}),'resize browser viewport');
-    viewportChanged=width!==1600||height!==1000;
-    report.actions.push({kind:'browser-viewport',pixels:[width,height],phase,elapsed_ms:performance.now()-started});
-    await waitState(sequence=>window.cybersand?.observation_clock?.sequence>sequence,before.observation_clock.sequence,30000);
+    phase=label+'-resize';await resizeViewport(width,height);
     await condition(label,[width,height]);
   }
-  report.viewport_restored=isDeepStrictEqual(report.conditions.at(-1).actual_canvas_pixels,report.conditions[0].actual_canvas_pixels);
+  report.viewport_restored=!viewportChanged&&report.conditions.at(-1).viewport_request_applied&&
+    isDeepStrictEqual(report.conditions.at(-1).actual_canvas_pixels,report.conditions[0].actual_canvas_pixels);
   // Retain an ordinary authored fixture when possible. Failure here does not
   // erase the preceding presentation measurements or become a transport pass.
   phase='ordinary-authored-fixture-download';
@@ -235,13 +261,14 @@ try{
       throw new Error('Downloaded authored start was not the same empty paused 512 fixture');
     report.authored_fixture={status:'retained',file:'original-authored-start.cybersand',sha256:sha256(fixtureBytes),bytes:fixtureBytes.length};
   }catch(error){report.authored_fixture={status:'unavailable',error:String(error)};}
+  phase='final-restored-baseline-capture';await capture('10-final-restored-baseline');
   report.status='completed';
 }catch(error){report.status=report.conditions.length?'partial':'failed';report.failure=error.stack||String(error);}
 finally{
-  if(page&&viewportChanged&&remaining()>1000){
+  if(page&&viewportChanged&&!unsettledCapture&&remaining()>1000){
     try{
-      phase='failure-viewport-restoration';await bounded(page.setViewportSize({width:1600,height:1000}),'restore original browser viewport',10000);
-      const restored=await snapshot();report.viewport_restored=isDeepStrictEqual(restored.browser.canvas_pixels,report.conditions[0]?.actual_canvas_pixels);
+      phase='failure-viewport-restoration';await resizeViewport(1600,1000,10000);
+      const restored=await snapshot();report.viewport_restored=viewportMatches(restored,[1600,1000]);
       report.failure_restoration={fixture_unchanged:fixture?sameOwner(restored.state):null,canvas_pixels:restored.browser.canvas_pixels};
     }catch(error){report.viewport_restoration_error=String(error);}
   }
