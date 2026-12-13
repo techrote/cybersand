@@ -114,13 +114,18 @@ func _build_menu() -> void:
 		_label(column,"Authored starts can be saved in this browser or downloaded. Persistent areas provides separate evolved checkpoints. Use the same browser, hostname and port to return to local saves.",16)
 		if not ClassDB.class_exists(&"RapierPhysicsServer2D"):
 			_label(column,"Cellular evaluator: rigid actors, vehicles and mechanical scenes require a source-built Rapier runtime and are unavailable here.",16)
-	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
+	var introduction := "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps."
+	if OS.has_feature("web"):
+		introduction = "Choose a feature. F2 returns here; returning closes the current session. Start in the Workbench to paint, explore materials, select Water solvers and create authored worlds. Disabled entries explain their runtime requirements."
+	_label(column, introduction, 18)
 	_launch_status = Label.new()
 	_launch_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_launch_status.text = launch_error
 	_launch_status.visible = not launch_error.is_empty()
 	column.add_child(_launch_status)
-	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
+	var workbench_title := "Development workbench — blank canvas, flyer fleet, materials and solver controls"
+	if OS.has_feature("web"): workbench_title = "Development workbench — paint, materials, Water and creative authoring"
+	_button(column, workbench_title, "shared_workbench")
 	_button(column, "PixelTanks — tracked tanks, engineering vehicles, dry and wet terrain", "pixeltanks")
 	_button(column, "Pixelboats — pilot Inlet Runner through simulated waves in the Workbench", "pixelboats")
 	for route: String in BoatConfig.EXPEDITIONS:

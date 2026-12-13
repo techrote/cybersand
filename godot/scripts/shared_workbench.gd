@@ -500,7 +500,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
-	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
+	var binary_hash := "" if OS.has_feature("web") else FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
 	if OS.has_feature("web"):
 		_processor_label = "%d browser-reported logical CPUs" % CyberWebCapabilities.reported_logical_threads()
 		var identity: Dictionary = preload("res://scripts/web_capture_identity.gd").read()
@@ -1163,7 +1163,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {},
 		restore_accepted_water: bool = false) -> bool:
-	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D") and not candidate.get("actors",[]).is_empty():
+	if OS.has_feature("web") and not ClassDB.class_exists(&"RapierPhysicsServer2D") and candidate.get("actors",[]) is Array and not candidate.get("actors",[]).is_empty():
 		return refuse("This browser evaluator supports native materials and Water. Actor and vehicle definitions need a qualified Rapier runtime; the current world is retained.")
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
