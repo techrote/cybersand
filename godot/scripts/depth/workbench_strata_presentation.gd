@@ -56,6 +56,12 @@ var _origin := Vector2.ZERO
 var _view_size := Vector2.ONE
 var _rejected_packets: int = 0
 var _optics = OpticalRenderer.new()
+# CPU submission and global render callback timing only; never a GPU fence.
+var _web_activation_started_us: int = -1
+var _web_activation_process_frame: int = -1
+var _web_activation_binding_us: int = -1
+var _web_activation_post_draw_us: int = -1
+var _web_activation_post_draw_process_frame: int = -1
 
 func prepare(authored_extent: Vector2i, palette_driver: String = "") -> bool:
 	if _prepared and palette_driver != _palette_driver_contract:
@@ -289,10 +295,17 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 		if typeof(packet.get("serial")) != TYPE_INT or int(packet.serial) <= int(previous.serial):
 			return _packet_reject("Decorative packet serial did not advance")
 	var surface: CyberDepthLayerSurface = _surfaces[id]
-	if not surface.apply_packet(packet): return _packet_reject(surface.last_rejection)
+	var web_exact: bool = OS.has_feature("web")
+	var before_bakes: int = surface.bake_requests
+	if not surface.apply_packet(packet, web_exact): return _packet_reject(surface.last_rejection)
 	_accepted[id] = {"owner_id":packet.owner_id, "reset_generation":packet.reset_generation,
 		"revision":packet.revision, "serial":packet.serial, "extent":[extent.x, extent.y]}
-	surface.render_target_update_mode = SubViewport.UPDATE_ONCE if _enabled and effective_visible(id) else SubViewport.UPDATE_DISABLED
+	if not _enabled or not effective_visible(id):
+		surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	elif not web_exact or surface.bake_requests != before_bakes:
+		surface.render_target_update_mode = SubViewport.UPDATE_ONCE
+	# Identical accepted bytes leave an already pending bake alone. A later
+	# visibility transition still requests its original one-shot bake.
 	return _accept()
 
 func sync_view() -> void:
@@ -355,6 +368,26 @@ func palette_contract_observation() -> Dictionary:
 	for id: String in REAR_IDS:
 		if _surfaces.has(id): planes[id] = _surfaces[id].palette_contract_observation()
 	return {"requested_driver":_palette_driver_contract,"planes":planes}
+
+
+func web_render_observation() -> Dictionary:
+	var layers := {}
+	for id: String in REAR_IDS:
+		if _surfaces.has(id):
+			layers[id] = _surfaces[id].web_static_transport_observation()
+	return {"schema":"cybersand-web-strata-render-submission-v1",
+		"activation_process_frame":_web_activation_process_frame,
+		"activation_shader_binding_cpu_us":_web_activation_binding_us,
+		"activation_to_global_post_draw_us":_web_activation_post_draw_us,
+		"global_post_draw_process_frame":_web_activation_post_draw_process_frame,
+		"planes":layers,
+		"scope":"CPU submission, exact static transport and first global RenderingServer post-draw callback; not a per-plane completion fence or GPU/display timing."}
+
+
+func _web_record_first_draw() -> void:
+	if _web_activation_started_us < 0: return
+	_web_activation_post_draw_us = Time.get_ticks_usec() - _web_activation_started_us
+	_web_activation_post_draw_process_frame = Engine.get_process_frames()
 
 
 func diagnostics() -> Dictionary:
@@ -466,6 +499,17 @@ func _set_enabled(value: bool) -> void:
 	if value == _enabled:
 		visible = value
 		return
+	var observe_web: bool = OS.has_feature("web")
+	if observe_web and value:
+		_web_activation_started_us = Time.get_ticks_usec()
+		_web_activation_process_frame = Engine.get_process_frames()
+		_web_activation_binding_us = -1
+		_web_activation_post_draw_us = -1
+		_web_activation_post_draw_process_frame = -1
+		if not RenderingServer.frame_post_draw.is_connected(_web_record_first_draw):
+			RenderingServer.frame_post_draw.connect(_web_record_first_draw, CONNECT_ONE_SHOT)
+	elif observe_web and RenderingServer.frame_post_draw.is_connected(_web_record_first_draw):
+		RenderingServer.frame_post_draw.disconnect(_web_record_first_draw)
 	if value:
 		# The host continues updating the same alias it already owns. Only the
 		# private LUT makes Empty reveal the rear planes; final fragment opacity
@@ -497,6 +541,8 @@ func _set_enabled(value: bool) -> void:
 		_restore_overlays()
 		for surface: CyberDepthLayerSurface in _surfaces.values():
 			surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if observe_web and value:
+		_web_activation_binding_us = Time.get_ticks_usec() - _web_activation_started_us
 	_enabled = value
 	visible = value
 	if not value:

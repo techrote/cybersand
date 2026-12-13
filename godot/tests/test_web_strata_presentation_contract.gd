@@ -22,7 +22,71 @@ func _initialize() -> void:
 	call_deferred("run")
 
 
+func _check_exact_static_transport() -> void:
+	var surface: SubViewport = Surface.new()
+	check(surface.configure("exact", true, Vector2i(8,8), Vector2i(8,8)), "static transport fixture configured")
+	var empty := PackedByteArray()
+	empty.resize(8*8*2)
+	var packet := {"layer_id":"exact","reset_generation":1,"layer_tick":0,
+		"serial":1,"channels":2,"full_refresh":true,
+		"rectangles":PackedInt32Array([0,0,8,8,0,16]),"cells":empty}
+	check(surface.apply_packet(packet,true) and surface.accepted_packets == 1
+		and surface.upload_count == 0 and surface.bake_requests == 1
+		and surface.render_target_update_mode == SubViewport.UPDATE_ONCE,
+		"initial byte-identical publication avoids upload but still requests the first bake")
+	surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	packet.serial = 2
+	check(surface.apply_packet(packet,true) and surface.accepted_packets == 2
+		and surface.last_serial == 2 and surface.upload_count == 0 and surface.bake_requests == 1
+		and surface.render_target_update_mode == SubViewport.UPDATE_DISABLED,
+		"advanced identical publication preserves identity without rescheduling a completed bake")
+	var changed: PackedByteArray = empty.duplicate()
+	changed[1] = 179
+	packet.serial = 3
+	packet.cells = changed
+	check(surface.apply_packet(packet,true) and surface.cell_image.get_data() == changed
+		and surface.upload_count == 1 and surface.uploaded_bytes == changed.size()
+		and surface.bake_requests == 2,
+		"condition-only change is transported byte-exactly and requests a new bake")
+	var painted: PackedByteArray = changed.duplicate()
+	painted[2] = 131
+	packet.serial = 4
+	packet.cells = painted
+	check(surface.apply_packet(packet,true) and surface.cell_image.get_data() == painted
+		and surface.upload_count == 2 and surface.bake_requests == 3,
+		"material edit transports exact bytes and requests a bake")
+	surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	packet.serial = 5
+	check(surface.apply_packet(packet,true) and surface.upload_count == 2
+		and surface.render_target_update_mode == SubViewport.UPDATE_DISABLED,
+		"identical material publication skips redundant transfer and bake")
+	var stats: Dictionary = surface.web_static_transport_observation()
+	check(stats.exact_full_packets == 5 and stats.exact_uploads_avoided == 3
+		and stats.exact_bytes_avoided == 3*empty.size() and stats.full_uploads == 2,
+		"exact transport observations distinguish submitted and avoided bytes")
+	packet.serial = 4
+	check(not surface.apply_packet(packet,true) and surface.last_serial == 5
+		and surface.cell_image.get_data() == painted and surface.upload_count == 2,
+		"original stale serial guard runs before the exact route")
+	packet.reset_generation = 2
+	packet.serial = 1
+	check(surface.apply_packet(packet,true) and surface.reset_generation == 2
+		and surface.last_serial == 1 and surface.upload_count == 2,
+		"new admitted generation can reuse identical presentation bytes")
+	packet.serial = 2
+	packet.cells = empty
+	check(surface.apply_packet(packet,true) and surface.cell_image.get_data() == empty
+		and surface.upload_count == 3 and surface.bake_requests == 4,
+		"clearing the painted plane performs the full exact update")
+	# Generic/default desktop caller still submits the identical complete image.
+	packet.serial = 3
+	check(surface.apply_packet(packet) and surface.upload_count == 4 and surface.bake_requests == 5,
+		"default transport retains the original full-upload and bake behavior")
+	surface.free()
+
+
 func run() -> void:
+	_check_exact_static_transport()
 	var source_before: String = Palette.code
 	var default_surface: SubViewport = Surface.new()
 	check(default_surface.configure("default", true, Vector2i(8,8), Vector2i(8,8)),

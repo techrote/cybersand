@@ -285,6 +285,7 @@ func _ensure_current() -> bool:
 
 
 func set_presentation(patch: Dictionary) -> bool:
+	var web_started: int = Time.get_ticks_usec() if OS.has_feature("web") else -1
 	if wb.busy() or not _pending.is_empty(): return _refuse("Finish the current edit or scene replacement first.")
 	if not _ensure_current(): return false
 	cancel_gesture()
@@ -295,6 +296,8 @@ func set_presentation(patch: Dictionary) -> bool:
 	presenter.apply_document(_document)
 	presenter.sync_view()
 	set_process(enabled() or authoring_busy())
+	if web_started >= 0:
+		_scene_admission_metrics["presentation_change_cpu_us"] = Time.get_ticks_usec() - web_started
 	return _say("Editing %s · %s. Presentation changes preserve the live play World and actors." % [active_layer(),
 		"ordinary flat play" if not enabled() else ("active-plane inspection" if _document.presentation.mode == "flat" else "four-plane stack")])
 
@@ -1196,6 +1199,8 @@ func web_observation() -> Dictionary:
 		"authoring_busy":authoring_busy(),"presentation":_document.get("presentation",{}).duplicate(true),
 		"extent":_document.get("extent",[]),"planes":planes,"owner":layer_owner.stats(),
 		"last_edit_receipt":receipt,"status":_status,
+		"scene_admission_cpu_us":scene_admission_metrics(),
+		"render_submission":presenter.web_render_observation() if is_instance_valid(presenter) else {},
 		"palette_contract":presenter.palette_contract_observation() if is_instance_valid(presenter) else {}}
 
 
