@@ -38,6 +38,11 @@ func _run() -> void:
 			loaded = panel.load_setup()
 		if not require(loaded,"load "+label+" / "+str(panel.message)): continue
 		if not await until(func() -> bool: return installed() and generation() != before,"installed "+label): continue
+		if label == "wave-hybrid-eval":
+			var original: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://fixtures/water_fidelity/setup-wave-hybrid-eval.json"))
+			var expected: Array = []
+			for stamp: Array in original.edits: expected.append(Array(PackedInt32Array(stamp)))
+			require(panel.applied.extent == [1024,1024] and panel.applied.edits == expected,label+" exact authored geometry")
 		var w: Dictionary = main.tower_context.get("wave_flow",{}).duplicate(true)
 		var spill: Dictionary = w.get("spill",{})
 		var ok := bool(w.get("enabled",false)) and int(w.get("hybrid",{}).get("enabled",0)) == 1 \
