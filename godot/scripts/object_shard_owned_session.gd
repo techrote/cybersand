@@ -942,7 +942,7 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}, full
 		"world_incarnation":_material_incarnation,"transaction":_m5_transaction}
 	request.merge(extra,true)
 	var terrain: Array = []
-	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"]:
+	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"] or operation.begins_with("micro_split_"):
 		for id: Variant in _material_terrain:
 			terrain.append({"id":int(id),"node":_material_terrain[id].node})
 	if operation in ["native_edit_inspect","native_edit_commit","native_edit_terrain","cut"]:
@@ -1582,6 +1582,12 @@ func _reserve_m5_split_child(child: Dictionary) -> Dictionary:
 		var reserved: Dictionary = _m5_micro_destination.reserve_physics(specification)
 		if not reserved.get("accepted",false):
 			return reserved
+		# Recut children keep the exact source basis, including its binary32
+		# rotation, rather than round-tripping it through an angle and new origin.
+		var split: Dictionary = m5_status().compact_split
+		var source: Dictionary = _m5_micro_destination._slots[int(split.source.transaction)]
+		PhysicsServer2D.body_set_state(_m5_micro_destination._slots[transaction].rid,PhysicsServer2D.BODY_STATE_TRANSFORM,
+			PhysicsServer2D.body_get_state(source.rid,PhysicsServer2D.BODY_STATE_TRANSFORM))
 	return {"accepted":true,"transaction":transaction,"rid":_m5_micro_destination._slots[transaction].rid}
 
 

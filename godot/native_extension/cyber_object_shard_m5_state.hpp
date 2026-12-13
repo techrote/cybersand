@@ -88,13 +88,16 @@ struct ObjectShardM5State {
         std::uint64_t transaction{}, helper_object{};
         std::uint32_t source_slot{UINT32_MAX};
         cybersand::object_shard::MicrofragmentObservation source{};
+        Transform2D source_transform;
         cybersand::object_shard::FragmentCapture source_capture;
         cybersand::object_shard::FragmentAtom removed{};
         std::array<cybersand::object_shard::MicrofragmentSplitChild,2> children;
         std::array<bool,2> reserved{};
         bool disposal_requested{};
-        Dictionary source_before, source_frozen, source_retirement, disposal_acknowledgement;
+        Dictionary source_before, source_frozen, source_retirement, disposal_acknowledgement, peer_wake;
         Array full_resources, full_before, compact_before, prepared_children, installed_children;
+        std::vector<cybersand::object_shard::TerrainReceipt> terrain_receipts;
+        Array terrain_before;
         [[nodiscard]] bool pending() const noexcept {
             return phase!=Phase::Empty && phase!=Phase::Complete && phase!=Phase::Cancelled && phase!=Phase::Disposed;
         }

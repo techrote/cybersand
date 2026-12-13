@@ -221,3 +221,52 @@ requesting larger loads reached the authored bank's geometric limit at 183 cells
 that does not qualify a full bucket. Steep loaded travel, the original abrupt
 cliff drop, universal rear-snag correction and Scout/Mammoth's second granular
 bank remain unresolved. Owner physical acceptance remains HOLD.
+
+## Physical reach follow-up
+
+Source `add57507f677662f1f3d8cf2d53b0ef825757280` corrects a contact-admission error exposed by
+the actual original ledge replay. A ray extended to find slanted circular-wheel
+geometry could observe ground beyond the suspension's real travel. Clamping the
+reported extension then allowed a damping reaction at that unreachable witness.
+The measured geometric extension now gates the entire normal reaction. A distant
+surface remains a diagnostic witness, with `out_of_reach` set, and supplies no
+spring or damping load until the wheel reaches it. No longer strut, force budget
+increase or body-position correction is introduced.
+
+The new `test_owner_suspension_reach.gd` executes the selected Excavator's normal
+spawn fall and a full-span Mammoth candidate on the **original Traction
+Laboratory**, including the failing ledge. It independently reconstructs required
+wheel extension from each actual pre-step mount, native/Rapier surface witness,
+normal and radius. The before/after result is:
+
+| Actual case | Before: reactions beyond reach | After: reactions beyond reach |
+| --- | ---: | ---: |
+| Excavator spawn, 180 coupled turns | 125 | 0 |
+| Original Mammoth route, 1,600 coupled turns | 36 | 0 |
+
+The corrected Mammoth run still encounters 40 distant-ground witnesses during
+the actual ledge interval, but those cannot supply support. The ledge still
+overturns the Mammoth candidate: this correction is **not** a claim of completed
+drop gameplay. Both original and corrected intervals are retained, including
+31 consecutive sampled frames at 15 frames per simulated second and a short MP4
+assembled from those actual Godot frames. They were visually reviewed; the
+unsupported front-wheel marker disappears after the correction.
+
+`OWNER_SUSPENSION_REACH` reports **11 checks**, passing headlessly and graphically.
+The pre-correction source fails the two unreachable-reaction assertions. The
+qualified real Excavator work cycle was rerun after this correction and passes
+11 headless / 22 graphical checks with **129 cells fully delivered in 4,076 turns**,
+peak pitch **8.03 degrees**, and complete 2,672-cell World-plus-cargo inventory.
+The 137-cell result above describes the prior source, not this latest run.
+
+Repeat with the pinned runtime:
+
+```sh
+/path/to/Godot_v4.7-stable_linux.x86_64 --headless --path godot \
+  --script res://tests/pixeltanks/test_owner_suspension_reach.gd
+```
+
+Set `CYBERSAND_OWNER_TANKS_OUTPUT` to retain `reach.json`; a graphical invocation
+also captures the spawn and ledge sequence. The latest actual World-edge case
+still passes ten checks and ordinary frame restoration passes 537. The correction
+does not select any Scout or Mammoth geometry profile for the product.

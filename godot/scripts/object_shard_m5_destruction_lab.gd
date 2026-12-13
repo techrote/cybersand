@@ -545,7 +545,7 @@ func _present_compact_cut_target() -> void:
 		elif int(compact.slot)==int(_compact_cut_target.slot) and compact.observation==_compact_cut_target.observation:
 			matching = true
 	var selection_state: String = "Source retired by completed cut; select a child cell." if _compact_cut_target.get("retired",false) else ("Completed source observation still matches." if matching else "Observation changed. Reselect a compact cell before cutting.")
-	_detail.text = "Slot %d · generation %s\nSelected local cell (%d, %d) · index %d\n%s\n\nCut compact cell removes exactly this cell and creates two compact children. It requires ambient zero-state RedBrick, two disconnected children, two already-free slots, no contact and clear placement.\n\nFree slots now: %d / 4. Refusals retain existing material and report the actual owner reason." % [
+	_detail.text = "Slot %d · generation %s\nSelected local cell (%d, %d) · index %d\n%s\n\nCut compact cell removes exactly this cell and creates two compact children. It requires ambient zero-state RedBrick, two disconnected children, two already-free slots and unchanged source geometry. Verified World supports and owned-body contact are allowed; foreign contact is refused.\n\nFree slots now: %d / 4. Refusals retain existing material and report the actual owner reason." % [
 		int(_compact_cut_target.slot),str(_compact_cut_target.generation),int(_compact_cut_target.local.x),int(_compact_cut_target.local.y),
 		int(_compact_cut_target.atom.local_index),selection_state,free_slots]
 	if not _last_compact_cut_receipt.is_empty():
@@ -952,15 +952,23 @@ func _layout() -> void:
 	queue_redraw()
 
 
+func _compact_occupied_centre(compact: Dictionary) -> Vector2:
+	var centre := Vector2.ZERO
+	var width: int = int(compact.bounds[2])
+	for atom: Dictionary in compact.inventory:
+		centre += Vector2(int(atom.local_index)%width,int(atom.local_index)/width)+Vector2(0.5,0.5)
+	return centre/maxi(1,compact.inventory.size())
+
+
 func _renaissance_selection_centre() -> Vector2:
 	if not _compact_cut_target.is_empty():
 		for compact: Dictionary in _display_compacts:
 			if compact.get("active",false) and int(compact.slot)==int(_compact_cut_target.slot) and str(compact.observation.destination_generation)==str(_compact_cut_target.generation):
 				var pose: Array = compact.observation.pose
-				return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*(Vector2(compact.bounds[2],compact.bounds[3])*0.5)
+				return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*_compact_occupied_centre(compact)
 		if _compact_cut_target.get("retired",false):
 			var pose: Array = _compact_cut_target.pose
-			return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*(Vector2(_compact_cut_target.bounds[2],_compact_cut_target.bounds[3])*0.5)
+			return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*_compact_occupied_centre(_compact_cut_target)
 	if not _cell_inspection.is_empty() and _cell_inspection.get("representation","")=="native":
 		return Vector2(_cell_inspection.world_cell[0],_cell_inspection.world_cell[1])+Vector2(0.5,0.5)
 	var selected: Dictionary = _selected_shard()
@@ -1584,7 +1592,9 @@ func _publish_compact_cut_receipt(receipt: Dictionary, event_kind: String) -> vo
 			"Capacity": guidance = " Two compact slots must already be free; existing fragments keep custody."
 			"Unsupported": guidance = " Select an ambient zero-state RedBrick neck cell whose removal makes exactly two connected children."
 			"micro_split_stale_selection", "Stale": guidance = " Reselect the current compact cell at a completed interval."
-			"DestinationUnavailable", "micro_split_contact", "micro_split_actual_contact_free_source_required": guidance = " Let the fragment clear its support and neighbours, pause, then select the neck again. The owner requires no contact and two clear cells."
+			"micro_split_foreign_contact_partner": guidance = " A contacting body is outside the current verified owner cohort. Let it separate, then pause and reselect the neck."
+			"micro_split_contact_report_capacity": guidance = " Too many contact points are present to verify every partner. Let the contact group separate, then retry."
+			"DestinationUnavailable": guidance = " The retained geometry could not be verified as a subset of the current source. Reselect the fragment at a completed interval."
 		_notice.text = "Compact cut refused: %s.%s" % [_last_compact_cut_receipt.reason,guidance]
 	_present()
 

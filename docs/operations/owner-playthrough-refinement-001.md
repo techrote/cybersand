@@ -19,8 +19,14 @@ three-storey pier should descend while the comparison pier remains steady.
 Successfully removed support markers clear. In **Acid Undercut**, let the three
 counterweighted structures settle on their real foundations, then add marked
 reagent and resume. The severed arms fall; the counterweights remain supported.
-The [M5 guide](owner-playthrough-m5.md) records exact controls and the still
-unresolved Tower and recut boundaries.
+In **Recut Workshop**, select the compact beam and use the ordinary Cut control
+twice. The selected correction supports moving, terrain-contacting and fully
+sleeping fragments, including fragments resting on another owned body. Each
+replacement retains its source frame and atom positions, proves that its shape
+only loses material, authenticates contact partners and wakes the bounded
+affected cohort before resuming. Existing capacities remain visible. The
+[M5 guide](owner-playthrough-m5.md) records exact controls and the still
+unresolved Tower energy boundary.
 
 In **PixelTanks**, enter equipment mode with Tab. **Latch brake · H** holds the
 brake while operating equipment; **Release brake · H** releases it deliberately.
@@ -34,8 +40,11 @@ the borrow face, latch the brake, deploy supports, collect the native bank, lift
 stow supports and release the brake for the return. Re-latch and deploy supports
 before deposition at the receiver. The selected correction adds a real rear
 counterweight and full-footprint support; the hydraulic ratio trades speed for
-stall torque at the same rated power. The qualified recorded route carries 137
-cells, with a 6.53-degree maximum pitch. Full 512-cell loads and steep grades
+stall torque at the same rated power. The latest recorded route carries 129
+cells through 4076 coupled turns, with an 8.03-degree maximum pitch. This follows
+a suspension correction that rejects ground reactions beyond actual wheel
+reach; the earlier 137-cell/6.53-degree result is retained only as historical
+evidence for its earlier source. Full 512-cell loads and steep grades
 remain outside this demonstrated envelope. The [tank guide](../checkpoints/owner-playthrough-refinement-001-pixeltanks.md)
 contains the detailed route and unchanged limits.
 
@@ -71,16 +80,16 @@ rows are not prerequisites for shipping useful qualified improvements.
 | Acid Undercut artificially suspended | **Corrected.** Replaced original gravity 0 sources with supported, counterweighted structures at ordinary gravity 156. Native Acid severs three necks and all three arms fall. Hosted Linux corrected gate passes. |
 | Acid apparent slow motion | **Improved/characterised.** The artificial source suspension was physical fixture error. Damping and solver timestep are unchanged; actual elapsed progression excludes capture waits, and gravity/damping are recorded. No unsupported presentation-speed cure is claimed. |
 | Fragmentation Tower mixed continuation lockup | **Improved; unresolved gameplay.** Captured tick 83 physical/raster mismatch is corrected by a checked clear lattice prefix. The same route now exposes a distinct contact-energy refusal at physics step 331. Both terminal intervals remain available. |
-| Moving, resting and contacting fragment recut | **Unresolved.** Conservative contact restrictions remain while monotone replacement is qualified. A refusal is not a successful repeated destruction route. |
-| Stair-step contact and trailing-wheel snagging | **Improved at finite World boundaries; original climbing unresolved.** Pad geometry now remains inside the actual World. A 2880-turn forward/reverse boundary regression passes. Scout/Mammoth stair/drop and climbing candidates remain unselected; no track torque increase is used. |
+| Moving, resting and contacting fragment recut | **Improved; hosted qualification pending.** Actual 39→19+19→19+9+9 routes complete moving, contacting and sleeping, with continued physics. A resting fragment on an owned support completes two generations and 480 further intervals. The original 17-case evidence reduces independently with 5051 assertions and 42 adverse rejections; its local process was killed after terminal emission, so the clean-exit gate remains open. |
+| Stair-step contact and trailing-wheel snagging | **Improved; original climbing unresolved.** Pad geometry remains inside the actual World, and suspension reactions beyond wheel reach are rejected. The original ledge previously produced 125 Excavator and 36 Mammoth out-of-reach reactions; the corrected route produces zero while retaining 40 actual distant-ground witnesses. The Mammoth still overturns. No track torque increase is used. |
 | Distributed bearing, granular climbing and grounding | **Unresolved.** Scout and Mammoth failures and the successful Centipede comparator are recorded. Unselected trials are not represented as fixes. |
-| Pitching, tool loads and loaded instability | **Improved.** The full-size Excavator completes real 137-cell lift, return and deposition in 4040 coupled turns at 6.53-degree peak pitch, versus a failed baseline delivery at 40.50 degrees. Full 512-cell loads, steep grades and other chassis remain unresolved. |
+| Pitching, tool loads and loaded instability | **Improved.** After the reach correction, the full-size Excavator completes real 129-cell lift, return and deposition in 4076 coupled turns at 8.03-degree peak pitch, versus a failed baseline delivery at 40.50 degrees. The earlier 137-cell result belongs to its earlier source. Full 512-cell loads, steep grades and other chassis remain unresolved. |
 | Visible equipment brake latch | **Corrected.** 208 headless/210 graphical controls checks pass, including ordinary braking, deliberate release, actual state and malformed-save refusal. Hosted Linux passes. |
 | Configurable support-foot friction | **Corrected.** Bounded 0–1 control reaches actual Rapier materials and persists through continuation. |
 | Retain winches, supports and all vehicle configurations | **Improved/verified within scope.** Features retained; original outrigger and frame-restore regressions pass hosted Linux. Broader vehicle physical acceptance remains separate. |
 | Useful repeatable vehicle routes | **Improved.** New ordinary Owner Workyard has a real borrow bank, receiver, small stair route and loose bearing bed. Recorded inputs reproduce the actual lift/haul/deposit cycle; original granular, drop and amphibious scenes remain. |
 | Stable dedicated-boat neutral flotation | **Improved; default Wave unresolved.** Explicit original-Water neutral control added for Inlet and Platform. Matched late vertical ranges change from 9.342/11.058 cells on Wave+spray to 0.008/0.274 cells on original Water with spray off. This comparison changes the visible Water family and is not a Wave repair. |
-| Successful amphibian flotation comparator | **Improved/characterised.** The actual successful amphibian defaults to original FreeMass Water, whereas ordinary boats default to Gameplay Wave. The comparison now records that material difference. |
+| Successful amphibian flotation comparator | **Improved/characterised.** The ordinary amphibian defaults to original FreeMass Water, whereas ordinary boats default to Gameplay Wave; this is one useful matched control. The owner also observed successful Amphibian operation with selected Wave/Fast Lip/PressureFlow settings, which this default-selection comparison does not explain. |
 | Displacement, effective weight, mass/COM, draft, relative velocity, drag, assistance and timestep | **Corrected instrumentation.** Full attached assembly accounting and selectable Measurements/CSV added; 22 actual readback checks. Pump 2.5 can overload Inlet's full displacement capacity without changing its inertial mass. |
 | Motors, diving, torque, flooding, towing and ordinary transitions | **Intentionally deferred physical acceptance beyond scope.** Controls retained. Neutral/forward/released sequences are included in independent qualification. Ambitious downstream operations await convincing ordinary flotation. |
 | Long Coast/ocean native, mechanical and graphical cost | **Unresolved measurement in progress.** New isolated Linux/Windows populations compare 1/4 workers, headless/graphical, forward/reverse order. Native, Rapier, copy, publication, upload, frame and actual completed-step measurements remain distinct. |

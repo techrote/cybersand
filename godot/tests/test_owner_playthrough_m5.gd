@@ -9,11 +9,13 @@ var report: Dictionary = {"schema":"cybersand.owner-playthrough-m5.v1","inputs":
 var case_name: String = "tower"
 var output_dir: String = ""
 var require_corrected: bool = false
+var recut_delay: int = 300
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--case="): case_name = arg.trim_prefix("--case=")
 		if arg == "--require-corrected": require_corrected = true
+		if arg.begins_with("--recut-delay="): recut_delay = clampi(int(arg.trim_prefix("--recut-delay=")),1,1800)
 	output_dir = OS.get_environment("CYBERSAND_M5_OWNER_EVIDENCE")
 	run.call_deferred()
 
@@ -57,6 +59,11 @@ func _acid_payload(cell: Vector2i) -> Dictionary:
 
 func capture(label: String) -> void:
 	if output_dir.is_empty() or DisplayServer.get_name()=="headless": return
+	var previous_zoom: int = workshop._view_zoom
+	var previous_notice: String = workshop._notice.text
+	if case_name=="recut" and not workshop._compact_cut_target.is_empty():
+		workshop._set_renaissance_view(4)
+		workshop._notice.text = previous_notice
 	workshop._present()
 	await process_frame
 	await process_frame
@@ -65,7 +72,11 @@ func capture(label: String) -> void:
 	DirAccess.make_dir_recursive_absolute(output_dir)
 	if image != null:
 		var path: String = output_dir.path_join(case_name+"-"+label+".png")
-		report.get_or_add("screenshots",[]).append({"path":path,"saved":image.save_png(path)==OK})
+		report.get_or_add("screenshots",[]).append({"path":path,"saved":image.save_png(path)==OK,
+			"tick":workshop._world.get_tick_index(),"physics_step":workshop._owner._manual_step_count,"zoom":workshop._view_zoom})
+	if workshop._view_zoom!=previous_zoom:
+		workshop._set_renaissance_view(previous_zoom)
+		workshop._notice.text = previous_notice
 
 func intervals(count: int, label: String) -> bool:
 	var tick_before: int = workshop._world.get_tick_index()
@@ -103,6 +114,39 @@ func cut_and_release(id: int, compact: bool) -> bool:
 		report["route_refusal"] = queued
 		return false
 	return await drain()
+
+
+func compact_neck(compact: Dictionary) -> int:
+	# Select the real occupied articulation cell, including children that retain
+	# their parent's local frame. A padded bounds midpoint can be empty.
+	var width: int = int(compact.bounds[2])
+	var occupied: Dictionary = {}
+	for atom: Dictionary in compact.inventory:
+		var local: int = int(atom.local_index)
+		occupied[Vector2i(local%width,local/width)] = local
+	var selected: int = -1
+	var imbalance: int = 65
+	for removed: Vector2i in occupied:
+		var remaining: Dictionary = occupied.duplicate()
+		remaining.erase(removed)
+		var sizes: Array[int] = []
+		while not remaining.is_empty() and sizes.size()<3:
+			var queue: Array[Vector2i] = [remaining.keys()[0]]
+			remaining.erase(queue[0])
+			var count: int = 0
+			while not queue.is_empty():
+				var current: Vector2i = queue.pop_back()
+				count += 1
+				for direction: Vector2i in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+					var neighbour: Vector2i = current+direction
+					if remaining.has(neighbour):
+						remaining.erase(neighbour)
+						queue.append(neighbour)
+			sizes.append(count)
+		if sizes.size()==2 and absi(sizes[0]-sizes[1])<imbalance:
+			selected = int(occupied[removed])
+			imbalance = absi(sizes[0]-sizes[1])
+	return selected
 
 func run() -> void:
 	workshop = Workshop.instantiate()
@@ -159,11 +203,13 @@ func run() -> void:
 				await capture("acid-%d" % phase)
 				previous = phase
 		"recut":
+			report["recut_delay"] = recut_delay
 			workshop._selected = 1
 			if await cut_and_release(1,true):
-				intervals(300,"released compact resting/contacting")
+				intervals(recut_delay,"released compact before deliberate recut")
 				workshop._set_renaissance_view(1)
 				observe("resting-before-recut")
+				await capture("before-recut")
 				for generation: int in range(2):
 					workshop._present()
 					var chosen: Dictionary = {}
@@ -173,17 +219,24 @@ func run() -> void:
 							break
 					if chosen.is_empty(): break
 					var width: int = int(chosen.bounds[2])
-					var height: int = int(chosen.bounds[3])
-					var local := Vector2(float(width/2)+0.5,float(height/2)+0.5)
+					var neck: int = compact_neck(chosen)
+					if neck<0: break
+					var local := Vector2(float(neck%width)+0.5,float(neck/width)+0.5)
 					var pose: Array = chosen.observation.pose
 					var point: Vector2 = Transform2D(pose[2],Vector2(pose[0],pose[1]))*local
 					var screen: Vector2 = workshop._origin+point*workshop._scale
 					workshop._inspect_renaissance_cell(screen)
-					report.inputs.append({"control":"Cut compact cell","generation":generation,"tick":workshop._world.get_tick_index()})
-					workshop._split_selected()
+					await capture("selected-before-%d" % generation)
+					report.inputs.append({"control":"Cut compact cell","generation":generation,
+						"local_index":neck,"world_position":[point.x,point.y],"source":chosen.duplicate(true),
+						"tick":workshop._world.get_tick_index()})
+					workshop._request_selected_cut()
 					await drain()
 					report.get_or_add("recuts",[]).append(workshop._last_compact_cut_receipt.duplicate(true))
+					report.get_or_add("recut_witnesses",[]).append(workshop._owner.m5_status().compact_split.duplicate(true))
+					report.get_or_add("recut_frame_operations",[]).append(workshop._compact_cut_pipeline.duplicate(true))
 					observe("recut-%d" % generation)
+					await capture("recut-%d" % generation)
 					if not workshop._last_compact_cut_receipt.get("accepted",false): break
 					if not intervals(120,"children continuing after recut"): break
 	observe("final")
@@ -208,6 +261,7 @@ func run() -> void:
 func qualify() -> Dictionary:
 	var failures: Array[String] = []
 	if workshop._stopped: failures.append("actual gameplay entered HOLD")
+	if workshop._owner._m5_pending: failures.append("material custody remains pending")
 	if case_name == "footing":
 		var before: Dictionary = report.observations[1]
 		var removed: Dictionary = report.observations[2]
@@ -244,6 +298,53 @@ func qualify() -> Dictionary:
 		var strength: int = 0
 		for acid: Dictionary in after.acid_cells: strength += int(acid.state_a)
 		if after.acid_cells.size()!=3 or strength!=3*255-24*loss: failures.append("Acid strength debit does not close structural dissolution")
+	elif case_name == "recut":
+		var cuts: Array = report.get("recuts",[])
+		var witnesses: Array = report.get("recut_witnesses",[])
+		if cuts.size()!=2 or witnesses.size()!=2:
+			failures.append("two actual compact generations did not complete")
+		else:
+			for index: int in range(2):
+				var receipt: Dictionary = cuts[index]
+				var witness: Dictionary = witnesses[index]
+				if not receipt.get("accepted",false) or receipt.get("phase","")!="Complete" or receipt.get("pending",true):
+					failures.append("compact generation %d did not finish custody" % index)
+				for field: String in ["body_freed","slot_released","derived_shape_references_released"]:
+					if not receipt.get("source_retirement",{}).get(field,false): failures.append("compact source retirement lacks "+field)
+				if int(witness.get("peer_wake",{}).get("woken_count",0))!=3+index:
+					failures.append("actual bounded survivor wake was not acknowledged")
+				for child: Dictionary in witness.children:
+					if child.proposed_pose.slice(0,3)!=witness.source.pose.slice(0,3) or child.bounds!=witness.source_bounds:
+						failures.append("child moved out of the exact source coordinate frame")
+				var operations: Array = report.recut_frame_operations[index]
+				var frames: Dictionary = {}
+				for operation: Dictionary in operations:
+					if operation.tick_before!=operation.tick_after or operation.physics_step_before!=operation.physics_step_after:
+						failures.append("simulation time crossed a compact custody stage")
+					if frames.has(operation.process_frame): failures.append("more than one bounded cut stage ran in a process frame")
+					frames[operation.process_frame] = true
+		var before: Dictionary = report.observations[1]
+		var after: Dictionary = report.observations.back()
+		var initial: Dictionary = {}
+		for compact: Dictionary in before.compact:
+			if compact.get("active",false): initial = compact
+		if initial.is_empty():
+			failures.append("actual compact source was not present")
+		else:
+			var source_pose: Array = initial.observation.pose
+			if recut_delay<=60 and (initial.observation.sleeping or Vector2(source_pose[3],source_pose[4]).length()<1.0):
+				failures.append("moving recut source did not have actual motion")
+			if recut_delay>=900 and not initial.observation.sleeping: failures.append("resting recut source was not actually sleeping")
+			if recut_delay==300 and initial.get("physical",{}).get("contact_resource_ids",[]).is_empty():
+				failures.append("contacting recut source had no actual reported contact")
+		var child_counts: Array[int] = []
+		for compact: Dictionary in after.compact:
+			if compact.get("active",false): child_counts.append(compact.inventory.size())
+		child_counts.sort()
+		if child_counts!=[9,9,19] or int(after.counts[43])!=76 or after.full.size()!=1 or int(after.full[0].structural)!=39:
+			failures.append("recut material partition is not39 full plus19+9+9 compact")
+		if int(after.tick)!=recut_delay+241 or int(after.physics_step)!=4*(recut_delay+240):
+			failures.append("the complete authored recut continuation was not executed")
 	else:
 		failures.append("this case currently records evidence without a correction qualification gate")
 	return {"status":"PASS" if failures.is_empty() else "FAIL","passed":failures.is_empty(),"failures":failures}

@@ -170,7 +170,14 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 				# or step it projects further along the inclined suspension ray;
 				# subtracting an unprojected radius loses the leading support early.
 				var radius_along_ray: float = radius / maxf(MIN_UP_DOT,-down.dot(normal)) if projected_radius else radius
-				var extension: float = clampf(mount.distance_to(point) + support_offset - radius_along_ray, 0.0, travel)
+				# A longer search ray is not longer suspension travel. In free
+				# fall it may see distant ground; that witness supplies no spring
+				# or damping reaction until the circular wheel can reach it.
+				var geometric_extension: float = mount.distance_to(point) + support_offset - radius_along_ray
+				var within_travel: bool = not projected_radius or geometric_extension <= travel + 0.0001
+				sample["geometric_contact"] = within_travel
+				sample["out_of_reach"] = not within_travel
+				var extension: float = clampf(geometric_extension, 0.0, travel)
 				var support_velocity: Vector2 = _support_velocity(hit, point, dt)
 				var relative: Vector2 = linear + _cross_velocity(omega, point - com) - _support_endpoint_velocity(hit, point)
 				var transport_relative: Vector2 = Vector2(transport.x, transport.y) + _cross_velocity(transport.z, point - transport_origin) - support_velocity
@@ -187,12 +194,12 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 				var damp: float = -damping * strength * transport_relative.dot(normal)
 				var bump: float = spring_rate * 4.0 * maxf(0.0, travel * 0.12 - extension)
 				var raw_load: float = spring + damp + bump
-				var load: float = clampf(raw_load, 0.0, normal_cap)
+				var load: float = clampf(raw_load, 0.0, normal_cap) if within_travel else 0.0
 				# A native hull-bearing sample must not receive another strut reaction.
 				if bool(hit.get("native_granular_bearing", false)) and mount.distance_to(point) <= Vector2(_config.get("chassis_size", Vector2(40, 10))).y * 0.5 - _mounts[index].y:
 					load = 0.0
 					sample["native_bearing_suppressed"] = true
-				if raw_load >= normal_cap or extension <= travel * 0.12:
+				if within_travel and (raw_load >= normal_cap or extension <= travel * 0.12):
 					saturated += 1
 				var support_body: RigidBody2D = hit.get("collider") as RigidBody2D
 				if is_instance_valid(support_body) and support_body.freeze:
@@ -305,7 +312,7 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 				power_bound_used += absf(traction) * maxf(absf(belt), absf(speed))
 			else:
 				brake_power_used += absf(traction) * maxf(absf(speed), absf(float(sample.transport_relative_speed)))
-			_rows.append({"position": point, "normal": normal, "tangent": tangent, "footprint": footprint, "normal_load": load * 0.5, "traction_requested": requested, "traction_applied": traction, "slip": slip, "relative_speed": speed, "transport_relative_speed": float(sample.transport_relative_speed), "belt_speed": belt, "commanded_speed": commanded_speed, "left_command": left, "right_command": right, "contact_id": index * 2 + side, "station": index, "track_side": "left" if side == 0 else "right", "contact": bool(sample.contact), "geometric_contact": bool(sample.geometric_contact), "normal_rejected": bool(sample.normal_rejected), "extension": float(sample.extension), "compression": float(sample.compression), "suspension_travel": float(sample.extension), "saturation": float(sample.extension) <= travel * 0.12 or load >= normal_cap, "spring_force": float(sample.spring_force) * 0.5, "damping_force": float(sample.damping_force) * 0.5, "bump_force": float(sample.bump_force) * 0.5, "terrain_mu": float(sample.material_mu) * _grip_scale, "normal_load_measured": false, "normal_load_source": "unilateral_spring_estimate", "belt_speed_measured": false, "belt_speed_source": "virtual_command_or_free_coast", "traction_source": "applied_impulse", "contact_measured": true, "dynamic_support": is_instance_valid(sample.support_body), "impulse_applied": apply_forces, "native_support": bool(sample.native_support), "displaceable": bool(sample.displaceable), "native_bearing_suppressed": bool(sample.native_bearing_suppressed), "source": str(sample.source), "material_id": int(sample.material_id), "support_distance_offset": float(sample.support_distance_offset)})
+			_rows.append({"position": point, "normal": normal, "tangent": tangent, "footprint": footprint, "normal_load": load * 0.5, "traction_requested": requested, "traction_applied": traction, "slip": slip, "relative_speed": speed, "transport_relative_speed": float(sample.transport_relative_speed), "belt_speed": belt, "commanded_speed": commanded_speed, "left_command": left, "right_command": right, "contact_id": index * 2 + side, "station": index, "track_side": "left" if side == 0 else "right", "contact": bool(sample.contact), "geometric_contact": bool(sample.geometric_contact), "out_of_reach": bool(sample.get("out_of_reach",false)), "normal_rejected": bool(sample.normal_rejected), "extension": float(sample.extension), "compression": float(sample.compression), "suspension_travel": float(sample.extension), "saturation": float(sample.extension) <= travel * 0.12 or load >= normal_cap, "spring_force": float(sample.spring_force) * 0.5, "damping_force": float(sample.damping_force) * 0.5, "bump_force": float(sample.bump_force) * 0.5, "terrain_mu": float(sample.material_mu) * _grip_scale, "normal_load_measured": false, "normal_load_source": "unilateral_spring_estimate", "belt_speed_measured": false, "belt_speed_source": "virtual_command_or_free_coast", "traction_source": "applied_impulse", "contact_measured": true, "dynamic_support": is_instance_valid(sample.support_body), "impulse_applied": apply_forces, "native_support": bool(sample.native_support), "displaceable": bool(sample.displaceable), "native_bearing_suppressed": bool(sample.native_bearing_suppressed), "source": str(sample.source), "material_id": int(sample.material_id), "support_distance_offset": float(sample.support_distance_offset)})
 		accumulated_force += force
 		accumulated_torque += (point - com).cross(force)
 		if apply_forces and force.length_squared() > FORCE_EPSILON:

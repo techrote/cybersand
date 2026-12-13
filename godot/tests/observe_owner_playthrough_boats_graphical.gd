@@ -25,6 +25,20 @@ var _last_timing_usec := 0
 var _last_timing_frame := 0
 var _selected_case := {}
 
+func _native_completion(snapshot: CyberSimulationSnapshot) -> Dictionary:
+	return {"snapshot_serial":snapshot.serial,"published_usec":snapshot.published_usec,
+		"worker_handoff_usec":snapshot.worker_handoff_usec,
+		"last_native_tick_started_usec":snapshot.last_native_tick_started_usec,
+		"last_native_tick_completed_usec":snapshot.last_native_tick_completed_usec,
+		"last_native_tick_world_generation":snapshot.last_native_tick_world_generation,
+		"last_native_tick_body_sample":snapshot.last_native_tick_body_sample,
+		"last_native_tick_body_publication":snapshot.last_native_tick_body_publication,
+		"last_native_tick_lateness_usec":snapshot.last_native_tick_lateness_usec,
+		"consumed_rigid_body_publication":snapshot.consumed_rigid_body_publication,
+		"offered_body_sample":snapshot.offered_body_sample,"offered_body_publication":snapshot.offered_body_publication,
+		"physics_world_generation":snapshot.physics_world_generation,
+		"physics_handoff_usec":snapshot.physics_handoff_usec,"first_physics_handoff_usec":snapshot.first_physics_handoff_usec}
+
 func _process(delta: float) -> bool:
 	super._process(delta)
 	if not _sampling or host == null or host.latest_snapshot == null or host.physical_actor_session == null:
@@ -43,6 +57,12 @@ func _process(delta: float) -> bool:
 		"wall_ms_since_observation":float(now-_last_timing_usec)/1000.0 if _last_timing_usec > 0 else 0.0,
 		"drawn_frames_since_observation":frame-_last_timing_frame if _last_timing_usec > 0 else 0,
 		"native_tick_ms":snapshot.simulation_time_ms,"worker_step_ms":snapshot.worker_step_time_ms,
+		"native_completion":_native_completion(snapshot),
+		"render_publication":{"serial":snapshot.render_snapshot_serial,"tick":snapshot.render_tick_index,
+			"world_generation":snapshot.render_world_generation,"generated_usec":snapshot.render_generated_usec,
+			"native_tick_ms":snapshot.render_simulation_time_ms,"worker_step_ms":snapshot.render_worker_step_time_ms},
+		"hydro_received_step":rig._hydro_received_step if rig != null else -1,
+		"hydro_age_steps":rig._tick-rig._hydro_received_step if rig != null else -1,
 		"snapshot_copy_ms":snapshot.snapshot_copy_time_ms,"render_exchange_ms":snapshot.render_exchange_time_ms,
 		"publication_ms":snapshot.snapshot_publication_time_ms,"hard_surface_packet_ms":snapshot.hard_surface_packet_time_ms,
 		"coupled_dt":physics.fixed_delta(),"completed_physical_seconds":float(ui.actor_observation(1).get("simulation_time_seconds",0.0)),
@@ -70,6 +90,8 @@ func _observe_completed_interval() -> void:
 	var contacts := 0
 	for part: RigidBody2D in rig._parts: contacts += part.get_contact_count()
 	neutral_intervals.append({"tick":session.tick,"native_tick":native_tick(),"manual_steps":session.bridge.manual_step_count(),
+		"observed_usec":Time.get_ticks_usec(),"native_completion":_native_completion(host.latest_snapshot),
+		"hydro_received_step":rig._hydro_received_step,"hydro_age_steps":rig._tick-rig._hydro_received_step,
 		"position":pose.origin,"rotation":wrapf(pose.get_rotation(),-PI,PI),
 		"velocity":PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY),
 		"angular_velocity":PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),
@@ -245,7 +267,7 @@ func finish() -> void:
 			"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"checks":checks,"failures":failures,
 			"headless":DisplayServer.get_name() == "headless","godot":Engine.get_version_info(),
 			"native_sha256":_native_sha256,"neutral_evaluation":neutral_evaluation,"neutral_intervals":neutral_intervals,"timings":timing_rows,"phases":phases,"screenshots":screenshots,
-			"timing_scope":"observed production native, physics and presentation calls; host contention retained; no owner GPU inference"}
+			"timing_scope":"frame-sampled last-completed native tick and last worker turn; deduplicate native_completion identities; worker/publication timings overlap and are not additive; frame_ms is frame delta, upload_ms CPU work, no GPU duration or owner hardware inference"}
 		var file := FileAccess.open(output.path_join("owner-boats-graphical.json"),FileAccess.WRITE)
 		if check(file != null,"owner boat timing output writable"):
 			result.checks = checks

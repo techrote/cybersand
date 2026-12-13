@@ -11,8 +11,13 @@ func select_recut_neck(atoms: int) -> Dictionary:
 		if not compact.get("active",false) or compact.inventory.size()!=atoms:
 			continue
 		var width: int = int(compact.bounds[2])
-		var height: int = int(compact.bounds[3])
-		var index: int = (height/2)*width+width/2
+		var low := Vector2i(65535,65535)
+		var high := Vector2i.ZERO
+		for atom: Dictionary in compact.inventory:
+			var at := Vector2i(int(atom.local_index)%width,int(atom.local_index)/width)
+			low = Vector2i(mini(low.x,at.x),mini(low.y,at.y))
+			high = Vector2i(maxi(high.x,at.x),maxi(high.y,at.y))
+		var index: int = ((low.y+high.y)/2)*width+(low.x+high.x)/2
 		var local := Vector2(float(index%width)+0.5,float(index/width)+0.5)
 		var pose: Array = compact.observation.pose
 		var world_point: Vector2 = Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*local
@@ -89,13 +94,15 @@ func exercise_recut_gallery() -> void:
 	workshop._set_renaissance_view(1)
 	var initial_selection: Dictionary = select_recut_neck(39)
 	var initial_before: Dictionary = ui_state()
+	workshop._compact_cut_target.atom.incarnation += 1
 	workshop._split_selected()
 	var initial_after: Dictionary = ui_state()
-	recut_gallery["initial_clearance_refusal"] = {"selected":initial_selection,"before":initial_before,"after":initial_after,
+	recut_gallery["initial_identity_refusal"] = {"selected":initial_selection,"before":initial_before,"after":initial_after,
+		"fault":"stale selected atom incarnation",
 		"receipt":workshop._last_compact_cut_receipt.duplicate(true)}
-	check(not recut_gallery.initial_clearance_refusal.receipt.accepted and initial_before==initial_after,
-		"newly released compact refuses recut beside its parent without changing custody")
-	await recut_capture("clearance-refusal")
+	check(recut_gallery.initial_identity_refusal.receipt.get("reason","")=="micro_split_stale_selection" and initial_before==initial_after,
+		"newly released compact refuses an unwitnessed atom without changing custody")
+	await recut_capture("identity-refusal")
 	recut_gallery["first_recut"] = await recut_until_clear(39,12)
 	if not check(recut_gallery.first_recut.accepted,"first generation 39→19+19 succeeds after actual clearance"):
 		return

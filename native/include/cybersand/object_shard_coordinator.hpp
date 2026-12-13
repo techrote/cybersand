@@ -532,7 +532,7 @@ public:
     [[nodiscard]] Outcome commit_microfragment_split(std::uint64_t transaction,
         std::span<const MicrofragmentInstallation> children);
     [[nodiscard]] Outcome acknowledge_microfragment_split(std::uint64_t transaction,
-        const MicrofragmentResource& retired_source) noexcept;
+        const MicrofragmentResource& retired_source,bool surviving_peers_awake = false) noexcept;
     [[nodiscard]] const MicrofragmentSplitPlan& microfragment_split_plan() const noexcept { return micro_split_.plan; }
     [[nodiscard]] bool microfragment_split_pending() const noexcept {
         const auto stage=micro_split_.plan.stage;

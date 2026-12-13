@@ -34,6 +34,11 @@ the supported counterweights remain on their foundations. All bodies use ordinar
 scene gravity156. The previous recipe held original sources at gravity_scale0;
 its suspended remnants were a physical fixture error. The correction does not
 change damping, native Acid rules, solver speed or presentation speed.
+Actual selected-server readback reports gravity156, linear damping0.1000000015
+and angular damping1.0; the node's additive damping properties remain zero.
+The new arm falls to the ground within the first60 native intervals. The original
+zero-gravity hold, rather than a damping adjustment, explains its suspended
+remnants. Per-interval timing separates physical progress from screenshot waits.
 
 **Fragmentation Tower.** Cut source2 and release compact, then cut source6 and
 release native at the initial paused frontier. The baseline reproduces a terminal
@@ -51,19 +56,42 @@ Both first failing receipts are retained; Export diagnostics now reports actual
 partial mechanical/native consumed time instead of defaulting absent top-level
 fields to zero.
 
-**Recut Workshop.** The actual resting/contacting baseline reaches
-`micro_split_actual_contact_free_source_required`. Its explicit no-contact and
-two-cell-clearance restrictions remain in this first delivery while a monotone
-contact-preserving replacement is investigated. A refusal is not evidence of
-completed recutting.
+**Recut Workshop.** Choose Cut selected, then Release compact. Resume and pause
+while the released beam is falling, contacting the floor, or fully resting.
+Inspect its middle one-cell neck and choose Cut compact cell. Resume, pause,
+and cut a remaining neck again. The material populations are39→19+19→19+9+9,
+plus the retained39-cell full body. The scene deliberately uses gravity24 for
+precise manual cutting; no source is frozen. The third attempted split needs two
+free slots and is still refused when three of the existing four slots are active.
+
+Children now keep their source's exact transform and local occupied coordinates.
+Native custody verifies that each new mask is a subset of the old one before the
+source disappears. The blanket no-contact/two-cell-halo refusal is replaced by
+fresh verification of every full/compact resource and actual World terrain.
+Reported foreign contact partners and saturated contact reports remain refused.
+Rapier can clear sleeping contact lists, so an empty report is not treated as
+proof of separation: the bounded surviving full/compact cohort is explicitly
+woken at completion, with an exact zero-time native acknowledgement. No pose,
+velocity, material or physical timestep is added by that wake.
+
+The authored route is qualified from three actual frontiers: moving at tick31,
+terrain contact at tick301, and sleeping at tick901. Each completes two cuts and
+240 further intervals. A separate actual compact-on-full-support route records
+contact, waits until both bodies sleep, executes two recuts, checks unchanged
+support poses/velocities and real wake, then continues480 intervals. This remains
+a bounded experimental domain, not an unrestricted representation-equivalence
+claim.
 
 ## Repeatable execution and evidence
 
 `godot/tests/test_owner_playthrough_m5.gd` drives the actual authored workshop
 controls and selected Rapier backend. Select `--case=footing`, `acid`, `tower` or
 `recut`. Without `--require-corrected` it is an observation replay, not a passing
-qualification assertion. The explicit corrected gate currently covers footing
-and acid; any other case with that flag fails honestly.
+qualification assertion. The explicit corrected gate covers footing, acid and
+recut; Tower with that flag still fails honestly. Recut accepts
+`--recut-delay=30`, `300` or `900` to select those moving/contacting/sleeping
+frontiers. Its visible cut handler advances at most one custody stage per
+process frame, while native and mechanical clocks stay unchanged.
 
 Set `CYBERSAND_M5_OWNER_EVIDENCE` to an output directory and `CYBERSAND_M5_SOURCE`
 to the evaluated source identity. The JSON includes runtime and replay hashes,
@@ -79,12 +107,22 @@ all three loaded storeys descending more than eight cells, and less than0.1-cell
 vertical drift in the comparison pier. The Acid gate requires real gravity,
 settled supported sources, three continuing fallen arms, native structural loss
 in all three materials, and the exact24-strength-per-dissolution Acid debit.
+The recut gate requires two completed actual source retirements, exact child
+coordinate frames, acknowledged survivor wakes, the76-cell final census and the
+complete continuing trajectory. `test_owner_playthrough_m5_recut_support.gd`
+additionally exercises actual contact with a sleeping coherent support using the
+ordinary sixteen-body roster.
 
 The independent native coordinator regression preserves ordinary projected edit
 protection and checks witnessed support withdrawal, complete preflight refusal,
 replay identity, stale witnesses, material accounting and no manufactured tick.
 The existing complete authored-gallery regression continues to exercise all
 representative scene recipes and native reaction accounting.
+The original17-case compact-recut witness and independent reducer retain
+identity, capacity, cancellation, interrupted ownership, explicit disposal and
+generation-reuse checks. The terrain negative control now omits actual terrain
+proof; a nearby verified World cell is no longer a reason to prohibit monotone
+geometry removal.
 
 Local development uses pinned Godot4.7 and the foundation's exact Rapier runtime.
 A locally rebuilt extension with a differing compiler is development evidence;

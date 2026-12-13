@@ -176,6 +176,13 @@ are 42 headless checks or 64 graphical checks; selecting the Platform adds one.
 Existing observations and timing routes without this flag remain distinct from
 physical neutral qualification.
 
+The committed route was then executed graphically with foundation native bytes:
+Inlet passed 64 checks and Platform 65, with 11 actual framebuffers per vessel.
+Their physical markers each passed all nine criteria (726 and 721 consecutive
+neutral intervals, respectively). The graphics produced the same late heave
+ranges as the headless runs. Each artifact records source `38d666b40`, the exact
+native hash and its actual physical interval population.
+
 Increasing drag, using a signed normal viscous term, and adding a bounded
 free-surface radiation term were investigated in separate native prototypes.
 Although some reduced heave, uncommanded drift remained or became worse. These
@@ -205,3 +212,26 @@ route without graphical captures. Expected terminal marker:
 The corresponding `owner-boats-graphical.json` carries requested and observed
 workers, actual native/Rapier/presentation measurements and physical progression.
 Do not compare differently loaded shared-host runs as a regression ratio.
+
+
+### Timing identity and overlap
+
+Each frame-sampled row now retains the exact production
+`last_native_tick_started_usec`, `last_native_tick_completed_usec`, World
+generation, body sample/publication, offered and consumed publication identities,
+and physical handoff clocks under `native_completion`. Deduplicate repeated
+native completions by these identities before computing a native timing
+population. A status-only publication can retain an earlier native completion;
+it must not count as another native tick. The render publication has its own
+serial, generation, tick and timing values. Hull hydro receipt age is recorded
+in actual physical steps, so a delayed flow observation is distinguishable
+from a freshly applied one.
+
+`native_tick_ms` is the last native World tick, while `worker_step_ms` is the
+last worker turn, which can be a coupling/status turn. Publication, exchange
+and copy timings overlap; do not add all columns as independent costs.
+Rapier step and flush are CPU measurements. `frame_ms` is the main-loop delta,
+including scheduling, rendering and any waits, while `upload_ms` measures CPU
+upload work. Neither is a GPU timer. Use matched physical/native tick counts
+and phase elapsed wall time to characterize actual progression, and compare
+worker counts only with the same scene, route, representation and host class.

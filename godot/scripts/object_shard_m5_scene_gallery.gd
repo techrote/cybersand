@@ -57,8 +57,8 @@ static func _part(value: Dictionary, name: String, material: int, rectangles: Ar
 static func _recut(value: Dictionary) -> void:
 	value.gravity = 24.0
 	value["initial_zoom"] = 4
-	value.instructions = "Slow-fall recutting: Impulse selected once (clockwise 60 preset); Cut selected; Release compact. Resume to clear the support, pause, inspect the middle neck, then Cut compact cell. Let children separate, pause and cut a remaining neck again."
-	value.domain = "Explicit slow-fall scene (gravity 24). Ambient RedBrick only; two free slots and clear two-cell surroundings are required for each compact cut. No automatic cuts or retirement."
+	value.instructions = "Cut selected; Release compact. Resume, then pause while the fragment is falling or resting on the floor. Inspect its middle neck and choose Cut compact cell. Resume, pause and cut a remaining neck again. Optional clockwise impulse makes a rotating moving example."
+	value.domain = "Explicit slow-fall scene (gravity 24). Ambient RedBrick; two free slots per cut. Children keep the exact source frame and occupied subset. Verified World terrain and owned-body contact are allowed; surviving bodies are woken. Foreign contact partners remain refused."
 	var rectangles: Array[Rect2i] = []
 	for block: int in range(8):
 		rectangles.append(Rect2i(80+block*4,40,3,3))

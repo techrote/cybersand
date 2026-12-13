@@ -97,8 +97,22 @@ def cases(population: str = "gameplay") -> list[dict]:
         {"name": "supported-acid-undercut", "script": "test_owner_playthrough_m5.gd",
          "marker": "OWNER_PLAYTHROUGH_M5_RESULT", "minimum": 0, "graphical": True,
          "args": ["--case=acid", "--require-corrected"]},
+        *[{"name": "recut-" + label, "script": "test_owner_playthrough_m5.gd",
+           "marker": "OWNER_PLAYTHROUGH_M5_RESULT", "minimum": 0, "graphical": True, "required_images": 2,
+           "args": ["--case=recut", f"--recut-delay={delay}", "--require-corrected"]}
+          for label, delay in (("moving", 30), ("terrain-contact", 300), ("sleeping", 900))],
+        {"name": "recut-owned-support", "script": "test_owner_playthrough_m5_recut_support.gd",
+         "marker": "OWNER_PLAYTHROUGH_M5_RECUT_SUPPORT_RESULT", "minimum": 1018},
+        {"name": "recut-lifecycle", "script": "test_object_shard_m5_compact_recut.gd",
+         "marker": "M5_COMPACT_RECUT_RESULT", "minimum": 5051, "timeout": 900,
+         "reducer": "reduce_compact_recut.py", "reducer_args": ["--adverse"], "reducer_cases": 17},
+        {"name": "recut-original-gallery", "script": "test_object_shard_m5_recut_gallery.gd",
+         "marker": "M5_RENAISSANCE_RECUT_GALLERY_RESULT", "minimum": 1, "graphical": True,
+         "reducer": "reduce_recut_gallery.py", "required_images": 4},
         {"name": "original-m5-native-contact", "script": "test_object_shard_m5_native_contact_support.gd",
          "marker": "M5_RENAISSANCE_NATIVE_CONTACT", "minimum": 20542},
+        {"name": "original-m5-scene-gallery", "script": "test_object_shard_m5_scene_gallery.gd",
+         "marker": "M5_RENAISSANCE_GALLERY_RESULT", "minimum": 4197, "timeout": 900},
         {"name": "navigation", "script": "test_workbench_session_navigation.gd",
          "marker": "WORKBENCH_SESSION_NAVIGATION_RESULT", "minimum": 42},
         {"name": "ordinary-usability", "script": "test_owner_playthrough_usability.gd",
@@ -111,6 +125,8 @@ def cases(population: str = "gameplay") -> list[dict]:
          "marker": "OWNER_LOADED_WORK", "minimum": 22, "graphical": True, "required_images": 11, "timeout": 900},
         {"name": "native-contact-boundaries", "script": "pixeltanks/test_owner_contact_boundaries.gd",
          "marker": "OWNER_CONTACT_BOUNDARIES", "minimum": 10},
+        {"name": "suspension-reach", "script": "pixeltanks/test_owner_suspension_reach.gd",
+         "marker": "OWNER_SUSPENSION_REACH", "minimum": 11},
         {"name": "amphibian-wet-brake", "script": "pixeltanks/test_owner_brake_water.gd",
          "marker": "OWNER_BRAKE_WATER", "minimum": 9},
         {"name": "loaded-supports", "script": "pixeltanks/equipment_outriggers.gd",
@@ -189,6 +205,7 @@ def main() -> int:
                    CYBERSAND_OWNER_TANKS_OUTPUT=str(captures), CYBERSAND_PRODUCTION_CAPTURE=str(captures),
                    CYBERSAND_OWNER_WATER_OUTPUT=str(captures), CYBERSAND_PIXELBOATS_OUTPUT=str(captures),
                    CYBERSAND_M5_SOURCE=source, CYBERSAND_M5_OWNER_EVIDENCE=str(captures),
+                   CYBERSAND_M5_RECUT_GALLERY_CAPTURE=str(captures),
                    CYBERSAND_VEHICLE_EVIDENCE=str(captures))
         env.update(case.get("env", {}))
         env[rendering_profile.VARIABLE] = rendering_profile.COMPACT_POLICY
@@ -227,6 +244,23 @@ def main() -> int:
                     physical = terminal(text, case["extra_marker"], case["extra_minimum"])
                     c.write(location / "physical-terminal.json", physical)
                     row["physical_terminal_sha256"] = c.sha(location / "physical-terminal.json")
+            if "reducer" in case:
+                reduced = location / "independent-reduction.json"
+                command = [sys.executable, str(ROOT / "tools/objectshard_m5/synthesis_qualification" / case["reducer"]),
+                           str(log), "--output", str(reduced), *case.get("reducer_args", [])]
+                row["independent_reducer_command"] = command
+                with (location / "independent-reducer.log").open("w", encoding="utf-8") as stream:
+                    reducer = subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, timeout=240)
+                c.require(reducer.returncode == 0, "Independent original evidence reduction/adverse controls failed")
+                reduction = json.loads(reduced.read_text(encoding="utf-8"))
+                c.require(reduction.get("ok") is True and reduction.get("status", reduction.get("evidence_reduction")) == "PASS",
+                          "Independent reduction lacks a complete passing receipt")
+                if "reducer_cases" in case:
+                    c.require(reduction.get("case_count") == case["reducer_cases"] and bool(reduction.get("adverse_rejections")),
+                              "Original lifecycle or adverse population is incomplete")
+                else:
+                    c.require(bool(reduction.get("adverse_controls")), "Original gallery adverse controls were not executed")
+                row["independent_reduction_sha256"] = c.sha(reduced)
             if graphical:
                 images = sorted(captures.glob("*.png"))
                 if name in ("ordinary-usability", "equipment-visible", "loaded-masonry-footing", "supported-acid-undercut") or args.population != "gameplay":
