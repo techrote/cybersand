@@ -20,7 +20,9 @@ source/runtime correspondence, then consult the relevant canonical subsystem.
 Use the original programme registers for evidence and delta recovery only.
 The historical mission descriptions below are not standing execution orders.
 
-## Cumulative development baseline 010A — current owner mandate
+<a id="cumulative-development-baseline-010a--current-owner-mandate"></a>
+
+## Cumulative development baseline 010A — historical owner mandate
 
 [010A](cumulative-development-baseline-010a.md) continued on the former authoritative #976 branch until the completed admission. Preserve the complete cumulative product; 010B and 010C publish donors for its sole integrator. Genuine resulting-source runtime builds and one Windows evaluator are authorized. Usable tank/boat integration proceeds with stable mechanics and explicit M5 containment rather than waiting for definitive M5 completion. Original mandatory admission gates, failures, physical-owner acceptance and mainline authorization remain distinct.
 
@@ -28,11 +30,15 @@ The historical mission descriptions below are not standing execution orders.
 
 [009](cumulative-feature-reconciliation-009.md) established the retained foundation on `integration/cumulative-feature-reconciliation-009`, Draft/HOLD. Recover the existing cumulative feature lineages, mature WaveFlow and the recovered opt-in ObjectShard M5 source. Its 11 native fixtures pass; five of eight original engine populations qualify, with three retained mechanical failures for 010. Use the [feature register](cumulative-feature-reconciliation-009/feature-register.md) for source-bound donor discovery without repeating the census. PressureFlow redevelopment is owner-deferred. Stages 010–014 advanced the former cumulative branch; use admitted main for independent successor work.
 
-## Cumulative stability 008 — current owner mandate
+<a id="cumulative-stability-008--current-owner-mandate"></a>
+
+## Cumulative stability 008 — historical owner mandate
 
 The 11 December owner instruction prioritises stability, functional preservation and delivery on `integration/cumulative-stability-and-merge-closure-008`. [Mission 008](cumulative-stability008.md) records the unchanged-law C2048 correction and independent benchmark recovery. At that checkpoint, Draft PR #974 was stacked on #966, with broad performance research, ordinary C1024 default changes, Ready and merge withheld. The earlier 007 mandate below retains its source/evidence scope.
 
-## Performance purge 007 — superseding owner mandate
+<a id="performance-purge-007--superseding-owner-mandate"></a>
+
+## Performance purge 007 — historical superseding mandate
 
 The 10 December mandate expressly withdraws previous conditional merge
 authorization for the then-standalone `integration/admission-003-performance-purge-007`

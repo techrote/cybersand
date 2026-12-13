@@ -8,6 +8,10 @@ CyberSand is a pixel-world sandbox for painting, simulating and exploring artifi
 
 *Existing showcase image, not a screenshot of the December 13 source revision.*
 
+<a id="run-cybersand"></a>
+<a id="windows-desktop"></a>
+<a id="the-workbench"></a>
+
 ## Run and create
 
 1. Download and extract the complete Windows evaluator into a writable folder; use its included launcher. The linked package is the qualified #976 application, not a build of later mainline changes.
@@ -16,6 +20,10 @@ CyberSand is a pixel-world sandbox for painting, simulating and exploring artifi
 4. **Save start [Ctrl+S]** saves the authored setup, not a full live simulation or replay. F2 requests a guarded return to the launcher; complete any required confirmation or writeback.
 
 For a source checkout, the Windows entry point is `launch-desktop.cmd`. Use matching Godot, native and Rapier inputs as described in [local build and validation](docs/operations/local-build-and-validation.md). A Git LFS pointer is not a usable runtime. Linux and Web have separate setup and qualification boundaries.
+
+<a id="capabilities"></a>
+<a id="worlds-to-explore"></a>
+<a id="create-in-the-world-you-inhabit"></a>
 
 ## What you can explore
 
@@ -37,6 +45,8 @@ The launcher includes Blacksite Nine, Neon Reliquary, Deepworks, Player Playgrou
 
 *Previously published showcase images; see their dated guides for exact scope.*
 
+<a id="development-direction"></a>
+
 ## Development status
 
 CyberSand is an **admitted development baseline**, not a universally qualified production release. On 13 December 2026, [#976](https://github.com/techrote/cybersand/pull/976) merged the cumulative foundation. The [current status and roadmap](docs/reference/status-and-roadmap.md) records subsequent independent admissions and their limits.
@@ -49,11 +59,15 @@ CyberSand is an **admitted development baseline**, not a universally qualified p
 
 See the [portfolio register](https://github.com/techrote/cybersand/issues/997) for pending work. No historical evaluator, successful individual test or proposed feature is blanket qualification of main.
 
+<a id="architecture"></a>
+
 ## Under the hood
 
 CyberSand uses a C++20 cellular World engine through Godot GDExtension. The native World owns material state; desktop simulation advances under an exclusive pacing owner and native worker pool. Godot owns presentation and input, and Rapier2D physical objects remain under the main-thread mechanical owner. Immutable snapshots and copied values cross ownership boundaries.
 
 Desktop and Web have distinct execution contracts. The GDScript fallback is not physically or computationally equivalent to the native solver. See [architecture](docs/architecture/overview.md), [ownership and lifetimes](docs/architecture/data-ownership-and-lifetimes.md) and [configuration](docs/reference/configuration-reference.md).
+
+<a id="developer-and-research-documentation"></a>
 
 ## Develop and investigate
 
@@ -62,6 +76,13 @@ Start from refreshed main and an independently scoped PR. Read [AGENTS.md](AGENT
 Use the [engineering knowledge tools](tools/docs/README.md) to retrieve current contracts, follow source links and verify exact evidence. Historical questions require the explicitly separate historical corpus. Retrieval ranks are not factual confidence, and dated experiments do not grant implementation or merge authority.
 
 The [documentation index](docs/README.md) retains subsystem guides, programme history and experimental evidence. [Final cumulative admission](docs/operations/final-repository-admission-013.md) records the original source/runtime qualification and separate evaluator identity; [validation evidence](docs/reference/validation-evidence.md) retains dated results, including failures. See [product intent](docs/reference/product-intent-and-priorities.md) for the wider creative direction.
+
+<a id="design-principles"></a>
+
+Creation is intended to be part of play: runtime-native editing, physical emergence, reusable components and progressive access to technical controls. The broader integrated self-development game environment is a direction, not a finished general-purpose logic editor.
+
+<a id="material-palette-preview"></a>
+[Earlier material palette visual reference](https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb) (historical; current catalogue definitions are authoritative).
 
 ## Licensing
 

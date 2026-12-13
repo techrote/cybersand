@@ -27,7 +27,7 @@ Use [knowledge and custody tools](../../tools/docs/README.md) for current/histor
 
 ## Current checkout and repository policy
 
-The active source now has upstream-derived history and a local checkpoint branch.
+The earlier repository checkpoint established upstream-derived history and a local checkpoint branch; the following paragraph retains its original context.
 Use [source checkpoint and recovery](source-checkpoint-and-recovery.md) for exact
 identities, companion workspace scope and dirty-state inspection. No push or
 publication was performed by the documentation rewrite itself. The subsequent

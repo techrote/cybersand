@@ -21,7 +21,6 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | Does Save start capture evolved simulation or full replay? | [Save and restore](../operations/getting-started-and-advanced-features.md#save-restore-and-leave-a-world), [persistence contracts](level-saves-and-replay.md) |
 | What is current native architecture, catalogue size and host boundary? | [Architecture overview](../architecture/overview.md), [implementation boundaries](../operations/getting-started-and-advanced-features.md#implementation-boundaries-and-evidence) |
 | Which former branches must I continue today? | [Post-merge status](status-and-roadmap.md), [development handover](../operations/cybersand-codex-development-handover.md) |
-
 | Which post-976 feature PRs are actually admitted, and which are pending? | [Dated admission snapshot](status-and-roadmap.md#independent-admission-snapshot--13-december-2026), [live portfolio](https://github.com/techrote/cybersand/issues/997) |
 | Where are current material identities and Materials Lab controls? | [Materials Lab guide](../operations/materials-lab-authoring.md), [operator route](../operations/getting-started-and-advanced-features.md#materials-lab-and-palette-navigation) |
 | Why is curved Taper Line erase preview distinct? | [Shape contract](../systems/paint-editor-bounded-shapes.md), [operator route](../operations/getting-started-and-advanced-features.md#taper-line-preview-and-application) |
