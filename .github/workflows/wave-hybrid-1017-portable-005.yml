@@ -1,0 +1,176 @@
+name: Wave Hybrid 1017 portable closure 005
+on:
+  push:
+    branches: [qualification/wave-hybrid-1017-independent-001]
+    paths:
+      - '.github/workflows/wave-hybrid-1017-portable-005.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wave-hybrid-1017-portable-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  WAVE_SOURCE: '18acc5f91fa041535a58c5791b6ab36c5a58158e'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+jobs:
+  windows-portable:
+    runs-on: windows-2022
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Enable long paths before checkout
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 18acc5f91fa041535a58c5791b6ab36c5a58158e
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Recover the exact retained artifact by ID and SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/water-handoff build/water-runtime
+          curl -fL --retry 3 --max-time 300 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -o build/water-handoff/runtime.zip https://api.github.com/repos/techrote/cybersand/actions/artifacts/16691119482/zip
+          echo '5e5f8cfc7ed3488e62b42e884d262159a1f90c91653ae0ca207b7f59c2f1aefe  build/water-handoff/runtime.zip' | sha256sum --check --strict
+          python -m zipfile -e build/water-handoff/runtime.zip build/water-runtime
+      - name: Verify exact candidate, recover committed Rapier and Godot
+        run: |
+          set -euo pipefail
+          python tools/ci/native_candidate_identity.py build/water-runtime
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe" --exclude=""
+          echo "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22  godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" | sha256sum --check --strict
+          cp build/water-runtime/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+          archive="$RUNNER_TEMP/godot-windows.zip"
+          if test ! -f "$archive"; then
+            curl -fL --retry 3 --max-time 600 -o "$archive" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          fi
+          python -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools/ci");from run_windows_godot_regressions import prepare_godot; print(prepare_godot(Path(sys.argv[1])))' "$archive"
+      - name: Package verified portable owner evaluator
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $notices=Join-Path $env:RUNNER_TEMP 'godot-notices'
+          New-Item -ItemType Directory -Force $notices | Out-Null
+          foreach($name in @('LICENSE.txt','COPYRIGHT.txt')){
+            $path=Join-Path $notices $name
+            if(-not(Test-Path $path)){ curl.exe -fL --retry 3 --max-time 300 -o $path "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"; if($LASTEXITCODE -ne 0){throw 'Godot notices acquisition failed'} }
+          }
+          if ((Get-FileHash (Join-Path $notices 'LICENSE.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80' -or (Get-FileHash (Join-Path $notices 'COPYRIGHT.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d'){throw 'Godot notices differ'}
+          $license=Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developer=Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          if(-not(Test-Path $license)){curl.exe -fL --retry 3 -o $license 'https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-C-Runtime-2015-2022-License-1-2-1.docx';if($LASTEXITCODE -ne 0){throw 'Runtime license acquisition failed'}}
+          if(-not(Test-Path $developer)){curl.exe -fL --retry 3 -o $developer 'https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-Studio-2022-Enterprise-Professional-License-EN-2-1.docx';if($LASTEXITCODE -ne 0){throw 'Developer license acquisition failed'}}
+          New-Item -ItemType Directory -Force build/wave-hybrid-windows | Out-Null
+          @(
+            @{name='runtime';url='https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-C-Runtime-2015-2022-License-1-2-1.docx';sha256=(Get-FileHash $license -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item $license).Length},
+            @{name='developer';url='https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-Studio-2022-Enterprise-Professional-License-EN-2-1.docx';sha256=(Get-FileHash $developer -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item $developer).Length}
+          ) | ConvertTo-Json -Depth 4 | Set-Content build/wave-hybrid-windows/license-acquisition.json
+          $vc=Join-Path $env:RUNNER_TEMP 'vc-runtime'
+          & tools/ci/stage_windows_vc_runtime.ps1 -Output $vc -License $license -DeveloperLicense $developer
+          $gui=Join-Path $env:RUNNER_TEMP 'godot-windows/Godot_v4.7-stable_win64.exe'
+          python tools/package_explore001_candidate.py --engine $gui --engine-notices $notices --native-candidate build/water-runtime --vc-runtime $vc --output build/water-owner --readme docs/operations/water-dynamics-evaluation.md
+          if($LASTEXITCODE -ne 0){throw 'Candidate packaging failed'}
+          python tools/water_dynamics/adapt_package.py build/water-owner
+          if($LASTEXITCODE -ne 0){throw 'Water Lab launcher adaptation failed'}
+          @'
+          import hashlib,json,pathlib
+          root=pathlib.Path("build/water-owner")
+          manifest_path=root/"candidate-manifest.json"
+          manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+          def hashes():
+              return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob("*")) if p.is_file() and p.name!="candidate-manifest.json"}
+          assert hashes()==manifest["files_sha256"]
+          acquisition=pathlib.Path("build/wave-hybrid-windows/license-acquisition.json").read_bytes()
+          (root/"Microsoft-license-acquisition.json").write_bytes(acquisition)
+          launcher=(root/"Start-WaterLab.ps1").read_text(encoding="utf-8")
+          launcher=launcher.replace("CyberSand-WaterDynamics-", "CyberSand-WaveHybrid-")
+          launcher=launcher.replace("$env:CYBERSAND_SOURCE_REVISION=$source", """$env:CYBERSAND_SOURCE_REVISION=$source
+          $save=Join-Path $env:APPDATA 'Godot/app_userdata/Cyber Sand Reference Sandbox/workbench'
+          [IO.Directory]::CreateDirectory($save)|Out-Null
+          $fixture=Join-Path $save 'setup-wave-hybrid-eval.json'
+          if(-not(Test-Path -LiteralPath $fixture)){Copy-Item -LiteralPath (Join-Path $root 'godot/fixtures/water_fidelity/setup-wave-hybrid-eval.json') -Destination $fixture}
+          """)
+          assert "'--workbench')" in launcher
+          launcher=launcher.replace("'--workbench')","'--workbench','--wave-hybrid')")
+          (root/"Start-WaveHybrid.ps1").write_text(launcher,encoding="utf-8")
+          (root/"Open Wave Hybrid Showcase.cmd").write_text('@echo off\ncd /d "%~dp0"\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-WaveHybrid.ps1"\nexit /b %errorlevel%\n',encoding="utf-8",newline="\r\n")
+          (root/"WAVE-HYBRID-SHOWCASE.md").write_text("# Wave Hybrid showcase\n\nOpen Wave Hybrid Showcase.cmd stages the experimental solver and makes the authored wave-hybrid-eval setup available in the Workbench Load control. Select wave-hybrid-eval and Load, then unpause. The launcher uses an isolated Wave Hybrid data directory and never replaces an existing save. The ordinary Workbench launcher is unchanged. Exact physical continuation remains unsupported.\n",encoding="utf-8")
+          manifest.update(purpose="Wave Hybrid 1017 exact-source interim owner evaluator; Draft/HOLD",files_sha256=hashes())
+          manifest_path.write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+          '@ | python -
+          if($LASTEXITCODE -ne 0){throw 'Wave Hybrid launcher adaptation failed'}
+          $archive="build/CyberSand-Wave-Hybrid-1017-$($env:WAVE_SOURCE.Substring(0,12))-Windows.zip"
+          python -c 'import shutil,sys;shutil.make_archive(sys.argv[1][:-4],"zip",sys.argv[2])' $archive build/water-owner
+          if($LASTEXITCODE -ne 0){throw 'ZIP creation failed'}
+          (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + (Split-Path $archive -Leaf) | Set-Content "$archive.sha256"
+          $validation=Join-Path $env:RUNNER_TEMP 'water-owner-validated'
+          Expand-Archive $archive $validation
+          & "$validation/tools/acceptance/gentek80_owner.ps1" -Action VerifyPayload -PackagePath $validation -ExpectedSource $env:WAVE_SOURCE
+          $copy=Join-Path $env:RUNNER_TEMP 'water-owner-execution'
+          Copy-Item -Recurse $validation $copy
+          $env:APPDATA=Join-Path $env:RUNNER_TEMP 'wave-hybrid-roaming'
+          $env:LOCALAPPDATA=Join-Path $env:RUNNER_TEMP 'wave-hybrid-local'
+          $env:CYBERSAND_SOURCE_REVISION=$env:WAVE_SOURCE
+          $save=Join-Path $env:APPDATA 'Godot/app_userdata/Cyber Sand Reference Sandbox/workbench'
+          New-Item -ItemType Directory -Force $save,$env:LOCALAPPDATA | Out-Null
+          Copy-Item 'godot/fixtures/water_fidelity/setup-wave-hybrid-eval.json' $save
+          $env:WAVE_HYBRID_CANVASES='wave-hybrid-eval'
+          $env:WAVE_HYBRID_OUTPUT=(Join-Path $pwd 'build/wave-hybrid-windows/frames')
+          $env:WAVE_HYBRID_TICKS='600'
+          New-Item -ItemType Directory -Force $env:WAVE_HYBRID_OUTPUT | Out-Null
+          $env:WAVE_GODOT=(Join-Path $copy 'Godot_v4.7-stable_win64_console.exe')
+          $env:WAVE_PROJECT=(Join-Path $copy 'godot')
+          @'
+          import hashlib,json,os,pathlib,subprocess
+          out=pathlib.Path("build/wave-hybrid-windows")
+          base=[os.environ["WAVE_GODOT"],"--path",os.environ["WAVE_PROJECT"]]
+          def run(name,args,timeout):
+              with (out/(name+".log")).open("w",encoding="utf-8") as log:
+                  p=subprocess.run(base+args,stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
+              if p.returncode: raise RuntimeError(f"{name} returned {p.returncode}")
+              return (out/(name+".log")).read_text(encoding="utf-8",errors="replace")
+          run("import",["--headless","--editor","--quit"],900)
+          log=run("showcase",["--rendering-driver","opengl3_angle","--script","res://tests/test_wave_hybrid_canvas.gd","--","--workbench","--wave-hybrid"],900)
+          markers=[json.loads(line.split(" ",1)[1]) for line in log.splitlines() if line.startswith("WAVE_HYBRID_CANVAS_RESULT ")]
+          rows=[json.loads(line.split(" ",1)[1]) for line in log.splitlines() if line.startswith("WAVE_HYBRID_CANVAS ")]
+          frames=sorted((out/"frames").glob("*.png"))
+          renderer=[line for line in log.splitlines() if any(x in line.lower() for x in ("godot engine v","opengl api","compatibility","angle","rendering device"))]
+          receipt={"source":os.environ["WAVE_SOURCE"],"execution":"extracted-package, graphical","renderer_lines":renderer,"result":markers,"canvases":rows,"frames":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in frames}}
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt))
+          assert len(markers)==1 and markers[0]["failures"]==[]
+          assert len(rows)==1 and rows[0]["label"]=="wave-hybrid-eval" and rows[0]["ticks"]>=600 and rows[0]["hybrid"]==1
+          assert len(frames)==3 and all(p.stat().st_size>1000 and p.read_bytes()[:8]==bytes.fromhex("89504e470d0a1a0a") for p in frames)
+          assert len(set(receipt["frames"].values()))==3
+          assert any("opengl" in line.lower() or "angle" in line.lower() for line in renderer), renderer
+          assert not any("SCRIPT ERROR:" in line for line in log.splitlines())
+          '@ | python -
+          if($LASTEXITCODE -ne 0){throw 'Extracted Wave Hybrid showcase failed'}
+      - name: Retain exact extracted graphical qualification and license acquisition
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-hybrid-portable-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/wave-hybrid-windows/
+            build/water-runtime/candidate-provenance.json
+            build/water-runtime/source.txt
+          if-no-files-found: warn
+      - name: Publish only successfully extracted and executed portable evaluator
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-hybrid-portable-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/CyberSand-Wave-Hybrid-1017-*-Windows.zip
+            build/CyberSand-Wave-Hybrid-1017-*-Windows.zip.sha256
+          if-no-files-found: error
