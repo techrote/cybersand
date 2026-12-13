@@ -1,0 +1,178 @@
+name: Admission015 exact published Windows Megaflora parent watchdog
+on:
+  push:
+    branches: [qualification/admission015-published-megaflora]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission015-published-megaflora-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+jobs:
+  megaflora:
+    name: Original Windows Megaflora full performance fixture
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - name: Preserve checkout bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5e974afa9631dfd48d84cf657226230af219c56d
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49037959067
+          name: baseline010-runtime-windows-49037959067-1
+          path: build/original-windows-producer
+      - name: Materialize committed Windows runtime and download pinned engine
+        shell: pwsh
+        run: |
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Exact LFS inventory failed' }
+          # The package inventory deliberately excludes producer-overlaid native/CLI paths.
+          # The committed CLI is part of this source checkout, not an application-package overlay.
+          $Includes = "$Includes,godot/tools/gentek_reciprocal.exe"
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Committed runtime materialization failed' }
+          curl.exe --fail --location --retry 3 --max-time 1200 --output "$env:RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+      - name: Authenticate exact published source and execute unchanged Megaflora fixture
+        shell: pwsh
+        run: |
+          @'
+          import hashlib, json, os, platform, re, shutil, subprocess, sys
+          from dataclasses import replace
+          from pathlib import Path
+          root = Path.cwd()
+          out = root / "build/admission015-megaflora"
+          out.mkdir(parents=True, exist_ok=True)
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+          assert source == "5e974afa9631dfd48d84cf657226230af219c56d"
+          assert tree == "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+          assert sys.platform == "win32"
+          sys.path.insert(0, str(root / "tools/development_baseline010"))
+          import common as c
+          runtime = root / "build/original-windows-producer"
+          producer = c.verify_runtime(runtime, same_run=False)
+          assert producer["source_commit"] == "5f588bd3814366ba01bdc3ed602711acd4841ceb"
+          assert producer["source_tree"] == "6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d"
+          assert producer["build_context"]["run_id"] == "49037959067"
+          assert producer["build_context"]["run_attempt"] == "1"
+          assert c.sha(runtime / c.NAME) == "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af"
+          assert len(producer["compiled_inputs_sha256"]) == 299
+          assert len(producer["native_definition_inputs_sha256"]) == 52
+          # Hydrate the published native DLL from the verified original artifact,
+          # not a new build or an unverified LFS download. Prove exact committed identity.
+          native_path = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+          cli_path = "godot/tools/gentek_reciprocal.exe"
+          rapier_path = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+          def pointer(relative):
+              raw = subprocess.check_output(["git", "show", "HEAD:" + relative])
+              match = re.fullmatch(rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n", raw)
+              if match is None:
+                  raise RuntimeError("Noncanonical committed LFS pointer: " + relative)
+              return match[1].decode(), int(match[2])
+          def authenticate(relative, file):
+              expected_hash, expected_size = pointer(relative)
+              assert file.is_file() and file.stat().st_size == expected_size and c.sha(file) == expected_hash, relative
+              return {"path": relative, "sha256": expected_hash, "bytes": expected_size}
+          original_native = runtime / producer["native_file"]
+          original_proof = authenticate(native_path, original_native)
+          assert original_proof["sha256"] == producer["native_sha256"]
+          shutil.copyfile(original_native, root / native_path)
+          materialized = [authenticate(relative, root / relative) for relative in (native_path, cli_path, rapier_path)]
+          c.write(out / "materialization.json", {"source_commit": source, "source_tree": tree,
+              "producer_manifest_sha256": c.sha(runtime / c.NAME), "runtime_relabelled": False,
+              "native_origin": "original producer artifact 16645495940", "files": materialized})
+          print(json.dumps({"exact_committed_materialization": materialized}), flush=True)
+          sys.path.insert(0, str(root / "tools/ci"))
+          import run_windows_godot_regressions as w
+          import run_godot_regressions as r
+          with w.metadata_budget():
+              identity = w.verify_retained_runtime(root)
+              assert identity["cybersand_runtime"]["sha256"] == producer["native_sha256"]
+              assert identity["cybersand_runtime"]["sha256"] == "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1"
+              assert identity["rapier_runtime"]["sha256"] == "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+              godot, engine_identity = w.prepare_godot(Path(os.environ["RUNNER_TEMP"]) / "godot-windows.zip")
+              before = w.tested_inputs(root)
+          os.environ["CYBERSAND_SOURCE_REVISION"] = source
+          os.environ.update(r.native_qualification_environment(identity["cybersand_runtime"]["sha256"], source))
+          names = ("test_megaflora_performance_app",)
+          all_cases = r.discover_cases(platform="windows")
+          original_case = next(case for case in all_cases if case.name == names[0])
+          original_timeout = original_case.timeout
+          fixture_path = root / "godot/tests/test_megaflora_performance_app.gd"
+          fixture = fixture_path.read_text(encoding="utf-8")
+          assert original_case.requires_display and original_timeout == 1200
+          assert 'play_window("growth",int(fixture.minimum_growth_ticks),1800)' in fixture
+          corrected_timeout = r.execution_policy.complex_process_seconds()
+          assert corrected_timeout == 3940 and corrected_timeout > 1800
+          cases = [replace(original_case, timeout=corrected_timeout)]
+          assert cases[0].flags == original_case.flags and cases[0].name == original_case.name and cases[0].weight == original_case.weight
+          c.write(out / "watchdog-correction.json", {"source_commit": source, "source_tree": tree,
+              "case": names[0], "fixture_sha256": c.sha(fixture_path), "original_case_timeout_seconds": original_timeout,
+              "existing_complex_parent_seconds": corrected_timeout, "growth_phase_original_seconds": 1800,
+              "inner_fixture_unchanged": True, "global_scale": 1.0,
+              "scope": "Exactly one named parent allowance in isolated reproduction, not a modified application or full qualification.",
+              "frozen_failure_artifact": 16653180314, "predecessor_failure_artifact": 16651588146})
+          report = {"status": "running", "completed": False, "results": [], "log_sha256": {},
+                    "executed_case_count": 0, "errors": [], "platform": platform.platform(),
+                    "python_version": platform.python_version(), "run_id": os.environ["GITHUB_RUN_ID"],
+                    "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "source_commit": source,
+                    "source_tree": tree, "godot_identity": engine_identity,
+                    "godot_version": engine_identity["version"], "tested_inputs": before,
+                    "diagnostic_only": True, "full_regression_qualification": False,
+                    "original_failed_run": 49049202788, "original_failed_job": 150876387786,
+                    "original_failed_artifact": 16653180314, "original_case_population": list(names),
+                    "producer_manifest_sha256": c.sha(runtime / c.NAME), **identity}
+          r.write_json(out / "windows-execution.json", report)
+          try:
+              w.execute_cases(str(godot), out, report, cases, shard_count=1, shard_index=0)
+              if report["completed"] and all(row["status"] == "passed" for row in report["results"]):
+                  report["status"] = "passed"
+              else:
+                  report["status"] = "failed"
+          except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as e:
+              report["status"] = "failed"
+              report["errors"].append(str(e))
+          finally:
+              with w.metadata_budget():
+                  after = w.tested_inputs(root)
+              report["source_drift"] = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+              if report["source_drift"]:
+                  report["status"] = "failed"
+              report["scope"] = "Focused published-runtime Windows Megaflora original fixture; one explicitly corrected outer watchdog; no full regression pass credit."
+              report["complete_original_case"] = report["completed"] and report["executed_case_count"] == 1
+              r.write_json(out / "windows-execution.json", report)
+              print(json.dumps({"status": report["status"], "completed": report["completed"],
+                                "executed": report["executed_case_count"], "errors": report["errors"]}), flush=True)
+          raise SystemExit(int(report["status"] != "passed"))
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw 'Focused original Megaflora fixture did not pass; retain evidence' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: admission015-megaflora-published-5e974afa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/admission015-megaflora/
+          if-no-files-found: warn
+          retention-days: 90
