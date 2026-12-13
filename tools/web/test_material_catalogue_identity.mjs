@@ -12,11 +12,12 @@ function fixture(validIds){
   const options=[],option_rows=[];
   function add(label,id,separator=false){
     const index=options.length;options.push(label);
-    option_rows.push({index,id,separator,disabled:separator,selectable:!separator});
+    option_rows.push({index,id,separator,disabled:false,selectable:!separator});
   }
   for(const id of validIds){
-    // Godot-generated separator IDs can collide with native identities.
-    if(groups.has(id))add(groups.get(id),options.length,true);
+    // Pinned Godot add_separator defaults to ID -1 and disabled=false;
+    // its separator role still makes it nonselectable.
+    if(groups.has(id))add(groups.get(id),-1,true);
     add('Material · '+id,id);
   }
   return {options,option_rows,selected:0,selected_id:validIds[0]};
@@ -80,4 +81,12 @@ test('native source digest must match the package receipt',()=>{
 });
 test('unknown source grammar is a refusal, not a reduced list',()=>{
   assert.throws(()=>parseMaterialHeader(source.replace('enum class Material :','enum class Unknown :')));
+});
+
+test('separator role remains nonselectable regardless of disabled flag',()=>{
+  const ordinary=clone();
+  assert(ordinary.option_rows.filter(row=>row.separator).every(row=>!row.disabled&&!row.selectable&&row.id===-1));
+  assert.deepEqual(verifyMaterialPicker(ordinary,expected).observed,expected.validIds);
+  for(const row of ordinary.option_rows)if(row.separator)row.disabled=true;
+  assert.deepEqual(verifyMaterialPicker(ordinary,expected).observed,expected.validIds);
 });

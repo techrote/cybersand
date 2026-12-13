@@ -1,3 +1,4 @@
+import {pacingControl} from './workbench_navigation.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
@@ -17,7 +18,7 @@ export async function runBrowserShellScenario({page, report, output, deadline,
   await setPaused(true);
   // The current Workbench groups this control under Tools & settings / Details.
   // Keep ordinary popup/focus predicates intact after revealing its actual page.
-  const pacingShown = state => state.controls?.some(item => item.path?.endsWith('/BrowserPhysicsBudget'));
+  const pacingShown = state => !!pacingControl(state);
   const advanceControl = async pattern => {
     const frame = await page.evaluate(() => window.cybersand.process_frames);
     await clickControl(pattern);

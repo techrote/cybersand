@@ -16,6 +16,7 @@ import {collectReferencePerformance,runPerformanceScenario} from './performance_
 import {runMaterialCatalogueScenario} from './material_catalogue_scenario.mjs';
 import {runInteractiveWorkloads} from './interactive_workload_scenarios.mjs';
 import {PRESENTATIONS,selectPresentation,requireMainPresentation} from './presentation_selection.mjs';
+import {returnToLauncher} from './workbench_navigation.mjs';
 
 const args = new Map();
 for (let i=2;i<process.argv.length;i+=2) args.set(process.argv[i],process.argv[i+1]);
@@ -46,7 +47,7 @@ report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','material_catalogue_identity.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs','material_catalogue_scenario.mjs','interactive_workload_scenarios.mjs','presentation_selection.mjs','workbench_navigation.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -673,7 +674,7 @@ try {
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='envelopes')await runWorldEnvelopeScenarios({page,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
-    await page.keyboard.press('F2');
+    await returnToLauncher({page,deadline,clickControl,report,label:'ordinary-workbench-final-return'});
     await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.uptime_ms>500);
     await snapshot('returned-launcher');
     await capture('06-returned-launcher');
