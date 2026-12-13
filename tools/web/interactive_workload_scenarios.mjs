@@ -10,6 +10,9 @@ const ROOT_KEYS=new Set(['version','extent','actors','next_id','selected','edits
   'liquid_policy','normalize','rule_radius','source','material','brush','fire']);
 const MATERIAL_NAMES=['Sand','Water','Fire','Wood','Ice','Oil','Salt','PackedEarth',
   'ReinforcedConcrete','BroadOak','MeadowGrass'];
+const CAMERA_OPTIONS=['Free camera','Follow selected','Overview'];
+const cameraControl=state=>state.controls?.find(item=>!item.disabled&&
+  JSON.stringify(item.options)===JSON.stringify(CAMERA_OPTIONS));
 
 export function nativeMaterialIds(header) {
   const expected=parseMaterialHeader(header),ids={};
@@ -65,11 +68,25 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
   check('workloads-material-source-matches-native-runtime',
     report.build_info.water_runtime?.native_inputs?.[headerPath]===headerHash,
     {header_sha256:headerHash,slots:materials.slots,named_ids:materials.ids});
+  const cameraSourcePath='godot/scripts/shared_workbench.gd';
+  const cameraSourceHash=sha256(readFileSync(new URL('../../'+cameraSourcePath,import.meta.url)));
+  const geometrySourcePath='godot/scripts/main.gd';
+  const geometrySourceHash=sha256(readFileSync(new URL('../../'+geometrySourcePath,import.meta.url)));
+  // The wrapper copies this manifest only after verifying the immutable export.
+  const application=JSON.parse(readFileSync(join(output,'served-application-source.json'),'utf8'));
+  check('workloads-camera-source-matches-served-application',
+    application.inputs?.['scripts/shared_workbench.gd']===cameraSourceHash&&
+    application.inputs?.['scripts/main.gd']===geometrySourceHash,
+    {inputs:[{path:cameraSourcePath,sha256:cameraSourceHash},{path:geometrySourcePath,sha256:geometrySourceHash}],
+      scope:'Source-bound Overview action: set_camera(2) requests origin zero and the authored extent. Actual ordinary UI acknowledgement and native retention follow for every fixture.'});
   const evidence={schema:'cybersand-interactive-workloads-v1',scenario_sha256:sourceSha256,
     material_source:{header_sha256:headerHash,slots:materials.slots,named_ids:materials.ids},
     nominal_observation_ms:8000,conditions:[],restored:false,
     sampling_scope:'Native/owner/CPU phase costs are last-completed subsamples at observer cadence, not every tick; overlapping phases must not be summed. RAF has its own sample count/window. WASM bytes are allocated linear capacity, not process RSS.',
-    scope:'Real rendered Workbench, ordinary authored-file imports, fixed 512-square extent and inherited Water configuration. Native ticks, browser RAF and process callbacks are separate rates. Hosted software rendering is not owner hardware acceptance; no GPU completion or physical input-to-display latency claim.'};
+    camera_policy:{mode:'Overview',index:2,source_path:cameraSourcePath,source_sha256:cameraSourceHash,
+      geometry_source_path:geometrySourcePath,geometry_source_sha256:geometrySourceHash,
+      scope:'Explicit ordinary camera selection after every import. Earlier default-camera attempts remain separate; their largely offscreen populations do not qualify full-fixture presentation.'},
+    scope:'Real rendered Workbench, ordinary authored-file imports, fixed 512-square extent, explicit full-extent Overview camera and inherited Water configuration. Native ticks, browser RAF and process callbacks are separate rates. Hosted software rendering is not owner hardware acceptance; no GPU completion or physical input-to-display latency claim.'};
   report.interactive_workloads=evidence;
   await setPaused(true);
   const pending=page.waitForEvent('download',limit(30000));
@@ -101,6 +118,44 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
     return current();
   }
 
+  async function frameOverview(condition) {
+    const before=await current(),control=cameraControl(before);
+    if(!control)throw new Error('The ordinary Workbench camera selector is unavailable');
+    const count=before.input_focus?.embedded_window_count??0,started=performance.now();
+    if(control.selected!==2){
+      await clickControl(/^(Free camera|Follow selected|Overview)$/);
+      await page.waitForFunction(previous=>(window.cybersand.input_focus?.embedded_window_count??0)>previous,
+        count,limit(30000));
+      // A pointer-opened Godot PopupMenu starts unfocused. It has no Home action.
+      for(let step=0;step<3;step++)await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Enter');
+    }
+    await page.waitForFunction(({path,sequence,count})=>{
+      const state=window.cybersand;
+      return state.observation_clock?.sequence>sequence&&state.workbench?.ready&&
+        state.main_paused&&state.native?.paused&&!state.native.failed&&
+        (state.input_focus?.embedded_window_count??0)===count&&
+        state.controls?.some(item=>item.path===path&&item.selected===2&&item.text==='Overview');
+    },{path:control.path,sequence:before.observation_clock.sequence,count},limit(30000));
+    const after=await current(),outer=after.world_view_rect;
+    if(!Array.isArray(outer)||outer.length!==4||!outer.every(Number.isFinite)||outer[2]<=0||outer[3]<=0)
+      throw new Error('The observed camera TextureRect geometry is unavailable or malformed');
+    const scale=Math.min(outer[2]/512,outer[3]/512);
+    const content=[outer[0]+(outer[2]-512*scale)/2,outer[1]+(outer[3]-512*scale)/2,512*scale,512*scale];
+    condition.camera_framing={mode:'Overview',selected:cameraControl(after)?.selected,
+      observation_sequence_before:before.observation_clock.sequence,
+      observation_sequence_after:after.observation_clock.sequence,
+      elapsed_ms:performance.now()-started,outer_texture_rect:outer,
+      source_derived_aspect_fitted_content_rect:content,
+      owner_before:{generation:before.native.generation,tick:before.native.tick,simulation_revision:before.native.simulation_revision},
+      owner_after:{generation:after.native.generation,tick:after.native.tick,simulation_revision:after.native.simulation_revision},
+      scope:'Actual visible option acknowledgement and unchanged paused native owner. Content geometry is derived from the source-bound Overview action; world_view_rect itself is the outer TextureRect, not the aspect-fitted content.'};
+    check('workload-'+condition.name+'-overview-retains-native-owner',
+      ['generation','tick','simulation_revision'].every(key=>before.native[key]===after.native[key])&&
+      JSON.stringify(after.extent)==='[512,512]'&&cameraControl(after)?.selected===2,
+      condition.camera_framing);
+  }
+
   try {
     for(const fixture of fixtures) {
       const condition={name:fixture.name,description:fixture.description,status:'running'};
@@ -118,6 +173,7 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
         prepared.physics_ticks_per_second===original.physics_ticks_per_second&&
         prepared.max_physics_steps_per_frame===original.max_physics_steps_per_frame,
         {physics_hz:prepared.physics_ticks_per_second,budget:prepared.max_physics_steps_per_frame});
+      await frameOverview(condition);
       await snapshot('workload-'+fixture.name+'-prepared');
       setPhase?.('workload-'+fixture.name+'-running');
       await page.evaluate(()=>{window.__cybersandBrowser.raf=[];});
@@ -166,6 +222,20 @@ export async function runInteractiveWorkloads({page,report,output,deadline,
         renderer:endObservation.browser.renderer,
         native_worker_participation:ended.native.worker_participation,samples
       });
+      const ownerElapsed=ended.owner_status.synchronous_turn_total_ms-started.owner_status.synchronous_turn_total_ms;
+      const ownerTurns=ended.owner_status.synchronous_turns-started.owner_status.synchronous_turns;
+      condition.whole_window_elapsed_counters={owner_turn_elapsed_ms:ownerElapsed,owner_turn_count:ownerTurns,
+        owner_elapsed_ms_per_turn:ownerTurns?ownerElapsed/ownerTurns:null,
+        main_process_elapsed_ms:ended.host_costs.process_total_ms-started.host_costs.process_total_ms,
+        completed_observer_elapsed_ms:ended.observation_clock.total_completed_sample_cost_ms-started.observation_clock.total_completed_sample_cost_ms,
+        scope:'Cumulative elapsed-counter differences over the same start/end window, retaining turns omitted by last-turn subsampling. Not CPU utilization, GPU time, or an additive wall-time partition.'};
+      const flowSamples=samples.filter(value=>value.wave_flow?.completed_tick===value.native?.tick&&
+        Number.isInteger(value.wave_flow?.workers_observed));
+      condition.native_task_claimants_via_wave_status={bound_samples:flowSamples.length,total_samples:samples.length,
+        observed_counts:[...new Set(flowSamples.map(value=>value.wave_flow.workers_observed))].sort((a,b)=>a-b),
+        scope:'Maximum number of distinct actual task claimants in any one material or Wave dispatch of the completed native tick, exposed through Wave Flow status and bound to the matching snapshot tick. Not Wave-Flow-only participation, worker efficiency, simultaneous concurrency, or allocated browser Worker count.'};
+      check('workload-'+fixture.name+'-overview-kept-during-observation',
+        samples.every(value=>cameraControl(value)?.selected===2)&&cameraControl(ended)?.selected===2);
       check('workload-'+fixture.name+'-actual-native-progress',nativeTicks>0&&wallMs>=8000&&
         samples.every(value=>value.native.generation===started.native.generation&&!value.native.failed),
         {native_ticks:nativeTicks,wall_ms:wallMs,process_callbacks:processCallbacks});
