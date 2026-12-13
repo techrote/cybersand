@@ -59,32 +59,63 @@ The scoped workflow is
 It builds the two profiles independently, packages them before browser execution,
 and runs actual Chromium on Linux and headed Firefox through the Windows preview.
 Separate core, persistence, feature and performance groups preserve original
-reports and failed attempts. A build/package pass is not a browser pass. A
+reports and failed attempts. Future cellular-only builds use `cellular-features`
+for offline Art, generation, Materials Lab and admitted STRATA in both profiles.
+The original `features` group and all its physical/parity predicates remain
+available explicitly; they are not replaced by the narrower cellular claim.
+Core remains a separate required group. A build/package pass is not a browser pass. A
 diagnostic-only exit is not a product pass. A deliberate isolation refusal is
 credited only to the refusal case.
 
 ## Feature support register
 
-This register separates implementation from ordinary browser qualification.
-The first real Chromium execution reached the launcher and native Workbench,
-then failed its interactive rendering witness. Its precise source and software
-graphics environment are recorded below; later candidates require their own runs.
+This register distinguishes recovered implementation, named browser cases and
+remaining capabilities. The selected application is
+`ca17410dab5b9a4a489fd5ba0df7dd280e7b0dc6` (tree
+`bda52c051fbcb2952f5a2b49269972c431fefaf7`), consuming admitted main
+`bd060b2c8da15a69c1f00b68fdb26e88c92591c5`. At the 10:18 UTC checkpoint,
+Windows Firefox 142.0.1 has passed the Workbench and catalogue cases in both Web
+profiles with **explicit experimental desktop ANGLE presentation**. The unchanged
+Reference path retains its earlier software-rendering failures. Other cases remain
+independently pending. A named functional pass does not promote the entire
+experimental presentation or application to admitted status.
 
 | Capability | Admitted desktop | Compatibility Web | Threaded Web |
 |---|---|---|---|
-| Current native cells/material laws | Admitted foundation | Recovered source; execution pending | Recovered source; execution pending |
-| Expanded catalogue and exact native IDs | Current shared source | Parser/source control; UI execution pending | Parser/source control; UI execution pending |
-| Paint, pause, Step and simulation | Current Workbench | Execution pending | Execution pending |
-| Water solver selection and parameters | Current accessible Workbench | Retained; execution pending | Retained; execution pending |
-| Authored-world import/export | Current format | Browser transport recovered; execution pending | Browser transport recovered; execution pending |
-| Save/reload, backup, storage recovery | Current desktop semantics | Browser adapter recovered; execution pending | Browser adapter recovered; execution pending |
-| Current generation and supported STRATA | Current admitted slice | Capability bounded; execution pending | Capability bounded; execution pending |
-| Native parallel worker pool | Current desktop pool | Restricted to one worker | Implemented; isolation and memory dependent |
+| Current native cells/material laws | Admitted foundation | Shared source; Sand progression observed in Firefox | Shared source; Sand progression observed in Firefox |
+| Expanded catalogue and exact native IDs | Current shared source | Firefox catalogue 39/39; Chromium pending | Firefox catalogue 39/39; Chromium pending |
+| Paint, pause and simulation | Current Workbench | Firefox Workbench 21/21; Chromium pending | Firefox Workbench 21/21; Chromium pending |
+| Step and browser pacing controls | Current Workbench | Implemented; shell retry pending | Implemented; shell retry pending |
+| Water solver selection and parameters | Current accessible Workbench | Visible entry; actual controls pending | Visible entry; actual controls pending |
+| Authored-world import/export and malformed refusal | Current format | Qualified in named Firefox Workbench case | Qualified in named Firefox Workbench case |
+| Save/reload, backup, storage recovery | Current desktop semantics | Browser adapter implemented; persistence cases pending | Browser adapter implemented; persistence cases pending |
+| Current generation and supported STRATA | Current admitted slice | Capability bounded; cases pending | Capability bounded; cases pending |
+| Native parallel worker pool | Current desktop pool | Restricted to one worker | Pool available; ordinary case does not establish parallel efficiency |
 | Asynchronous simulation/render ownership | Current desktop owner | Deferred | Deferred |
 | Rapier mechanical actors/consumers | Existing experimental boundaries | Unsupported in first evaluator | Unsupported in first evaluator |
 | External desktop processes/provider tools | Platform-specific | Unsupported unless an explicit Web transport exists | Same |
 | Unmerged post976 successors | Independently held | No implicit dependency | No implicit dependency |
 | Public hosted deployment | Separate delivery decision | Not authorized in this mission | Not authorized in this mission |
+
+The first two Firefox functional cases use separately identified harness
+`c2e3155a20e9a84d9e6fd9997b2d43a4ce41039a` against unchanged ca174 packages in
+[run 49093573740](https://github.com/techrote/cybersand/actions/runs/49093573740).
+Compatibility artifact `16668787237` has SHA-256
+`c3a18d350b2c4a4681132d3881f1f260f8758ce32223087aa50545f18df890e9`;
+threaded artifact `16669006738` has SHA-256
+`391fcb5a448fb7fd50a64040655831e188e45a10b6d5b9956e33f089612ab3ee`.
+Both whole jobs failed the separate shell case: 17/18 completed checks, because
+the observation immediately after opening Details preceded the actual newly
+revealed pacing control. The next sequence and genuine failure screenshot contain
+the exact enabled control. C20 adds a bounded fresh-target wait before the
+unchanged check; its browser retry is separate evidence, not a relabelled pass.
+
+The catalogue pass verifies 197 valid IDs across 198 slots, reserved ID10 exclusion,
+five non-selectable separators, 13 actual keyboard selections across boundaries
+and exact initial selection restoration. It is not 197 material-physics cases.
+The authored round trip covers the ordinary start format, not complete evolved
+transient state. The real Water Lab entry is visible, but these first cases do not
+open its controls; no Water-control pass is inferred from the screenshot.
 
 ## Donor disposition and retained negative evidence
 
@@ -162,7 +193,9 @@ requires the hash-pinned `tools/requirements-build.txt` environment. Do not use
 a changed source checkout with an older compiled module.
 
 The extracted Windows package contains `Open CyberSand.cmd` and a PowerShell
-localhost preview. Linux/macOS can use `python3 serve_web.py --open`.
+localhost preview. Linux/macOS require Python 3.10 or newer and can use
+`python3 serve_web.py --open`. The sealed ca174 owner text says Python 3
+generically; the script and external owner guide carry the precise minimum.
 Opening HTML directly with `file://` is unsupported. The bundled owner guide
 and hosting examples document MIME, secure origin, COOP/COEP and file-size limits.
 Public hosting is a subsequent owner decision.

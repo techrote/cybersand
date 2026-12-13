@@ -19,6 +19,13 @@ GROUPS = {
     "startup": [("workbench", [])],
     "core": [("workbench", []), ("catalogue", []), ("browser-shell", []), ("plain-host", [])],
     "persistence": [("persistence", []), ("persistent-backup", []), ("persistence-adversarial", [])],
+    # Current cellular-only exports qualify supported authoring separately from
+    # the retained physical/parity population. Core remains its own required group.
+    "cellular-features": [("cellular-art", ["--skip-core-interaction"]),
+                          ("cellular-generator", ["--skip-core-interaction"]),
+                          ("cellular-materials", ["--skip-core-interaction"]),
+                          ("cellular-strata", ["--skip-core-interaction"])],
+    # Historical full capabilities remain explicit and keep every original check.
     "features": [("tools", ["--skip-core-interaction"]),
                  ("advanced-tools", ["--skip-core-interaction"]),
                  ("envelopes", ["--skip-core-interaction"]),
