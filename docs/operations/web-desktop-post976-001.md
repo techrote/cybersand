@@ -85,6 +85,13 @@ decorative STRATA surfaces. Its fresh compilation and focused browser qualificat
 are separate [run 49102707135](https://github.com/techrote/cybersand/actions/runs/49102707135).
 Do not transfer ca174 browser results to this candidate by its commit label.
 
+The focused candidate workflow initially scheduled the existing isolated IDBFS probe
+for both profiles, although its original admission guard is compatibility-only.
+That guard remains unchanged. Future workflow invocation and its required gate are
+restricted to compatibility. The original 7120160 threaded attempt is retained as
+a harness applicability issue; its separately executed Workbench, STRATA and
+persistence case reports remain independent. No threaded IDBFS pass is inferred.
+
 The successful application cases below use the explicitly selected experimental
 desktop ANGLE presentation contract. The actual backend is recorded independently.
 Windows Firefox 142.0.1 used Microsoft Basic Render Driver through ANGLE D3D11;
@@ -109,7 +116,7 @@ failures on these hosted configurations.
 | Gen007 preview, install and progression | Current admitted generator | Firefox 16/16; Chromium partial preview/screenshot failure | Firefox 16/16; Chromium preview exceeded original predicate |
 | Materials Lab draft/apply/reset/import/reapply | Current Lab | Firefox 23/23; Chromium partial download failure | Same |
 | STRATA decorative editing | Current admitted slice | Chromium rear-only native paint and actor-free export observed, full case failed; Firefox frame-progress failure | Same bounded scope; full re-import and canonical roundtrip unqualified |
-| Visible 512-square mixed/Water/living workloads | Desktop reference remains separate | Firefox Overview 37/37; measured responsiveness below target | Independent Overview result pending at this checkpoint |
+| Visible 512-square mixed/Water/living workloads | Desktop reference remains separate | Firefox Overview 37/37; measured responsiveness below target | Firefox Overview 37/37; no speedup established |
 | Native worker pool | Desktop pool and ownership | One native worker, no pthread pool | Source-bound actual task claimants observed; no parallel-efficiency or speedup claim |
 | Asynchronous simulation/render ownership | Current desktop owner | Deferred; synchronous bounded browser callback | Same |
 | Rapier mechanical consumers | Existing admitted/experimental boundaries | Unsupported in cellular evaluator | Unsupported in cellular evaluator |
@@ -154,15 +161,16 @@ the original fixture bytes and eight-second native observation predicates.
 
 Actual Firefox compatibility C21 evidence is
 [49099097445](https://github.com/techrote/cybersand/actions/runs/49099097445).
-All five populations are visibly framed and the complete case passes 37 checks:
+All five populations are visibly framed and each Firefox profile passes the complete
+37-check case. These are independent shared-runner samples, not a paired speedup benchmark:
 
-| 512-square condition | Browser RAF callbacks/s | Native ticks/s |
-|---|---:|---:|
-| Empty | 7.53 | 12.43 |
-| Sparse | 5.72 | 10.04 |
-| Mixed materials | 4.06 | 7.41 |
-| Water and Sand | 3.59 | 6.63 |
-| Early living habitat | 5.13 | 9.90 |
+| 512-square condition | Compat RAF/s | Compat native ticks/s | Threaded RAF/s | Threaded native ticks/s |
+|---|---:|---:|---:|---:|
+| Empty | 7.53 | 12.43 | 6.69 | 12.24 |
+| Sparse | 5.72 | 10.04 | 5.01 | 9.31 |
+| Mixed materials | 4.06 | 7.41 | 3.88 | 7.04 |
+| Water and Sand | 3.59 | 6.63 | 3.55 | 6.50 |
+| Early living habitat | 5.13 | 9.90 | 4.78 | 9.26 |
 
 Native intervals are 8.13–9.17 seconds; browser RAF intervals are separately
 10.63–11.31 seconds and include acknowledgement time. RAF is browser callback

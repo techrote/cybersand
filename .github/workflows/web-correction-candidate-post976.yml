@@ -236,6 +236,7 @@ jobs:
           path: downloaded
       - name: Exercise the pinned Godot IDBFS scratch regression
         id: idbfs
+        if: matrix.profile == 'compat'
         continue-on-error: true
         shell: python {0}
         run: |
@@ -283,7 +284,7 @@ jobs:
               pathlib.Path('evidence/attempts.json').write_text(json.dumps(results, indent=2) + '\n')
           raise SystemExit(1 if any(item['exit_code'] for item in results) else 0)
       - name: Require the isolated filesystem witness
-        if: always() && steps.idbfs.outcome != 'success'
+        if: always() && matrix.profile == 'compat' && steps.idbfs.outcome != 'success'
         shell: python {0}
         run: |
           raise SystemExit('The isolated Godot IDBFS witness did not pass; ordinary browser outcomes are retained independently.')
