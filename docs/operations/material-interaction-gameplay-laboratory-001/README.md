@@ -47,7 +47,25 @@ WaveFlow experiments. Do not assume that selecting a gallery changes the solver.
 For bounded PressureFlow experiments, record the actual policy and keep those
 results separate. PF-gas and giant PressureFlow oceans are not the baseline here.
 
-Reloading the same gallery entry reconstructs its finite authored start. All
+Reloading the same gallery entry reconstructs its finite authored start. The
+**Reload / reset environment…** action is explicit and requires the same
+replacement confirmation as another recipe. It never writes an authored save.
+A pending replacement is not presented as complete until the matching native
+request serial and new generation are acknowledged. A refused request can
+leave the previous healthy World available; an old intervention receipt is not
+carried to the newly installed World.
+
+To preserve your edits, return to the ordinary Workbench, give the start a
+distinct name and use **Save start**. Use **Load start** with that name in a fresh
+Workbench to reconstruct the saved authored geometry. Gallery reload does not
+overwrite that file. Saving an existing name is the ordinary explicit Workbench
+save operation; use a new name if you want to preserve both versions. A named
+authored start is not automatically rebound to a gallery recipe (its geometry
+may have been edited). Load the original gallery recipe to enable its scripted
+interventions again. This is authored-start persistence, not a saved live
+simulation or biological continuation.
+
+All
 canvases are **1024 × 512**, below the existing **32,768-rectangle** Workbench cap.
 The largest recipe uses 4,354 rectangles. No hidden emitter replenishes the
 experiments and no script paints a simulated outcome.
@@ -255,6 +273,27 @@ retains its actual result alongside the exact ZIP. A constructed ZIP or successf
 import alone is not Windows gameplay qualification. No complete-registry or owner
 physical acceptance is implied. Consult the delivered artifact's `FINAL.json`
 for its actual execution result.
+
+## Successor integration and qualification
+
+The completion branch incorporates admitted main
+[`bd060b2c`](https://github.com/techrote/cybersand/commit/bd060b2c8da15a69c1f00b68fdb26e88c92591c5),
+including [transactional storage #1003](https://github.com/techrote/cybersand/pull/1003)
+and [evaluator lifecycle #1010](https://github.com/techrote/cybersand/pull/1010).
+The original six providers and retained native/runtime evidence are unchanged.
+The earlier successful
+[Windows evaluator run 49072411386](https://github.com/techrote/cybersand/actions/runs/49072411386)
+and [artifact 16658891624](https://github.com/techrote/cybersand/actions/runs/49072411386/artifacts/16658891624)
+belong to source `68f72ea01a09aad382aeb7113fabdbee77ac647b`; they are not
+new-source qualification. The outer GitHub artifact is 115,983,360 bytes,
+SHA-256 `89db8a547794a07b42b1f83f73276dc36c371a15632d27ada249e6bf57447f46`.
+Inspect the original archive's own FINAL.json for the inner product identity and
+actual screenshots. Do not substitute an archive listing for a framebuffer or
+a native observation.
+
+The new lifecycle and persistence witnesses must pass on the resulting source
+before any promotion. No mainline admission or owner hardware acceptance is
+claimed.
 
 ## Engineering boundaries and next work
 

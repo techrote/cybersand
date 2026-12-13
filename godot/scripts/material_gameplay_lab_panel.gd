@@ -12,6 +12,8 @@ var _load := Button.new()
 var _apply := Button.new()
 var _confirm := ConfirmationDialog.new()
 var _elapsed := 0.0
+var _notice := ""
+var _confirmed_scene := ""
 
 func _ready() -> void:
 	add_theme_constant_override("separation",10)
@@ -31,8 +33,9 @@ func _ready() -> void:
 	add_child(row)
 	_load.text = "Load environment…"
 	_load.pressed.connect(func() -> void:
-		_confirm.dialog_text = "Replace the current World with this finite authored environment? Save your existing authored start first if needed. Applied Water settings are preserved."
-		_confirm.popup_centered(Vector2i(520,200)))
+		_confirmed_scene = selected_scene()
+		_confirm.dialog_text = "Load %s? This reconstructs its initial geometry and replaces the current World, including unsaved changes and evolved state. Save your authored start first if needed. Existing named files are not written by gallery Load. Applied Water settings are preserved." % _scene_title(_confirmed_scene)
+		_confirm.popup_centered(Vector2i(580,220)))
 	row.add_child(_load)
 	var close := Button.new()
 	close.text = "Back to World"
@@ -54,7 +57,7 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_status)
 	_confirm.title = "Load material gameplay environment"
-	_confirm.confirmed.connect(load_selected)
+	_confirm.confirmed.connect(func() -> void: _request_load(_confirmed_scene))
 	add_child(_confirm)
 	_selection()
 
@@ -73,7 +76,11 @@ func select_scene(id: String) -> bool:
 			return true
 	return false
 
+func _scene_title(id: String) -> String:
+	return str(Scenes.metadata(id).get("title",id))
+
 func _selection() -> void:
+	_notice = ""
 	var id := selected_scene()
 	var meta := Scenes.metadata(id)
 	var lines: Array[String] = [str(meta.get("title",id)),str(meta.get("question","")),""]
@@ -89,31 +96,47 @@ func _selection() -> void:
 	refresh_state()
 
 func load_selected() -> Dictionary:
+	# Test and scripted ordinary control entry. The visible button uses the
+	# exact selection pinned when its replacement confirmation was shown.
+	return _request_load(selected_scene())
+
+func _request_load(id: String) -> Dictionary:
 	var owner: Variant = _owner.get_ref() if _owner != null else null
 	if owner == null:
-		_status.text = "Open Materials Lab from Development workbench to load these worlds."
-		return {"ok":false,"error":_status.text}
-	var result: Dictionary = owner.request_material_audition_demo(selected_scene())
-	_status.text = "Installing environment…" if result.get("ok",false) else str(result.get("error","Load refused."))
+		_notice = "Open Materials Lab from Development workbench to load these worlds."
+		refresh_state()
+		return {"ok":false,"error":_notice}
+	var result: Dictionary = owner.request_material_audition_demo(id)
+	_notice = "" if result.get("ok",false) else str(result.get("error","Load refused."))
+	refresh_state()
 	return result
 
 func _intervene() -> void:
 	var owner: Variant = _owner.get_ref() if _owner != null else null
 	if owner == null: return
 	var result: Dictionary = owner.request_material_gameplay_intervention(selected_scene(),_interventions.selected)
-	_status.text = "Waiting for ordinary PAINT acknowledgement…" if result.get("ok",false) else str(result.get("error","Intervention refused."))
+	_notice = "" if result.get("ok",false) else str(result.get("error","Intervention refused."))
+	refresh_state()
 
 func refresh_state() -> void:
 	var owner: Variant = _owner.get_ref() if _owner != null else null
 	var state: Dictionary = owner.material_gameplay_state() if owner != null else {"ok":false}
-	_load.disabled = owner == null or bool(state.get("busy",false))
-	_apply.disabled = not bool(state.get("can_intervene",false)) or str(state.get("scene_id","")) != selected_scene()
+	var active_id := str(state.get("scene_id",""))
+	_load.disabled = not bool(state.get("ok",false)) or bool(state.get("busy",false)) or selected_scene().is_empty()
+	_load.text = "Reload / reset environment…" if active_id == selected_scene() and not active_id.is_empty() else "Load environment…"
+	_apply.disabled = not bool(state.get("can_intervene",false)) or active_id != selected_scene() or _interventions.selected < 0
 	if not state.get("ok",false):
 		_status.text = "Open Materials Lab from Development workbench to load and explore these environments."
 		return
-	var active_scene := str(state.get("scene_id",""))
-	if active_scene.is_empty(): active_scene = "No laboratory environment loaded"
+	var active_scene := "No laboratory environment loaded" if active_id.is_empty() else _scene_title(active_id)
 	_status.text = "%s · completed native tick %d · %s" % [active_scene,int(state.get("tick",0)),"Paused" if state.get("paused",false) else "Playing"]
+	var load_receipt: Dictionary = state.get("last_load",{})
+	match str(load_receipt.get("status","")):
+		"pending": _status.text += "\nInstalling %s; waiting for native acknowledgement…" % _scene_title(str(load_receipt.scene_id))
+		"completed": _status.text += "\nLoaded %s (native generation %d)." % [_scene_title(str(load_receipt.scene_id)),int(load_receipt.generation)]
+		"refused": _status.text += "\nReplacement not acknowledged: %s. %s" % [_scene_title(str(load_receipt.scene_id)),str(load_receipt.get("reason",""))]
+	if state.get("status","") == "editing": _status.text += "\nWaiting for ordinary PAINT acknowledgement…"
+	if not _notice.is_empty(): _status.text += "\n"+_notice
 	var last: Dictionary = state.get("last_intervention",{})
 	if not last.is_empty():
 		var receipt: Dictionary = last.get("receipt",{})

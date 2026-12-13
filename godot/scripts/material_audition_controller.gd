@@ -54,6 +54,8 @@ func cancel_material_audition(request_id: String) -> Dictionary:
 func request_material_audition_demo(scene_id: String) -> Dictionary:
 	var owner: Variant = _owner()
 	if owner == null: return {"ok":false,"error":"The Workbench has closed."}
+	# Resolve an earlier acknowledgement before admitting another replacement.
+	_gameplay.state()
 	var result: Dictionary = owner.load_material_audition_demo(scene_id)
 	_gameplay.note_load(scene_id,result)
 	return result
