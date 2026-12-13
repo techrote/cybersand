@@ -3,6 +3,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -215,6 +216,7 @@ class ChunkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "inventory changed"):
                 self.pack()
         self.assertFalse(self.transport.exists())
+
         (self.source / "new-file.txt").unlink()
         changed = False
         def mutate_source(source, target, size, until, whole=None):
@@ -229,6 +231,20 @@ class ChunkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed"):
                 self.pack()
         self.assertFalse(self.transport.exists())
+
+    def test_source_signature_refusal_retains_expected_and_observed_fields(self):
+        path = self.source / "nested/case.log"
+        expected = list(chunks.signature(path.lstat()))
+        expected[3] += 1
+        with path.open("rb") as source:
+            with self.assertRaisesRegex(ValueError, "changed before transport") as caught:
+                chunks.require_source_signature(tuple(expected), os.fstat(source.fileno()),
+                                                path, "changed before transport")
+        facts = json.loads(str(caught.exception).split("; signature_diagnostic=", 1)[1])
+        self.assertEqual(facts["name"], "case.log")
+        self.assertEqual(facts["expected"]["st_size"], len(self.log) + 1)
+        self.assertEqual(facts["observed"]["st_size"], len(self.log))
+        self.assertEqual(facts["current_path"]["st_size"], len(self.log))
 
     def test_source_namespace_collisions_missing_and_oversized_nonlogs_refuse(self):
         with self.assertRaisesRegex(ValueError, "Missing"):

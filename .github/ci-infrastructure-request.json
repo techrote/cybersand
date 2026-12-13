@@ -1,8 +1,8 @@
 {
   "schema": "cybersand-ci-infrastructure-request-v1",
-  "revision": 3,
-  "purpose": "Bounded controls, exact 4,170-case preservation, matched nine-artifact transfers and Linux/Windows lossless replay of two authenticated original oversized logs",
+  "revision": 4,
+  "purpose": "Bounded Windows path/handle signature observation and unchanged rejecting transport controls; no application or transport qualification claim",
   "full_regression_qualification": false,
-  "reason": "Original postmerge run 49066336252 remains failed. Its successful Linux 68/69 producers retained 619 MB/721 MB raw logs rejected by the collector. Qualify lossless transport without truncating original bytes, changing caps or rerunning application cases. Original 128-case campaign 49071838808 remains bound to 82bfc9d6.",
-  "experiment": "artifact-transport"
+  "reason": "Preserve failed Windows control job 150962986182 from run 49076808788. Linux original-size replay passed; Windows must diagnose the observed pre-open identity mismatch before any guard correction.",
+  "experiment": "windows-signature-diagnostic"
 }

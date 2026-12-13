@@ -85,6 +85,25 @@ def signature(info):
     return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
+def require_source_signature(expected, observed_info, path, phase):
+    """Retain bounded mismatch facts without relaxing the source guard."""
+    observed = signature(observed_info)
+    if observed == expected:
+        return
+    fields = ("st_dev", "st_ino", "st_mode", "st_size", "st_mtime_ns", "st_ctime_ns")
+    detail = {"name": path.name, "expected": dict(zip(fields, expected)),
+              "observed": dict(zip(fields, observed)),
+              "observed_birthtime_ns": getattr(observed_info, "st_birthtime_ns", None)}
+    try:
+        current = path.lstat()
+        detail.update(current_path=dict(zip(fields, signature(current))),
+                      current_path_birthtime_ns=getattr(current, "st_birthtime_ns", None))
+    except OSError as error:
+        detail["current_path_error"] = {"type": type(error).__name__, "errno": error.errno}
+    raise ValueError("Upload input " + phase + "; signature_diagnostic=" +
+                     json.dumps(detail, sort_keys=True, separators=(",", ":")))
+
+
 def collect(root, includes, until):
     """Select exactly the original upload roots; refuse links and aliases."""
     require(includes and len(includes) <= 64, "Select explicit upload paths")
@@ -171,7 +190,7 @@ def pack(root, includes, output, *, until):
             path = root.joinpath(*PurePosixPath(name).parts)
             check_deadline(until)
             with path.open("rb") as source:
-                require(signature(os.fstat(source.fileno())) == facts, "Upload input changed before transport")
+                require_source_signature(facts, os.fstat(source.fileno()), path, "changed before transport")
                 size = facts[3]
                 if size > MAX_ARCHIVE:
                     whole, chunks = hashlib.sha256(), []
@@ -191,9 +210,9 @@ def pack(root, includes, output, *, until):
                     with target.open("xb") as stream:
                         copy_exact(source, stream, size, until)
                     physical_files += 1
-                require(not source.read(1) and signature(os.fstat(source.fileno())) == facts,
-                        "Upload input changed during transport")
-            require(signature(path.lstat()) == facts, "Upload input was replaced during transport")
+                require(not source.read(1), "Upload input changed during transport")
+                require_source_signature(facts, os.fstat(source.fileno()), path, "changed during transport")
+            require_source_signature(facts, path.lstat(), path, "was replaced during transport")
         if logs:
             manifest_raw = (json.dumps({"schema": SCHEMA, "chunk_bytes": CHUNK_BYTES, "logs": logs},
                                        sort_keys=True, separators=(",", ":")) + "\n").encode()

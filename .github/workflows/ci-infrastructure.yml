@@ -6,7 +6,7 @@ on:
       experiment:
         description: Bounded experiment to execute; neither choice is full qualification
         type: choice
-        options: [schedule-and-transfer, artifact-transport]
+        options: [schedule-and-transfer, artifact-transport, windows-signature-diagnostic]
         default: schedule-and-transfer
   push:
     branches: [maintenance/ci-performance-infrastructure-001]
@@ -62,7 +62,7 @@ jobs:
           assert request['schema'] == 'cybersand-ci-infrastructure-request-v1'
           assert request['full_regression_qualification'] is False
           experiment = os.environ['REQUESTED_EXPERIMENT'] or request.get('experiment', 'schedule-and-transfer')
-          assert experiment in ('schedule-and-transfer', 'artifact-transport')
+          assert experiment in ('schedule-and-transfer', 'artifact-transport', 'windows-signature-diagnostic')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
               output.write('experiment=' + experiment + '\n')
           PY
@@ -287,8 +287,10 @@ jobs:
       - name: Validate portable transport rejection controls on Windows
         timeout-minutes: 2
         run: |
-          python tools/ci/test_artifact_log_chunks.py
-          python tools/ci/test_artifact_log_transport_probe.py
+          set -euo pipefail
+          mkdir -p build/log-transport-controls
+          python tools/ci/test_artifact_log_chunks.py 2>&1 | tee build/log-transport-controls/chunks.log
+          python tools/ci/test_artifact_log_transport_probe.py 2>&1 | tee build/log-transport-controls/replay.log
       - name: Replay authenticated original logs through bounded lossless transport
         timeout-minutes: 21
         env:
@@ -300,6 +302,54 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ci-log-transport-windows-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/log-transport/
+          path: |
+            build/log-transport/
+            build/log-transport-controls/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-signature-diagnostic:
+    name: Windows source-signature diagnosis (not qualification)
+    needs: controls
+    if: needs.controls.outputs.experiment == 'windows-signature-diagnostic'
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Prepare exact source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - name: Check out exact diagnostic source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Observe path and handle signatures without qualifying mismatches
+        timeout-minutes: 3
+        run: python tools/ci/artifact_log_signature_diagnostic.py --output build/signature-diagnostic/observations.json
+      - name: Repeat the original unweakened transport controls with diagnostics
+        if: always()
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          mkdir -p build/signature-diagnostic
+          python tools/ci/test_artifact_log_chunks.py 2>&1 | tee build/signature-diagnostic/original-controls.log
+      - name: Retain all signature observations and failed controls
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-signature-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/signature-diagnostic/
           if-no-files-found: error
           retention-days: 90
