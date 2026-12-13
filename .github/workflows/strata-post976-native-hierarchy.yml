@@ -15,11 +15,13 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_COUNT: '3'
   GIT_CONFIG_KEY_0: core.autocrlf
   GIT_CONFIG_VALUE_0: 'false'
   GIT_CONFIG_KEY_1: core.eol
   GIT_CONFIG_VALUE_1: lf
+  GIT_CONFIG_KEY_2: core.longpaths
+  GIT_CONFIG_VALUE_2: 'true'
   GODOT_SILENCE_ROOT_WARNING: '1'
   PYTHONUTF8: '1'
   STRATA_NATIVE_HIERARCHY: '1'
@@ -128,6 +130,7 @@ jobs:
         run: |
           set -euo pipefail
           engine="$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64"
+          timeout 600 "$engine" --headless --path godot --script res://tests/test_architectural_project_contract.gd > evidence/architecture-contract.log 2>&1
           STRATA_NATIVE_HIERARCHY=0 timeout 600 "$engine" --headless --path godot --script res://tests/test_strata_worldgen.gd > evidence/legacy-original11.log 2>&1
           STRATA_NATIVE_HIERARCHY=0 timeout 600 "$engine" --headless --path godot --script res://tests/test_strata_native_districts.gd > evidence/legacy-expansion6.log 2>&1
           mkdir -p evidence/hierarchy-controls
@@ -259,6 +262,8 @@ jobs:
       - name: Preserve legacy source populations and exercise actual hierarchy controls
         run: |
           New-Item -ItemType Directory -Force evidence | Out-Null
+          & $env:GODOT_EXE --headless --path godot --script res://tests/test_architectural_project_contract.gd *> evidence/architecture-contract.log
+          if ($LASTEXITCODE -ne 0) { throw 'Architectural catalogue and compiler contract failed' }
           $env:STRATA_NATIVE_HIERARCHY = '0'
           & $env:GODOT_EXE --headless --path godot --script res://tests/test_strata_worldgen.gd *> evidence/legacy-original11.log
           if ($LASTEXITCODE -ne 0) { throw 'Original eleven source population failed' }

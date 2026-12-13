@@ -61,9 +61,9 @@ explicit **Native hierarchy - …** launchers. No default launcher selects it.
 | Environment family | Lower native programme | Complementary upper programme | Distinguishing composition |
 | --- | --- | --- | --- |
 | Industrial Canyon Metropolis | Industrial | Arcology | Tall service bays, upper habitation and rear transfer gallery |
-| Deep Subterranean Megastructure | Service | Industrial | Low galleries, basalt enclosure and upper service structure |
+| Deep Subterranean Megastructure | Underworks (service galleries) | Industrial | Low galleries, basalt enclosure and upper service structure |
 | Mountainside Transit Arcology | Transit | Terraces | Broad station bays, stepped upper structures and elevated route |
-| Flooded Industrial Underworks | Arcology | Service | Stacked structures over Play Water, maintenance deck and service posts |
+| Flooded Industrial Underworks | Arcology | Underworks (service galleries) | Stacked structures over Play Water, maintenance deck and service posts |
 | Terraced Coastal Settlement | Terraces | Arcology | Long low terraces, tidal basin and upper habitation |
 | Vast Suspension Bridge Complex | Suspension | Transit | Wide suspension spans, upper hangers and transit structures |
 
