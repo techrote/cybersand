@@ -129,4 +129,16 @@ def verify_payload(directory: Path) -> dict:
                     or expected != sealed.get(target)):
                 raise ValueError(f'Browser shell asset differs from declared source: {target}')
             _file(root, target)
+        # The v1 asset schema remains compatible with the qualified Windows
+        # transport. The HTML is sealed there; independently verify the inline
+        # script's source digest here when the candidate declares it.
+        html = _file(root, 'index.html').read_text(encoding='utf-8')
+        begin, end = '/* CYBERSAND_STARTUP_BEGIN */\n', '\n/* CYBERSAND_STARTUP_END */'
+        if 'browser_startup.js' in shell['inputs'] or begin in html or end in html:
+            if html.count(begin) != 1 or html.count(end) != 1:
+                raise ValueError('Browser startup script boundary is missing or ambiguous')
+            _, _, rest = html.partition(begin)
+            script, separator, _ = rest.partition(end)
+            if not separator or hashlib.sha256(script.encode('utf-8')).hexdigest() != shell['inputs'].get('browser_startup.js'):
+                raise ValueError('Browser startup script differs from declared source')
     return identity

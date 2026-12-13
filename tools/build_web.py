@@ -193,7 +193,7 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
                              "--untracked-files=all", "--", "godot", "examples/worldgen",
                              "tools/build_web.py", "tools/web/build_profile.json",
                              "tools/web/browser_shell.py", "tools/web/browser_shell.mjs",
-                             "tools/web/browser_shell.css",
+                             "tools/web/browser_shell.css", "tools/web/browser_startup.js",
                              "tools/web/payload_integrity.py", "tools/serve_web.py",
                              "third_party/web-toolchain.lock.json"],
                             text=True, capture_output=True, timeout=30)
