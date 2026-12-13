@@ -22,7 +22,8 @@ def receipt(name):
                    owner_observer="actual", routes=["menu", "f2"])
     else:
         row.update(closing_entries=["res://main.tscn", "res://feature_launcher.tscn"],
-                   pending_worker_was_started=True)
+                   pending_worker_was_started=True, stale_owner_callback_refused=True,
+                   late_scene_injection="engine_deferred_observer_only")
     return row
 
 
@@ -92,6 +93,8 @@ class EvaluatorLifecycleContractTests(unittest.TestCase):
         name = "test_art_owner_evaluator_transition_close"
         for key, value in (("closing_entries", ["res://main.tscn"]),
                            ("closing_entries", ["res://feature_launcher.tscn", "res://main.tscn"]),
+                           ("stale_owner_callback_refused", False), ("stale_owner_callback_refused", 1),
+                           ("late_scene_injection", "ordinary_navigation"), ("late_scene_injection", ""),
                            ("pending_worker_was_started", 1), ("pending_worker_was_started", None)):
             row = receipt(name)
             row[key] = value

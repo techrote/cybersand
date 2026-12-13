@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one original #939 evaluator fixture with its full registered allowance.
+"""Run one #939-derived evaluator fixture with its full registered allowance.
 
 Hosted cases run independently on both platforms. The displayed cases exercise
 the real ordinary launcher and native workers; they are not physical input or
@@ -39,7 +39,7 @@ def main() -> int:
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    result = {"scope": "Original evaluator lifecycle fixture against current source and retained runtimes",
+    result = {"scope": "Evaluator lifecycle fixture against current source and retained runtimes",
               "status": "failed", "case": args.case, "results": [], "disposition": "Draft/HOLD",
               "physical_input_qualified": False, "owner_hardware_acceptance": False}
     prior_source = os.environ.get("CYBERSAND_SOURCE_REVISION")
@@ -75,7 +75,7 @@ def main() -> int:
             raise ValueError("Exact-source import failed")
         matched = [case for case in runner.discover_cases() if case.name == args.case]
         if len(matched) != 1:
-            raise ValueError("Original fixture missing or duplicated in current registry")
+            raise ValueError("Evaluator fixture missing or duplicated in current registry")
         case = matched[0]
         graphical = args.case != "test_art_owner_evaluator_early_close"
         if case.requires_display != graphical or not runner.architecture_context.windows_applicable(case):
@@ -85,7 +85,7 @@ def main() -> int:
         result["results"].append(row)
         text = (output / (case.name + ".log")).read_text(encoding="utf-8")
         if row["status"] != "pass" or not row["joined"] or runner.case_diagnostic_error(case.name, text, row["returncode"]):
-            raise ValueError("Original fixture did not naturally complete its full lifecycle contract")
+            raise ValueError("Evaluator fixture did not naturally complete its full lifecycle contract")
         marker = CASES[case.name]
         result["completion_footer"] = next(line for line in text.splitlines() if line.startswith(marker + ":"))
         if graphical:

@@ -243,6 +243,8 @@ def case_diagnostic_error(name: str, output: str, returncode: int | None) -> boo
                         and type(receipt.get("native_workers_retired")) is int and receipt["native_workers_retired"] == 3
                         and receipt.get("owner_observer") == "actual" and receipt.get("routes") == ["menu", "f2"])
         return not (receipt.get("closing_entries") == ["res://main.tscn", "res://feature_launcher.tscn"]
+                    and receipt.get("stale_owner_callback_refused") is True
+                    and receipt.get("late_scene_injection") == "engine_deferred_observer_only"
                     and type(receipt.get("pending_worker_was_started")) is bool)
 
     # The owner retired cross-session Art restoration in ART-SESSION-LOG-001.

@@ -60,7 +60,7 @@ jobs:
         run: |
           curl --fail --location --retry 3 --max-time 300 --output build/evaluator-salvage/godot.zip \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
-      - name: Run the complete original fixture with source/runtime admission
+      - name: Run the complete evaluator fixture with source/runtime admission
         timeout-minutes: 100
         env:
           EVALUATOR_CASE: ${{ matrix.case }}
@@ -127,7 +127,7 @@ jobs:
         run: |
           curl --fail --location --retry 3 --max-time 300 --output build/evaluator-salvage/godot.zip \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
-      - name: Run the complete original fixture with source/runtime admission
+      - name: Run the complete evaluator fixture with source/runtime admission
         timeout-minutes: 100
         env:
           EVALUATOR_CASE: ${{ matrix.case }}
