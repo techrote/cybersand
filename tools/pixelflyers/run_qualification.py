@@ -45,6 +45,19 @@ SUITES = [
 ]
 
 
+# Additional current-main witnesses for the shared owners changed by recovery.
+# Kept distinct from the unchanged original 29-process PixelFlyers population.
+POST976_PRESERVATION_SUITES = [
+    ("test_pixelboats_hydromechanics.gd", 180),
+    ("test_workbench_pending_roster_bounds.gd", 90),
+    ("test_rapier_native_roster_lifetime.gd", 90),
+    ("test_physical_flight_profile.gd", 90),
+    ("test_physical_flight_session.gd", 120),
+    ("test_physical_flight_selection.gd", 120),
+    ("test_play_input010_arcadelander.gd", 300),
+]
+
+
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -52,6 +65,8 @@ def sha(path: Path) -> str:
 def run(args: argparse.Namespace) -> dict:
     args.output.mkdir(parents=True,exist_ok=True)
     suites = SUITES + ([("pixelflyers/test_flight_workbench.gd",900)] if args.include_host else [])
+    if args.include_post976_preservation:
+        suites += POST976_PRESERVATION_SUITES
     native = args.project / "addons/cybersand_native/bin" / ("cybersand_native.windows.x86_64.dll" if os.name=="nt" else "libcybersand_native.linux.x86_64.so")
     receipt = {"schema":"pixelflyers-executed-gates-v1","source_commit":os.environ.get("CYBERSAND_SOURCE_REVISION","unprovided"),"native_sha256":sha(native),"godot_version":subprocess.check_output([str(args.godot),"--version"],text=True,timeout=30).strip(),"platform":os.name,"scope":"actual Godot/Rapier/native tests; workflow records extracted-package custody; no physical Windows acceptance","cases":[]}
     for suite,timeout in suites:
@@ -99,6 +114,7 @@ if __name__=="__main__":
     parser.add_argument("--project",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--include-host",action="store_true")
+    parser.add_argument("--include-post976-preservation",action="store_true")
     args=parser.parse_args()
     args.godot=args.godot.resolve();args.project=args.project.resolve();args.output=args.output.resolve()
     raise SystemExit(0 if run(args)["passed"] else 1)

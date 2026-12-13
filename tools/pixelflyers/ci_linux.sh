@@ -47,11 +47,15 @@ pxf_atmosphere_status=0
 pxf_rendered_status=0
 pxf_live_status=0
 pxf_continuous_status=0
-python3 tools/pixelflyers/run_qualification.py --godot "$engine" --project godot --output "$evidence/evidence" --include-host || pxf_application_status=$?
+python3 tools/pixelflyers/run_qualification.py --godot "$engine" --project godot --output "$evidence/evidence" --include-host --include-post976-preservation || pxf_application_status=$?
 python3 tools/pixelflyers/test_native_manifest.py || pxf_manifest_status=$?
 python3 tools/pixelflyers/test_aerogenesis_gallery.py || pxf_gallery_contract_status=$?
 python3 tools/pixelflyers/run_native_qualification.py --compiler g++-13 --source-commit "$GITHUB_SHA" --output "$evidence/evidence" --build-dir "$RUNNER_TEMP/pixelflyers-native-tests" || pxf_native_status=$?
-python3 tools/pixelflyers/post976_atmosphere_probe.py --godot "$engine" --output "$evidence/atmosphere" || pxf_atmosphere_status=$?
+if timeout 120 git fetch --no-tags origin b0acff0546d80acf076e965ea610720314e5f2bc; then
+  python3 tools/pixelflyers/post976_atmosphere_probe.py --godot "$engine" --output "$evidence/atmosphere" || pxf_atmosphere_status=$?
+else
+  pxf_atmosphere_status=$?
+fi
 if ! command -v xvfb-run >/dev/null; then
   sudo apt-get update
   sudo apt-get install -y xvfb

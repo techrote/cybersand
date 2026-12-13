@@ -32,6 +32,13 @@ func run() -> void:
 		var configured := session.configure(definitions,owner.get_world_2d().space,1)
 		check(configured,model+" actual physical session: "+session.last_error)
 		if configured:
+			# Current native preparation compares this separate legacy physical
+			# packet against the rigid origin; the compound sample carries COM.
+			var bootstrap := session.bridge.pack_body_states()
+			var initial_pose: Transform2D = PhysicsServer2D.body_get_state(session.bodies()[0].get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+			check(bootstrap.size()==11 and Vector2(bootstrap[1],bootstrap[2]).is_equal_approx(initial_pose.origin),model+" current physical bootstrap retains rigid origin rather than custom COM")
+			check(not bool(PhysicsServer2D.body_get_state(session.bodies()[0].get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING)),model+" newly created aircraft is awake before its first physical step")
+			check(Vector2(PhysicsServer2D.body_get_state(session.bodies()[0].get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(Vector2(float(Aircraft.record(model).speed),0.0)),model+" owner acquisition preserves authored launch motion")
 			check(session.submit_workbench_action(1,{"pixelflyers":{"thrust":0.5,"pump":true}},{"q":false,"e":false,"s":false,"boost":false},false),model+" command admission")
 			session.advance(1.0/60.0)
 			var sample := session.pack_workbench_sample()

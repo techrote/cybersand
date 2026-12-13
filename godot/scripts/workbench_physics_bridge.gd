@@ -518,27 +518,6 @@ func shutdown() -> void:
 		shutdown_compatibility()
 
 
-func pack_body_states() -> PackedFloat32Array:
-	var states := super.pack_body_states()
-	# The owned-session superclass can refuse a retired/dynamic roster. Keep
-	# that refusal intact rather than indexing an absent positional packet.
-	if states.size()!=_body_rids.size()*11 or not _live_members(): return PackedFloat32Array()
-	for slot: int in range(_members.size()):
-		if not bool(_members[slot].get("material_geometry",false)): continue
-		var direct := PhysicsServer2D.body_get_direct_state(_body_rids[slot])
-		if direct==null: return PackedFloat32Array()
-		var com: Vector2 = direct.transform*_bodies[slot].center_of_mass
-		var offset := slot*11
-		states[offset+1] = com.x
-		states[offset+2] = com.y
-		states[offset+3] = direct.transform.get_rotation()
-		states[offset+6] = direct.linear_velocity.x
-		states[offset+7] = direct.linear_velocity.y
-		states[offset+8] = direct.angular_velocity
-		states[offset+9] = PhysicsServer2D.body_get_param(_body_rids[slot],PhysicsServer2D.BODY_PARAM_MASS)
-	return states
-
-
 func hydromechanical_observation(actor_slot: int) -> Dictionary:
 	var slot := actor_body_index(actor_slot)
 	return _hydromechanical_observations[slot].duplicate(true) if slot>=0 and slot<_hydromechanical_observations.size() else {}

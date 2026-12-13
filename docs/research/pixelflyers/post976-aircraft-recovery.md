@@ -5,7 +5,7 @@ document-kind: research
 scope: Selective recovery of the native airframe owner, force model, catalogue and payload contracts
 canonical-for: [pixelflyers-post976-aircraft-recovery]
 last-reviewed: 2026-12-13
-related-documents: [../../systems/actor-rigs.md, ../../operations/pixelflyers-evaluation.md]
+related-documents: [../../systems/actor-rigs.md, ../../operations/pixelflyers-post976-owner-guide.md]
 ---
 
 # Post-976 aircraft recovery
@@ -117,6 +117,74 @@ cell occupancy sampling, not a new rigid collision solver or a CCD guarantee.
 The native coupling fixture now supplies main's explicit `local_com` field and
 adds a refusal for aircraft claiming boat flooding. Full resulting-runtime
 execution, including current boat controls, remains an integrated mission gate.
+
+## Combined local diagnostic runtime
+
+The integrated Linux extension built successfully with a single compiler job and
+the production `-O3` settings on 13 December 2026. The compiler is GCC 14.2.0,
+explicit diagnostic toolchain drift; godot-cpp is the pinned
+`101ae38034304346a46ea9ea84ae156d3e860496` source. Its 9,354,120-byte runtime
+has SHA-256
+`0cab82c02506e2f8626eb7f01ac0e86bfad59ba920c973138c3cc04d8f4814ba`.
+The initial two-job attempt was killed for memory pressure; that failed build
+record is retained separately. The successful runtime enables the independent
+actual-engine campaign. This compilation is not the pinned hosted release gate.
+
+The [mass-property synchronization contract](../../systems/pixelflyers-mass-properties.md)
+retains its exact Rapier source chain, earlier immediate-impulse failures and
+physical regression equations. A cached inverse value alone is insufficient
+evidence that a changed cargo mass has reached the live solver.
+
+### First ordinary-startup failure and correction
+
+The first independent actual-engine AEROLAB case on integrated commit
+`1cfddd99c0a1e1f8486e8605f50e6c136de68d7d` was refused by the current native
+prepared-world check: physical pose and compound hull sample disagreed. The
+intake had retained a donor-specific override that wrote aircraft COM into the
+separate physical bootstrap packet. Current main intentionally expects the
+rigid-body origin there and carries custom COM in the compound sample.
+
+The correction removes that override and keeps the current superclass packing
+and native validation unchanged. The ten-aircraft integration fixture now
+independently compares the actual Rapier origin with this bootstrap packet.
+The original failed application log is retained; corrected execution is a
+separate result, not a reinterpretation of that run.
+
+## Current-owner compatibility execution
+
+After the origin-contract correction, six existing current-main regressions ran
+in separate actual pinned-Godot processes using the diagnostic native runtime
+above. Boat hydromechanics passed 143 checks; pending roster bounds passed 88;
+provider/body lifetime passed 453; legacy flight profile passed 852; legacy
+flight session passed 273; and ordinary legacy selection passed 142. All 1,951
+checks/assertions passed with zero engine or script errors. The native roster
+witness includes empty, sparse and 4,096-owner boundaries; lifetime cases retain
+refusal and recovery after providers or bodies retire during callbacks.
+
+[Witness summaries, commands and identities](evidence/post976-local-b/README.md)
+are retained with the pinned pure-force and main-versus-recovered comparison
+records. Original generated logs remain available for the mission evidence archive.
+These owner/component results preserve existing boat and legacy flight behavior;
+they do not replace the independently executed ordinary application and graphical
+flight witnesses.
+
+## Fresh-aircraft activation correction
+
+The first corrected Pelican Water fixture initialized all nine cases but retained
+eight physical assertion failures. In the dry, intact, damaged and heavy cases,
+actual pose and velocity stayed exactly unchanged for all 600 steps. A live
+lifecycle probe identified a newly created aircraft reporting `sleeping=true`
+even while its authored launch velocity was 170 cells/second. Current main's
+shared bridge correctly preserves sleeping state on acquisition; reasserting
+that state cleared the launch motion. Immersed bodies moved when real Water
+impulses woke them, which distinguished this from a hydrodynamic tuning issue.
+
+The aircraft creator now explicitly activates only its freshly created body.
+No velocity, force, Water law or existing shared-owner sleep policy changes.
+A control probe that only woke the body produced expected gravity increments
+of 2.6, 5.2 and 7.8 cells/second over three steps. The integration fixture checks
+awake creation and preserved authored launch motion for all ten aircraft;
+corrected physical Water results remain separately recorded from the failures.
 
 ## Integration obligations
 

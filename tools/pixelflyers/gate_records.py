@@ -7,6 +7,9 @@ import re
 
 
 APPLICATION_RECORDS = {
+    "test_workbench_pending_roster_bounds.gd": ("WORKBENCH_PENDING_ROSTER_BOUNDS ", None, None),
+    "test_rapier_native_roster_lifetime.gd": ("RAPIER_NATIVE_ROSTER_LIFETIME ", None, None),
+    "test_play_input010_arcadelander.gd": ("PLAY_INPUT010_RESULT ", "schema", "play-input010-v1"),
     "pixelflyers/test_aerogenesis_water_rendered.gd": ("AEROGENESIS_WATER_RESULT ", None, None),
     "pixelflyers/test_glider_launch.gd": ("PIXELFLYERS_GLIDER_LAUNCH_RESULT ", "suite", "pixelflyers_ordinary_glider_launch"),
     "pixelflyers/test_spatial_rig_samples.gd": ("PIXELFLYERS_SPATIAL_RIG_REPORT=", None, None),
@@ -36,6 +39,10 @@ APPLICATION_RECORDS = {
     "test_workbench_presentation_coherence.gd": ("WORKBENCH_PRESENTATION_COHERENCE_RESULT ", "schema", "workbench-presentation-coherence-v1"),
 }
 LEGACY_RECORDS = {
+    "test_pixelboats_hydromechanics.gd": r"^PIXELBOATS_HYDROMECHANICS: (\d+) checks, (\d+) failures$",
+    "test_physical_flight_profile.gd": r"^Physical flight profile: (\d+) assertions, (\d+) failures$",
+    "test_physical_flight_session.gd": r"^4LY physical flight session: (\d+) assertions, (\d+) failures$",
+    "test_physical_flight_selection.gd": r"^4LY ordinary flight selection: (\d+) assertions, (\d+) failures$",
     "test_workbench_fleet_session.gd": r"^WORKBENCH_FLEET checks=(\d+) failures=(\d+)$",
     "test_physical_flight_physics.gd": r"^4LY physical flight physics: (\d+) assertions, (\d+) failures$",
 }

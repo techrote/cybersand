@@ -152,11 +152,17 @@ def main(args):
         result["context"] = receipt.get("context")
         result["frame_count"] = len(frames)
         result["phases"] = receipt.get("phases", [])
-        result["metrics"] = {name: metric(row.get(name) for row in frames if not row.get("paused", True))
-                             for name in ("render_fps", "mechanical_step_usec", "mechanical_flush_usec",
-                                          "collider_update_usec", "native_step_usec", "worker_step_usec",
-                                          "snapshot_copy_usec", "weather_update_usec", "godot_tracked_static_bytes",
-                                          "render_video_memory_bytes", "capture_and_png_usec")}
+        metrics = ("render_fps", "mechanical_step_usec", "mechanical_flush_usec",
+                   "collider_update_usec", "native_step_usec", "worker_step_usec",
+                   "snapshot_copy_usec", "weather_update_usec", "godot_tracked_static_bytes",
+                   "render_video_memory_bytes", "capture_and_png_usec")
+        result["captured_metrics"] = {name: metric(row.get(name) for row in frames if not row.get("paused", True))
+                                      for name in metrics}
+        uncaptured = receipt.get("uncaptured_measurement", {})
+        result["uncaptured_measurement"] = {key: value for key, value in uncaptured.items() if key != "samples"}
+        result["uncaptured_measurement"]["metrics"] = {
+            name: metric(row.get(name) for row in uncaptured.get("samples", []) if not row.get("paused", True))
+            for name in metrics if name != "capture_and_png_usec"}
         reject_errors(text)
         if process.returncode or receipt.get("passed") is not True or receipt.get("failures") != []:
             raise ValueError("Actual gameplay assertions failed; adverse receipt and frames retained")
@@ -169,6 +175,9 @@ def main(args):
             raise ValueError("Authoritative witness requires pinned Godot 4.7 stable")
         if receipt.get("context", {}).get("display") == "headless" or len(frames) < 30:
             raise ValueError("Real rendered continuous sequence is missing")
+        if uncaptured.get("capture_enabled") is not False or uncaptured.get("wall_seconds", 0) < 10 \
+                or len(uncaptured.get("samples", [])) < 10:
+            raise ValueError("Independent uncaptured ordinary-flight measurement is missing")
         result["passed"] = True
     except Exception as error:
         result["error"] = f"{type(error).__name__}: {error}"

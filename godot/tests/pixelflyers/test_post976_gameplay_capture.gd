@@ -18,6 +18,7 @@ var before_damage: Dictionary = {}
 var after_damage: Dictionary = {}
 var before_payload: Dictionary = {}
 var after_payload: Dictionary = {}
+var uncaptured_measurement: Dictionary = {}
 
 func require(value: bool, label: String) -> bool:
 	checks += 1
@@ -94,6 +95,7 @@ func observe() -> Dictionary:
 	var perf: Dictionary = snap.performance
 	var weather: Dictionary = perf.get("weather",{})
 	return {"seconds":seconds(),"phase":phase,"paused":host.paused,
+		"engine_uptime_usec":Time.get_ticks_usec(),"rendered_frames":Engine.get_frames_drawn(),
 		"epoch":host._physical_epoch,"physical_tick":snap.semantic_tick,"native_tick":snap.native_tick,
 		"render_fps":snap.render_fps,"render_process_seconds":Performance.get_monitor(Performance.TIME_PROCESS),
 		"mechanical_step_usec":perf.get("step_usec"),"mechanical_flush_usec":perf.get("flush_usec"),
@@ -169,6 +171,30 @@ func fly_segment(label: String, duration: float, payload: bool = false) -> bool:
 		"scope":"Rates use copied tick deltas divided by measured wall time; rendering and capture overhead are included."})
 	return true
 
+func measure_uncaptured() -> bool:
+	# Bounded telemetry and process RSS observation remain, but this phase has
+	# no GPU readback, PNG encoding or video work.
+	phase = "uncaptured_calm"
+	if not await resume_pilot(): return false
+	var start := observe()
+	var samples: Array = []
+	key(KEY_W,true)
+	await create_timer(0.35).timeout
+	key(KEY_W,false)
+	while seconds()-float(start.seconds)<10.0:
+		if not require(not host.simulation_worker.has_failed() and host._workbench_frame_error.is_empty(),
+			"Healthy ordinary flight during uncaptured measurement"): return false
+		samples.append(observe())
+		await create_timer(0.10).timeout
+	var end := observe()
+	var elapsed: float = float(end.seconds)-float(start.seconds)
+	uncaptured_measurement = {"phase":"calm","capture_enabled":false,"samples":samples,"start":start,"end":end,
+		"wall_seconds":elapsed,"observed_render_frames_per_second":float(int(end.rendered_frames)-int(start.rendered_frames))/elapsed,
+		"observed_native_ticks_per_second":float(int(end.native_tick)-int(start.native_tick))/elapsed,
+		"observed_physical_ticks_per_second":float(int(end.physical_tick)-int(start.physical_tick))/elapsed,
+		"scope":"Ten measured wall seconds of the same compact ordinary NIMBUS flight before recording. No GPU readback or PNG encoding; bounded telemetry/RSS observers remain. Explicit bounded hover assistance."}
+	return await pause_boundary()
+
 func prepare() -> bool:
 	var ui = host.shared_workbench
 	ui.pixel_flight.open()
@@ -192,6 +218,8 @@ func prepare() -> bool:
 func gameplay() -> void:
 	if not await prepare(): return
 	begun_usec = Time.get_ticks_usec()
+	if not await measure_uncaptured(): return
+	phase = "calm"
 	recording = true
 	capture_sequence.call_deferred()
 	if not await fly_segment("calm",6.0): return
@@ -271,6 +299,7 @@ func finish() -> void:
 		"passed":failures.is_empty() and phases.size()==4 and sequence.size()>=30,
 		"failures":failures,"checks":checks,"context":context,"elapsed_seconds":elapsed,
 		"frames":sequence,"events":events,"phases":phases,"initial":initial_state,
+		"uncaptured_measurement":uncaptured_measurement,
 		"before_payload":before_payload,"after_payload":after_payload,
 		"before_damage":before_damage,"after_damage":after_damage,
 		"scope":"Continuous production application recording sampled after real draws. Ordinary keys use Input.parse_input_event, Lab changes use existing button handlers. Hover assistance is explicitly selected and applies bounded forces. Damage here is an explicit laboratory material cut, not a collision witness. No pose or velocity writes. PNG/readback overhead is included; this does not establish owner hardware performance or a successful destination landing."}

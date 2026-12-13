@@ -303,7 +303,7 @@ func persistence() -> bool:
 	if not await until(func() -> bool: return ui.pixel_flight.pending.is_empty() and ui.pixel_flight._save_name.is_empty() \
 		and not ui.is_flatten_pending() and ui.message.begins_with("Saved"),"native material and aircraft snapshot saved",90000): return false
 	var loaded: Dictionary = Baseline.read_named(save_name)
-	if not check(loaded.get("flattened",false) and not loaded.has("error"),"saved checksummed material document independently readable"): return false
+	if not check(loaded.get("flattened",false) and not loaded.has("error"),"saved checksummed material document independently readable / "+str(loaded.get("error",""))): return false
 	var expected_actor: Dictionary = ui.actor(loaded.setup,ui.selected_id())
 	var expected: Dictionary = expected_actor.pixelflyers
 	check(expected.payload.stock==before.state.payload.stock,"saved material payload retains acknowledged stock")

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/world.hpp"
+#include "cybersand/prepared_setup_identity.hpp"
 
 #include <cstddef>
 #include <cstdint>
@@ -14,17 +15,20 @@ namespace cybersand::material_baseline {
 // stored ID. Material's current catalogue remains unchanged (including holes).
 inline constexpr std::int32_t kSchema = 1;
 inline constexpr std::int32_t kMinimumSide = 512;
-inline constexpr std::int32_t kMaximumSide = 2048;
+inline constexpr std::int32_t kMaximumSide = static_cast<std::int32_t>(setup::kMaximumFiniteSetupSide);
+inline constexpr std::size_t kMaximumCells = static_cast<std::size_t>(setup::kMaximumFiniteSetupCells);
 inline constexpr std::size_t kCellBytes = 2;
-inline constexpr std::size_t kMaximumBytes = std::size_t{kMaximumSide} * kMaximumSide * kCellBytes;
+inline constexpr std::size_t kMaximumBytes = kMaximumCells * kCellBytes;
 
 [[nodiscard]] inline std::size_t byte_count(std::int32_t width, std::int32_t height,
                                            std::size_t maximum_bytes = kMaximumBytes) {
     if (width < kMinimumSide || height < kMinimumSide || width > kMaximumSide ||
         height > kMaximumSide || width % 64 != 0 || height % 64 != 0)
-        throw std::invalid_argument("Material baseline extent must be a multiple of 64 in 512..2048");
+        throw std::invalid_argument("Material baseline extent must be a multiple of 64 in 512..8192");
     const auto bytes = static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * kCellBytes;
-    if (bytes > maximum_bytes)
+    // A caller may lower staging capacity, never enlarge the admitted canvas.
+    // The independent area bound prevents an 8192-square or 16M-cell plane.
+    if (bytes > kMaximumBytes || bytes > maximum_bytes)
         throw std::length_error("Material baseline staging capacity exceeded");
     return bytes;
 }

@@ -27,6 +27,7 @@ func sample_session(session:Node2D,hydro:bool)->Dictionary:
 		for body:Dictionary in sample.bodies:
 			body.erase("hydromechanics")
 			body.erase("hydromechanical_probe")
+			body.erase("hydromechanical_com_offset")
 	return sample
 func _initialize()->void:run.call_deferred()
 func get_state(body:RigidBody2D)->Dictionary:
@@ -60,6 +61,14 @@ func probe(config:Dictionary)->Dictionary:
 	if not session.configure([definition],scene_owner.get_world_2d().space,1):
 		var error:String=session.last_error
 		session.free();return {"error":error}
+	if not hydro_enabled:
+		# Configure the fixture's opt-out before the first native sample. The
+		# current bridge validates receipt metadata against its immutable roster;
+		# removing only copied fields would impersonate a different owner.
+		for member:Dictionary in session.bridge._members:
+			member.erase("hydromechanics")
+			member.erase("hydromechanical_probe")
+			member.erase("hydromechanical_com_offset")
 	var lifecycle:Dictionary={}
 	if bool(config.get("provisional_cycle",false)):
 		# PreparedPhysicalSession freezes provisional bodies, then thaws before

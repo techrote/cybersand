@@ -89,6 +89,12 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		body.free()
 		return ERR_INVALID_DATA
 	body.linear_velocity = Vector2(float(definition.get("initial_speed",0.0)),0.0).rotated(starting_angle)
+	# This owner has just created the body. Pinned Rapier can report it
+	# sleeping even after a nonzero launch velocity is authored; acquiring the
+	# current shared bridge correctly preserves that flag and clears motion.
+	# Activate creation explicitly so gravity-only flight can begin. Existing
+	# shared bodies and their intentional sleeping states are untouched.
+	PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING,false)
 	_parts.append(body)
 	_sizes.append(part.size)
 	_inertias.append(body.inertia)

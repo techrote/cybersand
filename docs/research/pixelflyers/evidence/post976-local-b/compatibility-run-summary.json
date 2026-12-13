@@ -1,0 +1,141 @@
+{
+  "scope": "Actual local Linux diagnostic execution; no hosted, rendered or portable release qualification claim.",
+  "source_commit_start": "75eb54669a9166dd1491e77e9365d8cc6535127c",
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "native_sha256": "0cab82c02506e2f8626eb7f01ac0e86bfad59ba920c973138c3cc04d8f4814ba",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "native_toolchain": "GCC14.2 diagnostic drift; original O3 settings, single compiler job; exact godot-cpp101ae38034304346a46ea9ea84ae156d3e860496",
+  "records": [
+    {
+      "name": "boat_hydromechanics",
+      "test_source": "test_pixelboats_hydromechanics.gd",
+      "test_sha256": "733671a7df31f9526046e56fee70dac2dd69ecfd74d9046309af60f58bf5d66a",
+      "command": [
+        "/tmp/pixelflyers-post976/runtime/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/pixelflyers-post976/cybersand/godot",
+        "--script",
+        "res://tests/test_pixelboats_hydromechanics.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 24.708144164993428,
+      "log_sha256": "f0bc447ddde329003457cd71afeb6b8809da11381445aeb7c64ac081afe36d00",
+      "errors": [],
+      "passed": true,
+      "report": null,
+      "source_commit_after": "75eb54669a9166dd1491e77e9365d8cc6535127c",
+      "assertions_or_checks": 143
+    },
+    {
+      "name": "pending_roster_bounds",
+      "test_source": "test_workbench_pending_roster_bounds.gd",
+      "test_sha256": "b60a4fce4a5f747402c007f5da01368a72d3714d5cfe40a16879e334fce2c625",
+      "command": [
+        "/tmp/pixelflyers-post976/runtime/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/pixelflyers-post976/cybersand/godot",
+        "--script",
+        "res://tests/test_workbench_pending_roster_bounds.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.2322299580046092,
+      "log_sha256": "2547010c3727c5aeb89f70997571800213e75adf2626908d55aef308f6f145bb",
+      "errors": [],
+      "passed": true,
+      "report": null,
+      "source_commit_after": "75eb54669a9166dd1491e77e9365d8cc6535127c",
+      "assertions_or_checks": 88
+    },
+    {
+      "name": "roster_lifetime",
+      "test_source": "test_rapier_native_roster_lifetime.gd",
+      "test_sha256": "604e69872a4c27dc97fc2f797586f778b18da2f26bd131e9e594bb84cc8822f8",
+      "command": [
+        "/tmp/pixelflyers-post976/runtime/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/pixelflyers-post976/cybersand/godot",
+        "--script",
+        "res://tests/test_rapier_native_roster_lifetime.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.27808429000288,
+      "log_sha256": "8011599a9cca886696978d1241804b9b20ca61603623972a58caa205b07839f6",
+      "errors": [],
+      "passed": true,
+      "report": null,
+      "source_commit_after": "75eb54669a9166dd1491e77e9365d8cc6535127c",
+      "assertions_or_checks": 453
+    },
+    {
+      "name": "legacy_flight_profile",
+      "test_source": "test_physical_flight_profile.gd",
+      "test_sha256": "eb41287c6c231a402494b61228c993f2e91e2f251a6f7574014e653c62f2f766",
+      "command": [
+        "/tmp/pixelflyers-post976/runtime/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/pixelflyers-post976/cybersand/godot",
+        "--script",
+        "res://tests/test_physical_flight_profile.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.3150837639987003,
+      "log_sha256": "967c0076f4753a1845db11776a60a36d5149a9dc59bc12b60cb02b303f1ca98a",
+      "errors": [],
+      "passed": true,
+      "report": null,
+      "source_commit_after": "75eb54669a9166dd1491e77e9365d8cc6535127c",
+      "assertions_or_checks": 852
+    },
+    {
+      "name": "legacy_flight_session",
+      "test_source": "test_physical_flight_session.gd",
+      "test_sha256": "c40b5f9c37f6eacea0a35e84662225b2b6b1b208ab5640e46653a2c43bcc3c0b",
+      "command": [
+        "/tmp/pixelflyers-post976/runtime/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/pixelflyers-post976/cybersand/godot",
+        "--script",
+        "res://tests/test_physical_flight_session.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.6191407020014594,
+      "log_sha256": "9c1ee18af4427fd943c33d4dfeec88355b36ed0a3ce78fa39dab8c16a61ccd7b",
+      "errors": [],
+      "passed": true,
+      "report": null,
+      "source_commit_after": "75eb54669a9166dd1491e77e9365d8cc6535127c",
+      "assertions_or_checks": 273
+    },
+    {
+      "name": "legacy_flight_selection",
+      "test_source": "test_physical_flight_selection.gd",
+      "test_sha256": "d420e788b68190dafbbbe57bbad1c7609c820b69b014b90647eb12b3991b7b16",
+      "command": [
+        "/tmp/pixelflyers-post976/runtime/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/pixelflyers-post976/cybersand/godot",
+        "--script",
+        "res://tests/test_physical_flight_selection.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.430037477999576,
+      "log_sha256": "2d34f8cce4fae9a75bb74373aa6a5374b36220610f3b32335ffe2ed671cff150",
+      "errors": [],
+      "passed": true,
+      "report": null,
+      "source_commit_after": "75eb54669a9166dd1491e77e9365d8cc6535127c",
+      "assertions_or_checks": 142
+    }
+  ],
+  "passed": true,
+  "source_commit_end": "75eb54669a9166dd1491e77e9365d8cc6535127c",
+  "raw_log_directory": "/tmp/pixelflyers-post976/local-runtime/compatibility-evidence",
+  "raw_log_disposition": "Retained for mission evidence archive; generated logs excluded from Git."
+}

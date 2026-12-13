@@ -62,6 +62,10 @@ func _snapshot_owner_admission() -> void:
 	# Controlled queue states represent the acknowledged-pause/capture boundary;
 	# this fixture never constructs or impersonates a running native World.
 	var owner := LoadOwnerFixture.new()
+	# Current Workbench checks its mechanical host before considering a
+	# replacement. Supply an inert host, not a null reference; native ownership
+	# remains absent and the actual aircraft transaction fences still run.
+	owner.host = Control.new()
 	owner._name.text = "existing-snapshot"
 	owner.pixel_flight.pending = {"operation":"save","pause_serial":7}
 	check(not owner.pixelflyers_load_snapshot("replacement") and owner.load_requests.is_empty() \
@@ -86,21 +90,29 @@ func _snapshot_owner_admission() -> void:
 	var calls: int = owner.load_requests.size()
 	check(not owner.pixelflyers_load_snapshot("../bad") and owner.load_requests.size()==calls \
 		and owner._name.text=="retained-name","invalid facade name cannot replace UI identity or reach the loader")
-	for node_owner: Object in [owner._generated_dialog,owner.water_spray,owner.equipment,owner]:
-		_free_detached_script_nodes(node_owner)
+	_free_detached_script_nodes(owner)
 	owner.free()
 
-# Same unmounted-fixture ownership cleanup used by test_workbench_edit_ordering.
-func _free_detached_script_nodes(owner: Object) -> void:
+# The current Workbench also owns detached controls inside RefCounted boat and
+# Water presenters. This unmounted fixture must retire those presenters' nodes
+# as well as direct fields; do not rely on a native World teardown that it never
+# created. Visit script owners once to tolerate their backreferences.
+func _free_detached_script_nodes(owner: Object, visited: Dictionary = {}) -> void:
 	if not is_instance_valid(owner): return
+	var id := owner.get_instance_id()
+	if visited.has(id): return
+	visited[id] = true
 	for property: Dictionary in owner.get_property_list():
 		if (int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE)==0: continue
 		var value: Variant = owner.get(property.name)
-		if typeof(value)!=TYPE_OBJECT or not is_instance_valid(value) or not value is Node or value==owner: continue
-		var node: Node = value
-		if node.get_parent()!=null: continue
-		_free_detached_script_nodes(node)
-		node.free()
+		if typeof(value)!=TYPE_OBJECT or not is_instance_valid(value) or value==owner: continue
+		if value is RefCounted and value.get_script()!=null:
+			_free_detached_script_nodes(value,visited)
+		elif value is Node:
+			var node: Node = value
+			if node.get_parent()!=null: continue
+			_free_detached_script_nodes(node,visited)
+			node.free()
 
 func run() -> void:
 	_snapshot_owner_admission()

@@ -1,0 +1,292 @@
+{
+  "schema": "pixelflyers-executed-gates-v1",
+  "source_commit": "1cfddd99c0a1e1f8486e8605f50e6c136de68d7d",
+  "native_sha256": "0cab82c02506e2f8626eb7f01ac0e86bfad59ba920c973138c3cc04d8f4814ba",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "platform": "posix",
+  "scope": "actual Godot/Rapier/native tests; workflow records extracted-package custody; no physical Windows acceptance",
+  "cases": [
+    {
+      "suite": "pixelflyers/test_aerogenesis_water_rendered.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 8.595888,
+      "test_sha256": "ccddf761234332d9166300354d0c063a4ed745db735e0f25b89543981c91a34d",
+      "log_sha256": "23a417fd36f7f9d402f25908d433cd788a69c7491d9d5eb9abc1de9e71c2f804",
+      "reason": "Execution log contains an engine or sanitizer error"
+    },
+    {
+      "suite": "pixelflyers/test_glider_launch.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 12.268971,
+      "test_sha256": "f534ce96f5b0bf893f4900a615177110f8c4aa9528f3a02d5df61f9dbc94c28d",
+      "log_sha256": "ad4064fd98c45d4deb072d1cd09be9f604320adcf59347b7889273cb424f0a5b",
+      "reason": "Execution log contains an engine or sanitizer error"
+    },
+    {
+      "suite": "pixelflyers/test_spatial_rig_samples.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.438203,
+      "test_sha256": "8c15f2d6b817eab55283db900fa59de8dd21fbaa625955e7d05455a50fe96420",
+      "log_sha256": "cbf988210a1c0209c8981d05a405473f415eccb380c97d1241a66c8d7e694b03",
+      "executed_assertions": 65
+    },
+    {
+      "suite": "pixelflyers/test_flight_sources.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.515532,
+      "test_sha256": "5799a745a83086dc5c4c9817562eac3d905095290849f1346b415de7073c7ae9",
+      "log_sha256": "0934e81b995a70ded80f32ccb9accfe9b3356e4df9b185bef383f01dc561ac6b",
+      "executed_assertions": 82
+    },
+    {
+      "suite": "pixelflyers/test_airframe_coupled_destruction.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 8.350542,
+      "test_sha256": "5f917bf464dd3a2d2217185a2d5da2a9b72208eb0496a1e926acbbdfe4cdf08d",
+      "log_sha256": "6b1c40e16eddc660c2a461e58a247de2270c8d88a9709e1bff723130c399a0fc",
+      "reason": "Execution log contains an engine or sanitizer error"
+    },
+    {
+      "suite": "pixelflyers/test_weather_population.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 2.274329,
+      "test_sha256": "b428e917630bf49d1863a97d4361e6e26300d734df8c226f576794d90f8b7c4d",
+      "log_sha256": "df339b9a4d4f2cf1e10309b4b2dba855f8d2337181f59389de334c5f3d3daeb3",
+      "executed_assertions": 1086
+    },
+    {
+      "suite": "pixelflyers/test_aerogenesis_continuity.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 8.043305,
+      "test_sha256": "3c7f8a730521f364548c9040dff4b0c446da21073fae31f05f7615bf69bb9c9a",
+      "log_sha256": "4a5c71cd5f39d9f48f02a863d8e1727da97f8801ef476161a72bd5f225b2bc64",
+      "reason": "Execution log contains an engine or sanitizer error"
+    },
+    {
+      "suite": "pixelflyers/test_atmosphere_runtime.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.730014,
+      "test_sha256": "df4e1494bae8a84750cccd6f61f1bd2856ffc0f2f5db37ec8959a0150255494b",
+      "log_sha256": "2bb34789744a0c43788763394c8bb8a683c30f5e0d582201a5eaaa10009a3af1",
+      "executed_assertions": 1823
+    },
+    {
+      "suite": "pixelflyers/test_weather_continuity.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.927973,
+      "test_sha256": "c49808f7a44f5303f709997ff651dfe9c5f71c5bd87a4830425070f54ec01294",
+      "log_sha256": "f76b53e84c40d48b064856e3198b70ae0af7c55cbd889250c15ace9f203b2df3",
+      "executed_assertions": 1208
+    },
+    {
+      "suite": "pixelflyers/test_weather_view.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.516501,
+      "test_sha256": "fa942448fff00c842377fc0ece9ab29cd1a72cd035481fb7a4c2044aabab8dee",
+      "log_sha256": "0999a7381bcfed70e30fe9f79a9ee9f182d270ffaee3e9666484d9acfcd2ae4a",
+      "executed_assertions": 90
+    },
+    {
+      "suite": "pixelflyers/test_flight_model.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.069269,
+      "test_sha256": "9775f148aa128f2698525d7bcb4c11c87494b477ba40765478daecf98104df8a",
+      "log_sha256": "a352b40f8fd492846d8f68a3f887c5f58c64eef5148dc1b299502fbf58eaed2d",
+      "executed_assertions": 15615
+    },
+    {
+      "suite": "pixelflyers/test_flight_physics.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 13.07636,
+      "test_sha256": "a599e3e4e597b3d5eb8e6a090d86fed6053f1846f54c6e9f1f29aeacfb8402d3",
+      "log_sha256": "805b54e2048484ddabad503069e55afaa57efcb61634d6a045e6c1385e44e9cd",
+      "executed_assertions": 103731
+    },
+    {
+      "suite": "pixelflyers/test_catalogue_flight.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 7.2951,
+      "test_sha256": "c5f737024e631b4ec91eab25fd7781b642b1260fb07f5d5b35ceb9a3d4c4aba9",
+      "log_sha256": "b0e63d835da7e798d8ceda837b47c53af3200b5bbeedb4dd92dd10e4bba698ab",
+      "executed_assertions": 55364
+    },
+    {
+      "suite": "pixelflyers/test_aircraft_structure.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.175639,
+      "test_sha256": "805a536321f717c2679be38cf4a43b44a6c7a19843ddcc9a98bfe22dd13ad66b",
+      "log_sha256": "942c1b58e1f71e03ae54e06ea92507b7f75f556580062b876f2710a44f243d05",
+      "executed_assertions": 219
+    },
+    {
+      "suite": "pixelflyers/test_aircraft_native_coupling.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 1.167446,
+      "test_sha256": "6336415bb54a16b6772590c40c5fd6117c54e349390107406deec4872922342d",
+      "log_sha256": "ad164a4a7373e4058318adf737e00c9ec4d055bd4b1ea4c0a8d29f35c02719db",
+      "reason": "Execution log contains an engine or sanitizer error"
+    },
+    {
+      "suite": "pixelflyers/test_flight_mass_transition.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.518615,
+      "test_sha256": "3f05b2e920324df1aefb7865396359e50a2632b726a4ae316c807fe6d96f19c0",
+      "log_sha256": "9c93c49f54a4b98d873da3a11fa6d05cd04178a79822d101a97d3ddbfe4a6b39",
+      "executed_assertions": 1606
+    },
+    {
+      "suite": "pixelflyers/test_drop_weight.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.869468,
+      "test_sha256": "85cb8e2fac431406d54543da1b54c94affce9ad57e5c43efbab66681cffc4f1f",
+      "log_sha256": "988006728058a8b68dcef8484fe8d2dfe8a59dadf6f213a4a7891679bd2f676f",
+      "executed_assertions": 271
+    },
+    {
+      "suite": "pixelflyers/test_world_persistence.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 1.067022,
+      "test_sha256": "9808f4c6cdc2626ee21644b6bf1d2f2d774fc83644aa0577bb1dc736f2a3988c",
+      "log_sha256": "5b709e04cd91b2c1bf92bcac95c89f277d223717fe44b682b512630326ad369f",
+      "reason": "Execution log contains an engine or sanitizer error"
+    },
+    {
+      "suite": "pixelflyers/test_flight_routes.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 2.07464,
+      "test_sha256": "8e62368832452ae2c206ea1f56cfa1c3f734afac956661f9a496511b3bcdfd05",
+      "log_sha256": "0301b4c81d56ef4af6d5186b4a22c0316aee4155e779c064674954eef4f910ae",
+      "executed_assertions": 5113
+    },
+    {
+      "suite": "pixelflyers/test_aircraft_hydromechanics.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 2.272189,
+      "test_sha256": "61da43c9c2f3726781c9a697acf926743f4b5fa53efe5a0656365ce30a1e3093",
+      "log_sha256": "f1a7e89d44a45fe718f4bc3890bbe6c496356002a5d259ecea3beeab0c71d31c",
+      "reason": "Execution log contains an engine or sanitizer error"
+    },
+    {
+      "suite": "pixelflyers/test_material_flight.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 4.382777,
+      "test_sha256": "c1e0630b517d6c07a0383701b063701797cfc04048a5cff5b4725af6a66047e8",
+      "log_sha256": "847915cae142f371e01246203320691e0665d07e76ba0556f3dc1996c56c6cc0",
+      "executed_assertions": 37724
+    },
+    {
+      "suite": "pixelflyers/test_payload_environment.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 3.380117,
+      "test_sha256": "4a2b1586a42d00169ca35de5d5c38e1bdd54bb3cf50a98c607bc0c68a2874edf",
+      "log_sha256": "e9ef2c4baac7ed0c8f56c0526d17ef154130ec063738f5db6fbc9c3b56c822b8",
+      "executed_assertions": 20778
+    },
+    {
+      "suite": "pixelflyers/test_lab_apparatus.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.967457,
+      "test_sha256": "eeb57c72b9f8e9c79aeaa62c726a45943f75319ad74ae1a247205744cb858621",
+      "log_sha256": "6dc75e80f7f8efbf628b6d9e9a6abe3a992d88dc7f3b11afa6f6c95f94016fa7",
+      "executed_assertions": 1849
+    },
+    {
+      "suite": "pixelflyers/test_flight_lab_panel.gd",
+      "passed": false,
+      "exit_code": 0,
+      "wall_seconds": 6.538183,
+      "test_sha256": "fbafa1771b35a6a43c20c0b37396d5a399397d63455dcdd2e533a9c71d25dbd3",
+      "log_sha256": "2bf7de732fdf6d68239ff129b45c15cd52308dc872a482f50419183d82414cfe",
+      "reason": "Execution log contains a Godot load or script error"
+    },
+    {
+      "suite": "pixelflyers/test_aircraft_integration.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 4.537094,
+      "test_sha256": "107149684862f505ec0e1e0e2e29dbc3556d5037e431c8eb2e72cb9cf9ce976f",
+      "log_sha256": "b8d2ec22d97f57463cc1da385481e8a2d9a8b103481328d5d832a023e9b701cb",
+      "reason": "Execution log contains a Godot load or script error"
+    },
+    {
+      "suite": "test_workbench_fleet_session.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.622897,
+      "test_sha256": "3ed803fdf728b2dea9880e54a5ecef9a13b827cb4b849428b3e0fe4badb788f2",
+      "log_sha256": "de1a37723411ff3f440a3a7ffa1857ef7c78f992dfd435ead9e0af40307bae72",
+      "executed_assertions": 88
+    },
+    {
+      "suite": "test_workbench_presentation_coherence.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.316193,
+      "test_sha256": "67528fb7c0755118a8b5f9227a25747332f677e51de151e4c5d79249847525a0",
+      "log_sha256": "bd17c55025604da9936fb5287a045b8eff00db7ed15f8a48314b916b74c4c435",
+      "executed_assertions": 43
+    },
+    {
+      "suite": "test_physical_flight_physics.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.519365,
+      "test_sha256": "3e8fe465dab0a65024357fb027ced96bfb49cc240cd3d3e1f79e1e3b0fad2e67",
+      "log_sha256": "6c1ef16e41185668f9719c2836b93ca8c1a911d572169b563174112a9d44e20b",
+      "executed_assertions": 9892
+    },
+    {
+      "suite": "pixelflyers/test_flight_workbench.gd",
+      "passed": false,
+      "exit_code": 1,
+      "wall_seconds": 8.752116,
+      "test_sha256": "d69158ceb5cf246f073cd11a161e0ffc44c0baaf0fc0b12d7ee94810c867680b",
+      "log_sha256": "3a3691131d000ae626b388f8e8cdbfc5e14ebe945899e662371a35ce24ff7f4c",
+      "reason": "Execution log contains an engine or sanitizer error"
+    }
+  ],
+  "passed": false,
+  "qualification_disposition": "Adverse diagnostic checkpoint, superseded by subsequent fixes; not final candidate acceptance.",
+  "toolchain": "GCC14.2.0 O3 local diagnostic native library; hosted pinned toolchain qualification remains separate.",
+  "source_tree_note": "Frozen1cfddd99c0 before branch publication consolidation; root reports tree-identical published2565ed53. Subsequent COM, fixture and persistence fixes are not included.",
+  "passing_cases": 19,
+  "failing_cases": 10,
+  "passing_assertions": 256647,
+  "archive": {
+    "file": "post976-local-first-pass-logs.tar.gz",
+    "sha256": "0b87661840886778e507e731bcda30686d54f83d3c7597d05f1cf6249d2fcdad",
+    "bytes": 193988,
+    "logs": 31
+  },
+  "failure_disposition": {
+    "initial_world_admission": "Current native physical-origin contract rejected obsolete donor COM bootstrap override; fixed by9099cede8f/integrated47e66fd5ee, ordinary input then worked.",
+    "world_persistence": "Current script/native baseline codec retained2048-side limit; later independent8M alignment required. Compact replay also exposed defaultJSON precision loss.",
+    "native_coupling_fixture": "Historical generic body sample usedCOM ratherthan physicalorigin; test repaired without relaxing native validation.",
+    "panel_fixture": "Old unmounted test supplied no current mechanical host, then leaked newly added detached boat controls; explicit inerthost and ownership cleanup added.",
+    "aircraft_integration_fixture": "Facade lacked current modal_input_blocked contract; fixture adapted without changing production input guards.",
+    "hydromechanics": "Initial donor bootstrap failure. Later physical assertions remained adverse after startup repair; B investigating current test-step lifecycle, retained experimentally."
+  }
+}

@@ -44,6 +44,7 @@ class SelectionFacade extends Control:
 		return host.physical_actor_session.workbench_actor_state(id)
 	func cancel_stroke() -> void: stroke_cancellations += 1
 	func busy() -> bool: return false
+	func modal_input_blocked(_except_window: Window = null) -> bool: return false
 	func refuse(reason: String) -> bool:
 		message = "Refused · "+reason
 		return false

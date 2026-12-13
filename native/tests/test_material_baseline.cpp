@@ -17,8 +17,10 @@ public:
 
 namespace {
 using namespace cybersand;
+std::size_t checks = 0;
 
 void require(bool value, const char* message) {
+    ++checks;
     if (!value) throw std::runtime_error(message);
 }
 
@@ -69,10 +71,15 @@ void invalid_inputs_never_write_or_change_world() {
     world.set(8, 8, Material::Copper);
     const auto before = world.physical_state_hash();
     std::vector<std::uint8_t> bytes(material_baseline::byte_count(512, 512), 0);
-    for (const auto dimensions : std::array<std::array<std::int32_t,2>,7>{{
-        {{0,512}}, {{512,0}}, {{-1,512}}, {{255,512}}, {{512,257}}, {{2112,512}}, {{512,2147483647}}}})
+    for (const auto dimensions : std::array<std::array<std::int32_t,2>,11>{{
+        {{0,512}}, {{512,0}}, {{-1,512}}, {{255,512}}, {{512,257}}, {{8256,512}}, {{512,2147483647}},
+        {{8192,1088}}, {{4096,2112}}, {{8192,2048}}, {{8192,8192}}}})
         refuses([&]{ (void)material_baseline::byte_count(dimensions[0], dimensions[1]); }, "invalid dimension accepted");
     refuses([&]{ (void)material_baseline::byte_count(2048, 2048, 8388607); }, "staging capacity must refuse before allocation");
+    refuses([&]{ (void)material_baseline::byte_count(8192, 1024, 16777215); }, "principal staging capacity must refuse before allocation");
+    refuses([&]{ (void)material_baseline::byte_count(8192, 2048, 134217728); }, "caller capacity must not enlarge admitted area");
+    require(material_baseline::byte_count(2112, 512) == 2162688U,
+        "aligned non-square canvas within current admission must remain available");
     for (const auto bad : {10U,static_cast<unsigned>(kMaterialDefinitions.size()),256U,65535U}) {
         bytes[bytes.size()-2] = static_cast<std::uint8_t>(bad & 255U);
         bytes.back() = static_cast<std::uint8_t>(bad >> 8U);
@@ -141,6 +148,28 @@ void supported_full_planes() {
             << " copy_us=" << std::chrono::duration_cast<std::chrono::microseconds>(copied-start).count()
             << " validate_us=" << std::chrono::duration_cast<std::chrono::microseconds>(validated-copied).count() << '\n';
     }
+    // Keep large-envelope witnesses sparse in native storage. The output is
+    // still the complete 16MiB plane, with independently checked row/corners.
+    for (const auto dimensions : std::array<std::array<std::int32_t,2>,2>{{{{8192,1024}},{{4096,2048}}}}) {
+        const auto width = dimensions[0], height = dimensions[1];
+        World world;
+        world.set(width-1, 0, Material::HeatShieldTile);
+        world.set(0, 1, Material::Water);
+        world.set(width-1, height-1, Material::CopperPipe);
+        const auto chunks = world.chunk_count();
+        std::vector<std::uint8_t> bytes(material_baseline::byte_count(width, height));
+        material_baseline::copy(world, bytes, width, height);
+        material_baseline::validate(bytes, width, height);
+        require(bytes.size() == 16777216U, "principal plane must be exactly 16MiB");
+        require(material_baseline::decode(bytes, static_cast<std::size_t>(width)-1U) == 131 &&
+            material_baseline::decode(bytes, static_cast<std::size_t>(width)) == 3 &&
+            material_baseline::decode(bytes, static_cast<std::size_t>(width)*static_cast<std::size_t>(height)-1U) == 69 &&
+            material_baseline::decode(bytes, static_cast<std::size_t>(width)*static_cast<std::size_t>(height)/2U) == 0,
+            "principal row/corner/Empty identities must survive complete copy");
+        require(world.chunk_count() == chunks, "principal readback must not allocate native storage");
+        std::cout << "MATERIAL_BASELINE_PRINCIPAL width=" << width << " height=" << height
+            << " bytes=" << bytes.size() << " native_chunks=" << chunks << '\n';
+    }
 }
 }
 
@@ -150,6 +179,8 @@ int main() {
         invalid_inputs_never_write_or_change_world();
         simulation_derived_identity();
         supported_full_planes();
+        std::cout << "MATERIAL_BASELINE_NATIVE_REPORT={\"suite\":\"material_baseline\",\"checks\":"
+            << checks << ",\"failures\":0}\n";
         std::cout << "PASS material baseline native contracts\n";
         return 0;
     } catch (const std::exception& error) {

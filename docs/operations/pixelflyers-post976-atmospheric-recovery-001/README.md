@@ -71,6 +71,25 @@ wholesale merged. The eight-byte Cell, material identities, Godot 4.7, selected
 Rapier 0.35.2 addon / 0.35.1 crate and existing Water solvers remain the foundation.
 Unmerged #1005/#1011/#1012/#1009/#1000/#1006/#1004 changes are not consumed.
 
+## Independently reviewable persistence prerequisite
+
+Actual ordinary save/reopen exposed two current-code limits: the material codec
+still capped 4M cells while native Workbench admitted 8M, and default JSON rounded
+the weather seconds away from its exact companion clock. [Draft PR #1014](https://github.com/techrote/cybersand/pull/1014)
+isolates exactly three files directly on admitted main, commit
+`bda9db9984d26fcd9982fe864a847af335f84263`. The same reviewed file changes are
+included here. They share existing side 8192 / area 8M constants, retain 1 MiB metadata
+and 16 MiB LE16 planes, enforce absolute area even with a larger caller budget,
+and use full-precision JSON in both length admission and writing. The existing
+atomic container/version/material validation remains unchanged.
+
+The patch applies independently without aircraft dependencies. Header/material
+checks passed 21 cases and pinned 4.7 reproduced the rounding cause. The original
+full native fixture compilation was killed by the diagnostic host memory limit;
+its result remains unqualified until the new native build and hosted execution.
+This prerequisite is distinct from #1012's authored-reader helper; no unmerged
+#1012 implementation is consumed. It does not expand the admitted canvas limit.
+
 ## Implementation and qualification register
 
 | Capability | Implementation | Qualification at first integrated checkpoint |
@@ -101,14 +120,15 @@ GitHub-hosted Ubuntu 24.04 and Windows 2022, and tests the actual extracted
 portable Windows application. It imports each clean project before scripting and
 rejects parse/script/load errors even when Godot returns zero.
 
-The original 29 application processes, native normal/sanitizer population,
+The original 29 application processes, seven current boat/roster/legacy/Arcadelander
+preservation processes, native normal/sanitizer population,
 rendered Lab/Water/flight witnesses and continuous ordinary-input recording have
 separate receipts. Render FPS, native progress, physical steps, weather/mechanical
 costs and memory are recorded as distinct quantities. The actual viewport frames
 are timed observations; screenshots or compilation are not landing qualification.
 A verified package remains downloadable as an explicitly named candidate if a
-later independent gameplay gate fails. The all-gates evaluator has a distinct
-artifact name. No old runtime or historical result is relabelled as new evidence.
+later independent gameplay gate fails. The Windows-gates evaluator has a distinct
+artifact name; Linux qualification remains a separate gate. No old runtime or historical result is relabelled as new evidence.
 
 The archive's `PIXELFLYERS-MANIFEST.json` binds every packaged source/dependency
 file, source commit/tree, new native bytes and original Rapier bytes. A companion

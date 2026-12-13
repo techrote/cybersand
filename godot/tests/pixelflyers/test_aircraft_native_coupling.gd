@@ -42,10 +42,9 @@ func sample(count: int, material: bool, serial: int = 1, origin := Vector2(180,8
 		value.states.append_array(PackedFloat64Array([index+1,position.x,position.y,angle,
 			1,1,80,0,0,mass,serial,inertia,com.x,com.y,0.4,DT,711]))
 		value.geometry.append_array(PackedFloat64Array([local.x-com_local.x,local.y-com_local.y,1,1]))
-	# Generic initial state has one physical owner, while states has all proxy
-	# rectangles. Its copied centre is the actual COM required by native prep.
-	var generic_com := origin+com_local.rotated(angle)
-	value.generic = PackedFloat32Array([1,generic_com.x,generic_com.y,angle,32,16,80,0,0,mass,serial])
+	# Current native preparation keeps the separate physical packet at the
+	# rigid origin. Custom COM is explicit in the compound hull sample above.
+	value.generic = PackedFloat32Array([1,origin.x,origin.y,angle,32,16,80,0,0,mass,serial])
 	value.bodies.append({"id":1,"instance_id":711,"generation":711,"first_proxy":1,"count":count,
 		"budget":20.0,"gravity":92.0,"external_drive":false,"local_com":com_local})
 	if material: value.bodies[0].material_geometry = true
@@ -91,6 +90,12 @@ func admission() -> void:
 
 func changing_mass() -> void:
 	var initial := sample(12,true,1,Vector2(180,80),Vector2(2.25,-1.75))
+	var wrong_origin: Dictionary = initial.duplicate(true)
+	wrong_origin.generic[1] += 2.25
+	wrong_origin.generic[2] -= 1.75
+	var prior_world_revision: int = world.get_revision()
+	check(prepare(wrong_origin)==0,"COM substituted for current physical origin is refused")
+	check(world.get_revision()==prior_world_revision,"wrong bootstrap origin preserves the running native World")
 	if not check(install(initial) and live(initial),"non-area-centroid material COM is admitted"): return
 	var changed := sample(12,true,2,Vector2(181,81),Vector2(-3.0,2.5),4.0,900.0)
 	if not check(live(changed),"payload mass/inertia and common COM shift accepted"): return

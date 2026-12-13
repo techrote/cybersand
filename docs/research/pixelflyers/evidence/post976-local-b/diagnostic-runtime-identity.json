@@ -1,0 +1,20 @@
+{
+  "scope": "LOCAL DIAGNOSTIC runtime: original O3, exact godot-cpp source101ae, GCC14.2 drift; no hosted pinned release claim",
+  "utc": "2026-12-13T10:59:47.788408+00:00",
+  "root_commit_at_finish": "1cfddd99c0a1e1f8486e8605f50e6c136de68d7d",
+  "native_sha256": "0cab82c02506e2f8626eb7f01ac0e86bfad59ba920c973138c3cc04d8f4814ba",
+  "size": 9354120,
+  "source_sha256": {
+    "godot/native_extension/cyber_native_cell_world.cpp": "9b09d21426ae2f637febffbe8253879c097f8d852dfb424538263a3735352f03",
+    "godot/native_extension/cyber_native_cell_world.hpp": "470bffb35898eb7fe60f5a70961e5b4f56bc1f14aa68150452f7b24bcd33d490",
+    "godot/native_extension/workbench_granular_coupling.inc": "49109d5c2c49c91de4ffe385d82f23d68f2bef9b321368f654be61ef8c439122",
+    "godot/native_extension/cyber_aircraft_structure.hpp": "0b59a4961dec07642effc9ef3dce6b673272e53f676bf0bc8c7a887888feb452",
+    "godot/native_extension/register_types.cpp": "b34b6c093a38d6ff5e2d8c2011e7e0a12da5b77137e148c3c0af4dfe68276949",
+    "native/include/cybersand/aircraft_structure.hpp": "0b3edc912ea4555b00ca214af5718bbb5f2388a0eab83092816e3b5aba781cd4",
+    "native/include/cybersand/granular_contact_response.hpp": "f98e57e526e00233cb322e209f8ed9cb7d2e1fa1228141aa51c64976308b19c8"
+  },
+  "compiler": "g++-14 (Debian 14.2.0-19) 14.2.0",
+  "godot_cpp_revision": "101ae38034304346a46ea9ea84ae156d3e860496",
+  "build": "single job; original -O3 -DNDEBUG -fPIC -shared -pthread -fno-math-errno; two-job OOM preserved in build.log/compile/compilation.json",
+  "log": "build-single.log"
+}
