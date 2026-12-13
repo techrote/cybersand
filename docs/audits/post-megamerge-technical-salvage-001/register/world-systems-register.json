@@ -1,0 +1,865 @@
+{
+  "admitted_baseline": {
+    "authority": "Current main from merged #976; checked source objects, not donor PR state.",
+    "commit": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8"
+  },
+  "candidates": [
+    {
+      "admission_route": "Review #1001 independently on current main. Ordinary admission and owner acceptance remain separate; do not close #953.",
+      "classification": "valuable_unmerged",
+      "dependencies_compatibility": [
+        "Uses existing native chunk output and packed-byte arrays.",
+        "Preserves all seven controls, all seventeen scene IDs, recipes, placements, coalescing, receipts, immutable inputs and live native ownership.",
+        "At most sixteen retained 16,384-byte chunks plus one 512×512 result and a row temporary; extra chunk retention is bounded, allocator overhead not measured.",
+        "No live extent or 32,768-rectangle capacity change."
+      ],
+      "id": "A01",
+      "main_equivalent": "Existing six district families generate detached 128×128 chunks, then copy every byte with GDScript nested loops. Packed-row assembly was genuinely absent.",
+      "owner_intent": "Optional hierarchy remains Draft/HOLD; the exact copy optimization is independent of it.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/depth/strata_native_districts.gd",
+        "https://github.com/techrote/cybersand/blob/4f00ccb80da10ca6f1f181d946fdeaa9287c80ca/godot/scripts/depth/strata_native_districts.gd",
+        "https://github.com/techrote/cybersand/pull/1001"
+      ],
+      "qualification": "See delivery: original-main and recovered fixtures, independent coordinate oracle, malformed inputs, original timeout bounds and source/runtime custody, both Linux and Windows.",
+      "recovery_status": "Recovered as independent Draft #1001",
+      "remaining_delta": "The small assembly helper, bounded population/length validation, and separate copy timing. No geometry, schema or native-generator change.",
+      "source": {
+        "head": "6c36b7fe333ff0a7f9a58e229fda332d30995e6a",
+        "pr": 953,
+        "selected": [
+          {
+            "commit": "4f00ccb80da10ca6f1f181d946fdeaa9287c80ca",
+            "role": "Exact packed-row donor implementation, extracted without its upper-district changes.",
+            "tree": "0340268774d5536221409126291b71876f866a7f"
+          }
+        ],
+        "tree": "f2d5482dc6f834ab4d72f74425f1680c9bc32574",
+        "url": "https://github.com/techrote/cybersand/pull/953"
+      },
+      "title": "STRATA packed-row chunk assembly"
+    },
+    {
+      "admission_route": "Continue existing Draft1006 atb3a7a93a4f04f1c83dcc88aa73b477e22f84cf68. Do not commission duplicate hierarchy branch. It already consumes the exact1001 helper/tests. Prefer1001 first then rebase1006 and preserve expanded native/source/UI/reopen gates; explicit one-conflict resolution in delivery.parallel_overlap.",
+      "classification": "valuable_unmerged",
+      "dependencies_compatibility": [
+        "Depends on admitted #946 geometry and current native generator registry.",
+        "Preserve old seven-field options and default-off selection; donor admits an optional eighth field.",
+        "Requires current-source native build, unchanged material IDs/ownership and source-matched binaries.",
+        "Preserve current live extent and global rectangle bound; no arbitrary capacity expansion."
+      ],
+      "id": "A02",
+      "main_equivalent": "Parent #946 module-pair compositor and its fixes are present. Native strata_district_plan.hpp, generation_strata_district.inc, new module registration and native_sampler option are absent.",
+      "owner_intent": "Explicit optional native sampler default false; Draft/HOLD. PR body still says latest campaign pending, but actual workflow has completed successfully.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/6c36b7fe333ff0a7f9a58e229fda332d30995e6a/native/include/cybersand/strata_district_plan.hpp",
+        "https://github.com/techrote/cybersand/blob/6c36b7fe333ff0a7f9a58e229fda332d30995e6a/native/src/generation_strata_district.inc",
+        "https://github.com/techrote/cybersand/actions/runs/47551716740",
+        "https://github.com/techrote/cybersand/pull/1006"
+      ],
+      "qualification": {
+        "historical": "Earlier f78f803 report: 4,759 source assertions/platform, six scenes/fourteen processes, cross-platform/reopen hashes; pure native header 3,186 normal and 3,186 sanitized checks.",
+        "latest": {
+          "conclusion": "success",
+          "detail": "Fresh API inspection: all five jobs passed, including Linux, Windows source build/evaluation, docs and portable. Artifact bodies were not independently re-downloaded this session.",
+          "head": "6c36b7fe333ff0a7f9a58e229fda332d30995e6a",
+          "id": 47551716740,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47551716740"
+        }
+      },
+      "recovery_status": "Active independent parallel successor1006, not a future-only mission",
+      "remaining_delta": "Optional native strata_district module, hierarchical planning, sampler selection/UI, upper-tier composition and source-built portable qualification.",
+      "source": {
+        "head": "6c36b7fe333ff0a7f9a58e229fda332d30995e6a",
+        "pr": 953,
+        "selected": [
+          {
+            "commit": "f78f80320bdc5daaab3e33aaae0eb47fe73bcd40",
+            "role": "Earlier qualified hierarchy checkpoint.",
+            "tree": "e77e5fef5eea69ae862d674cdc36100c2c710c1e"
+          }
+        ],
+        "tree": "f2d5482dc6f834ab4d72f74425f1680c9bc32574",
+        "url": "https://github.com/techrote/cybersand/pull/953"
+      },
+      "title": "Optional native hierarchical STRATA district sampler"
+    },
+    {
+      "admission_route": "Mark incorporated in housekeeping; retain #953 unique work. Current owner scene review proceeds independently.",
+      "classification": "already_incorporated",
+      "dependencies_compatibility": [
+        "Current main native generator and authoring contracts supersede historical runtime custody."
+      ],
+      "id": "A03",
+      "main_equivalent": "Exact donor head is an ancestor of main. The seventeen scene IDs, six module-pair district families, typed slot selection, compiler-success normalization and subterranean-bound repair survive.",
+      "owner_intent": "Keep historical authored/portable evidence and unresolved appearance observations.",
+      "proof": [
+        "https://github.com/techrote/cybersand/compare/521cf16d94e16e49811fd4707556b96fcc642c36...3af38ea9635445c4e415fef8acd688859fd26649",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/depth/strata_native_districts.gd"
+      ],
+      "qualification": "Historical original-eleven and six-district Linux/Windows campaigns reported 17/17 per platform, 6,687 assertions and 68 install/reopen reports; not re-executed in full by this salvage.",
+      "recovery_status": "No duplicate implementation PR",
+      "remaining_delta": "Broader authored appearance/upper-empty-space work belongs to #953 and future scene review, not a missing #946 code import.",
+      "source": {
+        "head": "3af38ea9635445c4e415fef8acd688859fd26649",
+        "pr": 946,
+        "selected": [],
+        "tree": "99d78829d6c91adba35be065eab51c9be93482dc",
+        "url": "https://github.com/techrote/cybersand/pull/946"
+      },
+      "title": "STRATA #946 base and parent fixes"
+    },
+    {
+      "admission_route": "Continue existing Draft1004, now at94acb2024ac7315453e9f1228206ae44789eb7c3. Source recovers current-main prediction/expedition and a stricter joined-owner/actual-launcher exit predicate; original doc registration failure is retained and addressed in new source. Scoped49071123921 is executing. Require unchanged graphical write/reopen/endurance populations and bounded new negative controls; no duplicate branch or inherited PASS.",
+      "classification": "partially_incorporated",
+      "dependencies_compatibility": [
+        "Legacy 120 MiB batch/360 MiB essential bounds unchanged; expedition 280 MiB/840 MiB are admission bounds, not measured consumption.",
+        "All areas remain 512-square with the current admitted FreeMass owner.",
+        "Exact store/profile/session compatibility, one authoritative live World, inactive immutable capsules and existing cache/disk caps."
+      ],
+      "id": "A04",
+      "main_equivalent": "Accepted RAMCACHE three-area a/b/c connectivity, cache, storage and clock exist. Main retains only three IDs; expedition profile/scene, seven-area strict population and predictive useful-work ranking are missing.",
+      "owner_intent": "Independent explicit expedition; no actor transfer, cross-area flux or approximate inactive evolution. Draft/HOLD; latest evidence must not inherit older full-pass disposition.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/persistent_area_connectivity.gd",
+        "https://github.com/techrote/cybersand/blob/c4f919fd16fff96637a8dec3c3d2b98417ef3a13/godot/scripts/persistent_area_connectivity.gd",
+        "https://github.com/techrote/cybersand/actions/runs/47552148722",
+        "https://github.com/techrote/cybersand/pull/1004"
+      ],
+      "qualification": {
+        "artifacts": [
+          {
+            "bytes": 5696704,
+            "id": 15946885221,
+            "platform": "Linux",
+            "sha256": "fc2aeaeee74138421457c1b192abbcf4a5fd09b7ee7fdf8de1acb3897d977b6f",
+            "verified": true
+          },
+          {
+            "bytes": 8993399,
+            "id": 15945768687,
+            "platform": "Windows",
+            "sha256": "83b2b434d61eab4f02a227d6b160c50149921e1adcebe5caab476cbc22275e1e",
+            "verified": true
+          }
+        ],
+        "historical": {
+          "conclusion": "success",
+          "detail": "Historical 2/2 graphical platform campaign: 346 clock, 484 cache, 54 native negative controls, 598 writer, 243 reopener; 30 matched validation pairs.",
+          "head": "778e922475fb9e1ae3aabc04dfcdadb63210dd3b",
+          "id": 47545124629,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47545124629"
+        },
+        "inference": "Shutdown/lifetime cleanup is the next focused investigation. The warning and crash coexist after assertions; this does not establish the precise causal code path.",
+        "latest": {
+          "conclusion": "failure",
+          "detail": "Freshly downloaded artifact evidence: import, clock, prediction, launcher and immutable-validation stages passed. Writer reports 598 checks/0 failures, then unjoined Thread destructor warning and crash. Linux exits -6 after signal11 trace; Windows exits3221225477. Reopen/endurance therefore not qualified.",
+          "head": "c4f919fd16fff96637a8dec3c3d2b98417ef3a13",
+          "id": 47552148722,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47552148722"
+        },
+        "previous_latest": {
+          "conclusion": "failure",
+          "detail": "Both platform execution jobs failed.",
+          "head": "7da28b3f4050a8bf8383725cc40716c422e33ae6",
+          "id": 47551718196,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47551718196"
+        }
+      },
+      "recovery_status": "Active independent parallel successor1004; latest historical donor remains failed",
+      "remaining_delta": "Direction-aware useful-work ranking, memory preflight, cooldown/obsolete cancellation, explicit intent precedence; isolated A–G profile and controller/cache/store/clock/recovery population; launch/endurance controls.",
+      "source": {
+        "head": "c4f919fd16fff96637a8dec3c3d2b98417ef3a13",
+        "pr": 942,
+        "selected": [
+          {
+            "commit": "778e922475fb9e1ae3aabc04dfcdadb63210dd3b",
+            "role": "Earlier qualified prediction/expedition and immutable-validation checkpoint.",
+            "tree": "a5c910ae96d86834339245340e8ee872c507aa84"
+          },
+          {
+            "commit": "834509863af23932122d92759373822024c30ca2",
+            "role": "Earlier seven-area and frozen portable source.",
+            "tree": "da741052e6bba5c0be3efd50ffe98cf81461d763"
+          }
+        ],
+        "tree": "3243a59aa9e7fd87e9f123d2260e1c5ac22a1df7",
+        "url": "https://github.com/techrote/cybersand/pull/942"
+      },
+      "title": "Predictive residency and seven-area expedition"
+    },
+    {
+      "admission_route": "Assess within1004 exact locked-store/profile eligibility and its existing corruption/reopen controls; do not create another general-cache optimization or silently broaden profile gate.",
+      "classification": "valuable_unmerged",
+      "dependencies_compatibility": [
+        "Currently gated to the seven-area expedition profile; not independently usable on ordinary three-area main without a new explicit compatibility decision.",
+        "Do not weaken malformed-file, changed-checkpoint, recovery or independent reopen controls.",
+        "Writer shutdown failure in the latest cumulative donor is separate and must still be repaired."
+      ],
+      "id": "A05",
+      "main_equivalent": "Main repeats semantic decoding; the donor-specific reuse flag and locked committed-record eligibility are absent.",
+      "owner_intent": "Full file read and full SHA-256 remain mandatory for every referenced checkpoint; recovery and fresh reopen retain full validation. Not a general unchecked cache.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/c4f919fd16fff96637a8dec3c3d2b98417ef3a13/godot/scripts/persistent_area_store.gd",
+        "https://github.com/techrote/cybersand/actions/runs/47545124629"
+      ],
+      "qualification": "Historical native corruption/refusal controls54; 30 paired validations. Linux median413.60→102.76ms and Windows317.76→81.35ms in donor's bounded profile, not whole-application speedups.",
+      "recovery_status": "Also present in active successor1004; profile semantics still require its full qualification",
+      "remaining_delta": "Skip repeated native semantic decode only for exact records already admitted in the same locked expedition store, matching profile/session/compatibility and immutable dictionary identity.",
+      "source": {
+        "head": "c4f919fd16fff96637a8dec3c3d2b98417ef3a13",
+        "pr": 942,
+        "selected": [
+          {
+            "commit": "778e922475fb9e1ae3aabc04dfcdadb63210dd3b",
+            "role": "Qualified optimization plus strengthened native corruption controls.",
+            "tree": "a5c910ae96d86834339245340e8ee872c507aa84"
+          }
+        ],
+        "tree": "3243a59aa9e7fd87e9f123d2260e1c5ac22a1df7",
+        "url": "https://github.com/techrote/cybersand/pull/942"
+      },
+      "title": "Immutable committed-record semantic-validation reuse"
+    },
+    {
+      "admission_route": "Retain as research background for the bounded #890/#900 successor; no duplicate production feature PR.",
+      "classification": "intentionally_deferred",
+      "dependencies_compatibility": [
+        "Observations predate current admitted native source and must be re-established before using them to diagnose current material owners.",
+        "Do not equate abstract numerical models with actual World/Rapier conservation."
+      ],
+      "id": "A06",
+      "main_equivalent": "Main has numerical temperature storage and existing thermal/material behavior; this is not a conservative material-bound energy ledger.",
+      "owner_intent": "Research Draft/HOLD; no runtime/catalogue/default change or merge.",
+      "proof": [
+        "https://github.com/techrote/cybersand/pull/859",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/native/src/world.cpp"
+      ],
+      "qualification": {
+        "historical": "927 new native assertions plus12,434 coordinator assertions and30 isolated numerical checks reported; numerical models remain isolated research.",
+        "latest": {
+          "conclusion": "success",
+          "detail": "Fresh API conclusion.",
+          "head": "74f6d9f9ce7c20ff5482cb9f05fa0dbb9b9d175d",
+          "id": 46787215164,
+          "url": "https://github.com/techrote/cybersand/actions/runs/46787215164"
+        }
+      },
+      "recovery_status": "Research lineage retained, no production import",
+      "remaining_delta": "Authority atlas, native observation fixtures, isolated numerical models and synthetic ownership/refusal research. They do not constitute production thermodynamics.",
+      "source": {
+        "head": "27aac9964845ebe826e6defd83869425de669a6a",
+        "pr": 859,
+        "selected": [
+          {
+            "commit": "3291b10445df77ee7748c11db70c2125c6f7314d",
+            "role": "Native observation source."
+          },
+          {
+            "commit": "74f6d9f9ce7c20ff5482cb9f05fa0dbb9b9d175d",
+            "role": "Latest workflow runner revision.",
+            "tree": "cb45799b6d134acd6bae51909779baa3fddffc5b"
+          }
+        ],
+        "tree": "c5f72b1e5d26f84c8d1c5ab061d2b51d2f7e4cf2",
+        "url": "https://github.com/techrote/cybersand/pull/859"
+      },
+      "title": "Thermal authority archaeology"
+    },
+    {
+      "admission_route": "Keep branch. Rebase only the standalone conservative laboratory and its controls if the owner starts the next thermal research mission; production energy requires #900's explicit owner boundaries and further work.",
+      "classification": "intentionally_deferred",
+      "dependencies_compatibility": [
+        "Native laboratory arithmetic must not be inserted as ordinary material behavior.",
+        "Owner transfer seams and actual World scalability remain independent admission obligations."
+      ],
+      "id": "A07",
+      "main_equivalent": "tools/thermodynamics_preflight and its conservative transport/owner laboratory are absent; main temperature fields are not equivalent to its energy arithmetic.",
+      "owner_intent": "Research-only stack. No thermal-law, catalogue, save or default change.",
+      "proof": [
+        "https://github.com/techrote/cybersand/pull/890",
+        "https://github.com/techrote/cybersand/blob/ff7198a0ce2fde7735164baea28e4dbf5fdb3b86/tools/thermodynamics_preflight/transport.hpp"
+      ],
+      "qualification": {
+        "historical": "8,558 numerical and1,037 ownership checks in normal/ASAN; worker1/2/4/6 exact laboratory parity;68 actual-World observations.",
+        "latest": {
+          "conclusion": "success",
+          "detail": "Fresh API: historical three-job scoped campaign passed.",
+          "head": "1555a365c51d791ef606701ba71b06a658f9e84a",
+          "id": 47231276951,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47231276951"
+        }
+      },
+      "recovery_status": "Valuable unmerged research; no production admission",
+      "remaining_delta": "Bounded conservative conduction, capacities/enthalpy, owner transport, analytical controls and exact lab worker parity.",
+      "source": {
+        "head": "ff7198a0ce2fde7735164baea28e4dbf5fdb3b86",
+        "pr": 890,
+        "selected": [
+          {
+            "commit": "1555a365c51d791ef606701ba71b06a658f9e84a",
+            "role": "Actually executed preflight source; later head includes evidence-only work.",
+            "tree": "ed8920bb1489ddb975f7377d9278c37d49395a99"
+          }
+        ],
+        "tree": "a99655e5d9ffdbd1864355d7128ef43a44e5e547",
+        "url": "https://github.com/techrote/cybersand/pull/890"
+      },
+      "title": "Conservative thermodynamics numerical/native preflight"
+    },
+    {
+      "admission_route": "A dedicated bounded serial thermal-laboratory rebase on current World, preserving opt-in sealed domains. Establish current owner transfer/energy residency design before broader production or parallel execution.",
+      "classification": "intentionally_deferred",
+      "dependencies_compatibility": [
+        "Admitted chamber axes3..512 and Wall/Glass/Sand/Metal/Water only; Water quantities1..255.",
+        "No arbitrary editing/replacement, general Wave, PressureFlow, gas, biology, ballistic/coherent-body advection, public persistence or worker parity.",
+        "Full audits/dense deltas remain expensive; active-face sparsity does not establish sparse authoritative energy residency.",
+        "Do not reopen the deferred PressureFlow programme."
+      ],
+      "id": "A08",
+      "main_equivalent": "Current World has optional per-chunk int16 temperature storage and normal set_temperature behavior; experimental_thermal.hpp and material-bound energy sidecar are absent.",
+      "owner_intent": "Sealed authored serial chambers only, research Draft/HOLD. Eight-byte Cell and production defaults unchanged.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/2cbb44fbd18296e9693244963f42d0556655d760/native/include/cybersand/experimental_thermal.hpp",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/native/src/world.cpp",
+        "https://github.com/techrote/cybersand/actions/runs/47375009765"
+      ],
+      "qualification": {
+        "historical": "20,707 integrated assertions on Linux/Windows/ASAN; original8,558+1,037 controls retained.",
+        "latest": {
+          "conclusion": "success",
+          "detail": "Fresh API conclusion, historical five-job campaign.",
+          "head": "1785ecff4abb06623db4ecf193b5ed2fdc6d31db",
+          "id": 47375009765,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47375009765"
+        }
+      },
+      "recovery_status": "Unmerged bounded World research, not an accidentally disabled production system",
+      "remaining_delta": "Opt-in energy sidecar with exact whole-cell/accepted partial serial-FreeMass transport, harmonic conduction, sparse active-face frontier with dense fallback, source/sink ledger and same-build capture.",
+      "source": {
+        "head": "2cbb44fbd18296e9693244963f42d0556655d760",
+        "pr": 900,
+        "selected": [
+          {
+            "commit": "1785ecff4abb06623db4ecf193b5ed2fdc6d31db",
+            "role": "Actually executed integrated preflight; final head is evidence-only.",
+            "tree": "be70ec10e4482dc43b5ffa65dc9d8e18835495c7"
+          }
+        ],
+        "tree": "a2d818d8d43b7364bc4ab757a17bb4eab84a180f",
+        "url": "https://github.com/techrote/cybersand/pull/900"
+      },
+      "title": "Material-bound thermal World sidecar preflight"
+    },
+    {
+      "admission_route": "One focused PixelFlyers foundation recovery on current mechanical owner, with all29 application cases and structural/payload custody controls; optional #952 weather/route additions should follow independently. Coordinate current owner-playthrough programme rather than starting a competing full application mission here.",
+      "classification": "partially_incorporated",
+      "dependencies_compatibility": [
+        "Must reconcile current authoritative native World, selected Rapier backend, #886 mechanical ownership and current material catalogue.",
+        "Existing ordinary flight model cannot simply be overwritten by an old foundational stack.",
+        "New native bridge/source requires matched runtime qualification; preserve source/default/capacity/save boundaries."
+      ],
+      "fresh_workflow_disposition": {
+        "conclusion": "success",
+        "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+        "id": 46811760618,
+        "source": "GitHub Actions API inspected in this session"
+      },
+      "id": "A09",
+      "main_equivalent": "Main has only the older godot/scripts/pixelflyers/flight_model.gd in that directory. atmosphere_lab's seven files and approximately nineteen flight integration/rig/environment/owner files are absent.",
+      "owner_intent": "Complete application migration remains Draft/HOLD and distinct from admitted mechanical workshop specimens.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/pixelflyers/flight_model.gd",
+        "https://github.com/techrote/cybersand/blob/e78ee70b03696f8a9e49b1afb11f7ac25b20463a/godot/scripts/pixelflyers/aircraft_rig.gd",
+        "https://github.com/techrote/cybersand/pull/861"
+      ],
+      "qualification": "Historical run46811760618 reports all principal gates passed:29/29 source cases/platform, Linux284,570 and Windows272,280 checks; native10/10 optimized/sanitized; structural5,735,730 checks/mode; actual extracted Windows evaluator. Earlier mixed throughput adversity remains in donor history.",
+      "recovery_status": "Older flight-model helper present; full #861 programme remains missing",
+      "remaining_delta": "Shared atmospheric clock and point-local relative flow, native structural cohorts/fragments, aircraft rig/custody, payload buoyancy, eleven environments/ten aircraft and full application integration.",
+      "source": {
+        "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+        "pr": 861,
+        "selected": [],
+        "tree": "b0cc7f638a6586d1f6d864ebadaba68ed43a2fd0",
+        "url": "https://github.com/techrote/cybersand/pull/861"
+      },
+      "title": "PixelFlyers shared atmosphere/structural foundation"
+    },
+    {
+      "admission_route": "After #861 current-main migration, recover exact useful sampler/preparation/boundary changes as scoped increments. First investigate Windows focused fragments and identical endurance timeout logs, plus Linux storm ownership failure. Maintain complete route and original-population gates; no blanket promotion from the passing basic evaluator.",
+      "classification": "valuable_unmerged",
+      "dependencies_compatibility": [
+        "Recover/authenticate #861 foundation first against current mechanical/native/Rapier ownership.",
+        "Mountain-wave environment is an authored proxy, not resolved atmospheric fluid simulation.",
+        "No post-launch pose/velocity edits or synthetic route completion; preserve original29 cases and native/fragment/cargo tests.",
+        "Retain default-off options and all adverse performance/physical observations."
+      ],
+      "id": "A10",
+      "main_equivalent": "The parent shared-weather foundation is absent, so latest six-environment/weather additions and optimizations have no equivalent application context on main. Ordinary old flight_model.gd exists.",
+      "owner_intent": "Default direct-torque steering retained; weather additions and structural/endurance admission remain Draft/HOLD. Rejected impact scheduling was reverted, not recovered.",
+      "proof": [
+        "https://github.com/techrote/cybersand/pull/952#issuecomment-7449198937",
+        "https://github.com/techrote/cybersand/actions/runs/47592741517",
+        "https://github.com/techrote/cybersand/actions/runs/47592738556",
+        "https://github.com/techrote/cybersand/actions/runs/47592998364"
+      ],
+      "qualification": {
+        "focused": {
+          "conclusion": "failure",
+          "detail": "Linux focused suite passed. Windows boundary passed but candidate, qualified-repeat and optimized fragment controls did not pass.",
+          "head": "9d65055d4f515b40e05c8f0c385404a5360da72d",
+          "id": 47592738556,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47592738556"
+        },
+        "freshly_inspected_logs": {
+          "linux_endurance": "Boundary, canyon, thermal_archipelago, industrial_airlift, mountain_wave PASS; alpine_soaring INCONCLUSIVE; storm_corridor FAIL with actual owner/continuity reason.",
+          "mixed": "Both OS counterbalanced original6,000-step controls reported PASS. Linux candidate/baseline≈1.000003, Windows≈1.05247. These observed semantic-step rates are not rendered FPS or general throughput proof.",
+          "windows_endurance": "All seven routes timed out at420seconds; identical retained raw-log SHA256. The exact startup/lifecycle cause was not isolated in this salvage.",
+          "windows_fragment": "Focused report boundary_passed=true; candidate_fragment_passed=false; qualified_fragment_repeat_passed=false; optimized_fragment_passes=0."
+        },
+        "latest": {
+          "conclusion": "failure",
+          "detail": "Fresh jobs: Linux source qualification, Windows native build and Windows evaluator passed; Linux/Windows endurance failed; runtime publication skipped.",
+          "head": "9d65055d4f515b40e05c8f0c385404a5360da72d",
+          "id": 47592741517,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47592741517"
+        },
+        "routes": {
+          "conclusion": "failure",
+          "detail": "Separate route head: cargo passed, canyon/storm and soaring jobs failed.",
+          "head": "49096de7b2bf295d14bb7e1ecf6a352b5039f1d6",
+          "id": 47592998364,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47592998364"
+        }
+      },
+      "recovery_status": "Source remains isolated; original complete acceptance is unresolved",
+      "remaining_delta": "Shared turbulence sample reuse, optional pressure steering, six new authored weather environments, stable preparation/revision-fenced mechanics views, optional drag centroid, upper-boundary flight correction, and sustained route/counterbalanced fixtures.",
+      "source": {
+        "head": "9d65055d4f515b40e05c8f0c385404a5360da72d",
+        "pr": 952,
+        "selected": [
+          {
+            "commit": "b0acff0546d80acf076e965ea610720314e5f2bc",
+            "role": "Earlier qualified weather/renderer checkpoint.",
+            "tree": "19dd59444afb317bb3f6b6701c69370837e0c02c"
+          },
+          {
+            "commit": "8b579c6a613881380e1f2e5e83d82560c26d1c3a",
+            "role": "Optimized/focused mixed/endurance checkpoint."
+          }
+        ],
+        "tree": "3c4c830c08671859cb6387147fedd7c00abfbd27",
+        "url": "https://github.com/techrote/cybersand/pull/952"
+      },
+      "title": "PixelFlyers atmospheric optimization and expedition continuation"
+    },
+    {
+      "admission_route": "Register incorporated/superseded product code. Coordinate #997/#983 owner playthrough and current maritime acceptance; no duplicate recovery PR and no donor branch deletion while the qualifier/package residual is unresolved.",
+      "classification": "already_incorporated",
+      "dependencies_compatibility": [
+        "Existing Wave/World and integer Water custody remain authoritative.",
+        "Main's newer maritime implementation supersedes old v1-only assumptions; do not reinstall historical native payloads.",
+        "Ordinary PixelBoats CP13 path contains weighted wet-flow reconstruction. Separate mechanical_terrain_ workshop path retains older linear velocity blending; full consumer convergence is not claimed. This source distinction was not classified as a newly proven physical bug."
+      ],
+      "id": "A11",
+      "main_equivalent": "Wet-occupancy interpolation, dry/disjoint exits, exact empty/full compartment fast paths, cached potentials, planing, conservative equalization manifold, four route IDs and expedition launch entry survive. Main additionally has model_v2 energy/entry/wave terms, ballast/head/transfer controls, towing and maritime profiles.",
+      "owner_intent": "Draft/HOLD; no backend/default/material/capacity change or automatic owner acceptance. The old PR's pending latest-campaign sentence is stale.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/native/include/cybersand/hydromechanics.hpp",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/native/include/cybersand/pixelboat_compartments.hpp",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/pixelboats_scenes.gd",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/scripts/feature_launcher.gd",
+        "https://github.com/techrote/cybersand/commit/2146dce5939647a7a32f1bc9936b579226d142fa",
+        "https://github.com/techrote/cybersand/actions/runs/47553140215"
+      ],
+      "qualification": {
+        "fallback": {
+          "conclusion": "success",
+          "detail": "Fresh API conclusion; original verified checkpoint02 evidence remains historical.",
+          "head": "dd062b2e72b94c5801efdeafdc50af2c56c639b8",
+          "id": 47544915052,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47544915052"
+        },
+        "historical": "Checkpoint02 reported126,020 exact compartment assertions/configuration and matched native microbenchmark; later manifold150,628 checks/configuration. These do not become current-main full-application performance claims.",
+        "latest": {
+          "conclusion": "success",
+          "detail": "Fresh API: all17 jobs passed, including8 Linux/Windows route jobs and5 independently extracted evaluator/entry jobs. Artifact bodies not re-downloaded this session.",
+          "head": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+          "id": 47553140215,
+          "url": "https://github.com/techrote/cybersand/actions/runs/47553140215"
+        }
+      },
+      "recovery_status": "Main contains recovered implementation plus newer extensions; do not cherry-pick donor wholesale",
+      "remaining_delta": "No missing low-risk product optimization selected from this donor. Donor-to-main comparison would remove newer model/ballast/towing behavior. Packaging/qualification residuals are separately recorded below.",
+      "source": {
+        "head": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+        "pr": 940,
+        "selected": [
+          {
+            "commit": "dd062b2e72b94c5801efdeafdc50af2c56c639b8",
+            "role": "Qualified checkpoint02 compartment optimization fallback.",
+            "tree": "12c863a316395603a2bf7104a4bc4ca3a2c3dcbc"
+          }
+        ],
+        "tree": "4528583d1d1430bded929afdc8abcd45b8631255",
+        "url": "https://github.com/techrote/cybersand/pull/940"
+      },
+      "title": "PixelBoats wet-flow, compartment and Renaissance product code"
+    },
+    {
+      "admission_route": "Small qualification-only successor: map and port the original navigation/reopen/extracted-entry denominators onto current maritime source, preserving natural exit and exact-source custody. Complete that mapping before any housekeeping claim that all unique work is retired.",
+      "classification": "partially_incorporated",
+      "dependencies_compatibility": [
+        "Port wrapper scene/vessel/material/runtime assumptions to current main; do not package stale132-slot or old runtime inputs.",
+        "Owner-playthrough programme already covers current M5/tanks/boats; avoid competing implementation scope."
+      ],
+      "id": "A12",
+      "main_equivalent": "Current boat product and expedition launch paths exist, but tools/pixelboats/{qualify.py,package.py,launch.ps1,requests,summarize_evidence.py,test_evaluator_contract.py} and its old campaign are absent from main's tracked tree.",
+      "owner_intent": "Retain frozen qualified fallback, original positive/adverse evidence and current HOLD limits; pressure-flow adapters and advanced physical acceptance remain separate.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/49bbb4b5eeeb67257dc59544782b0ff0c9004b36/tools/pixelboats/qualify.py",
+        "https://github.com/techrote/cybersand/pull/940#issuecomment-7442642009"
+      ],
+      "qualification": "Original head run47553140215 succeeded17/17; no same-head current-main rerun asserted.",
+      "recovery_status": "Product survives; original tools carrier absent",
+      "remaining_delta": "Historical exact-source full/navigation/evaluator wrappers and their custody controls. These may be useful source controls for current maritime successor, but are not absent boat functionality.",
+      "source": {
+        "head": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+        "pr": 940,
+        "selected": [],
+        "tree": "4528583d1d1430bded929afdc8abcd45b8631255",
+        "url": "https://github.com/techrote/cybersand/pull/940"
+      },
+      "title": "PixelBoats original source/evaluator qualification carrier"
+    },
+    {
+      "admission_route": "No recovery PR. Carry residual CCD/material/vehicle/current-owner defects through #983 and #997R02/R03/R05/R09. Keep historical runtime files as evidence, not production payloads.",
+      "classification": "already_incorporated",
+      "dependencies_compatibility": [
+        "Current main's source-matched native/Rapier publication is authoritative.",
+        "Selected domains do not authorize full ordinary Structures-on, all vehicle applications, native-material reconstruction or arbitrary mechanical networks."
+      ],
+      "fresh_workflow_disposition": {
+        "conclusion": "success",
+        "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+        "id": 47233146435,
+        "source": "GitHub Actions API inspected in this session"
+      },
+      "id": "A13",
+      "main_equivalent": "Implementation b009820 is a main ancestor. Exact final head has one unincorporated commit changing only two historical native LFS pointers and four native/Rapier provenance manifests.",
+      "owner_intent": "Closed2026-12-13 by housekeeping as superseded carrier; branch/history/artifacts retained. Original Draft/HOLD physical limits are unchanged.",
+      "proof": [
+        "https://github.com/techrote/cybersand/compare/521cf16d94e16e49811fd4707556b96fcc642c36...d52688eb2e49079019db66ac81abf7cedc80ed3e",
+        "https://github.com/techrote/cybersand/pull/886#issuecomment-7666158927"
+      ],
+      "qualification": "Historical candidate run47229121652 all6 passed and final strict47233146435 all4 passed. Original38/50CCD physical passes,12failures and adverse throughput remain; no fresh physical acceptance asserted.",
+      "recovery_status": "Source incorporated; historical publication superseded and donor administratively closed",
+      "remaining_delta": "Six historical publication files only; replacing current runtimes would regress admitted runtime custody. CCD, throughput and full vehicle migration are existing unresolved programme defects, not missing source.",
+      "source": {
+        "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+        "pr": 886,
+        "selected": [
+          {
+            "commit": "b009820be21c2fa82f9e87bf47b659f0f3f3a478",
+            "role": "Actual implementation checkpoint; independently verified ancestor of current main.",
+            "tree": "8d1922dd773b4b186e9a24353213ab4118bd1f27"
+          }
+        ],
+        "tree": "0cb9dc8aa289dc51f4b165befa50271ebd5ad1c8",
+        "url": "https://github.com/techrote/cybersand/pull/886"
+      },
+      "title": "Mechanical consumer convergence source and historical runtime carrier"
+    },
+    {
+      "admission_route": "Preserve the historical record; optionally port only still-relevant negative seam witnesses into each current consumer mission after mapping them to current adapters. No duplicate planner or broad scout merge.",
+      "classification": "partially_incorporated",
+      "dependencies_compatibility": [
+        "The scout's old production baseline predates admitted ownership. Treat proposed interfaces as historical research and compare against actual current adapters.",
+        "Do not equate synthetic values with full boat/tank/flyer application qualification."
+      ],
+      "id": "A14",
+      "main_equivalent": "godot/qualification/vehicle_physics_scout/vehicle_command_plan.gd is exact blob2dc3d94309efcd41d252b72677badf42766976dc on both donor and main. Later #886 provides actual owner/adapter implementation.",
+      "owner_intent": "Draft/HOLD scout,94 synthetic V8 checks; original Godot witnesses explicitly NOT_RUN. No full consumer migration claimed.",
+      "proof": [
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/godot/qualification/vehicle_physics_scout/vehicle_command_plan.gd",
+        "https://github.com/techrote/cybersand/blob/80901977aa3e60293961b250584b05c232efc9e1/godot/qualification/vehicle_physics_scout/vehicle_command_plan.gd",
+        "https://github.com/techrote/cybersand/pull/869"
+      ],
+      "qualification": "94/94 reported synthetic JS assertions. No actual native/Windows/performance/package or physical-owner qualification in donor.",
+      "recovery_status": "Planner exact; original synthetic witness/docs still isolated",
+      "remaining_delta": "One old Godot synthetic witness plus six research/source-custody documents/JS witness. No unique production controller or native implementation was introduced by this scout.",
+      "source": {
+        "head": "80901977aa3e60293961b250584b05c232efc9e1",
+        "pr": 869,
+        "selected": [],
+        "tree": "68e89efab5348b9ea3a8d4a93609b1bcf0457f0e",
+        "url": "https://github.com/techrote/cybersand/pull/869"
+      },
+      "title": "Vehicle convergence scout planner and synthetic witnesses"
+    },
+    {
+      "admission_route": "No recovery PR. Coordinate current owner-playthrough #983 and #997R02; independently address specific physical defects on main with original adverse controls retained.",
+      "classification": "already_incorporated",
+      "dependencies_compatibility": [
+        "Current material/runtime/owner context differs from original132-slot/schema1 research. Do not replace current native binaries with historicalR5.",
+        "Protected occupancy, repeated contact/recut, continuing destruction and source ownership must be addressed in current owner-playthrough scope."
+      ],
+      "fresh_workflow_disposition": {
+        "conclusion": "success",
+        "head": "26dc800174644d561a82a6406b2afe6d83bfba8b",
+        "id": 47554499215,
+        "source": "GitHub Actions API inspected in this session"
+      },
+      "id": "A15",
+      "main_equivalent": "Exact donor head is an ancestor of current main, with zero unincorporated commits. The recovered recut/retirement/fragment/native-authoring source is present.",
+      "owner_intent": "Closed2026-12-13 by housekeeping after cumulative source admission. Preserve original artifacts, contradictory observations, branch, source map and limitations; no physical acceptance inherited.",
+      "proof": [
+        "https://github.com/techrote/cybersand/compare/521cf16d94e16e49811fd4707556b96fcc642c36...26dc800174644d561a82a6406b2afe6d83bfba8b",
+        "https://github.com/techrote/cybersand/pull/941#issuecomment-7666156329",
+        "https://github.com/techrote/cybersand/actions/runs/47554499215"
+      ],
+      "qualification": "Historical R5 run47554499215 all7 jobs passed for execution/evidence. Physical failures0010/0307, occupancy failure0291 and incomplete405 population remain unchanged; all7job success does not imply universal scientific acceptance.",
+      "recovery_status": "Exact head is main ancestor; donor administratively closed",
+      "remaining_delta": "Current physical/scientific defects and incomplete original405-case programme remain. They are not unique stranded source requiring another merge.",
+      "source": {
+        "head": "26dc800174644d561a82a6406b2afe6d83bfba8b",
+        "pr": 941,
+        "selected": [
+          {
+            "commit": "f43564867ccc287b5ccb0e77a1621c28c5d2d192",
+            "role": "Historical local tree-equivalent source, not a second published implementation."
+          }
+        ],
+        "tree": "4557a8b6ec0f9ceaec9282e8a16a40a9e452f9e2",
+        "url": "https://github.com/techrote/cybersand/pull/941"
+      },
+      "title": "ObjectShard M5 Recovery003 R5 implementation"
+    }
+  ],
+  "delivery": {
+    "base": "521cf16d94e16e49811fd4707556b96fcc642c36",
+    "branch": "salvage/strata-packed-row-assembly-001",
+    "diff": {
+      "deletions": 5,
+      "files": 7,
+      "insertions": 476,
+      "native_changes": 0,
+      "production_files": 1,
+      "runtime_binary_changes": 0
+    },
+    "files": [
+      "godot/scripts/depth/strata_native_districts.gd",
+      "godot/tests/test_strata_native_districts.gd",
+      "tools/strata_packed_rows/compare_chunk_assembly.gd",
+      "tools/strata_packed_rows/qualify.py",
+      "tools/strata_packed_rows/README.md",
+      "docs/operations/strata-worldgen-renaissance-004.md",
+      ".github/workflows/salvage-strata-packed-rows.yml"
+    ],
+    "head": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+    "implementation_commit": "de02019220c8609fe197bcce2b83646a65fdb82c",
+    "parallel_overlap": {
+      "admission_order": "Prefer independent review/admission of1001 first, then1006 rebase preserving packed-row implementation once and its own expanded qualification. If1006 lands first, classify1001 product as consumed and reconcile only useful evidence tooling. No automatic merge.",
+      "coordination_url": "https://github.com/techrote/cybersand/issues/997#issuecomment-7666598499",
+      "frozen_qualifier_limit": "1001 original-main comparison has its own exact assertion population; it must not replace or weaken1006 expanded hierarchy denominator.",
+      "resolution": "Retain one _chunk_assembly_control() invocation and1006 unavailable/native_hierarchy gates immediately following it.",
+      "successor_pr": 1006,
+      "virtual_merge": "Read-only git merge-tree found compositor/doc auto-merge and one fixture insertion conflict. No branch modifications."
+    },
+    "pr": 1001,
+    "qualification": {
+      "artifacts": [
+        {
+          "bytes": 39037,
+          "downloaded_and_verified": true,
+          "id": 16657690408,
+          "platform": "Linux",
+          "sha256": "06dbb5aeab41e3854d2f36a2a826311dde48869c3442d6138ec667b02a3fc9f1"
+        },
+        {
+          "bytes": 39083,
+          "downloaded_and_verified": true,
+          "id": 16656679701,
+          "platform": "Windows",
+          "sha256": "5fca0e6abec83fa4f5349295be941ddf1bc2d8eab976548f6f047bd5930af003"
+        }
+      ],
+      "comparison_timeout_seconds": 120,
+      "cross_platform": "All 24 final plane hashes match between Linux and Windows. Native chunk-receipt hashes and fingerprints differ between OS in both unchanged-main and candidate controls; no cross-platform complete-receipt equality is claimed.",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 150938702424,
+          "platform": "Linux"
+        },
+        {
+          "conclusion": "success",
+          "id": 150938702143,
+          "platform": "Windows"
+        }
+      ],
+      "local_evidence": "/tmp/strata-packed-rows-published-01/qualification.json (exact de020192 implementation head); final head independently executed on both hosted OS.",
+      "native_linux": {
+        "bytes": 9344440,
+        "sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885"
+      },
+      "native_windows": {
+        "bytes": 10042880,
+        "sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1"
+      },
+      "ordinary_gates": {
+        "architecture_run": 49069242675,
+        "architecture_state": "success",
+        "broad_native_graphical": "Draft-skipped by existing owner policy; no skipped result promoted to PASS",
+        "documentation_run": 49069242668,
+        "documentation_state": "completed SUCCESS at exact0311bcabb30d848e7ed0acdf02cd67ec2b477981 head, 2026-12-13T05:38:01Z; includes existing material catalogue shadow compatibility gate."
+      },
+      "original_source_timeout_seconds": 600,
+      "per_platform": {
+        "baseline_checks": 6402,
+        "candidate_checks": 6432,
+        "engine_version": "4.7.stable.official.5b4e0cb0f",
+        "equal_complete_composition_receipts": 6,
+        "equal_plane_hashes": 24,
+        "failures": 0,
+        "paired_output_comparisons": 256,
+        "unchanged_native_source_inputs_verified": 228
+      },
+      "retained_failures": [
+        {
+          "correction": "Set core.longpaths=true before checkout in this scoped workflow; product/test source unchanged.",
+          "head": "de02019220c8609fe197bcce2b83646a65fdb82c",
+          "linux": "success",
+          "run": 49068800741,
+          "windows": "checkout failed before tests: existing long MEGAFLORA evidence paths exceeded Windows Git path handling"
+        },
+        {
+          "detail": "Sparse native/authoring inputs initially missing; benchmark conditional typed-array syntax corrected; one wrong expected-source SHA correctly rejected. Successful final source runs are distinct.",
+          "kind": "local development"
+        }
+      ],
+      "run": {
+        "conclusion": "success",
+        "detail": "Linux and Windows scoped source qualification both passed.",
+        "head": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+        "id": 49069239844,
+        "url": "https://github.com/techrote/cybersand/actions/runs/49069239844"
+      },
+      "timing_linux": [
+        {
+          "packed_median_us": 30,
+          "paired_speedup": 22.1166666666667,
+          "scalar_median_us": 659.5,
+          "side": 128
+        },
+        {
+          "packed_median_us": 107,
+          "paired_speedup": 24.2688679245283,
+          "scalar_median_us": 2618,
+          "side": 256
+        },
+        {
+          "packed_median_us": 240,
+          "paired_speedup": 24.507437152076,
+          "scalar_median_us": 5891.5,
+          "side": 384
+        },
+        {
+          "packed_median_us": 441.5,
+          "paired_speedup": 23.6877514446639,
+          "scalar_median_us": 10455,
+          "side": 512
+        }
+      ],
+      "timing_scope": "Same-process detached packed-byte assembly only; four warmups, 32 alternating pairs per size. No native-generation, whole-application, graphical FPS, startup, physical owner-hardware or allocator-memory claim.",
+      "timing_windows": [
+        {
+          "packed_median_us": 48,
+          "paired_speedup": 23.6354166666667,
+          "scalar_median_us": 1144,
+          "side": 128
+        },
+        {
+          "packed_median_us": 178,
+          "paired_speedup": 25.4747191011236,
+          "scalar_median_us": 4534,
+          "side": 256
+        },
+        {
+          "packed_median_us": 395,
+          "paired_speedup": 26.2398813888977,
+          "scalar_median_us": 10365,
+          "side": 384
+        },
+        {
+          "packed_median_us": 708.5,
+          "paired_speedup": 25.7358284912924,
+          "scalar_median_us": 18241.5,
+          "side": 512
+        }
+      ]
+    },
+    "state": "open Draft/HOLD",
+    "tree": "8b73f17d3e47fba6951fb6c3e26b9c55f6436398",
+    "url": "https://github.com/techrote/cybersand/pull/1001",
+    "workflow_only_followup": "0311bcabb30d848e7ed0acdf02cd67ec2b477981"
+  },
+  "evidence_policy": "Historical quantities below are attributed to frozen donor reports unless explicitly marked freshly inspected. Workflow conclusions were refreshed from actual GitHub run/job metadata. The #942 failure and #1001 qualification artifacts were independently downloaded and matched to GitHub SHA-256 digests. No donor runtime was substituted into current main.",
+  "handoff_observed_at_utc": "2026-12-13T05:27:01Z",
+  "housekeeping": {
+    "confirmed": "#946 exact parent and #941 exact head incorporated; #886 implementation incorporated, only historical publication records unincorporated; #940 product code present/superseded despite open donor.",
+    "coordination_followup": "https://github.com/techrote/cybersand/issues/997#issuecomment-7666665936",
+    "decisions": "No merge, Ready promotion, runtime-default change, unsolicited Salva, PressureFlow revival, rejected Q10 or compact-v2 recovery.",
+    "handoff": "Confirmed dispositions and active parallel overlap were communicated at #997 comment7666598499. Principal retains unified housekeeping disposition; no donor branches modified or closed by SpecialistA.",
+    "preserve_unique_branches": [
+      "#953 native hierarchy beyond recovered packed rows",
+      "#942 predictor/expedition and locked-store optimization",
+      "#859/#890/#900 research inputs and conservative-energy work",
+      "#861/#952 full flight foundation/weather/route work",
+      "#940 source/evaluator tools until current-main mapping",
+      "#869 original synthetic witness/research record"
+    ],
+    "reserved_scopes": "No overlap with principal's #981 optional driver change, current owner-playthrough M5/tanks/boats, or other specialists' material/presentation scopes."
+  },
+  "mission": "POST-MEGAMERGE-TECHNICAL-SALVAGE-001",
+  "observed_at_utc": "2026-12-13T05:23:00Z",
+  "parallel_successors": [
+    {
+      "head": "94acb2024ac7315453e9f1228206ae44789eb7c3",
+      "initial_source_head": "c266ab7bde5d1f5c8bb7d358fb113465a235acd7",
+      "initial_source_tree": "ff639d640f2613a71270eca82ca5c45242ccbc83",
+      "latest_qualification_observation": "New scoped GEN006 run49071123921 and documentation49071126566 executing at latest head. Original c266 docs failure retained. Source delta adds scoped campaign, portable/adverse/recovery tools, docs registration, bounded expedition-only scalar estimator headroom while retaining encoded16KiB owner-fence cap, neighbour-only preparation UI and fixture syntax parenthesization. No native source changes.",
+      "overlap_with_1001": [],
+      "pr": 1004,
+      "qualification_run": 49071123921,
+      "scope": "Current-main GEN006 prediction/seven-area recovery including locked-store optimization. Native source unchanged. Fixture requires actual launcher and joined previous owners; JSON integer comparison and profile-owner inventory controls added.",
+      "source_inspected": true,
+      "state": "open Draft/HOLD",
+      "tree": "f7f46b95d99052044580e49d5a23ffed85bd6ac8",
+      "url": "https://github.com/techrote/cybersand/pull/1004"
+    },
+    {
+      "byte_identical_blocks": {
+        "_chunk_assembly_control": 36,
+        "_stitch_chunks": 13
+      },
+      "head": "b3a7a93a4f04f1c83dcc88aa73b477e22f84cf68",
+      "latest_qualification_observation": "Scoped windows-build and documentation passed; Linux candidate build executing. Windows execution job150943598324 failed during checkout before tests: existing long MEGAFLORA evidence paths. Same pre-checkout core.longpaths remedy as1001 communicated to owner; original failure retained. Local GCC14 CXXABI floor failure remains a nonportable-local-build limitation.",
+      "overlap_with_1001": [
+        "docs/operations/strata-worldgen-renaissance-004.md",
+        "godot/scripts/depth/strata_native_districts.gd",
+        "godot/tests/test_strata_native_districts.gd"
+      ],
+      "pr": 1006,
+      "qualification_run": 49070187858,
+      "scope": "Current-main optional native hierarchy and authoring/evaluator recovery. Explicitly consumes1001 de020192 exact packed-row implementation and thirty controls.",
+      "source_inspected": true,
+      "state": "open Draft/HOLD",
+      "tree": "9041be62a0505419fec9ed56adadfa983b96f0ce",
+      "url": "https://github.com/techrote/cybersand/pull/1006"
+    }
+  ],
+  "schema": "cybersand.post-megamerge-salvage.world-systems.v1",
+  "specialist": "A — World systems and environmental mechanics"
+}

@@ -1,0 +1,224 @@
+{
+  "platforms": [
+    {
+      "actual_os_fault": {
+        "command": [
+          "D:\\a\\cybersand\\cybersand\\build\\recorder-salvage\\godot\\Godot_v4.7-stable_win64_console.exe",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "D:\\a\\cybersand\\cybersand\\godot",
+          "--script",
+          "res://tests/gameplay_recorder_fault_child.gd"
+        ],
+        "engine_error_detected": false,
+        "exit_code": 0,
+        "fault": "locked-manifest",
+        "limit_bytes": null,
+        "log_sha256": "bcb387798aa1904561220083d4afc8dd35727c94e32153fb35c64bf25eb44413",
+        "natural_completion": true,
+        "passed": true,
+        "ready": {
+          "bytes": 5858,
+          "manifest": "D:\\a\\cybersand\\cybersand\\build\\recorder-salvage\\execution\\os-faults\\locked-manifest\\output/session/recording.json",
+          "sha256": "133648b126901bff1dd3d4d2cd8e6aed716025e251cbb2e18180ae6be5ac58b1"
+        },
+        "result": {
+          "frame_bytes": 1024,
+          "manifest_bytes": 5858,
+          "manifest_disposition": "recording",
+          "manifest_sha256": "133648b126901bff1dd3d4d2cd8e6aed716025e251cbb2e18180ae6be5ac58b1",
+          "prior_manifest_preserved": true,
+          "status": {
+            "accepting": false,
+            "active": false,
+            "capture_attempts": 1,
+            "capture_copy_usec_max": 65,
+            "capture_copy_usec_total": 65,
+            "capture_hz": 60,
+            "dropped_frames": 0,
+            "enqueued_frames": 1,
+            "failed": true,
+            "failure_reason": "recording manifest was not committed: Save refused; this save did not replace the previous file. Atomic material baseline replacement failed (Windows error 5)",
+            "finalizing": false,
+            "incomplete_reason": "recording manifest was not committed: Save refused; this save did not replace the previous file. Atomic material baseline replacement failed (Windows error 5)",
+            "primed": true,
+            "queue_capacity": 8,
+            "queue_high_water": 1,
+            "queued_frames": 0,
+            "render_patch_apply_usec_max": 83,
+            "render_patch_apply_usec_total": 83,
+            "render_publications_observed": 1,
+            "session_path": "D:\\a\\cybersand\\cybersand\\build\\recorder-salvage\\execution\\os-faults\\locked-manifest\\output/session",
+            "writer_write_usec_max": 1277,
+            "writer_write_usec_total": 1277,
+            "written_frames": 1
+          }
+        },
+        "windows_lock": {
+          "delete_access_probe_error": 32,
+          "desired_access": 2147483648,
+          "share_mode": 1
+        }
+      },
+      "artifact": {
+        "digest": "sha256:9cb84c4ecebf5812b690ce3b45426e537b9e060c92cadcb5592286bb350d3b1f",
+        "id": 16658181323,
+        "name": "recorder-salvage-windows-49070494192-1",
+        "size": 176740
+      },
+      "native_source_inputs": 228,
+      "platform": "windows",
+      "processes": [
+        {
+          "label": "import",
+          "log_sha256": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9",
+          "natural_exit": true,
+          "seconds": 14.140999999999991
+        },
+        {
+          "label": "test_gameplay_recorder",
+          "log_sha256": "81ba172e5c9d9ea2f041e95ffca03c279464149764ef839aa0d5918ea312c805",
+          "natural_exit": true,
+          "seconds": 3.437000000000012
+        },
+        {
+          "label": "test_workbench_file_transaction",
+          "log_sha256": "9e3cfb3f0de57f1c7b67d916a8d70536c8b79a5ae277a3feb2f21027676ee3a6",
+          "natural_exit": true,
+          "seconds": 0.6560000000000059
+        },
+        {
+          "label": "os-faults",
+          "log_sha256": "035b89e88b558f74c02269730b56a7d0576124701a47e65728a65b5445270942",
+          "natural_exit": true,
+          "seconds": 1.2340000000000373
+        }
+      ],
+      "qualification_sha256": "f03b167efd6a62019ff550b4eb9edfc75529b9aa5a29ac8cb1479e7f426c5c42",
+      "recorder_checks": 189,
+      "repository_provider_passed": true,
+      "runtime": {
+        "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+        "native_source_inputs": 228,
+        "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+      },
+      "source": "b18d860b7c0e557bdec789b82e7bd4ad335b1891",
+      "source_clean": true,
+      "transaction_checks": 153,
+      "tree": "ce97a6df5a448d51a0727f4a111e2a545337a819"
+    },
+    {
+      "actual_os_fault": {
+        "command": [
+          "/home/runner/work/cybersand/cybersand/build/recorder-salvage/godot/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/home/runner/work/cybersand/cybersand/godot",
+          "--script",
+          "res://tests/gameplay_recorder_fault_child.gd"
+        ],
+        "engine_error_detected": false,
+        "exit_code": 0,
+        "fault": "short-write",
+        "limit_bytes": 128,
+        "log_sha256": "43bf36d265a24ae64211ab373bbb77c7ca176fec261216757039279f77c5e600",
+        "natural_completion": true,
+        "passed": true,
+        "ready": {
+          "bytes": 5858,
+          "manifest": "/home/runner/work/cybersand/cybersand/build/recorder-salvage/execution/os-faults/short-write/output/session/recording.json",
+          "sha256": "c97149b4f7dff0a26438208f887800b25f6449ec91eca91b74f46738f1619876"
+        },
+        "result": {
+          "frame_bytes": 128,
+          "manifest_bytes": 5858,
+          "manifest_disposition": "recording",
+          "manifest_sha256": "c97149b4f7dff0a26438208f887800b25f6449ec91eca91b74f46738f1619876",
+          "prior_manifest_preserved": true,
+          "status": {
+            "accepting": false,
+            "active": false,
+            "capture_attempts": 1,
+            "capture_copy_usec_max": 38,
+            "capture_copy_usec_total": 38,
+            "capture_hz": 60,
+            "dropped_frames": 0,
+            "enqueued_frames": 1,
+            "failed": true,
+            "failure_reason": "recording write verification failed for /home/runner/work/cybersand/cybersand/build/recorder-salvage/execution/os-faults/short-write/output/session/frame-000001.ids: The staged file is incomplete; check free space and write permissions.",
+            "finalizing": false,
+            "incomplete_reason": "recording write verification failed for /home/runner/work/cybersand/cybersand/build/recorder-salvage/execution/os-faults/short-write/output/session/frame-000001.ids: The staged file is incomplete; check free space and write permissions.",
+            "primed": true,
+            "queue_capacity": 8,
+            "queue_high_water": 1,
+            "queued_frames": 0,
+            "render_patch_apply_usec_max": 102,
+            "render_patch_apply_usec_total": 102,
+            "render_publications_observed": 1,
+            "session_path": "/home/runner/work/cybersand/cybersand/build/recorder-salvage/execution/os-faults/short-write/output/session",
+            "writer_write_usec_max": 200,
+            "writer_write_usec_total": 200,
+            "written_frames": 0
+          }
+        },
+        "windows_lock": null
+      },
+      "artifact": {
+        "digest": "sha256:917f96803b916936206d0cf01314aae672822b0470f41c71fde601425964336f",
+        "id": 16658071392,
+        "name": "recorder-salvage-linux-49070494192-1",
+        "size": 173180
+      },
+      "native_source_inputs": 228,
+      "platform": "linux",
+      "processes": [
+        {
+          "label": "import",
+          "log_sha256": "1de3c54e98e4695af473110cc1cb186ec325955feb1ac1836ba4a47cd849f19e",
+          "natural_exit": true,
+          "seconds": 9.79174873400001
+        },
+        {
+          "label": "test_gameplay_recorder",
+          "log_sha256": "b37709d7b0debe69831d1870888da7f6573990c11716513798489bace1094485",
+          "natural_exit": true,
+          "seconds": 3.073393784000018
+        },
+        {
+          "label": "test_workbench_file_transaction",
+          "log_sha256": "eaaf0c71bc5406ee830e99c26f03b7ecb587aba3cdc8077fa4aacf38241233b1",
+          "natural_exit": true,
+          "seconds": 0.5669406220000042
+        },
+        {
+          "label": "os-faults",
+          "log_sha256": "1213843490e6ee32f292fda7c863bcd5207c3fb0ddd041f9d67a544e367e8b8b",
+          "natural_exit": true,
+          "seconds": 1.1676568089999932
+        }
+      ],
+      "qualification_sha256": "2ba1236a67c4358004c0d004deba3c735f20ed9f4a97c747caad79fc9d4e2a5a",
+      "recorder_checks": 189,
+      "repository_provider_passed": true,
+      "runtime": {
+        "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+        "native_source_inputs": 228,
+        "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "source": "b18d860b7c0e557bdec789b82e7bd4ad335b1891",
+      "source_clean": true,
+      "transaction_checks": 162,
+      "tree": "ce97a6df5a448d51a0727f4a111e2a545337a819"
+    }
+  ],
+  "schema": "cybersand.recorder-salvage.artifact-review.v1",
+  "scope": "Source-bound component and real OS failure qualification; frozen narrow alternative to #1003; no physical/power-loss acceptance",
+  "status": "passed",
+  "workflow_run": 49070494192
+}

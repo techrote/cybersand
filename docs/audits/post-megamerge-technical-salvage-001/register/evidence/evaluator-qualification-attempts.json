@@ -1,0 +1,39 @@
+{
+  "scope": "Independent evaluator recovery; preserve all adverse and successful source identities",
+  "attempts": [
+    {
+      "source": "d65d6130783fcbc9600b1b73fa4f6e750424e71a",
+      "tree": "8dfa5c1fa2cb25c9269fdc03338165e5208b55c8",
+      "run": 49071634831,
+      "status": "failed",
+      "reason": "Both OS transition fixtures call historical zero-argument navigation API; other four engine cases pass but documentation refuses the unregistered new focused document.",
+      "review": "evaluator-initial-artifact-review.json"
+    },
+    {
+      "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+      "tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+      "run": 49072430024,
+      "status": "all six scoped jobs passed",
+      "review": "evaluator-070dc829-artifact-review.json",
+      "ordinary_documentation": {
+        "run": 49072433209,
+        "job": 150948854323,
+        "status": "failed",
+        "reason": "Both matrices require explicit max-parallel; no product, fixture or source/runtime failure.",
+        "log": "evaluator-ordinary-scheduling-failure-150948854323.log"
+      }
+    },
+    {
+      "source": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+      "tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+      "run": 49073169660,
+      "status": "all six scoped jobs passed",
+      "ordinary_documentation_run": 49073173198,
+      "delta": "Only two workflow additions: max-parallel 3 per platform. Same three cases, product, predicates, and case/step/job budgets.",
+      "local_gate": "16 original scheduling tests and complete 234-workflow policy inventory pass.",
+      "review": "evaluator-final-artifact-review.json",
+      "ordinary_documentation_status": "in progress after scheduling inventory passed",
+      "independent_review": "/workspace/scratch/93000fee0a25/world_systems/evaluator-policy-rebinding-review.json"
+    }
+  ]
+}

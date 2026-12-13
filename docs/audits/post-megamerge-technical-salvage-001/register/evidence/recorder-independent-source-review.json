@@ -1,0 +1,79 @@
+{
+  "scope": "Independent source review of principal recorder recovery, not execution qualification",
+  "reviewer": "Specialist C",
+  "base": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "status": "no source blocker identified",
+  "file_sha256": {
+    "godot/scripts/gameplay_recorder.gd": "5fbce82d1c6009c13d8444dac260ce98be542041d7a300b324cbcd1f90ffccf8",
+    "godot/scripts/workbench_file_transaction.gd": "a48d50fabde5287eaf24af38a524e73daba736a314734c0970b7d9912ebac30e",
+    "godot/tests/test_gameplay_recorder.gd": "60b7750b7760607ddeeac4c6f90e3576dda35f87e668e714a9cab7236c9b1c07",
+    "godot/tests/gameplay_recorder_fault_child.gd": "676580cbd47670a20010bf2e2045e26cb2e213b02c7ab7cdb44dcfd35ef69cdd",
+    "tools/ci/run_recorder_storage_qualification.py": "5dad8d36421f97df841b8e44ba06b0c6a52b97a1b35a4d8b91e93ce7683bf5e8"
+  },
+  "findings": [
+    "Current world_extent logic retained; donor older bounds rollback excluded.",
+    "Shared transaction owner unchanged; bounded Windows atomic-move retries preserved.",
+    "Verified closed bytes gate frame count; complete multi-file frame required before written_frames advances.",
+    "Initial safe capability and session-name admission occurs before directory creation; writer_disabled in-memory path retained.",
+    "Existing-session refusal precedes data writes; final-manifest failure preserves prior valid bytes via accepted sibling staging primitive.",
+    "New fault controls cover closed-file truncation, refused final atomic replace, existing-session retention and missing capability.",
+    "Disposable runner applies actual Linux RLIMIT_FSIZE only after valid initial manifest; Windows locks same manifest through finalisation."
+  ],
+  "remaining": [
+    "Need actual exact-source Linux and Windows candidate receipts; source review is not execution.",
+    "Describe intentional persisted ASCII session-name and new-session-only compatibility changes.",
+    "No power-loss durability or cross-process editing protocol claim."
+  ],
+  "qualification_harness_review": {
+    "status": "no source blocker identified",
+    "inputs": {
+      "tools/ci/qualify_recorder_storage_salvage.py": "338b525c6319fac51be8876deebb5b48481b63dfaca8bd11ecf996e8013c265f",
+      ".github/workflows/salvage-recorder-storage.yml": "02ecd43981b6eb69ac5cc92c3a80777aaf4f527c6fc37adc02519c56601d31e4"
+    },
+    "binding": [
+      "expected HEAD/tree",
+      "clean source custody",
+      "current native source identities",
+      "retained production native/backend admission",
+      "pinned archive hash owner"
+    ],
+    "budgets_seconds": {
+      "import": 1200,
+      "recorder_registered": 3940,
+      "transaction_registered": 1200,
+      "real_os_faults": 120,
+      "maximum_component_sum": 6460,
+      "workflow_step": 6900,
+      "workflow_job": 9600
+    },
+    "populations": {
+      "recorder_both_os": 189,
+      "transaction_linux": 162,
+      "transaction_windows": 153,
+      "linux_os_faults": [
+        "none",
+        "short-write"
+      ],
+      "windows_os_faults": [
+        "none",
+        "locked-manifest"
+      ]
+    },
+    "limitation": "Source review only; actual hosted Windows lock execution remains required.",
+    "followup_after_local_failure": {
+      "finding": "Initial inspection did not catch redundant obsolete qualify.native_sources() enumerator; actual prepublication source qualification correctly refused its incomplete193-root comparison.",
+      "correction": "Remove only obsolete helper call and derive count from successfully admitted current runtime.materialized_pair.native_source_inputs. Keep check_art_runtime production admission unchanged.",
+      "independently_executed_current_coverage": {
+        "native/include": 80,
+        "native/src": 53,
+        "godot/native_extension": 60,
+        "native/experiments/terramechanics": 16,
+        "tools/objectshard_m5/native_debris": 19,
+        "total": 228,
+        "equals_current_native_provenance_map": true
+      },
+      "current_helper_coverage": "native_candidate_identity.source requires tracked population completeness and no changed native sources; verify_native_record requires exact equality of current map, manifest map and build-record map, verifies historical source hashes, current build-tool inputs and toolchain.",
+      "reviewed_updated_qualifier_sha256": "7735b5d7b347042bdf726300c038c543b0aeaa06c4adf7415680a51c077942fd"
+    }
+  }
+}

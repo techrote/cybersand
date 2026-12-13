@@ -1,0 +1,168 @@
+{
+  "pr": 1001,
+  "url": "https://github.com/techrote/cybersand/pull/1001",
+  "state": "open Draft/HOLD",
+  "branch": "salvage/strata-packed-row-assembly-001",
+  "head": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+  "tree": "8b73f17d3e47fba6951fb6c3e26b9c55f6436398",
+  "implementation_commit": "de02019220c8609fe197bcce2b83646a65fdb82c",
+  "workflow_only_followup": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+  "base": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "files": [
+    "godot/scripts/depth/strata_native_districts.gd",
+    "godot/tests/test_strata_native_districts.gd",
+    "tools/strata_packed_rows/compare_chunk_assembly.gd",
+    "tools/strata_packed_rows/qualify.py",
+    "tools/strata_packed_rows/README.md",
+    "docs/operations/strata-worldgen-renaissance-004.md",
+    ".github/workflows/salvage-strata-packed-rows.yml"
+  ],
+  "diff": {
+    "files": 7,
+    "insertions": 476,
+    "deletions": 5,
+    "production_files": 1,
+    "native_changes": 0,
+    "runtime_binary_changes": 0
+  },
+  "qualification": {
+    "run": {
+      "id": 49069239844,
+      "url": "https://github.com/techrote/cybersand/actions/runs/49069239844",
+      "head": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+      "conclusion": "success",
+      "detail": "Linux and Windows scoped source qualification both passed."
+    },
+    "jobs": [
+      {
+        "id": 150938702424,
+        "platform": "Linux",
+        "conclusion": "success"
+      },
+      {
+        "id": 150938702143,
+        "platform": "Windows",
+        "conclusion": "success"
+      }
+    ],
+    "per_platform": {
+      "baseline_checks": 6402,
+      "candidate_checks": 6432,
+      "failures": 0,
+      "equal_complete_composition_receipts": 6,
+      "equal_plane_hashes": 24,
+      "paired_output_comparisons": 256,
+      "unchanged_native_source_inputs_verified": 228,
+      "engine_version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "original_source_timeout_seconds": 600,
+    "comparison_timeout_seconds": 120,
+    "artifacts": [
+      {
+        "id": 16657690408,
+        "platform": "Linux",
+        "bytes": 39037,
+        "sha256": "06dbb5aeab41e3854d2f36a2a826311dde48869c3442d6138ec667b02a3fc9f1",
+        "downloaded_and_verified": true
+      },
+      {
+        "id": 16656679701,
+        "platform": "Windows",
+        "bytes": 39083,
+        "sha256": "5fca0e6abec83fa4f5349295be941ddf1bc2d8eab976548f6f047bd5930af003",
+        "downloaded_and_verified": true
+      }
+    ],
+    "cross_platform": "All 24 final plane hashes match between Linux and Windows. Native chunk-receipt hashes and fingerprints differ between OS in both unchanged-main and candidate controls; no cross-platform complete-receipt equality is claimed.",
+    "native_linux": {
+      "bytes": 9344440,
+      "sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885"
+    },
+    "native_windows": {
+      "bytes": 10042880,
+      "sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1"
+    },
+    "timing_scope": "Same-process detached packed-byte assembly only; four warmups, 32 alternating pairs per size. No native-generation, whole-application, graphical FPS, startup, physical owner-hardware or allocator-memory claim.",
+    "timing_linux": [
+      {
+        "side": 128,
+        "scalar_median_us": 659.5,
+        "packed_median_us": 30,
+        "paired_speedup": 22.1166666666667
+      },
+      {
+        "side": 256,
+        "scalar_median_us": 2618,
+        "packed_median_us": 107,
+        "paired_speedup": 24.2688679245283
+      },
+      {
+        "side": 384,
+        "scalar_median_us": 5891.5,
+        "packed_median_us": 240,
+        "paired_speedup": 24.507437152076
+      },
+      {
+        "side": 512,
+        "scalar_median_us": 10455,
+        "packed_median_us": 441.5,
+        "paired_speedup": 23.6877514446639
+      }
+    ],
+    "timing_windows": [
+      {
+        "side": 128,
+        "scalar_median_us": 1144,
+        "packed_median_us": 48,
+        "paired_speedup": 23.6354166666667
+      },
+      {
+        "side": 256,
+        "scalar_median_us": 4534,
+        "packed_median_us": 178,
+        "paired_speedup": 25.4747191011236
+      },
+      {
+        "side": 384,
+        "scalar_median_us": 10365,
+        "packed_median_us": 395,
+        "paired_speedup": 26.2398813888977
+      },
+      {
+        "side": 512,
+        "scalar_median_us": 18241.5,
+        "packed_median_us": 708.5,
+        "paired_speedup": 25.7358284912924
+      }
+    ],
+    "retained_failures": [
+      {
+        "run": 49068800741,
+        "head": "de02019220c8609fe197bcce2b83646a65fdb82c",
+        "linux": "success",
+        "windows": "checkout failed before tests: existing long MEGAFLORA evidence paths exceeded Windows Git path handling",
+        "correction": "Set core.longpaths=true before checkout in this scoped workflow; product/test source unchanged."
+      },
+      {
+        "kind": "local development",
+        "detail": "Sparse native/authoring inputs initially missing; benchmark conditional typed-array syntax corrected; one wrong expected-source SHA correctly rejected. Successful final source runs are distinct."
+      }
+    ],
+    "ordinary_gates": {
+      "documentation_run": 49069242668,
+      "documentation_state": "completed SUCCESS at exact0311bcabb30d848e7ed0acdf02cd67ec2b477981 head, 2026-12-13T05:38:01Z; includes existing material catalogue shadow compatibility gate.",
+      "architecture_run": 49069242675,
+      "architecture_state": "success",
+      "broad_native_graphical": "Draft-skipped by existing owner policy; no skipped result promoted to PASS"
+    },
+    "local_evidence": "/tmp/strata-packed-rows-published-01/qualification.json (exact de020192 implementation head); final head independently executed on both hosted OS."
+  },
+  "parallel_overlap": {
+    "successor_pr": 1006,
+    "coordination_url": "https://github.com/techrote/cybersand/issues/997#issuecomment-7666598499",
+    "virtual_merge": "Read-only git merge-tree found compositor/doc auto-merge and one fixture insertion conflict. No branch modifications.",
+    "resolution": "Retain one _chunk_assembly_control() invocation and1006 unavailable/native_hierarchy gates immediately following it.",
+    "admission_order": "Prefer independent review/admission of1001 first, then1006 rebase preserving packed-row implementation once and its own expanded qualification. If1006 lands first, classify1001 product as consumed and reconcile only useful evidence tooling. No automatic merge.",
+    "frozen_qualifier_limit": "1001 original-main comparison has its own exact assertion population; it must not replace or weaken1006 expanded hierarchy denominator."
+  }
+}

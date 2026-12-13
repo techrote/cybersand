@@ -1,0 +1,438 @@
+[
+  {
+    "artifact_id": 16657930113,
+    "zip_sha256": "38c0777c4e70c500d20df303787d625b3a1c4658f9ad9e250267ca70808a4f77",
+    "size": 157243,
+    "members": 12,
+    "crc": "clean",
+    "qualification": {
+      "disposition": "Draft/HOLD",
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "full_paint_qualification": false,
+      "native_shapes": {
+        "actual_native_readback": true,
+        "backend": "CyberNativeCellWorld",
+        "checks": 284,
+        "failures": 0,
+        "planning_usec": {
+          "bounded_fill_262144": 24337,
+          "large_thick_line_2048": 184324,
+          "max_rectangle_1024": 14183,
+          "max_rectangle_2048": 13026,
+          "max_rectangle_512": 13077,
+          "mixed_stencil_16384": 54860,
+          "normal_line_1024": 974,
+          "normal_line_2048": 975,
+          "normal_line_512": 972
+        }
+      },
+      "portable_or_physical_owner_acceptance": false,
+      "results": [
+        {
+          "command": [
+            "/home/runner/work/cybersand/cybersand/build/taper-salvage/godot/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "godot",
+            "--editor",
+            "--quit"
+          ],
+          "cwd": "/home/runner/work/cybersand/cybersand",
+          "diagnostics": [],
+          "isolated_profile": {
+            "APPDATA": "/tmp/cybersand-qualified-profile-qdz6s_kb/roaming",
+            "LOCALAPPDATA": "/tmp/cybersand-qualified-profile-qdz6s_kb/local",
+            "XDG_CACHE_HOME": "/tmp/cybersand-qualified-profile-qdz6s_kb/cache",
+            "XDG_CONFIG_HOME": "/tmp/cybersand-qualified-profile-qdz6s_kb/config",
+            "XDG_DATA_HOME": "/tmp/cybersand-qualified-profile-qdz6s_kb/data"
+          },
+          "joined": true,
+          "label": "import",
+          "log_sha256": "1de3c54e98e4695af473110cc1cb186ec325955feb1ac1836ba4a47cd849f19e",
+          "marker_present": true,
+          "pid": 3065,
+          "returncode": 0,
+          "seconds": 13.303473507000007,
+          "status": "pass",
+          "timeout_seconds": 1200
+        },
+        {
+          "command": [
+            "/home/runner/work/cybersand/cybersand/build/taper-salvage/godot/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "godot",
+            "--script",
+            "res://tests/test_paint_taper_erase_preview.gd"
+          ],
+          "cwd": "/home/runner/work/cybersand/cybersand",
+          "diagnostics": [],
+          "isolated_profile": {
+            "APPDATA": "/tmp/cybersand-qualified-profile-6ybk3j2s/roaming",
+            "LOCALAPPDATA": "/tmp/cybersand-qualified-profile-6ybk3j2s/local",
+            "XDG_CACHE_HOME": "/tmp/cybersand-qualified-profile-6ybk3j2s/cache",
+            "XDG_CONFIG_HOME": "/tmp/cybersand-qualified-profile-6ybk3j2s/config",
+            "XDG_DATA_HOME": "/tmp/cybersand-qualified-profile-6ybk3j2s/data"
+          },
+          "joined": true,
+          "label": "test_paint_taper_erase_preview",
+          "log_sha256": "f678545dfcdfc5e329f4c740755880960c827df4c56c130a0b6690f94c4c585f",
+          "marker_present": true,
+          "pid": 3116,
+          "returncode": 0,
+          "seconds": 0.5669847489999995,
+          "status": "pass",
+          "timeout_seconds": 1200.0
+        },
+        {
+          "command": [
+            "/home/runner/work/cybersand/cybersand/build/taper-salvage/godot/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "godot",
+            "--script",
+            "res://tests/test_paint_editor_shapes.gd"
+          ],
+          "cwd": "/home/runner/work/cybersand/cybersand",
+          "diagnostics": [],
+          "isolated_profile": {
+            "APPDATA": "/tmp/cybersand-qualified-profile-9q5knv6w/roaming",
+            "LOCALAPPDATA": "/tmp/cybersand-qualified-profile-9q5knv6w/local",
+            "XDG_CACHE_HOME": "/tmp/cybersand-qualified-profile-9q5knv6w/cache",
+            "XDG_CONFIG_HOME": "/tmp/cybersand-qualified-profile-9q5knv6w/config",
+            "XDG_DATA_HOME": "/tmp/cybersand-qualified-profile-9q5knv6w/data"
+          },
+          "joined": true,
+          "label": "test_paint_editor_shapes",
+          "log_sha256": "76833aedeb37e80994a2369a4250c595347026c99c8375ffad9dbfcadf6d0da4",
+          "marker_present": true,
+          "pid": 3126,
+          "returncode": 0,
+          "seconds": 2.9229453140000032,
+          "status": "pass",
+          "timeout_seconds": 3940.0
+        }
+      ],
+      "runtime": {
+        "application_qualified": false,
+        "materialized_pair": {
+          "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+          "native_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+          "native_source_inputs": 228,
+          "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        },
+        "owner_physical_acceptance": false,
+        "platform": "linux",
+        "provenance": {
+          "backend": {
+            "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+            "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+            "runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+            "sha256": "4a44bd433137783eb894ab24151bdd3230ca8ed4c299cf4783cef11f08fc66da"
+          },
+          "native": {
+            "build_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+            "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+            "runtime_sha256": "e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885",
+            "sha256": "66bcfd8e096c50bd61b04e834e5475569b2f7ec3b559e5aad04ccaf9a2966ffc"
+          }
+        },
+        "schema": "cybersand.art-runtime-admission.v1",
+        "scope": "Current native/backend source and materialized bytes only; application gates remain required",
+        "source_commit": "94f324012fbb3d651e87e09025b1b5bf0926f693",
+        "source_tree": "05b3b76e96c14c571e7dbc76c5ffb310091cdc33",
+        "status": "passed"
+      },
+      "scope": "Taper eraser preview component and original native shape control",
+      "source": "94f324012fbb3d651e87e09025b1b5bf0926f693",
+      "status": "passed",
+      "tree": "05b3b76e96c14c571e7dbc76c5ffb310091cdc33"
+    },
+    "tracked_source_clean": true,
+    "raw_log_hashes_verified": true,
+    "provider": {
+      "status": "passed",
+      "scope": "active CI provider and runner routing",
+      "errors": [],
+      "policy": {
+        "routine_provider": "GitHub-hosted Actions",
+        "external_provider_config": "forbidden unless policy is explicitly changed",
+        "runner_indirection": "forbidden"
+      }
+    },
+    "repository": {
+      "status": "passed",
+      "scope": "current source/documentation and artifact identity",
+      "documentation": {
+        "status": "passed",
+        "documents": 277,
+        "navigation_link_documents": 8,
+        "canonical_claims": 447,
+        "local_links": 5902,
+        "heading_anchors": 965,
+        "questions": 33,
+        "errors": [],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      },
+      "materialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+      ],
+      "unmaterialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "godot/tools/gentek_reciprocal",
+        "godot/tools/gentek_reciprocal.exe"
+      ],
+      "errors": [],
+      "limitations": [
+        "Identity is not execution evidence; read the dated runtime acceptance report",
+        "Retained vendor binaries and platform execution have separate dated provenance",
+        "Historical M11 integrity is checked separately by check_m11_consistency.py"
+      ]
+    }
+  },
+  {
+    "artifact_id": 16657665549,
+    "zip_sha256": "e22417f6e4179a1043ca91775d2d3c70ea85767ab45669b2fcd2ed5ab97f3dca",
+    "size": 157659,
+    "members": 12,
+    "crc": "clean",
+    "qualification": {
+      "disposition": "Draft/HOLD",
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "full_paint_qualification": false,
+      "native_shapes": {
+        "actual_native_readback": true,
+        "backend": "CyberNativeCellWorld",
+        "checks": 284,
+        "failures": 0,
+        "planning_usec": {
+          "bounded_fill_262144": 15041,
+          "large_thick_line_2048": 198033,
+          "max_rectangle_1024": 10906,
+          "max_rectangle_2048": 10895,
+          "max_rectangle_512": 11296,
+          "mixed_stencil_16384": 49769,
+          "normal_line_1024": 992,
+          "normal_line_2048": 1028,
+          "normal_line_512": 995
+        }
+      },
+      "portable_or_physical_owner_acceptance": false,
+      "results": [
+        {
+          "command": [
+            "D:\\a\\cybersand\\cybersand\\build\\taper-salvage\\godot\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "godot",
+            "--editor",
+            "--quit"
+          ],
+          "cwd": "D:\\a\\cybersand\\cybersand",
+          "diagnostics": [],
+          "isolated_profile": {
+            "APPDATA": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-npf3wp14\\roaming",
+            "LOCALAPPDATA": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-npf3wp14\\local",
+            "XDG_CACHE_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-npf3wp14\\cache",
+            "XDG_CONFIG_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-npf3wp14\\config",
+            "XDG_DATA_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-npf3wp14\\data"
+          },
+          "joined": true,
+          "label": "import",
+          "log_sha256": "4fa470d3fd472181a5de8d0cf4b856e74a99167d1a91b5d28f856b03e94efcc9",
+          "marker_present": true,
+          "pid": 1284,
+          "returncode": 0,
+          "seconds": 17.51600000000002,
+          "status": "pass",
+          "timeout_seconds": 1200
+        },
+        {
+          "command": [
+            "D:\\a\\cybersand\\cybersand\\build\\taper-salvage\\godot\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "godot",
+            "--script",
+            "res://tests/test_paint_taper_erase_preview.gd"
+          ],
+          "cwd": "D:\\a\\cybersand\\cybersand",
+          "diagnostics": [],
+          "isolated_profile": {
+            "APPDATA": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-344hh3o0\\roaming",
+            "LOCALAPPDATA": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-344hh3o0\\local",
+            "XDG_CACHE_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-344hh3o0\\cache",
+            "XDG_CONFIG_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-344hh3o0\\config",
+            "XDG_DATA_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-344hh3o0\\data"
+          },
+          "joined": true,
+          "label": "test_paint_taper_erase_preview",
+          "log_sha256": "ad4bd5ac28a8466a628bc4c8d42f46ef6d90c96c33e920efb13ba42ea35a86c3",
+          "marker_present": true,
+          "pid": 7580,
+          "returncode": 0,
+          "seconds": 0.875,
+          "status": "pass",
+          "timeout_seconds": 1200.0
+        },
+        {
+          "command": [
+            "D:\\a\\cybersand\\cybersand\\build\\taper-salvage\\godot\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "godot",
+            "--script",
+            "res://tests/test_paint_editor_shapes.gd"
+          ],
+          "cwd": "D:\\a\\cybersand\\cybersand",
+          "diagnostics": [],
+          "isolated_profile": {
+            "APPDATA": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-2gdenkak\\roaming",
+            "LOCALAPPDATA": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-2gdenkak\\local",
+            "XDG_CACHE_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-2gdenkak\\cache",
+            "XDG_CONFIG_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-2gdenkak\\config",
+            "XDG_DATA_HOME": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-qualified-profile-2gdenkak\\data"
+          },
+          "joined": true,
+          "label": "test_paint_editor_shapes",
+          "log_sha256": "36382cd7185a82997e4c411a1dcc99519e16525706b283140f17eed186afc2d1",
+          "marker_present": true,
+          "pid": 6908,
+          "returncode": 0,
+          "seconds": 3.6569999999999823,
+          "status": "pass",
+          "timeout_seconds": 3940.0
+        }
+      ],
+      "runtime": {
+        "application_qualified": false,
+        "materialized_pair": {
+          "native_build_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+          "native_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+          "native_source_inputs": 228,
+          "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        },
+        "owner_physical_acceptance": false,
+        "platform": "windows",
+        "provenance": {
+          "backend": {
+            "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+            "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+            "runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+            "sha256": "44743bc242bf5251e7ce4da93d50066ba0dbad0d1f0637f66826e5f74e7eb489"
+          },
+          "native": {
+            "build_source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+            "path": "godot/addons/cybersand_native/runtime-provenance.json",
+            "runtime_sha256": "d05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1",
+            "sha256": "0987e31d69ec269e88c31ec576e341f083eb3ef3316ecfef209a64591c0877d6"
+          }
+        },
+        "schema": "cybersand.art-runtime-admission.v1",
+        "scope": "Current native/backend source and materialized bytes only; application gates remain required",
+        "source_commit": "94f324012fbb3d651e87e09025b1b5bf0926f693",
+        "source_tree": "05b3b76e96c14c571e7dbc76c5ffb310091cdc33",
+        "status": "passed"
+      },
+      "scope": "Taper eraser preview component and original native shape control",
+      "source": "94f324012fbb3d651e87e09025b1b5bf0926f693",
+      "status": "passed",
+      "tree": "05b3b76e96c14c571e7dbc76c5ffb310091cdc33"
+    },
+    "tracked_source_clean": true,
+    "raw_log_hashes_verified": true,
+    "provider": {
+      "status": "passed",
+      "scope": "active CI provider and runner routing",
+      "errors": [],
+      "policy": {
+        "routine_provider": "GitHub-hosted Actions",
+        "external_provider_config": "forbidden unless policy is explicitly changed",
+        "runner_indirection": "forbidden"
+      }
+    },
+    "repository": {
+      "status": "passed",
+      "scope": "current source/documentation and artifact identity",
+      "documentation": {
+        "status": "passed",
+        "documents": 277,
+        "navigation_link_documents": 8,
+        "canonical_claims": 447,
+        "local_links": 5902,
+        "heading_anchors": 965,
+        "questions": 33,
+        "errors": [],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      },
+      "materialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+      ],
+      "unmaterialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "godot/tools/gentek_reciprocal",
+        "godot/tools/gentek_reciprocal.exe"
+      ],
+      "errors": [],
+      "limitations": [
+        "Identity is not execution evidence; read the dated runtime acceptance report",
+        "Retained vendor binaries and platform execution have separate dated provenance",
+        "Historical M11 integrity is checked separately by check_m11_consistency.py"
+      ]
+    }
+  }
+]

@@ -1,0 +1,190 @@
+{
+  "reviewer": "Specialist A independent review",
+  "pr": 1010,
+  "disposition": "No blocking source or scoped-qualification finding; remain Draft/HOLD under existing owner authority",
+  "reviewed_commit": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+  "reviewed_tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+  "donor_commit": "80e6576109731fc978b80e33600b897226ab7a3a",
+  "exact_blobs": {
+    "godot/tests/run_art_owner_evaluator.gd": "6fc69c5e54e3308a82897eedbbdd6cefcf3773d2",
+    "godot/tests/test_art_owner_evaluator_early_close.gd": "0888ff5b5e509efbb839bc5f1c90dff142cd6b6b",
+    "godot/tests/test_art_owner_evaluator_sessions.gd": "2e0b73260989ad326e3ce566dc0e264e75f981bf",
+    "godot/tests/test_art_owner_evaluator_transition_close.gd": "8762022344c21ae2b8f433d7410e241bb099781b",
+    "tools/ci/run_godot_regressions.py": "74b979ee3a46d5fb30fe4646f8e472a8974f44f0",
+    "tools/ci/test_evaluator_lifecycle_contract.py": "02f00d774a1a547a5150fbff1b63930dc38ee3b8"
+  },
+  "production_observer_and_two_fixtures_exact_donor": true,
+  "native_main_navigation_launcher_and_workbench_sources_unchanged": true,
+  "initial_run": 49071634831,
+  "final_run": 49072430024,
+  "final_run_all_six_jobs": "success",
+  "initial_findings": [
+    {
+      "id": "EVAL-R1",
+      "scope": "original transition fixture incompatible with current navigation signature",
+      "evidence": "Both displayed cases emitted required1argument/called0 error and naturally exited1 with23checks1failure; both failed artifacts retained.",
+      "resolution": "Actual retiring Main ID is passed to unchanged navigation; refusal is asserted before a separately identified actual-engine late-scene injection. Final bothOS27checks0failures."
+    },
+    {
+      "id": "EVAL-R2",
+      "scope": "new focused document absent from repository corpus",
+      "evidence": "BothOS sessions and early fixtures passed engine controls; repository gate rejected unregistered systems/workbench-evaluator-lifecycle.md.",
+      "resolution": "Text incorporated into existing canonical systems/workbench-art-providers.md; all6 final repository receipts pass."
+    }
+  ],
+  "guard_review": [
+    "Natural integer return code 0, joined process ownership, no engine/script diagnostics, original 3,940-second case allowance and 1,200-second import allowance",
+    "Exactly one positive-check zero-failure footer; inherited observer quit(0) cannot substitute for fixture completion",
+    "Strict unique semantic JSON receipt with matching integral checks/failures; duplicate keys, nonfinite values, boolean numeric substitutions, incomplete and duplicate records refused",
+    "Sessions require exactly 3 distinct Workbench owners and 3 retired native workers, actual observer, both Menu and F2 routes, and physical_input_qualified false",
+    "Transitions require both ordered real scene entries, boolean pending-worker observation, stale_owner_callback_refused true, explicit engine_deferred_observer_only marker, and physical_input_qualified false",
+    "Graphical receipt requires the actual matching source revision, pinned 4.7 official engine, and X11/Windows display; renderer logs confirm Linux OpenGL and Windows ANGLE",
+    "All 6 adversarial reader test groups passed independently after adaptation review; hosted copies also passed"
+  ],
+  "artifact_custody": {
+    "initial_archives_verified": 6,
+    "final_archives_independently_downloaded_and_verified": 6,
+    "checks": [
+      "GitHub metadata SHA-256",
+      "exact ZIP byte size",
+      "all ZIP CRC checks",
+      "source commit and tree identity",
+      "3,075 nonexempt recorded custody-file hashes per artifact against Git objects with tracked checkout line-ending semantics",
+      "228 native source inputs agree with the runtime manifest",
+      "all raw import and case log SHA-256s",
+      "materialized native and Rapier platform hashes",
+      "pinned engine archive and binary identity"
+    ],
+    "limits": "Artifact/source verification is not physical input, owner hardware, live provider, package/installer or full939 qualification."
+  },
+  "final_results": [
+    {
+      "artifact_id": 16659070098,
+      "artifact_sha256": "5d0263c62bdc4e6ec7026b217abd592533116ce15f573476792288b38dccd9be",
+      "case": "test_art_owner_evaluator_sessions",
+      "platform": "windows",
+      "receipt": {
+        "checks": 41,
+        "failures": 0,
+        "native_workers_retired": 3,
+        "owner_observer": "actual",
+        "physical_input_qualified": false,
+        "routes": [
+          "menu",
+          "f2"
+        ],
+        "workbench_instances": 3
+      },
+      "footer": "ART_OWNER_EVALUATOR_SESSIONS: 41 checks, 0 failures",
+      "natural_returncode": 0,
+      "joined": true,
+      "diagnostics": [],
+      "repository_status": "passed"
+    },
+    {
+      "artifact_id": 16658801400,
+      "artifact_sha256": "d3b9beb51ae3fc5f9e9b71eb5959c75b34369b1fb34115ebce27f5457bb0ee29",
+      "case": "test_art_owner_evaluator_transition_close",
+      "platform": "linux",
+      "receipt": {
+        "checks": 27,
+        "closing_entries": [
+          "res://main.tscn",
+          "res://feature_launcher.tscn"
+        ],
+        "failures": 0,
+        "late_scene_injection": "engine_deferred_observer_only",
+        "pending_worker_was_started": true,
+        "physical_input_qualified": false,
+        "stale_owner_callback_refused": true
+      },
+      "footer": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE: 27 checks, 0 failures",
+      "natural_returncode": 0,
+      "joined": true,
+      "diagnostics": [],
+      "repository_status": "passed"
+    },
+    {
+      "artifact_id": 16658643112,
+      "artifact_sha256": "2636dbc3f5e8eaec67d4df5b4bc1f01baf77f4b63cc2e604549e831629d0308b",
+      "case": "test_art_owner_evaluator_sessions",
+      "platform": "linux",
+      "receipt": {
+        "checks": 41,
+        "failures": 0,
+        "native_workers_retired": 3,
+        "owner_observer": "actual",
+        "physical_input_qualified": false,
+        "routes": [
+          "menu",
+          "f2"
+        ],
+        "workbench_instances": 3
+      },
+      "footer": "ART_OWNER_EVALUATOR_SESSIONS: 41 checks, 0 failures",
+      "natural_returncode": 0,
+      "joined": true,
+      "diagnostics": [],
+      "repository_status": "passed"
+    },
+    {
+      "artifact_id": 16658538817,
+      "artifact_sha256": "bf4be3c1afeb9fdf7e59479c04a0345d1d4a07bebd1b4c998394a18ae8fe37a7",
+      "case": "test_art_owner_evaluator_early_close",
+      "platform": "linux",
+      "receipt": null,
+      "footer": "ART_OWNER_EVALUATOR_EARLY_CLOSE: 4 checks, 0 failures",
+      "natural_returncode": 0,
+      "joined": true,
+      "diagnostics": [],
+      "repository_status": "passed"
+    },
+    {
+      "artifact_id": 16658384390,
+      "artifact_sha256": "50ec7152a57534b89d689fa05e82d6038217b71ea6d4376a3b37c9f504ea8808",
+      "case": "test_art_owner_evaluator_early_close",
+      "platform": "windows",
+      "receipt": null,
+      "footer": "ART_OWNER_EVALUATOR_EARLY_CLOSE: 4 checks, 0 failures",
+      "natural_returncode": 0,
+      "joined": true,
+      "diagnostics": [],
+      "repository_status": "passed"
+    },
+    {
+      "artifact_id": 16657689536,
+      "artifact_sha256": "9079180e6840feb9b682647019fb86868c8213e77e3cf603f12ac11b5cc57030",
+      "case": "test_art_owner_evaluator_transition_close",
+      "platform": "windows",
+      "receipt": {
+        "checks": 27,
+        "closing_entries": [
+          "res://main.tscn",
+          "res://feature_launcher.tscn"
+        ],
+        "failures": 0,
+        "late_scene_injection": "engine_deferred_observer_only",
+        "pending_worker_was_started": true,
+        "physical_input_qualified": false,
+        "stale_owner_callback_refused": true
+      },
+      "footer": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE: 27 checks, 0 failures",
+      "natural_returncode": 0,
+      "joined": true,
+      "diagnostics": [],
+      "repository_status": "passed"
+    }
+  ],
+  "files": {
+    "initial_details": "evaluator-initial-independent-artifacts.json",
+    "final_details": "evaluator-final-independent-artifacts.json"
+  },
+  "strata_1001_documentation": {
+    "run": 49069242668,
+    "status": "completed",
+    "conclusion": "success",
+    "head": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+    "updated_at": "2026-12-13T05:38:01Z",
+    "pr_body_and_world_register_refreshed": true
+  }
+}

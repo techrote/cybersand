@@ -1,0 +1,122 @@
+[
+  {
+    "id": 16659406442,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY1OTQwNjQ0Mg==",
+    "name": "evaluator-salvage-windows-test_art_owner_evaluator_transition_close-49073169660-1",
+    "size_in_bytes": 157802,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659406442",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659406442/zip",
+    "expired": false,
+    "digest": "sha256:e2d0b83c2f7134ec5df83d696a32becb017970992948af5fe09d02d812e344bc",
+    "created_at": "2026-12-13T05:49:54Z",
+    "updated_at": "2026-12-13T05:49:54Z",
+    "expires_at": "2027-01-12T05:49:53Z",
+    "workflow_run": {
+      "id": 49073169660,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "salvage/evaluator-session-lifecycle-001",
+      "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+    }
+  },
+  {
+    "id": 16659301345,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY1OTMwMTM0NQ==",
+    "name": "evaluator-salvage-windows-test_art_owner_evaluator_early_close-49073169660-1",
+    "size_in_bytes": 156909,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659301345",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659301345/zip",
+    "expired": false,
+    "digest": "sha256:299e16141ec146e4f969d1bf91ad1580aa81944289fe2ba5f432bfeb5be978ee",
+    "created_at": "2026-12-13T05:47:13Z",
+    "updated_at": "2026-12-13T05:47:13Z",
+    "expires_at": "2027-01-12T05:47:13Z",
+    "workflow_run": {
+      "id": 49073169660,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "salvage/evaluator-session-lifecycle-001",
+      "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+    }
+  },
+  {
+    "id": 16659256627,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY1OTI1NjYyNw==",
+    "name": "evaluator-salvage-windows-test_art_owner_evaluator_sessions-49073169660-1",
+    "size_in_bytes": 157652,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659256627",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659256627/zip",
+    "expired": false,
+    "digest": "sha256:f1d9d92a1927423aae430c5b750b67f0f492ae314c57b83c37257dfa13680950",
+    "created_at": "2026-12-13T05:49:49Z",
+    "updated_at": "2026-12-13T05:49:49Z",
+    "expires_at": "2027-01-12T05:49:48Z",
+    "workflow_run": {
+      "id": 49073169660,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "salvage/evaluator-session-lifecycle-001",
+      "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+    }
+  },
+  {
+    "id": 16659201689,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY1OTIwMTY4OQ==",
+    "name": "evaluator-salvage-linux-test_art_owner_evaluator_sessions-49073169660-1",
+    "size_in_bytes": 157246,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659201689",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659201689/zip",
+    "expired": false,
+    "digest": "sha256:cfe94f7f059b51210ac09d834f2a52dfd84bca1bf31fbe28f083141b6f75a125",
+    "created_at": "2026-12-13T05:48:36Z",
+    "updated_at": "2026-12-13T05:48:36Z",
+    "expires_at": "2027-01-12T05:48:35Z",
+    "workflow_run": {
+      "id": 49073169660,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "salvage/evaluator-session-lifecycle-001",
+      "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+    }
+  },
+  {
+    "id": 16659066240,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY1OTA2NjI0MA==",
+    "name": "evaluator-salvage-linux-test_art_owner_evaluator_early_close-49073169660-1",
+    "size_in_bytes": 156472,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659066240",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16659066240/zip",
+    "expired": false,
+    "digest": "sha256:dfd436871b2ed39d84e741655956056894284ec8d5d9487c41614880596fb167",
+    "created_at": "2026-12-13T05:48:39Z",
+    "updated_at": "2026-12-13T05:48:39Z",
+    "expires_at": "2027-01-12T05:48:38Z",
+    "workflow_run": {
+      "id": 49073169660,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "salvage/evaluator-session-lifecycle-001",
+      "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+    }
+  },
+  {
+    "id": 16657944897,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY1Nzk0NDg5Nw==",
+    "name": "evaluator-salvage-linux-test_art_owner_evaluator_transition_close-49073169660-1",
+    "size_in_bytes": 157405,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16657944897",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16657944897/zip",
+    "expired": false,
+    "digest": "sha256:1ac5c3c921cf8e5fd59f431ef9f9f0fd40b39ce0347314f3076fec797b08b9d6",
+    "created_at": "2026-12-13T05:47:50Z",
+    "updated_at": "2026-12-13T05:47:50Z",
+    "expires_at": "2027-01-12T05:47:49Z",
+    "workflow_run": {
+      "id": 49073169660,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "salvage/evaluator-session-lifecycle-001",
+      "head_sha": "21ed4298f65e9aeae825dbebc564e91187b49ddd"
+    }
+  }
+]

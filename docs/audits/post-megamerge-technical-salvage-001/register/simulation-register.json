@@ -1,0 +1,3711 @@
+{
+  "baseline": "521cf16d94e16e49811fd4707556b96fcc642c36",
+  "baseline_tree": "d439bdd8d2e380bc6ef3feed17f3b437e688e8d8",
+  "donors": [
+    {
+      "admission_route": "Separate default-off Salva successor after core foundation; first reconcile exact latest #923 and #951 deltas, recover smallest native exchange/boundary contract, qualify quantity/retirement/cancel refusal and startup, then source-matched windows/application owner package. No unsolicited default promotion.",
+      "base": "d13cab99655798dae0a95be142a3885e9cd1b4ef",
+      "classification": "Valuable unmerged experimental stack; intentionally deferred current-main admission.",
+      "dependencies": "Reconcile native compact-state ownership with current absorption; preserve separate particle/cellular quantities and actual native ownership. Collision masks were documented compatible with godot-rapier 0.35.2 but not 0.36.1. Source-built GDExtension and the current main application need qualification. Do not copy an old World or controls wholesale.",
+      "equivalent_on_main": "Independent native absorption/wet Sand exists through #955/#963 convergence. No Salva host/cell-coupling/adaptive runtime was found on main.",
+      "head": "7eb8a9f088cf6412c8693b0eec6d0a1d6d9d3304",
+      "housekeeping": "Keep #923 and branch open while unique later coupling/fixtures and Salva fork patch are unresolved.",
+      "links": [
+        "https://github.com/techrote/cybersand/pull/923",
+        "https://github.com/techrote/cybersand/issues/954",
+        "https://github.com/techrote/cybersand/issues/954#issuecomment-7444020348",
+        "https://github.com/techrote/cybersand/issues/954#issuecomment-7444388379"
+      ],
+      "owner_intent": "#954 handover explicitly authorizes rework and reconciliation. Preserve every opt-in toggle, do not claim Salva Flow determinism, and always test particle size 2 with 4 steps. Workbench/gameplay save and determinism decisions remain unresolved.",
+      "pr": 923,
+      "qualification": "The historical handover reports 10 Salva GDScript tests and 192 native core tests. It also records nondeterministic actors-canvas runs and unmeasured drawing, admission and rigid-body contention hypotheses. No current-main qualification is inferred.",
+      "remaining_delta": "Opt-in Salva particle sizes 1–20, external Oil, coarse hard/packed-Sand boundaries, cell coupling/soaking/washing/ignition, settled handoff, worker-pool cap, controls and fixtures. The latest #923 has eight source-bearing commits after #951's authenticated a1c49904 base, so #951 does not supersede the whole donor.",
+      "smallest_successor_missions": [
+        {
+          "constraints": [
+            "Preserve all opt-in toggles and separate native wetting ownership.",
+            "Do not claim particle determinism or promote Salva to the default."
+          ],
+          "first_scope": "Authenticate the latest #923 changes after the #951 base, then isolate one current-main particle/cellular exchange boundary with explicit quantity ownership.",
+          "required_evidence": [
+            "Native quantity, retirement, cancellation and refusal controls against exact current main.",
+            "Source-matched application startup and retained size-2/four-step cases before owner delivery."
+          ],
+          "title": "Reconcile the optional Salva exchange contract with current native ownership"
+        }
+      ],
+      "source_evidence": [
+        {
+          "blob": "adc1c63362c30a891a09a6b589668d92dba924e5",
+          "main_blob": null,
+          "path": "godot/native_extension/salva_cell_coupling.inc"
+        },
+        {
+          "blob": "605e6836b9f37fd75d33c7d4debf630d3d5a7cb0",
+          "main_blob": null,
+          "path": "godot/scripts/workbench_salva_host.gd"
+        },
+        {
+          "blob": "36452d1832ce98ba5e3fa3684bf0c9dddbfcf5c6",
+          "main_blob": null,
+          "path": "tools/salva_patches/salva2d-0.10.0-cybersand.patch"
+        }
+      ],
+      "tree": "474c605f3ebd17121882902279a4d03761675e34",
+      "unique_delta": "Opt-in Salva particle sizes 1–20, external Oil, coarse hard/packed-Sand boundaries, cell coupling/soaking/washing/ignition, settled handoff, worker-pool cap, controls and fixtures. The latest #923 has eight source-bearing commits after #951's authenticated a1c49904 base, so #951 does not supersede the whole donor."
+    },
+    {
+      "admission_route": "Retain separate default-off successor. Reproduce/repair the actual latest UI failure using original artifact; then exact current-main dependency and quantity reconciliation with #923. Carry no prior native/application pass onto a changed source union.",
+      "authenticated_923_base": "a1c49904c9d0d235052cb3c75ff9143a2097c2e5",
+      "classification": "Valuable unmerged default-off experiment; HOLD with current confirmed application failures.",
+      "dependencies": "Latest #923 post-base changes need reconciliation; exact pinned Godot/Rapier/native artifact identities; unsupported external transfers must stay refused; preserve original deadlines/populations and particle accounting.",
+      "equivalent_on_main": "No external Salva host/coupling/adaptive-boundary/hybrid exchange implementation. Native wetting does not supply this capability.",
+      "head": "8a62ea87d7165c68a69837d47a2442bba173ab0d",
+      "housekeeping": "Do not close or mark superseded; retain failed correction evidence.",
+      "links": [
+        "https://github.com/techrote/cybersand/pull/951",
+        "https://github.com/techrote/cybersand/pull/951#issuecomment-7442349098",
+        "https://github.com/techrote/cybersand/actions/runs/47548739667"
+      ],
+      "other_donor_938": "8a958b297f931ec16c1e03ef07f201ad7f5dc953",
+      "owner_intent": "Explicit Experimental/Draft/HOLD, not completed executable delivery; do not promote or change defaults. Arbitrary external absorption/settled return, Oil conversion/quench/thermal/chemical transfer remain HOLD.",
+      "pr": 951,
+      "qualification": {
+        "current_head": "8a62ea87d7165c68a69837d47a2442bba173ab0d",
+        "current_verified_run": "https://github.com/techrote/cybersand/actions/runs/47548739667",
+        "job_outcomes": "Five native/build/MSVC/ASan jobs succeeded. Application Linux job 145763585489 and Windows job 145763585448 failed hybrid-ui with timeout or nonzero exit. Graphical, witness, performance and package follow-on steps were skipped; review-windows was skipped.",
+        "limit": "Latest job logs inspected. Underlying UI first-error artifact not downloaded in this salvage audit, so no more specific cause is asserted.",
+        "original": "Run 47531231808: all five native/build jobs passed; two source-bound session cases reported 2,984 checks each. Both UI cases failed with transfer_idle parser and 600-second watchdog results. Correction 8a62ea87 explicitly typed the boolean and preserved native bytes; its later application jobs still failed.",
+        "status": "completed failure"
+      },
+      "remaining_delta": "Adaptive exact hard cells and packed-powder approximation; changed-tile installation and shape reuse; bounded contact-take transactions, confirmed retirement and calm return; nominal 13,056 units per particle; independent Water/Oil; and radius-4 FreeMass Waterworks.",
+      "selected_product": "d3e828048673cb3b88fe70dcc267b7c221748194",
+      "selected_tree": "ad708591005c82957390c54b73f1c41ff403278e",
+      "smallest_successor_missions": [
+        {
+          "constraints": [
+            "External absorption, Oil/thermal conversion and unsupported transfers remain refused.",
+            "No default change or reuse of a native/application pass for changed compiled inputs."
+          ],
+          "first_scope": "Read the original failed hybrid-ui artifact from run47548739667 and repair the demonstrated cause on that exact source, preserving its original deadlines.",
+          "required_evidence": [
+            "Complete the original UI and subsequent witness/package gates without crediting skipped steps.",
+            "Then reconcile the independently changed #923 lineage and current-main native quantities; requalify the resulting union."
+          ],
+          "title": "Resolve the last recorded hybrid UI failure before a current-main successor"
+        }
+      ],
+      "source_evidence": [
+        {
+          "blob": "435ffe98a9a56b7ff7eb11a25dd3d1b74a041b64",
+          "main_blob": null,
+          "path": "godot/native_extension/salva_adaptive_boundary.hpp"
+        },
+        {
+          "blob": "d3ebbdd18bf0a3cd93020da4fb3b40c32bf26791",
+          "main_blob": null,
+          "path": "godot/native_extension/salva_cell_coupling.inc"
+        },
+        {
+          "blob": "888227bc827ceee6fec2b7dc3f3ed064d4daf50c",
+          "main_blob": null,
+          "path": "native/include/cybersand/hybrid_water_exchange.hpp"
+        }
+      ],
+      "tree": "9a8b7a76f7dffd1b0e25600566303925ba4dabdf",
+      "unique_delta": "Adaptive exact hard cells and packed-powder approximation; changed-tile installation and shape reuse; bounded contact-take transactions, confirmed retirement and calm return; nominal 13,056 units per particle; independent Water/Oil; and radius-4 FreeMass Waterworks."
+    },
+    {
+      "admission_route": "No duplicate runtime PR. If the owner wants the observed issue resolved, replay the same authored sinking/flicker scene with wetting off and on using currently admitted solvers; isolate the quantitative cause before proposing a law change. Keep the deferred PressureFlow programme closed.",
+      "classification": "Runtime mechanisms incorporated and strengthened; no missing small runtime recovery selected.",
+      "dependencies": "State_a wetness/slot/support lanes must retain single native owner; profiles on absorption materials conflict atomically; dormant absorption ownership persists; unsupported experimental saves refuse; no Water-law or default change.",
+      "equivalent_on_main": "Full generalized ENDAMPEN absorption: Sand/Water, Sand/Brine, Dust/Water, Gunpowder/Water; optional cohesion/heat drying/quench/slurry; ground-traced support-distance fix; wake/retry/toggle custody; native bool acceptance and actual readback; tint projection and explicit persistence refusal.",
+      "head": "578c2b6be778401929044af570628dfe2ce8bbb5",
+      "housekeeping": "Can report mechanisms incorporated. Preserve owner test history and unresolved behavior observations; do not declare entire donor resolved by path equality.",
+      "links": [
+        "https://github.com/techrote/cybersand/pull/955",
+        "https://github.com/techrote/cybersand/pull/955#issuecomment-7444852586",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/docs/systems/material-behaviour-primitives.md"
+      ],
+      "owner_intent": "Keep owner-liked graded dampness/drying; wetting default off. Correction comment says the per-solver root cause is unverified hypothesis and first compare exact scene with wetting off. Original desired ClingSand diagonal beams belong to #963 separate material, not wet Sand bug.",
+      "pr": 955,
+      "qualification": "The canonical main contract records nine original donor fixtures (two wetting, two absorption and five behaviour) and eight new ownership/default-off/custody/mixed-worker fixtures, with 611 physical-byte comparisons and no mismatch on the provisional Linux lane. These historical receipts are not fresh Windows or application-runtime admission.",
+      "remaining_delta": "Donor visual owner canvases/testing history and unresolved sinking/flicker observations still useful. No evidence that importing old source fixes those; main includes the latest ground-support correction and additional safety.",
+      "smallest_successor_missions": [
+        {
+          "constraints": [
+            "Keep the admitted ground-support correction and state-lane ownership.",
+            "Do not reopen PressureFlow or change physics merely to match a visual hypothesis."
+          ],
+          "first_scope": "Replay the same authored owner scene with wetting off and on using admitted solvers; preserve video/fixture and native readback.",
+          "required_evidence": [
+            "Quantitative evidence distinguishing an actual native-state fault from presentation or the acknowledged unverified hypothesis."
+          ],
+          "title": "Reproduce the owner sinking or flicker observation on current wet Sand"
+        }
+      ],
+      "source_evidence": [
+        {
+          "main_blob": "30fef59a5154e7d8c673344aea65ddb5b3eae6c4",
+          "path": "native/include/cybersand/absorption.hpp"
+        },
+        {
+          "main_blob": "cb036c3c512956d505950b36ec7e7bdd2e390d3a",
+          "path": "native/src/world_rule_prelude.inc"
+        }
+      ],
+      "tree": "0392019d07ac8d50038f02617f08c91de4ef6595"
+    },
+    {
+      "admission_route": "If prioritized, run a separate small material-registration mission selecting a few owner-valued profiles on the current catalogue, preserving compact-state ownership and save refusal. Do not automatically resurrect all 40 materials; preserve the remaining designs as deferred experimental work.",
+      "classification": "Partially incorporated by deliberate scope: all ten mechanisms retained; the 40-material prototype catalogue intentionally excluded.",
+      "dependencies": "Use allocated, nonconflicting material registration, schema/identity guards and appearance owners. Retain immutable state-lane validation, the 40-row bound, radius constraints, no profiles by default and explicit profile-persistence refusal. Replacing current main wholesale with the donor would discard admitted protections.",
+      "equivalent_on_main": "Lattice, Signal, Wander, Seek, Align, Carry, Metabolise, Replicate, Clump and Grow; a bounded, immutable, heap-owned 40-row profile table; seven explicit existing-ID evaluation profiles; successful-write/cargo/energy validation, Water-role refusal, ownership validation and state-bound save refusal.",
+      "head": "cb6ef77641047e1944640000e04bc852699eb775",
+      "housekeeping": "Report mechanisms already retained; keep donor branch until prototype catalogue and authored owner evidence have an explicit disposition.",
+      "links": [
+        "https://github.com/techrote/cybersand/pull/963",
+        "https://github.com/techrote/cybersand/pull/963#issuecomment-7450944769",
+        "https://github.com/techrote/cybersand/pull/963#issuecomment-7451918077",
+        "https://github.com/techrote/cybersand/pull/963#issuecomment-7452082281",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/docs/systems/material-behaviour-primitives.md"
+      ],
+      "owner_intent": "Interactive rounds developed clumping/grit and Grow plants, including intentionally crumbling ClingSand beams. Main's selected-source contract explicitly excludes the 40 new catalogue entries and presets as a mission requirement, and says the full PR is not superseded.",
+      "pr": 963,
+      "qualification": "Donor records focused primitive/individual prototype regressions; main preserves original fixtures and adds eight ownership/default-off/custody/mixed-worker cases. Prototype IDs lack current-main material identity/admission qualification.",
+      "remaining_delta": "The donor's 40 prototype materials, portfolio IDs 132–171 and active_materials table remain unique. Those IDs now overlap the admitted 198-material catalogue, so direct restoration is invalid. Persistent profile/save/replay ownership and a generic profile appearance contract have not been admitted.",
+      "smallest_successor_missions": [
+        {
+          "constraints": [
+            "Retain the bounded immutable profile table and validation.",
+            "Do not restore IDs132–171 or all40 prototypes wholesale."
+          ],
+          "first_scope": "Choose a small owner-valued subset of the unique prototypes and allocate nonconflicting material identities in the current catalogue.",
+          "required_evidence": [
+            "Material identity, compact-state ownership, refusal and deterministic worker tests.",
+            "Explicit appearance and save/replay disposition for each selected profile."
+          ],
+          "title": "Admit a few explicitly selected primitive-based materials"
+        }
+      ],
+      "source_evidence": [
+        {
+          "main_blob": "d6ab62e9f72cbc517e9cb530037505201daffaaf",
+          "path": "native/include/cybersand/behaviours.hpp"
+        },
+        {
+          "main_blob": "fb04bc9d4164f3db1f76401d27cf2cf7606fd315",
+          "path": "native/src/world_behaviours.inc"
+        },
+        {
+          "donor_blob": "03c0d7faa833378e9f3db995eadbcab2112d01f3",
+          "main_blob": null,
+          "path": "native/include/cybersand/active_materials.hpp"
+        }
+      ],
+      "tree": "563ff8c00b71f3f7da7ac36f0a84da7b510c9f30"
+    },
+    {
+      "admission_route": "Existing Draft#1000 with exact append-only transition, focused adversarial tests and supplementary CI. Future separate Landscape/audition successor and retained oracle wrapper adaptation; no giant cumulative branch.",
+      "classification": "Partially incorporated; the exact omitted native neighbour-read increment has been recovered independently in Draft PR #1000.",
+      "dependencies": "Current main world context, scheduling, hotpath ownership and guard hashes remain authoritative. One fragment fully byte-matches selected donor. Every attempted write invalidates reuse and aquatic move invalidates before mutation; no new state/layout/default.",
+      "equivalent_on_main": "The 198-material catalogue, all 31 botanical species, current native kernels and later scheduler/certificate work already exist. Main's fragment lacks this local reuse helper; reimporting all Megaflora is unnecessary.",
+      "head": "d17524a21a113547ae2f1483cfd23933aaa21800",
+      "housekeeping": "Keep #967 open until remaining unique landscape/evaluator/test wiring is mapped; #1000 cannot justify blanket closure.",
+      "links": [
+        "https://github.com/techrote/cybersand/pull/967",
+        "https://github.com/techrote/cybersand/pull/1000",
+        "https://github.com/techrote/cybersand/issues/997",
+        "https://github.com/techrote/cybersand/blob/ba545daaee7082554dd111e613cc337fee0f99dd/docs/audits/post-megamerge-technical-salvage-001/botanical-neighbour-source.md"
+      ],
+      "owner_intent": "Immutable qualified product differs from evidence head; preserve exact product identity and complete older/adverse campaign records. No owner physical acceptance or runtime pointer promotion.",
+      "pr": 967,
+      "qualification": "The historical #967 body reports 1,094 Python tests, 192 core tests, 19 botanical units, 33,179 mutation checks, 235 captures, and the original 108-process/156,672-interval campaigns. Those receipts qualify the original product only. On current main, the unchanged quick population passes 16 source and 16 worker-parity comparisons, 1,344 source observations and 432 snapshot pairs (208 cell, 208 CYPS, 16 PPM). Hosted Windows MSVC and Linux ASan+UBSan both pass; each archive's 864 decompressed snapshots match the local release outputs. Original botanical tests pass 1,544 checks per arm; the current Wave/botanical validator passes 234 per arm. The unchanged historical mutation oracle fails identically on main and candidate at 37,645 checks because it expects unsupported Wave saves; no full mutation pass is claimed. Bounded forest-512 paired timing varies materially between blocks, including the adverse four-worker BAAB block; it establishes no stable speedup or performance-admission result. Current guard outcomes are recorded separately under recovered.guards.",
+      "remaining_delta": "Freshness-guarded neighbour reads, Living Landscapes 006/007 wrappers, source-bound extended qualification/consumer apparatus and audition wiring. PR #1000 selects only the native fragment with 31 insertions and 9 deletions. Landscape/application portfolio residue remains separate.",
+      "selected_product": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "selected_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+      "smallest_successor_missions": [
+        {
+          "constraints": [
+            "Do not weaken original mutation predicates or substitute the234-check checkpoint test for the full population."
+          ],
+          "first_scope": "Preserve both current identical failures, then update only the obsolete Wave-persistence expectation against the existing current-main checkpoint contract.",
+          "required_evidence": [
+            "Run the complete original mutation population on exact main and candidate, including the remaining Wave cases."
+          ],
+          "title": "Reconcile the historical botanical mutation oracle with CYPS6"
+        },
+        {
+          "constraints": [
+            "Retain every timing block and original adverse result.",
+            "No automatic merge, owner acceptance or #967 branch retirement."
+          ],
+          "first_scope": "Keep the one-fragment implementation fixed; rebuild the required native/GDExtension runtimes and execute applicable platform/application gates.",
+          "required_evidence": [
+            "Exact compiled-input, binary and package custody.",
+            "Stable paired evidence on the required performance populations if optimization admission requires demonstrated benefit."
+          ],
+          "title": "Complete source-matched admission of the recovered neighbour reads"
+        },
+        {
+          "constraints": [
+            "Do not append the entire old Megaflora branch to #1000."
+          ],
+          "first_scope": "Separate current-main equivalents from unique006/007 landscape, audition and extended native witness apparatus.",
+          "required_evidence": [
+            "An independent source-bound successor for each worthwhile missing consumer or witness; preserve original populations."
+          ],
+          "title": "Audit the remaining Living Landscapes consumer and qualification wrappers"
+        }
+      ],
+      "tree": "883e6008b816bf732ed909911e909d4076801546"
+    },
+    {
+      "admission_route": "Separate future optimization mission only if prioritized after #1000; first isolate actual delta vs current resident model and qualify full unchanged active/quiet populations on named hosts. No source selected in this session.",
+      "classification": "Unselected broader optimization remains HOLD; do not conflate with recovered #967 slice.",
+      "dependencies": "Re-audit all mutation/event/deadline/restore/pressure/Wave paths against current main, retain literal hash/work equality, measure active as well as quiet workloads; no wholeWorld donor replacement.",
+      "equivalent_on_main": "Later evolved per-chunk ordered resident/deadline skips and resting metadata already compose with pressure/Wave custody. Whole-world early-return/classifier implementation is not present.",
+      "head": "e1615dfce647a4ea84ef06c2cbb7b894c8195705",
+      "housekeeping": "Keep Draft/HOLD and preserve experimental branches/results; no giant #969 import.",
+      "late_campaign_observation": {
+        "displayed_abba_artifact": {
+          "application_log_and_readback_hashes_rechecked": 8,
+          "archive_digest_checked": true,
+          "bytes": 1504519,
+          "id": 15997918939,
+          "local_file": "/tmp/salvage-donor969-abba.zip",
+          "raw_review": {
+            "apparatus_commit": "e25f3213f6299bd59eda6ae48f027898c849e8ce",
+            "candidate_manifest_sha256": "c4317f0ff6e592f1103608f18ca062e50e225a1b168c944a20dbfd8fa69d0f08",
+            "candidate_native_sha256": "7987d25893a09c2d1c35cb1353bbc9d3063b92fbb0bf6e22a0347b11fc843f13",
+            "candidate_original_deadlines_passed": false,
+            "candidate_over_control_elapsed": 0.9684214893066295,
+            "control_native_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
+            "control_original_deadlines_passed": [
+              false,
+              false
+            ],
+            "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+            "full_eight_scene_portable_consumer_required": true,
+            "mode": "abba",
+            "request": {
+              "candidate_artifact": {
+                "digest": "sha256:3e67e00caaa6a680b8880292a8b88a4cdb9b88912aab1ee2f5e1f76f4deb4488",
+                "id": 15992840327,
+                "run": 47660031339
+              },
+              "candidate_producer": "20cdee646301ae3f6b883a7a1b18a3218e0fc4ac",
+              "candidate_product": "5bc97d68d466b04d4f37a970859ef3190e3eb94e",
+              "certificate_flag": 0,
+              "control_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+              "deadline_seconds": 1200,
+              "foundation_failed_runs": [
+                47641769461,
+                47641769550,
+                47641769466
+              ],
+              "order": [
+                "control",
+                "candidate",
+                "candidate",
+                "control"
+              ],
+              "owner_acceptance": false,
+              "post_reopen_ticks": 128,
+              "post_reopen_watchdog_seconds": 120,
+              "previous_failed_policy_run": 47637594973,
+              "process_cap_seconds": 2400,
+              "production_pointer_changes": false,
+              "schema": "cybersand.megaflora009.native-presentation-isolation.v1",
+              "scope": "Supplemental actual displayed frozen 008 versus retained C. Native-only intervention; no renderer transplant; not eight-scene package admission.",
+              "selection": "HOLD",
+              "semantic_ticks": 4096
+            },
+            "request_sha256": "f233c139346601e99380b780fae60f05c32a4da823c9c42a16e74c4ddb03dd46",
+            "runs": [
+              {
+                "certificate_enabled": false,
+                "execution": {
+                  "command": [
+                    "D:\\a\\cybersand\\cybersand\\payload\\Godot_v4.7-stable_win64_console.exe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3_angle",
+                    "--max-fps",
+                    "30",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\evidence\\private-00-control\\godot",
+                    "--script",
+                    "res://tests/test_living_landscapes_008_app.gd"
+                  ],
+                  "log_sha256": "680535ecf63b20a8efc4f53897255dd1f29110bb62de946252f957679c1f9e5b",
+                  "process_elapsed_seconds": 1826.6304219,
+                  "returncode": 0
+                },
+                "native_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
+                "order": 0,
+                "readback_sha256": "a495c263bba855a8423d088b82ae26548720180931d1d435ef06d6be5cec412e",
+                "role": "control",
+                "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+                "window": {
+                  "completed_window": true,
+                  "elapsed_seconds": 1325.584382,
+                  "frame_ms_max": 2322.225,
+                  "frame_ms_p50": 795.811,
+                  "frame_ms_p95": 1071.324,
+                  "frames": 1655,
+                  "functional_watchdog_only": true,
+                  "historical_deadline_passed": false,
+                  "historical_deadline_seconds": 1200,
+                  "physical_owner_acceptance": false,
+                  "scene": "megaflora006-redwood-valley",
+                  "scope": "007 functional continuation; original deadline remains separate",
+                  "semantic_ticks": 4096,
+                  "semantic_ticks_per_second": 3.08995795033439,
+                  "target_semantic_ticks": 4096,
+                  "timeout_seconds": 1800
+                }
+              },
+              {
+                "certificate_enabled": false,
+                "execution": {
+                  "command": [
+                    "D:\\a\\cybersand\\cybersand\\payload\\Godot_v4.7-stable_win64_console.exe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3_angle",
+                    "--max-fps",
+                    "30",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\evidence\\private-01-candidate\\godot",
+                    "--script",
+                    "res://tests/test_living_landscapes_008_app.gd"
+                  ],
+                  "log_sha256": "b48020e43c559fb8c98120acdcb0769ff2a63700c8aebb324a8804a71dc3a808",
+                  "process_elapsed_seconds": 1800.8191737999996,
+                  "returncode": 0
+                },
+                "native_sha256": "7987d25893a09c2d1c35cb1353bbc9d3063b92fbb0bf6e22a0347b11fc843f13",
+                "order": 1,
+                "readback_sha256": "2b096f5226bfaae37801d104b6870e79c2bcef37c51728d7c9dcc7054faa2b18",
+                "role": "candidate",
+                "source_commit": "20cdee646301ae3f6b883a7a1b18a3218e0fc4ac",
+                "window": {
+                  "completed_window": true,
+                  "elapsed_seconds": 1280.152092,
+                  "frame_ms_max": 1792.496,
+                  "frame_ms_p50": 795.765,
+                  "frame_ms_p95": 1057.671,
+                  "frames": 1597,
+                  "functional_watchdog_only": true,
+                  "historical_deadline_passed": false,
+                  "historical_deadline_seconds": 1200,
+                  "physical_owner_acceptance": false,
+                  "scene": "megaflora006-redwood-valley",
+                  "scope": "007 functional continuation; original deadline remains separate",
+                  "semantic_ticks": 4097,
+                  "semantic_ticks_per_second": 3.20040097235571,
+                  "target_semantic_ticks": 4096,
+                  "timeout_seconds": 1800
+                }
+              },
+              {
+                "certificate_enabled": false,
+                "execution": {
+                  "command": [
+                    "D:\\a\\cybersand\\cybersand\\payload\\Godot_v4.7-stable_win64_console.exe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3_angle",
+                    "--max-fps",
+                    "30",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\evidence\\private-02-candidate\\godot",
+                    "--script",
+                    "res://tests/test_living_landscapes_008_app.gd"
+                  ],
+                  "log_sha256": "3428d120b2f17f2ee93782037b347be78b951cef32715de00ce10d73625d96c9",
+                  "process_elapsed_seconds": 1800.3927488,
+                  "returncode": 0
+                },
+                "native_sha256": "7987d25893a09c2d1c35cb1353bbc9d3063b92fbb0bf6e22a0347b11fc843f13",
+                "order": 2,
+                "readback_sha256": "a7a520aa5a251624fe803cb19617625e039dc7b57df06f9031b54cd07546480b",
+                "role": "candidate",
+                "source_commit": "20cdee646301ae3f6b883a7a1b18a3218e0fc4ac",
+                "window": {
+                  "completed_window": true,
+                  "elapsed_seconds": 1294.266664,
+                  "frame_ms_max": 2371.746,
+                  "frame_ms_p50": 797.277,
+                  "frame_ms_p95": 1066.074,
+                  "frames": 1613,
+                  "functional_watchdog_only": true,
+                  "historical_deadline_passed": false,
+                  "historical_deadline_seconds": 1200,
+                  "physical_owner_acceptance": false,
+                  "scene": "megaflora006-redwood-valley",
+                  "scope": "007 functional continuation; original deadline remains separate",
+                  "semantic_ticks": 4096,
+                  "semantic_ticks_per_second": 3.16472649256151,
+                  "target_semantic_ticks": 4096,
+                  "timeout_seconds": 1800
+                }
+              },
+              {
+                "certificate_enabled": false,
+                "execution": {
+                  "command": [
+                    "D:\\a\\cybersand\\cybersand\\payload\\Godot_v4.7-stable_win64_console.exe",
+                    "--audio-driver",
+                    "Dummy",
+                    "--rendering-method",
+                    "gl_compatibility",
+                    "--rendering-driver",
+                    "opengl3_angle",
+                    "--max-fps",
+                    "30",
+                    "--path",
+                    "D:\\a\\cybersand\\cybersand\\evidence\\private-03-control\\godot",
+                    "--script",
+                    "res://tests/test_living_landscapes_008_app.gd"
+                  ],
+                  "log_sha256": "bc8497645fe3ae7d98efd061cb6e19f87375434acc3dbb84fac193c5db08e263",
+                  "process_elapsed_seconds": 1856.2434910000002,
+                  "returncode": 0
+                },
+                "native_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
+                "order": 3,
+                "readback_sha256": "7a7d4685d2ab85c199ea85b0b17044c2623ad0da75791f325ecd8e5bc46ce443",
+                "role": "control",
+                "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+                "window": {
+                  "completed_window": true,
+                  "elapsed_seconds": 1332.781613,
+                  "frame_ms_max": 2353.884,
+                  "frame_ms_p50": 790.601,
+                  "frame_ms_p95": 1070.352,
+                  "frames": 1672,
+                  "functional_watchdog_only": true,
+                  "historical_deadline_passed": false,
+                  "historical_deadline_seconds": 1200,
+                  "physical_owner_acceptance": false,
+                  "scene": "megaflora006-redwood-valley",
+                  "scope": "007 functional continuation; original deadline remains separate",
+                  "semantic_ticks": 4096,
+                  "semantic_ticks_per_second": 3.07327168986087,
+                  "target_semantic_ticks": 4096,
+                  "timeout_seconds": 1800
+                }
+              }
+            ],
+            "schema": "cybersand.megaflora009.native-presentation-isolation-result.v1",
+            "status": "failed"
+          },
+          "sha256": "895951989bde5f562a82c805eb4a3eb6981ff7a7d0e38d0253c8c83c3231f85e",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47661292976/artifacts/15997918939"
+        },
+        "historical_running_handoff_superseded": true,
+        "observed_date": "2026-12-13",
+        "retained_adverse_results": [
+          {
+            "job": 146115458574,
+            "observation": "AMD ordinary renewal allocation 1 returned HOLD_FOR_TAIL_REVIEW, ordinary_thresholds_passed false, while both original mature/ordinary process return codes were zero. Later bounded ordinary renewal 47661141448 passed; preserve both.",
+            "run": 47660031339
+          },
+          {
+            "job": 146115458652,
+            "observation": "Matched forest8192 ordinary 600-second control runs at workers1/2/4/6 were incomplete with returncode2, while candidates completed. This matched job remains failed; separately registered extended control jobs passed.",
+            "run": 47660031339
+          },
+          {
+            "job": 146119188086,
+            "observation": "All four actual displayed 4096-semantic-tick Valley ABBA processes completed with returncode0, but all four exceeded original1200-second deadline. Candidate elapsed1280.152092/1294.266664s; controls1325.584382/1332.781613s. Elapsed ratio0.9684214893066295; original deadline failure remains. Pixel job146119188257 passed.",
+            "run": 47661292976
+          }
+        ],
+        "runs": [
+          {
+            "conclusion": "failure",
+            "created_at": "2026-12-06T14:18:13Z",
+            "head": "20cdee646301ae3f6b883a7a1b18a3218e0fc4ac",
+            "id": 47660031339,
+            "jobs": [
+              {
+                "conclusion": "success",
+                "id": 146115222414,
+                "logs_url": null,
+                "name": "Register complete original population and exact C product inputs",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Authenticate original populations and source",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "failure",
+                "id": 146115458361,
+                "logs_url": null,
+                "name": "Botanical active growth, maturity and predecessor comparison",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Build source-keyed native apparatus",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Exercise all six required extents and controlled predecessor worlds",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain every active, resting and failed window",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "failure",
+                "id": 146115458363,
+                "logs_url": null,
+                "name": "Integrated botanical and retained material invariants",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record source artifact attempt",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Validate source and delivery contracts",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain all native build and execution evidence",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458379,
+                "logs_url": null,
+                "name": "Registered baseline and candidate material performance",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record performance artifact attempt",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Build identical apparatus against accepted and candidate sources",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Enforce registered unchanged-workload throughput gate",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original comparisons including failures",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 12,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 13,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458385,
+                "logs_url": null,
+                "name": "Pinned Windows native cross-build",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Prepare pinned Windows build inputs",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Build and attest the Windows candidate",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain candidate for actual target-OS execution",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original Windows build logs",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 12,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 13,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458424,
+                "logs_url": null,
+                "name": "Source-bound Linux runtime for cumulative botanical applications",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record source artifact attempt",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Prepare pinned Linux inputs",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Build the source-matched Linux runtime",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain the single Linux candidate and original build evidence",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 12,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 13,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "failure",
+                "id": 146115458438,
+                "logs_url": null,
+                "name": "Mandatory source-bound documentary consistency",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Check full documentary contracts independently of native execution",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458448,
+                "logs_url": null,
+                "name": "MSVC native botanical and material regressions",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain scoped long-path checkout support",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record native comparison artifact attempt",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Compile and execute with the actual Windows compiler",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Compare exact Windows trajectories and build ready native controls",
+                    "number": 7,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Export source-bound comparison executables and exact report",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 9,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original native results and captures",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                    "number": 19,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 20,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 21,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "failure",
+                "id": 146115458457,
+                "logs_url": null,
+                "name": "Existing Reciprocal pinned Windows consumer build",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Acquire the unchanged pinned Windows compiler",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Build only the existing CLI and eight native contracts",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Retain exact Windows consumer for actual target-OS execution",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458461,
+                "logs_url": null,
+                "name": "Historical, maturity-conditioned and matched post-damage protocols",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute independently registered recovery protocols",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain every original and supplementary recovery outcome",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458469,
+                "logs_url": null,
+                "name": "science-windows",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record runner resources before execution",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "MSVC prospective A and B and historical refusal",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain exit resources",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 7,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                    "number": 13,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 14,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 15,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458539,
+                "logs_url": null,
+                "name": "Separately registered extended largest-forest control 2 workers",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute every original worker population with separately registered control allowance",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original censoring identity and complete supplementary execution",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458543,
+                "logs_url": null,
+                "name": "Registered full predecessor recovery and literal quiet-state witness",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute original full 49152-update timing and separately measured witnesses",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458550,
+                "logs_url": null,
+                "name": "Source-bound AMD ordinary and mature-rest renewal 4",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record actual host before native execution",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "skipped",
+                    "name": "Execute both unchanged AMD populations",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Preserve every actual host outcome",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458551,
+                "logs_url": null,
+                "name": "Supplemental exact-source maturity and independently reread cut witness",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Build unchanged original control and final candidate apparatus",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original refusals and execute separately registered resting cut",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Independently reread every literal pair and original work row",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain the complete supplementary population and original failures",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 12,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 13,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458552,
+                "logs_url": null,
+                "name": "Exact botanical trajectories, worker parity and sanitizers",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Compare frozen control and complete candidate",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run independent ASan and UBSan trajectory campaign",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain complete exact and rejected observations",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458555,
+                "logs_url": null,
+                "name": "Separately registered extended largest-forest control 6 workers",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute every original worker population with separately registered control allowance",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original censoring identity and complete supplementary execution",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "failure",
+                "id": 146115458573,
+                "logs_url": null,
+                "name": "Existing Reciprocal Linux source-coherence qualification",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Rebuild the unchanged consumer and execute its eight native contracts",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Retain complete Linux consumer custody",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "failure",
+                "id": 146115458574,
+                "logs_url": null,
+                "name": "Source-bound AMD ordinary and mature-rest renewal 1",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record actual host before native execution",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Execute both unchanged AMD populations",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Preserve every actual host outcome",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458591,
+                "logs_url": null,
+                "name": "Separately registered extended largest-forest control 1 workers",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute every original worker population with separately registered control allowance",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original censoring identity and complete supplementary execution",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458599,
+                "logs_url": null,
+                "name": "Source-bound AMD ordinary and mature-rest renewal 2",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record actual host before native execution",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "skipped",
+                    "name": "Execute both unchanged AMD populations",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Preserve every actual host outcome",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458606,
+                "logs_url": null,
+                "name": "science-linux",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record runner resources before execution",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute prospective A and B with historical refusal and independent reader",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain exit resources",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 12,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 13,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458617,
+                "logs_url": null,
+                "name": "Separately registered extended largest-forest control 4 workers",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute every original worker population with separately registered control allowance",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original censoring identity and complete supplementary execution",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458638,
+                "logs_url": null,
+                "name": "Matched ABBA botanical-forest-2048x1024",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Compare complete unchanged workloads on the same host",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain all original measurements including incomplete windows",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "failure",
+                "id": 146115458652,
+                "logs_url": null,
+                "name": "Matched ABBA botanical-forest-8192x1024",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Compare complete unchanged workloads on the same host",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain all original measurements including incomplete windows",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458658,
+                "logs_url": null,
+                "name": "Matched ABBA botanical-fungal-8192x1024",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Compare complete unchanged workloads on the same host",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain all original measurements including incomplete windows",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458659,
+                "logs_url": null,
+                "name": "Source-bound AMD ordinary and mature-rest renewal 3",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record actual host before native execution",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "skipped",
+                    "name": "Execute both unchanged AMD populations",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Preserve every actual host outcome",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458677,
+                "logs_url": null,
+                "name": "Matched ABBA botanical-fungal-512x512",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Compare complete unchanged workloads on the same host",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain all original measurements including incomplete windows",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458704,
+                "logs_url": null,
+                "name": "Matched ABBA botanical-monument-512x512",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Compare complete unchanged workloads on the same host",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain all original measurements including incomplete windows",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146115458731,
+                "logs_url": null,
+                "name": "Matched ABBA botanical-forest-512x512",
+                "run_id": 47660031339,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Compare complete unchanged workloads on the same host",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain all original measurements including incomplete windows",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              }
+            ],
+            "pr": 969,
+            "status": "completed",
+            "updated_at": "2026-12-06T16:30:53Z",
+            "url": "https://github.com/techrote/cybersand/actions/runs/47660031339"
+          },
+          {
+            "conclusion": "success",
+            "created_at": "2026-12-06T14:24:34Z",
+            "head": "eb5bcdecda9c949ab8c2ed3ab02e553737951cf9",
+            "id": 47660662811,
+            "jobs": [
+              {
+                "conclusion": "success",
+                "id": 146117197574,
+                "logs_url": null,
+                "name": "Register complete original population and exact C product inputs",
+                "run_id": 47660662811,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Authenticate original populations and source",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146117461046,
+                "logs_url": null,
+                "name": "Existing Reciprocal pinned Windows consumer build",
+                "run_id": 47660662811,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Acquire the unchanged pinned Windows compiler",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Build only the existing CLI and eight native contracts",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain exact Windows consumer for actual target-OS execution",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146117461053,
+                "logs_url": null,
+                "name": "Existing Reciprocal Linux source-coherence qualification",
+                "run_id": 47660662811,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Rebuild the unchanged consumer and execute its eight native contracts",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain complete Linux consumer custody",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146117461077,
+                "logs_url": null,
+                "name": "Mandatory source-bound documentary consistency",
+                "run_id": 47660662811,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Check full documentary contracts independently of native execution",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146117461147,
+                "logs_url": null,
+                "name": "Integrated botanical and retained material invariants",
+                "run_id": 47660662811,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Record source artifact attempt",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Validate source and delivery contracts",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain all native build and execution evidence",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146118408552,
+                "logs_url": null,
+                "name": "Existing Reciprocal actual Windows source-coherence qualification",
+                "run_id": 47660662811,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Preserve canonical source bytes",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute the actual Windows CLI and every existing native contract",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain original Windows execution and binding",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 12,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 13,
+                    "status": "completed"
+                  }
+                ]
+              }
+            ],
+            "pr": 969,
+            "status": "completed",
+            "updated_at": "2026-12-06T15:13:10Z",
+            "url": "https://github.com/techrote/cybersand/actions/runs/47660662811"
+          },
+          {
+            "conclusion": "success",
+            "created_at": "2026-12-06T14:29:30Z",
+            "head": "9b9605110ac4367085abc75f5ffb08801e97b711",
+            "id": 47661141448,
+            "jobs": [
+              {
+                "conclusion": "success",
+                "id": 146118730887,
+                "logs_url": null,
+                "name": "Isolated existing task-completion barrier and phase diagnostic",
+                "run_id": 47661141448,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Build and measure diagnostic-only barrier variants",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 9,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146118731140,
+                "logs_url": null,
+                "name": "Full original and selected-control ordinary renewal (allocation 3)",
+                "run_id": 47661141448,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Authenticate inputs and build all three roles with unchanged GCC13 flags",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run the entire registered original population and unchanged selected-control matrix",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146118731169,
+                "logs_url": null,
+                "name": "Full original and selected-control ordinary renewal (allocation 1)",
+                "run_id": 47661141448,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Authenticate inputs and build all three roles with unchanged GCC13 flags",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run the entire registered original population and unchanged selected-control matrix",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146118731183,
+                "logs_url": null,
+                "name": "Full original and selected-control ordinary renewal (allocation 2)",
+                "run_id": 47661141448,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Authenticate inputs and build all three roles with unchanged GCC13 flags",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run the entire registered original population and unchanged selected-control matrix",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146118731213,
+                "logs_url": null,
+                "name": "Full original and selected-control ordinary renewal (allocation 4)",
+                "run_id": 47661141448,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Authenticate inputs and build all three roles with unchanged GCC13 flags",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run the entire registered original population and unchanged selected-control matrix",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              }
+            ],
+            "pr": 969,
+            "status": "completed",
+            "updated_at": "2026-12-06T15:04:58Z",
+            "url": "https://github.com/techrote/cybersand/actions/runs/47661141448"
+          },
+          {
+            "conclusion": "failure",
+            "created_at": "2026-12-06T14:30:55Z",
+            "head": "e25f3213f6299bd59eda6ae48f027898c849e8ce",
+            "id": 47661292976,
+            "jobs": [
+              {
+                "conclusion": "failure",
+                "id": 146119188086,
+                "logs_url": null,
+                "name": "Actual Windows abba",
+                "run_id": 47661292976,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Check refusal guards before long displayed execution",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+                    "number": 7,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+                    "number": 9,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Authenticate immutable source with tracked LFS pointers preserved",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Verify exact C producer, native identity and unchanged displayed assets",
+                    "number": 11,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Reuse authenticated sealed engine and dependency bytes",
+                    "number": 12,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "failure",
+                    "name": "Execute original actual-display predicates and registered matched population",
+                    "number": 13,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 14,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "skipped",
+                    "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                    "number": 25,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 26,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 27,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 28,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 29,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146119188257,
+                "logs_url": null,
+                "name": "Actual Windows pixels",
+                "run_id": 47661292976,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Check refusal guards before long displayed execution",
+                    "number": 6,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+                    "number": 7,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+                    "number": 8,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+                    "number": 9,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Authenticate immutable source with tracked LFS pointers preserved",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Verify exact C producer, native identity and unchanged displayed assets",
+                    "number": 11,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Reuse authenticated sealed engine and dependency bytes",
+                    "number": 12,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute original actual-display predicates and registered matched population",
+                    "number": 13,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                    "number": 14,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                    "number": 25,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 26,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 27,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 28,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 29,
+                    "status": "completed"
+                  }
+                ]
+              }
+            ],
+            "pr": 969,
+            "status": "completed",
+            "updated_at": "2026-12-06T16:39:15Z",
+            "url": "https://github.com/techrote/cybersand/actions/runs/47661292976"
+          },
+          {
+            "conclusion": "success",
+            "created_at": "2026-12-06T14:32:51Z",
+            "head": "ac117d221fc8ecde78dca4c22e03464cb1adff6c",
+            "id": 47661488541,
+            "jobs": [
+              {
+                "conclusion": "success",
+                "id": 146119796123,
+                "logs_url": null,
+                "name": "Original 32768-tick largest literal state and supported Restore",
+                "run_id": 47661488541,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Check policy and frozen observer controls",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute both original full-window functional controls",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain complete raw literal source build and process evidence",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146119796413,
+                "logs_url": null,
+                "name": "Original 112 repeated World lifetimes and process residency",
+                "run_id": 47661488541,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Check policy and frozen observer controls",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute both original residency cohorts in ABBA order",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain complete process memory source build and execution evidence",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              },
+              {
+                "conclusion": "success",
+                "id": 146119796444,
+                "logs_url": null,
+                "name": "Original four woody specimens and complete Megatransect",
+                "run_id": 47661488541,
+                "status": "completed",
+                "steps": [
+                  {
+                    "conclusion": "success",
+                    "name": "Set up job",
+                    "number": 1,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 2,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Check policy and frozen observer controls",
+                    "number": 3,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Execute original long-horizon monumental populations",
+                    "number": 4,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Retain complete source build execution and literal evidence",
+                    "number": 5,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                    "number": 10,
+                    "status": "completed"
+                  },
+                  {
+                    "conclusion": "success",
+                    "name": "Complete job",
+                    "number": 11,
+                    "status": "completed"
+                  }
+                ]
+              }
+            ],
+            "pr": 969,
+            "status": "completed",
+            "updated_at": "2026-12-06T15:15:20Z",
+            "url": "https://github.com/techrote/cybersand/actions/runs/47661488541"
+          }
+        ],
+        "scope": "These historical source runs do not establish current-main qualification or owner acceptance."
+      },
+      "links": [
+        "https://github.com/techrote/cybersand/pull/969",
+        "https://github.com/techrote/cybersand/actions/runs/47657845798",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/docs/operations/megaflora/performance-native-scheduling.md",
+        "https://github.com/techrote/cybersand/actions/runs/47660031339",
+        "https://github.com/techrote/cybersand/actions/runs/47660662811",
+        "https://github.com/techrote/cybersand/actions/runs/47661141448",
+        "https://github.com/techrote/cybersand/actions/runs/47661292976",
+        "https://github.com/techrote/cybersand/actions/runs/47661488541"
+      ],
+      "owner_intent": "No final native selection or physical owner acceptance. C restored after A/B/D experiments, adverse results retained. PR body explicitly keeps unfinished broad campaign HOLD.",
+      "pr": 969,
+      "qualification": "Historical hosted C run 47657845798 reports four successful jobs, 72 ordinary processes and 104,448 intervals on AMD EPYC 9V74 and Intel 6975P-C. The original 6973P-C host is not covered; relative to 008, local active-2048 p99 ratio 1.128928792 exceeds the 1.10 gate. Older rejected activity-classifier retention 88.365%, and early-return retention 0.907744 with p99 ratio 1.140513, remain adverse historical evidence. Later 6 December handoff runs have completed: apparatus/consumer repair 47660662811 passed six jobs; bounded ordinary/barrier 47661141448 passed five; large-state/residency/woody 47661488541 passed three. Original renewal 47660031339 failed, retaining ordinary-tail and bounded-control outcomes. Native-only displayed Valley ABBA run 47661292976 failed the original 1,200-second deadlines in all four completed processes, while its pixel job passed. None is a current-main run or authority to select broader C.",
+      "remaining_delta": "Catalogue-derived ordinary activity classification plus whole-world certified resting traversal and its experimental variants/evidence apparatus; source conflicts with newer owner metadata paths.",
+      "selected_product": "5bc97d68d466b04d4f37a970859ef3190e3eb94e",
+      "selected_tree": "e48799bd7d288e7c827ad194402e9562ce032abe",
+      "smallest_successor_missions": [
+        {
+          "constraints": [
+            "No source selected by this salvage session.",
+            "Do not replace current World wholesale or infer performance acceptance from successful functional processes."
+          ],
+          "first_scope": "Compare the retained C classifier/whole-world certificate with current per-chunk resident, deadline and mutation ownership before selecting any source.",
+          "required_evidence": [
+            "Full unchanged active and quiet populations on the required named hosts, exact work/state equality and all mutation/refusal controls.",
+            "An explicit disposition for the adverse ordinary tails and failed displayed deadlines."
+          ],
+          "title": "Isolate the broader quiet-world optimization from the current scheduler"
+        }
+      ],
+      "tree": "7c00ba992afda427f4016f14f1ebd5685fe1b6d6"
+    },
+    {
+      "admission_route": "No missing runtime implementation PR. Small independent qualification-salvage mission: port family-selection CLI without changing fixtures; adapt driver to exact current-main compiled frontier and a separately authenticated literal-control source; preserve negative oracle, original trajectory/Water controls and no new PressureFlow law.",
+      "classification": "Runtime foundation incorporated and extended; unique qualification apparatus remains absent.",
+      "dependencies": "The donor driver pins ancestor 7f9d65c5, literal World blob 4b0d32f6, a native delta restricted to world.cpp, and per-family CLI selection. Those source-custody assumptions are invalid for current main; preserve the historical artifact and adapt the assumptions explicitly.",
+      "equivalent_on_main": "The exact SHA-256 header, exact original wrap fixture, streaming/portable/hardware SHA tests, conservative epochs_may_be_nonzero witness and owner harvest with pending edits are present. Current main also has bounded 16-task rollover with serial fallback beyond this donor. The epoch fixture preserves original Megaflora and both accepted pressure_bulk/inertia arms from #978.",
+      "head": "3c65df13ca93af71153b011b172b6038c75d25e9",
+      "housekeeping": "Eligible for feature-incorporated notice; retain branch until apparatus/historical audit custody is resolved, or explicitly record qualification-only successor.",
+      "latest_campaign_observation": {
+        "conclusion": "success",
+        "created_at": "2026-12-12T00:51:26Z",
+        "head": "621b35aa13aacc36860dba9ea4002278a4d3e54e",
+        "id": 48908795641,
+        "jobs": [
+          {
+            "conclusion": "success",
+            "id": 150418513273,
+            "logs_url": null,
+            "name": "Linux ASan+UBSan original/adapted certificate population",
+            "run_id": 48908795641,
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run sanitizer differential with literal all-cell oracle",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 8,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 9,
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "conclusion": "success",
+            "id": 150418513574,
+            "logs_url": null,
+            "name": "Linux exact remaining epoch families and original controls (wrap)",
+            "run_id": 48908795641,
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run exact-source native qualification",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 8,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 9,
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "conclusion": "success",
+            "id": 150418513607,
+            "logs_url": null,
+            "name": "Windows MSVC original/adapted certificate population",
+            "run_id": 48908795641,
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run native exact-source differential under MSVC",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 8,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 9,
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "conclusion": "success",
+            "id": 150418513664,
+            "logs_url": null,
+            "name": "Linux exact quiet wrap and adverse witness",
+            "run_id": 48908795641,
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Source-built literal, certificate and deliberately missing-harvest arms",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 8,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 9,
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "conclusion": "success",
+            "id": 150418513685,
+            "logs_url": null,
+            "name": "Linux exact remaining epoch families and original controls (water)",
+            "run_id": 48908795641,
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run exact-source native qualification",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 8,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 9,
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "conclusion": "success",
+            "id": 150418513735,
+            "logs_url": null,
+            "name": "Linux exact remaining epoch families and original controls (remaining)",
+            "run_id": 48908795641,
+            "status": "completed",
+            "steps": [
+              {
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 2,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run exact-source native qualification",
+                "number": 3,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+                "number": 4,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "number": 8,
+                "status": "completed"
+              },
+              {
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 9,
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "pr": 978,
+        "status": "completed",
+        "updated_at": "2026-12-12T00:59:33Z",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48908795641"
+      },
+      "links": [
+        "https://github.com/techrote/cybersand/pull/978",
+        "https://github.com/techrote/cybersand/blob/521cf16d94e16e49811fd4707556b96fcc642c36/native/tests/test_epoch_clear_certificate.cpp",
+        "https://github.com/techrote/cybersand/blob/3c65df13ca93af71153b011b172b6038c75d25e9/tools/ci/qualify_epoch_001a.py",
+        "https://github.com/techrote/cybersand/actions/runs/48908795641"
+      ],
+      "owner_intent": "Owner originally asked serial certificate together with SHA to avoid duplicate runtime builds, not broad integration. Main now includes later foundation independently; no restoration of an old serial-only World or reversal of later admitted engine.",
+      "pr": 978,
+      "qualification": "The original transition record cites exact-implementation run 48908795641: Linux/Windows coverage of eight families, 22,094 assertions, 15,360 primary ticks, 300 checkpoint rows and 732 skipped clears; 9,600 exact wrap-hash comparisons; rejection of the missing-harvest mutant; and native solver regressions. These are historical original-source receipts. On 13 December 2026 the API confirmed that this run, at 621b35aa, completed successfully with all six jobs passing, superseding the earlier ASan-running note. No current-main reexecution is claimed in this audit.",
+      "remaining_delta": "Old source-bound driver, branch-only workflow and per-family trace CLI selection. Driver compiles literal/preincrement and candidate under identical inputs; deliberately missing-harvest mutant must trigger EPOCH_CLEAR_CERTIFICATE_VIOLATION. Main has cumulative verifier/wrap parity workflows but not this exact driver.",
+      "selected_product": "621b35aa13aacc36860dba9ea4002278a4d3e54e",
+      "selected_tree": "28a83606079a98c860920aa47f967ce197efdbd8",
+      "sha_only_parent": "7f9d65c5e862ef005c8b70e7743b1af244469d16",
+      "smallest_successor_missions": [
+        {
+          "constraints": [
+            "Preserve historical artifacts and original literal-control identities separately.",
+            "No runtime rollback, new PressureFlow law or removal of current bounded parallel clearing."
+          ],
+          "first_scope": "Port the absent tools/ci/qualify_epoch_001a.py and the per-family trace selection without changing the original fixture populations. Authenticate a current-main literal control instead of silently reusing the old World pin.",
+          "required_evidence": [
+            "All original eight families, wrap and Water controls under current source identity.",
+            "The deliberately omitted owner-harvest mutation must still trigger EPOCH_CLEAR_CERTIFICATE_VIOLATION."
+          ],
+          "title": "Recover the epoch-clear qualification driver for the current compiled frontier"
+        }
+      ],
+      "source_evidence": [
+        {
+          "donor_blob": "6e95195226f0ed6b019db267552fb219398ac7fa",
+          "main_blob": "6e95195226f0ed6b019db267552fb219398ac7fa",
+          "path": "native/include/cybersand/sha256.hpp"
+        },
+        {
+          "donor_blob": "efea6193e640ec13f85432a25fc9afac77386bda",
+          "main_blob": "efea6193e640ec13f85432a25fc9afac77386bda",
+          "path": "native/tests/test_epoch_wrap.cpp"
+        },
+        {
+          "donor_blob": "08fd501efa3e2175e6f4175c001bbb3e882e8632",
+          "main_blob": "8e3341e17f57011df353382dbb7f09c5aa94d478",
+          "path": "native/tests/test_epoch_clear_certificate.cpp"
+        },
+        {
+          "donor_blob": "62f82b60c10ffff3f47aa11c4cc3492a45c73cb0",
+          "main_blob": null,
+          "path": "tools/ci/qualify_epoch_001a.py"
+        }
+      ],
+      "tree": "c86731307a6bf313aa89b11580a0a771511a8d29"
+    }
+  ],
+  "method": "Exact Git blob comparisons plus review of implementation, canonical main contracts, PR bodies/comments and latest recorded hosted run. An open PR and differing whole files are not evidence of missing capability.",
+  "observation_date": "2026-12-13",
+  "published_qualification_comment": "https://github.com/techrote/cybersand/pull/1000#issuecomment-7666520171",
+  "recovered": {
+    "additional_native_suites": [
+      {
+        "apparatus": "native/tests/test_megaflora.cpp",
+        "complete_stdout_equal": true,
+        "receipts": {
+          "candidate": "MEGAFLORA PASS checks=1544",
+          "control": "MEGAFLORA PASS checks=1544"
+        },
+        "status": "passed"
+      },
+      {
+        "apparatus": "native/tests/test_wave_cumulative_material_checkpoint.cpp",
+        "complete_stdout_equal": true,
+        "receipts": {
+          "candidate": "{\"test\":\"wave_cumulative_material_checkpoint\",\"checks\":234,\"failures\":0}",
+          "control": "{\"test\":\"wave_cumulative_material_checkpoint\",\"checks\":234,\"failures\":0}"
+        },
+        "status": "passed"
+      }
+    ],
+    "branch": "salvage/megaflora-neighbour-reuse-001",
+    "change": "31 insertions, 9 deletions: freshness-guarded reuse of planner radius-one tuples; invalidate on every attempted write and aquatic transport, literal fallback and compile-time literal verifier retained.",
+    "ci": {
+      "artifacts": [
+        {
+          "archive_bytes": 24587816,
+          "artifact": 16656619090,
+          "artifact_sha256": "e7eed91f5bd77da2c0876820d49c3b6371ee4eb04e080068b789023afaf3e895",
+          "artifact_url": "https://github.com/techrote/cybersand/actions/runs/49068492830/artifacts/16656619090",
+          "cross_platform_snapshot_files": 864,
+          "platform": "windows"
+        },
+        {
+          "archive_bytes": 58521653,
+          "artifact": 16658000241,
+          "artifact_sha256": "00cbe4f8d2c838e8e5bb57ed3fff522a510df634dba8bb0827134563fde1ddde",
+          "artifact_url": "https://github.com/techrote/cybersand/actions/runs/49068492830/artifacts/16658000241",
+          "cross_platform_snapshot_files": 864,
+          "platform": "linux"
+        }
+      ],
+      "head": "ba545daaee7082554dd111e613cc337fee0f99dd",
+      "scope": "Supplementary original quick on Windows MSVC and Linux ASan+UBSan; not replacement for full original or required gates.",
+      "status_at_register": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/49068492830"
+    },
+    "custody_after_prefix_correction": {
+      "exact_subtree_equality": {
+        "godot/native_extension": {
+          "implementation": "b410c1dc0c9dd60a6c9ceb811ed171986662c227",
+          "metadata_head": "b410c1dc0c9dd60a6c9ceb811ed171986662c227"
+        },
+        "native": {
+          "implementation": "2fa0f22e9c7d77bb65d97ec425041d96dc87b121",
+          "metadata_head": "2fa0f22e9c7d77bb65d97ec425041d96dc87b121"
+        }
+      },
+      "implementation": "5fc8fdc402201f6e4aee202ad899dd6d2e9a26e4",
+      "local_same_tree_commit": "aef7c298b4339b4127dcd64876bab3b6e5285563",
+      "native_input_count": 133,
+      "native_inputs_sha256": "972dbadfeeeb5af1d2cea62eb3de5787de989416f60962a49987cf76f199ab49",
+      "new_runtime_execution_claimed": false,
+      "proof": "All133 exact committed files reread from local identical full tree; remote tree hash matched before fast-forward publication.",
+      "published_metadata_head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
+      "published_metadata_tree": "2489b0c88c7b913f7c8ec07645806ca75116c9a0",
+      "status": "passed"
+    },
+    "disposition": "Draft/HOLD",
+    "donor_blob": "5d63cb2427f2fbe34851584c60abe0098735f470",
+    "donor_product": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "guards": {
+      "botanical_transition_tests": "70 passed",
+      "ci_provider_policy": "passed",
+      "diff_check": "passed",
+      "documentation_correction_head": "881b10524a5474deb46fa85452e37201d6d748f2",
+      "documentation_correction_result": {
+        "aggregate_seconds": 1527.756,
+        "aggregate_tests": 466,
+        "compatibility_guard": "passed",
+        "complete_log_path": "/tmp/salvage-botanical-docs-881b.log",
+        "complete_log_utf8_sha256": "fb414e44f6b210b55185fbb5fab353947632043b6b5c144ca9276ef92be3c3a0",
+        "failed_test": "test_all_86_prior_records_and_exact_single_successor_are_retained",
+        "failures": 1,
+        "generated_catalogue": "passed",
+        "head": "881b10524a5474deb46fa85452e37201d6d748f2",
+        "job": 150939202802,
+        "native_parity_step": "not reached",
+        "reason": "Historical010A test asserted total TRANSITIONS87; valid appended successor yields88.",
+        "run": 49069396368,
+        "status": "failure"
+      },
+      "documentation_correction_run": "https://github.com/techrote/cybersand/actions/runs/49069396368",
+      "documentation_correction_status": "failure",
+      "documentation_prefix_correction_head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
+      "documentation_prefix_correction_run": "https://github.com/techrote/cybersand/actions/runs/49072132016",
+      "documentation_prefix_correction_status": "in_progress",
+      "full_repository_and_application_gates": "not claimed",
+      "prefix_correction_tests": {
+        "exact_retained_count": 87,
+        "later_admission_changes": false,
+        "negative_controls": {
+          "adverse_controls": [
+            {
+              "case": "deleted_historical_record",
+              "status": "rejected"
+            },
+            {
+              "case": "edited_historical_source",
+              "status": "rejected"
+            },
+            {
+              "case": "duplicate_010a_record",
+              "status": "rejected"
+            },
+            {
+              "case": "later_record_before_historical_prefix",
+              "status": "rejected"
+            },
+            {
+              "case": "changed_exact_010a_successor",
+              "status": "rejected"
+            }
+          ],
+          "runtime_source_changes": false,
+          "status": "passed",
+          "unchanged_exact_87_record_prefix": "passed"
+        },
+        "original86_prefix_sha256": "0a08d24a9e68211dd5bf33182e7b37220379b9c78ed400ceef8ced8b0c9d354a",
+        "original_tests_passed": 2
+      },
+      "preserved_original_documentation_logs": [
+        {
+          "bytes": 247950,
+          "path": "/tmp/salvage-botanical-docs-ba545.log",
+          "scope": "Exact UTF-8 decoded GitHub job log text; no added terminal newline.",
+          "sha256": "1b0f9e88b8faa11f0da202ebd72ccacf1f6ee54ab6f03256dcca07a536d6c4fc"
+        },
+        {
+          "bytes": 374329,
+          "path": "/tmp/salvage-botanical-docs-881b.log",
+          "scope": "Exact UTF-8 decoded GitHub job log text; no added terminal newline.",
+          "sha256": "fb414e44f6b210b55185fbb5fab353947632043b6b5c144ca9276ef92be3c3a0"
+        }
+      ],
+      "reader_boundary_tests": "10 passed",
+      "workflow_syntax": "passed"
+    },
+    "historical_mutation": {
+      "candidate_log_sha256": "42900e9953abf7dc9b8da2733fd9c8f388864996c2aa68155ee605c8c01611fa",
+      "equal_semantic_rows": 26,
+      "followup": "Historical assertion expects Wave persistence unsupported; current main CYPS6 cumulative31species validator passed234checks for both arms separately. No original predicate altered.",
+      "main_log_sha256": "3d74817ef80cb316e66178f6483974b85e3f47836a4b03336c5cc92b76ad0e6b",
+      "qualification_pass_claimed": false,
+      "status": "both-fail-identically",
+      "terminal": "BOTANICAL_MUTATION FAIL checks=37645 reason=Wave unexpectedly advertised supported physical persistence"
+    },
+    "local_quick": {
+      "changed_native_inputs": 1,
+      "custody": "Executed local commit has identical complete source tree to published source5fc8fdc4. Retain both identities; do not relabel execution.",
+      "equal_observed_work": true,
+      "executed_candidate_commit": "7c63f2019cfde47b8a3470a5490d7eb468e5508b",
+      "executed_candidate_tree": "a17ae938fad1b2a3c5cc9f5811736c4325b447f0",
+      "full_retained_campaign": false,
+      "native_inputs_per_arm": 133,
+      "report": "/tmp/salvage-botanical-quick/report.json",
+      "snapshot_types": {
+        "cells": 208,
+        "cyps": 208,
+        "ppm": 16
+      },
+      "source_comparisons": 16,
+      "source_observations": 1344,
+      "source_snapshot_pairs": 432,
+      "status": "passed",
+      "worker_parity_comparisons": 16
+    },
+    "main_blob": "87c0475507cc58f760ac0ecfca1be16ae3c3304f",
+    "metadata_head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
+    "metadata_tree": "2489b0c88c7b913f7c8ec07645806ca75116c9a0",
+    "paired_timing": {
+      "acceptance_claimed": false,
+      "assessment": "Aggregate medians favor candidate, but ABBA/BAAB blocks disagree and four-worker BAAB is adverse. Shared-host/order variation prevents a stable general speedup or registered-gate acceptance claim. All samples retained; no favorable rerun selection.",
+      "equal_work": true,
+      "groups": [
+        {
+          "abba_baab_throughput_ratios": [
+            1.09981435031051,
+            0.9963984163103253
+          ],
+          "aggregate_throughput_ratio": 1.0343366518374832,
+          "workers": 1
+        },
+        {
+          "abba_baab_throughput_ratios": [
+            1.5143829088005736,
+            0.8846509794575844
+          ],
+          "aggregate_throughput_ratio": 1.1148413982850762,
+          "workers": 4
+        }
+      ],
+      "original_ticks": 32768,
+      "processes": 16,
+      "source_equality": true
+    },
+    "pr": 1000,
+    "qualified_metadata_head": "ba545daaee7082554dd111e613cc337fee0f99dd",
+    "remaining": "Final applicable hosted docs completion; original mutation oracle remains failed identically on main and candidate because it asserts Wave persistence unsupported; current CYPS6 cumulative test passes separately. Bounded timing is noisy and proves no stable admission benefit. Full ordinary gates, source-matched GDExtension/runtime/application publication and owner acceptance remain separate HOLD.",
+    "sole_native_path": "native/src/world_megaflora.inc",
+    "source_commit": "5fc8fdc402201f6e4aee202ad899dd6d2e9a26e4",
+    "source_tree": "a17ae938fad1b2a3c5cc9f5811736c4325b447f0",
+    "supplemental_evidence_file": "/tmp/salvage-botanical-final-evidence.json",
+    "url": "https://github.com/techrote/cybersand/pull/1000"
+  },
+  "schema": "cybersand.post-megamerge-technical-salvage.specialist-b.v1",
+  "scope": "Materials, liquids and native simulation. No PressureFlow programme reopening, no Salva default, no merge or owner acceptance."
+}

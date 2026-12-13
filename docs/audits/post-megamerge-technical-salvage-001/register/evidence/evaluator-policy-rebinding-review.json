@@ -1,0 +1,158 @@
+{
+  "schema": "cybersand.evaluator-lifecycle.source-rebinding-review.v1",
+  "reviewed_at_utc": "2026-12-13 05:52:13 UTC",
+  "reviewer": "Specialist A",
+  "pr": 1010,
+  "prior_source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+  "prior_passed_scoped_run": 49072430024,
+  "source": "21ed4298f65e9aeae825dbebc564e91187b49ddd",
+  "tree": "bce2535d87a7a93b078f592c2e98e71f505e8d92",
+  "scoped_run": 49073169660,
+  "scoped_conclusion": "success: all six jobs",
+  "source_delta_verified": {
+    "only_file": ".github/workflows/salvage-evaluator-lifecycle.yml",
+    "added_lines": [
+      "+      max-parallel: 3",
+      "+      max-parallel: 3"
+    ],
+    "deleted_lines": 0,
+    "parent_matches_prior_review": true,
+    "production_fixture_qualifier_and_budget_changes": false
+  },
+  "artifact_verification": {
+    "archives_independently_downloaded": 6,
+    "github_digest_and_size_match": true,
+    "zip_crc_match": true,
+    "source_tree_identity_match": true,
+    "recorded_nonexempt_custody_hashes_matching_git_per_artifact": 3075,
+    "native_source_inputs": 228,
+    "raw_import_and_case_log_hashes_match": true,
+    "engine_and_materialized_platform_runtime_identity_match": true,
+    "all_processes_natural_zero_and_joined": true,
+    "all_process_diagnostics_empty": true,
+    "original_import_timeout_seconds": 1200,
+    "original_case_timeout_seconds": 3940,
+    "all_repository_receipts_pass": true
+  },
+  "cases": [
+    {
+      "artifact": 16659406442,
+      "platform": "windows",
+      "case": "test_art_owner_evaluator_transition_close",
+      "sha256": "e2d0b83c2f7134ec5df83d696a32becb017970992948af5fe09d02d812e344bc",
+      "bytes": 157802,
+      "fixture": {
+        "checks": 27,
+        "closing_entries": [
+          "res://main.tscn",
+          "res://feature_launcher.tscn"
+        ],
+        "failures": 0,
+        "late_scene_injection": "engine_deferred_observer_only",
+        "pending_worker_was_started": true,
+        "physical_input_qualified": false,
+        "stale_owner_callback_refused": true
+      },
+      "footer": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE: 27 checks, 0 failures",
+      "display": "Windows",
+      "log_sha256": "2a11fb814c1209faca9c7c5ad4cb66d818438ed611b61191dd3a0bcb381abce9"
+    },
+    {
+      "artifact": 16659301345,
+      "platform": "windows",
+      "case": "test_art_owner_evaluator_early_close",
+      "sha256": "299e16141ec146e4f969d1bf91ad1580aa81944289fe2ba5f432bfeb5be978ee",
+      "bytes": 156909,
+      "fixture": null,
+      "footer": "ART_OWNER_EVALUATOR_EARLY_CLOSE: 4 checks, 0 failures",
+      "display": "headless",
+      "log_sha256": "b20632e3f94b6cd181d04552ebb202ca10bab88ef87369d211942b21709610aa"
+    },
+    {
+      "artifact": 16659256627,
+      "platform": "windows",
+      "case": "test_art_owner_evaluator_sessions",
+      "sha256": "f1d9d92a1927423aae430c5b750b67f0f492ae314c57b83c37257dfa13680950",
+      "bytes": 157652,
+      "fixture": {
+        "checks": 41,
+        "failures": 0,
+        "native_workers_retired": 3,
+        "owner_observer": "actual",
+        "physical_input_qualified": false,
+        "routes": [
+          "menu",
+          "f2"
+        ],
+        "workbench_instances": 3
+      },
+      "footer": "ART_OWNER_EVALUATOR_SESSIONS: 41 checks, 0 failures",
+      "display": "Windows",
+      "log_sha256": "0ba6ddea08e112a82210f470cfd8c042876b96751db0e3206a06045d7b777399"
+    },
+    {
+      "artifact": 16659201689,
+      "platform": "linux",
+      "case": "test_art_owner_evaluator_sessions",
+      "sha256": "cfe94f7f059b51210ac09d834f2a52dfd84bca1bf31fbe28f083141b6f75a125",
+      "bytes": 157246,
+      "fixture": {
+        "checks": 41,
+        "failures": 0,
+        "native_workers_retired": 3,
+        "owner_observer": "actual",
+        "physical_input_qualified": false,
+        "routes": [
+          "menu",
+          "f2"
+        ],
+        "workbench_instances": 3
+      },
+      "footer": "ART_OWNER_EVALUATOR_SESSIONS: 41 checks, 0 failures",
+      "display": "X11",
+      "log_sha256": "c56d4a41587f50f4eaac0516475cc6ac2bfa377790e7b93106c6b1ab5d5dbdfd"
+    },
+    {
+      "artifact": 16659066240,
+      "platform": "linux",
+      "case": "test_art_owner_evaluator_early_close",
+      "sha256": "dfd436871b2ed39d84e741655956056894284ec8d5d9487c41614880596fb167",
+      "bytes": 156472,
+      "fixture": null,
+      "footer": "ART_OWNER_EVALUATOR_EARLY_CLOSE: 4 checks, 0 failures",
+      "display": "headless",
+      "log_sha256": "831d10142fe378ff99cca186b27fb189da7209149a3c19245296df8180a059fb"
+    },
+    {
+      "artifact": 16657944897,
+      "platform": "linux",
+      "case": "test_art_owner_evaluator_transition_close",
+      "sha256": "1ac5c3c921cf8e5fd59f431ef9f9f0fd40b39ce0347314f3076fec797b08b9d6",
+      "bytes": 157405,
+      "fixture": {
+        "checks": 27,
+        "closing_entries": [
+          "res://main.tscn",
+          "res://feature_launcher.tscn"
+        ],
+        "failures": 0,
+        "late_scene_injection": "engine_deferred_observer_only",
+        "pending_worker_was_started": true,
+        "physical_input_qualified": false,
+        "stale_owner_callback_refused": true
+      },
+      "footer": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE: 27 checks, 0 failures",
+      "display": "X11",
+      "log_sha256": "adfef96d72d0632b075e792338126b155fb8cadc11f2fb275ee2093abfb8e175"
+    }
+  ],
+  "original_failure_history_preserved": [
+    "Initial donor fixture callback-arity failures in run49071634831",
+    "Original unregistered-document repository refusal in run49071634831",
+    "Ordinary scheduling-policy rejection at prior070 source; two-line workflow correction is separate from product/fixture code"
+  ],
+  "disposition": "No new source or scoped-artifact concern. Prior independent source review applies to unchanged product/fixtures; resulting-source execution is independently authenticated here. Draft/HOLD and ordinary documentation/Art gate status remain separately owned by the principal and C.",
+  "physical_input_qualified": false,
+  "combined_application_qualified": false,
+  "details": "evaluator-policy-rebound-independent-artifacts.json"
+}

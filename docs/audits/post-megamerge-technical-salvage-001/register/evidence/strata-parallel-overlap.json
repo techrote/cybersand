@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "source_heads": [
+    "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+    "b3a7a93a4f04f1c83dcc88aa73b477e22f84cf68"
+  ],
+  "scope": "Read-only function-block and three-way merge comparison; no branch modifications",
+  "blocks": [
+    {
+      "path": "godot/scripts/depth/strata_native_districts.gd",
+      "function": "_stitch_chunks",
+      "normalized_terminal_whitespace_only": true,
+      "exact_equal": true,
+      "arms": [
+        {
+          "head": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+          "file_blob": "03554a753d8389756815ef3993ff0bb83c154ee6",
+          "block_sha256": "895f8e3d00f2badb25fe1ca2c7463f68cc75707d950de0037b159e5fbfc62756",
+          "lines": 13
+        },
+        {
+          "head": "b3a7a93a4f04f1c83dcc88aa73b477e22f84cf68",
+          "file_blob": "bbce58876bb25d9f36187a6bfc2b7a29b11f0bac",
+          "block_sha256": "895f8e3d00f2badb25fe1ca2c7463f68cc75707d950de0037b159e5fbfc62756",
+          "lines": 13
+        }
+      ]
+    },
+    {
+      "path": "godot/tests/test_strata_native_districts.gd",
+      "function": "_chunk_assembly_control",
+      "normalized_terminal_whitespace_only": true,
+      "exact_equal": true,
+      "arms": [
+        {
+          "head": "0311bcabb30d848e7ed0acdf02cd67ec2b477981",
+          "file_blob": "1f99ff8bba3a7ce46a99548561e18e53da467b71",
+          "block_sha256": "a2f62b682bb6aeada99292ee496c98c02921f701fa36c75ab5f822a68ed68338",
+          "lines": 36
+        },
+        {
+          "head": "b3a7a93a4f04f1c83dcc88aa73b477e22f84cf68",
+          "file_blob": "f17fc496c2908c217d81045bb3e73cb1743d55a6",
+          "block_sha256": "a2f62b682bb6aeada99292ee496c98c02921f701fa36c75ab5f822a68ed68338",
+          "lines": 36
+        }
+      ]
+    }
+  ],
+  "virtual_merge_tree": "d75c7f0754b1d93e9e80cc2af57979dd5af262ce",
+  "conflict_path": "godot/tests/test_strata_native_districts.gd",
+  "conflict_disposition": "Keep the single assembly-control invocation and the successor native availability/hierarchy mode gates.",
+  "coordination": "https://github.com/techrote/cybersand/issues/997#issuecomment-7666598499"
+}

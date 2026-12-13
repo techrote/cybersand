@@ -1,0 +1,21 @@
+{
+  "exact_subtree_equality": {
+    "godot/native_extension": {
+      "implementation": "b410c1dc0c9dd60a6c9ceb811ed171986662c227",
+      "metadata_head": "b410c1dc0c9dd60a6c9ceb811ed171986662c227"
+    },
+    "native": {
+      "implementation": "2fa0f22e9c7d77bb65d97ec425041d96dc87b121",
+      "metadata_head": "2fa0f22e9c7d77bb65d97ec425041d96dc87b121"
+    }
+  },
+  "implementation": "5fc8fdc402201f6e4aee202ad899dd6d2e9a26e4",
+  "local_same_tree_commit": "aef7c298b4339b4127dcd64876bab3b6e5285563",
+  "native_input_count": 133,
+  "native_inputs_sha256": "972dbadfeeeb5af1d2cea62eb3de5787de989416f60962a49987cf76f199ab49",
+  "new_runtime_execution_claimed": false,
+  "proof": "All133 exact committed files reread from local identical full tree; remote tree hash matched before fast-forward publication.",
+  "published_metadata_head": "eb9d5b77cda9675b56649115a8b8a8b5abf1def6",
+  "published_metadata_tree": "2489b0c88c7b913f7c8ec07645806ca75116c9a0",
+  "status": "passed"
+}

@@ -1,0 +1,324 @@
+{
+  "run": 49072430024,
+  "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+  "tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+  "all_digests_crc_source_tree_and_raw_log_hashes_verified": true,
+  "all_required_semantic_receipts_verified": true,
+  "physical_input_or_owner_hardware_acceptance": false,
+  "rows": [
+    {
+      "artifact_id": 16659070098,
+      "platform": "windows",
+      "name": "evaluator-salvage-windows-test_art_owner_evaluator_sessions-49072430024-1",
+      "sha256": "5d0263c62bdc4e6ec7026b217abd592533116ce15f573476792288b38dccd9be",
+      "members": 11,
+      "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+      "tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+      "case": "test_art_owner_evaluator_sessions",
+      "qualification_status": "passed",
+      "footer": "ART_OWNER_EVALUATOR_SESSIONS: 41 checks, 0 failures",
+      "fixture": {
+        "checks": 41,
+        "failures": 0,
+        "native_workers_retired": 3,
+        "owner_observer": "actual",
+        "physical_input_qualified": false,
+        "routes": [
+          "menu",
+          "f2"
+        ],
+        "workbench_instances": 3
+      },
+      "observer": {
+        "automatic_requests": false,
+        "display": "Windows",
+        "godot": "4.7-stable (official)",
+        "report": "user://art-owner-evaluator-sessions-1164.json",
+        "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507"
+      },
+      "renderer": "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "native_source_count": 228,
+      "repository_status": "passed",
+      "provider_status": "passed",
+      "receipt_control_tests": 6,
+      "processes": [
+        {
+          "label": "import",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 13.125,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 1200,
+          "log_sha256": "f5197f5bbbde897abac6b24bfe612282be2b5ce13a03ab04be0d1b6863853b0f"
+        },
+        {
+          "label": "test_art_owner_evaluator_sessions",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 35.78100000000006,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 3940.0,
+          "log_sha256": "0a9b257c9162ed27b7dc5bdf788e41e456ebc0d25869b8c68c2f13aed6061ade"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16658801400,
+      "platform": "linux",
+      "name": "evaluator-salvage-linux-test_art_owner_evaluator_transition_close-49072430024-1",
+      "sha256": "d3b9beb51ae3fc5f9e9b71eb5959c75b34369b1fb34115ebce27f5457bb0ee29",
+      "members": 11,
+      "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+      "tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+      "case": "test_art_owner_evaluator_transition_close",
+      "qualification_status": "passed",
+      "footer": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE: 27 checks, 0 failures",
+      "fixture": {
+        "checks": 27,
+        "closing_entries": [
+          "res://main.tscn",
+          "res://feature_launcher.tscn"
+        ],
+        "failures": 0,
+        "late_scene_injection": "engine_deferred_observer_only",
+        "pending_worker_was_started": true,
+        "physical_input_qualified": false,
+        "stale_owner_callback_refused": true
+      },
+      "observer": {
+        "automatic_requests": false,
+        "display": "X11",
+        "godot": "4.7-stable (official)",
+        "report": "user://art-owner-evaluator-sessions-3239.json",
+        "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507"
+      },
+      "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)",
+      "native_source_count": 228,
+      "repository_status": "passed",
+      "provider_status": "passed",
+      "receipt_control_tests": 6,
+      "processes": [
+        {
+          "label": "import",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 9.640848897000012,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 1200,
+          "log_sha256": "6181f4fc6d24553a9131876c36da40053d7af07515ec48f19bf8fba5922bd2e3"
+        },
+        {
+          "label": "test_art_owner_evaluator_transition_close",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 27.677822331000016,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 3940.0,
+          "log_sha256": "9aabfc1b64cf1bfc215eac7e41527d47a7c5d32612c6c46f0756209d2c7f2f4b"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16658643112,
+      "platform": "linux",
+      "name": "evaluator-salvage-linux-test_art_owner_evaluator_sessions-49072430024-1",
+      "sha256": "2636dbc3f5e8eaec67d4df5b4bc1f01baf77f4b63cc2e604549e831629d0308b",
+      "members": 11,
+      "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+      "tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+      "case": "test_art_owner_evaluator_sessions",
+      "qualification_status": "passed",
+      "footer": "ART_OWNER_EVALUATOR_SESSIONS: 41 checks, 0 failures",
+      "fixture": {
+        "checks": 41,
+        "failures": 0,
+        "native_workers_retired": 3,
+        "owner_observer": "actual",
+        "physical_input_qualified": false,
+        "routes": [
+          "menu",
+          "f2"
+        ],
+        "workbench_instances": 3
+      },
+      "observer": {
+        "automatic_requests": false,
+        "display": "X11",
+        "godot": "4.7-stable (official)",
+        "report": "user://art-owner-evaluator-sessions-3038.json",
+        "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507"
+      },
+      "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)",
+      "native_source_count": 228,
+      "repository_status": "passed",
+      "provider_status": "passed",
+      "receipt_control_tests": 6,
+      "processes": [
+        {
+          "label": "import",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 7.030858741999964,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 1200,
+          "log_sha256": "6181f4fc6d24553a9131876c36da40053d7af07515ec48f19bf8fba5922bd2e3"
+        },
+        {
+          "label": "test_art_owner_evaluator_sessions",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 17.802375854000047,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 3940.0,
+          "log_sha256": "14367abaf6bd65fa3ed66923612eb39c175e4c94afbef8948d04b6e219b2a4e9"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16658538817,
+      "platform": "linux",
+      "name": "evaluator-salvage-linux-test_art_owner_evaluator_early_close-49072430024-1",
+      "sha256": "bf4be3c1afeb9fdf7e59479c04a0345d1d4a07bebd1b4c998394a18ae8fe37a7",
+      "members": 11,
+      "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+      "tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+      "case": "test_art_owner_evaluator_early_close",
+      "qualification_status": "passed",
+      "footer": "ART_OWNER_EVALUATOR_EARLY_CLOSE: 4 checks, 0 failures",
+      "fixture": null,
+      "observer": null,
+      "renderer": null,
+      "native_source_count": 228,
+      "repository_status": "passed",
+      "provider_status": "passed",
+      "receipt_control_tests": 6,
+      "processes": [
+        {
+          "label": "import",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 7.38482291899993,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 1200,
+          "log_sha256": "6181f4fc6d24553a9131876c36da40053d7af07515ec48f19bf8fba5922bd2e3"
+        },
+        {
+          "label": "test_art_owner_evaluator_early_close",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 0.16528670200000306,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 3940.0,
+          "log_sha256": "2fe95a7d23cfbf1cf44f073b095ad979347a5f03c5025b1f682c41363dd8a807"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16658384390,
+      "platform": "windows",
+      "name": "evaluator-salvage-windows-test_art_owner_evaluator_early_close-49072430024-1",
+      "sha256": "50ec7152a57534b89d689fa05e82d6038217b71ea6d4376a3b37c9f504ea8808",
+      "members": 11,
+      "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+      "tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+      "case": "test_art_owner_evaluator_early_close",
+      "qualification_status": "passed",
+      "footer": "ART_OWNER_EVALUATOR_EARLY_CLOSE: 4 checks, 0 failures",
+      "fixture": null,
+      "observer": null,
+      "renderer": null,
+      "native_source_count": 228,
+      "repository_status": "passed",
+      "provider_status": "passed",
+      "receipt_control_tests": 6,
+      "processes": [
+        {
+          "label": "import",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 16.46900000000005,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 1200,
+          "log_sha256": "f5197f5bbbde897abac6b24bfe612282be2b5ce13a03ab04be0d1b6863853b0f"
+        },
+        {
+          "label": "test_art_owner_evaluator_early_close",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 0.4219999999995707,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 3940.0,
+          "log_sha256": "a0bef06ce7685992959af0883df97ec6a246d5ca3009ca0fa2c75d612c2d0536"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16657689536,
+      "platform": "windows",
+      "name": "evaluator-salvage-windows-test_art_owner_evaluator_transition_close-49072430024-1",
+      "sha256": "9079180e6840feb9b682647019fb86868c8213e77e3cf603f12ac11b5cc57030",
+      "members": 11,
+      "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507",
+      "tree": "22292b1c1263e6a83f563d77e60a1e2fd2f94312",
+      "case": "test_art_owner_evaluator_transition_close",
+      "qualification_status": "passed",
+      "footer": "ART_OWNER_EVALUATOR_TRANSITION_CLOSE: 27 checks, 0 failures",
+      "fixture": {
+        "checks": 27,
+        "closing_entries": [
+          "res://main.tscn",
+          "res://feature_launcher.tscn"
+        ],
+        "failures": 0,
+        "late_scene_injection": "engine_deferred_observer_only",
+        "pending_worker_was_started": true,
+        "physical_input_qualified": false,
+        "stale_owner_callback_refused": true
+      },
+      "observer": {
+        "automatic_requests": false,
+        "display": "Windows",
+        "godot": "4.7-stable (official)",
+        "report": "user://art-owner-evaluator-sessions-2036.json",
+        "source": "070dc829fb4fa6bae57dfb5d0253d571ab306507"
+      },
+      "renderer": "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "native_source_count": 228,
+      "repository_status": "passed",
+      "provider_status": "passed",
+      "receipt_control_tests": 6,
+      "processes": [
+        {
+          "label": "import",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 17.545999999999992,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 1200,
+          "log_sha256": "f5197f5bbbde897abac6b24bfe612282be2b5ce13a03ab04be0d1b6863853b0f"
+        },
+        {
+          "label": "test_art_owner_evaluator_transition_close",
+          "returncode": 0,
+          "status": "pass",
+          "seconds": 42.54599999999999,
+          "joined": true,
+          "diagnostics": [],
+          "timeout_seconds": 3940.0,
+          "log_sha256": "0baf226228bd8cfffc5479d796c85f1a5f36004dbcb27894c653aac7946886e6"
+        }
+      ]
+    }
+  ]
+}
