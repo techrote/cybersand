@@ -6,7 +6,7 @@ import {performance} from 'node:perf_hooks';
 // Original native checkpoint transport, exercised through product buttons,
 // downloads and file choosers. Page evaluation only observes application state.
 export async function runPersistentBackupScenarios({page,report,output,deadline,
-  clickControl,setPaused,snapshot,capture,check,setPhase}) {
+  clickControl,setPaused,snapshot,capture,check,selectLauncherPresentation,setPhase}) {
   const begun=performance.now();
   const limit=(maximum=180000)=>({timeout:Math.min(deadline(),maximum),polling:250});
   const current=()=>page.evaluate(()=>window.cybersand);
@@ -127,6 +127,7 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
   await page.waitForFunction(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&
     window.cybersand.process_frames>4,null,limit());
   setPhase('portable-checkpoint-reload-bookmark');
+  await selectLauncherPresentation('backup-bookmark-fresh-vm-reopen',page);
   await clickControl(/^Continue imported profile/);
   const continued=await ready('backup-copy-continued-after-new-vm');
   check('fresh-vm-restores-imported-profile-bookmark',continued.persistent_areas.imported_profile===true&&

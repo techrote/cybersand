@@ -3,15 +3,20 @@
 export const PRESENTATIONS=['reference','desktop-angle-experimental'];
 const LABELS=['Reference · full shader','Experimental · desktop ANGLE contract'];
 
-export async function selectPresentation({page,requested='reference',deadline,clickControl,report,save=()=>{}}){
+export async function selectPresentation({page,requested='reference',deadline,clickControl,report,save=()=>{},label='initial-launcher'}){
+  const record=selection=>{
+    const labelled={label,...selection};
+    report.presentation_selection||=labelled;
+    report.presentation_selections||=[];report.presentation_selections.push(labelled);
+    save();return labelled;
+  };
   if(!PRESENTATIONS.includes(requested))throw new Error('Unknown presentation contract: '+requested);
   const before=await page.evaluate(()=>window.cybersand);
   const control=before.controls?.find(item=>item.path?.endsWith('/BrowserPresentationRoute')&&item.type==='OptionButton');
   if(!control){
     if(requested!=='reference')throw new Error('This application source has no ordinary experimental presentation selector');
-    report.presentation_selection={requested,status:'source-fixed-reference',
-      scope:'This earlier source has no presentation selector. Its existing presentation remains unchanged; no experimental route was requested or inferred.'};
-    save();return report.presentation_selection;
+    return record({requested,status:'source-fixed-reference',
+      scope:'This earlier source has no presentation selector. Its existing presentation remains unchanged; no experimental route was requested or inferred.'});
   }
   if(JSON.stringify(control.options)!==JSON.stringify(LABELS))throw new Error('Unexpected presentation selector catalogue');
   const count=before.input_focus?.embedded_window_count??0,index=PRESENTATIONS.indexOf(requested);
@@ -30,9 +35,8 @@ export async function selectPresentation({page,requested='reference',deadline,cl
   },{requested,index,count,sequence:before.observation_clock.sequence},
   {timeout:Math.min(deadline(),30000),polling:100});
   const selected=await page.evaluate(()=>window.cybersand.presentation_route);
-  report.presentation_selection={requested,status:'selected-through-ordinary-popup-keyboard',selected,
-    scope:'Launcher readback. Main consumption and its actual shader/driver are recorded separately in subsequent observations.'};
-  save();return report.presentation_selection;
+  return record({requested,status:'selected-through-ordinary-popup-keyboard',selected,
+    scope:'Launcher readback. Main consumption and its actual shader/driver are recorded separately in subsequent observations.'});
 }
 
 export function requireMainPresentation(state,requested='reference'){

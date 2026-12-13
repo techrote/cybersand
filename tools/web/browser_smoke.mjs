@@ -187,6 +187,10 @@ const clickControl = async (pattern,observedPage=page) => {
   await observedPage.mouse.click(canvas.x+(x+w/2)*canvas.width/viewport[0],canvas.y+(y+h/2)*canvas.height/viewport[1]);
   return control;
 };
+const selectLauncherPresentation = async (label,selectedPage=page) => selectPresentation({
+  page:selectedPage,requested:presentation,deadline,report,save,label,
+  clickControl:pattern=>clickControl(pattern,selectedPage),
+});
 const setPaused = async (wanted,observedPage=page) => {
   const state=await observedPage.evaluate(()=>window.cybersand);
   if(state.main_paused!==wanted)await clickControl(/Play \/ Pause/,observedPage);
@@ -329,7 +333,7 @@ try {
     if(presentation!=='reference')throw new Error('The isolated Goblin route does not expose Workbench presentation selection');
     report.presentation_selection={requested:presentation,status:'not-applicable',scope:'Isolated Goblin route; no Workbench presentation selection.'};
   }else{
-    await selectPresentation({page,requested:presentation,deadline,clickControl,report,save});
+    await selectLauncherPresentation('initial-launcher');
     await snapshot('launcher-presentation-selected');
   }
   const launcherImage=await capture('01-launcher');
@@ -432,7 +436,7 @@ try {
   }
   else if(scenario==='persistence-adversarial') {
     await runPersistenceAdversarialScenarios({page,context,url,report,output,deadline,
-      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+      clickControl,setPaused,waitState,snapshot,capture,check,selectLauncherPresentation,setPhase:value=>{phase=value;}});
     check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
     const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&item.expected_refusal!==true);
     check('no-engine-browser-console-errors',errors.length===0,{errors});
@@ -441,7 +445,7 @@ try {
   else if(scenario==='persistent-backup') {
     report.core_interaction={omitted:true,reason:'Separate evolved native checkpoint transport campaign; no ordinary Workbench authored-start roundtrip claim'};
     await runPersistentBackupScenarios({page,report,output,deadline,
-      clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
+      clickControl,setPaused,snapshot,capture,check,selectLauncherPresentation,setPhase:value=>{phase=value;}});
     check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
     const isTeardown=item=>browserName==='firefox'&&item.phase==='intentional-reload'&&
       item.text==='[JavaScript Error: "InvalidStateError: Navigated away from page"]';
@@ -497,6 +501,7 @@ try {
     await page.goto(reopenUrl.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
     await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&window.cybersand.process_frames>4);
     phase='persistent-reopen';
+    await selectLauncherPresentation('persistent-fresh-vm-reopen');
     await clickControl(/^Persistent areas/);
     await waitState(()=>window.cybersand?.persistent_areas&&(!window.cybersand.persistent_areas.busy||window.cybersand.persistent_areas.quarantined));
     const restored=await snapshot('persistent-restored-after-page-reload');

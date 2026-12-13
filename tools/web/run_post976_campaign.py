@@ -112,6 +112,7 @@ def main() -> int:
                 result["qualification_scope"] = report.get("qualification_scope")
                 result["presentation_requested"] = report.get("presentation_requested")
                 result["presentation_selection"] = report.get("presentation_selection")
+                result["presentation_selections"] = report.get("presentation_selections", [])
                 result["presentation_applications"] = report.get("presentation_applications", [])
                 result["failed_checks"] = [item for item in report.get("checks", [])
                     if isinstance(item, dict) and item.get("ok") is False]
