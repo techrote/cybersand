@@ -147,6 +147,56 @@ int main() {
                     static_cast<unsigned long long>(with), static_cast<unsigned long long>(without));
         check(with < without, "hybrid did not drain the ledge faster");
     });
+    test("congested opposing reservoirs conserve across long chunk chains", [] {
+        const auto trace = [](std::uint32_t workers) {
+            World w(config(workers, true));
+            rect(w, 0, 0, 4, 196, Material::Wall);
+            rect(w, 636, 0, 4, 196, Material::Wall);
+            rect(w, 0, 188, 640, 8, Material::Wall);
+            rect(w, 124, 0, 4, 180, Material::Wall);
+            rect(w, 512, 0, 4, 180, Material::Wall);
+            rect(w, 128, 176, 188, 4, Material::Wall);
+            rect(w, 324, 176, 188, 4, Material::Wall);
+            rect(w, 4, 35, 120, 153, Material::Water);
+            rect(w, 516, 55, 120, 133, Material::Water);
+            rect(w, 124, 180, 392, 8, Material::Water);
+            std::vector<std::uint64_t> hashes;
+            for (int t = 0; t < 260; ++t) {
+                if (t == 60) rect(w, 316, 176, 8, 4, Material::Wall);
+                if (t == 120) rect(w, 316, 176, 8, 4, Material::Empty);
+                if (t == 160) w.set_simulation_region(RectI64{0, 0, 320, 196});
+                if (t == 200) w.set_simulation_region(std::nullopt);
+                const auto before = total(w);
+                (void)w.tick();
+                check(total(w) == before, "congested throughflow quantity at tick " + std::to_string(t));
+                if (t % 20 == 19) hashes.push_back(w.state_hash() ^ (w.physical_state_hash() * 31U));
+            }
+            return hashes;
+        };
+        const auto one = trace(1), six = trace(6);
+        check(one == six, "congested chain worker parity");
+    });
+    test("hybrid with generic Ballistic Water conserves and is deterministic", [] {
+        const auto trace = [](std::uint32_t workers) {
+            auto cfg = config(workers, true);
+            cfg.ballistic_water.enabled = true;
+            World w(cfg);
+            build(w);
+            const auto before = total(w);
+            const auto launched = w.launch_ballistic_water(20, 80, 20 * 256 + 128, 78 * 256 + 128, 128, -128, 0, 64);
+            check(launched.outcome == BallisticLaunchOutcome::Launched && launched.quantity == 64U, "supplementary parcel launch");
+            check(total(w) == before, "parcel handoff quantity");
+            std::vector<std::uint64_t> hashes;
+            for (int t = 0; t < 120; ++t) {
+                (void)w.tick();
+                check(total(w) == before, "hybrid plus parcel quantity at tick " + std::to_string(t));
+                if (t % 20 == 19) hashes.push_back(w.state_hash() ^ (w.physical_state_hash() * 31U));
+            }
+            return hashes;
+        };
+        const auto one = trace(1), six = trace(6);
+        check(one == six, "hybrid plus parcel worker parity");
+    });
     std::printf("WAVE_HYBRID: %d tests; %d failures\n", tests, failures);
     return failures == 0 ? 0 : 1;
 }

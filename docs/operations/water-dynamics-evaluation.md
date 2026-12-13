@@ -34,6 +34,13 @@ that pours is grid Water. The **Hybrid transport** switch in the spill row turns
 it on or off for any Wave selection; turn **Ballistic Water** back on to add
 generic splash and spray. Same tuning for every scene; nothing else changes.
 
+The permanent **Wave Hybrid showcase · 1024²** in Water Lab → Solvers & scenes
+reads the committed `setup-wave-hybrid-eval.json` geometry (22 ordered stamps),
+without requiring a user-save copy. Stage the desired Water profile, then use
+**Load / reset scene** to rebuild the same authored start under that profile.
+Save unrelated authored work first; the gallery does not write over saved files.
+Exact Hybrid physical continuation remains unsupported (format version 0).
+
 One editable reservoir covers the five owner situations: close a tank with
 walls (wave tank), erase a few floor cells (plughole), erase one side wall above
 a ledge (open lip / dam breach, widening it in steps), and erase the ledge under

@@ -32,6 +32,7 @@ STABILITY_CLOSURE_MISSION = "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008"
 FEATURE_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009"
 OBJECTSHARD_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJECTSHARD-M5"
 DEVELOPMENT_BASELINE_MISSION = "CUMULATIVE-DEVELOPMENT-BASELINE-010A"
+WAVE_HYBRID_MISSION = "WAVE-HYBRID-INDEPENDENT-ADMISSION-005"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -128,6 +129,10 @@ MISSION_PATHS = {
     DEVELOPMENT_BASELINE_MISSION: frozenset((
         "native/include/cybersand/world.hpp", "native/src/world.cpp",
         "native/src/world_wave.inc", "native/src/world_pressure.inc")),
+    # Separately reviewed opt-in Wave transport; no new botanical or material scope.
+    WAVE_HYBRID_MISSION: frozenset((
+        "native/include/cybersand/world.hpp", "native/src/world.cpp",
+        "native/src/world_wave.inc")),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -141,7 +146,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  STABILITY_CLOSURE_MISSION: 13,
                  FEATURE_RECONCILIATION_MISSION: 14,
                  OBJECTSHARD_RECONCILIATION_MISSION: 15,
-                 DEVELOPMENT_BASELINE_MISSION: 16}
+                 DEVELOPMENT_BASELINE_MISSION: 16,
+                 WAVE_HYBRID_MISSION: 17}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -511,6 +517,30 @@ TRANSITIONS += (
      "to_lf_sha256": "b8ae8a8c963af75e27fddf23953ac464b5ff45fc49623fdb1ea242940e5c1889",
      "record": "docs/audits/cumulative-feature-reconciliation-009/development-baseline-010a-strict-loop-source-admission.md",
      "mission": DEVELOPMENT_BASELINE_MISSION},
+)
+
+
+# Append-only source registration. This authenticates the exact experimental
+# implementation, not runtime admission or permission to change defaults.
+TRANSITIONS += (
+    {"path": "native/include/cybersand/world.hpp",
+     "source_commit": "18acc5f91fa041535a58c5791b6ab36c5a58158e",
+     "from_lf_sha256": "0601dd4969181e73124f68f08631fc44aab54b57c3a665d574d668d30e694703",
+     "to_lf_sha256": "c35ca9241051ed2df7dbb7b24f6e2a67b128900aabba3a260a9b6260659c565c",
+     "record": "docs/audits/2026-12-13-wave-hybrid-005-source-admission.md",
+     "mission": WAVE_HYBRID_MISSION},
+    {"path": "native/src/world.cpp",
+     "source_commit": "18acc5f91fa041535a58c5791b6ab36c5a58158e",
+     "from_lf_sha256": "b8ae8a8c963af75e27fddf23953ac464b5ff45fc49623fdb1ea242940e5c1889",
+     "to_lf_sha256": "29e27b5e49eaca70a45ba0fc514a7e6cfcfcc7f9fa612fea44311d2dfbd7d1a8",
+     "record": "docs/audits/2026-12-13-wave-hybrid-005-source-admission.md",
+     "mission": WAVE_HYBRID_MISSION},
+    {"path": "native/src/world_wave.inc",
+     "source_commit": "18acc5f91fa041535a58c5791b6ab36c5a58158e",
+     "from_lf_sha256": "fdc4cae0dd85011eb8846db17fd1cb3af88875b0e30828eddfa8f490319ed0e4",
+     "to_lf_sha256": "e21fa25a0a1e7fbe1005d6077e81a38711c24d5d64183544b792986f2b844746",
+     "record": "docs/audits/2026-12-13-wave-hybrid-005-source-admission.md",
+     "mission": WAVE_HYBRID_MISSION},
 )
 
 

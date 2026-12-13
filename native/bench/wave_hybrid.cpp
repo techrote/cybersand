@@ -355,11 +355,16 @@ int main(int argc, char** argv) {
         for (const auto& r : s.gate)
             for (int y = r.y; y < r.y + r.h; ++y) for (int x = r.x; x < r.x + r.w; ++x) w.set(x, y, r.m);
         const long long ticks = num("ticks", 1500), every = num("every", 10), open = num("open", 20);
+        require(ticks >= 0 && every > 0 && open >= -1, "invalid ticks, sample interval or opening tick");
+        const auto baseline_tick = std::max(0LL, open);
         const auto workers = num("workers", 6);
         const auto ledger0 = w.quantity_ledger();
         const std::uint64_t total0 = ledger0.water_visible + ledger0.water_overfill + ledger0.water_ballistic;
         std::FILE* csv = nullptr;
-        if (g.count("csv")) csv = std::fopen(str("csv", "").c_str(), "w");
+        if (g.count("csv")) {
+            csv = std::fopen(str("csv", "").c_str(), "w");
+            require(csv != nullptr, "could not open CSV output");
+        }
         std::FILE* prof = nullptr;
         if (g.count("profile")) prof = std::fopen(str("profile", "").c_str(), "w");
         if (csv) std::fprintf(csv, "tick,total_drift,upstream,up_m32,up_m16,up_m4,beyond,below,parcels,parcel_units,"
@@ -380,7 +385,7 @@ int main(int argc, char** argv) {
                 for (const auto& r : s.gate)
                     for (int y = r.y; y < r.y + r.h; ++y) for (int x = r.x; x < r.x + r.w; ++x) w.set(x, y, Material::Empty);
             }
-            const bool sample = t % every == 0 || t == ticks;
+            const bool sample = t % every == 0 || t == ticks || t == baseline_tick;
             if (sample) {
                 p.list.resize(w.ballistic_parcel_count());
                 p.list.resize(w.copy_ballistic_parcels(p.list));
@@ -404,10 +409,10 @@ int main(int argc, char** argv) {
                         beyond = quantity(w, p, s.lip, 0, s.lip + 24, s.ledge + 4);
                     }
                     below = quantity(w, p, 0, s.ledge + 4, s.width, s.height);
-                    if (t == open) upstream0 = upstream;
-                    if (t > open && upstream0 > 0) {
-                        if (half_tick < 0 && upstream * 2 <= upstream0) half_tick = static_cast<double>(t - open);
-                        if (ninety_tick < 0 && upstream * 10 <= upstream0) ninety_tick = static_cast<double>(t - open);
+                    if (t == baseline_tick) upstream0 = upstream;
+                    if (t > baseline_tick && upstream0 > 0) {
+                        if (half_tick < 0 && upstream * 2 <= upstream0) half_tick = static_cast<double>(t - baseline_tick);
+                        if (ninety_tick < 0 && upstream * 10 <= upstream0) ninety_tick = static_cast<double>(t - baseline_tick);
                     }
                 }
                 double serr = 0, serr_occ = 0; int lag = 0;
@@ -447,11 +452,7 @@ int main(int argc, char** argv) {
                                  static_cast<double>(beyond) / 255.0, static_cast<double>(below) / 255.0,
                                  p.list.size(), static_cast<double>(parcel_units) / 255.0, serr, serr_occ, lag, pa, pb, left,
                                  tick_us.empty() ? 0.0 : tick_us.back());
-                require(drift == 0 || l.water_ballistic != 0 || true, "");
-                if (std::llabs(drift) > 0) {
-                    // Ledger closure: report but continue.
-                    if (t == ticks) std::fprintf(stderr, "warning: quantity drift %lld\n", static_cast<long long>(drift));
-                }
+                require(drift == 0, "water quantity drift at tick " + std::to_string(t) + ": " + std::to_string(drift));
                 if (g.count("dump") && t == num("dumptick", 300)) {
                     int dx = 0, dy = 0, dw = 0, dh = 0;
                     require(std::sscanf(str("dump", "").c_str(), "%d,%d,%d,%d", &dx, &dy, &dw, &dh) == 4, "dump=x,y,w,h");

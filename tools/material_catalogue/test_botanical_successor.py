@@ -188,7 +188,7 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
             "mission": botanical_optimizations.DEVELOPMENT_BASELINE_MISSION,
             "source_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
             "base_source_commit": botanical_optimizations.BASE_SOURCE,
-            "transitions": copy.deepcopy(list(botanical_optimizations.TRANSITIONS)),
+            "transitions": copy.deepcopy(list(botanical_optimizations.TRANSITIONS[:87])),
         }
 
     def check(self):
@@ -205,6 +205,15 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
         self.assertFalse(result["runtime_execution"])
         self.assertEqual(result["consumers"], sorted([
             guard.NATIVE_CAPABILITY_CONSUMER, *mechanical_consumers.PATHS]))
+
+    def test_real_wave_hybrid_source_retains_m5_reader_identity(self):
+        self.optimization.update(mission=botanical_optimizations.WAVE_HYBRID_MISSION,
+            source_commit="18acc5f91fa041535a58c5791b6ab36c5a58158e",
+            transitions=copy.deepcopy(list(botanical_optimizations.TRANSITIONS)))
+        self.assertEqual(self.check()["source_commit"], "743d80e1392d35f6c55c4155daf37fc72afe3ce5")
+        self.optimization["transitions"].pop()
+        with self.assertRaises(guard.CompatibilityError):
+            self.check()
 
     def test_missing_corrupt_and_reordered_predecessor_is_refused(self):
         original = copy.deepcopy(self.optimization)

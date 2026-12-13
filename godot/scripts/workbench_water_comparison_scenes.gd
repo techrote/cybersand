@@ -6,6 +6,8 @@ extends RefCounted
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Renaissance = preload("res://scripts/workbench_water_renaissance_scenes.gd")
 const Original = preload("res://scripts/workbench_water_original_fixture.gd")
+const HYBRID_ID := "wave-hybrid-eval"
+const HYBRID_FIXTURE := "res://fixtures/water_fidelity/setup-wave-hybrid-eval.json"
 const SCENES := [
 	{"id":"interference","label":"Two crests · 512²","help":"Watch the raised patches spread and meet. Paint Water or erase a patch to make new disturbances."},
 	{"id":"impacts","label":"Repeated impacts · 512²","help":"Four real barrels hit the pool at different times. Select a barrel and press R to drop it again into the evolving Water."},
@@ -23,6 +25,7 @@ const SCENES := [
 	{"id":"mountain-006","label":"Stepped mountain stream · 2048×1024","help":"A long descending stone staircase and small plunge pools expose shallow spread, sheet breakup and momentum."},
 	{"id":"canal-006","label":"Interconnected canals · 2048×1024","help":"Four unequal water levels communicate through narrow bottom openings; compare redistribution and quiet-pool cost."},
 	{"id":"claude-922-original","label":"Claude #922 owner canvas · 1280×1024","help":"The exact 1,530 original Water and wall stamps. Stage a complete Water profile, then Load / reset scene and confirm native settings. The current cumulative runtime remains in use."},
+	{"id":HYBRID_ID,"label":"Wave Hybrid showcase · 1024²","help":"Exact authored reservoir, plughole, wave tank and receiving pools. Stage any Water profile, then Load / reset scene for a matched start."},
 ]
 
 static func description(id: String) -> Dictionary:
@@ -32,6 +35,17 @@ static func description(id: String) -> Dictionary:
 
 static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	if description(id).is_empty(): return {}
+	if id == HYBRID_ID:
+		var parser := JSON.new()
+		if parser.parse(FileAccess.get_file_as_string(HYBRID_FIXTURE)) != OK: return {}
+		if not Setup.validate(parser.data).is_empty(): return {}
+		var authored: Dictionary = parser.data
+		if int(authored.extent[0]) != 1024 or int(authored.extent[1]) != 1024 or not authored.actors.is_empty() or not authored.source.is_empty(): return {}
+		var showcase := Setup.fresh(policy,Vector2i(1024,1024))
+		showcase.material = Setup.WATER
+		for stamp: Array in authored.edits:
+			showcase.edits.append(Array(PackedInt32Array(stamp)))
+		return showcase
 	if Renaissance.STARTS.has(id): return Renaissance.create(id,policy)
 	if id == Original.ID:
 		var start := Original.read_start()
