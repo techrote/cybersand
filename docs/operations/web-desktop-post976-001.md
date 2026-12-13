@@ -81,9 +81,19 @@ A fresh corrective candidate,
 `7120160bed54bf41e5716b2df268cd0517e1c162` (tree
 `62c73458cf7658f56535520aa137ed5512c324c4`), contains a bounded Windows
 preview queue and explicit all-family presentation propagation to the three
-decorative STRATA surfaces. Its fresh compilation and focused browser qualification
-are separate [run 49102707135](https://github.com/techrote/cybersand/actions/runs/49102707135).
-Do not transfer ca174 browser results to this candidate by its commit label.
+decorative STRATA surfaces. Its fresh producer
+[49102707135](https://github.com/techrote/cybersand/actions/runs/49102707135)
+successfully compiled and sealed both complete profiles and passed all 24
+source/editor fixtures, comprising 2,072 checks. All 231 native inputs match the
+baseline; the 2,198-entry application source manifest and all 2,043 PCK
+entry digests are verified.
+Each PCK is 19,008,768 bytes. Both packaged preview scripts exactly match the
+actually tested corrected transport bytes. The freshly compiled WASM hashes
+differ from ca174 in two code-function bodies per profile; deterministic builds
+and instruction-semantic equivalence are not established. The source-matched
+Linux editor binary is byte-identical, but host tests are not browser tests.
+Fresh application Firefox jobs were still queued at 11:54 UTC. Do not transfer
+ca174 browser results to this candidate by its commit label or equal input list.
 
 The focused candidate workflow initially scheduled the existing isolated IDBFS probe
 for both profiles, although its original admission guard is compatibility-only.
@@ -108,9 +118,9 @@ failures on these hosted configurations.
 | Shell pacing, Step, focus, fullscreen and diagnostics | Ordinary desktop controls | Firefox C20 shell 39/39; Chromium original 39/39, later screenshot retry failed | Firefox C20 shell 39/39; Chromium original and C20 39/39 |
 | Water configurations | Current accessible Workbench | Actual Water Lab open/close and owner retention; complete solver/parameter matrix unqualified | Same bounded scope |
 | Authored native-world import/export | Current format | Real product file chooser/download and malformed refusal in Workbench cases | Same |
-| Ordinary durable persistent-area reload | Current desktop semantics | Firefox and Chromium 16/16 | Chromium 16/16; Firefox bundled-preview fresh-runtime failure after 10 checks |
+| Ordinary durable persistent-area reload | Current desktop semantics | Firefox and Chromium 16/16 | Chromium 16/16; Firefox 16/16 with separately qualified corrected external preview; original bundled-preview failure retained |
 | Evolved checkpoint backup and independent restore | Existing native checkpoint format | Firefox and Chromium 29/29 | Firefox and Chromium 29/29 |
-| Same-browser profile exclusion/transfer | Desktop storage authority remains | Firefox and Chromium 24/24 | Chromium 24/24; Firefox contender executable-memory initialization failure |
+| Same-browser profile exclusion/transfer | Desktop storage authority remains | Firefox and Chromium 24/24 | Chromium 24/24; Firefox original contender reports an initialization OOM, corrected-transport retry stalls earlier without a captured OOM |
 | IDBFS synchronization and import-scratch isolation | Platform-specific filesystem | Adapter implemented; isolated pinned-engine witness separately scoped | Same; native IndexedDB backup passes are not IDBFS proof |
 | Offline Art and native approved application | Current authoring | Firefox 22/22; Chromium incomplete under original budget | Firefox 22/22; Chromium incomplete |
 | Gen007 preview, install and progression | Current admitted generator | Firefox 16/16; Chromium partial preview/screenshot failure | Firefox 16/16; Chromium preview exceeded original predicate |
@@ -172,21 +182,26 @@ All five populations are visibly framed and each Firefox profile passes the comp
 | Water and Sand | 3.59 | 6.63 | 3.55 | 6.50 |
 | Early living habitat | 5.13 | 9.90 | 4.78 | 9.26 |
 
-Native intervals are 8.13–9.17 seconds; browser RAF intervals are separately
-10.63–11.31 seconds and include acknowledgement time. RAF is browser callback
-frequency, not a measurement of GPU display completion. The early-living fixture
-is not a mature forest. The Water pause acknowledgement upper bound is 4.470
-seconds and living import-to-observed-ready is 69.988 seconds. These results
+Compatibility native intervals are 8.13–9.17 seconds; its browser RAF intervals
+are separately 10.63–11.31 seconds and include acknowledgement time. Threaded
+native intervals are 8.31–9.23 seconds and RAF intervals 10.46–12.39 seconds.
+RAF is browser callback frequency, not a measurement of GPU display completion.
+The early-living fixture is not a mature forest. Water pause acknowledgement
+upper bounds are 4.470 seconds compatibility and 4.257 seconds threaded; living
+import-to-observed-ready is 69.988 and 74.777 seconds respectively. These results
 establish working visible populations and expose poor hosted responsiveness;
-they are not performance admission.
+they are not performance admission or evidence of a threaded speedup.
 
 Linux Chromium ordinary Workbench intervals were approximately 0.6–0.7 RAF
 callbacks/s, with 8.77–9.75-second click-to-native-submission-plus-two-RAF bounds.
 Its successful persistence cases still took several minutes each. A separate
 Windows Chromium platform-default comparison is
-[49099900957](https://github.com/techrote/cybersand/actions/runs/49099900957);
-it requests no custom renderer flag or blocklist waiver, and must report actual
-WebGL identity before making a backend claim.
+[49099900957](https://github.com/techrote/cybersand/actions/runs/49099900957)
+used headed Chromium with no custom renderer flag or blocklist waiver. Both
+profiles still selected Vulkan SwiftShader Subzero. Compatibility failed its
+original authored-import chooser deadline after 14 checks; threaded failed its
+authored-download deadline after 12. This obtained neither hardware acceleration
+nor an independent backend performance control.
 
 Whole-window native-owner, Main and observer elapsed regions, sampled tick
 durations, browser scheduling, memory capacity and storage acknowledgements are
@@ -198,24 +213,57 @@ from pool availability alone.
 
 ### Remaining source-bound failure boundaries
 
-The threaded Firefox ordinary save/reload case records nine worker-script MIME
-refusals: a fresh runtime creates 32 workers in a short burst, while the sealed
-Windows preview immediately rejects a ninth active request. Successful JavaScript
-responses have the correct MIME type. A 503 response is the strongest source-based
-explanation, but the original browser report did not capture response status.
-The bounded-queue correction retains eight active transfers, at most 64 pending
-clients and a five-second pending deadline, with all prior integrity, parser,
-path, isolation and transfer bounds preserved. Old/fixed HTTP controls and the
-original browser predicates run over unchanged ca174 in
-[49101742676](https://github.com/techrote/cybersand/actions/runs/49101742676).
-External transport source and actual executed bytes are recorded separately from
-the application; the fresh candidate packages the corrected server normally.
+The original threaded Firefox ordinary save/reload case recorded nine plain-text
+worker-script MIME refusals during a 32-worker startup burst. The unchanged
+eight-slot preview rejected excess accepted clients immediately. Actual Windows
+controls in [49101742676](https://github.com/techrote/cybersand/actions/runs/49101742676)
+then reproduced 16 successful requests, one HTTP 503 and 15 connection resets in
+the old 32-request burst. The corrected server delivered 32/32 exact JavaScript
+responses with required headers and hashes. The existing standard-user transport
+gate passed 20/20; the new bounded burst witnesses passed 4/4.
 
-The Firefox threaded contender has a separate explicit executable-memory
-allocation warning after engine-side WASM acquisition and before a request for
-the current native extension. There is no demonstrated saved-profile corruption
-or native-owner leak. The successful threaded backup reload and the compatibility
-same-browser pass are retained controls, not reasons to erase this negative.
+The correction retains eight active transfers, at most 64 FIFO pending clients,
+a five-second pending expiry with a 100 ms sweep, and prior parser/path/loopback,
+payload, MIME, isolation, header and transfer bounds. The unchanged ca174
+application then passed the full Firefox threaded ordinary persistence case,
+16/16, including actual fresh-runtime reload: 171.047 seconds in the browser
+report and 176.953 seconds in its wrapper. No request failures, non-2xx responses
+or page errors were recorded. Twenty-six intentional-reload teardown
+InvalidStateError console events are retained. The complete workflow remains
+failed because its independent contender case still fails.
+
+External transport source and executed bytes are separate from application
+identity. The executed CRLF script has SHA-256
+dc834ec4e88eb3019431ef4f50af10d66c80d489f112da13c8823a5690cf7d1f;
+its normalized Git blob is 690ab7f02aff059cfbafec90a60cc7175c76cd9e.
+It ran outside the sealed baseline payload with an explicit validated Root.
+The fresh 712 candidate contains these exact corrected script bytes normally.
+
+The original Firefox threaded contender did capture a real page exception:
+`InternalError: out of memory`, in loadDylibs at scenario time 69,686.9833 ms.
+It followed engine-side WASM acquisition and preceded any request for the
+CyberSand native extension. An earlier audit's manually written claim that no
+fatal OOM exception was recorded is superseded by the explicit correction
+receipt (SHA-256 61672e10de94163e15815d8bed17fe115ac34c49fa316fb23f1340c96d20b0c7).
+The original raw error and original sealed audit remain available.
+
+The corrected-transport retry is a distinct negative. Nine asset requests finish
+by 428.518 ms on its launch-monitor clock, but there is no engine-side or native
+WASM request, Worker construction, runtime or scene before the unchanged
+120-second launcher deadline. No OOM, non-2xx response, failed request or page
+exception is captured in that retry. Its cause is not established. These two
+attempts must not be described as the same failure or as a demonstrated OOM fix.
+The successful threaded backup reload and compatibility contention cases remain
+controls; no saved-profile corruption or native-owner leak is demonstrated.
+
+Startup presentation also has a material residual: the loading bar measures
+asset bytes, not runtime readiness. The shell handles ordinary startGame
+rejections but has no bounded initialization watchdog. Engine worker/init
+promises can remain unsettled, leaving the shell waiting for native capabilities.
+The failed ordinary-reload screenshot really shows that full-bar splash; the
+contender's own DOM screenshot was not captured. Preserve an already working
+owner and downloaded backups before closing a failed extra tab. F2 cannot
+recover a session whose application scene never initialized.
 
 Original Firefox STRATA enablement admits three healthy decorative native Worlds
 and preserves paused Play generation/tick/revision, then fails its original
@@ -224,9 +272,9 @@ all-family ANGLE opacity shader while the decorative surfaces independently
 select the full reference shader from the actual Web driver. The fresh candidate
 propagates the explicit all-family contract and freezes it in preparation
 identity; it never borrows Play's material-domain certificate or expands the
-existing 31/7 specialization policy. Local pinned-4.7 headless reference witnesses
-pass 78 checks, using a native build with all 231 source inputs equal. They are
-not fresh compilation, rendered pixels or browser evidence. The unchanged
+existing 31/7 specialization policy. The three relevant source-matched producer
+fixtures pass 78 checks within the fresh 24-fixture population. They establish
+host-side contracts, not rendered pixels or browser responsiveness. The unchanged
 30-second browser predicate remains decisive, and software-driver stalls may
 persist after this consistency correction.
 
